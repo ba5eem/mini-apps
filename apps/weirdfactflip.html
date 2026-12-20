@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Weird Fact Flip</title><meta name=icon content=🦑><meta name=theme-color content=#3b2a6b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#3b2a6b;color:#fff;font:18px system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;padding:52px 20px 0;height:120px;font-size:22px}#s{font:15px system-ui;opacity:.85;margin-top:4px}main{flex:1;display:flex;align-items:center;padding:0 24px;perspective:900px}#c{position:relative;width:100%;height:min(62vh,440px);transition:transform .5s;transform-style:preserve-3d;border:0;padding:0;background:0;font:inherit;color:inherit}#c.f{transform:rotateY(180deg)}#c div{position:absolute;inset:0;border-radius:26px;display:flex;flex-direction:column;justify-content:center;padding:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden}#a{background:#f6c445;color:#3b2a6b}#z{background:#fff;color:#2a1d4e;transform:rotateY(180deg);font:600 22px/1.4 system-ui}#a b{font-size:90px}#a p{font:700 26px/1.3 system-ui;margin:18px 0 0}#a i{font-size:15px;margin-top:22px;opacity:.75}nav{padding:16px 24px calc(24px + env(safe-area-inset-bottom))}#n{width:100%;height:60px;border:0;border-radius:16px;font:700 20px system-ui;background:#f6c445;color:#3b2a6b}</style><h1>Weird Fact Flip<div id=s></div></h1><main><button id=c><div id=a><b id=e></b><p id=q></p><i>Tap to flip</i></div><div id=z></div></button></main><nav><button id=n>Next card</button></nav><script>
+// ===== CONTENT =====
+const D=`🐙|Octopus hearts|An octopus has three hearts and blue blood.
+🍯|Ancient honey|Honey found in Egyptian tombs thousands of years old was still edible.
+🐨|Koala fingers|Koalas have fingerprints so like ours they could confuse a crime scene.
+🍌|Berry odd|Bananas count as berries, but strawberries do not.
+🦈|Older than trees|Sharks have been around longer than trees have.
+🗼|Summer growth|The Eiffel Tower grows about 6 inches (15 cm) taller in summer as the iron expands.
+🐌|Snail teeth|A garden snail can have thousands of tiny teeth on its tongue.
+🌕|Moon dust|Astronauts said moon dust smells a bit like spent gunpowder.
+🦩|Pink from food|Flamingos are pink because of the shrimp and algae they eat.
+🐝|Bee dances|Honeybees tell each other where flowers are by dancing.
+🧠|Brain power|Your brain runs on about as much power as a dim light bulb, around 20 watts.
+🦦|Holding hands|Sea otters sometimes hold paws while sleeping so they don't drift apart.
+⚡|Hot bolt|A lightning bolt is several times hotter than the surface of the Sun.
+🪐|Floating planet|Saturn is less dense than water, so in a giant tub it would float.
+🐧|Penguin gifts|Some penguins give a pebble to the partner they want to nest with.
+🦒|Long tongue|A giraffe's tongue can be about 20 inches (50 cm) long and is dark blue-purple.
+🦉|No eyeballs|Owls have eye tubes, not eyeballs, so they turn their heads instead.
+🐜|Ant count|Scientists estimate about 20 quadrillion ants live on Earth.
+☁️|Venus day|A day on Venus is longer than its year.`.split`
+`.map(l=>l.split`|`);let o=[],i=-1,v=new Set;try{v=new Set(JSON.parse(localStorage.wf))}catch(x){}
+const cnt=()=>s.textContent=`Facts found: ${v.size} of ${D.length}`;
+c.onclick=()=>{c.classList.toggle('f');if(c.className){v.add(i);try{localStorage.wf=JSON.stringify([...v])}catch(x){}cnt()}};
+function sh(){if(!o.length){o=D.map((_,k)=>k).sort(()=>Math.random()-.5);o.sort((a,b)=>v.has(a)-v.has(b))}i=o.shift();let d=D[i];e.textContent=d[0];q.textContent=d[1];z.textContent=d[2]}
+n.onclick=()=>{let w=c.className;c.className='';w?setTimeout(sh,260):sh()};sh();cnt()</script>

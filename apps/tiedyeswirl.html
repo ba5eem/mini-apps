@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tie-Dye Swirl</title><meta name=icon content=👚><meta name=theme-color content=#2a1840><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;background:#2a1840;color:#fff;font:600 15px system-ui;user-select:none;-webkit-user-select:none}h1{margin:62px 0 6px;font-size:20px}p{margin:0 0 10px;opacity:.75;font-size:14px}canvas{width:min(92vw,52vh);aspect-ratio:1;border-radius:50%;background:#fff;touch-action:none;box-shadow:0 8px 30px #0008}#b{margin-top:auto;width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px;padding:10px 10px max(14px,env(safe-area-inset-bottom))}button{flex:1 1 22%;min-height:50px;font:inherit;color:#fff;background:#fff2;border:0;border-radius:12px}#k{flex:0 0 50px;border:3px solid #fff}</style><h1>Tie-Dye Swirl</h1><p id=m>Drop dye with your finger, then twist.</p><canvas id=c width=360 height=360></canvas><div id=b><button id=k aria-label="Dye color"></button><button id=w>Wedges</button><button id=t>Twist ↻</button><button id=u>Untwist</button><button id=r>Rinse</button></div><script>
+let x=c.getContext('2d'),N=360,R=N/2,C=['#e2236b','#ff8a00','#ffd400','#26c281','#1e90ff','#7b3fe4','#00c2c7'],ci=0,dn=0
+let col=()=>{k.style.background=C[ci]},blot=(X,Y,s)=>{let g=x.createRadialGradient(X,Y,0,X,Y,s);g.addColorStop(0,C[ci]+'cc');g.addColorStop(1,C[ci]+'00');x.globalCompositeOperation='multiply';x.fillStyle=g;x.beginPath();x.arc(X,Y,s,0,7);x.fill();x.globalCompositeOperation='source-over'}
+let P=e=>{let b=c.getBoundingClientRect();return[(e.clientX-b.left)*N/b.width,(e.clientY-b.top)*N/b.height]}
+let sv=()=>{try{localStorage.tdye=c.toDataURL()}catch(e){}}
+let tw=a=>{let S=x.getImageData(0,0,N,N).data,o=x.createImageData(N,N),D=o.data
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){let dx=i-R,dy=j-R,r=Math.hypot(dx,dy),q=(j*N+i)*4
+if(r>=R){D[q+3]=0;continue}let f=a*(1-r/R)**2,cs=Math.cos(f),sn=Math.sin(f),sx=R+dx*cs-dy*sn|0,sy=R+dx*sn+dy*cs|0,p=(sy*N+sx)*4
+D[q]=S[p];D[q+1]=S[p+1];D[q+2]=S[p+2];D[q+3]=255}
+x.putImageData(o,0,0);sv()}
+let clr=()=>{x.fillStyle='#fff';x.fillRect(0,0,N,N)}
+k.onclick=()=>{ci=(ci+1)%C.length;col()}
+c.onpointerdown=e=>{dn=1;m.textContent='Keep adding dye, then tap Twist.';blot(...P(e),34)}
+c.onpointermove=e=>{dn&&blot(...P(e),24)}
+onpointerup=()=>{dn&&sv();dn=0}
+w.onclick=()=>{let n=6+Math.random()*6|0,o=Math.random()*7,s=Math.random()*7|0;for(let i=0;i<n;i++){x.fillStyle=C[(s+i)%C.length];x.beginPath();x.moveTo(R,R);x.arc(R,R,R,o+i*6.283/n,o+(i+.6)*6.283/n);x.fill()}sv();m.textContent='Now twist it into a spiral.'}
+t.onclick=()=>tw(2.2);u.onclick=()=>tw(-2.2)
+r.onclick=()=>{clr();sv();m.textContent='Fresh shirt. Drop some dye.'}
+clr();col();w.onclick();tw(2.2);m.textContent='Drop dye with your finger, then twist.'
+try{let i=new Image;i.onload=()=>x.drawImage(i,0,0);i.src=localStorage.tdye||''}catch(e){}
+</script>

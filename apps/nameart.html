@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Name Art</title><meta name=icon content=🔯><meta name=theme-color content=#14121f><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;background:#14121f;color:#fff;font:600 16px system-ui}h1{margin:62px 0 8px;font-size:20px;min-height:24px}canvas{width:min(92vw,50vh);aspect-ratio:1}#b{margin-top:auto;width:100%;box-sizing:border-box;padding:10px 12px max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}input{grid-column:1/3;min-height:50px;font:inherit;font-size:18px;padding:0 14px;border-radius:12px;border:0;background:#fff;color:#111}button{min-height:50px;font:inherit;color:#fff;background:#fff2;border:0;border-radius:12px}</style><h1 id=h></h1><canvas id=c width=600 height=600></canvas><div id=b><input id=i maxlength=20 placeholder="Type a name" autocomplete=off><button id=s>Style: Petals</button><button id=p>New colors</button></div><script>
+let x=c.getContext('2d'),T=['Petals','Weave','Star','Rings'],st=0,sd=0
+let draw=()=>{let n=i.value.trim()||'Your name',L=[...n.toUpperCase()].filter(a=>a>' '),k=L.length,R=280,hs=sd;for(let a of L)hs=hs*31+a.charCodeAt(0)>>>0
+h.textContent=i.value.trim()||'Type a name below';x.setTransform(1,0,0,1,300,300);x.clearRect(-300,-300,600,600);x.lineWidth=3;x.globalCompositeOperation='lighter'
+let sym=Math.max(3,Math.min(12,k)),hu=hs%360
+L.forEach((a,j)=>{let v=a.charCodeAt(0)%26/25,col=`hsla(${(hu+j*360/k*.6)%360},85%,60%,.55)`;x.strokeStyle=x.fillStyle=col
+for(let s=0;s<sym;s++){x.save();x.rotate(s*6.283/sym+j*.13)
+if(st==0){x.beginPath();x.ellipse(0,R*(.25+v*.35),12+v*28,R*(.15+j/k*.3),0,0,7);x.stroke()}
+if(st==1){x.beginPath();x.moveTo(0,R*(.15+v*.3));x.quadraticCurveTo(R*.6*(v-.5),R*.6,0,R*(.6+.35*j/k));x.stroke();x.rotate(3.1416/sym);x.beginPath();x.moveTo(0,R*v*.9);x.lineTo(R*.25,R*(.95-v*.3));x.stroke()}
+if(st==2){let r=R*(.3+.65*(j+1)/k);x.beginPath();x.moveTo(0,r);x.lineTo(r*Math.sin(6.283/sym*(1+v*2|0)),r*Math.cos(6.283/sym*(1+v*2|0)));x.stroke();x.beginPath();x.arc(0,r,4+v*8,0,7);x.fill()}
+if(st==3){x.beginPath();x.arc(0,R*(.2+.55*j/k),R*(.08+v*.2),0,7);x.stroke()}
+x.restore()}})
+x.globalCompositeOperation='source-over';x.fillStyle=`hsl(${hu},90%,85%)`;x.beginPath();x.arc(0,0,8,0,7);x.fill()
+try{localStorage.nart=JSON.stringify([i.value,st,sd])}catch(e){}}
+i.oninput=draw
+s.onclick=()=>{st=(st+1)%4;s.textContent='Style: '+T[st];draw()}
+p.onclick=()=>{sd=sd+7;draw()}
+try{[i.value,st,sd]=JSON.parse(localStorage.nart)}catch(e){i.value='';st=0;sd=0}
+s.textContent='Style: '+T[st];draw()
+</script>

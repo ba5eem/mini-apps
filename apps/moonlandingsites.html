@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Moon Landing Sites</title><meta name=icon content=👨‍🚀><meta name=theme-color content=#111622><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:40px 18px max(24px,env(safe-area-inset-bottom));background:#111622;color:#fff;font:16px/1.4 system-ui;text-align:center;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:22px}p{margin:4px 0}canvas{display:block;margin:30px auto 6px;width:100%;max-width:400px;touch-action:manipulation}#i{min-height:66px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:48px;padding:0 16px;margin:10px 4px 0}</style><h1>Moon Landing Sites</h1><p id=n></p><canvas id=c width=800 height=800></canvas><p id=i></p><button id=v>Show far side</button><button id=w>Next site</button><p id=l></p><script>
+let C={a:'#fc4',s:'#f66',c:'#c8f',n:'#5d8',j:'#fff'},T={a:'USA',s:'USSR',c:'China',n:'India',j:'Japan'}
+l.innerHTML=Object.keys(C).map(k=>'<b style=color:'+C[k]+'>●</b> '+T[k]).join(' ')
+let S=`a|Apollo 11|1969|.67|23.47|Sea of Tranquility. First people on the Moon.
+a|Apollo 12|1969|-3.01|-23.42|Ocean of Storms. Landed beside an old probe.
+a|Apollo 15|1971|26.13|3.63|Hadley Rille. First drive in a lunar rover.
+a|Apollo 16|1972|-8.97|15.5|Descartes Highlands. Only central highlands landing.
+a|Apollo 17|1972|20.19|30.77|Taurus-Littrow valley. Last crewed landing so far.
+s|Luna 9|1966|7.08|-64.37|Ocean of Storms. First soft landing and surface photos.
+s|Luna 16|1970|-.51|56.36|Sea of Fertility. First robot sample return.
+s|Luna 17|1970|38.24|-35|Sea of Rains. Carried the first rover on another world.
+c|Chang'e 4|2019|-45.44|177.6|Von Kármán crater. First landing on the far side.
+c|Chang'e 5|2020|43.06|-51.92|Near Mons Rümker. Returned the youngest Moon rocks yet.
+c|Chang'e 6|2024|-41.6|-153.98|Apollo basin. First samples from the far side.
+n|Chandrayaan-3|2023|-69.37|32.32|Near the south pole. Farthest south of its time.
+j|SLIM|2024|-13.3|25.2|Near Shioli crater. Landed within 100 m of target, then tipped over.`.split('\n').map(l=>l.split('|'))
+let K='33,-16,10 28,17,8 8,31,9 17,59,6 -8,51,7 -15,35,5 18,-57,17 -21,-17,8 -24,-39,5 56,0,6 27,148,4'.split(' ').map(s=>s.split(',').map(Number))
+let x=c.getContext('2d'),R=380,far=0,cur=-1,seen
+try{seen=new Set(JSON.parse(localStorage.mls))}catch(e){seen=new Set}
+let pr=(la,lo)=>{la*=Math.PI/180;lo=(lo-far*180)*Math.PI/180;return[400+R*Math.cos(la)*Math.sin(lo),400-R*Math.sin(la),Math.cos(la)*Math.cos(lo)]}
+let draw=()=>{x.clearRect(0,0,800,800);x.fillStyle='#aaa';x.beginPath();x.arc(400,400,R,0,7);x.fill()
+x.fillStyle='#5a5a55aa';for(let[a,o,r]of K){let[p,q,z]=pr(a,o);if(z>0){x.beginPath();x.ellipse(p,q,r*6.6*Math.max(z,.3),r*6.6,0,0,7);x.fill()}}
+S.forEach((s,i)=>{let[p,q,z]=pr(+s[3],+s[4]);if(z<0)return;x.beginPath();x.arc(p,q,i==cur?22:14,0,7);x.fillStyle=C[s[0]];x.fill();x.lineWidth=i==cur?8:4;x.strokeStyle=i==cur?'#fff':'#111';x.stroke()})
+n.textContent=(far?'Far side':'Near side, as seen from Earth')+' · '+seen.size+' of '+S.length+' explored'
+v.textContent=far?'Show near side':'Show far side'
+let s=S[cur];i.innerHTML=s?'<b>'+s[1]+' · '+T[s[0]]+' · '+s[2]+'</b><br>'+s[5]:'Tap a dot to read about a landing.'}
+let pick=j=>{cur=j;let z=pr(+S[j][3],+S[j][4])[2];if(z<0)far^=1;seen.add(j);try{localStorage.mls=JSON.stringify([...seen])}catch(e){}draw()}
+c.onclick=e=>{let b=c.getBoundingClientRect(),X=(e.clientX-b.left)*800/b.width,Y=(e.clientY-b.top)*800/b.height,m=2500,k=-1
+S.forEach((s,j)=>{let[p,q,z]=pr(+s[3],+s[4]),d=(p-X)**2+(q-Y)**2;if(z>0&&d<m)m=d,k=j});if(k>=0)pick(k)}
+v.onclick=()=>{far^=1;cur=-1;draw()}
+w.onclick=()=>pick((cur+1)%S.length)
+draw()</script>

@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rhythm Reader</title><meta name=icon content=🔂><meta name=theme-color content=#1d2a44><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 16px 20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:#1d2a44;color:#fff;font:600 18px system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:50px;flex:1}.r{display:flex;gap:10px;margin:10px 0}canvas{width:100%;background:#fbf7ec;border-radius:16px}#p{width:100%;height:150px;font-size:26px;background:#ffcf5a;color:#1d2a44}#p:active{background:#fff}.on{background:#fff;color:#1d2a44}#m{min-height:46px;margin:8px 0}</style><div id=s></div><canvas id=c width=720 height=320></canvas><div id=m>Read the bar and press Start. After four clicks, tap the rhythm.</div><div class=r id=L></div><div class=r><button id=h>Listen</button><button id=g>Start</button></div><button id=p>Tap here</button><script>
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let A,X=c.getContext('2d'),lv=+save('rl')||1,best=+save('rb')||0,st=0,R,T,t0,busy=0,B=.75,res
+let O={q:[0],e:[0,.5],r:[],h:[0]},W={h:2}
+let on=b=>{let o=[],n=0;for(let t of b){for(let x of O[t])o.push(n+x);n+=W[t]||1}return o}
+let make=()=>{let k='qqrhee'.slice(0,lv>1?6:4),b,n;do{b=[];n=0;while(n<4){let t=k[Math.random()*k.length|0];if(t=='h'&&n>2)continue;b.push(t);n+=W[t]||1}}while(on(b).length<2);return b}
+let tone=(at,f,d,g,y)=>{let o=A.createOscillator(),e=A.createGain();o.type=y||'sine';o.frequency.value=f;e.gain.setValueAtTime(g,at);e.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(e).connect(A.destination);o.start(at);o.stop(at+d)}
+let draw=()=>{X.fillStyle='#fbf7ec';X.fillRect(0,0,720,320);let Y=170,w=160,n=0;X.fillStyle='#111';X.fillRect(20,Y-1,680,3);X.font='bold 26px system-ui';X.textAlign='center';X.lineWidth=5
+let hd=(x,f)=>{X.beginPath();X.ellipse(x,Y,17,12,-.4,0,7);f?X.fill():X.stroke();X.fillRect(x+13,Y-95,5,95)}
+for(let t of R){let x=60+n*w;if(t=='q')hd(x,1);if(t=='h')hd(x,0);if(t=='e'){hd(x,1);hd(x+80,1);X.fillRect(x+13,Y-97,85,14)}if(t=='r'){X.beginPath();X.moveTo(x-6,Y-80);X.lineTo(x+10,Y-60);X.lineTo(x-6,Y-40);X.lineTo(x+10,Y-20);X.stroke()}n+=W[t]||1}
+for(let i=0;i<8;i++){X.fillStyle=i%2?'#888':'#111';X.fillText(i%2?'&':i/2+1,60+i*80,Y+50)}
+if(res)for(let r of res){X.fillStyle=r[1]?'#1a9850':'#d73027';X.beginPath();X.arc(60+r[0]*w,Y+95,11,0,7);X.fill()}}
+let ui=()=>{s.textContent='Level '+lv+' · Streak '+st+' · Best '+best;[...L.children].map((b,i)=>b.className=i+1==lv?'on':'');g.disabled=h.disabled=busy;draw()}
+let play=f=>{A=A||new AudioContext;A.resume();busy=1;res=0;T=[];ui();let a=A.currentTime+.15;for(let i=0;i<8;i++)tone(a+i*B,i%4?900:1300,.05,.25);t0=a+4*B;if(f)for(let o of on(R))tone(t0+o*B,520,.15,.7,'triangle');setTimeout(f?()=>{busy=0;ui()}:grade,8.6*B*1e3+150)}
+h.onclick=()=>{m.textContent='Four clicks, then the bar.';play(1)}
+g.onclick=()=>{m.textContent='Count in 1, 2, 3, 4, then tap.';play(0)}
+p.onpointerdown=e=>{e.preventDefault();if(!A)return m.textContent='Press Start first.';tone(A.currentTime,520,.12,.5,'triangle');if(busy)T.push((A.currentTime-t0)/B)}
+let grade=()=>{busy=0;let u=T.filter(q=>q>-.4),U=[];res=on(R).map(o=>{let j=u.findIndex((q,i)=>!U[i]&&Math.abs(q-o)*B<.16);if(j>=0)U[j]=1;return[o,j>=0]});let n=res.filter(r=>r[1]).length,x=u.length-n
+if(n==res.length&&!x){st++;best=Math.max(best,st);save('rb',best);m.textContent='Spot on! Here is a new bar.';if(self.mini)mini('buzz','success').catch(()=>0);R=make();res=0}else{st=0;m.textContent=n+' of '+res.length+' notes in time'+(x?', '+x+' extra':'')+'. Try again.'}ui()}
+for(let i=1;i<3;i++){let b=document.createElement('button');b.textContent=i>1?'With eighths':'Quarters';b.onclick=()=>{if(busy)return;lv=i;save('rl',i);st=0;res=0;R=make();ui()};L.append(b)}
+R=make();ui()</script>

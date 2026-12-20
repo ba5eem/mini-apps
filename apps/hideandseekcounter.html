@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Hide and Seek Counter</title><meta name=icon content=🙉><meta name=theme-color content=#0f766e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(24px,env(safe-area-inset-bottom));color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#0003;min-height:56px;padding:12px}.r{display:flex;gap:10px;margin:8px 0}.r>*{flex:1}.on{background:#fff;color:#111}#go{font-size:24px;min-height:72px;background:#fff;color:#111}#b{flex:1;display:flex;align-items:center;justify-content:center;font-size:min(30vw,150px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}body{background:#0f766e}</style><div id=b>🙉</div><div id=s>Pick how long to count and how many are hiding. The phone counts out loud while you cover your eyes.</div><div class=r id=cw></div><div class=r><button onclick=hd(-1)>−</button><button id=hb style=flex:2></button><button onclick=hd(1)>+</button></div><button id=go>Start counting</button><script>
+let C=[10,20,30,60],ci=1,h=3,st=0,f=0,t0,T,best={},A
+try{[ci,h,best]=JSON.parse(localStorage.hsc)}catch(e){}best=best||{}
+let sv=()=>{try{localStorage.hsc=JSON.stringify([ci,h,best])}catch(e){}}
+let say=t=>{try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}
+let bp=(f,d)=>{try{let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
+let fm=x=>(x/60|0)+':'+String(x%60|0).padStart(2,0)
+let ui=()=>{cw.innerHTML=C.map((c,i)=>'<button onclick=ci='+i+',ui() class='+(i==ci?'on':'')+'>'+c+'</button>').join('');hb.textContent=h+' hiding';let k=C[ci]+'_'+h;if(!st)s.textContent=best[k]?'Fastest find for '+h+': '+fm(best[k]):'Pick how long to count and how many are hiding. The phone counts out loud while you cover your eyes.';sv()}
+let hd=d=>{if(!st){h=Math.max(1,Math.min(20,h+d));ui()}}
+let cnt=n=>{b.textContent=n;if(n>0){say(n);bp(660,.15);T=setTimeout(()=>cnt(n-1),1e3)}else{b.textContent='Go!';say('Ready or not, here I come!');bp(880,.6);self.mini&&mini('buzz','success').catch(()=>{});st=2;f=0;t0=Date.now();go.textContent='Found one';T=setInterval(tk,250);tk()}}
+let tk=()=>{s.textContent='Seeking · found '+f+' of '+h+' · '+fm((Date.now()-t0)/1e3)}
+go.onclick=()=>{try{A=A||new AudioContext;A.resume()}catch(e){}
+if(!st){st=1;go.textContent='Stop';s.textContent='Hide now! No peeking.';cnt(C[ci]);return}
+if(st==1){clearTimeout(T);st=0;b.textContent='🙉';go.textContent='Start counting';ui();return}
+f++;bp(520,.2);self.mini&&mini('buzz','light').catch(()=>{});if(f<h){b.textContent=f+'/'+h;tk();return}
+clearInterval(T);st=0;let x=(Date.now()-t0)/1e3,k=C[ci]+'_'+h,nb=!best[k]||x<best[k];if(nb)best[k]=x;b.textContent=fm(x);say('Found everyone!');go.textContent='Play again';ui();s.textContent='Found all '+h+' in '+fm(x)+(nb?' · new fastest!':' · fastest '+fm(best[k]))}
+ui()</script>

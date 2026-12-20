@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sound Speed</title><meta name=icon content=🦇><meta name=theme-color content=#2a2350><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;color:#fff;font:600 17px/1.2 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:0 16px max(20px,env(safe-area-inset-bottom))}#t{margin:56px 0 0;font-size:26px;font-variant-numeric:tabular-nums}#u{margin:2px 0 6px;opacity:.85;font-size:15px;min-height:2.7em}canvas{flex:1;min-height:0;width:100%}label{display:block;margin-top:8px;font-size:15px}input{width:100%;height:36px}div{display:flex;gap:8px;margin-top:8px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px}body{background:#2a2350}input{accent-color:#f9c}.on{background:#f9c;color:#2a2350}#t{font-size:44px}#b{min-height:110px;font-size:22px}#b.go{background:#f9c;color:#2a2350}</style><p id=t></p><p id=u></p><canvas id=v></canvas><div id=p></div><label id=kt></label><input id=tp type=range min=-20 max=40 value=20 aria-label=Temperature><label id=ks></label><input id=sc type=range min=0 max=300 value=20 aria-label=Seconds><div><button id=b>Start timer</button></div><script>
+let x=v.getContext('2d'),W,H,md=0,t0=0,M=['Echo','Thunder'],sp,run=0
+let fit=()=>{W=v.width=v.clientWidth*2;H=v.height=v.clientHeight*2}
+let ft=m=>Math.round(m*3.281).toLocaleString()+' ft'
+let ui=()=>{let T=+tp.value,s=sc.value/10;sp=331.3+.606*T;let d=sp*s/(md?1:2);kt.textContent='Air '+T+' °C / '+Math.round(T*1.8+32)+' °F · sound '+sp.toFixed(1)+' m/s';ks.textContent=s.toFixed(1)+' s '+(md?'from flash to thunder':'from shout to echo');t.textContent=d<1e3?Math.round(d)+' m':(d/1e3).toFixed(2)+' km';u.textContent=(md?'The storm is about '+ft(d)+' ('+(d/1609).toFixed(1)+' mi) away. Light arrives almost at once.':'The wall is about '+ft(d)+' away. Sound goes there and back, so halve the trip.');[...p.children].forEach((q,i)=>q.className=i==md?'on':'');if(!run)b.textContent=md?'Tap at the flash':'Tap as you shout'}
+M.forEach((q,i)=>{let e=document.createElement('button');e.textContent=q;e.onclick=()=>{md=i;run=0;b.className='';ui()};p.append(e)})
+tp.oninput=sc.oninput=ui
+b.onclick=()=>{if(run){run=0;b.className='';ui()}else{run=1;t0=performance.now();b.className='go';b.textContent=md?'Tap at the thunder':'Tap at the echo'}}
+let f=now=>{if(v.clientWidth*2!=W||v.clientHeight*2!=H)fit();if(run)sc.value=Math.min(300,(now-t0)/100),ui()
+let s=sc.value/10,m=H/2;x.clearRect(0,0,W,H);x.strokeStyle='#f9c';x.lineWidth=4;let R=md?W-60:W-80,ph=now/1500%1
+x.fillStyle='#fff3';if(md){x.font='80px system-ui';x.textAlign='center';x.fillText('⛈️',W-60,m+28)}else x.fillRect(W-40,20,30,H-40)
+for(let k=0;k<3;k++){let r=40+(R-40)*((ph+k/3)%1);x.globalAlpha=1-r/R;x.beginPath();x.arc(md?W-60:40,m,r,(md?3.14:0)-.6,(md?3.14:0)+.6);x.stroke()}x.globalAlpha=1
+x.font='60px system-ui';x.textAlign='center';x.fillText('🧍',40,m+20)
+requestAnimationFrame(f)}
+fit();ui();requestAnimationFrame(f)</script>

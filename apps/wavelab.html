@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Wave Lab</title><meta name=icon content=📶><meta name=theme-color content=#0d3b3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;color:#fff;font:600 17px/1.2 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:0 16px max(20px,env(safe-area-inset-bottom))}#t{margin:56px 0 0;font-size:26px;font-variant-numeric:tabular-nums}#u{margin:2px 0 6px;opacity:.85;font-size:15px;min-height:2.7em}canvas{flex:1;min-height:0;width:100%}label{display:block;margin-top:8px;font-size:15px}input{width:100%;height:36px}div{display:flex;gap:8px;margin-top:8px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px}body{background:#0d3b3a}input{accent-color:#5ec}.on{background:#5ec;color:#0d3b3a}</style><p id=t></p><p id=u></p><canvas id=v></canvas><label id=ka></label><input id=a type=range min=5 max=100 value=50 aria-label=Amplitude><label id=kf></label><input id=fr type=range min=5 max=40 value=10 aria-label=Frequency><div><button id=s>Hear it</button></div><script>
+let x=v.getContext('2d'),W,H,A,F,ph=0,lt=0,ac,o,gn,V=2
+let fit=()=>{W=v.width=v.clientWidth*2;H=v.height=v.clientHeight*2}
+let ui=()=>{A=a.value/100;F=fr.value/10;ka.textContent='Amplitude '+a.value+'%';kf.textContent='Frequency '+F.toFixed(1)+' Hz';t.textContent='Wavelength '+(V/F).toFixed(2)+' m';u.textContent='Period '+(1/F).toFixed(2)+' s at '+V+' m/s. Higher frequency, shorter waves; the dot only bobs up and down.';if(o){o.frequency.value=F*110;gn.gain.value=A*.2}}
+a.oninput=fr.oninput=ui
+s.onclick=()=>{try{if(!ac)ac=new AudioContext;ac.resume();if(o){o.stop();o=0;s.textContent='Hear it';s.className='';return}o=ac.createOscillator();gn=ac.createGain();o.connect(gn).connect(ac.destination);o.start();s.textContent='Stop sound (pitch = Hz × 110)';s.className='on';ui()}catch(e){s.textContent='Sound not available'}}
+let f=now=>{if(v.clientWidth*2!=W||v.clientHeight*2!=H)fit();let dt=Math.min(.05,(now-lt)/1e3||0);lt=now;ph+=dt*F*2*Math.PI
+x.clearRect(0,0,W,H);let m=H/2,px=W/4,lam=V/F*px
+x.strokeStyle='#fff3';x.lineWidth=2;x.beginPath();x.moveTo(0,m);x.lineTo(W,m);for(let i=0;i<=4;i++){x.moveTo(i*px,m-8);x.lineTo(i*px,m+8)}x.stroke()
+x.strokeStyle='#5ec';x.lineWidth=6;x.beginPath();for(let i=0;i<=W;i+=4){let yy=m-A*(H/2-30)*Math.sin(2*Math.PI*i/lam-ph);i?x.lineTo(i,yy):x.moveTo(i,yy)}x.stroke()
+x.fillStyle='#fc6';x.beginPath();x.arc(W/2,m-A*(H/2-30)*Math.sin(2*Math.PI*(W/2)/lam-ph),14,0,7);x.fill()
+x.fillStyle='#fff8';x.font='24px system-ui';x.textAlign='left';for(let i=0;i<4;i++)x.fillText(i+' m',i*px+6,m+34)
+requestAnimationFrame(f)}
+fit();ui();requestAnimationFrame(f)</script>

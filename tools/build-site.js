@@ -44,7 +44,7 @@ async function loadApp({ file, kind, category, about, uses }) {
   copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
   return {
     id, kind, category, about, uses, link, color, title, ink: ink(color), icon: find(/name=icon content=([^ >]+)/, 'icon'),
-    bytes: size(link), kb: (size(link) / 1000).toFixed(1),
+    modules: code.size, bytes: size(link), kb: (size(link) / 1000).toFixed(1),
     // The page draws every square a whole number of pixels wide (--n squares), so codes stay crisp enough to scan.
     qr: `<div class="qr" style="--n:${modules}" role="img" aria-label="QR code for ${title}">${svg}</div>`,
   };
@@ -178,6 +178,9 @@ if (require.main === module) (async () => {
   const getCode = QR.create(getLink, { errorCorrectionLevel: 'M' }).modules.size + 4;
   const get = `<div class="get"><p>First time?</p><div class="qr" style="--n:${getCode}" role="img" aria-label="QR code for getting Mini Reader">${getSvg}</div><p>Get Mini Reader</p></div>`;
   const real = app('hotel');
+  // The apps drawn on things on the home page, and how wide each code prints, to the nearest half centimetre.
+  // It allows 0.45 mm for each square of the code and a margin of two squares each side. That is a working figure, not yet tried in print.
+  const THINGS = ['coffee', 'hotel', 'pizza', 'stamps'], printCm = a => Math.round((a.modules + 4) * .45 / 5) / 2;
   // The home page says every nano app is under 2 KB.
   if (apps.some(a => a.bytes >= 2000)) throw new Error('A nano app is 2 KB or more. Change "under 2 KB" in tools/site/home.html.');
 
@@ -193,7 +196,10 @@ if (require.main === module) (async () => {
     // The picture codes on the coaster and cards are the small Get code, which is real and easy to scan.
     MINI: getSvg.replace('<svg ', '<svg aria-hidden="true" '),
     REAL_CODE: real.qr, REAL_NAME: real.title, REAL_KB: real.kb,
-    ...Object.fromEntries(['coffee', 'hotel', 'pizza', 'stamps'].flatMap(id => [[`C_${id}`, app(id).color], [`KB_${id}`, app(id).kb]])),
+    ...Object.fromEntries(THINGS.flatMap(id => [[`C_${id}`, app(id).color], [`KB_${id}`, app(id).kb], [`CM_${id}`, printCm(app(id))]])),
+    CM_MIN: Math.min(...THINGS.map(id => printCm(app(id)))), CM_MAX: Math.max(...THINGS.map(id => printCm(app(id)))),
+    // The lit square on the 2 KB screen opens this game.
+    LIT_ID: 'orbit', LIT_NAME: app('orbit').title,
     GET: get,
     GET_STEPS: reader ? 'Once it’s on your iPhone, open it, tap Scan and point it at the big code.' : 'It’s coming to the App Store soon, and this page will have the link.',
     // One filter button per category that has apps, in the categories' order.

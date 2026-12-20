@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Chopstick Practice</title><meta name=icon content=🫛><meta name=theme-color content=#7a2e1d><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100dvh;overflow:hidden;background:#e9d9bf;color:#3a1c12;font:700 18px system-ui;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}#h{position:fixed;top:56px;left:0;right:0;text-align:center;pointer-events:none}#h b{font-size:30px}#m{position:fixed;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom));text-align:center;padding:0 20px;pointer-events:none}</style><canvas id=c></canvas><div id=h><b id=sc>0</b><div id=tl></div></div><div id=m></div><script>
+let x=c.getContext('2d'),W,H,D=devicePixelRatio,B=[],run=0,n=0,T=0,best=0,g=null,px=0,py=0,vx=0,vy=0,lt,A,msg='Drag a bean into the bowl. Move too fast and it slips!'
+try{best=+localStorage.chopBest||0}catch(e){}
+let rs=()=>{W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)};onresize=rs;rs()
+let bw=()=>({x:W/2,y:H*.3,r:Math.min(W*.3,120)})
+let add=()=>{for(;B.length<14;)B.push({x:30+Math.random()*(W-60),y:H*.55+Math.random()*H*.27,a:Math.random()*3,k:Math.random()<.5})}
+let beep=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),v=A.createGain();o.frequency.value=f;v.gain.setValueAtTime(.15,A.currentTime);v.gain.exponentialRampToValueAtTime(.001,A.currentTime+.15);o.connect(v).connect(A.destination);o.start();o.stop(A.currentTime+.15)}catch(e){}}
+let buzz=t=>self.mini&&mini('buzz',t).catch(()=>{})
+onpointerdown=e=>{if(!run){if(T<0&&performance.now()<lt+0)return;run=1;n=0;T=45;B=[];add();msg=''}px=e.clientX;py=e.clientY;vx=vy=0;g=B.find(b=>Math.hypot(b.x-px,b.y-py)<34)||null;if(g)buzz('light')}
+onpointermove=e=>{let dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;vx=vx*.6+dx*.4;vy=vy*.6+dy*.4;if(g){g.x+=dx;g.y+=dy;if(Math.hypot(vx,vy)>26+n*.3){g=null;msg='Slipped! Slow down.';beep(160);buzz('error')}}}
+onpointerup=()=>{if(g){let o=bw();if(Math.hypot(g.x-o.x,g.y-o.y)<o.r*.8){B.splice(B.indexOf(g),1);n++;beep(500+n*10);buzz('success');msg='';add()}}g=null}
+let fr=t=>{let dt=Math.min(.05,(t-(lt||t))/1e3);lt=t;if(run){T-=dt;if(T<=0){run=0;g=null;if(n>best){best=n;try{localStorage.chopBest=n}catch(e){}}msg=n+' beans! Tap to try again'}}
+x.fillStyle='#e9d9bf';x.fillRect(0,0,W,H);let o=bw();x.fillStyle='#7a2e1d';x.beginPath();x.ellipse(o.x,o.y,o.r,o.r*.55,0,0,7);x.fill();x.fillStyle='#3a1c12';x.beginPath();x.ellipse(o.x,o.y,o.r*.82,o.r*.42,0,0,7);x.fill()
+x.fillStyle='#c9a46b';for(let i=0;i<Math.min(n,30);i++){x.beginPath();x.ellipse(o.x+Math.cos(i*2.4)*o.r*.6*Math.sqrt(i/30),o.y+Math.sin(i*2.4)*o.r*.3*Math.sqrt(i/30),9,6,i,0,7);x.fill()}
+if(!run&&!B.length)add();for(let b of B){x.fillStyle=b.k?'#5d8a3a':'#c9a46b';x.beginPath();x.ellipse(b.x,b.y,12,8,b.a,0,7);x.fill()}
+if(g){x.strokeStyle='#8b5a2b';x.lineWidth=7;x.lineCap='round';for(let s of[-1,1]){x.beginPath();x.moveTo(g.x+s*7,g.y);x.lineTo(g.x+s*30+60,g.y-170);x.stroke()}}
+sc.textContent=n;tl.textContent=(run?Math.ceil(T)+'s · ':'')+'Best '+best;m.textContent=msg;requestAnimationFrame(fr)}
+requestAnimationFrame(fr)</script>

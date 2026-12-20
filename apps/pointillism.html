@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pointillism</title><meta name=icon content=🟠><meta name=theme-color content=#f6f1e7><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;background:#f6f1e7;color:#332;font:600 15px system-ui;user-select:none;-webkit-user-select:none}h1{margin:60px 0 4px;font-size:20px}p{margin:0 0 10px;font-size:14px;opacity:.8}canvas{width:min(92vw,56vh);aspect-ratio:3/4;background:#fff;touch-action:none;box-shadow:0 4px 20px #0003}#b{margin-top:auto;width:100%;box-sizing:border-box;display:flex;gap:8px;padding:10px 10px max(14px,env(safe-area-inset-bottom))}button{flex:1;min-height:50px;font:inherit;color:#332;background:#0001;border:0;border-radius:12px}</style><h1 id=h>Pointillism</h1><p id=m>Tap and drag to paint in dots.</p><canvas id=c width=300 height=400></canvas><div id=b><button id=s>Next picture</button><button id=z>Dots: M</button><button id=r>Start over</button></div><script>
+let x=c.getContext('2d'),o=document.createElement('canvas'),y=o.getContext('2d'),T=['Sunset Lake','Poppy Field','Night Harbor'],si=0,Z=[['S',2.5],['M',4],['L',7]],zi=1,G,dn=0,b=0
+o.width=300;o.height=400
+let gr=(a,s)=>{let g=y.createLinearGradient(0,0,0,400);s.forEach((v,i)=>g.addColorStop(i/(s.length-1),v));y.fillStyle=g;y.fillRect(0,0,300,a)},ci=(X,Y,r,f)=>{y.fillStyle=f;y.beginPath();y.arc(X,Y,r,0,7);y.fill()},hl=(Y,A,f)=>{y.fillStyle=f;y.beginPath();y.moveTo(0,400);for(let i=0;i<=300;i+=10)y.lineTo(i,Y+A*Math.sin(i/45+Y));y.lineTo(300,400);y.fill()}
+let scene=()=>{y.clearRect(0,0,300,400)
+if(si==0){gr(400,['#2b2d6e','#d9577a','#ffb347','#ffe08a']);ci(150,215,42,'#fff3b0');hl(240,0,'#3b6e8f');y.fillStyle='#ffe9a0';for(let i=0;i<7;i++)y.fillRect(120+i%2*10,250+i*16,60-i*8,4);hl(330,14,'#2e4d2b')}
+if(si==1){gr(400,['#7fc8f8','#cfeaff']);hl(180,12,'#6fa86a');hl(230,8,'#4f8f3a');for(let i=0;i<90;i++){let X=(i*67)%300,Y=240+(i*37)%160;ci(X,Y,4+Y/40,'#e3262f');ci(X,Y,2,'#222')}ci(240,70,26,'#fff7c0')}
+if(si==2){gr(400,['#0b1033','#24346b']);for(let i=0;i<30;i++)ci(i*97%300,i*53%200,1.4,'#fff');ci(70,70,22,'#f4f1c9');hl(260,0,'#142a52');y.fillStyle='#0a0f22';for(let i=0;i<8;i++)y.fillRect(i*38+4,190-i%3*25,30,70+i%3*25);y.fillStyle='#ffd166';for(let i=0;i<40;i++)y.fillRect(i*37%300,200+i*13%50,4,5)}
+G=y.getImageData(0,0,300,400).data}
+let cov=new Set,P=e=>{let r=c.getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*400/r.height]}
+let dot=(X,Y)=>{let s=Z[zi][1];for(let n=0;n<6;n++){let a=Math.random()*7,d=Math.random()*s*5,px=X+Math.cos(a)*d,py=Y+Math.sin(a)*d
+if(px<0||py<0||px>=300||py>=400)continue;let q=((py|0)*300+(px|0))*4,j=()=>(Math.random()-.5)*50
+x.fillStyle=`rgb(${G[q]+j()},${G[q+1]+j()},${G[q+2]+j()})`;x.beginPath();x.arc(px,py,s*(.7+Math.random()*.5),0,7);x.fill();cov.add((px/15|0)+','+(py/15|0))}
+let pc=Math.min(100,cov.size/5.4|0);m.textContent=pc>=100?'Finished! Tap Next picture for another.':pc+'% painted';if(pc>=100&&!b){b=1;try{localStorage.pts=+(localStorage.pts||0)+1}catch(e){}}}
+c.onpointerdown=e=>{dn=1;dot(...P(e))};c.onpointermove=e=>dn&&dot(...P(e));onpointerup=()=>dn=0
+let go=()=>{scene();x.fillStyle='#fff';x.fillRect(0,0,300,400);x.globalAlpha=.15;x.drawImage(o,0,0);x.globalAlpha=1;cov.clear();b=0;h.textContent=T[si];let n=0;try{n=+localStorage.pts||0}catch(e){}m.textContent='Tap and drag to paint in dots.'+(n?' Finished: '+n:'')}
+s.onclick=()=>{si=(si+1)%3;go()};r.onclick=go
+z.onclick=()=>{zi=(zi+1)%3;z.textContent='Dots: '+Z[zi][0]}
+go()
+</script>

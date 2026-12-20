@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Snowball Fight</title><meta name=icon content=☃️><meta name=theme-color content=#9bc4e2><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#9bc4e2;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,on=0,up=0,tx=0,ty=0,s=0,b=0,hp,bt,In,Ou,l=0,fl=0,w=0,A,cd=0,tm
+try{b=+localStorage.sbf||0}catch(e){}
+let R=Math.random,S=(f,d,v=.2)=>{if(!A)return;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f/3,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,X,Y,z,f='#123')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,X,Y)}
+bt=[0,1,2].map(i=>({i,p:1,u:1,t:9,th:1}));let N=()=>{s=0;hp=3;tm=0;In=[];Ou=[];bt=[0,1,2].map(i=>({i,p:0,u:0,t:1+R()*2,th:0}));on=1}
+let bx=o=>W*(.2+.3*o.i),by=()=>H*.36
+onpointerdown=e=>{A=A||new AudioContext;A.resume();if(!on){if(performance.now()>w)N();return}up=1;tx=e.clientX;ty=e.clientY}
+onpointermove=e=>{tx=e.clientX;ty=e.clientY}
+onpointerup=onpointercancel=()=>{if(on&&up&&cd<=0){Ou.push({x:tx,y:ty,t:0});cd=.35;S(300,.15,.1)}up=0}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#9bc4e2';x.fillRect(0,0,W,H);x.fillStyle='#f4f8fc';x.fillRect(0,H*.4,W,H)
+let Y=by(),hd=Math.min(1.1,.95-tm*.004)
+if(on){tm+=e;cd-=e
+bt.forEach(o=>{o.t-=e;o.p+=((o.u?1:0)-o.p)*Math.min(1,e*12)
+if(o.t<0){if(!o.u){o.u=1;o.th=0;o.t=Math.max(.45,hd)}else if(!o.th){o.th=1;o.t=.5;In.push({x:bx(o),t:0,d:Math.max(.55,1-tm*.005)})}else{o.u=0;o.t=.8+R()*2.2}}})
+In=In.filter(o=>{o.t+=e/o.d;if(o.t>=1){if(up){hp--;fl=.4;S(120,.4,.3);if(hp<1){on=0;b=Math.max(b,s);w=n+800;try{localStorage.sbf=b}catch(e){}}}else S(200,.1,.08);return 0}return 1})
+Ou=Ou.filter(o=>{o.t+=e/.35;if(o.t>=1){bt.forEach(q=>{if(q.p>.5&&Math.abs(o.x-bx(q))<48&&o.y>Y-110&&o.y<Y+10){s++;q.u=0;q.th=1;q.t=1.5+R();S(700,.2)}});return 0}return 1})}
+bt&&bt.forEach(o=>{let X=bx(o),q=Y-o.p*70;D(X,q+20,26,'#fff');D(X,q-14,19,'#fff');D(X-6,q-17,3,'#123');D(X+6,q-17,3,'#123');x.fillStyle='#e63';x.fillRect(X-24,q-4,48,7);if(o.u&&!o.th&&o.p>.8)D(X+30,q-24,9,'#dfe');x.fillStyle='#cfe0ee';x.fillRect(X-50,Y,100,40);x.fillStyle='#e4eef6';x.fillRect(X-50,Y,100,8)})
+In&&In.forEach(o=>{let t=o.t,X=o.x+(W/2-o.x)*t,q=Y-40+(H*.8-Y)*t-Math.sin(t*3.14)*120;D(X,q,8+t*40,'#fff');x.strokeStyle='#8ab';x.lineWidth=2;x.stroke()})
+Ou&&Ou.forEach(o=>{let t=o.t,X=W/2+(o.x-W/2)*t,q=H*.8+(o.y-H*.8)*t-Math.sin(t*3.14)*140;D(X,q,22-t*14,'#fff');x.strokeStyle='#8ab';x.lineWidth=2;x.stroke()})
+let py=H-(up?250:150);D(W/2,py,40,'#f5c7a0');D(W/2,py-26,40,'#2a6df4');x.fillStyle='#d9e6f0';x.fillRect(0,H-200,W,200);x.fillStyle='#eef4f9';x.fillRect(0,H-200,W,14)
+if(up){x.strokeStyle='#e33';x.lineWidth=3;x.beginPath();x.arc(tx,ty,22,0,P);x.moveTo(tx-30,ty);x.lineTo(tx+30,ty);x.moveTo(tx,ty-30);x.lineTo(tx,ty+30);x.stroke()}
+if(fl>0){fl-=e;x.fillStyle=`rgba(255,40,40,${fl})`;x.fillRect(0,0,W,H)}
+if(on){T(s,W/2,90,40);T('❤️'.repeat(hp),W/2,H-90,30);T(up?'Let go to throw':'Hold to pop up and aim',W/2,H-40,17,'#456')}
+else{T('SNOWBALL FIGHT',W/2,H*.55,32);T(hp==0?`Score ${s}   Best ${b}`:'Hold to stand and aim, let go to throw.',W/2,H*.55+36,hp==0?22:15);T(hp==0?'':'Let go of the screen to duck.',W/2,H*.55+60,15);T(b?`Best ${b}. Tap to play`:'Tap to play',W/2,H*.55+100,20,'#2a6df4')}
+requestAnimationFrame(F)}
+F(0)</script>
