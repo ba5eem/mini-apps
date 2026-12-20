@@ -5,5 +5,5 @@ t.textContent=['Breathe in','Hold','Breathe out','Hold'][q]
 if(q%2==0)o.style.transform=q?'scale(.45)':'scale(1)'
 n.textContent=N?N+(N>1?' breaths':' breath'):'Tap to stop'}
 let stop=()=>{clearInterval(h);h=0;o.style.transform='scale(.45)';t.textContent='Tap to start';n.textContent=N?N+(N>1?' breaths done':' breath done'):'Four seconds each: in, hold, out, hold'}
-onclick=()=>{if(h)return stop();i=N=0;next();h=setInterval(next,4e3)}
+onpointerdown=()=>{if(h)return stop();i=N=0;next();h=setInterval(next,4e3)}
 stop()</script>

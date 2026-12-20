@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pizza Rush</title><meta name=icon content=🍕><meta name=theme-color content=#b32d1c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#b32d1c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,on=0,s=0,b=0,l=0,w=0,played=0
+c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px';x.scale(k,k);x.textAlign='center'
+try{b=+localStorage.b||0}catch(e){}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let over=()=>{on=0;played=1;w=performance.now()+500;b=Math.max(b,s);try{localStorage.b=b}catch(e){}}
+let R=(f,X,Y,a,h)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let p,I,d,m,E='🍅🧀🍄🫒🌽🧦'.match(/./gu)
+let start=()=>{s=0;on=1;p=W/2;I=[];d=0;m=3}
+let tap=(X,Y)=>{p=X}
+let step=t=>{d-=t;if(d<0){d=Math.max(.38,1-s*.02);let n=Math.random()<.25?5:Math.random()*5|0;I.push({n,x:30+Math.random()*(W-60),y:200})}
+x.font='34px system-ui'
+for(let o of I){o.y+=(190+s*5)*t;x.fillText(E[o.n],o.x,o.y)
+if(!o.k&&Math.abs(o.x-p)<46&&o.y>H-125&&o.y<H-85){o.k=o.y=H*2;if(o.n==5)return over();s++}
+if(!o.k&&o.y>H-40){o.k=1;if(o.n<5&&!--m)return over()}}
+I=I.filter(o=>!o.k)
+x.font='76px system-ui';x.fillText('🍕',p,H-70)
+T('♥'.repeat(m),180,20)}
+onpointerdown=e=>{on?tap(e.clientX,e.clientY):performance.now()>w&&start()}
+onpointermove=e=>{p=Math.max(36,Math.min(W-36,e.clientX))}
+let F=n=>{let t=Math.min(.03,(n-l)/1e3);l=n;x.clearRect(0,0,W,H)
+if(on){step(t);T(s,150,40)}else{T('Your Restaurant',H/2-110,20);T('Pizza Rush',H/2-40,44);T(played?'Score '+s+'  Best '+b:'Catch toppings. Not socks.',H/2,18);T('Tap to play',H/2+40,18)}
+requestAnimationFrame(F)}
+F(0)</script>

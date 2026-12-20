@@ -12,5 +12,8 @@
   { "file": "timer.html", "kind": "utility", "about": "A countdown with quick presets. Beeps and flashes when time’s up." },
   { "file": "dice.html", "kind": "utility", "about": "Roll one die, two dice or up to a D100, or flip a coin." },
   { "file": "convert.html", "kind": "utility", "about": "Miles, pounds, Fahrenheit, feet and more. Works both ways." },
-  { "file": "breathe.html", "kind": "utility", "about": "A slow circle to breathe along with, four seconds at a time." }
+  { "file": "breathe.html", "kind": "utility", "about": "A slow circle to breathe along with, four seconds at a time." },
+  { "file": "pizza.html", "kind": "sample", "about": "For a restaurant: catch the toppings while the real pizza bakes." },
+  { "file": "coffee.html", "kind": "sample", "about": "For a café: find the pairs before your order is called." },
+  { "file": "hotel.html", "kind": "sample", "about": "For a hotel: Wi-Fi, opening hours and a checkout list, even before guests are online." }
 ]

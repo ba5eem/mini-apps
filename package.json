@@ -1,5 +1,6 @@
 {
   "private": true,
+  "readerLink": "",
   "scripts": {
     "build": "node tools/build-site.js",
     "qr": "node tools/make-qr.js",
