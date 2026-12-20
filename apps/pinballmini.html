@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pinball Mini</title><meta name=icon content=🕹️><meta name=theme-color content=#2a0b3d><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2a0b3d;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,Z=[],U,F2,ball,s=0,b=0,n=0,on=0,l=0,A,hl=0,hr=0,fl=[0,0],K,fp=[]
+try{b=+localStorage.pb||0}catch(e){}
+let snd=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.08,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.12);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.12)}catch(e){}}
+let buzz=v=>{if(self.mini)mini('buzz',v).catch(()=>{})}
+let lay=()=>{let m=W/2,y=H-120,t=140,r=W-12;U=[[m-72,y],[m+72,y]];Z=[[12,t+50,12,y-110],[12,y-110,m-72,y],[r,t+50,r,y-110],[r,y-110,m+72,y],[12,t+50,62,t],[62,t,r-50,t],[r-50,t,r,t+50],[60,y-180,60,y-120],[60,y-120,m-80,y-50],[r-48,y-180,r-48,y-120],[r-48,y-120,m+80,y-50]]
+K=[[m,t+130,24],[m-80,t+220,22],[m+80,t+220,22],[m,t+310,16],[50,t+90,12],[r-38,t+90,12]].map(a=>[...a,0])}
+let srv=()=>{ball={x:W-40,y:170,u:-120-Math.random()*160,v:0}}
+let N=()=>{s=0;n=3;on=1;srv()}
+let fx=(i,a)=>{let[p,q]=U[i],d=i?-1:1;return[p,q,p+d*62*Math.cos(a),q+62*Math.sin(a)]}
+let hit=(a,c,d,f,r,vx,vy,e)=>{let X=d-a,Y=f-c,L=X*X+Y*Y,t=Math.max(0,Math.min(1,((ball.x-a)*X+(ball.y-c)*Y)/L)),p=a+t*X,q=c+t*Y,u=ball.x-p,v=ball.y-q,D=Math.hypot(u,v);if(D<r&&D>0){u/=D;v/=D;ball.x=p+u*r;ball.y=q+v*r;let w=vx?vx(t):[0,0],ru=ball.u-w[0],rv=ball.v-w[1],m=ru*u+rv*v;if(m<0){ru-=(1+e)*m*u;rv-=(1+e)*m*v;ball.u=ru+w[0];ball.v=rv+w[1]}}}
+let Q={},P=e=>{if(e.clientY<120)return;Q[e.pointerId]=e.clientX<W/2?(hl=1,1):(hr=1,2)}
+onpointerdown=e=>{if(!on){N();return}P(e);snd(160)}
+onpointerup=onpointercancel=e=>{let k=Q[e.pointerId];k==1?hl=0:k==2&&(hr=0);delete Q[e.pointerId]}
+let T=(m,X,Y,z,a)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.textAlign=a||'center';x.fillText(m,X,Y)}
+let ln=(a,c,d,f,w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(a,c);x.lineTo(d,f);x.stroke()}
+let F=t=>{let e=Math.min(.03,(t-l)/1e3);l=t
+if(W!=innerWidth||H!=innerHeight){W=innerWidth;H=innerHeight;c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`;lay()}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#2a0b3d';x.fillRect(0,0,W,H)
+let S=8,d=e/S;for(let j=0;j<S;j++){let o=fl.slice();fl=fl.map((a,i)=>Math.max(-.5,Math.min(.5,a+([hl,hr][i]?-d*22:d*14))))
+if(on&&ball){ball.v+=1100*d;ball.x+=ball.u*d;ball.y+=ball.v*d
+Z.forEach(z=>hit(...z,12,0,0,.5))
+fl.forEach((a,i)=>{let g=fx(i,a),h=fx(i,o[i]);hit(...g,15,q=>[(g[0]+(g[2]-g[0])*q-h[0]-(h[2]-h[0])*q)/d,(g[1]+(g[3]-g[1])*q-h[1]-(h[3]-h[1])*q)/d],0,.3)})
+K.forEach(q=>{let u=ball.x-q[0],v=ball.y-q[1],D=Math.hypot(u,v);if(D<q[2]+9){u/=D;v/=D;ball.x=q[0]+u*(q[2]+9);ball.y=q[1]+v*(q[2]+9);let sp=Math.max(650,Math.hypot(ball.u,ball.v));ball.u=u*sp;ball.v=v*sp;if(q[3]<=0){s+=q[2]>20?100:50;snd(q[2]*30);buzz('light')}q[3]=.15}})
+let V=Math.hypot(ball.u,ball.v);if(V>1800){ball.u*=1800/V;ball.v*=1800/V}
+if(ball.y>H+20){n--;snd(80);buzz('error');if(s>b){b=s;try{localStorage.pb=b}catch(e){}}n?srv():on=0}}}
+Z.forEach(z=>ln(...z,6,'#c084fc'));K.forEach(q=>{q[3]-=e;x.fillStyle=q[3]>0?'#fff':q[2]>20?'#f472b6':'#22d3ee';x.beginPath();x.arc(q[0],q[1],q[2],0,7);x.fill()})
+fl.forEach((a,i)=>ln(...fx(i,a),12,'#facc15'))
+if(on&&ball){x.fillStyle='#e5e7eb';x.beginPath();x.arc(ball.x,ball.y,9,0,7);x.fill()}
+T(s,W/2,H-40,28);T('Best '+b,W-20,H-40,16,'right');T('●'.repeat(on?n:0),20,H-40,16,'left')
+if(!on){x.fillStyle='#000a';x.fillRect(0,H*.3,W,170);T('PINBALL',W/2,H*.3+60,44);T(b?'Best '+b:'Tap left or right to flip.',W/2,H*.3+100,18);T('Tap to play',W/2,H*.3+138,20)}
+requestAnimationFrame(F)}
+requestAnimationFrame(F)</script>

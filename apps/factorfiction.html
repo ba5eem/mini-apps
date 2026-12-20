@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fact or Fiction</title><meta name=icon content=🧐><meta name=theme-color content=#3b3561><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#3b3561;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:64px}h1{margin:0 0 16px;font-size:25px;line-height:1.25;min-height:6em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}#e{min-height:3em}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.m{background:#fff;color:#3b3561;grid-column:span 2}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><p id=e></p><div id=g></div><script>
+// ===== CONTENT: 1=fact 0=fiction|statement|why =====
+let N=10,DATA=`1|Honey found in ancient tombs can still be edible.|Its low water and high acidity stop microbes.
+0|Goldfish only have a three-second memory.|They can remember things for months.
+1|Octopuses have three hearts.|Two pump blood to the gills, one to the body.
+0|The Great Wall of China is visible from the Moon with the naked eye.|It is far too narrow to see from that distance.
+1|Bananas are berries but strawberries are not.|Botanically, a berry grows from one ovary.
+0|Bulls are enraged by the color red.|They are red-green color-blind; movement provokes them.
+1|A day on Venus is longer than its year.|It spins very slowly: 243 Earth days per turn.
+0|Humans use only 10% of their brains.|Scans show activity across the whole brain.
+1|Sharks existed before trees.|Sharks are about 450 million years old, trees about 385.
+0|Lightning never strikes the same place twice.|Tall buildings are hit many times a year.
+1|Wombat droppings are cube-shaped.|Their intestines shape them into cubes.
+0|Bats are blind.|All bats can see, and many see well.
+1|Hot water can freeze faster than cold water.|Called the Mpemba effect; it happens in some conditions.
+1|There are more trees on Earth than stars in the Milky Way.|About 3 trillion trees versus 100 to 400 billion stars.
+0|Camels store water in their humps.|The humps store fat.
+0|Mount Everest is the tallest mountain measured from base to peak.|Mauna Kea is taller from its seafloor base.`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(x){}}
+let Q=DATA.split('\n').map(q=>q.split('|')),b=+save('b')||0,i,s,L
+let next=()=>{e.textContent='';if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [r,q,w]=L[i++],done;t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=q
+g.replaceChildren(...['Fact','Fiction'].map((v,k)=>btn(v,x=>{if(done)return;done=1;let ok=(1-k)==r;if(ok)s++;else x.target.className='z'
+g.children[1-r].className='y';e.textContent=(r==1?'Fact: ':'Fiction: ')+w
+g.append(btn('Next',next,'m'))})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

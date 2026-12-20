@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Circle of Fifths</title><meta name=icon content=🔆><meta name=theme-color content=#14324a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:120px 14px max(20px,env(safe-area-inset-bottom));background:#14324a;color:#fff;font:600 16px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{position:absolute;top:62px;left:0;right:0;margin:0;font-size:24px}canvas{width:min(92vw,46dvh);display:block;margin:0 auto}h2{margin:8px 0 0;font-size:26px}p{margin:2px 0 8px;opacity:.75;font-size:15px}#d{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:440px;margin:0 auto}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:56px;padding:2px;font-size:15px}button small{display:block;opacity:.6;font-size:11px}button:active{background:#ffd166;color:#14324a}</style><h1>Circle of Fifths</h1><canvas id=c width=720 height=720></canvas><h2 id=k></h2><p id=s></p><div id=d></div><p>Tap a key, then tap chords to hear them.</p><script>
+let L=(k,v)=>{try{if(v!=null)localStorage.cf5=v;return localStorage.cf5}catch(e){}}
+let SH='C C# D D# E F F# G G# A A# B'.split(' '),FL='C Db D Eb E F Gb G Ab A Bb B'.split(' '),MJ='C G D A E B F# Db Ab Eb Bb F'.split(' '),MN='A E B F# C# G# Eb Bb F C G D'.split(' ')
+let q=(L()||'0').split(','),K=+q[0],mi=+q[1]||0,x=c.getContext('2d'),A
+let nm=(r,i)=>(i>5?FL:SH)[r%12]
+let dr=()=>{L(K+','+mi);x.clearRect(0,0,720,720);x.textAlign='center';x.textBaseline='middle'
+for(let i=0;i<12;i++){let a=(i-.5)/6*Math.PI-Math.PI/2,b=a+Math.PI/6,n=(i-K+12)%12,h=n<2||n==11
+for(let m=0;m<2;m++){let r1=m?150:240,r2=m?240:355,on=i==K&&m==mi;x.fillStyle=on?'#ffd166':h?'#2f6f99':'#1e4a6a';x.beginPath();x.arc(360,360,r2,a,b);x.arc(360,360,r1,b,a,1);x.fill();x.strokeStyle='#14324a';x.lineWidth=6;x.stroke()
+x.fillStyle=on?'#14324a':'#fff';x.font=(m?'600 30px':'700 42px')+' system-ui';let R=(r1+r2)/2,z=a+Math.PI/12;x.fillText(m?MN[i]+'m':i==6?'F#/Gb':MJ[i],360+R*Math.cos(z),360+R*Math.sin(z))}}
+x.fillStyle='#fff';x.font='700 34px system-ui';let ns=K<6?K:12-K,sg=K==6?'6♯ or 6♭':K<6?K+'♯':ns+'♭'
+x.fillText(K?sg:'no ♯ or ♭',360,360)
+k.textContent=(mi?MN[K]+' minor':(K==6?'F♯/G♭':MJ[K])+' major')
+s.textContent=!K?'No sharps or flats':K<6||K==6?'Sharps: '+'F C G D A E B'.split(' ').slice(0,K).join(' ')+(K==6?' (or 6 flats)':''):'Flats: '+'B E A D G C F'.split(' ').slice(0,ns).join(' ')
+let rt=K*7%12,dg=[0,2,4,5,7,9,11],Q=['','m','m','','','m','°'],R=mi?['i','ii°','III','iv','v','VI','VII']:['I','ii','iii','IV','V','vi','vii°']
+d.replaceChildren(...dg.map((_,j)=>{let o=mi?(j+5)%7:j,b=document.createElement('button'),r=rt+dg[o];b.innerHTML=nm(r,K)+Q[o]+'<small>'+R[j]+'</small>';b.onclick=()=>pl(r,Q[o]);return b}))}
+let pl=(r,qu)=>{A=A||new AudioContext;A.resume();let t=A.currentTime,iv=qu=='m'?[0,3,7,12]:qu?[0,3,6,12]:[0,4,7,12];iv.map((v,j)=>{let o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=220*2**(((r+3)%12+v)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02+j*.03);g.gain.exponentialRampToValueAtTime(1e-4,t+1.8);o.connect(g).connect(A.destination);o.start(t);o.stop(t+2)})}
+c.onclick=e=>{let b=c.getBoundingClientRect(),X=(e.clientX-b.left)/b.width*720-360,Y=(e.clientY-b.top)/b.height*720-360,D=Math.hypot(X,Y);if(D<150||D>355)return;K=Math.round((Math.atan2(Y,X)+Math.PI/2)/(Math.PI/6)+12)%12;mi=+(D<240);dr();pl(K*7%12+(mi?9:0),mi?'m':'')}
+dr()
+</script>

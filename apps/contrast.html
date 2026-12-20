@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Contrast Checker</title><meta name=icon content=🌗><meta name=theme-color content=#222><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 20px max(24px,env(safe-area-inset-bottom));background:#222;color:#eee;font:600 17px/1.35 system-ui;touch-action:manipulation}#p{border-radius:18px;padding:18px;height:150px;margin-bottom:14px;box-shadow:0 0 0 1px #fff3}#p b{font-size:28px;display:block}#p small{font-size:14px;font-weight:400}#n{font:800 56px system-ui;text-align:center;margin:4px 0}#k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}#k div{border-radius:10px;padding:8px 4px;text-align:center;font-size:14px;background:#333}.y{color:#7e7}.z{color:#f77}label{display:flex;align-items:center;justify-content:space-between;background:#333;border-radius:14px;padding:0 0 0 14px;margin-bottom:8px;min-height:56px}input{width:80px;height:56px;border:0;padding:0;background:none}#r{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{font:inherit;color:#fff;background:#555;border:0;border-radius:14px;min-height:56px}</style><div id=p><b>Sample heading</b>Body text reads like this.<br><small>Small print and captions look like this one.</small></div><div id=n></div><div id=k></div><label>Text <span id=a></span><input type=color id=F></label><label>Background <span id=c></span><input type=color id=B></label><div id=r><button id=s>⇅ Swap</button><button id=x>Fix text</button></div><script>
+let h2=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),L=h=>{let[r,g,b]=h2(h).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b}
+let R=(a,b)=>{let x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+let hx=c=>'#'+c.map(v=>(Math.round(v)|256).toString(16).slice(1)).join('')
+try{[F.value,B.value]=JSON.parse(localStorage.c)}catch(e){F.value='#777777';B.value='#ffffff'}
+let u=()=>{let r=R(F.value,B.value);p.style.color=F.value;p.style.background=B.value;n.textContent=(Math.floor(r*100)/100).toFixed(2)+' : 1';a.textContent=F.value;c.textContent=B.value
+k.innerHTML=[['AA text',4.5],['AA large',3],['AAA text',7]].map(([t,m])=>`<div class=${r>=m?'y':'z'}>${r>=m?'✓ Pass':'✗ Fail'}<br>${t}</div>`).join('')
+try{localStorage.c=JSON.stringify([F.value,B.value])}catch(e){}}
+F.oninput=B.oninput=u
+s.onclick=()=>{[F.value,B.value]=[B.value,F.value];u()}
+x.onclick=()=>{let c=h2(F.value),t=L(B.value)>.18?0:255,v=F.value
+for(let i=0;i<=100&&R(v,B.value)<4.5;i++)v=hx(c.map(q=>q+(t-q)*i/100));F.value=v;u()}
+u()</script>

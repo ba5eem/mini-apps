@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Guitar Chords</title><meta name=icon content=🤘><meta name=theme-color content=#3a2418><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 16px max(20px,env(safe-area-inset-bottom));background:#3a2418;color:#fff;font:600 17px/1.3 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:40px}p{margin:2px 0 0;opacity:.7;font-size:15px;height:20px}canvas{display:block;margin:6px auto;width:300px;height:300px}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px}.g{display:grid;gap:6px;margin-bottom:8px}#R{grid-template-columns:repeat(7,1fr)}#T{grid-template-columns:repeat(3,1fr)}.on{background:#f5b041;color:#3a2418}#s{width:100%;min-height:60px;background:#f5b041;color:#3a2418;font-size:20px}</style><h1 id=h></h1><p id=f></p><canvas id=c width=600 height=600></canvas><div class=g id=R></div><div class=g id=T></div><button id=s>Strum ♪</button><script>
+let D={C:['x32010','x35543','x32310'],D:['xx0232','xx0231','xx0212'],E:['022100','022000','020100'],F:['133211','133111','131211'],G:['320003','355333','320001'],A:['x02220','x02210','x02020'],B:['x24442','x24432','x21202']},
+TN=['major','minor','7th'],SF=['','m','7'],r='C',t=0,x=c.getContext('2d'),A,O=[40,45,50,55,59,64],P=[]
+try{[r,t]=JSON.parse(localStorage.gc)}catch(e){}
+let B=(p,l,f)=>{let b=document.createElement('button');b.textContent=l;b.onclick=f;p.append(b);return b}
+for(let k in D)B(R,k,()=>{r=k;u()})
+TN.forEach((n,i)=>B(T,n,()=>{t=i;u()}))
+let u=()=>{try{localStorage.gc=JSON.stringify([r,t])}catch(e){}
+let s=D[r][t],F=[...s].map(v=>v=='x'?-1:+v),fr=F.filter(v=>v>0),lo=Math.min(...fr),st=Math.max(...fr)>4?lo:1
+P=F;h.textContent=r+SF[t];f.textContent=r+' '+TN[t]+' · '+s.toUpperCase()
+for(let b of R.children)b.className=b.textContent==r?'on':'';[...T.children].map((b,i)=>b.className=i==t?'on':'')
+x.clearRect(0,0,600,600);x.strokeStyle=x.fillStyle='#fff';x.lineWidth=4;x.font='600 34px system-ui';x.textAlign='center';x.textBaseline='middle'
+let X=i=>100+i*80,Y=j=>95+j*88
+for(let i=0;i<6;i++){x.beginPath();x.moveTo(X(i),Y(0));x.lineTo(X(i),Y(5));x.stroke()}
+for(let j=0;j<6;j++){x.lineWidth=j||st>1?4:14;x.beginPath();x.moveTo(X(0),Y(j));x.lineTo(X(5),Y(j));x.stroke()}
+if(st>1)x.fillText(st+'fr',45,Y(.5))
+let bar=F.find(v=>v>=0)==lo&&F[5]==lo
+if(bar){let a=F.indexOf(lo),b=F.lastIndexOf(lo),y=Y(lo-st+.5);x.fillStyle='#f5b041';x.fillRect(X(a)-26,y-26,X(b)-X(a)+52,52);x.beginPath()}
+F.forEach((v,i)=>{x.fillStyle='#fff';if(v<1)x.fillText(v<0?'✕':'○',X(i),45);else{x.fillStyle='#f5b041';x.beginPath();x.arc(X(i),Y(v-st+.5),26,0,7);x.fill()}})
+x.fillStyle='#fffa';x.font='600 26px system-ui';'EADGBE'.split('').map((n,i)=>x.fillText(n,X(i),Y(5)+40))}
+s.onclick=()=>{A=A||new AudioContext;A.resume();let n=A.currentTime;P.forEach((v,i)=>{if(v<0)return;let o=A.createOscillator(),g=A.createGain(),q=A.createBiquadFilter(),w=n+i*.04
+o.type='sawtooth';o.frequency.value=440*2**((O[i]+v-69)/12);q.type='lowpass';q.frequency.setValueAtTime(3e3,w);q.frequency.exponentialRampToValueAtTime(300,w+1.5)
+g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(.12,w+.005);g.gain.exponentialRampToValueAtTime(.001,w+2.5)
+o.connect(q).connect(g).connect(A.destination);o.start(w);o.stop(w+2.6)});self.mini&&mini('buzz','light').catch(e=>0)}
+c.onclick=s.onclick;u()</script>

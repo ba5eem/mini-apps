@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Plinko</title><meta name=icon content=🪙><meta name=theme-color content=#204><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#204;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,P=Math.PI*2,M=[8,4,2,.4,.2,.4,2,4,8],Ro=8,W,H,g,T0,pg=[],B=[],co=100,hi=100,l=0,fl=[],msg='',
+D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()},
+Sv=()=>{try{localStorage.pk=JSON.stringify([co,hi])}catch(e){}};
+try{[co,hi]=JSON.parse(localStorage.pk)}catch(e){}
+onpointerdown=e=>{if(e.clientY<120)return;if(co<10){co=100;msg='Fresh 100 coins!';Sv();return}co-=10;Sv();msg='';
+let lo=W/2-g*1.2,hi2=W/2+g*1.2;B.push({x:Math.max(lo,Math.min(hi2,e.clientX))+(Math.random()-.5),y:T0-g*.8,vx:0,vy:0})}
+let F=t=>{let e=Math.min(.033,(t-l)/1e3);l=t;W=innerWidth;H=innerHeight;c.width=W*k;c.height=H*k;c.style.cssText=`width:${W}px;height:${H}px;display:block`;x.setTransform(k,0,0,k,0,0)
+g=Math.min(W/(M.length+.5),(H-330)/(Ro+1.5));T0=200;let r=g*.22,sy=T0+Ro*g,sw=g;pg=[]
+for(let i=0;i<Ro;i++)for(let j=0;j<i+3;j++)pg.push([W/2+(j-(i+2)/2)*g,T0+i*g])
+x.fillStyle='#204';x.fillRect(0,0,W,H);x.textAlign='center';pg.forEach(([a,b])=>D(a,b,g*.09,'#a8d'))
+let L=W/2-M.length*sw/2;M.forEach((m,i)=>{x.fillStyle=`hsl(${m>=2?40:m<1?330:200},80%,${40+m*3}%)`;x.beginPath();x.roundRect(L+i*sw+2,sy,sw-4,g*.9,6);x.fill();x.fillStyle='#fff';x.font=`bold ${g*.32}px system-ui`;x.fillText(m+'×',L+(i+.5)*sw,sy+g*.58)})
+for(let s=0;s<4;s++)B=B.filter(o=>{let h=e/4;o.vy+=g*22*h;o.x+=o.vx*h;o.y+=o.vy*h
+pg.forEach(([a,b])=>{let dx=o.x-a,dy=o.y-b,d=Math.hypot(dx,dy),m=r+g*.09;if(d<m){let nx=dx/d,ny=dy/d,v=o.vx*nx+o.vy*ny;o.x=a+nx*m;o.y=b+ny*m;if(v<0){o.vx-=1.5*v*nx;o.vy-=1.5*v*ny}o.vx+=(Math.random()-.5)*g*.3}})
+o.x<L+r&&(o.x=L+r,o.vx=Math.abs(o.vx));o.x>L+M.length*sw-r&&(o.x=L+M.length*sw-r,o.vx=-Math.abs(o.vx))
+if(o.y>sy+g*.3){let i=Math.max(0,Math.min(M.length-1,(o.x-L)/sw|0)),w=Math.round(10*M[i]);co+=w;hi=Math.max(hi,co);Sv();fl.push([L+(i+.5)*sw,sy,'+'+w,1]);return 0}return 1})
+B.forEach(o=>D(o.x,o.y,r,'#fd4'))
+fl=fl.filter(f=>{f[1]-=e*60;f[3]-=e;x.globalAlpha=Math.max(0,f[3]);x.fillStyle='#fff';x.font='bold 22px system-ui';x.fillText(f[2],f[0],f[1]);x.globalAlpha=1;return f[3]>0})
+x.fillStyle='#fff';x.font='bold 34px system-ui';x.fillText('🪙 '+co,W/2,80);x.font='600 15px system-ui';x.fillText('Best '+hi+' · each drop costs 10',W/2,106)
+x.fillText(msg||(co<10?'Out of coins. Tap for a fresh 100.':'Tap above the pegs to drop a coin'),W/2,T0-g*1.6);requestAnimationFrame(F)}
+F(0)</script>

@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Kakuro Mini</title><meta name=icon content=🟰><meta name=theme-color content=#f3ead8><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#f3ead8;color:#2b2118;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#0001;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 14px}.m{background:#2b2118;color:#f3ead8;width:100%;max-width:360px}#g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:340px;margin:0 auto 14px}#g *{aspect-ratio:1;display:grid;place-items:center;padding:0;border-radius:8px}#g i{background:#2b2118;color:#f3ead8;font:700 18px system-ui}#g .ok{background:#2e7d4f}#g .no{background:#b3362b}#g button{background:#fff;font-size:28px;color:#1d5fbf}#g .f{color:#2b2118;font-weight:900;background:#e6dcc6}#g .on{box-shadow:inset 0 0 0 4px #e98a15}#g .z{background:#fbd0cb}#k{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:360px;margin:0 auto 14px}#k button{padding:12px 0;font-size:24px}</style><h1 id=m>Kakuro Mini</h1><p id=t></p><div id=g></div><div id=k></div><button id=n class=m>New puzzle</button><script>
+let rnd=n=>Math.random()*n|0,R=[...Array(16).keys()],a,F,S,rs,cs,at,won,wins=0
+try{wins=+localStorage.kk||0}catch(e){}
+let row=(b,y)=>b.slice(y*4,y*4+4),col=(b,x)=>[0,1,2,3].map(y=>b[y*4+x]),sum=l=>l.reduce((s,v)=>s+v,0)
+let cnt=(b,i)=>{if(i>15)return 1;let y=i>>2,x=i&3,t=0,o=b[i]
+for(let v=o||1;v<=(o||9);v++){b[i]=0;let r=row(b,y),c=col(b,x);if(r.includes(v)||c.includes(v))continue
+b[i]=v;let p=sum(row(b,y)),q=sum(col(b,x));if(p>rs[y]||q>cs[x]||x==3&&p!=rs[y]||y==3&&q!=cs[x])continue
+t+=cnt(b,i+1);if(t>1)break}b[i]=o;return t}
+let deal=()=>{do{S=[];for(let i of R){let y=i>>2,x=i&3,c=[1,2,3,4,5,6,7,8,9].filter(v=>!row(S,y).includes(v)&&!col(S,x).includes(v));S[i]=c[rnd(c.length)]}}while(S.includes(undefined))
+rs=[0,1,2,3].map(y=>sum(row(S,y)));cs=[0,1,2,3].map(x=>sum(col(S,x)));F=R.map(_=>0)
+while(cnt([...F],0)>1){let e=R.filter(i=>!F[i]),i=e[rnd(e.length)];F[i]=S[i]}for(let i of R)if(F[i]){F[i]=0;if(cnt([...F],0)>1)F[i]=S[i]}a=[...F];at=a.indexOf(0);draw()}
+let ck=(l,s)=>l.includes(0)?'':new Set(l).size==4&&sum(l)==s?'ok':'no'
+let draw=()=>{g.innerHTML='';let n=0
+for(let y=-1;y<4;y++)for(let x=-1;x<4;x++){let e
+if(y<0||x<0){e=document.createElement('i');if(y<0&&x>=0){e.textContent='↓'+cs[x];e.className=ck(col(a,x),cs[x])}if(x<0&&y>=0){e.textContent='→'+rs[y];e.className=ck(row(a,y),rs[y])}if(x<0&&y<0)e.style.opacity=0
+if(e.className=='ok')n++}
+else{let i=y*4+x,v=a[i],d=v&&(row(a,y).filter(w=>w==v).length>1||col(a,x).filter(w=>w==v).length>1);e=document.createElement('button');e.textContent=v||'';e.className=(F[i]?'f ':'')+(d?'z ':'')+(at==i&&!won?'on':'');e.onclick=()=>{if(!F[i]&&!won){at=i;draw()}}}g.append(e)}
+let w=n==8;if(w&&!won){wins++;try{localStorage.kk=wins}catch(e){}self.mini&&mini('buzz','success').catch(()=>{})}won=w
+m.textContent=won?'Solved!':'Kakuro Mini';t.textContent=won?'Puzzles solved: '+wins:'Fill 1–9 so each row and column adds to its clue. No repeats in a line.'}
+for(let v of[1,2,3,4,5,6,7,8,9,'⌫']){let b=document.createElement('button');b.textContent=v;b.onclick=()=>{if(won||at<0)return;a[at]=+v||0;if(+v){let j=R.find(i=>i>at&&!a[i]);if(j!=null)at=j}draw()};k.append(b)}
+n.onclick=()=>{won=0;deal()}
+deal()</script>

@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Solar System Scale</title><meta name=icon content=☀️><meta name=theme-color content=#0b1026><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 16px max(24px,env(safe-area-inset-bottom));background:#0b1026;color:#eef;font:600 16px/1.35 system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:26px}p{margin:4px 0 12px;font-weight:400;opacity:.8}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff1;min-height:48px;flex:1;padding:4px}.r{display:flex;gap:6px;margin:0 0 14px}.on{background:#f5a623;color:#0b1026}.p{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #fff1}.p i{flex:0 0 60px;height:60px;display:grid;place-items:center}.p i b{border-radius:50%;display:block;min-width:2px;min-height:2px}.p div{flex:1}.p small{display:block;font-weight:400;opacity:.8}</style><h1>Shrink the Solar System</h1><p id=t></p><div class=r id=s></div><div id=l></div><script>
+let P=[['Sun',1392700,0,'#ffb703'],['Mercury',4879,.387,'#b5a89a'],['Venus',12104,.723,'#e9c46a'],['Earth',12742,1,'#4ea8de'],['Mars',6779,1.524,'#e76f51'],['Jupiter',139820,5.203,'#d4a373'],['Saturn',116460,9.537,'#e9d8a6'],['Uranus',50724,19.19,'#9ae3e3'],['Neptune',49244,30.07,'#4361ee']]
+let Z=[['Marble',1.5],['Orange',8],['Beach ball',60],['Car',400]],k=1
+try{k=Z[localStorage.ss]?+localStorage.ss:1}catch(e){}
+let len=m=>m<.01?(m*1000).toFixed(m<.001?2:1)+' mm':m<1?(m*100).toFixed(1)+' cm':m<1000?m.toFixed(m<10?1:0)+' m':(m/1000).toFixed(1)+' km'
+let walk=m=>{let s=m/1.4;return s<60?'a few steps':s<3600?Math.round(s/60)+' min walk':(s/3600).toFixed(1)+' h walk'}
+let draw=()=>{let d=Z[k][1]/100,f=d/1392700
+t.textContent='If the Sun were '+(k==1?'an ':'a ')+Z[k][0].toLowerCase()+' ('+len(d)+' wide), here is how big each planet would be and how far from the Sun. Real sizes and average distances.'
+s.replaceChildren(...Z.map((z,j)=>{let b=document.createElement('button');b.textContent=z[0];b.className=j==k?'on':'';b.onclick=()=>{k=j;try{localStorage.ss=j}catch(e){}draw()};return b}))
+l.replaceChildren(...P.map(([n,D,a,c])=>{let r=document.createElement('div'),m=a*149.6e6*f,px=Math.max(2,D/139820*56);r.className='p'
+r.innerHTML='<i><b style="width:'+(a?px:60)+'px;height:'+(a?px:60)+'px;background:'+c+'"></b></i><div>'+n+'<small>'+(a?len(D*f)+' wide · '+len(m)+' away · '+walk(m):'Your '+Z[k][0].toLowerCase()+'. 109 Earths across.')+'</small></div>';return r}))
+let e=document.createElement('p');e.textContent='The nearest other star would be '+len(4.0e13*f)+' away. Dots show sizes compared with Jupiter.';l.append(e)}
+draw()</script>

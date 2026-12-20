@@ -12,7 +12,7 @@ struct ScannerView: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> DataScannerViewController {
         let scanner = DataScannerViewController(
             recognizedDataTypes: [.barcode(symbologies: [.qr])],
-            qualityLevel: .accurate,          // mini app codes are dense
+            qualityLevel: .accurate,          // nano app codes are dense
             isHighlightingEnabled: true
         )
         scanner.delegate = context.coordinator

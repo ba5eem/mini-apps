@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Word Search</title><meta name=icon content=🔡><meta name=theme-color content=#2d5a3d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#2d5a3d;color:#fff;font:600 16px system-ui;padding:52px 12px max(24px,env(safe-area-inset-bottom));text-align:center;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}p{margin:6px 0}#g{display:grid;grid-template-columns:repeat(10,1fr);width:min(94vw,460px);margin:12px auto;background:#f4f1e6;border-radius:14px;padding:6px;touch-action:none}#g i{font:700 min(6vw,26px)/2 system-ui;color:#234;font-style:normal;border-radius:40%}#g .s{background:#f5b942}#g .d{background:#9fd8b0}#w{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:8px 0 14px;text-transform:lowercase}#w s{opacity:.45}button{min-height:50px;padding:0 24px;border:0;border-radius:14px;background:#fff2;color:#fff;font:inherit}</style><h1 id=h>Word Search</h1><p id=s></p><div id=g></div><div id=w></div><button onclick=N()>New puzzle</button><script>
+let T={Fruit:'APPLE MANGO PEACH LEMON GRAPE CHERRY BANANA PLUM KIWI MELON ORANGE',Ocean:'WHALE CORAL SHARK TIDE WAVE SQUID CRAB REEF SHELL OYSTER SEAL KELP',Space:'COMET ORBIT PLANET STAR MOON ROCKET GALAXY NEBULA SATURN MARS VENUS ALIEN',Garden:'TULIP DAISY ROSE SEED SOIL ROOT LEAF BLOOM SPADE HOSE ORCHID VINE',Weather:'RAIN SNOW CLOUD STORM WIND FOG HAIL FROST SUNNY THUNDER BREEZE MIST'}
+let A,F,L,sel=[],a0,t0,dn,st={n:0}
+try{st=JSON.parse(localStorage.ws)||st}catch(e){}
+let fm=s=>(s/60|0)+':'+('0'+s%60).slice(-2),R=k=>Math.random()*k|0
+let N=()=>{let k=Object.keys(T),th=k[R(k.length)],ws=T[th].split(' ').sort(()=>Math.random()-.5);h.textContent=th;A=Array(100).fill('');L=[]
+for(let w of ws){if(L.length>7)break;for(let t=0;t<200;t++){let d=[[1,0],[0,1],[1,1],[1,-1]][R(4)],x=R(10),y=R(10),r=R(3)?w:[...w].reverse().join(''),q=[]
+for(let i=0;i<r.length;i++){let X=x+d[0]*i,Y=y+d[1]*i,j=Y*10+X;if(X>9||Y<0||Y>9||A[j]&&A[j]!=r[i]){q=0;break}q.push(j)}
+if(q){q.map((j,i)=>A[j]=r[i]);L.push(w);break}}}
+A=A.map(c=>c||String.fromCharCode(65+R(26)));F=[];g.innerHTML=A.map(c=>`<i>${c}</i>`).join('');t0=Date.now();dn=0;D()}
+let D=()=>{[...g.children].map((e,j)=>e.className=sel.includes(j)?'s':F.some(f=>f.includes(j))?'d':'')
+w.innerHTML=L.map(x=>F.some(f=>f.w==x)?`<s>${x}</s>`:`<b>${x}</b>`).join(' ')
+s.textContent=dn?`All found in ${fm(dn)}!`:`Drag across the letters. Found ${F.length} of ${L.length}.`;if(st.b)s.textContent+=' Best '+fm(st.b)+', solved '+st.n}
+let at=e=>{let r=g.getBoundingClientRect(),x=(e.clientX-r.left-6)/(r.width-12)*10|0,y=(e.clientY-r.top-6)/(r.height-12)*10|0;return x>=0&&x<10&&y>=0&&y<10?[x,y]:0}
+g.onpointerdown=e=>{let p=at(e);if(!p||dn)return;a0=p;sel=[p[1]*10+p[0]];g.setPointerCapture(e.pointerId);D()}
+g.onpointermove=e=>{let p=at(e);if(!a0||!p)return;let dx=p[0]-a0[0],dy=p[1]-a0[1],m=Math.max(Math.abs(dx),Math.abs(dy));if(dx&&dy&&Math.abs(dx)!=Math.abs(dy))return
+sel=[];for(let i=0;i<=m;i++)sel.push((a0[1]+Math.sign(dy)*i)*10+a0[0]+Math.sign(dx)*i);D()}
+g.onpointerup=g.onpointercancel=()=>{if(!a0)return;a0=0;let s=sel.map(j=>A[j]).join(''),r=[...s].reverse().join(''),w=L.find(x=>(x==s||x==r)&&!F.some(f=>f.w==x))
+if(w){let f=[...sel];f.w=w;F.push(f);if(F.length==L.length){dn=(Date.now()-t0)/1e3|0||1;st.n++;if(!st.b||dn<st.b)st.b=dn;try{localStorage.ws=JSON.stringify(st)}catch(e){}}}
+sel=[];D()}
+N()</script>

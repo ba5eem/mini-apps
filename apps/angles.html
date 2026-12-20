@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Angles</title><meta name=icon content=🔺><meta name=theme-color content=#3b2a10><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 16px max(20px,env(safe-area-inset-bottom));background:#3b2a10;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}#t{opacity:.8;margin:0;height:60px}canvas{width:100%;max-width:400px;aspect-ratio:1}#v{font-size:44px;margin:0}#m{min-height:3em;margin:6px 0}input{width:100%;height:44px;accent-color:#fb3}button{font:inherit;border:0;border-radius:14px;background:#fb3;color:#3b2a10;width:100%;min-height:56px;margin-top:10px}</style><p id=t></p><canvas id=c width=600 height=600></canvas><p id=v></p><input id=r type=range min=0 max=360 aria-label="Your guess"><p id=m></p><button id=b>Guess</button><script>
+let x=c.getContext('2d'),N=8,i,s,A,G,D,B=0,K=['zero','acute','right','obtuse','straight','reflex','full turn']
+try{B=+localStorage.ab||0}catch(e){}
+let kind=a=>K[a==0?0:a<90?1:a==90?2:a<180?3:a==180?4:a<360?5:6]
+let arm=(a,c,w)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(300,300);x.lineTo(300+260*Math.cos(-a*Math.PI/180),300+260*Math.sin(-a*Math.PI/180));x.stroke()}
+let draw=()=>{x.clearRect(0,0,600,600);x.lineCap='round';x.fillStyle='#fb37';x.beginPath();x.moveTo(300,300);x.arc(300,300,110,0,-A*Math.PI/180,1);x.fill();arm(0,'#fff',8);arm(A,'#fff',8);if(D)arm(G,'#fb3',4)}
+let show=()=>{G=+r.value;v.textContent=G+'°';if(D)draw()}
+let next=()=>{if(i==N){if(s>B){B=s;try{localStorage.ab=B}catch(e){}}t.textContent='Final score '+s+' / '+N*100+' · Best '+B;m.textContent='';b.textContent='Play again';i=-1;return}
+i++;A=5*(1+Math.random()*(i<4?35:71)|0);D=0;r.value=180;show();draw();t.textContent='Angle '+i+' of '+N+' · Score '+s+' · Best '+B;m.textContent='How many degrees is the shaded angle?';b.textContent='Guess'}
+r.oninput=show
+b.onclick=()=>{if(i<0){i=s=0;return next()}if(D)return next();D=1;let e=Math.abs(G-A),p=Math.max(0,100-e*4);s+=p;draw();m.textContent='It was '+A+'°, '+(/^[ao]/.test(kind(A))?'an ':'a ')+kind(A)+' angle. Off by '+e+'° · +'+p;b.textContent=i==N?'See score':'Next'}
+i=s=0;next()</script>

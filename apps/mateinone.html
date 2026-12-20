@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><title>Mate in One</title><meta name=icon content=👑><meta name=theme-color content=#3b2f25><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 12px max(24px,env(safe-area-inset-bottom));background:#3b2f25;color:#fff;font:600 17px/1.3 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}p{margin:6px 0;opacity:.9;min-height:23px}#b{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,440px);margin:14px auto;border:4px solid #221a14;border-radius:6px}#b div{aspect-ratio:1;display:grid;place-content:center;font-size:min(9vw,42px);background:#ecd9b8;position:relative}#b .d{background:#a97c54}#b .s{background:#e8c341}#b .x{background:#7c4}#b .w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 1px #000}#b .k{color:#111}#b i{position:absolute;left:2px;bottom:0;font:10px system-ui;opacity:.6}.r{display:flex;gap:10px;max-width:440px;margin:0 auto}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:54px}.go{background:#fff;color:#3b2f25}@keyframes h{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.h{animation:h .3s}</style><h1>Mate in One</h1><p id=t></p><div id=b></div><p id=m></p><div class=r><button id=pv>‹ Prev</button><button id=nx>Next ›</button></div><script>
+let Z=`6k1/5ppp/8/8/8/8/5PPP/R5K1 w a1a8
+r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w f3f7
+rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b d8h4
+6rk/6pp/8/6N1/8/8/8/6K1 w g5f7
+7k/8/5NK1/8/8/8/8/6R1 w g1h1
+5k2/8/5K2/8/8/8/8/1R6 w b1b8
+k7/pp6/8/8/8/8/8/1K5R w h1h8
+6k1/5p1p/6pB/8/8/8/5PPP/3Q2K1 w d1d8
+1k6/ppp5/8/8/8/8/8/3QK3 w d1d8
+4r1k1/5ppp/8/8/8/8/5PPP/6K1 b e8e1
+6k1/6p1/6Kp/8/8/8/8/7Q w h1a8
+6k1/8/6KQ/8/8/8/8/8 w h6g7
+7k/R7/5N2/8/8/8/8/6K1 w a7h7
+6k1/5p1p/5Bp1/8/8/8/8/3R2K1 w d1d8
+7k/5Bpp/8/8/8/8/8/3R2K1 w d1d8`.split('\n').map(l=>l.split(' '))
+let S={},sv=()=>{try{localStorage.m1=JSON.stringify(S)}catch(e){}};try{S=JSON.parse(localStorage.m1)||{}}catch(e){}
+S.i|=0;S.d=S.d||[]
+let G='♚♛♜♝♞♟',B,side,sol,sel,done,last,f='abcdefgh',nm=i=>f[i%8]+(8-(i>>3))
+let load=()=>{let[p,s,x]=Z[S.i];B=[];for(let c of p)c>'/'&&c<':'?B.push(...Array(+c).fill('')):c!='/'&&B.push(c);side=s;sol=x;sel=null;done=0;last=[]
+m.textContent=(s=='w'?'White':'Black')+' to move. Find checkmate.';draw()}
+let mine=c=>c&&(c<'a')==(side=='w')
+let draw=()=>{t.textContent='Puzzle '+(S.i+1)+' of '+Z.length+' · Solved '+S.d.length
+b.replaceChildren(...B.map((_,j)=>{let i=side=='b'?63-j:j,c=B[i],d=document.createElement('div'),r=i>>3,q=i%8
+d.className=((r+q)%2?'d ':'')+(i===sel?'s':last.includes(i)?'x':'');if(c){let e=document.createElement('span');e.className=c<'a'?'w':'k';e.textContent=G['kqrbnp'.indexOf(c.toLowerCase())]+'\ufe0e';d.append(e)}
+if(j%8==0||j>55){let l=document.createElement('i');l.textContent=j>55&&j%8?f[q]:j>55?f[q]+(8-r):8-r;d.append(l)}
+d.onclick=()=>tap(i);return d}))
+pv.disabled=!S.i;nx.disabled=S.i==Z.length-1;nx.className=done?'go':''}
+let tap=i=>{if(done)return;if(mine(B[i])){sel=i;return draw()}if(sel==null)return
+if(nm(sel)+nm(i)==sol){B[i]=B[sel];B[sel]='';last=[sel,i];sel=null;done=1;S.d.includes(S.i)||S.d.push(S.i);sv();m.textContent='Checkmate! '+(S.d.length==Z.length?'All puzzles solved.':'')}
+else{m.textContent="That's not mate. Try another move.";b.className='h';setTimeout(_=>b.className='',300);sel=null}draw()}
+pv.onclick=()=>{if(S.i){S.i--;sv();load()}};nx.onclick=()=>{if(S.i<Z.length-1){S.i++;sv();load()}}
+if(S.i>=Z.length)S.i=0;load()</script>

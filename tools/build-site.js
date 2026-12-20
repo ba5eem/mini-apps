@@ -1,5 +1,6 @@
 // Builds the website in site/ from tools/site and apps/catalog.json. Run with: npm run build
 const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack } = require('./pack');
+const CATEGORIES = require('./categories');
 const root = path.join(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
 const write = (file, text) => { const p = path.join(root, 'site', file); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); };
@@ -29,7 +30,7 @@ const hsl = hex => {
   return [h * 60, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l];
 };
 
-async function loadApp({ file, kind, about, uses }) {
+async function loadApp({ file, kind, category, about, uses }) {
   const html = read('apps', file).trim(), link = pack(html), id = path.basename(file, '.html');
   const find = (re, what) => { const m = html.match(re); if (!m) throw new Error(`${file} has no ${what}`); return esc(m[1]); };
   const color = find(/name=theme-color content=(#(?:[0-9a-f]{3}){1,2})\b/i, 'theme-color');
@@ -38,7 +39,7 @@ async function loadApp({ file, kind, about, uses }) {
   const title = find(/<title>([^<]+)/, 'title');
   copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
   return {
-    id, kind, about, uses, link, color, title, ink: ink(color), icon: find(/name=icon content=([^ >]+)/, 'icon'),
+    id, kind, category, about, uses, link, color, title, ink: ink(color), icon: find(/name=icon content=([^ >]+)/, 'icon'),
     chars: link.length, kb: (link.length / 1000).toFixed(1),
     // The page draws every square a whole number of pixels wide (--n squares), so codes stay crisp enough to scan.
     qr: `<div class="qr" style="--n:${modules}" role="img" aria-label="QR code for ${title}">${svg}</div>`,
@@ -47,6 +48,7 @@ async function loadApp({ file, kind, about, uses }) {
 
 // The Bitzy symbol: a square shaped like a QR code, where every other square is one nano app in its own
 // color, in rainbow order with the greys last. It grows by itself as apps are added to the catalog.
+// --i runs from 0 to 90 however many apps there are, so the squares always light up in about a second.
 function mosaic(apps, link) {
   const order = [...apps].sort((a, b) => {
     const A = hsl(a.color), B = hsl(b.color), ga = A[1] < .12, gb = B[1] < .12;
@@ -68,7 +70,7 @@ function mosaic(apps, link) {
     const a = order[i++], box = `x="${at(c)}" y="${at(r)}" width="${n(cell)}" height="${n(cell)}" rx="${n(cell * .16)}"`;
     if (!a) out += `<rect ${box} fill="#e9e8e4"/>`;
     else {
-      const square = `<rect ${box} fill="${six(a.color)}"${hsl(a.color)[2] > .9 ? ' stroke="#cfcdc7"' : ''} style="--i:${i}"/>`;
+      const square = `<rect ${box} fill="${six(a.color)}"${hsl(a.color)[2] > .9 ? ' stroke="#cfcdc7"' : ''} style="--i:${Math.round(i * 90 / order.length)}"/>`;
       out += link ? `<a href="${link}#${a.id}" aria-label="${a.title}, ${a.kb} KB"><title>${a.title}, ${a.kb} KB</title>${square}</a>` : square;
     }
   }
@@ -76,7 +78,7 @@ function mosaic(apps, link) {
 }
 exports.mosaic = mosaic; exports.loadApp = loadApp;
 
-const tile = a => `<article class="tile" id="${a.id}" data-kind="${a.kind}${a.uses ? ' hardware' : ''}" style="--c:${a.color};--ink:${a.ink}" aria-label="${a.title}">
+const tile = a => `<article class="tile" id="${a.id}" data-kind="${a.kind} ${a.category}${a.uses ? ' hardware' : ''}" style="--c:${a.color};--ink:${a.ink}" aria-label="${a.title}">
 <div class="info"><h2><span aria-hidden="true">${a.icon}</span>${a.title}</h2><p>${esc(a.about)}</p><p class="size">${a.kb} KB, all of it in the code</p>${a.uses ? `<p class="uses">Uses: ${esc(a.uses.toLowerCase().replace(/gps|nfc|face id/g, m => m === 'face id' ? 'Face ID' : m.toUpperCase()))}</p>` : ''}</div>
 <img class="shot" src="../previews/${a.id}.jpg" width="360" height="779" alt="${a.title} on a phone" loading="lazy">
 ${a.qr}
@@ -162,6 +164,9 @@ if (require.main === module) (async () => {
     ...Object.fromEntries(['coffee', 'hotel', 'pizza', 'stamps'].flatMap(id => [[`C_${id}`, app(id).color], [`KB_${id}`, app(id).kb]])),
     GET: get,
     GET_STEPS: reader ? 'Once it’s on your iPhone, open it, tap Scan and point it at the big code.' : 'It’s coming to the App Store soon, and this page will have the link.',
+    // One filter button per category that has apps, in the categories' order.
+    CATEGORY_BUTTONS: CATEGORIES.map(c => [c, apps.filter(a => a.category === c.id).length]).filter(([, n]) => n)
+      .map(([c, n]) => `<button aria-pressed="false" data-show="${c.id}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)} ${n}</button>`).join(''),
     TILES: apps.map(tile).join('\n'),
   };
   page('home', '', values);

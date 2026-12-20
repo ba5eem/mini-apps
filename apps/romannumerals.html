@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Roman Numerals</title><meta name=icon content=🏺><meta name=theme-color content=#6b2d2d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(24px,env(safe-area-inset-bottom));background:#6b2d2d;color:#fff;font:600 18px/1.35 system-ui;text-align:center}input,button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:56px;padding:0 14px}input{width:100%;font-size:26px;text-align:center;background:#fff;color:#4a1d1d;text-transform:uppercase}#o{font:800 clamp(30px,12vw,64px)/1.1 Georgia,serif;margin:22px 0 8px;word-break:break-all;min-height:1.1em;color:#ffd98a}#b{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:40px}#b span{background:#0003;border-radius:10px;padding:6px 10px;font-size:15px}p{opacity:.85;margin:8px 0}.r{display:flex;gap:10px;margin-top:18px}.r button{flex:1}table{margin:18px auto 0;border-collapse:collapse;font-size:16px}td{padding:4px 12px;border-bottom:1px solid #fff2}</style><p>Type a number (1–3999) or a numeral</p><input id=i inputmode=text autocomplete=off autocapitalize=characters placeholder="2026 or MMXXVI"><div id=o></div><p id=m></p><div id=b></div><div class=r><button id=y>This year</button><button id=r>Random</button></div><table id=t></table><script>
+let V=[[1e3,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]
+let toR=n=>{let s='',p=[];for(let[v,r]of V)while(n>=v){s+=r;n-=v;p.push(r+' '+v)}return[s,p]}
+let fromR=s=>{let n=0,p=[],i=0;for(let[v,r]of V)while(s.startsWith(r,i)){n+=v;i+=r.length;p.push(r+' '+v)}return i==s.length&&toR(n)[0]==s?[n,p]:null}
+let show=()=>{let v=i.value.trim().toUpperCase(),r,parts=[];m.textContent='';o.textContent=''
+if(!v){m.textContent='I 1 · V 5 · X 10 · L 50 · C 100 · D 500 · M 1000'}
+else if(/^\d+$/.test(v)){let n=+v;if(n<1||n>3999)m.textContent='Roman numerals run from 1 to 3999';else{[r,parts]=toR(n);o.textContent=r;m.textContent=n.toLocaleString()+' in Roman numerals'}}
+else if(/^[IVXLCDM]+$/.test(v)){let q=fromR(v);if(q){o.textContent=q[0];parts=q[1];m.textContent=v+' as a number'}else{m.textContent='Not a valid numeral. Did you mean another form?';let g=0,pr=0;for(let ch of[...v].reverse()){let d={I:1,V:5,X:10,L:50,C:100,D:500,M:1e3}[ch];g+=d<pr?-d:d;pr=Math.max(pr,d)}if(g>0&&g<4e3)m.textContent=v+' is not standard. '+g+' is written '+toR(g)[0]}}
+else m.textContent='Use digits or the letters I V X L C D M'
+b.innerHTML=parts.map(p=>'<span>'+p.replace(' ',' = ')+'</span>').join(' + ')
+try{localStorage.rn=i.value}catch(e){}}
+i.oninput=show
+y.onclick=()=>{i.value=new Date().getFullYear();show()}
+r.onclick=()=>{i.value=Math.random()<.5?1+Math.random()*3999|0:toR(1+Math.random()*3999|0)[0];show()}
+t.innerHTML=[[1,'I'],[4,'IV'],[5,'V'],[9,'IX'],[10,'X'],[40,'XL'],[50,'L'],[90,'XC'],[100,'C'],[400,'CD'],[500,'D'],[900,'CM'],[1e3,'M']].map(a=>`<tr><td>${a[1]}<td>${a[0]}`).join('')
+try{i.value=localStorage.rn||''}catch(e){}show()</script>

@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Drum Pad</title><meta name=icon content=🥁><meta name=theme-color content=#17121f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;padding:120px 14px calc(18px + env(safe-area-inset-bottom));background:#17121f;color:#fff;font:700 18px system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:none;overflow:hidden}h1{position:fixed;top:64px;left:0;right:0;margin:0;font-size:15px;opacity:.6}#g{flex:1;display:grid;grid-template:repeat(4,1fr)/1fr 1fr;gap:12px}#g b{display:flex;align-items:end;padding:14px;border-radius:20px;background:var(--c);opacity:.78;transition:transform .12s,opacity .3s;box-shadow:inset 0 -6px #0003}#g b.on{opacity:1;transform:scale(.95);transition:0s}p{margin:12px 0 0;font-size:13px;opacity:.6}</style><h1>Drum Pad</h1><div id=g></div><p>No sound? Turn off Silent Mode.</p><script>
+let A,N,M,T=t=>A.currentTime+(t||0)
+let env=(n,v,d,t=0)=>{let g=A.createGain();g.gain.setValueAtTime(v,T(t));g.gain.exponentialRampToValueAtTime(.001,T(t+d));n.connect(g);g.connect(M);return g}
+let tone=(a,b,d,v,w='sine')=>{let o=A.createOscillator();o.type=w;o.frequency.setValueAtTime(a,T());o.frequency.exponentialRampToValueAtTime(b,T(d));env(o,v,d);o.start();o.stop(T(d+.05))}
+let hiss=(d,f,v,y='highpass',t=0)=>{let s=A.createBufferSource(),q=A.createBiquadFilter();s.buffer=N;q.type=y;q.frequency.value=f;s.connect(q);env(q,v,d,t);s.start(T(t));s.stop(T(t+d+.05))}
+let P=[['Kick','#e2445c',()=>{tone(160,42,.45,1.2);tone(1e3,60,.02,.3,'triangle')}],
+['Snare','#f08a24',()=>{hiss(.18,1200,.8);tone(240,170,.12,.5,'triangle')}],
+['Hat','#e5c030',()=>hiss(.05,7e3,.45)],
+['Clap','#2fb48a',()=>{for(let i=0;i<3;i++)hiss(.03,1400,.8,'bandpass',i*.012);hiss(.2,1400,.6,'bandpass',.036)}],
+['Low tom','#3a8fd9',()=>tone(150,80,.4,.9)],
+['High tom','#6a5ae0',()=>tone(260,150,.3,.8)],
+['Cowbell','#b04fd0',()=>{for(let f of[545,815]){let o=A.createOscillator(),q=A.createBiquadFilter();o.type='square';o.frequency.value=f;q.type='bandpass';q.frequency.value=f;o.connect(q);env(q,.35,.35);o.start();o.stop(T(.4))}}],
+['Crash','#d94f9a',()=>{hiss(1.4,4500,.5);hiss(.5,9e3,.3)}]]
+let init=()=>{if(A)return A.resume();A=new AudioContext({latencyHint:'interactive'});M=A.createDynamicsCompressor();M.connect(A.destination);N=A.createBuffer(1,A.sampleRate*1.5,A.sampleRate);let d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+for(let[n,c,f]of P){let b=document.createElement('b');b.textContent=n;b.style.setProperty('--c',c);b.setAttribute('role','button');g.append(b)
+b.onpointerdown=e=>{e.preventDefault();init();f();b.classList.add('on');setTimeout(()=>b.classList.remove('on'),90)}}
+</script>

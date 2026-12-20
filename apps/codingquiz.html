@@ -1,0 +1,48 @@
+<!DOCTYPE html><meta charset=utf-8><title>Coding Quiz: JavaScript</title><meta name=icon content=💻><meta name=theme-color content=#5a4a00><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#5a4a00;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:24px;line-height:1.2;min-height:4.8em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}code,#g button{font-family:ui-monospace,monospace}.m{background:#fff;color:#5a4a00;font-family:system-ui!important}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: one question per line: question~right answer~wrong~wrong~wrong =====
+let N=10,DATA=`What does typeof null return?~"object"~"null"~"undefined"~"number"
+What is 0.1 + 0.2 === 0.3?~false~true~NaN~TypeError
+What is "5" + 3?~"53"~8~"8"~NaN
+What is "5" - 3?~2~"53"~"2"~NaN
+What does typeof NaN return?~"number"~"NaN"~"undefined"~"object"
+Which keyword declares a constant binding?~const~var~let~static
+Which array method returns a new array of matching items?~filter~map~forEach~find
+What is Math.max() with no arguments?~-Infinity~0~Infinity~NaN
+What is null ?? "x"?~"x"~null~undefined~false
+What is 0 || "a"?~"a"~0~false~true
+What is Boolean("0")?~true~false~NaN~undefined
+What is typeof function(){}?~"function"~"object"~"method"~"undefined"
+Which method adds an item to the end of an array?~push~shift~unshift~pop
+Which method removes the first item of an array?~shift~pop~splice()~slice()
+What is 2 ** 3?~8~6~9~5
+What is parseInt("08px")?~8~NaN~0~"08"
+What is JSON.stringify({a:1})?~'{"a":1}'~"{a:1}"~"[object Object]"~"a:1"
+let x; What is x?~undefined~null~0~ReferenceError
+What is [10, 1, 3].sort()?~[1, 10, 3]~[1, 3, 10]~[10, 3, 1]~[3, 1, 10]
+What is "3" * "4"?~12~"34"~"12"~NaN
+What is [1, 2, 3].length?~3~2~4~undefined
+What is [] + []?~""~[]~0~undefined
+What is "b" + "a" + +"a" + "a"?~"baNaNa"~"baaa"~"ba0a"~TypeError
+What is typeof []?~"object"~"array"~"list"~"undefined"
+Which checks if a value is an array?~Array.isArray(v)~typeof v == "array"~v.isArray()~v instanceof List
+What does [1, 2, 3].map(n => n * 2) return?~[2, 4, 6]~[1, 2, 3]~12~undefined
+What does "abc".at(-1) return?~"c"~"a"~undefined~-1
+What is 1 < 2 < 3?~true~false~NaN~TypeError
+What is 3 > 2 > 1?~false~true~NaN~TypeError
+Which loop gives the values of an array?~for...of~for...in~while...in~each...of
+What does "hi".repeat(2) return?~"hihi"~"hi2"~["hi","hi"]~"hi hi"
+What is 7 % 3?~1~2~0~2.33`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split('\n').map(q=>q.split('~')),b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r,...w]=L[i++],done
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=q
+g.replaceChildren(...mix([r,...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1800)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pirate Voyage</title><meta name=icon content=⚓><meta name=theme-color content=#0f3b4a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='pv',TITLE='Pirate Voyage',ITEM='',BG='#0f3b4a'
+let DATA=`
+1|Captain Reyes hands you a torn map: half of an island shaped like a hook, an X near its tip. "The other half is on Skull Key," she says. The crew watches you, waiting.|Sail for Skull Key>2|Sail straight for the hook>3
+2|At the Skull Key tavern, a one-eyed trader slides the missing half across the table. "Price is your compass," he says.|Pay with the compass>4+map|Steal it and run>5
+3|With half a map you sail by guesswork. On the third day a storm rises black on the horizon.|Ride out the storm>6|Turn back to Skull Key>2
+4|The full map shows the X is not on the beach but inside a sea cave, reachable only at low tide.|Wait for low tide>7|Row in now>E2
+5|Shots ring out behind you. You reach the ship with the map, but a navy frigate is already rounding the point.|Run for open sea>6+map|Hide in the mangroves>7+map
+6|The storm tears the mainsail, but the ship holds. At dawn the hook-shaped island rises from the mist.|Search the beach>E3|Look for a cave>7
+7|The tide falls and a cave mouth opens in the cliff. Inside, a chest sits on a ledge, and the water is already creeping back.|Open it here>E1?map|Carry it out fast>E4
+E1|Captain's Share|The map marks a false bottom. Beneath the rusted coins lie emeralds. Reyes laughs and names you first mate.
+E2|The Drowned Cave|The tide is still high. A wave lifts the boat and slams it against the rock. You swim out with nothing but your life.
+E3|Empty Sand|You dig a dozen holes along the beach and find only crabs. The X was never on the sand.
+E4|Heavy Luck|The chest is too heavy and the sea too fast. You save one handful of silver as the cave fills behind you.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

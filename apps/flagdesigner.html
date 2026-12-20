@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Flag Designer</title><meta name=icon content=🚩><meta name=theme-color content=#17324d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(20px,env(safe-area-inset-bottom));background:#17324d;color:#fff;font:600 16px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}canvas{width:100%;max-width:360px;aspect-ratio:3/2;display:block;margin:0 auto 18px;box-shadow:0 6px 20px #0006}#g{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:6px}button small{display:block;opacity:.65;font-size:12px}.m{background:#fff;color:#17324d}#o{position:fixed;inset:0;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px}#o img{width:300px}#cl{padding:0 40px}</style><canvas id=v width=600 height=400></canvas><div id=g></div><div id=o><img id=im alt=Flag>Press and hold the flag to save it<button id=cl>Done</button></div><script>
+let x=v.getContext('2d'),P=Math.PI,C=['#c8102e','#ffffff','#012169','#009b3a','#fcd116','#000000','#0072ce','#ff8200','#7b2d8e','#75aadb'],O=[['Layout',['Two bands','Three bands','Three columns','Nordic cross','Diagonal','Canton','Triangle','Saltire','Solid','Border']],['Color 1',C],['Color 2',C],['Color 3',C],['Emblem',['Star','None','Circle','Crescent','Sun','Stars']],['Emblem color',C]],S=[0,0,1,2,0,4]
+try{S=JSON.parse(localStorage.fl)||S}catch(e){}
+let R=(f,a,b,w,h)=>{x.fillStyle=f;x.fillRect(a,b,w,h)},Pg=(f,...p)=>{x.fillStyle=f;x.beginPath();for(let i=0;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.fill()}
+let star=(X,Y,r)=>{x.beginPath();for(let i=0;i<10;i++){let a=-P/2+i*P/5,q=i%2?r*.4:r;x.lineTo(X+Math.cos(a)*q,Y+Math.sin(a)*q)}x.fill()}
+let draw=()=>{let [l,a,b,c,e,ec]=O.map((o,i)=>o[1][S[i]]),X=300,Y=200,r=70
+R(a,0,0,600,400)
+if(l=='Two bands')R(b,0,200,600,200)
+if(l=='Three bands'){R(b,0,133,600,134);R(c,0,267,600,133)}
+if(l=='Three columns'){R(b,200,0,200,400);R(c,400,0,200,400)}
+if(l=='Nordic cross'){R(c,150,0,100,400);R(c,0,150,600,100);R(b,170,0,60,400);R(b,0,170,600,60);X=100;Y=75;r=45}
+if(l=='Diagonal'){Pg(b,600,0,600,400,0,400);x.strokeStyle=c;x.lineWidth=60;x.beginPath();x.moveTo(0,400);x.lineTo(600,0);x.stroke()}
+if(l=='Canton'){R(b,0,0,600,400);for(let i=0;i<7;i+=2)R(c,0,i*57,600,57);R(a,0,0,280,228);X=140;Y=114;r=60}
+if(l=='Triangle'){R(b,0,0,600,200);R(c,0,200,600,200);Pg(a,0,0,280,200,0,400);X=95;Y=200;r=55}
+if(l=='Saltire'){x.strokeStyle=b;x.lineWidth=80;x.beginPath();x.moveTo(0,0);x.lineTo(600,400);x.moveTo(600,0);x.lineTo(0,400);x.stroke()}
+if(l=='Border'){R(b,30,30,540,340);R(c,60,60,480,280)}
+x.fillStyle=ec
+if(e=='Star')star(X,Y,r)
+if(e=='Circle'){x.beginPath();x.arc(X,Y,r*.9,0,2*P);x.fill()}
+if(e=='Sun'){for(let i=0;i<12;i++){let q=i*P/6;Pg(ec,X+Math.cos(q)*r,Y+Math.sin(q)*r,X+Math.cos(q+.25)*r*.5,Y+Math.sin(q+.25)*r*.5,X+Math.cos(q-.25)*r*.5,Y+Math.sin(q-.25)*r*.5)}x.beginPath();x.arc(X,Y,r*.5,0,2*P);x.fill()}
+if(e=='Crescent'){x.save();x.beginPath();x.rect(0,0,600,400);x.arc(X+r*.35,Y,r*.8,0,2*P);x.clip('evenodd');x.beginPath();x.arc(X,Y,r,0,2*P);x.fill();x.restore();star(X+r*.55,Y,r*.3)}
+if(e=='Stars')for(let i=0;i<5;i++)star(X+Math.cos(i*P*.4-P/2)*r*.75,Y+Math.sin(i*P*.4-P/2)*r*.75,r*.25)
+try{localStorage.fl=JSON.stringify(S)}catch(e){}
+g.replaceChildren(...O.map((o,i)=>{let b=document.createElement('button'),v=o[1][S[i]];b.innerHTML='<small></small>';b.firstChild.textContent=o[0];b.append(v[0]=='#'?'\xa0':v);if(v[0]=='#')b.style.boxShadow='inset 0 -14px '+v;b.onclick=()=>{S[i]=(S[i]+1)%o[1].length;draw()};return b}),Object.assign(document.createElement('button'),{textContent:'🎲 Random',className:'m',onclick:()=>{let n;do{S=O.map(o=>Math.random()*o[1].length|0);n=new Set([S[1],S[2],S[3],S[5]]).size}while(n<3);draw()}}),Object.assign(document.createElement('button'),{textContent:'Save image',className:'m',onclick:()=>{im.src=v.toDataURL();o.style.display='flex'}}))}
+cl.onclick=()=>o.style.display='none'
+draw()</script>

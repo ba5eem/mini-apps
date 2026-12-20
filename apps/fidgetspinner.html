@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fidget Spinner</title><meta name=icon content=💫><meta name=theme-color content=#0f172a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100dvh;overflow:hidden;background:#0f172a;color:#fff;font:700 18px system-ui;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}#t{position:fixed;pk:56px;left:0;right:0;font-size:46px;font-variant-numeric:tabular-nums}#t small{display:block;font-size:16px;opacity:.75;font-weight:600}canvas{position:fixed;inset:0;width:100%;height:100%}#b{position:fixed;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));display:flex;gap:10px;padding:0 18px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px}</style><canvas id=c></canvas><div id=t></div><div id=b><button id=s>Sound: on</button><button id=k>Color</button></div><script>
+let x=c.getContext('2d'),W,H,R,a=0,v=0,best=0,snd=1,K=0,P=['#38bdf8','#f472b6','#facc15','#4ade80','#fb923c'],dr=null,la,lt,A,tk=0,pk=0,spins=0
+try{best=+localStorage.fsb||0;K=+localStorage.fsk||0}catch(e){}
+let rs=()=>{W=c.width=innerWidth*2;H=c.height=innerHeight*2;R=Math.min(W,H)*.36};onresize=rs;rs()
+let ang=e=>Math.atan2(e.clientY*2-H/2,e.clientX*2-W/2)
+let clk=()=>{if(!snd||!A)return;let o=A.createOscillator(),g=A.createGain();o.frequency.value=1800+Math.random()*400;g.gain.setValueAtTime(.08,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.03);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.04)}
+c.onpointerdown=e=>{A=A||new AudioContext;A.resume();dr=1;la=ang(e);lt=performance.now();v*=.3}
+onpointermove=e=>{if(!dr)return;let n=ang(e),d=n-la,t=performance.now();d=(d+9.42)%6.283-3.14;a+=d;v=v*.4+.6*d/Math.max(t-lt,8)*16;la=n;lt=t}
+onpointerup=onpointercancel=()=>{dr=null;v=Math.max(-3,Math.min(3,v))}
+s.onclick=()=>{snd=1-snd;s.textContent='Sound: '+(snd?'on':'off')}
+k.onclick=()=>{K=(K+1)%P.length;try{localStorage.fsk=K}catch(e){}}
+let arm=(r,o)=>{x.beginPath();x.arc(Math.cos(o)*r,Math.sin(o)*r,R*.3,0,7);x.fill()}
+let f=()=>{if(!dr){a+=v;v*=.993;if(Math.abs(v)<.002)v=0}
+let rpm=Math.abs(v)*60*60/6.283|0;if(rpm>pk)pk=rpm;if(rpm>best){best=rpm;try{localStorage.fsb=best}catch(e){}}if(!v&&!dr)pk=0
+tk+=Math.abs(v);if(tk>2.09){tk=0;clk();spins+=1/3}
+t.innerHTML=rpm+' rpm<small>this spin peak '+pk+' · best '+best+' · '+(spins|0)+' turns</small>'
+x.clearRect(0,0,W,H);x.save();x.translate(W/2,H/2);x.rotate(a);x.fillStyle=P[K];x.shadowColor=P[K];x.shadowBlur=Math.min(60,Math.abs(v)*80)
+for(let i=0;i<3;i++)arm(R*.62,i*2.094);x.beginPath();for(let i=0;i<3;i++){let o=i*2.094;x.lineTo(Math.cos(o)*R*.62,Math.sin(o)*R*.62)}x.lineWidth=R*.34;x.lineJoin='round';x.strokeStyle=P[K];x.closePath();x.stroke();x.fill();x.shadowBlur=0
+x.fillStyle='#0f172a';for(let i=0;i<3;i++){x.beginPath();let o=i*2.094;x.arc(Math.cos(o)*R*.62,Math.sin(o)*R*.62,R*.17,0,7);x.fill()}
+x.fillStyle='#e2e8f0';x.beginPath();x.arc(0,0,R*.2,0,7);x.fill();x.fillStyle='#94a3b8';x.beginPath();x.arc(0,0,R*.09,0,7);x.fill();x.restore()
+if(!spins&&!v){x.fillStyle='#fffa';x.font='600 34px system-ui';x.textAlign='center';x.fillText('Swipe around to spin',W/2,H/2+R*1.2)}
+requestAnimationFrame(f)};f()</script>

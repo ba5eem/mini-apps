@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Treasure Hunt Clues</title><meta name=icon content=💰><meta name=theme-color content=#3b2a63><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 18px max(24px,env(safe-area-inset-bottom));background:#3b2a63;color:#fff;font:600 17px/1.4 system-ui;text-align:center;display:flex;flex-direction:column;gap:12px;touch-action:manipulation}h1{margin:0;font-size:26px}p{margin:0;opacity:.85}#c{flex:1;display:grid;place-content:center;padding:22px;border-radius:24px;background:#f3e3b5;color:#3b2a1a;font:italic 600 23px/1.4 Georgia,serif;min-height:230px}ol{text-align:left;margin:0;padding-left:28px}li{margin:4px 0}button{font:inherit;color:inherit;border:0;border-radius:16px;min-height:56px;padding:12px;background:#fff2}.m{background:#ffc94d;color:#3b2a63;font-weight:800}.r{display:flex;gap:10px}.r button{flex:1}</style><h1 id=h>Treasure Hunt</h1><p id=t></p><div id=v></div><script>
+// ===== CONTENT: place|riddle =====
+let D=`fridge|I hum all day and keep things cool. Open my door: it's not a pool!
+bath|I fill with water, warm or not. Splash in me and wash a lot.
+bed|Each night you lie down on my back. I'm soft and comfy, that's a fact.
+washing machine|Socks go in and round they spin. Look inside the place they swim.
+oven|I get very hot but never sweat. Cakes come out of me, I bet.
+front door mat|Wipe your feet before you come in. Look beneath, let the hunt begin!
+bookshelf|I'm full of stories, tall and wide. Look between the pages inside.
+sofa|You sit on me to watch TV. Check under my cushions, you'll see.
+plant pot|I'm green and grow towards the sun. Look by my pot, you're nearly done.
+clock|I have a face but cannot smile. Hands go round me all the while.
+mirror|Look at me and you'll see you. Search close by for the next clue.
+coat hooks|Hats and jackets hang on me. Search the pockets, one, two, three.
+window sill|Light shines through me, clear and bright. Look on my ledge, left or right.
+stairs|Up and down you climb on me. Count my steps, look carefully.
+pillow|Your head rests on me every night. Lift me up and look, all right?`.split`
+`.map(l=>l.split`|`),H,i,S=v=>{try{if(v!=null)localStorage.th=v;return localStorage.th}catch(e){}}
+let E=(n,x,c,f)=>{let e=document.createElement(n);e.textContent=x||'';if(c)e.className=c;if(f)e.onclick=f;return e}
+let sv=()=>S(JSON.stringify([H,i]))
+let make=n=>{let a=[...D.keys()];for(let k=a.length;k;){let j=Math.random()*k--|0;[a[k],a[j]]=[a[j],a[k]]}H=a.slice(0,n);i=-1;sv();setup()}
+let home=()=>{h.textContent='Treasure Hunt';t.textContent='Rhyming clues to places around the home. Pick how many stops.';
+let r=E('div','','r');[4,6,8].map(n=>r.append(E('button',n+' clues','m',()=>make(n))));v.replaceChildren(r)}
+let setup=()=>{h.textContent='Grown-up setup';t.textContent='Players never see this. Hide the treasure at the last stop:';
+let o=E('ol');H.map((k,n)=>o.append(E('li',D[k][0]+(n==H.length-1?' ← treasure':''))));v.replaceChildren(o,E('button','Start the hunt','m',()=>{i=0;sv();play()}),E('button','Different clues','',home))}
+let play=()=>{if(i>=H.length){h.textContent='🎉 Treasure found!';t.textContent='Well done, hunters.';return v.replaceChildren(E('button','New hunt','m',home))}
+let[p,q]=D[H[i]];h.textContent='Clue '+(i+1)+' of '+H.length;t.textContent='Read it out, then go and look.';let c=E('div',q);c.id='c';let y=E('button','Hint');
+y.onclick=()=>{if(y.k)return y.textContent='It’s the '+p;y.k=1;y.textContent='Sure? Tap again'};let r=E('div','','r');r.append(y,E('button',i==H.length-1?'Found the treasure!':'Found it!','m',()=>{i++;sv();play()}))
+v.replaceChildren(c,r,E('button','Back to setup','',setup))}
+v.style.cssText='display:flex;flex-direction:column;gap:12px;flex:1'
+try{[H,i]=JSON.parse(S());H.length;i<0?setup():play()}catch(e){home()}</script>

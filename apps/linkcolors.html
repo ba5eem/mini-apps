@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Link Colors</title><meta name=icon content=🧶><meta name=theme-color content=#1b1b2f><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;min-height:100vh;background:#1b1b2f;color:#fff;font:600 16px system-ui;padding:52px 12px max(24px,env(safe-area-inset-bottom));text-align:center;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}p{margin:6px 0}canvas{display:block;margin:14px auto;touch-action:none}.r{display:flex;gap:10px;justify-content:center}button{min-height:50px;padding:0 20px;border:0;border-radius:14px;background:#fff2;color:#fff;font:inherit}</style><h1>Link Colors</h1><p id=s></p><canvas id=c></canvas><div class=r><button onclick=G()>Restart</button><button id=nx onclick=lv++,G()>Skip ›</button></div><script>
+let K=['#f44','#4af','#fd3','#4d6','#f8c','#f93','#a6f','#3ee','#ddd'],x=c.getContext('2d'),lv=1,n,E,P,cur,Z,dn,R=k=>Math.random()*k|0
+try{lv=+localStorage.lc||1}catch(e){}
+let nb=i=>[i-n,i+n,i%n?i-1:-1,i%n<n-1?i+1:-1].filter(j=>j>=0&&j<n*n)
+let G=()=>{n=Math.min(9,5+(lv-1)/3|0);let k=Math.min(9,n-1+R(2)),p=[],i,j
+for(i=0;i<n;i++)for(j=0;j<n;j++)p.push(i*n+(i%2?n-1-j:j))
+for(i=0;i<n*n*n*4;i++){if(R(2))p.reverse();let a=nb(p[0]).filter(v=>v!=p[1]),q=p.indexOf(a[R(a.length)]);p=p.slice(0,q).reverse().concat(p.slice(q))}
+let L=[],m=n*n;for(i=0;i<k;i++){let r=k-i,l=i==k-1?m:Math.max(3,Math.min(m-3*(r-1),3+R(2*m/r-3|0)));L.push(l);m-=l}
+E=[];P=[];m=0;L.map((l,c)=>{E.push([p[m],p[m+l-1]]);P.push([]);m+=l});dn=0;cur=-1
+let z=Math.min(innerWidth-24,430);Z=z/n;let d=devicePixelRatio;c.width=c.height=z*d;c.style.width=c.style.height=z+'px';x.setTransform(d,0,0,d,0,0);D()}
+let own=i=>P.findIndex(q=>q.includes(i)),end=i=>E.findIndex(e=>e.includes(i)),ct=(i,f)=>[(i%n+.5)*Z,((i/n|0)+.5)*Z]
+let full=q=>q.length>1&&E[P.indexOf(q)].includes(q[q.length-1])&&E[P.indexOf(q)].includes(q[0])
+let D=()=>{x.fillStyle='#262645';x.fillRect(0,0,n*Z,n*Z);x.strokeStyle='#3a3a66';x.lineWidth=1
+for(let i=1;i<n;i++){x.beginPath();x.moveTo(i*Z,0);x.lineTo(i*Z,n*Z);x.moveTo(0,i*Z);x.lineTo(n*Z,i*Z);x.stroke()}
+P.map((q,c)=>{x.fillStyle=K[c]+'3';q.map(i=>x.fillRect(i%n*Z,(i/n|0)*Z,Z,Z));x.strokeStyle=K[c];x.lineWidth=Z*.32;x.lineCap=x.lineJoin='round';x.beginPath();q.map((i,k)=>x[k?'lineTo':'moveTo'](...ct(i)));x.stroke()})
+E.map((e,c)=>e.map(i=>{x.fillStyle=K[c];x.beginPath();x.arc(...ct(i),Z*.36,0,7);x.fill()}))
+let f=P.filter(full).length,cov=P.flat().length;dn=f==E.length&&cov==n*n
+s.textContent=dn?'Level '+lv+' solved! Tap Next.':`Level ${lv} · Link each pair of dots. Fill every square. ${f}/${E.length} linked`;nx.textContent=dn?'Next ›':'Skip ›'
+if(dn){try{localStorage.lc=lv+1}catch(e){}}}
+let at=e=>{let r=c.getBoundingClientRect(),X=(e.clientX-r.left)/Z|0,Y=(e.clientY-r.top)/Z|0;return X>=0&&X<n&&Y>=0&&Y<n?Y*n+X:-1}
+c.onpointerdown=e=>{let i=at(e);if(i<0||dn)return;let a=end(i),o=own(i);c.setPointerCapture(e.pointerId)
+if(a>=0){cur=a;P[a]=[i]}else if(o>=0){cur=o;P[o]=P[o].slice(0,P[o].indexOf(i)+1)}D()}
+c.onpointermove=e=>{if(cur<0)return;let i=at(e),q=P[cur],l=q[q.length-1];if(i<0||i==l||!nb(l).includes(i))return
+let k=q.indexOf(i);if(k>=0){P[cur]=q.slice(0,k+1);return D()}
+if(full(q))return;let a=end(i);if(a>=0&&a!=cur)return
+let o=own(i);if(o>=0)P[o]=P[o].slice(0,P[o].indexOf(i));q.push(i);D()}
+onpointerup=onpointercancel=()=>{cur=-1}
+G()</script>

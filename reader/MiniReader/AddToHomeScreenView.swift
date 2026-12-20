@@ -21,14 +21,14 @@ struct AddToHomeScreenView: View {
                                 .frame(maxWidth: .infinity)
                         }
                         .disabled(isSaved)
-                        step(2, "In Shortcuts, add the action “Open Mini App” and choose \(app.title).")
+                        step(2, "In Shortcuts, add the action “Open Nano App” and choose \(app.title).")
                         step(3, "Tap \(Image(systemName: "info.circle")) for its details, then tap Add to Home Screen.")
                         step(4, "Name it \(app.title), tap its icon to choose the picture you saved, then tap Add.")
                         Button { openURL(URL(string: "shortcuts://create-shortcut")!) } label: {
                             Label("Open Shortcuts", systemImage: "arrow.up.forward.app").frame(maxWidth: .infinity)
                         }
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.ink)
                     .controlSize(.large)
                 }
                 .padding(24)
@@ -44,15 +44,15 @@ struct AddToHomeScreenView: View {
             Button("Open Settings") { openURL(URL(string: UIApplication.openSettingsURLString)!) }
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Allow Mini Reader to add photos in Settings, then try again.")
+            Text("Allow Bitzy to add photos in Settings, then try again.")
         }
     }
 
     private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
-        Label { Text(text) } icon: { Image(systemName: "\(number).circle.fill").foregroundStyle(.tint) }
+        Label { Text(text) } icon: { Image(systemName: "\(number).circle.fill").foregroundStyle(.primary) }
     }
 
-    /// Asks only to add a photo, so Mini Reader never sees the person’s library.
+    /// Asks only to add a photo, so Bitzy never sees the person’s library.
     private func save() {
         guard let png = app.iconImage()?.pngData() else { return saveFailed = true }
         Task {

@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Markup and Margin</title><meta name=icon content=📈><meta name=theme-color content=#134e4a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(24px,env(safe-area-inset-bottom));background:#134e4a;color:#fff;font:600 18px/1.3 system-ui}label{display:block;margin:0 0 14px;opacity:.9;font-size:15px}input{display:block;width:100%;margin-top:6px;font:700 28px system-ui;padding:10px 14px;border:0;border-radius:14px;background:#fff;color:#134e4a;min-height:56px}#o{background:#0b3330;border-radius:16px;padding:16px;margin-top:6px;font-size:17px;line-height:1.7}b{float:right}p{font-size:14px;opacity:.75}</style><label>Cost<input id=c inputmode=decimal></label><label>Selling price<input id=p inputmode=decimal></label><label>Markup % (on cost)<input id=k inputmode=decimal></label><label>Margin % (on price)<input id=g inputmode=decimal></label><div id=o></div><p>Change any box: cost stays fixed, the others follow.</p><script>
+let F=[c,p,k,g],n=e=>parseFloat(e.value),r=x=>isFinite(x)?+x.toFixed(2)+'':'',$=x=>isFinite(x)?x.toFixed(2):'–'
+let u=e=>{let C=n(c),P=n(p)
+if(e==k)P=C*(1+n(k)/100),p.value=r(P)
+if(e==g)P=n(g)<100?C/(1-n(g)/100):NaN,p.value=r(P)
+if(e!=k)k.value=r((P-C)/C*100)
+if(e!=g)g.value=r((P-C)/P*100)
+o.innerHTML='Profit per item<b>'+$(P-C)+'</b><br>Profit on 10<b>'+$(10*(P-C))+'</b><br>Break-even price<b>'+$(C)+'</b>'
+try{localStorage.mm=c.value+','+p.value}catch(x){}}
+F.map(e=>e.oninput=()=>u(e))
+let s='10,15';try{s=localStorage.mm||s}catch(x){}
+[c.value,p.value]=s.split(',');u(p)</script>

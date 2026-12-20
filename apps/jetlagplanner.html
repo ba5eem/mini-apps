@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Jet Lag Planner</title><meta name=icon content=🕐><meta name=theme-color content=#24305e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#24305e;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffb}input,textarea{user-select:text;-webkit-user-select:text}.r{display:flex;gap:8px;margin:8px 0;align-items:center}.r>*{flex:1}.on{background:#fff;color:#000}h3{margin:14px 0 4px;font-size:14px;opacity:.8;text-align:left}.st{display:flex;align-items:center;gap:8px}.st b{flex:1;font-size:20px}.st button{width:56px;flex:0 0 56px}#P{text-align:left;margin-top:12px}#P div{background:#fff1;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:15px}#P b{color:#ffd36b}#P small{display:block;opacity:.8;font-weight:500}p{font-size:13px;opacity:.75}</style><h3>Destination is … hours from home</h3><div class=st><button onclick=ch('d',-1)>−</button><b id=Dd></b><button onclick=ch('d',1)>+</button></div><h3>Your usual sleep</h3><div class=r><select id=B aria-label=Bedtime></select><select id=W aria-label="Wake time"></select></div><h3>Days to adjust before leaving</h3><div class=r id=Pr></div><div id=P></div><p>General sleep and light tips, not medical advice. Shifting about 1 h a day eastward and 1.5 h westward is typical.</p><script>
+let S={d:6,b:23,w:7,p:2};try{Object.assign(S,JSON.parse(localStorage.jl))}catch(e){}
+let sv=()=>{try{localStorage.jl=JSON.stringify(S)}catch(e){}}
+let hh=h=>{h=((h%24)+24)%24;let m=Math.round(h%1*60);return((h|0)%12||12)+(m?':'+('0'+m).slice(-2):'')+(h<12?' am':' pm')}
+for(let i=0;i<24;i++)B.innerHTML+=`<option value=${i}>Bed ${hh(i)}</option>`,W.innerHTML+=`<option value=${i}>Wake ${hh(i)}</option>`
+B.value=S.b;W.value=S.w;B.onchange=W.onchange=()=>{S.b=+B.value;S.w=+W.value;sv();dr()}
+ch=(k,v)=>{S[k]=Math.max(-12,Math.min(14,S[k]+v));sv();dr()}
+setp=v=>{S.p=v;sv();dr()}
+let dr=()=>{let d=S.d,e=d>0&&d<=10,sh=e?(d>0?d:24+d):(d<0?-d:24-d),rt=e?1:1.5,sg=e?-1:1,dn=0,o=''
+Dd.textContent=(d>0?'+':'')+d+' h';Pr.innerHTML=[0,1,2,3].map(i=>`<button class="${S.p==i?'on':''}" onclick=setp(${i})>${i}</button>`).join('')
+if(!d){P.innerHTML='<div>Same time zone: no jet lag to plan for.</div>';return}
+let li=e?'Get bright light soon after waking; dim lights in the evening.':'Get bright light in the late afternoon and evening; keep mornings dim.'
+o+=`<div>Your body clock needs to shift <b>${sh} h ${e?'earlier':'later'}</b>. About ${Math.ceil(sh/rt)} days in total.</div>`
+for(let i=S.p;i>0;i--){dn=Math.min(sh,dn+rt*.5);o+=`<div><b>${i} day${i>1?'s':''} before</b> (home time): bed ${hh(S.b+sg*dn)}, wake ${hh(S.w+sg*dn)}<small>${li}</small></div>`}
+o+=`<div><b>Travel day</b>: set your watch to destination time. Sleep on the plane only if it's night there. Drink water.</div>`
+for(let k=1;dn<sh&&k<12;k++){let r=sh-dn;o+=`<div><b>Day ${k}</b> (local time): bed ${hh(S.b-sg*r)}, wake ${hh(S.w-sg*r)}<small>${li}${k==1?' Stay up until at least early evening; a short nap under 30 min is OK.':''}</small></div>`;dn+=rt}
+o+=`<div><b>Then</b>: bed ${hh(S.b)}, wake ${hh(S.w)} local. You're adjusted.</div>`;P.innerHTML=o}
+dr()</script>

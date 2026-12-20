@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Parts of Speech</title><meta name=icon content=📚><meta name=theme-color content=#5a3a8c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#5a3a8c;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#5a3a8c}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><p>Which part of speech is the word in CAPITALS?</p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='What part of speech is the word in capitals?',N=10,ASK=q=>'“'+q+'”'
+let DATA=`The CAT slept on the mat:Noun,She RAN to the bus stop:Verb,It was a COLD morning:Adjective,He spoke QUIETLY to the baby:Adverb,THEY arrived late:Pronoun,The keys are UNDER the sofa:Preposition,I wanted tea BUT we had none:Conjunction,WOW that was close:Interjection,My sister plays the PIANO:Noun,The dog BARKED all night:Verb,We climbed a STEEP hill:Adjective,She finished the race QUICKLY:Adverb,Give the book to HIM:Pronoun,We walked ACROSS the bridge:Preposition,Stay inside BECAUSE it is raining:Conjunction,OUCH that hurts:Interjection,HAPPINESS is hard to measure:Noun,They WILL SWIM after lunch:Verb,The BRAVE firefighter waved:Adjective,He ALMOST missed the train:Adverb,Is this bag YOURS:Pronoun,The cat hid BEHIND the door:Preposition,You can have cake OR fruit:Conjunction,HOORAY we won:Interjection,LONDON is a big city:Noun,Birds SING at dawn:Verb,That is a HUGE pumpkin:Adjective,The test was VERY hard:Adverb,SOMEONE left a coat:Pronoun,We met DURING the break:Preposition,Wait here UNTIL I return:Conjunction,OOPS I dropped it:Interjection,A FLOCK of geese flew past:Noun,Please THINK before answering:Verb,She wore a RED scarf:Adjective,We OFTEN eat outside:Adverb,We cheered for THEM:Pronoun,He sat BETWEEN his parents:Preposition,I was tired SO I slept:Conjunction,HEY wait for me:Interjection`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

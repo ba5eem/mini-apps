@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Lane Racer</title><meta name=icon content=🚗><meta name=theme-color content=#2b2f3a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#3a7d3a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,L=1,lx=1,O=[],on=0,s=0,b=0,d=0,sp,t=0,l=0,w=0,co=0,sx,dead=0
+try{b=+localStorage.lr||0}catch(e){}
+let bz=v=>self.mini&&mini('buzz',v).catch(_=>0)
+let go=()=>{L=lx=1;O=[];on=1;s=d=co=0;sp=320;t=.5;dead=0}
+let sh=v=>{L=Math.max(0,Math.min(2,L+v))}
+onpointerdown=e=>{sx=e.clientX;if(on)sh(e.clientX<W/2?-1:1);else if(performance.now()>w)go()}
+onkeydown=e=>{on&&(e.key=='ArrowLeft'?sh(-1):e.key=='ArrowRight'&&sh(1))}
+let car=(X,Y,cw,ch,col)=>{x.fillStyle=col;x.beginPath();x.roundRect(X-cw/2,Y-ch/2,cw,ch,10);x.fill();x.fillStyle='#0008';x.fillRect(X-cw*.35,Y-ch*.28,cw*.7,ch*.2);x.fillRect(X-cw*.35,Y+ch*.12,cw*.7,ch*.14)}
+let T=(m,y,z,f)=>{x.fillStyle='#fff';x.font=(f||'bold ')+z+'px system-ui';x.fillText(m,W/2,y)}
+let C=['#e74c3c','#3498db','#9b59b6','#e67e22','#ecf0f1']
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center'
+let rw=Math.min(W*.92,420),r0=(W-rw)/2,lw=rw/3,cx=i=>r0+lw*(i+.5),cw=lw*.56,ch=cw*1.7,py=H-ch-60
+x.fillStyle='#3a7d3a';x.fillRect(0,0,W,H);x.fillStyle='#2b2f3a';x.fillRect(r0,0,rw,H)
+x.fillStyle='#fff';x.fillRect(r0,0,4,H);x.fillRect(r0+rw-4,0,4,H)
+x.fillStyle='#fffa';for(let i=1;i<3;i++)for(let y=(d%80)-80;y<H;y+=80)x.fillRect(r0+lw*i-3,y,6,40)
+if(on){sp+=e*9;d+=sp*e;s=Math.floor(d/50)+co*10;lx+=(L-lx)*Math.min(1,e*16);t-=e
+if(t<0){t=Math.max(.42,1.1-sp/2000)*(220/sp)*2.4;let a=Math.random()*3|0,two=Math.random()<Math.min(.55,sp/1400);O.push([a,-ch,0,C[Math.random()*4|0]]);if(two)O.push([(a+1+(Math.random()*2|0))%3,-ch,0,C[Math.random()*4|0]]);else if(Math.random()<.6)O.push([(a+1+(Math.random()*2|0))%3,-ch-H*.15,1])}
+let px=r0+lw*(lx+.5)
+O=O.filter(o=>{o[1]+=sp*e*.7;let ox=cx(o[0])
+if(o[2]){x.fillStyle='#ffd43b';x.beginPath();x.arc(ox,o[1],lw*.16,0,7);x.fill();if(Math.abs(o[1]-py)<ch*.6&&Math.abs(ox-px)<cw*.7){co++;bz('light');return 0}}
+else{car(ox,o[1],cw,ch,o[3]);if(Math.abs(o[1]-py)<ch*.85&&Math.abs(ox-px)<cw*.85){on=0;dead=1;w=n+700;bz('error');if(s>b){b=s;try{localStorage.lr=b}catch(e){}}}}
+return o[1]<H+ch})
+car(px,py,cw,ch,'#20c997');T(s,90,40);T(Math.round(sp/4)+' km/h',112,15,' ')}else{O.forEach(o=>o[2]||car(cx(o[0]),o[1],cw,ch,o[3]));car(cx(L),py,cw,ch,dead?'#555':'#20c997')
+x.fillStyle='#000a';x.fillRect(0,H*.3,W,H*.3);T('LANE RACER',H*.38,40,'900 ');T(dead?'Crashed! Score '+s:'Tap left or right to change lanes',H*.44,dead?24:16);T('Dodge cars, grab coins. Best '+b,H*.5,16,' ');T('Tap to drive',H*.56,20)}
+requestAnimationFrame(F)}
+F(0)</script>

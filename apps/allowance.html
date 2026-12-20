@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Allowance Tracker</title><meta name=icon content=👛><meta name=theme-color content=#5b3f8c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;background:#5b3f8c}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffb}.r{display:flex;gap:8px;margin:8px 0;align-items:center}.r>*{flex:1}.on{background:#fff;color:#000}h1{position:absolute;top:62px;left:16px;margin:0;font-size:24px}h3{margin:16px 0 4px;font-size:14px;opacity:.75}.w{display:flex;flex-wrap:wrap;gap:8px}#B{font-size:52px;font-weight:800;margin:14px 0 0;text-align:center}.bar{height:10px;border-radius:5px;background:#fff2;overflow:hidden}.bar i{display:block;height:100%;background:#ffd166}#G{font-size:14px;text-align:center;margin:6px 0}#L div{display:flex;align-items:center;border-bottom:1px solid #fff2;padding:2px 0}#L span{flex:1}#L small{opacity:.7}#L button{background:0}.p{color:#9ef0b0}.m{color:#ffb4b4}</style><h1>👛 Allowance</h1><div id=K class=w></div><div id=B></div><div id=G></div><div class=r><input id=am inputmode=decimal placeholder=Amount><input id=nt placeholder="What for?"></div><div class=r><button onclick=tx(1)>＋ Earned</button><button onclick=tx(-1)>− Spent</button></div><div class=r><button id=pa onclick=pay()></button></div><h3>History</h3><div id=L></div><h3>Settings for this person</h3><div class=r><input id=wa inputmode=decimal placeholder="Weekly allowance"><input id=go inputmode=decimal placeholder="Saving goal"><button onclick=set()>Save</button></div><div class=r><input id=pi placeholder="New person"><button onclick=ap()>Add</button><button id=rm onclick=rp()>Remove</button></div><script>
+let S,q=0,X=s=>s.replace(/</g,'&lt;'),$=c=>(c<0?'−$':'$')+(Math.abs(c)/100).toFixed(2),c=v=>Math.round(parseFloat(v.replace(',','.'))*100)
+try{S=JSON.parse(localStorage.al)}catch(e){}
+S=S||{k:[{n:'Me',h:[],a:500,g:0}],s:0}
+let sv=()=>{try{localStorage.al=JSON.stringify(S)}catch(e){}},bz=t=>self.mini&&mini('buzz',t).catch(()=>{}),K_=()=>S.k[S.s],bal=k=>k.h.reduce((a,x)=>a+x.a,0)
+let dr=()=>{let k=K_(),b=bal(k)
+K.innerHTML=S.k.map((x,i)=>`<button class="${i==S.s?'on':''}" onclick=S.s=${i},q=0,sv(),dr()>${X(x.n)}</button>`).join('')
+B.textContent=$(b);B.className=b<0?'m':''
+G.innerHTML=k.g?`<div class=bar><i style=width:${Math.max(0,Math.min(100,b/k.g*100))}%></i></div>${b>=k.g?'🎉 Goal reached!':$(k.g-b)+' to go for the '+$(k.g)+' goal'}`:''
+pa.textContent='Pay weekly allowance '+$(k.a);pa.hidden=!k.a
+wa.value=k.a?k.a/100:'';go.value=k.g?k.g/100:''
+L.innerHTML=k.h.slice(0,40).map((x,i)=>`<div><span>${X(x.m)}<br><small>${new Date(x.t).toLocaleDateString()}</small></span><b class="${x.a<0?'m':'p'}">${x.a>0?'+':''}${$(x.a)}</b><button onclick=dl(${i}) aria-label=Delete>✕</button></div>`).join('')||'<p>Nothing yet.</p>'
+rm.textContent=q?'Sure?':'Remove';rm.hidden=S.k.length<2}
+let add=(a,m)=>{K_().h.unshift({t:Date.now(),a,m});sv();dr()}
+tx=s=>{let v=c(am.value);if(!(v>0))return am.focus();let k=K_(),was=k.g&&bal(k)<k.g;add(s*v,nt.value.trim()||(s>0?'Earned':'Spent'));am.value=nt.value='';bz(was&&bal(k)>=k.g?'success':'light')}
+pay=()=>{add(K_().a,'Weekly allowance');bz('success')}
+dl=i=>{K_().h.splice(i,1);sv();dr()}
+set=()=>{let k=K_();k.a=c(wa.value)||0;k.g=c(go.value)||0;sv();dr()}
+ap=()=>{let n=pi.value.trim();if(n){S.k.push({n,h:[],a:K_().a,g:0});S.s=S.k.length-1;pi.value='';q=0;sv();dr()}}
+rp=()=>{if(!q){q=1;return dr()}S.k.splice(S.s,1);S.s=q=0;sv();dr()}
+dr()</script>

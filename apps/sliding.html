@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sliding 15-Puzzle</title><meta name=icon content=🀄><meta name=theme-color content=#3b2a5c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#3b2a5c;color:#fff;font:600 18px system-ui;padding:56px 16px max(24px,env(safe-area-inset-bottom));text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0 0 4px;font-size:26px}p{margin:6px 0;opacity:.9}#g{position:relative;width:min(92vw,440px);aspect-ratio:1;margin:24px auto;background:#0004;border-radius:18px}#g button{position:absolute;width:23%;height:23%;border:0;border-radius:12px;background:#f2c14e;color:#3b2a5c;font:800 min(9vw,40px) system-ui;transition:left .12s,top .12s}#g button.ok{background:#9fe0b4}.r{display:flex;gap:10px;justify-content:center}.r button{min-height:52px;padding:0 22px;border:0;border-radius:14px;background:#fff2;color:#fff;font:inherit}</style><h1>Sliding 15</h1><p id=s></p><div id=g></div><p id=m></p><div class=r><button onclick=N(3)>3×3</button><button onclick=N(4)>4×4</button><button onclick=N(5)>5×5</button></div><script>
+let n=4,B,mv,t0,on,E=[],bs={}
+try{bs=JSON.parse(localStorage.sl)||{}}catch(e){}
+let tm=()=>((Date.now()-t0)/1e3|0),fm=s=>(s/60|0)+':'+('0'+s%60).slice(-2)
+let D=()=>{let w=100/n;B.map((v,i)=>{if(!v)return;let b=E[v];b.style.width=b.style.height=w-2+'%';b.style.left=i%n*w+1+'%';b.style.top=(i/n|0)*w+1+'%';b.className=v==i+1?'ok':''})
+let b=bs[n];s.textContent=mv+' moves · '+(on?fm(tm()):'—')+(b?' · best '+b[0]+' moves, '+fm(b[1]):'')}
+let N=k=>{n=k;B=[...Array(n*n).keys()].map(i=>(i+1)%(n*n));let z=n*n-1,p=-1
+for(let i=0;i<n*n*40;i++){let c=[z-n,z+n,z%n?z-1:-1,z%n<n-1?z+1:-1].filter(j=>j>=0&&j<n*n&&j!=p);let j=c[Math.random()*c.length|0];B[z]=B[j];B[j]=0;p=z;z=j}
+g.innerHTML='';E=[];for(let v=1;v<n*n;v++){let b=document.createElement('button');b.textContent=v;b.onclick=()=>T(B.indexOf(v));g.append(E[v]=b)}
+mv=0;on=0;m.textContent='Tap a tile in line with the gap to slide it.';D()}
+let T=i=>{let z=B.indexOf(0),r=i/n|0,c=i%n,zr=z/n|0,zc=z%n,d
+if(r==zr)d=c>zc?1:-1;else if(c==zc)d=r>zr?n:-n;else return
+if(!on){on=1;t0=Date.now()}
+while(z!=i){B[z]=B[z+d];z+=d;mv++}B[i]=0
+if(B.every((v,j)=>v==(j+1)%(n*n))){on=0;let s=tm(),b=bs[n];if(!b||mv<b[0]||mv==b[0]&&s<b[1])bs[n]=[mv,s];try{localStorage.sl=JSON.stringify(bs)}catch(e){}
+m.textContent='Solved in '+mv+' moves, '+fm(s)+'! Pick a size to play again.';D();mv=0;return}
+D()}
+setInterval(()=>on&&D(),1e3)
+N(4)</script>

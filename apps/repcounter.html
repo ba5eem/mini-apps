@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rep Counter</title><meta name=icon content=🏋️><meta name=theme-color content=#ff8a1f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(24px,env(safe-area-inset-bottom));color:#fff;font:600 18px/1.3 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:12px;min-height:56px;min-width:56px}.r{display:flex;gap:10px;margin:10px 0;align-items:center}.r>*{flex:1;min-width:0}[hidden]{display:none!important}body{background:#ff8a1f;color:#2a1400;display:flex;flex-direction:column;height:100dvh}button{background:#0001}#n{flex:1;font-size:min(40vw,30vh);font-weight:800;font-variant-numeric:tabular-nums;background:#fff3;margin:10px 0}#n:active{background:#fff6}#f{background:#2a1400;color:#ff8a1f}#l{min-height:3em;font-size:16px}#l p{margin:4px 0}</style><button id=x></button><button id=n aria-label="Add one rep"></button><div class=r><button id=m>−1</button><button id=f>End set</button></div><div id=l></div><script>
+let A,bp=(f,d=.15)=>{try{A=A||new AudioContext;A.resume();let o=A.createOscillator(),g=A.createGain();g.gain.value=.3;o.frequency.value=f;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(_){}}
+let E='Push-ups,Squats,Sit-ups,Pull-ups,Lunges,Burpees,Dips,Crunches,Jumping jacks'.split(','),e=0,c=0,S=[],td=new Date().toDateString()
+try{let v=JSON.parse(localStorage.rc);e=v.e%E.length||0;if(v.d==td)c=v.c,S=v.s}catch(_){}
+let dr=()=>{try{localStorage.rc=JSON.stringify({e,c,s:S,d:td})}catch(_){}x.textContent=E[e]+' ▾';n.textContent=c;let t={};S.map(([i,v])=>(t[i]=t[i]||[]).push(v))
+l.innerHTML=Object.keys(t).map(i=>'<p>'+E[i]+': '+t[i].join(' + ')+' = <b>'+t[i].reduce((a,b)=>a+b)+'</b></p>').join('')||'<p>Tap the big number for every rep. End the set to log it. Tap the name to change exercise.</p>'}
+n.onclick=()=>{c++;bp(c%10?700:1000,.06);dr()}
+m.onclick=()=>{c&&c--;dr()}
+f.onclick=()=>{if(c)S.push([e,c]),c=0,bp(1200,.25);dr()}
+x.onclick=()=>{f.onclick();e=(e+1)%E.length;dr()}
+dr()</script>

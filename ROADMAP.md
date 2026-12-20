@@ -2,10 +2,10 @@
 
 | # | Milestone | Status |
 |---|---|---|
-| 1 | Audit and research | Done for the website and tools. The iPhone app could not be audited: its source isn't available here. See `docs/research-and-positioning.md`. |
+| 1 | Audit and research | Done. See `docs/research-and-positioning.md` and, for the iPhone app, `docs/ios-app-audit-and-plan.md`. |
 | 2 | Design agreement | Approved on the third proposal, "every square is a whole app". See `docs/design-direction.md`. |
-| 3 | Website | Built in `tools/site/` and `site/`, not yet deployed. Checked at phone and desktop widths. |
-| 4 | iPhone app | Not started. Blocked on access to the app's source, and needs a Mac with Xcode to build and test. |
+| 3 | Website | Built and deployed, with all 348 nano apps. Checked at phone and desktop widths. |
+| 4 | iPhone app | Plan approved and written (`docs/ios-app-audit-and-plan.md`). Not yet built: it needs a Mac with Xcode. Checklist in `reader/TESTING.md`. |
 | 5 | Polish and validation | Not started. |
 
 ## Before launch, outside the redesign

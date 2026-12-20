@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Reading Log</title><meta name=icon content=📒><meta name=theme-color content=#6b4226><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;background:#6b4226}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffb}.r{display:flex;gap:8px;margin:8px 0;align-items:center}.r>*{flex:1}.on{background:#fff;color:#000}h1{position:absolute;top:62px;left:16px;margin:0;font-size:24px}h3{margin:16px 0 4px;font-size:14px;opacity:.75}.w{display:flex;flex-wrap:wrap;gap:8px}.s{display:flex;gap:8px}.s div{flex:1;background:#fff1;border-radius:14px;padding:8px 4px;font-size:13px;text-align:center}.s b{display:block;font-size:22px}.bk{background:#fff1;border-radius:14px;padding:10px;margin:8px 0}.bar{height:8px;border-radius:4px;background:#fff2;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#f4c27a}.bk input{flex:0 0 96px}.bk small,#F small{opacity:.7}#F div{border-bottom:1px solid #fff2;padding:6px 0;display:flex}#F span{flex:1}#F button{background:0}</style><h1>📖 Reading Log</h1><div class=s id=S></div><h3>Reading now</h3><div id=R></div><div class=r><input id=bt placeholder="Book title"><input id=bp inputmode=numeric placeholder=Pages style="flex:0 0 80px"><button onclick=ab() style="flex:0 0 70px">Add</button></div><h3 id=FH></h3><div id=F></div><div class=r><span>Yearly goal (books)</span><input id=yg inputmode=numeric onchange="S.g=+yg.value||0;sv();dr()" style="flex:0 0 80px"></div><script>
+let S,X=s=>s.replace(/</g,'&lt;'),dk=t=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5),Y=new Date().getFullYear()
+try{S=JSON.parse(localStorage.rl)}catch(e){}
+S=S||{b:[],d:{},g:12}
+let sv=()=>{try{localStorage.rl=JSON.stringify(S)}catch(e){}},bz=t=>self.mini&&mini('buzz',t).catch(()=>{})
+let dr=()=>{let t=dk(Date.now()),n=S.d[t]?t:t-1,k=0,w=0,i
+while(S.d[n])k++,n--
+for(i=0;i<7;i++)w+=S.d[t-i]||0
+let fin=S.b.filter(b=>b.f&&new Date(b.f).getFullYear()==Y)
+document.getElementById('S').innerHTML=`<div>Streak<b>${k}🔥</b>days</div><div>This week<b>${w}</b>pages</div><div>${Y}<b>${fin.length}${S.g?'/'+S.g:''}</b>books</div>`
+R.innerHTML=S.b.map((b,i)=>b.f?'':`<div class=bk><div>${X(b.t)}</div><div class=bar><i style=width:${b.p/b.n*100}%></i></div><div class=r style=margin:0><small>Page ${b.p} of ${b.n} · ${Math.round(b.p/b.n*100)}%</small><input id=p${i} inputmode=numeric placeholder="Page"><button onclick=up(${i}) style="flex:0 0 70px">Save</button></div></div>`).join('')||'<p>Add the book you\'re reading.</p>'
+FH.textContent=fin.length?'Finished in '+Y:''
+F.innerHTML=S.b.map((b,i)=>b.f?`<div><span>✅ ${X(b.t)}<br><small>${b.n} pages · ${new Date(b.f).toLocaleDateString()}</small></span><button onclick=dl(${i}) aria-label=Delete>✕</button></div>`:'').join('')
+yg.value=S.g||''}
+ab=()=>{let t=bt.value.trim(),n=+bp.value|0;if(!t||n<1)return(t?bp:bt).focus();S.b.unshift({t,n,p:0});bt.value=bp.value='';sv();dr()}
+up=i=>{let b=S.b[i],v=Math.min(b.n,+document.getElementById('p'+i).value|0),d=dk(Date.now());if(v>b.p)S.d[d]=(S.d[d]||0)+v-b.p;b.p=v;if(v>=b.n){b.f=Date.now();bz('success')}else bz('light');sv();dr()}
+dl=i=>{S.b.splice(i,1);sv();dr()}
+dr()</script>

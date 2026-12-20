@@ -1,0 +1,39 @@
+# Trying the Bitzy changes on a Mac and an iPhone
+
+These changes were written without a Mac. The syntax of every Swift file was checked and the new logic was run on Linux, but the app has **not been built**. Expect a few compile errors the first time; send them back and they'll be fixed.
+
+## Build and test
+
+```bash
+open reader/MiniReader.xcodeproj
+```
+
+1. Choose your iPhone (the Simulator has no camera) and press Run.
+2. Press Command-U to run the tests. There were 12; there are now 17.
+
+## What to check on the phone
+
+| # | Do this | Expect |
+|---|---|---|
+| 1 | Delete the app, install, open | The welcome screen once: mosaic, headline in Fraunces, "Start scanning". The camera question comes after the button, not before. |
+| 2 | Home screen | The name is Bitzy and the icon is the black square with the lit orange centre. |
+| 3 | Point at a nano app code | A full screen in the app's colour with its name and size. Nothing runs yet. |
+| 4 | Tap Open | It plays. Close it. The same code, still in view, does not pop up again. |
+| 5 | Move away for a few seconds, point again | The found screen comes back, now saying "You already have". |
+| 6 | Scan a new one, tap Keep for later | Back to the camera. The bar at the bottom counts one more. |
+| 7 | Scan a new one, tap the X | Back to the camera. The count does not change. |
+| 8 | Scan an ordinary web code | A card: "No app inside this one", the address, Open in Safari. |
+| 9 | Scan a Wi-Fi code | A card: "No app inside this one". |
+| 10 | Tap the bar at the bottom | The collection slides up. Folders, drag to rearrange, Edit and delete work as before. |
+| 11 | Collection, gear, Reset All Permissions | An app that had the camera asks again. |
+| 12 | Paste a copied `miniapp:` code, from the camera and from the collection | The found screen. |
+| 13 | Photo button, pick a picture of a code | The found screen. |
+| 14 | With an older build that has apps saved, install over it | No welcome. Every app, folder and saved score is still there. |
+| 15 | Shortcuts: "Open Nano App" | Plays the chosen app. Shortcuts made before the rename still work. |
+| 16 | Scan a `miniapp:` code with the iPhone's own Camera app | Bitzy opens on the found screen. (The Camera handing over was confirmed on the old build.) |
+| 17 | Dark mode, and Larger Text in Settings | Everything reads; nothing is cut off. |
+| 18 | VoiceOver | The found screen, cards and bar are all read out and reachable. |
+
+## What did not change
+
+Reading codes, the network block, per-app storage, the hardware bridge, the bundle identifier, the `miniapp:` address and the saved-data keys.

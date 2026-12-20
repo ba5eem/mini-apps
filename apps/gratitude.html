@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Gratitude Journal</title><meta name=icon content=🙏><meta name=theme-color content=#6b4a7a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#6b4a7a;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffa}.r{display:flex;gap:8px;margin:8px 0}.r>*{flex:1}.on{background:#fff;color:#000}h1{position:fixed;top:60px;left:0;right:0;margin:0;font-size:22px}input{width:100%;margin:5px 0;text-align:left;user-select:text}p{opacity:.8;font-size:15px}.d{text-align:left;background:#fff1;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:400}.d b{font-size:13px;opacity:.7}</style><h1>🙏 Gratitude</h1><p id=S></p><div id=F></div><p id=M></p><div id=L></div><script>
+let D;try{D=JSON.parse(localStorage.gj)}catch(e){}D=D||{}
+let k=t=>new Date(t).toLocaleDateString('en-CA'),T=k(Date.now()),sv=()=>{try{localStorage.gj=JSON.stringify(D)}catch(e){}}
+let fm=d=>new Date(d+'T12:00').toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})
+F.innerHTML=[0,1,2].map(i=>`<input id=i${i} placeholder="${['Today I am grateful for…','Someone who helped me…','A small good moment…'][i]}" maxlength=140>`).join('')
+let st=()=>{let n=0,t=Date.now();if(!D[T])t-=864e5;while(D[k(t)])n++,t-=864e5;return n}
+let draw=()=>{let n=st(),ds=Object.keys(D).sort().reverse(),o=ds.filter(d=>d!=T)
+S.textContent=n?`🔥 ${n} day streak · ${ds.length} days written`:'Write three good things. Saved as you type.'
+let r=o.length&&D[o[Math.random()*o.length|0]];M.innerHTML=r?'✨ Remember: '+r.filter(x=>x)[0]?.replace(/</g,'&lt;'):''
+L.innerHTML=o.slice(0,30).map(d=>`<div class=d><b>${fm(d)}</b><br>${D[d].filter(x=>x).map(x=>'• '+x.replace(/</g,'&lt;')).join('<br>')}</div>`).join('')}
+for(let i=0;i<3;i++){let e=self['i'+i];e.value=(D[T]||[])[i]||'';e.oninput=()=>{let a=D[T]||['','',''];a[i]=e.value.trim();a.some(x=>x)?D[T]=a:delete D[T];sv();S.textContent=st()+' day streak 🔥'}
+e.onchange=draw}
+draw()</script>

@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf-8><title>Binary Lesson</title><meta name=icon content=0️⃣><meta name=theme-color content=#0d2b24><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:40px 14px max(24px,env(safe-area-inset-bottom));background:#0d2b24;color:#dfe;font:600 17px/1.4 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:52px}#h{height:80px;margin:0;opacity:.8}#d{font-size:72px;font-variant-numeric:tabular-nums;margin:10px 0 0}#e{min-height:2.8em;opacity:.8;font-weight:400;font-size:15px}#b{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:16px 0}#b button{min-height:76px;font-size:30px;padding:0}#b button.on{background:#3d9;color:#0d2b24}#b small{display:block;font-size:11px;opacity:.7}#r{display:flex;gap:10px}#r button{flex:1}#m{min-height:2em;font-size:22px;margin:14px 0}</style><p id=h>Each switch is a bit. Turn bits on to add up their values.</p><div id=d>0</div><div id=e></div><div id=b></div><p id=m></p><div id=r><button id=c>Clear</button><button id=g>Challenge</button></div><script>
+let v=0,T=-1,s=0,B=0,W=[128,64,32,16,8,4,2,1]
+try{B=+localStorage.bb||0}catch(e){}
+let q=()=>{b.innerHTML='';W.forEach(w=>{let x=document.createElement('button'),o=v&w;x.className=o?'on':'';x.innerHTML=(o?1:0)+'<small>'+w+'</small>';x.ariaLabel='bit '+w;x.onclick=()=>{v^=w;q()};b.append(x)})
+d.textContent=v;let p=W.filter(w=>v&w);e.textContent=(v.toString(2).padStart(8,0))+' = '+(p.join(' + ')||'0')
+if(T<0)m.textContent='Explore: make any number from 0 to 255';else if(v==T){s++;if(s>B){B=s;try{localStorage.bb=B}catch(e){}}m.textContent='✓ '+T+'! Streak '+s+' · Best '+B;T=-2;setTimeout(n,1200)}else if(T>=0)m.textContent='Make '+T+' · Streak '+s+' · Best '+B}
+let n=()=>{T=1+Math.random()*(s<3?15:s<6?63:255)|0;v=0;g.textContent='Skip';q()}
+c.onclick=()=>{v=0;q()}
+g.onclick=()=>{if(T>=0)s=0;n()}
+q()</script>

@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tone Generator</title><meta name=icon content=〰️><meta name=theme-color content=#123a4d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px}.r{display:flex;gap:10px;margin-bottom:10px}.r>*{flex:1;min-width:0}p{margin:0 0 16px}.on,.m{background:#fff;color:#000}
+body{background:#123a4d}#o{font-size:56px;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}input{width:100%;accent-color:#6fd3ff;margin:14px 0 18px;height:44px}#w button{padding:14px 2px;font-size:16px}small{opacity:.75}</style><div id=o></div><p id=nn></p><input id=i type=range min=0 max=1000 aria-label=Frequency><div class=r><button id=m1>−1 semitone</button><button id=p1>+1 semitone</button></div><div class=r id=w></div>Volume<input id=v type=range min=0 max=100 aria-label=Volume><button id=g class=m style=width:100%></button><p><small>Start quiet. No sound? Turn off Silent Mode. Phone speakers can't play very low tones.</small></p><script>
+let sv=(k,x)=>{try{if(x!=null)localStorage['tg'+k]=x;return localStorage['tg'+k]}catch(e){}}
+let f=+sv('f')||440,ty=sv('w')||'sine',vo=+(sv('v')??30),A,O,G,on=0,N='C C# D D# E F F# G G# A A# B'.split(' ')
+let up=()=>{f=Math.min(2e4,Math.max(20,f));o.textContent=(f<1e3?f.toFixed(1):Math.round(f))+' Hz';let s=Math.round(12*Math.log2(f/440)),c=Math.round(1200*Math.log2(f/440)-100*s);nn.textContent='Nearest note '+N[(s+57+1200)%12]+(Math.floor((s+57)/12))+' '+(c>0?'+':'')+c+' cents'
+i.value=Math.round(1e3*Math.log(f/20)/Math.log(1e3));v.value=vo;g.textContent=on?'Stop':'Play';[...w.children].map(b=>b.className=b.id==ty?'on':'')
+if(O){O.type=ty;O.frequency.setTargetAtTime(f,A.currentTime,.02);G.gain.setTargetAtTime(on?(vo/100)**2*.5:0,A.currentTime,.03)}sv('f',f);sv('w',ty);sv('v',vo)}
+for(let t of['sine','square','sawtooth','triangle']){let b=document.createElement('button');b.id=t;b.textContent=t=='sawtooth'?'saw':t;b.onclick=()=>{ty=t;up()};w.append(b)}
+i.oninput=()=>{f=20*1e3**(i.value/1e3);f=f<100?Math.round(f*10)/10:Math.round(f);up()}
+v.oninput=()=>{vo=+v.value;up()}
+m1.onclick=()=>{f*=2**(-1/12);up()};p1.onclick=()=>{f*=2**(1/12);up()}
+g.onclick=()=>{if(!A){A=new AudioContext;O=A.createOscillator();G=A.createGain();G.gain.value=0;O.connect(G).connect(A.destination);O.start()}A.resume();on=!on;up()}
+up()</script>

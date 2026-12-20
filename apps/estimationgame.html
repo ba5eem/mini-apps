@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset=utf-8><title>Estimation Game</title><meta name=icon content=🎳><meta name=theme-color content=#0f5257><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#0f5257;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:#0f5257;border:0;border-radius:14px;background:#fff;padding:16px;min-height:56px;width:100%}h1{margin:0 0 16px;font-size:25px;line-height:1.25;min-height:5em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}#v{font-size:44px;opacity:1}input{width:100%;height:56px;margin:8px 0 24px;accent-color:#fc6}#e{min-height:4em}</style><p id=t></p><h1 id=m></h1><p id=v></p><input type=range id=r min=0 max=1000><p id=e></p><button id=o></button><script>
+// ===== CONTENT: answer|question =====
+let N=8,DATA=`330|How tall is the Eiffel Tower, in meters?
+8849|How high is Mount Everest, in meters?
+206|How many bones are in an adult human body?
+1969|In what year did humans first land on the Moon?
+384400|How far is the Moon from Earth, on average, in km?
+40075|How long is Earth's equator, in km?
+6650|How long is the Nile, roughly, in km?
+100|At sea level, water boils at how many °C?
+8|How many minutes does sunlight take to reach Earth?
+5500|How hot is the surface of the Sun, in °C?
+42195|How long is a marathon, in meters?
+10900|How deep is the deepest point of the ocean, in meters?
+300000|How fast is light, in km per second?
+115|How tall is the tallest known tree, in meters?
+1440|How many minutes are in a day?
+72|How many heartbeats a minute is a typical resting adult heart?
+195|How many countries are in the world, roughly?
+4600|How old is Earth, in millions of years?`
+// ===== ENGINE =====
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(x){}}
+let mix=a=>{for(let i=a.length;i;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+let Q=DATA.split('\n').map(q=>q.split('|')),b=+save('b')||0,i,s,L,a,lo,st
+let nice=x=>{let p=10**Math.max(0,Math.floor(Math.log10(x))-1);return Math.round(x/p)*p}
+let val=()=>nice(lo*1e4**(r.value/1e3)),f=n=>n.toLocaleString('en')
+r.oninput=()=>{if(!st)v.textContent=f(val())}
+let next=()=>{e.textContent='';if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b;m.textContent='Total '+s+' of '+N*100;v.textContent='';r.hidden=1;o.textContent='Play again';o.onclick=start;return}
+let q;[a,q]=L[i++];a=+a;st=0;lo=a/10**(.5+Math.random()*3);r.hidden=0;r.value=500;m.textContent=q;r.oninput()
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;o.textContent='Lock in';o.onclick=lock}
+let lock=()=>{let g=val(),d=Math.abs(Math.log10(g/a)),p=Math.max(0,Math.round(100-d*100));s+=p;st=1
+v.textContent=f(a);e.textContent='You said '+f(g)+' · +'+p+(p>89?' Spot on!':p>59?' Close':p>29?' Not bad':' Way off')
+o.textContent=i<N?'Next':'See total';o.onclick=next}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Gradient Maker</title><meta name=icon content=🌅><meta name=theme-color content=#333><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 16px max(20px,env(safe-area-inset-bottom));color:#fff;font:600 15px system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}#b{background:#0008;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:20px;padding:14px;display:grid;gap:8px}label{display:flex;align-items:center;gap:10px}label b{width:64px}input{flex:1;height:36px;accent-color:#fff}code{font:13px/1.35 ui-monospace,monospace;background:#0006;border-radius:10px;padding:8px;word-break:break-all;min-height:3.9em}.r{display:flex;gap:8px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff3;height:50px}</style><div id=b><label><b>Start</b><input type=range id=h1 max=360></label><label><b>End</b><input type=range id=h2 max=360></label><label><b>Middle</b><input type=range id=h3 min=-1 max=360></label><label><b>Light</b><input type=range id=lt min=20 max=80></label><label><b>Angle</b><input type=range id=an max=360 step=15></label><code id=o></code><div class=r><button id=ty></button><button id=rn>Random</button><button id=cp>Copy CSS</button></div></div><script>
+let I=[h1,h2,h3,lt,an],T=0,g
+try{let s=JSON.parse(localStorage.gm);s.v.forEach((v,i)=>I[i].value=v);T=s.T}catch(e){h1.value=20;h2.value=280;h3.value=-1;lt.value=55;an.value=135}
+let c=h=>`hsl(${h} 80% ${lt.value}%)`
+let up=()=>{let st=[h1,h3,h2].filter(e=>e.value>=0).map(e=>c(e.value)).join(', ')
+g=(T?'radial-gradient(circle, ':'linear-gradient('+an.value+'deg, ')+st+')';document.body.style.background=g;o.textContent='background: '+g+';';ty.textContent=T?'Radial':'Linear';an.disabled=T;h3.previousSibling.textContent=h3.value<0?'No mid':'Middle'
+try{localStorage.gm=JSON.stringify({v:I.map(e=>e.value),T})}catch(e){}}
+I.forEach(e=>e.oninput=up)
+ty.onclick=()=>{T=1-T;up()}
+rn.onclick=()=>{let r=n=>Math.random()*n|0;h1.value=r(360);h2.value=(+h1.value+60+r(180))%360;h3.value=r(2)?r(360):-1;lt.value=35+r(35);an.value=r(24)*15;up()}
+cp.onclick=()=>{let s=o.textContent;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>cp.textContent='Copied!',()=>cp.textContent='Not allowed').finally(()=>setTimeout(()=>cp.textContent='Copy CSS',1500))}
+up()
+</script>

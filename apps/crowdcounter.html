@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Crowd Counter</title><meta name=icon content=👥><meta name=theme-color content=#1f6b45><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;padding:56px 16px max(20px,env(safe-area-inset-bottom));background:#1f6b45;color:#fff;font:700 18px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .3s}button{font:inherit;color:inherit;border:0;border-radius:16px;background:#0003;min-height:48px}p{margin:4px 0;font-weight:500}#n{font-size:min(30vw,140px);line-height:1;margin:6px 0 0;font-variant-numeric:tabular-nums}#q{height:10px;border-radius:5px;background:#0003;margin:10px 0}#q i{display:block;height:10px;border-radius:5px;background:#fff;transition:width .2s}#a{flex:1;display:flex;gap:12px;margin:8px 0}#a button{flex:1;font-size:44px}#i{flex:2!important;background:#fff3!important}.r{display:flex;gap:8px;align-items:center}.r button{flex:1}.r span{flex:1.4;font-weight:500}</style><p>People inside</p><div id=n></div><p id=s></p><div id=q><i id=bar></i></div><div id=a><button id=o aria-label="One out">−</button><button id=i aria-label="One in">+</button></div><div class=r><button id=dn aria-label="Lower limit">−10</button><span id=cp></span><button id=up aria-label="Raise limit">+10</button></div><div class=r style=margin-top:8px><button id=z>Reset</button></div><script>
+let c=0,cap=100,tot=0,k,st=0
+try{[c,cap,tot]=JSON.parse(localStorage.cc)}catch(e){}
+let bz=t=>{if(self.mini)mini('buzz',t).catch(e=>{})}
+let d=()=>{let f=c/cap;n.textContent=c;s.textContent=(c>=cap?'FULL · ':f>=.9?'Nearly full · ':'')+'Total in today: '+tot;bar.style.width=Math.min(f,1)*100+'%'
+cp.textContent='Limit '+cap;document.body.style.background=c>=cap?'#a3262a':f>=.9?'#a8650c':'#1f6b45';z.textContent='Reset'
+try{localStorage.cc=JSON.stringify([c,cap,tot])}catch(e){}}
+i.onclick=()=>{c++;tot++;bz(c==cap?'error':c==Math.ceil(cap*.9)?'medium':'light');d()}
+o.onclick=()=>{if(c){c--;bz('light')}d()}
+up.onclick=()=>{cap+=10;d()};dn.onclick=()=>{cap=Math.max(10,cap-10);d()}
+z.onclick=()=>{if(st){c=tot=st=0;d()}else{st=1;z.textContent='Tap again to clear count and total';setTimeout(()=>{st=0;z.textContent='Reset'},3000)}}
+d()</script>

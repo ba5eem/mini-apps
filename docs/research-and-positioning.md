@@ -8,7 +8,7 @@ Milestone 1. Written 2026-12-20. Bitzy is the working name for what the reposito
 
 | Part | What it is |
 |---|---|
-| `apps/` | 76 tiny apps, each one HTML file: 35 games, 37 utilities, 4 business samples. 23 use iPhone hardware. |
+| `apps/` | 76 tiny apps at the time of the audit, each one HTML file: 35 games, 37 utilities, 4 business samples. 23 use iPhone hardware. (348 since.) |
 | `tools/pack.js` | Deflates an app and writes it as `miniapp:<base64url>`. Hard limit 2,953 characters, which is the most a QR code holds. |
 | `tools/make-qr.js` | Makes a PNG code, or a printable SVG sheet with a small "Get the reader" code beside it. |
 | `tools/build-site.js` | A 100-line static generator with no framework. It fills the templates in `tools/site/` and writes `site/`. |
@@ -113,7 +113,7 @@ Everything else follows from it: offline, instant, private, nothing to host.
 - **A multilingual menu or a city-wide treasure hunt.** Neither exists in the library. A two-language menu would fit in one code. A hunt would be one code per stop, each stop a separate tiny app, and it could not know which stops you had visited unless that was designed in. Build a sample first, then tell the story.
 - **Android.** There is no Android reader.
 - **Anything that needs a server:** orders, bookings, live prices, analytics for the business.
-- **That it works with the iPhone camera.** It needs Bitzy.
+- **That it works with the iPhone camera alone.** It needs Bitzy installed. With Bitzy installed, the Camera app does open `miniapp:` codes and hands them to Bitzy (confirmed by the owner on a phone, 20 December 2026), and the site says so.
 
 ### Naming
 

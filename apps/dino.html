@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dino Jump</title><meta name=icon content=🦖><meta name=theme-color content=#f4efe4><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#f4efe4;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,G,y=0,v,O,s,sp,t,on=0,b=0,l=0,w=0,A
+try{b=+localStorage.b||0}catch(e){}
+let N=()=>{y=0;v=0;O=[];s=0;sp=320;t=1;on=1}
+let J=()=>{if(y==0){v=820;if(A){let o=A.createOscillator(),g=A.createGain();o.frequency.setValueAtTime(500,A.currentTime);o.frequency.exponentialRampToValueAtTime(900,A.currentTime+.1);g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.15);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.15)}}}
+onpointerdown=()=>{try{A=A||new AudioContext}catch(e){}on?J():performance.now()>w&&(N(),J())}
+let R=(X,Y,a,h,f)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)},T=(m,Y,z)=>{x.fillStyle='#333';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,Y)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';R(0,0,W,H,'#f4efe4');G=H*.62;R(0,G,W,2,'#555')
+if(on){s+=e*sp/40;sp+=e*9;v-=2600*e;y=Math.max(0,y+v*e);if(y==0)v=0;t-=e
+if(t<0){let q=s>40&&Math.random()<.3;O.push(q?[W,G-50-Math.random()*40,40,22,1]:[W,G-30-Math.random()*25,16+Math.random()*16,0,0]);t=(.7+Math.random()*.9)*320/sp+.35}
+}
+let X=50,Y=G-y-44
+R(X,Y,30,32,'#476');R(X+18,Y-14,24,18,'#476');R(X+34,Y-10,4,4,'#fff');on&&(n/90|0)%2&&!y?R(X+4,Y+32,8,10,'#476'):R(X+4,Y+32,8,12,'#476');R(X+20,Y+32,8,(n/90|0)%2||y?12:10,'#476')
+O=(O||[]).filter(o=>{if(on)o[0]-=sp*e;let[a,B,ww,f,q]=o,h=q?f:G-B;q?(R(a,B,ww,8,'#a54'),R(a+(n/150|0)%2*20,B-(n/150|0)%2*10+4,20,10,'#a54')):(R(a,B,ww,h,'#3a6'),R(a-6,B+10,6,12,'#3a6'),R(a+ww,B+6,6,12,'#3a6'))
+if(on&&a<X+38&&a+ww>X+4&&(q?B<Y+44&&B+16>Y-14:Y+44>B)){on=0;b=Math.max(b,s|0);w=n+600;try{localStorage.b=b}catch(e){}}return a>-60})
+x.textAlign='center';on?T(s|0,G+80,44):(T('DINO JUMP',G+70,40),T(s+1?`Score ${s|0}   Best ${b}`:'Tap to jump cacti and low birds.',G+110,s+1?22:15),T('Tap to play',G+150,18))
+requestAnimationFrame(F)}
+F(0)</script>

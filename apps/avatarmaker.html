@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Avatar Maker</title><meta name=icon content=🙂><meta name=theme-color content=#2a2140><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:110px 16px max(20px,env(safe-area-inset-bottom));background:#2a2140;color:#fff;font:600 16px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}canvas{width:250px;height:250px;border-radius:28px;display:block;margin:0 auto 14px}#g{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:6px}button small{display:block;opacity:.65;font-size:12px}#g>:nth-child(7){grid-column:span 2}.m{background:#fc5;color:#2a2140}#o{position:fixed;inset:0;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px}#cl{padding:0 40px}#o img{width:260px;border-radius:28px}</style><canvas id=v width=500 height=500></canvas><div id=g></div><div id=o><img id=im alt=Avatar>Press and hold the picture to save it<button id=cl>Done</button></div><script>
+let x=v.getContext('2d'),P=Math.PI,O=[['Skin',['#f9d7b5','#e8b48a','#c68650','#8d5a34','#5a3720','#f2c6a0']],['Hair',['Short','Long','Bun','Spiky','Curly','Bald','Bob']],['Hair color',['#2b1a10','#6b3d1f','#d8a84e','#b23a1e','#888','#3d6bd8','#d84ea8']],['Eyes',['Dots','Wide','Happy','Sleepy','Wink']],['Mouth',['Smile','Grin','Oh','Flat']],['Extra',['None','Glasses','Blush','Beard','Shades']],['Background',['#7fd1c7','#f7a76c','#a99cf0','#f3e07a','#e98aa6','#9bd17f','#444']]],S=O.map(_=>0)
+try{S=JSON.parse(localStorage.av)||S}catch(e){}
+let c=(f,s)=>{x.fillStyle=f;x.beginPath();s();x.fill()},ci=(X,Y,r,a=0,b=2*P)=>x.arc(X,Y,r,a,b),L=(w,s)=>{x.lineWidth=w;x.strokeStyle='#222';x.lineCap='round';x.beginPath();s();x.stroke()}
+let draw=()=>{let [k,h,hc,e,m,ex,bg]=O.map((o,i)=>o[1][S[i]]),H=()=>x.fillStyle=hc
+x.fillStyle=bg;x.fillRect(0,0,500,500)
+c(k,()=>x.rect(205,330,90,80));c(k,()=>{x.ellipse(250,520,170,130,0,0,2*P)})
+if(h=='Long')c(hc,()=>x.roundRect(100,140,300,280,60));if(h=='Bob')c(hc,()=>x.roundRect(110,130,280,230,90))
+c(k,()=>ci(250,240,130))
+if(h=='Short'||h=='Long'||h=='Bob')c(hc,()=>{ci(250,230,135,P*1.02,P*1.98);x.ellipse(250,170,120,50,0,P,0)})
+if(h=='Bun'){c(hc,()=>ci(250,85,48));c(hc,()=>ci(250,225,133,P*1.05,P*1.95))}
+if(h=='Spiky'){H();x.beginPath();for(let i=0;i<6;i++){x.moveTo(130+i*40,180);x.lineTo(150+i*40,80+i%2*30);x.lineTo(170+i*40,180)}x.fill();c(hc,()=>ci(250,235,132,P*1.1,P*1.9))}
+if(h=='Curly')for(let i=0;i<11;i++)c(hc,()=>ci(250+Math.cos(P+i*P/10)*120,215+Math.sin(P+i*P/10)*95,38))
+let E=X=>{if(e=='Dots')c('#222',()=>ci(X,235,12));if(e=='Wide'){c('#fff',()=>ci(X,235,24));c('#222',()=>ci(X+4,238,12))}if(e=='Happy')L(9,()=>ci(X,245,18,P*1.15,P*1.85));if(e=='Sleepy')L(9,()=>ci(X,232,18,P*.15,P*.85))
+if(e=='Wink')X>250?L(9,()=>{x.moveTo(X-16,236);x.lineTo(X+16,236)}):c('#222',()=>ci(X,235,12))}
+if(ex=='Beard'){c(hc,()=>ci(250,245,131,0,P));c(k,()=>x.ellipse(250,300,52,30,0,0,2*P))}
+E(200);E(300)
+if(m=='Smile')L(10,()=>ci(250,285,45,P*.2,P*.8));if(m=='Grin')c('#7a1f2b',()=>ci(250,290,42,0,P));if(m=='Oh')c('#7a1f2b',()=>ci(250,315,17));if(m=='Flat')L(10,()=>{x.moveTo(215,315);x.lineTo(285,315)})
+if(ex=='Glasses'||ex=='Shades'){if(ex=='Shades'){c('#111',()=>ci(200,235,34));c('#111',()=>ci(300,235,34))}L(8,()=>{ci(200,235,36);x.moveTo(236,235);x.lineTo(264,235);x.moveTo(336,235);ci(300,235,36)})}
+if(ex=='Blush'){c('#f5768a88',()=>ci(165,290,22));c('#f5768a88',()=>ci(335,290,22))}
+try{localStorage.av=JSON.stringify(S)}catch(e){}
+g.replaceChildren(...O.map((o,i)=>{let b=document.createElement('button'),v=o[1][S[i]];b.innerHTML='<small></small>';b.firstChild.textContent=o[0];b.append(v[0]=='#'?'\xa0':v);if(v[0]=='#')b.style.boxShadow='inset 0 -14px '+v;b.onclick=()=>{S[i]=(S[i]+1)%o[1].length;draw()};return b}),Object.assign(document.createElement('button'),{textContent:'🎲 Random',className:'m',onclick:()=>{S=O.map(o=>Math.random()*o[1].length|0);draw()}}),Object.assign(document.createElement('button'),{textContent:'Save image',className:'m',onclick:()=>{im.src=v.toDataURL();o.style.display='flex'}}))}
+cl.onclick=()=>o.style.display='none'
+draw()</script>

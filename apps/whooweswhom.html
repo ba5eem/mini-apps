@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Who Owes Whom</title><meta name=icon content=🤑><meta name=theme-color content=#14586e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;background:#14586e}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffb}.r{display:flex;gap:8px;margin:8px 0;align-items:center}.r>*{flex:1}.on{background:#fff;color:#000}h1{position:absolute;top:62px;left:16px;margin:0;font-size:24px}h3{margin:16px 0 4px;font-size:14px;opacity:.75}.w{display:flex;flex-wrap:wrap;gap:8px}.c{background:#fff1;border-radius:14px;padding:10px;margin:8px 0}.l div{display:flex;align-items:center;gap:8px;border-bottom:1px solid #fff2;padding:4px 0}.l span{flex:1}.l small{opacity:.7}.l button{background:0}.l .pd{background:#fff;color:#000;padding:6px 12px}.p{color:#9ef0b0}.m{color:#ffb4b4}#SP button{padding:6px 12px}</style><h1>🤑 Who Owes Whom</h1><h3>Settle up</h3><div id=ST class="c l"></div><h3>Add expense</h3><div class=c><div class=r><input id=de placeholder="What was it?"><input id=am inputmode=decimal placeholder=Amount style="flex:0 0 100px"></div><div class=r><span style="flex:0 0 auto">Paid by</span><select id=pb></select></div><div>Split between</div><div id=SP class=w style="margin:6px 0"></div><button onclick=ae() style=width:100%>Add expense</button></div><h3>Balances</h3><div id=BL class="c l"></div><h3>Expenses</h3><div id=EL class=l></div><h3>People</h3><div class=r><input id=pi placeholder=Name><button onclick=ap() style="flex:0 0 80px">Add</button></div><div class=r><button id=cl onclick=ca()>Clear everything</button></div><script>
+let S,q=0,X=s=>s.replace(/</g,'&lt;'),$=c=>'$'+(Math.abs(c)/100).toFixed(2),sel
+try{S=JSON.parse(localStorage.wo)}catch(e){}
+S=S||{p:[],e:[]}
+sel=new Set(S.p)
+let sv=()=>{try{localStorage.wo=JSON.stringify(S)}catch(e){}}
+let bal=()=>{let b={};S.p.map(n=>b[n]=0);S.e.map(e=>{let k=e.s.length,f=Math.floor(e.a/k),r=e.a-f*k;b[e.p]+=e.a;e.s.map((n,i)=>b[n]-=f+(i<r))});return b}
+let dr=()=>{let b=bal(),D=[],C=[],T=[]
+S.p.map(n=>b[n]<0?D.push([n,-b[n]]):b[n]>0&&C.push([n,b[n]]))
+D.sort((x,y)=>y[1]-x[1]);C.sort((x,y)=>y[1]-x[1])
+for(let i=0,j=0;i<D.length&&j<C.length;){let a=Math.min(D[i][1],C[j][1]);T.push([D[i][0],C[j][0],a]);D[i][1]-=a;C[j][1]-=a;D[i][1]||i++;C[j][1]||j++}
+ST.innerHTML=T.map((t,i)=>`<div><span><b>${X(t[0])}</b> pays <b>${X(t[1])}</b> ${$(t[2])}</span><button class=pd onclick=pd(${i})>Paid</button></div>`).join('')||(S.e.length?'🎉 All square!':'Add people below, then an expense.')
+pd=i=>{let t=T[i];S.e.unshift({d:'Payment',a:t[2],p:t[0],s:[t[1]],y:1});sv();dr();self.mini&&mini('buzz','success').catch(()=>{})}
+BL.innerHTML=S.p.map(n=>`<div><span>${X(n)}</span><b class="${b[n]<0?'m':'p'}">${b[n]<0?'owes '+$(b[n]):b[n]?'is owed '+$(b[n]):'even'}</b></div>`).join('')||'No one yet.'
+let o=pb.value;pb.innerHTML=S.p.map(n=>`<option>${X(n)}</option>`).join('');if(S.p.includes(o))pb.value=o
+SP.innerHTML=S.p.map((n,i)=>`<button class="${sel.has(n)?'on':''}" onclick=tg(${i})>${X(n)}</button>`).join('')
+EL.innerHTML=S.e.map((e,i)=>`<div><span>${e.y?'💸':'🧾'} ${X(e.d)} · ${$(e.a)}<br><small>${X(e.p)} ${e.y?'paid '+X(e.s[0]):'paid, split '+e.s.length+' ways'}</small></span><button onclick=dl(${i}) aria-label=Delete>✕</button></div>`).join('')||'<p>No expenses yet.</p>'
+cl.textContent=q?'Tap again to clear':'Clear everything'}
+tg=i=>{let n=S.p[i];sel.has(n)?sel.delete(n):sel.add(n);dr()}
+ae=()=>{let a=Math.round(parseFloat(am.value.replace(',','.'))*100),s=S.p.filter(n=>sel.has(n));if(!(a>0))return am.focus();if(!s.length||!pb.value)return alert('Add people and pick who shares it.');S.e.unshift({d:de.value.trim()||'Expense',a,p:pb.value,s});de.value=am.value='';sv();dr()}
+dl=i=>{S.e.splice(i,1);sv();dr()}
+ap=()=>{let n=pi.value.trim();if(n&&!S.p.includes(n)){S.p.push(n);sel.add(n);pi.value='';sv();dr()}}
+ca=()=>{if(!q){q=1;return dr()}S={p:[],e:[]};sel.clear();q=0;sv();dr()}
+dr()</script>

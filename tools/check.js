@@ -1,0 +1,60 @@
+// Checks every app in the catalog without a browser: it packs into a QR code, has a face, and has a preview.
+// Run with: npm run check
+const fs = require('fs'), path = require('path'), { pack, LIMIT } = require('./pack');
+const CATEGORIES = require('./categories').map(c => c.id);
+const root = path.join(__dirname, '..'), apps = path.join(root, 'apps');
+const catalog = JSON.parse(fs.readFileSync(path.join(apps, 'catalog.json'), 'utf8'));
+const problems = [], seen = new Set();
+const fail = (file, why) => problems.push(`${file}: ${why}`);
+
+const icons = {};
+for (const entry of catalog) {
+  const { file, kind, category, about } = entry, id = path.basename(file || '', '.html');
+  if (!file || !fs.existsSync(path.join(apps, file))) { fail(file, 'file not found'); continue; }
+  if (seen.has(file)) fail(file, 'listed twice'); seen.add(file);
+  if (!['game', 'utility', 'sample'].includes(kind)) fail(file, `kind "${kind}" isn't game, utility or sample`);
+  if (!CATEGORIES.includes(category)) fail(file, `category "${category}" isn't one of ${CATEGORIES.join(', ')}`);
+  if (!about) fail(file, 'no "about" text');
+  if (!fs.existsSync(path.join(apps, 'previews', `${id}.jpg`))) fail(file, `no preview at apps/previews/${id}.jpg (run npm run previews)`);
+  const html = fs.readFileSync(path.join(apps, file), 'utf8');
+  if (!/<title>[^<]+<\/title>/.test(html)) fail(file, 'no <title>');
+  if (!/name=icon content=[^ >"']+/.test(html)) fail(file, 'no icon meta, unquoted');
+  // Each app gets its own icon, so people can tell them apart in the reader.
+  const icon = (html.match(/name=icon content=([^ >"']+)/) || [])[1];
+  if (icon) { const key = icon.replace(/\uFE0F/g, ''); if (icons[key]) fail(file, `same icon ${icon} as ${icons[key]}`); else icons[key] = file; }
+  if (!/name=theme-color content=#(?:[0-9a-f]{3}){1,2}\b/i.test(html)) fail(file, 'no theme-color meta, unquoted');
+  // Nothing can be downloaded inside Mini Reader.
+  const link = html.match(/(?:src|href)\s*=\s*["']?(?:https?:)?\/\//i) || html.match(/(?:fetch|XMLHttpRequest|WebSocket|import)\s*\(\s*["'`]https?:/);
+  if (link) fail(file, `loads something from the internet: ${link[0]}`);
+  if (html.includes('// key|text|choice>key')) storyCheck(file, html);
+  try { entry.size = pack(html).length; } catch (e) { fail(file, e.message); }
+}
+// Story template apps: every choice leads somewhere, and every scene and ending can be reached.
+function storyCheck(file, html) {
+  const data = (html.match(/DATA=`([\s\S]*?)`/) || [])[1];
+  if (!data) return fail(file, 'story has no DATA block');
+  const scenes = {}, lines = data.trim().split('\n');
+  for (const l of lines) { const [k, ...rest] = l.split('|'); scenes[k] = k.startsWith('E') ? [] : rest.slice(1).map(c => c.split('>')[1]).filter(Boolean); }
+  const start = lines[0].split('|')[0], seen = new Set(), states = new Set(), queue = [[start, '']];
+  while (queue.length) {
+    const [k, flags] = queue.shift(), key = k + '/' + flags;
+    if (states.has(key)) continue; states.add(key); seen.add(k);
+    if (!scenes[k]) { fail(file, `a choice leads to missing scene "${k}"`); continue; }
+    for (const t of scenes[k]) {
+      const m = t.match(/^([^+?]+)(?:([+?])(.+))?$/), have = flags.split(',').filter(Boolean);
+      if (m[2] === '?' && !have.includes(m[3])) continue;
+      const next = m[2] === '+' ? [...new Set([...have, m[3]])].sort().join(',') : flags;
+      queue.push([m[1], next]);
+    }
+  }
+  for (const k of Object.keys(scenes)) if (!seen.has(k)) fail(file, `story scene "${k}" can't be reached`);
+}
+
+for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) fail(f, 'not in apps/catalog.json');
+
+const sized = catalog.filter(a => a.size).sort((a, b) => b.size - a.size);
+console.log(`${catalog.length} apps. Biggest: ${sized.slice(0, 3).map(a => `${a.file} ${a.size}`).join(', ')} (limit ${LIMIT}).`);
+const counts = CATEGORIES.map(c => `${c} ${catalog.filter(a => a.category === c).length}`);
+console.log(`By category: ${counts.join(', ')}`);
+if (problems.length) { console.error(`\n${problems.length} problem(s):\n- ${problems.join('\n- ')}`); process.exit(1); }
+console.log('All checks passed.');

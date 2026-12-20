@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Happy Hour Board</title><meta name=icon content=🍸><meta name=theme-color content=#14110f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 20px max(24px,env(safe-area-inset-bottom));background:#14110f;color:#f4e9d8;font:500 18px/1.35 system-ui;text-align:center}h1{font:italic 800 40px/1 Georgia,serif;margin:0;color:#ffb347}#s{margin:10px 0 0;height:50px;opacity:.8}#n{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;margin:0}#n.on{color:#7ee08a}ul{list-style:none;padding:0;margin:24px 0;text-align:left}li{display:flex;align-items:baseline;gap:8px;padding:12px 0;border-bottom:1px dashed #f4e9d833}li span{flex:1}li small{display:block;opacity:.6;font-size:14px}s{opacity:.5;font-size:15px}b{color:#ffb347;font-size:22px}#d{opacity:.6;font-size:15px}</style><h1>Happy Hour</h1><p id=s></p><p id=n></p><ul id=l></ul><p id=d></p><script>
+// ===== CONTENT =====
+let START=16,END=19,DAYS=[1,2,3,4,5],CUR='$',DEALS=`House lager pint|Crisp and cold|6|4,Glass of red or white|Ask for today's pour|9|6,Classic margarita|Lime and salt rim|12|8,Spritz|Bitter orange and bubbles|11|7,Alcohol-free fizz|Elderflower and soda|6|4,Loaded fries|Cheese and spring onion|9|6,Wings basket|Six pieces with dip|12|8`
+// ===== ENGINE =====
+let W='Sun Mon Tue Wed Thu Fri Sat'.split(' '),f=h=>(h%12||12)+(h<12?'am':'pm'),p=n=>String(n).padStart(2,0)
+l.innerHTML=DEALS.split(',').map(r=>(r=r.split('|'),'<li><span>'+r[0]+'<small>'+r[1]+'</small></span><s>'+CUR+r[2]+'</s><b>'+CUR+r[3]+'</b></li>')).join('')
+d.textContent=DAYS.map(i=>W[i]).join(', ')+' · '+f(START)+' – '+f(END)
+let tick=()=>{let t=new Date,h=t.getHours()+t.getMinutes()/60+t.getSeconds()/3600,on=DAYS.includes(t.getDay())&&h>=START&&h<END,g
+if(on)g=END-h;else{for(let k=0;k<8;k++){let x=new Date(t);x.setDate(t.getDate()+k);x.setHours(START,0,0,0);if(x>t&&DAYS.includes(x.getDay())){g=(x-t)/36e5;var y=W[x.getDay()]+' '+f(START);break}}}
+let z=Math.round(g*3600),c=(z/3600|0)+':'+p(z/60%60|0)+':'+p(z%60)
+n.className=on?'on':'';s.textContent=on?'On now! Ends in':g>24?'Next happy hour':'Next happy hour starts in';n.textContent=g>24?y:c}
+tick();setInterval(tick,1000)</script>

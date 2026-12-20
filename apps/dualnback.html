@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dual N-Back</title><meta name=icon content=🎚️><meta name=theme-color content=#2a1f4a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;padding:120px 20px max(24px,env(safe-area-inset-bottom));background:#2a1f4a;color:#fff;font:600 17px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}p{margin:0 0 10px;opacity:.85;min-height:2.6em}#g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,46vh);margin:0 auto}#g i{aspect-ratio:1;border-radius:12px;background:#fff1;display:grid;place-content:center;font:700 34px system-ui;font-style:normal;transition:background .1s}#g .on{background:#7cf}.r{display:flex;gap:10px;margin-top:auto}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;height:64px}button.y{background:#2b6}button.z{background:#d33}.m{background:#fff;color:#2a1f4a}</style><p id=t></p><div id=g></div><div class=r id=c></div><script>
+let Ls='CHKLQRST',N=2,b={},g9=[],P,A,i,tm,s,pr,run=0,voice=!!self.speechSynthesis
+try{N=+localStorage.dn||2;b=JSON.parse(localStorage.db||'{}')}catch(e){}
+for(let k=9;k--;)g.append(g9[k]=document.createElement('i'))
+let B=(x,f,c)=>{let e=document.createElement('button');e.textContent=x;e.onclick=f;if(c)e.className=c;return e}
+let say=l=>{if(!voice)return g9[P[i]].textContent=l;let u=new SpeechSynthesisUtterance(l);u.rate=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let menu=m=>{run=0;t.innerHTML=m||'Tap <b>Position</b> when the square matches '+N+' steps back, <b>Sound</b> when the letter does.<br>Best at '+N+'-back: '+(b[N]?b[N]+'%':'–');c.replaceChildren(B('−',()=>{N>1&&N--,sv(),menu()}),B('Start '+N+'-back',start,'m'),B('+',()=>{N<9&&N++,sv(),menu()}));c.children[1].style.flex=2.5}
+let sv=()=>{try{localStorage.dn=N;localStorage.db=JSON.stringify(b)}catch(e){}}
+let seq=(m)=>{let a=[];for(let k=0;k<20+N;k++)a.push(k>=N&&Math.random()<.3?a[k-N]:Math.random()*m|0);return a}
+let start=()=>{if(voice)speechSynthesis.speak(new SpeechSynthesisUtterance(''));P=seq(9);A=seq(8);i=-1;s=[0,0,0,0];run=1
+c.replaceChildren(B('Position',()=>hit(0)),B('Sound',()=>hit(1)));step()}
+let mt=(k,j)=>j>=N&&(k?A:P)[j]==(k?A:P)[j-N]
+let hit=k=>{if(!run||pr[k]||i<0)return;pr[k]=1;c.children[k].className=mt(k,i)?'y':'z'}
+let step=()=>{if(i>=0)for(let k=0;k<2;k++){let m=mt(k,i);if(m&&pr[k])s[k]++;else if(m||pr[k])s[k+2]++}
+for(let e of g9)e.className=e.textContent=''
+for(let e of c.children)e.className=''
+if(++i==P.length)return end();pr=[0,0];t.textContent=N+'-back · '+(P.length-i)+' left';setTimeout(()=>{if(!run)return;g9[P[i]].className='on';say(Ls[A[i]]);setTimeout(()=>g9[P[i]]&&(g9[P[i]].className=''),500)},150);tm=setTimeout(step,2500)}
+let end=()=>{let h=s[0]+s[1],p=Math.round(100*h/(h+s[2]+s[3]||1)),m='Score '+p+'% · position '+s[0]+'✓ '+s[2]+'✗ · sound '+s[1]+'✓ '+s[3]+'✗<br>'
+if(p>(b[N]||0))b[N]=p;if(p>=80&&N<9){N++;m+='Great! Moving up to '+N+'-back.'}else if(p<50&&N>1){N--;m+='Dropping to '+N+'-back.'}else m+='Staying at '+N+'-back.';sv();menu(m)}
+menu()
+</script>

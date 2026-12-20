@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 
 nonisolated extension MiniApp {
@@ -15,9 +16,16 @@ nonisolated extension MiniApp {
         return [value >> 16, value >> 8, value].map { Double($0 & 0xFF) / 255 }
     }
 
-    /// Steady per-title hue for mini apps that don't pick a color.
+    /// Steady per-title hue for nano apps that don't pick a color.
     var fallbackHue: Double {
         Double(title.unicodeScalars.reduce(UInt32(7)) { ($0 &* 31 &+ $1.value) % 360 }) / 360
+    }
+
+    /// True when black text reads better than white on the app’s color.
+    var prefersDarkText: Bool {
+        guard let color = themeColor else { return false }
+        let linear = color.map { $0 <= 0.04045 ? $0 / 12.92 : pow(($0 + 0.055) / 1.055, 2.4) }
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2] > 0.179
     }
 
     private func metaContent(_ name: String) -> String? {
@@ -39,14 +47,9 @@ struct MiniAppIcon: View {
     var size = HomeTile.iconSize
     var isSquare = false   // iOS rounds the corners of home screen icons itself
 
-    private var background: Color {
-        if let c = app.themeColor { Color(red: c[0], green: c[1], blue: c[2]) }
-        else { Color(hue: app.fallbackHue, saturation: 0.55, brightness: 0.6) }
-    }
-
     var body: some View {
         RoundedRectangle(cornerRadius: isSquare ? 0 : size * 0.24, style: .continuous)
-            .fill(background.gradient)
+            .fill(app.color)
             .strokeBorder(.primary.opacity(isSquare ? 0 : 0.12))
             .frame(width: size, height: size)
             .overlay {
@@ -62,6 +65,12 @@ struct MiniAppIcon: View {
 }
 
 extension MiniApp {
+    /// The app’s own color, or a steady one made from its name.
+    var color: Color {
+        if let c = themeColor { Color(red: c[0], green: c[1], blue: c[2]) }
+        else { Color(hue: fallbackHue, saturation: 0.55, brightness: 0.6) }
+    }
+
     /// The icon as a picture, for the iPhone’s home screen and Shortcuts.
     func iconImage(size: CGFloat = 1024, isSquare: Bool = true) -> UIImage? {
         let renderer = ImageRenderer(content: MiniAppIcon(app: self, size: size, isSquare: isSquare))

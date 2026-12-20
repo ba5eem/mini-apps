@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sound Effects Board</title><meta name=icon content=📯><meta name=theme-color content=#3d1f4f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px}.r{display:flex;gap:10px;margin-bottom:10px}.r>*{flex:1;min-width:0}p{margin:0 0 16px}.on,.m{background:#fff;color:#000}
+body{background:#3d1f4f}#g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}#g button{min-height:96px;font-size:15px;padding:8px}#g b{display:block;font-size:34px}#g .on{background:#ffd166;color:#3d1f4f}small{opacity:.75}</style><p>Tap a pad. Tap fast to layer sounds.</p><div id=g></div><p><small>No sound? Turn off Silent Mode.</small></p><script>
+let A,M,ac=()=>{if(!A){A=new AudioContext;M=A.createGain();M.gain.value=.6;M.connect(A.destination)}A.resume();return A.currentTime}
+let os=(t,ty,f,d,v,f2)=>{let o=A.createOscillator(),g=A.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(1e-3,t+d);o.connect(g).connect(M);o.start(t);o.stop(t+d)}
+let nz=(t,d,v,fq,ty)=>{let n=A.sampleRate*d,b=A.createBuffer(1,n,A.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;let s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=b;f.type=ty||'bandpass';f.frequency.value=fq;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(1e-3,t+d);s.connect(f).connect(g).connect(M);s.start(t)}
+let S=[
+['📢','Air horn',t=>[0,.6].map(x=>[466,470,698].map(f=>os(t+x,'sawtooth',f,.5,.18)))],
+['🥁','Drumroll',t=>{for(let i=0;i<30;i++)nz(t+i*.05,.08,.2+i/60,1800);nz(t+1.5,.9,.8,4e3,'highpass');os(t+1.5,'sine',110,.4,.8,50)}],
+['🔫','Laser',t=>[0,.18,.36].map(x=>os(t+x,'square',1800,.16,.15,180))],
+['🦘','Boing',t=>{let o=A.createOscillator(),g=A.createGain(),l=A.createOscillator(),lg=A.createGain();l.frequency.value=12;lg.gain.value=40;l.connect(lg).connect(o.frequency);o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(400,t+.6);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(1e-3,t+.7);o.connect(g).connect(M);[o,l].map(x=>{x.start(t);x.stop(t+.7)})}],
+['❌','Wrong',t=>[0,.25].map(x=>os(t+x,'square',140,.22,.25))],
+['✅','Correct',t=>[0,.12].map((x,i)=>os(t+x,'sine',[988,1319][i],.5,.4))],
+['👏','Applause',t=>{for(let i=0;i<70;i++)nz(t+Math.random()*2,.04,.3*Math.random(),1500+Math.random()*2e3)}],
+['😂','Rimshot',t=>{os(t,'sine',180,.15,.7,80);nz(t,.1,.4,2500);os(t+.18,'sine',180,.15,.7,80);nz(t+.18,.1,.4,2500);nz(t+.4,.9,.5,7e3,'highpass')}],
+['🚨','Siren',t=>{for(let i=0;i<4;i++)os(t+i*.5,'triangle',650,.5,.25,1300)}],
+['🪙','Coin',t=>{os(t,'square',988,.08,.15);os(t+.08,'square',1319,.4,.15)}],
+['💨','Whoosh',t=>{let n=A.sampleRate,b=A.createBuffer(1,n,n),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;let s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=b;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(3e3,t+.5);f.frequency.exponentialRampToValueAtTime(400,t+1);g.gain.setValueAtTime(.01,t);g.gain.linearRampToValueAtTime(.8,t+.5);g.gain.linearRampToValueAtTime(.001,t+1);s.connect(f).connect(g).connect(M);s.start(t)}],
+['🦗','Crickets',t=>{for(let i=0;i<12;i++)os(t+i*.17+(i%3)*.04,'sine',4500,.05,.12)}]]
+S.map(([e,n,f])=>{let b=document.createElement('button');b.innerHTML='<b>'+e+'</b>'+n;b.onclick=()=>{f(ac()+.02);b.className='on';setTimeout(()=>b.className='',200);try{navigator.vibrate(15)}catch(x){}};g.append(b)})</script>

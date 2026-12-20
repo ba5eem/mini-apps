@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><title>Days Between</title><meta name=icon content=📅><meta name=theme-color content=#246><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box;font:inherit;color:inherit}body{margin:0;padding:120px 24px calc(40px + env(safe-area-inset-bottom));min-height:100vh;background:#135;color:#fff;font:600 20px system-ui}label{display:block;margin:0 0 20px}input{display:block;width:100%;height:56px;margin-top:6px;padding:0 12px;border:0;border-radius:14px;background:#247;font-size:22px;color-scheme:dark}output{display:block;font-size:72px;line-height:1.1;margin-top:12px}p{color:#bcd;margin:8px 0}.r{display:flex;gap:8px;margin-bottom:20px}button{flex:1;height:48px;font-size:16px;border:0;border-radius:14px;background:#247}</style><label>From<input type=date id=a></label><label>To<input type=date id=b></label><div class=r><button onclick="a.value=T();d()">From today</button><button onclick="b.value=T();d()">To today</button><button onclick="[a.value,b.value]=[b.value,a.value];d()">Swap</button></div><output id=o></output><p id=s></p><p id=w></p><script>
+let T=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),U=v=>{let[y,m,q]=v.split('-');return Date.UTC(y,m-1,q)},
+d=()=>{try{localStorage.db=a.value+' '+b.value}catch(e){}
+if(!a.value||!b.value){o.textContent='–';s.textContent='Pick two dates';w.textContent='';return}
+let x=U(a.value),y=U(b.value),n=Math.round((y-x)/864e5),m=Math.abs(n),A=new Date(Math.min(x,y)),B=new Date(Math.max(x,y))
+o.textContent=m.toLocaleString()+(m==1?' day':' days');let Y=B.getUTCFullYear()-A.getUTCFullYear(),M=B.getUTCMonth()-A.getUTCMonth(),D=B.getUTCDate()-A.getUTCDate()
+if(D<0){M--;D+=new Date(Date.UTC(B.getUTCFullYear(),B.getUTCMonth(),0)).getUTCDate()}if(M<0){Y--;M+=12}
+let P=(v,t)=>v?v+' '+t+(v>1?'s':''):'';s.textContent=(n<0?'Backwards: ':'')+([P(Y,'year'),P(M,'month'),P(D,'day')].filter(z=>z).join(', ')||'Same day')
+let k=0,e=Math.floor(m/7)*5,r=m%7,g=A.getUTCDay();for(;k<r;k++){let z=(g+k)%7;z&&z<6&&e++}
+w.textContent=`${P(Math.floor(m/7),'week')||'0 weeks'} ${P(m%7,'day')} · ${e} weekdays · ${(m*24).toLocaleString()} hours`}
+a.oninput=b.oninput=d;try{[a.value,b.value]=(localStorage.db||'').split(' ')}catch(e){}a.value||(a.value=T(),b.value=new Date().getFullYear()+1+'-01-01');d()</script>

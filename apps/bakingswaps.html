@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Baking Swaps</title><meta name=icon content=🧈><meta name=theme-color content=#fbe9d0><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:72px 16px max(24px,env(safe-area-inset-bottom));background:#fbe9d0;color:#4a2c14;font:16px/1.35 system-ui}h1{margin:0 0 4px}p{margin:0 0 14px;opacity:.8}input{font:inherit;width:100%;min-height:52px;border:0;border-radius:14px;padding:0 16px;margin:0 0 14px;background:#fff;color:inherit}.c{display:flex;gap:10px;background:#fff8;border-radius:14px;padding:12px 6px 12px 14px;margin:0 0 8px}.c div{flex:1}.c b{display:block;font-size:18px}.c i{display:block;font-size:14px;opacity:.75;margin-top:3px}button{border:0;background:0;font-size:24px;min-width:48px;min-height:48px;color:#c27a1a}</style><h1>Baking Swaps</h1><p>Out of something? Search for it. Tap ☆ to keep your favorites at the top.</p><input id=q type=search placeholder="Search: egg, buttermilk, sugar…"><div id=l></div><script>
+let D=`Buttermilk, 1 cup|1 tbsp lemon juice or white vinegar, then milk up to 1 cup|Stir and wait 5 minutes until it thickens
+Egg, 1|1 tbsp ground flaxseed + 3 tbsp water|Rest 5 min. Best in muffins, cookies and pancakes
+Egg, 1|¼ cup (60 g) applesauce or mashed banana|For moist cakes and quick breads; adds sweetness
+Baking powder, 1 tsp|¼ tsp baking soda + ½ tsp cream of tartar|Mix just before using
+Self-raising flour, 1 cup|1 cup plain flour + 1½ tsp baking powder + ¼ tsp salt|Whisk well
+Cake flour, 1 cup|1 cup plain flour, remove 2 tbsp, add 2 tbsp cornstarch|Sift twice for a light crumb
+Brown sugar, 1 cup|1 cup white sugar + 1 tbsp molasses|Use 2 tbsp molasses for dark brown
+Powdered sugar, 1 cup|1 cup granulated sugar + 1 tbsp cornstarch|Blend until fine as dust
+Butter, 1 cup (melted)|¾ cup neutral oil|For muffins and quick breads, not for creaming
+Sour cream, 1 cup|1 cup plain Greek yogurt|Full-fat works best
+Heavy cream, 1 cup|¾ cup milk + ¼ cup melted butter|For baking and sauces; it won't whip
+Milk, 1 cup|½ cup evaporated milk + ½ cup water|Or 1 cup soy or oat milk
+Unsweetened chocolate, 30 g|3 tbsp cocoa powder + 1 tbsp butter or oil|Add sugar if you need bittersweet
+Corn syrup, 1 cup|1 cup sugar + ¼ cup water, heated until dissolved|Cool before using
+Honey, 1 cup|1¼ cups sugar + ¼ cup water|Lower the oven 10°C for honey bakes
+Molasses, 1 cup|1 cup dark honey or maple syrup|Flavor will be milder
+Cornstarch, 1 tbsp (thickener)|2 tbsp plain flour|Cook a little longer to lose the raw taste
+Cream of tartar, ½ tsp|1 tsp lemon juice or white vinegar|For whipping egg whites
+Lemon juice, 1 tsp|½ tsp white vinegar|For acidity, not flavor
+Vanilla extract, 1 tsp|1 tsp maple syrup or ½ tsp ground cinnamon|Changes the flavor a little
+Instant yeast, 7 g|7 g active dry yeast|Dissolve it in warm liquid for 5 min first
+Allspice, 1 tsp|½ tsp cinnamon + ¼ tsp ground ginger + ¼ tsp ground cloves|
+Pumpkin pie spice, 1 tsp|½ tsp cinnamon + ¼ tsp ginger + ⅛ tsp nutmeg + ⅛ tsp cloves|
+Wine in a sauce, 1 cup|1 cup stock + 1 tbsp vinegar|Or grape juice for desserts`.split('\n'),F=[]
+try{F=JSON.parse(localStorage.bs)||[]}catch(e){}
+let go=()=>{let t=q.value.toLowerCase().trim();l.innerHTML='';D.map((d,i)=>[d,i]).sort((a,b)=>F.includes(b[1])-F.includes(a[1])).map(([d,i])=>{if(t&&!d.toLowerCase().includes(t))return;let[a,s,n]=d.split('|'),c=document.createElement('div'),f=F.includes(i),b=document.createElement('button');c.className='c';c.innerHTML=`<div>${a}<b>${s}</b><i>${n}</i></div>`;b.textContent=f?'★':'☆';b.ariaLabel='Favorite';b.onclick=()=>{F=f?F.filter(x=>x-i):[...F,i];try{localStorage.bs=JSON.stringify(F)}catch(e){}go()};c.append(b);l.append(c)});l.innerHTML||(l.textContent='No swap found. Try another word.')}
+q.oninput=go;go()</script>

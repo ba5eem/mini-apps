@@ -18,7 +18,7 @@ Milestone 2. Third version, 2026-12-20. Nothing here is built yet. The visual co
 
 ## Brand
 
-- **Symbol: the mosaic.** An 11 × 11 grid shaped like a QR code, with three corner marks. Every other square is one real nano app, filled with that app's own `theme-color` and ordered by hue. 76 are filled today and the rest are pale, waiting. The build draws it from `apps/catalog.json`, so it grows whenever an app is added.
+- **Symbol: the mosaic.** A grid shaped like a QR code (11 × 11 at first, growing with the catalog), with three corner marks. Every other square is one real nano app, filled with that app's own `theme-color` and ordered by hue. The filled squares are the apps there are today and the rest are pale, waiting. The build draws it from `apps/catalog.json`, so it grows whenever an app is added.
 - **Mark.** One corner of a code with its centre lit. The app icon, the Scan button and the stamp on print.
 - **Wordmark.** "bitzy" in lower case, Fraunces ExtraBold.
 - **Colour.** Bitzy itself is ink `#0B0C0E`, paper white and one orange, `#FF4D1A`, called "the lit one". All other colour comes from the nano apps.

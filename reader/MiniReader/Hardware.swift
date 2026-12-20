@@ -5,7 +5,7 @@ import CoreNFC
 import LocalAuthentication
 import UIKit
 
-/// iPhone features that web pages can't reach themselves. A mini app calls them with
+/// iPhone features that web pages can't reach themselves. A nano app calls them with
 /// `await mini('steps', …)`. Anything personal goes through `consent` first.
 final class Hardware: NSObject {
     enum Sensor: String {
@@ -57,11 +57,11 @@ final class Hardware: NSObject {
         case "location": return try await location()
         case "altitude": return try await altitude()
         case "steps": return try await steps(since: value as? Double ?? 0)
-        default: throw Failure("Mini Reader doesn’t know “\(name)”. Try updating it.")
+        default: throw Failure("Bitzy doesn’t know “\(name)”. Try updating it.")
         }
     }
 
-    /// Called when the mini app closes, so nothing keeps running behind it.
+    /// Called when the nano app closes, so nothing keeps running behind it.
     func stop() {
         _ = try? setTorch(false)
         locationManager.stopUpdatingLocation()
@@ -97,7 +97,7 @@ final class Hardware: NSObject {
     // MARK: Face ID, Touch ID or passcode
 
     private nonisolated static func confirmOwner() async throws -> Bool {
-        do { return try await LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock this mini app.") }
+        do { return try await LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock this nano app.") }
         catch { throw Failure("Not unlocked.") }
     }
 
@@ -109,7 +109,7 @@ final class Hardware: NSObject {
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
         for _ in 0..<150 {
             switch locationManager.authorizationStatus {
-            case .denied, .restricted: throw Failure("Location is off for Mini Reader. Turn it on in Settings.")
+            case .denied, .restricted: throw Failure("Location is off for Bitzy. Turn it on in Settings.")
             case .notDetermined: break
             default: locationManager.startUpdatingLocation()
             }
@@ -137,7 +137,7 @@ final class Hardware: NSObject {
             pedometer.queryPedometerData(from: min(start, .now), to: .now) { data, _ in
                 withExtendedLifetime(pedometer) {
                     if let data { reply.resume(returning: (data.numberOfSteps.intValue, data.distance?.doubleValue ?? 0)) }
-                    else { reply.resume(throwing: Failure("Motion & Fitness is off for Mini Reader. Turn it on in Settings.")) }
+                    else { reply.resume(throwing: Failure("Motion & Fitness is off for Bitzy. Turn it on in Settings.")) }
                 }
             }
         }
@@ -152,7 +152,7 @@ final class Hardware: NSObject {
             }
         }
         for _ in 0..<150 {
-            if CMAltimeter.authorizationStatus() == .denied { throw Failure("Motion & Fitness is off for Mini Reader. Turn it on in Settings.") }
+            if CMAltimeter.authorizationStatus() == .denied { throw Failure("Motion & Fitness is off for Bitzy. Turn it on in Settings.") }
             if let data = lastAltitude {
                 return ["meters": data.relativeAltitude.doubleValue, "hPa": data.pressure.doubleValue * 10]
             }

@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Shoe and Clothing Sizes</title><meta name=icon content=👠><meta name=theme-color content=#7c2d12><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(30px + env(safe-area-inset-bottom));background:#7c2d12;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:#fff;border:0;border-radius:12px;background:#fff2;min-height:46px}#t{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#t .on{background:#fff;color:#7c2d12}#c{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}#c div{background:#0003;border-radius:14px;padding:12px}#c b{display:block;font-size:34px}#c .on{outline:3px solid #fdba74}.r{display:flex;gap:10px}.r button{flex:1;font-size:30px;min-height:60px}p{font-size:14px;color:#fed;margin:16px 0 0}</style><div id=t></div><div id=c></div><div class=r><button onclick=S(-1) aria-label=Smaller>−</button><button onclick=S(1) aria-label=Larger>+</button></div><p id=n></p><script>
+let h=v=>Math.round(v*2)/2,T=[['Men’s shoes',['US','UK','EU','Foot cm'],7,4,15,.5,s=>[s,s-1,h(s*1.27+31),h(s+18)]],
+['Women’s shoes',['US','UK','EU','Foot cm'],7,4,13,.5,s=>[s,s-2,h(s*1.27+29),h(s+16.5)]],
+['Kids’ shoes',['US','UK','EU','Foot cm'],10,4,13,.5,s=>[s,s-.5,h(s*1.27+14.5),h(s*.85+8.5)]],
+['Women’s dresses',['US','UK','EU','Italy'],8,0,22,2,s=>[s,s+4,s+32,s+36]],
+['Men’s jackets',['US','UK','EU','Chest cm'],40,34,52,2,s=>[s,s,s+10,Math.round(s*2.54)]],
+['Men’s shirts',['US neck in','UK','EU','Collar cm'],15.5,13.5,18.5,.5,s=>[s,s,Math.round(s*2.54),Math.round(s*2.54)]]],k=0,v=[]
+try{[k,...v]=JSON.parse(localStorage.sz)}catch(e){}
+let R=()=>{let[a,L,d,lo,hi,st,f]=T[k];if(v[k]==null)v[k]=d;let z=f(v[k])
+t.innerHTML=T.map((e,i)=>`<button class=${i==k?'on':''} onclick=k=${i},R()>${e[0]}</button>`).join('')
+c.innerHTML=L.map((l,i)=>`<div class=${i?'':'on'}>${l}<b>${z[i]}</b></div>`).join('')
+n.textContent=(k<3?'Approximate. Brands vary, so try shoes on.':'Approximate. Labels vary by brand.')+(k==3?' France uses EU+2.':'')
+try{localStorage.sz=JSON.stringify([k,...v])}catch(e){}}
+let S=d=>{let[,,,lo,hi,st]=T[k];v[k]=Math.min(hi,Math.max(lo,v[k]+d*st));R()}
+R()</script>

@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Catapult</title><meta name=icon content=🏹><meta name=theme-color content=#1e3a5f><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1e3a5f;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,G,s=0,b=0,L=3,S,B=null,Q=null,T,M,wd,on=0,msg='',l=0,A
+try{b=+localStorage.cb||0}catch(e){}
+let snd=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.setValueAtTime(f,A.currentTime);o.frequency.exponentialRampToValueAtTime(f/3,A.currentTime+d);g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
+let buzz=v=>{if(self.mini)mini('buzz',v).catch(()=>{})}
+let lv=()=>{let r=Math.random;T={x:W*(.55+r()*.35),w:26+r()*14,h:40+r()*60};M=s>1?{x:W*(.3+r()*.15),h:30+Math.min(s*12,H*.3)}:null;wd=s>2?(r()-.5)*Math.min(s,10)*14:0;B=null}
+let N=()=>{s=0;L=3;on=1;msg='';lv()}
+let R=(X,Y,w,h,f)=>{x.fillStyle=f;x.fillRect(X,Y,w,h)}
+let tx=(m,X,Y,z,a)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.textAlign=a||'center';x.fillText(m,X,Y)}
+let P=e=>[e.clientX,e.clientY]
+onpointerdown=e=>{if(!on){N();return}if(!B&&e.clientY>120){Q=[...P(e),...P(e)]}}
+onpointermove=e=>{if(Q)[Q[2],Q[3]]=P(e)}
+onpointerup=()=>{if(!Q)return;let u=Q[0]-Q[2],v=Q[1]-Q[3],m=Math.hypot(u,v),f=Math.min(m,150)/150*Math.sqrt(W*900)*1.25;Q=null;if(m<15)return;B={x:56,y:G-58,u:u/m*f,v:v/m*f};snd(220,.2)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;G=H-90;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`;T||lv()}
+x.setTransform(k,0,0,k,0,0);let g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,'#1e3a5f');g.addColorStop(1,'#5b86b0');x.fillStyle=g;x.fillRect(0,0,W,H);R(0,G,W,H,'#3f6b2a')
+R(40,G-40,32,40,'#7a4a24');x.strokeStyle='#5a3414';x.lineWidth=6;x.beginPath();x.moveTo(56,G-40);let aa=Q?Math.atan2(Q[3]-Q[1],Q[2]-Q[0]):-2.2;x.lineTo(56+24*Math.cos(aa),G-40+24*Math.sin(aa));x.stroke()
+if(T){R(T.x-T.w/2,G-T.h,T.w,T.h,'#9aa3ad');for(let i=0;i<3;i++)R(T.x-T.w/2+i*T.w/2.5,G-T.h-8,T.w/5,8,'#9aa3ad');R(T.x-2,G-T.h-30,3,22,'#ddd');R(T.x+1,G-T.h-30,14,9,'#e33')}
+if(M)R(M.x-9,G-M.h,18,M.h,'#6b4b2e')
+if(on&&Q){let u=Q[0]-Q[2],v=Q[1]-Q[3],m=Math.hypot(u,v);if(m>15){let f=Math.min(m,150)/150*Math.sqrt(W*900)*1.25,p=56,q=G-58,a=u/m*f,o=v/m*f;x.fillStyle='#fff8';for(let i=0;i<9;i++){for(let j=0;j<4;j++){p+=a*.02;q+=o*.02;o+=900*.02;a+=wd*.02}x.beginPath();x.arc(p,q,3,0,7);x.fill()}tx(Math.round(Math.min(m,150)/1.5)+'%',W/2,G+50,18)}}
+if(B){for(let i=0;i<4;i++){let d=e/4;B.v+=900*d;B.u+=wd*d;B.x+=B.u*d;B.y+=B.v*d
+let hit=B.x>T.x-T.w/2-7&&B.x<T.x+T.w/2+7&&B.y>G-T.h-7,wall=M&&Math.abs(B.x-M.x)<16&&B.y>G-M.h-7
+if(hit){s++;snd(120,.4);buzz('success');if(s>b){b=s;try{localStorage.cb=b}catch(e){}}msg='Hit!';lv();break}
+if(wall||B.y>G||B.x>W+20||B.x<-20){L--;snd(90,.3);buzz('error');msg=wall?'Blocked!':'Missed';B=null;if(!L)on=0;break}}
+if(B){x.fillStyle='#333';x.beginPath();x.arc(B.x,B.y,7,0,7);x.fill()}}
+tx(on?s:'',24,155,34,'left');tx('Best '+b,W-20,150,18,'right');if(on)tx('●'.repeat(L),24,180,16,'left')
+if(wd)tx('Wind '+(wd>0?'→ ':'← ')+Math.abs(wd/14|0),W/2,150,16)
+if(on){tx(msg,W/2,210,24);if(!B&&!Q&&!s&&L==3)tx('Drag back anywhere, let go to fire',W/2,H*.4,17)}
+else{tx('CATAPULT',W/2,H*.35,44);tx(L<1?'Score '+s+'   Best '+b:'Knock down the flag. 3 stones.',W/2,H*.35+40,17);tx('Tap to play',W/2,H*.35+80,20)}
+requestAnimationFrame(F)}
+requestAnimationFrame(F)</script>
