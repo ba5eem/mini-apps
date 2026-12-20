@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Wishing Well</title><meta name=icon content=⛲><meta name=theme-color content=#123><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;padding:120px 20px calc(20px + env(safe-area-inset-bottom));background:#123;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{position:fixed;top:56px;left:0;right:0;margin:0;font-size:22px}canvas{flex:1;min-height:0;width:100%}input,button{font:inherit;border:0;border-radius:14px;min-height:52px;width:100%}input{padding:0 14px;margin:10px 0;background:#fff2;color:#fff}button{background:#fc4;color:#321}p{margin:8px 0 0;opacity:.85;min-height:44px}</style><h1>Wishing Well</h1><canvas id=c></canvas><p id=t></p><input id=w maxlength=60 placeholder="Your wish (optional, kept secret)"><button id=b>Toss a coin</button><script>
+let x=c.getContext('2d'),W,H,A,n=0,co=null,R=[],D=['Your wish sinks to the bottom. It is safe there.','Plop! The well heard that one.','A perfect splash. Good sign.','The water shimmers. Wait and see.','Straight to the bottom. Well thrown!','The frogs approve of this wish.']
+try{n=+localStorage.ww||0}catch(e){}
+let tx=()=>t.textContent=n?n+' coin'+(n>1?'s':'')+' in the well so far.':'Make a wish, then toss a coin.'
+function sz(){let r=c.getBoundingClientRect();W=c.width=r.width*2;H=c.height=r.height*2}
+onresize=sz;sz()
+function tone(f,d,ty,g){let o=A.createOscillator(),v=A.createGain(),t=A.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f/3,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v);v.connect(A.destination);o.start();o.stop(t+d)}
+function splash(){let l=A.sampleRate*.5,bf=A.createBuffer(1,l,A.sampleRate),d=bf.getChannelData(0);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,3);let s=A.createBufferSource(),f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=900;s.buffer=bf;s.connect(f);f.connect(A.destination);s.start();tone(700,.25,'sine',.4)}
+b.onclick=()=>{if(co)return;A=A||new AudioContext;A.resume();tone(2400,.15,'triangle',.2);co={t:0};w.blur()}
+function f(){x.clearRect(0,0,W,H);let cx=W/2,wy=H*.62,rw=Math.min(W*.42,320),s=H/600
+x.fillStyle='#665';x.fillRect(cx-rw-30,wy-20,2*rw+60,H-wy+20);for(let r=0;r<4;r++)for(let k=0;k<7;k++){x.fillStyle=(r+k)%2?'#887':'#776';x.fillRect(cx-rw-30+k*(2*rw+60)/7+(r%2)*12,wy+r*40*s,(2*rw+60)/7-6,34*s)}
+x.fillStyle='#0a2a44';x.beginPath();x.ellipse(cx,wy,rw,rw*.28,0,0,7);x.fill()
+x.strokeStyle='#8ad';R=R.filter(r=>r.a>0);R.forEach(r=>{x.globalAlpha=r.a;x.lineWidth=4;x.beginPath();x.ellipse(cx,wy,Math.max(0,r.r),Math.max(0,r.r*.28),0,0,7);x.stroke();r.r+=4;r.a-=.012});x.globalAlpha=1
+x.fillStyle='#543';x.fillRect(cx-rw-40,wy-H*.5,24,H*.5);x.fillRect(cx+rw+16,wy-H*.5,24,H*.5);x.fillStyle='#a33';x.beginPath();x.moveTo(cx-rw-80,wy-H*.48);x.lineTo(cx,wy-H*.62);x.lineTo(cx+rw+80,wy-H*.48);x.fill()
+if(co){co.t+=1/50;let k=co.t,px=cx,py=H*.98-(H*.98-wy)*k-H*.55*Math.sin(Math.PI*k);x.fillStyle='#fc4';x.beginPath();x.ellipse(px,py,22,22*Math.abs(Math.cos(k*20))+3,0,0,7);x.fill();if(k>=1){co=null;R.push({r:10,a:1},{r:-30,a:1.3});splash();n++;try{localStorage.ww=n}catch(e){}t.textContent=D[n%D.length]+' ('+n+')';w.value='';try{self.mini&&mini('buzz')}catch(e){}}}
+requestAnimationFrame(f)}
+tx();f()</script>

@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Stove Fuel Timer</title><meta name=icon content=🧉><meta name=theme-color content=#7a3b1d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#7a3b1d;color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none;text-align:center}h1{margin:0;font-size:22px}#t{font-size:58px;font-variant-numeric:tabular-nums;margin:20px 0 4px}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;min-width:0}.g{display:flex;gap:6px;margin:6px 0}.g button{flex:1}.on{background:#fff;color:#7a3b1d}h3{margin:12px 0 0;font-size:13px;opacity:.75;text-transform:uppercase;text-align:left}#go{width:100%;min-height:76px;font-size:26px;margin-top:10px;background:#fff;color:#7a3b1d}#go.r{background:#e8453c;color:#fff}#o{background:#0003;border-radius:16px;padding:14px;margin-top:14px;font-weight:400}#bar{height:10px;border-radius:5px;background:#0004;margin:8px 0}#bar i{display:block;height:10px;border-radius:5px;background:#ffd27a}#nw{margin-top:14px;width:100%}</style>
+<h1>Stove Fuel Timer</h1><div id=t>0:00</div><div id=l></div><button id=go onclick=G()>Light</button><h3>Canister (gas inside)</h3><div class=g id=C></div><h3>Flame</h3><div class=g id=F></div><div id=o><div id=bar><i id=bi></i></div><p id=e></p></div><button id=nw onclick=N()>New canister</button><script>
+let Z=[100,230,450],R=[['Simmer',40],['Medium',70],['Full',110]],s={c:1,r:2,t:0,g:0,s:0,n:0}
+try{Object.assign(s,JSON.parse(localStorage.fuelt))}catch(e){}
+let sv=()=>{try{localStorage.fuelt=JSON.stringify(s)}catch(e){}}
+let bank=()=>{if(s.s){let d=Date.now()-s.s;s.t+=d;s.g+=d/36e5*R[s.r][1];s.s=Date.now()}}
+let f=ms=>{let m=ms/6e4|0,h=m/60|0;return(h?h+':'+String(m%60).padStart(2,0):m)+':'+String((ms/1e3|0)%60).padStart(2,0)}
+G=()=>{if(s.s){bank();s.s=0}else{s.s=Date.now();s.n++}sv();d()}
+c=i=>{s.c=i;sv();d()}
+k=i=>{bank();s.r=i;sv();d()}
+N=()=>{if(confirm('Start a new canister? This clears the time.')){s.t=s.g=s.s=s.n=0;sv();d()}}
+let d=()=>{let x=s.s?Date.now()-s.s:0,T=s.t+x,U=s.g+x/36e5*R[s.r][1],Q=Z[s.c],L=Math.max(0,Q-U),p=L/Q
+t.textContent=f(T);l.textContent=s.s?'Burning':s.n?s.n+' burn'+(s.n>1?'s':'')+' on this canister':'Tap Light when you light the stove'
+go.textContent=s.s?'Turn off':'Light';go.className=s.s?'r':''
+C.innerHTML=Z.map((z,i)=>`<button class="${i==s.c?'on':''}" onclick=c(${i})>${Math.round(z/28.35)} oz</button>`).join('')
+F.innerHTML=R.map((z,i)=>`<button class="${i==s.r?'on':''}" onclick=k(${i})>${z[0]}</button>`).join('')
+bi.style.width=p*100+'%'
+e.innerHTML=`About <b>${(U/28.35).toFixed(1)} oz used, ${(L/28.35).toFixed(1)} oz left</b> (${Math.round(p*100)}%). That is roughly ${f(L/R[s.r][1]*36e5)} more at ${R[s.r][0].toLowerCase()}.<br><small>Estimate only: burn rates vary with stove, wind and cold. Weigh the canister to check.</small>`}
+d();setInterval(()=>s.s&&d(),1e3)</script>

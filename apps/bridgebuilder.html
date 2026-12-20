@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bridge Builder</title><meta name=icon content=🔩><meta name=theme-color content=#f6a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#fb8;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{display:block}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,G,l=0,P,s,b=0,ph=6,L=0,an=0,hx,hy,vy,cx,tx,ok,tg,sb=0,m='',w8=0,A,M=Math
+try{b=+localStorage.bb||0}catch(e){}
+let R=(a,c)=>a+M.random()*(c-a)
+let B=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let Z=f=>{try{self.mini&&mini('buzz',f).catch(()=>0)}catch(e){}}
+let nw=()=>{let a=P[P.length-1];P.push([a[0]+a[1]+R(45,M.min(W-150,140+s*12)),M.max(16,R(30,90)-s*1.5)])}
+let N=()=>{P=[[0,80]];s=0;nw();L=an=hy=0;hx=80;cx=tx=0;ph=0;m=''}
+let T=(t,X,Y,z,f='#fff')=>{x.fillStyle=f;x.font='700 '+z+'px system-ui';x.textAlign='center';x.fillText(t,X,Y)}
+onpointerdown=()=>{if(ph==0){ph=1;L=0;an=0;sb=P[0][0]+P[0][1];m='';B(300,.05)}else if(ph==6&&performance.now()>w8)N()}
+onpointerup=()=>{if(ph==1)ph=2}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;G=H*.62
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);if(!P){N();ph=6}
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f6a');g.addColorStop(1,'#fd8');x.fillStyle=g;x.fillRect(0,0,W,H)
+x.fillStyle='#fff8';x.beginPath();x.arc(W*.7,G-40,60,0,7);x.fill()
+if(ph==1)L=M.min(L+e*330,H)
+if(ph==2){an+=e*6;if(an>=M.PI/2){an=M.PI/2;ph=3;B(120,.12);let q=P[1],t=sb+L;ok=t>=q[0]&&t<=q[0]+q[1];tg=ok?q[0]+q[1]:t+12
+if(ok){let p=M.abs(t-q[0]-q[1]/2)<4;s+=p?2:1;m=p?'Perfect! +2':'';B(p?880:600,.2);Z(p?'success':'light')}}}
+if(ph==3){hx+=e*280;if(hx>=tg){hx=tg;if(ok){ph=4;P.shift();nw();tx=P[0][0]+P[0][1]-80}else{ph=5;vy=0;B(90,.4);Z('error')}}}
+if(ph==4){cx+=(tx-cx)*M.min(1,e*9);if(M.abs(tx-cx)<1){cx=tx;ph=0}}
+if(ph==5){an=M.min(M.PI,an+e*5);vy+=e*1800;hy+=vy*e;if(hy>H){ph=6;w8=n+700;if(s>b){b=s;try{localStorage.bb=b}catch(e){}}}}
+x.fillStyle='#324';for(let q of P){x.fillRect(q[0]-cx,G,q[1],H-G)}
+let q=P[1];x.fillStyle='#e34';x.fillRect(q[0]+q[1]/2-4-cx,G,8,5)
+x.strokeStyle='#432';x.lineWidth=4;x.lineCap='round';let bx=sb-cx;if(L&&ph){x.beginPath();x.moveTo(bx,G);x.lineTo(bx+L*M.sin(an),G-L*M.cos(an));x.stroke()}
+let X=hx-cx,Y=G+hy;x.fillStyle='#213';x.fillRect(X-14,Y-22,12,22);x.fillStyle='#fd8';x.fillRect(X-7,Y-18,4,4)
+if(ph<6){T(s,W/2,96,44);T(m,W/2,G-120,22);if(!s&&!ph)T('Hold anywhere to stretch the stick',W/2,G+70,17)}
+else{T('BRIDGE BUILDER',W/2,H*.3,34);T('Hold to stretch the stick, let go to drop it.',W/2,H*.3+36,15);T('Land it on the next pillar. Hit the red mark for +2.',W/2,H*.3+60,15)
+T(b?'Score '+s+'   Best '+b:'',W/2,G+60,20);T('Tap to play',W/2,G+100,22)}
+requestAnimationFrame(F)}
+F(0)</script>

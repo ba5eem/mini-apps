@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Arrow Path</title><meta name=icon content=↗️><meta name=theme-color content=#eef1f6><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 15px max(24px,env(safe-area-inset-bottom));background:#eef1f6;color:#1c2436;font:600 18px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:30px}p{margin:6px 0 14px;min-height:44px;color:#4a556c}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#d8deea}#g{display:grid;gap:5px;max-width:360px;margin:0 auto}#g button{aspect-ratio:1;position:relative;background:#fff;font-size:30px;padding:0;color:#1c2436}#g b{position:absolute;top:3px;left:6px;font-size:14px}#g .gv b{font-size:16px;color:#c2410c}#g .on{box-shadow:inset 0 0 0 4px #1c2436}#g .p{color:#fff}#l{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:360px;margin:16px auto 0}#l button{padding:13px 0}#l .s{background:#1c2436;color:#fff}</style><h1>Arrow Path</h1><p id=t></p><div id=g></div><div id=l></div><script>
+let n=5,A='↖↑↗←·→↙↓↘',D,G,S,P,pos,won,msg='',sv={}
+try{sv=JSON.parse(localStorage.arp)||{}}catch(e){}
+let dir=(a,b)=>{let x=b%n-a%n,y=(b/n|0)-(a/n|0);return a!=b&&(!x||!y||x*x==y*y)?(Math.sign(y)+1)*3+Math.sign(x)+1:-1}
+let gp=()=>{let p,u,z,f=c=>{if(++z>3e4)return 0;p.push(c);u.add(c);if(p.length==n*n)return 1;for(let j of[...Array(n*n).keys()].filter(j=>!u.has(j)&&dir(c,j)>=0).sort(_=>Math.random()-.5))if(f(j))return 1;p.pop();u.delete(c)};do{p=[];u=new Set;z=0}while(!f(Math.random()*n*n|0));return p}
+let mp=()=>{pos={};G.forEach((g,i)=>{if(g)pos[g]=i})}
+let cnt=()=>{mp();let z=0,u=new Set([S[0]]),f=(c,k)=>{if(k==n*n)return 1;if(++z>2e4)return 2;let r=0,q=pos[k+1];for(let j=0;j<n*n&&r<2;j++)if(!u.has(j)&&dir(c,j)==D[c]&&(q==null?!G[j]:q==j)){u.add(j);r+=f(j,k+1);u.delete(j)}return r};return f(S[0],1)}
+let nw=m=>{n=m||n;S=gp();D=[];G=[];S.forEach((c,k)=>{D[c]=k<n*n-1?dir(c,S[k+1]):4;G[c]=0});G[S[0]]=1;G[S.at(-1)]=n*n
+while(cnt()>1){let k=1+Math.random()*(n*n-2)|0;G[S[k]]=k+1}mp();P=[S[0]];won=0;msg='';draw()}
+let ok=j=>{let c=P.at(-1),k=P.length+1;return!P.includes(j)&&dir(c,j)==D[c]&&(G[j]?G[j]==k:pos[k]==null)}
+let tap=j=>{if(won)return;let i=P.indexOf(j);msg=''
+if(i>=0)P.length=Math.max(i+1,1);else if(ok(j)){P.push(j);if(P.length==n*n){won=1;sv[n]=(sv[n]||0)+1;try{localStorage.arp=JSON.stringify(sv)}catch(e){}}}
+else msg=dir(P.at(-1),j)!=D[P.at(-1)]?'That square isn’t where the arrow points':G[j]?'That square must be number '+G[j]:'Square '+(P.length+1)+' is already marked elsewhere';draw()}
+let draw=()=>{g.style.gridTemplateColumns=`repeat(${n},1fr)`;g.innerHTML='';for(let j=0;j<n*n;j++){let e=document.createElement('button'),k=P.indexOf(j)+1
+e.innerHTML=`<b>${k||G[j]||''}</b>`+(D[j]==4?'★':A[D[j]]);e.className=(G[j]?'gv ':'')+(k?'p ':'')+(k==P.length&&!won?'on':'')
+if(k)e.style.background=`hsl(${200+k*150/n/n},70%,${50-k*12/n/n}%)`;e.onclick=()=>tap(j);g.append(e)}
+t.textContent=won?`Path complete! ${n}×${n} solved: ${sv[n]}`:msg||'From 1, tap the next square the arrow points at, any distance away. Visit every square and end on ★.'
+l.innerHTML=[4,5,6].map(m=>`<button class=${m==n?'s':''} onclick=nw(${m})>${m}×${m}</button>`).join('')+`<button onclick=nw()>New</button>`}
+nw()</script>

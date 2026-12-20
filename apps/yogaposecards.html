@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Yoga Pose Cards</title><meta name=icon content=🧘><meta name=theme-color content=#4b3f72><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 18px max(24px,env(safe-area-inset-bottom));background:#4b3f72;color:#fff;font:17px/1.4 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;font-size:22px}#c{background:#fff;color:#2a2340;border-radius:22px;padding:14px;margin:16px 0 12px}canvas{width:100%;max-width:300px;aspect-ratio:1}h2{margin:4px 0 0;font-size:26px}i{display:block;color:#6a5f8f}p{margin:8px 0 0}.r{display:flex;gap:10px;margin-top:10px}button{flex:1;font:600 18px system-ui;color:#fff;border:0;border-radius:14px;background:#fff2;min-height:56px}#d.on{background:#8fd694;color:#1d3b20}small{opacity:.85}</style><h1>Yoga Pose Cards</h1><small id=n></small><div id=c><canvas id=v width=300 height=300></canvas><h2 id=a></h2><i id=s></i><p id=t></p></div><div class=r><button id=b aria-label=Previous>‹</button><button id=h>Hold 30s</button><button id=f aria-label=Next>›</button></div><div class=r><button id=d>Mark practiced</button></div><p><small>Move gently and stop if anything hurts.</small></p><script>
+// name|sanskrit|cue|head|lines (x,y digits on a 10 grid)
+let P=`Mountain|Tadasana|Stand tall, feet hip-width, arms long by your sides.|51|5255 495569 455265
+Tree|Vrksasana|One foot on the inner calf or thigh, never the knee.|51|5255 5559 557657 305270
+Warrior II|Virabhadrasana II|Front knee over the ankle, arms wide, gaze forward.|51|5255 29275599 1393
+Triangle|Trikonasana|Legs wide and straight, tip sideways from the hip.|23|295589 5534 2840
+Downward Dog|Adho Mukha Svanasana|Hips high, back long. Bend the knees if you need to.|28|195399
+Child's Pose|Balasana|Sit back on your heels and fold forward.|28|4989 897738 3809
+Cobra|Bhujangasana|Lie face down, hands under shoulders, lift the chest gently.|24|995935 3539
+Chair|Utkatasana|Sit back as if into a chair, arms reaching up.|41|593766 6642 4220
+Bridge|Setu Bandhasana|On your back, knees bent, lift the hips.|08|19567689 1949
+Cat|Marjaryasana|On hands and knees, round your back and drop your head.|16|292553858999
+Seated Forward Fold|Paschimottanasana|Legs long, hinge from the hips toward your feet.|75|3999 3966 6597
+Low Lunge|Anjaneyasana|Back knee down, lift the chest and arms.|52|3937577999 5753 305370`.split('\n').map(l=>l.split('|'))
+let i=0,D={},T=0,x=v.getContext('2d')
+try{D=JSON.parse(localStorage.yoga)||{}}catch(e){}
+let sv=()=>{try{localStorage.yoga=JSON.stringify(D)}catch(e){}}
+let dr=()=>{let[A,S,C,H,L]=P[i],u=30
+a.textContent=A;s.textContent=S;t.textContent=C;n.textContent='Card '+(i+1)+' of '+P.length+' · '+Object.keys(D).length+' practiced';d.className=D[A]?'on':'';d.textContent=D[A]?'✓ Practiced':'Mark practiced'
+x.clearRect(0,0,300,300);x.lineCap=x.lineJoin='round';x.strokeStyle='#d9d3ea';x.lineWidth=4;x.beginPath();x.moveTo(10,285);x.lineTo(290,285);x.stroke()
+x.strokeStyle='#4b3f72';x.lineWidth=10;L.split(' ').map(p=>{x.beginPath();for(let k=0;k<p.length;k+=2)x.lineTo(p[k]*u+15,p[k+1]*u+12);x.stroke()})
+x.fillStyle='#4b3f72';x.beginPath();x.arc(H[0]*u+15,H[1]*u+12,17,0,7);x.fill()}
+let go=k=>{i=(i+k+P.length)%P.length;st();dr()}
+let st=()=>{clearInterval(T);T=0;h.textContent='Hold 30s'}
+b.onclick=()=>go(-1);f.onclick=()=>go(1)
+d.onclick=()=>{let A=P[i][0];D[A]?delete D[A]:D[A]=1;sv();dr()}
+h.onclick=()=>{if(T)return st();let e=Date.now()+3e4;T=setInterval(()=>{let r=Math.ceil((e-Date.now())/1e3);h.textContent=r>0?r+'s · stop':'Done ✓';if(r<1){clearInterval(T);T=0;self.mini&&mini('buzz','success').catch(_=>0)}},200)}
+dr()</script>

@@ -1,0 +1,42 @@
+<!DOCTYPE html><meta charset=utf-8><title>Wildflower Colors</title><meta name=icon content=🪻><meta name=theme-color content=#3c5a2a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:64px 16px max(24px,env(safe-area-inset-bottom));background:#3c5a2a;color:#fff;font:16px/1.35 system-ui;touch-action:manipulation}h1{margin:0 0 4px;font-size:24px}p{margin:0 0 10px;opacity:.9}.r{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:46px;min-width:46px;padding:0 12px;background:#fff2}.r .on{outline:3px solid #fff}.c{width:46px;padding:0}.f{display:flex;gap:10px;width:100%;text-align:left;padding:10px 12px;margin:0 0 8px;align-items:center}.f i{flex:none;width:18px;height:18px;border-radius:9px}.f span{flex:1}.f small{display:block;opacity:.85}.f em{font-style:normal;font-size:22px}</style><h1>Wildflower Colors</h1><p>Pick a color and petal count. Tap a flower when you spot it.</p><div class=r id=C></div><div class=r id=N></div><p id=t></p><div id=L></div><script>
+// ===== CONTENT =====
+// name|color|petals|note (m many, z pea or lip)
+let F=`Buttercup|y|5|Glossy cups. Poisonous to eat.
+Dandelion|y|m|Each head is hundreds of tiny flowers.
+St. John's wort|y|5|Tiny see-through dots in its leaves.
+Wild mustard|y|4|Petals in a cross, on tall stems.
+Bird's-foot trefoil|y|z|Red buds, seedpods like a bird's foot.
+Yellow flag iris|y|3|Wet ground and pond edges.
+Oxeye daisy|w|m|Big daisy, yellow center.
+Wild carrot|w|5|Lacy umbrellas. Looks like deadly hemlock: never pick.
+Wild strawberry|w|5|Low, with tiny red fruit later.
+Chickweed|w|5|Each petal split, so it looks like ten.
+White clover|w|z|Round heads in lawns. Bees love it.
+Snowdrop|w|6|Nodding, in late winter.
+Trillium|w|3|Three leaves, three petals, in woods.
+Forget-me-not|b|5|Tiny, with a yellow eye.
+Chicory|b|m|Sky blue, by roadsides. Closes by midday.
+Bluebell|b|6|Nodding bells in spring woods.
+Speedwell|b|4|Tiny, with a white eye.
+Violet|b|5|Low, heart-shaped leaves.
+Common vetch|b|z|Purple pea flowers, curly tendrils.
+Thistle|p|m|Spiny leaves and fluffy seeds.
+Red clover|p|z|Pink round heads, sweet to bees.
+Red campion|p|5|Notched petals in hedges.
+Wild rose|p|5|Grows red hips in fall.
+Fireweed|p|4|Tall pink spikes after fires.
+Foxglove|p|z|Spotted bells. Very poisonous.
+Field poppy|o|4|Papery red petals, black center.
+Scarlet pimpernel|o|5|Tiny, closes when rain is coming.
+Orange hawkweed|o|m|Orange heads on hairy stems.`
+// ===== ENGINE =====
+let K={y:['#f5d000','Yellow'],w:['#fff','White'],b:['#7a6cf0','Blue or purple'],p:['#f37ab3','Pink'],o:['#f46b22','Red or orange']},P={3:'3',4:'4',5:'5',6:'6',m:'Many',z:'Pea or lip'}
+let sv=v=>{try{if(v!=null)localStorage.wfc=v;return localStorage.wfc}catch(e){}},S=new Set((sv()||'').split('|')),c,n
+F=F.split('\n').map(l=>l.split('|'))
+let mk=(par,o,f)=>Object.entries(o).map(([k,v])=>{let b=document.createElement('button');if(v.map){b.className='c';b.style.background=v[0];b.ariaLabel=v[1]}else b.textContent=v;b.onclick=()=>f(k,b);par.append(b);return b})
+let tog=(cur,k,b,par)=>{[...par.children].map(x=>x.classList.remove('on'));if(cur==k)return;b.classList.add('on');return k}
+mk(C,K,(k,b)=>{c=tog(c,k,b,C);up()});mk(N,P,(k,b)=>{n=tog(n,k,b,N);up()})
+let up=()=>{L.innerHTML='';let m=F.filter(f=>(!c||f[1]==c)&&(!n||f[2]==n))
+t.textContent=m.length+' match · spotted '+F.filter(f=>S.has(f[0])).length+' of '+F.length
+m.map(([a,k,p,d])=>{let b=document.createElement('button');b.className='f';b.innerHTML=`<i style=background:${K[k][0]}></i><span><b>${a}</b> · ${P[p]}${p>0?' petals':''}<small>${d}</small></span><em>${S.has(a)?'✓':''}</em>`;b.onclick=()=>{S.delete(a)||S.add(a);sv([...S].join('|'));up()};L.append(b)})}
+up()</script>

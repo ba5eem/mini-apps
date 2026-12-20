@@ -1,0 +1,38 @@
+<!DOCTYPE html><meta charset=utf-8><title>Punctuation Pick</title><meta name=icon content=❗><meta name=theme-color content=#3a4fa8><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#3a4fa8;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#3a4fa8}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let N=10,ASK=q=>q.replace(/_/g,'▢')
+let DATA=`What time is it_|?|.|!#A direct question ends with a question mark.
+Watch out_|!|?|;#An exclamation shows strong feeling.
+I wondered where she was_|.|?|!#An indirect question ends with a period.
+I have three pets_ a cat, a dog and a fish.|:|;|,#A colon introduces a list.
+It rained all day_ we stayed inside.|;|,|:#A semicolon joins two full sentences.
+The _ toys are everywhere. (one cat)|cat's|cats'|cats#One owner: apostrophe before the s.
+The _ coats are on the bed. (two girls)|girls'|girl's|girls#Plural owners: apostrophe after the s.
+She said_ "Come in."|,|;|?#A comma comes before a quote.
+_Where are you going?" he asked.|"|'|(#Quotes open with a quotation mark.
+I _ believe it!|can't|cant|ca'nt#The apostrophe replaces the missing o.
+My mother_in_law is visiting.|-|_|,#Compound words like this use hyphens.
+Dear Sir or Madam_|:|;|!#A formal letter greeting can end with a colon.
+She bought eggs_ milk_ and bread.|,|;|:#Commas separate simple list items.
+We met Dr_ Lee at noon.|.|,|;#In US style, Dr. takes a period.
+The meeting is at 3_30.|:|.|;#A colon separates hours and minutes.
+I need one thing_ sleep.|:|;|!#A colon can introduce a single item.
+He is_ in my opinion_ wrong.|,|;|:#Commas mark an aside.
+I have one word for you_ wow.|:|?|;#A colon points to what follows.
+It's 9 _ 5 Monday to Friday.|–|_|;#An en dash shows a range.
+The _ team won.|children's|childrens'|childrens#Children is already plural, so add 's.`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.dataset.t=t;b.textContent=({'-':'-  hyphen','–':'–  en dash','—':'—  em dash'})[t]||t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.trim().split('\n').map(q=>q.split('#')),b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [o,tip]=L[i++],[q,...w]=o.split('|'),r=w[0],done
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.dataset.t==r)c.className='y'
+if(tip)m.textContent=tip
+setTimeout(next,v==r?(tip?1600:700):(tip?2800:1600))})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

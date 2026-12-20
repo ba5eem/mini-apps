@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Gallon Mixer</title><meta name=icon content=🛢️><meta name=theme-color content=#3b5f3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#3b5f3a;color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation}h1{margin:0 0 70px;font-size:22px;text-align:center}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;min-width:0}label{display:block;font-size:13px;opacity:.8;text-transform:uppercase;margin:10px 0 4px}.r{display:flex;gap:8px}.r input{flex:1;text-align:center;font-size:22px;width:0}.r button{width:56px;font-size:26px}.g{display:flex;gap:6px;margin:8px 0}.g button{flex:1}.on{background:#fff;color:#3b5f3a}#o{background:#0003;border-radius:16px;padding:14px;margin-top:14px}#o big{display:block;font-size:30px}#o p{margin:6px 0 0;font-weight:400}</style>
+<h1>Gallon Mixer</h1><div class=g><button id=u0 onclick=U(0)>Liters</button><button id=u1 onclick=U(1)>US gallons</button></div><div class=g><button onclick=P(50,1)>50:1</button><button onclick=P(40,1)>40:1</button><button onclick=P(32,1)>32:1</button><button onclick=P(4,1)>4:1</button><button onclick=P(1,1)>1:1</button></div><div id=f></div><div id=o></div><script>
+let S='gmix',V={u:1},BG='#3b5f3a'
+U=n=>{V.u=n;r()}
+P=(a,c)=>{$('A').value=a;$('B').value=c;u()}
+let fl=()=>[['T'+V.u,'Total to make ('+(V.u?'US gal':'liters')+')',V.u?.5:1,0,V.u?1:5],['A','Parts of liquid A',1,0,50],['B','Parts of liquid B',1,0,1]]
+let q=(x,u)=>u?(x>=1?fm(x,2)+' gal = ':'')+fm(x*128,1)+' fl oz':(x>=1?fm(x,2)+' L = ':'')+Math.round(x*1e3)+' ml'
+let calc=()=>{let u=V.u,T=g('T'+u),a=g('A'),c=g('B'),s=a+c
+if(!s||!T)return'<big>Enter a ratio</big>'
+return`<big>A: ${q(T*a/s,u)}</big><big>B: ${q(T*c/s,u)}</big><p>Ratio ${fm(a,2)} : ${fm(c,2)}, ${q(T,u)} in all. ${u?fm(T*3.785,2)+' L':fm(T/3.785,2)+' US gal'} for reference.</p><p>For every ${u?'gallon':'liter'} of total, use ${u?fm(128*a/s,1)+' fl oz':Math.round(1e3*a/s)+' ml'} of A and ${u?fm(128*c/s,1)+' fl oz':Math.round(1e3*c/s)+' ml'} of B.</p>`}
+let $=id=>document.getElementById(id),sv=()=>{try{localStorage[S]=JSON.stringify(V)}catch(e){}}
+try{Object.assign(V,JSON.parse(localStorage[S]))}catch(e){}
+let r=()=>{let F=fl();[0,1].map(i=>{let e=$("u"+i);e&&e.classList.toggle("on",V.u==i)});f.innerHTML=F.map(([k,l,s,m,d])=>`<label for=${k}>${l}</label><div class=r><button onclick=b('${k}',-${s},${m}) aria-label=Less>−</button><input id=${k} type=number inputmode=decimal step=any min=${m} oninput=u()><button onclick=b('${k}',${s},${m}) aria-label=More>+</button></div>`).join('');F.map(([k,l,s,m,d])=>$(k).value=V[k]??d);u()}
+b=(k,s,m)=>{let e=$(k);e.value=+Math.max(m,(+e.value||0)+s).toFixed(3);u()}
+let g=k=>Math.max(0,+$(k).value||0),fm=(x,d=1)=>+x.toFixed(d)
+u=()=>{fl().map(([k])=>V[k]=$(k).value);sv();o.innerHTML=calc()}
+r()
+</script>

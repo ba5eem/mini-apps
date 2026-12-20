@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Peg Code Breaker</title><meta name=icon content=🔏><meta name=theme-color content=#2a2340><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(20px,env(safe-area-inset-bottom));background:#2a2340;color:#eee;font:600 17px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:26px}p{margin:6px 0 10px;min-height:22px;color:#cbc4e6}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2}.r{display:flex;gap:8px;align-items:center;justify-content:center;padding:3px 10px;margin:0 auto 3px;max-width:300px;border-radius:12px}.a{background:#fff2}.p{width:30px;height:30px;border-radius:50%;background:#0004;box-shadow:inset 0 -3px #0003}.a .p{width:36px;height:36px;border:2px dashed #fff5}.h{display:grid;grid-template-columns:repeat(2,10px);gap:3px;margin-left:10px}.h i{width:10px;height:10px;border-radius:50%;background:#0005}.h .b{background:#fff}.h .w{background:none;border:2px solid #fff}#s .p{background:#0006}#k{display:flex;gap:6px;justify-content:center;margin:12px 0}#k button{width:48px;height:48px;border-radius:50%}#c{display:flex;gap:10px;justify-content:center}#c button{min-width:96px;padding:13px}</style><h1>Peg Code Breaker</h1><p id=t></p><div class=r id=s></div><div id=g></div><div id=k></div><div id=c><button onclick=bk()>⌫</button><button id=ok onclick=go()>Check</button></div><script>
+let C=['#e33','#f90','#fd2','#3c5','#39f','#c6f'],N=['red','orange','yellow','green','blue','purple'],K,G,cur,done,st={w:0,p:0,b:0}
+try{st=JSON.parse(localStorage.pcb)||st}catch(e){}
+let el=(t,c,p)=>{let e=document.createElement(t);e.className=c;p.append(e);return e}
+let sc=g=>{let b=0,w=0,k=[...K],q=[...g];for(let i=0;i<4;i++)if(q[i]==k[i]){b++;k[i]=-1;q[i]=-2}for(let i=0;i<4;i++){let j=k.indexOf(q[i]);if(j>=0){w++;k[j]=-1}}return[b,w]}
+let nw=()=>{K=[0,0,0,0].map(_=>Math.random()*6|0);G=[];cur=[];done=0;draw()}
+let draw=()=>{g.innerHTML=s.innerHTML='';for(let i=0;i<4;i++){let e=el('i','p',s);e.textContent=done?'':'?';e.style.cssText=done?'background:'+C[K[i]]:'line-height:30px;color:#fff6'}
+for(let r=0;r<10;r++){let a=r==G.length&&!done,d=el('div','r'+(a?' a':''),g),q=G[r]||(a?cur:[])
+for(let i=0;i<4;i++){let e=el(a?'button':'i','p',d);if(q[i]!=null){e.style.background=C[q[i]];e.style.border=0}if(a){e.ariaLabel=q[i]!=null?N[q[i]]+', tap to clear':'empty';e.onclick=()=>{cur[i]=null;draw()}}}
+let h=el('div','h',d);if(G[r]){let[b,w]=sc(G[r]);for(let i=0;i<4;i++)el('i',i<b?'b':i<b+w?'w':'',h);h.ariaLabel=b+' right place, '+w+' wrong place'}}
+t.textContent=done?(done>0?'Cracked in '+G.length+'! ':'Out of guesses. ')+'Won '+st.w+' of '+st.p+(st.b?', best '+st.b:''):'Guess '+(G.length+1)+' of 10 · ● right place, ○ right color'
+ok.textContent=done?'New code':'Check'}
+k.innerHTML=C.map((c,i)=>`<button style=background:${c} aria-label=${N[i]} onclick=pk(${i})></button>`).join('')
+let pk=i=>{if(done)return;let j=[0,1,2,3].find(j=>cur[j]==null);if(j!=null)cur[j]=i;draw()}
+let bk=()=>{if(done)return;for(let j=3;j>=0;j--)if(cur[j]!=null){cur[j]=null;break}draw()}
+let go=()=>{if(done)return nw();if([0,1,2,3].some(j=>cur[j]==null)){t.textContent='Fill all four pegs first';return}G.push(cur);cur=[]
+if(sc(G.at(-1))[0]==4){done=1;st.p++;st.w++;if(!st.b||G.length<st.b)st.b=G.length}else if(G.length>9){done=-1;st.p++}
+try{localStorage.pcb=JSON.stringify(st)}catch(e){}draw()}
+nw()</script>

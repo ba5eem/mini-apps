@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Circus Runaway</title><meta name=icon content=🤹><meta name=theme-color content=#3a1420><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='cr',TITLE='Circus Runaway',ITEM='',BG='#3a1420'
+let DATA=`
+1|The traveling show is packing up at dawn. You have one bag and ten dollars, and you never want to see your aunt's dull farm again.|Sneak into a wagon>2|Ask the ringmaster for a job>3
+2|You hide among the costumes. Hours later a clown with a painted frown finds you. "Stowaway, eh? Pip can use a hand with the animals."|Help Pip>4|Ask to learn juggling>5
+3|The ringmaster looks you over. "Can you do anything?" You shake your head. "Then you sweep. Hard work, no complaints."|Sweep the big top>4|Practice on the high wire at night>6
+4|Old Pip shows you how to feed the horses and calm the nervous ones. "Animals know when you're honest," she says. A gray mare, Duchess, leans her head on you.|Train with Duchess>7+horse|Try juggling instead>5
+5|You drop the balls a hundred times. On the hundred and first, three stay in the air.|Keep practicing>7+juggle
+6|The wire hums in the wind, thirty feet up. Your foot slips and you grab the rope.|Climb down and stay safe>4|Try again>E3
+7|Opening night. The rider has a sprained ankle and the crowd is restless. The ringmaster turns to you.|Ride Duchess round the ring>E1?horse|Juggle for the crowd>E2?juggle|Run back home>E4
+E1|Bareback Star|Duchess carries you round the ring like the wind. The crowd roars, and the ringmaster paints your name on a wagon.
+E2|Seven Balls|Three, then five, then seven balls fly. The clowns lift you on their shoulders. You've found your family.
+E3|The Net|You fall, but into the safety net. The ringmaster sends you home with a train ticket and a lecture.
+E4|Home Again|Your aunt hugs you hard. But every summer you hear the calliope, and you wonder.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>
