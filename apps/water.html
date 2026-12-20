@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><title>Water Tracker</title><meta name=icon content=💧><meta name=theme-color content=#bfe6f7><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#bfe6f7;color:#06334a;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#0001;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#06334a;color:#bfe6f7}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:auto}.k button{font-size:24px;padding:13px 0}#g{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:20px 0;font-size:44px;line-height:1.1;min-height:150px;align-content:center}#g .x{opacity:.2;filter:grayscale(1)}#a{width:100%;font-size:24px;padding:24px;margin-bottom:10px}</style><h1 id=m></h1><p id=t></p><div id=g></div><button id=a class=m>I had a glass</button><div class=r><button id=b>Undo</button><button id=c>Goal −1</button><button id=d>Goal +1</button></div><script>
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let keys=(p,f)=>{p.className='k';for(let k of[1,2,3,4,5,6,7,8,9,'',0,'⌫']){let b=btn(k,()=>f(k=='⌫'?-1:k));if(k==='')b.style.visibility='hidden';p.append(b)}}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let day=()=>new Date().toDateString(),n=0,k=+save('k')||8
+let draw=()=>{if(save('d')!=day()){n=0;save('d',day());save('n',0)}m.textContent=n+(n==1?' glass':' glasses');t.textContent=n<k?k-n+' to go today':'You reached your goal!';g.innerHTML=[...Array(Math.max(k,n)).keys()].map(i=>'<span'+(i<n?'':' class=x')+'>💧</span>').join('')}
+let set=(x,y)=>{draw();n=Math.max(0,Math.min(30,n+x));k=Math.max(1,Math.min(20,k+y));save('n',n);save('k',k);draw()}
+if(save('d')==day())n=+save('n')||0
+a.onclick=()=>set(1,0);b.onclick=()=>set(-1,0);c.onclick=()=>set(0,-1);d.onclick=()=>set(0,1)
+document.onvisibilitychange=draw
+draw()</script>

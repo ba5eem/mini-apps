@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Color Picker</title><meta name=icon content=🎨><meta name=theme-color content=#ff5fa2><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#ff5fa2;color:#000;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff8;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#000;color:#ff5fa2}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}input,textarea{user-select:text;-webkit-user-select:text}body{transition:none}h1{font-size:46px;margin-top:3vh}label{display:block;text-align:left;margin-top:14px}input{width:100%;height:36px;padding:0;margin:4px 0;appearance:none;-webkit-appearance:none;border-radius:99px;box-shadow:0 0 0 2px #0003}input::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #000}.r{margin-top:20px}#s button{height:52px;padding:0;box-shadow:0 0 0 2px #0003}button{color:#000}</style><h1 id=x></h1><p id=t></p><label>Color<input id=h type=range max=360></label><label>Strength<input id=s_ type=range max=100></label><label>Brightness<input id=l type=range max=100></label><div class=r><button id=c>Copy code</button><button id=k>Keep</button></div><div class=r id=s></div><script>
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let F=[],f=(h,s,l,n)=>{let k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))}
+try{F=JSON.parse(localStorage.f)}catch(e){}
+let V=[335,100,69];try{V=JSON.parse(localStorage.v)}catch(e){}
+let put=()=>{[h.value,s_.value,l.value]=V;draw()}
+let draw=()=>{V=[+h.value,+s_.value,+l.value];let[a,b,d]=V,q=[0,8,4].map(n=>f(a,b/100,d/100,n)),y=q[0]*.3+q[1]*.59+q[2]*.11;x.textContent='#'+q.map(v=>v.toString(16).padStart(2,0)).join('').toUpperCase();t.textContent='RGB '+q.join(', ')
+document.body.style.background=x.textContent;document.body.style.color=y>130?'#000':'#fff'
+h.style.background='linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)';s_.style.background=`linear-gradient(90deg,hsl(${a} 0% ${d}%),hsl(${a} 100% ${d}%))`;l.style.background=`linear-gradient(90deg,#000,hsl(${a} ${b}% 50%),#fff)`
+c.textContent='Copy code';save('v',JSON.stringify(V));s.replaceChildren(...F.map(v=>{let e=btn('',()=>{V=v;put()});e.style.background=`hsl(${v[0]} ${v[1]}% ${v[2]}%)`;e.ariaLabel='Saved color';return e}))}
+h.oninput=s_.oninput=l.oninput=draw
+k.onclick=()=>{F=[V,...F].slice(0,6);save('f',JSON.stringify(F));draw()}
+c.onclick=async()=>{try{await navigator.clipboard.writeText(x.textContent);c.textContent='Copied'}catch(e){c.textContent='Couldn’t copy'}}
+put()</script>

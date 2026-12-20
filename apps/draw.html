@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Drawing Challenge</title><meta name=icon content=✏️><meta name=theme-color content=#f4efe4><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#f4efe4;color:#1d1d1f;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#0001;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#1d1d1f;color:#f4efe4}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}body{height:100dvh;display:flex;flex-direction:column;padding-bottom:24px}h1{font-size:24px;min-height:2.2em}canvas{flex:1;min-height:0;width:100%;background:#fff;border-radius:16px;touch-action:none}.r{margin-top:12px}.r button{padding:14px 0}#k button{height:40px;padding:0;border-radius:99px}#k .on{outline:3px solid #1d1d1f;outline-offset:2px}</style><h1 id=m>You get a prompt and 60 seconds. Don’t show anyone.</h1><canvas id=c></canvas><div class=r id=k></div><div class=r><button id=n class=m>Start</button><button id=z>Clear</button></div><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let A='A penguin,A giraffe,A robot,A grandma,A snail,A pirate,An octopus,A dinosaur,A sheep,A wizard'.split(','),D='riding a bike,eating spaghetti,at the dentist,on a first date,stuck in the rain,playing drums,walking a dog,in a tiny car,on the Moon,doing yoga'.split(',')
+let x=c.getContext('2d'),r=devicePixelRatio,h,col='#1d1d1f',end=0,what
+let wipe=()=>{c.width=c.clientWidth*r;c.height=c.clientHeight*r;x.scale(r,r);x.lineWidth=6;x.lineCap=x.lineJoin='round'}
+let at=e=>{let b=c.getBoundingClientRect();return[e.clientX-b.x,e.clientY-b.y]}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);h=at(e);c.onpointermove(e)}
+c.onpointermove=e=>{if(!h)return;let q=at(e);x.strokeStyle=col;x.beginPath();x.moveTo(...h);x.lineTo(...q);x.stroke();h=q}
+c.onpointerup=c.onpointercancel=()=>h=0
+col='#1d1d1f';['#1d1d1f','#e23','#16c','#2a4','#f90'].map((v,i)=>{let b=btn('',()=>{col=v;for(let q of k.children)q.className=q==b?'on':''});b.style.background=v;b.ariaLabel='Color '+(i+1);if(!i)b.className='on';k.append(b)})
+z.onclick=wipe
+n.onclick=()=>{if(end){end=0;m.textContent='Time to guess!';n.textContent='Show answer';return}
+if(what){m.textContent=what;what='';n.textContent='New prompt';return}
+wipe();what=A[rnd(10)]+' '+D[rnd(10)];end=Date.now()+6e4;n.textContent='Done'}
+setInterval(()=>{if(!end)return;let s=Math.ceil((end-Date.now())/1e3);if(s<1)n.onclick();else m.textContent=what+' ('+s+')'},200)
+wipe()</script>

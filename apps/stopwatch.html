@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset=utf-8><title>Stopwatch</title><meta name=icon content=⏱️><meta name=theme-color content=#111><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#111;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#111}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}#o{font-size:21vw;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:4vh 0}.r button{padding:22px 0;font-size:22px}#a{background:#3d8}#a.on{background:#f54}#a{color:#000}ol{list-style:none;padding:0;margin:20px 0}li{display:flex;justify-content:space-between;padding:12px 4px;border-top:1px solid #fff3;font-variant-numeric:tabular-nums}.y{color:#3d8}</style><div id=o></div><div class=r><button id=b></button><button id=a></button></div><ol id=l></ol><script>
+
+let on=0,sum=0,L=[],now=()=>sum+(on?performance.now()-on:0)
+let f=t=>{t=t/10|0;return(t/6e3|0)+':'+((t/100|0)%60+'').padStart(2,0)+'.'+(t%100+'').padStart(2,0)}
+let draw=()=>{a.textContent=on?'Stop':'Start';a.className=on?'on':'';b.textContent=on?'Lap':'Reset';let d=L.map((t,i)=>t-(L[i-1]||0)),m=d.length>1?Math.min(...d):0;l.innerHTML=d.map((t,i)=>'<li'+(t==m?' class=y':'')+'><span>Lap '+(i+1)+(t==m?', fastest':'')+'</span>'+f(t)+'</li>').reverse().join('')}
+a.onclick=()=>{if(on){sum=now();on=0}else on=performance.now();draw()}
+b.onclick=()=>{if(on)L.push(now());else{sum=0;L=[]}draw()}
+let tick=()=>{o.textContent=f(now());requestAnimationFrame(tick)}
+draw();tick()</script>

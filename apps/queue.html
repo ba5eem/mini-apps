@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset=utf-8><title>Queue Numbers</title><meta name=icon content=🎟️><meta name=theme-color content=#ffe9a8><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#ffe9a8;color:#3a2500;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#0001;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#3a2500;color:#ffe9a8}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}#s{font-size:34vw;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:8px 0 12px}.r{margin-bottom:10px}.r button{padding:24px 0;font-size:20px}</style><h1>Now serving</h1><div id=s></div><p id=t></p><div class=r><button id=a>Give a number</button><button id=b class=m>Call next</button></div><div class=r><button id=c>Go back one</button><button id=z></button></div><script>
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let L=+save('l')||0,S=+save('s')||0,q
+let draw=()=>{q=0;z.textContent='Reset';s.textContent=S||'–';let w=L-S;t.textContent=(L?'Last number given: '+L+'. ':'No numbers given yet. ')+(w?w+' waiting.':'Nobody waiting.');b.disabled=!w;c.disabled=!S;save('l',L);save('s',S)}
+a.onclick=()=>{L++;draw()}
+b.onclick=()=>{if(S<L)S++;draw()}
+c.onclick=()=>{if(S)S--;draw()}
+z.onclick=()=>{if(q){L=S=0;draw()}else{q=1;z.textContent='Tap to confirm'}}
+draw()</script>

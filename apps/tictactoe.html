@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tic-Tac-Toe</title><meta name=icon content=⭕><meta name=theme-color content=#2463c9><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#2463c9;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#2463c9}:disabled{opacity:.4}[hidden]{display:none!important}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:auto}.k button{font-size:24px;padding:13px 0}#g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:0 auto 20px}#g button{aspect-ratio:1;font-size:60px;line-height:1;padding:0}#g .w{background:#fd4;color:#124}</style><h1 id=m></h1><p id=t></p><div id=g></div><button id=n class=m>New game</button><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let keys=(p,f)=>{p.className='k';for(let k of[1,2,3,4,5,6,7,8,9,'',0,'⌫']){let b=btn(k,()=>f(k=='⌫'?-1:k));if(k==='')b.style.visibility='hidden';p.append(b)}}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let W=['012','345','678','036','147','258','048','246'],a,done,busy,h,first=1,w=+save('w')||0,l=+save('l')||0
+let line=p=>W.find(q=>[...q].every(i=>a[i]==p)),free=()=>[...a.keys()].filter(i=>!a[i])
+let say=s=>{m.textContent=s;t.textContent='You '+w+', phone '+l}
+let put=(i,p)=>{a[i]=p;g.children[i].textContent=p
+let q=line(p);if(q){[...q].map(i=>g.children[i].className='w');p=='X'?save('w',++w):save('l',++l);say(p=='X'?'You win':'Phone wins')}else if(!free().length)say('A draw');else return
+return done=1}
+let find=p=>free().find(i=>{a[i]=p;let r=line(p);a[i]='';return r})
+let bot=()=>{busy=1;say('Thinking…');h=setTimeout(()=>{busy=0;let f=free();put(find('O')??find('X')??(a[4]?f[rnd(f.length)]:4),'O')||say('Your turn')},450)}
+let deal=()=>{clearTimeout(h);a=Array(9).fill('');done=busy=0;g.replaceChildren(...a.map((e,i)=>{let b=btn('',()=>{if(!done&&!busy&&!a[i])put(i,'X')||bot()});b.ariaLabel='Square '+(i+1);return b}));first=!first;first?bot():say('Your turn')}
+n.onclick=deal
+deal()</script>

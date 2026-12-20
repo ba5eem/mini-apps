@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Paddle</title><meta name=icon content=🏓><meta name=theme-color content=#14532d><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#14532d;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,on=0,s=0,b=0,l=0,w=0,played=0
+c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px';x.scale(k,k);x.textAlign='center'
+try{b=+localStorage.b||0}catch(e){}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let over=()=>{on=0;played=1;w=performance.now()+500;b=Math.max(b,s);try{localStorage.b=b}catch(e){}}
+let R=(f,X,Y,a,h)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let p,q,X,Y,u,v,z,m,serve=n=>{X=W/2;Y=H/2;u=Math.random()-.5;v=n;z=.7}
+let start=()=>{s=0;on=1;p=q=W/2;m=3;serve(1)}
+let tap=(X,Y)=>{p=X}
+let step=t=>{let S=330+Math.min(s*14,240),o=(b,n)=>{let d=(X-b)/52;u=Math.sin(d);v=n*Math.cos(d)}
+if(z>0)z-=t;else{X+=u*S*t;Y+=v*S*t}
+if(X<9)u=Math.abs(u);if(X>W-9)u=-Math.abs(u)
+let c=(130+s*13)*t;q+=Math.max(-c,Math.min(c,X-q))
+if(v>0&&Y>H-112&&Y<H-84&&Math.abs(X-p)<56)o(p,-1)
+if(v<0&&Y<226&&Y>198&&Math.abs(X-q)<50)o(q,1)
+x.globalAlpha=.3;R('#fff',0,(H+100)/2,W,2);x.globalAlpha=1
+R('#fd4',p-46,H-100,92,14);R('#fff',q-42,200,84,14);x.beginPath();x.arc(X,Y,9,0,7);x.fill()
+T('♥'.repeat(m),180,18)
+if(Y<180){s++;serve(1)}
+if(Y>H){if(!--m)return over();serve(-1)}}
+onpointerdown=e=>{on?tap(e.clientX,e.clientY):performance.now()>w&&start()}
+onpointermove=e=>{p=Math.max(46,Math.min(W-46,e.clientX))}
+let F=n=>{let t=Math.min(.03,(n-l)/1e3);l=n;x.clearRect(0,0,W,H)
+if(on){step(t);T(s,150,40)}else{T('Paddle',H/2-40,44);T(played?'Score '+s+'  Best '+b:'Drag to move. Get it past the phone.',H/2,18);T('Tap to play',H/2+40,18)}
+requestAnimationFrame(F)}
+F(0)</script>

@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Minesweeper Mini</title><meta name=icon content=💣><meta name=theme-color content=#8b96a3><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#8b96a3;color:#10161d;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#0002;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#10161d;color:#8b96a3}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:auto}.k button{font-size:24px;padding:13px 0}#g{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:400px;margin:0 auto 16px}#g button{aspect-ratio:1;padding:0;border-radius:6px;background:#e6ebf0;font-size:19px;font-weight:800;line-height:1}#g .o{background:#0001}#g .z{background:#e33}</style><h1 id=m></h1><p id=t></p><div id=g></div><div class=r><button id=f></button><button id=n class=m>New game</button></div><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let keys=(p,f)=>{p.className='k';for(let k of[1,2,3,4,5,6,7,8,9,'',0,'⌫']){let b=btn(k,()=>f(k=='⌫'?-1:k));if(k==='')b.style.visibility='hidden';p.append(b)}}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let M,O,P,flag,end,A=[...Array(64).keys()],N=A.map(i=>A.filter(j=>j!=i&&Math.abs(j%8-i%8)<2&&Math.abs((j>>3)-(i>>3))<2))
+let K=',#15c,#173,#b11,#408,#720,#066,#000,#444'.split(',')
+let num=i=>N[i].filter(j=>M.has(j)).length
+let draw=()=>{A.map(i=>{let b=g.children[i],v=O.has(i)&&M?num(i):0,x=end&&M&&M.has(i);b.textContent=x?'💣':O.has(i)?v||'':P.has(i)?'🚩':'';b.style.color=K[v];b.className=x&&O.has(i)?'z':O.has(i)?'o':''})
+m.textContent=end==2?'Cleared!':end?'Boom':'Minesweeper';t.textContent='Mines left: '+(9-P.size);f.textContent=flag?'🚩 Flagging':'⛏️ Digging'}
+let dig=i=>{if(O.has(i)||P.has(i))return;O.add(i);if(!num(i))N[i].map(dig)}
+let tap=i=>{if(end||O.has(i))return
+if(flag){P.delete(i)||P.add(i);return draw()}
+if(P.has(i))return
+M=M||new Set(mix(A.filter(j=>j!=i&&!N[i].includes(j))).slice(0,9))
+if(M.has(i)){O.add(i);end=1}else{dig(i);if(O.size==55)end=2}
+draw()}
+let deal=()=>{M=0;O=new Set;P=new Set;flag=end=0;draw()}
+A.map(i=>{let b=btn('',()=>tap(i));b.ariaLabel='Square '+(i+1);g.append(b)})
+f.onclick=()=>{flag=!flag;draw()}
+n.onclick=deal
+deal()</script>

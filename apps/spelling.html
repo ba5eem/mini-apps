@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Spelling Quiz</title><meta name=icon content=🐝><meta name=theme-color content=#ffc21a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#ffc21a;color:#2a1f00;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff8;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#2a1f00;color:#ffc21a}:disabled{opacity:.4}[hidden]{display:none!important}#g{display:grid;gap:12px;margin-top:24px}#g button{font-size:26px;padding:20px 0;-webkit-text-size-adjust:none}.y{background:#197a3d!important;color:#fff}.z{background:#c22!important;color:#fff}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q='accommodate accomodate acommodate,necessary neccessary necesary,definitely definately definitly,separate seperate seperete,rhythm rythm rhythym,embarrass embarass embarras,occurrence occurence occurrance,restaurant restaraunt resturant,calendar calender calandar,beginning begining beggining,conscience concience consience,privilege priviledge privelege,maintenance maintainance maintenence,questionnaire questionaire questionnare,weird wierd weerd,receive recieve receeve,millennium millenium milennium,broccoli brocolli broccolli,parallel paralel parralel,vacuum vaccum vacume'.split(',').map(q=>q.split(' ')),b=+save('b')||0,i,s,L
+let next=()=>{if(i==10){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of 10';m.textContent=s+' of 10';return g.replaceChildren(btn('Play again',start,'m'))}
+let w=L[i++],r=w[0],done;t.textContent='Word '+i+' of 10';m.textContent='Which is right?'
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1700)})))}
+let start=()=>{i=s=0;L=mix(Q);next()}
+start()</script>

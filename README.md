@@ -23,7 +23,34 @@ Every picture opens the library, where you can scan the app's code.
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#flap"><img src="apps/previews/flap.jpg" width="110" alt="Flap"></a><br><b>Flap</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#snake"><img src="apps/previews/snake.jpg" width="110" alt="Snake"></a><br><b>Snake</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#echo"><img src="apps/previews/echo.jpg" width="110" alt="Echo"></a><br><b>Echo</b></td>
+</tr><tr>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#bricks"><img src="apps/previews/bricks.jpg" width="110" alt="Bricks"></a><br><b>Bricks</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#reflex"><img src="apps/previews/reflex.jpg" width="110" alt="Reflex Test"></a><br><b>Reflex Test</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#tictactoe"><img src="apps/previews/tictactoe.jpg" width="110" alt="Tic-Tac-Toe"></a><br><b>Tic-Tac-Toe</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#duel"><img src="apps/previews/duel.jpg" width="110" alt="Dice Duel"></a><br><b>Dice Duel</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#hunt"><img src="apps/previews/hunt.jpg" width="110" alt="Number Hunt"></a><br><b>Number Hunt</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#trivia"><img src="apps/previews/trivia.jpg" width="110" alt="Trivia"></a><br><b>Trivia</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#rps"><img src="apps/previews/rps.jpg" width="110" alt="Rock Paper Scissors"></a><br><b>Rock Paper Scissors</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#rpsls"><img src="apps/previews/rpsls.jpg" width="110" alt="RPS Lizard Spock"></a><br><b>RPS Lizard Spock</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#draw"><img src="apps/previews/draw.jpg" width="110" alt="Drawing Challenge"></a><br><b>Drawing Challenge</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fortune"><img src="apps/previews/fortune.jpg" width="110" alt="Fortune Ball"></a><br><b>Fortune Ball</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#flash"><img src="apps/previews/flash.jpg" width="110" alt="Memory Flash"></a><br><b>Memory Flash</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#hangman"><img src="apps/previews/hangman.jpg" width="110" alt="Hangman"></a><br><b>Hangman</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#scramble"><img src="apps/previews/scramble.jpg" width="110" alt="Word Scramble"></a><br><b>Word Scramble</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#math"><img src="apps/previews/math.jpg" width="110" alt="Math Sprint"></a><br><b>Math Sprint</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#times"><img src="apps/previews/times.jpg" width="110" alt="Times Tables"></a><br><b>Times Tables</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#spelling"><img src="apps/previews/spelling.jpg" width="110" alt="Spelling Quiz"></a><br><b>Spelling Quiz</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#riddle"><img src="apps/previews/riddle.jpg" width="110" alt="Daily Riddle"></a><br><b>Daily Riddle</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#sudoku"><img src="apps/previews/sudoku.jpg" width="110" alt="Sudoku Mini"></a><br><b>Sudoku Mini</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#lights"><img src="apps/previews/lights.jpg" width="110" alt="Lights Out"></a><br><b>Lights Out</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#mole"><img src="apps/previews/mole.jpg" width="110" alt="Bop the Mole"></a><br><b>Bop the Mole</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#mines"><img src="apps/previews/mines.jpg" width="110" alt="Minesweeper Mini"></a><br><b>Minesweeper Mini</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#four"><img src="apps/previews/four.jpg" width="110" alt="Four in a Row"></a><br><b>Four in a Row</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#runner"><img src="apps/previews/runner.jpg" width="110" alt="Runner"></a><br><b>Runner</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#paddle"><img src="apps/previews/paddle.jpg" width="110" alt="Paddle"></a><br><b>Paddle</b></td>
 </tr></table>
 
 **Utilities**
@@ -35,7 +62,25 @@ Every picture opens the library, where you can scan the app's code.
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#timer"><img src="apps/previews/timer.jpg" width="110" alt="Timer"></a><br><b>Timer</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dice"><img src="apps/previews/dice.jpg" width="110" alt="Dice"></a><br><b>Dice</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#convert"><img src="apps/previews/convert.jpg" width="110" alt="Convert"></a><br><b>Convert</b></td>
+</tr><tr>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#breathe"><img src="apps/previews/breathe.jpg" width="110" alt="Breathe"></a><br><b>Breathe</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#stopwatch"><img src="apps/previews/stopwatch.jpg" width="110" alt="Stopwatch"></a><br><b>Stopwatch</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#decide"><img src="apps/previews/decide.jpg" width="110" alt="Decision Maker"></a><br><b>Decision Maker</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#password"><img src="apps/previews/password.jpg" width="110" alt="Password Maker"></a><br><b>Password Maker</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#water"><img src="apps/previews/water.jpg" width="110" alt="Water Tracker"></a><br><b>Water Tracker</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#queue"><img src="apps/previews/queue.jpg" width="110" alt="Queue Numbers"></a><br><b>Queue Numbers</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#compass"><img src="apps/previews/compass.jpg" width="110" alt="Compass"></a><br><b>Compass</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#morse"><img src="apps/previews/morse.jpg" width="110" alt="Morse Code"></a><br><b>Morse Code</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#cards"><img src="apps/previews/cards.jpg" width="110" alt="Flashcards"></a><br><b>Flashcards</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#talk"><img src="apps/previews/talk.jpg" width="110" alt="Conversation Starter"></a><br><b>Conversation Starter</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#random"><img src="apps/previews/random.jpg" width="110" alt="Random Number"></a><br><b>Random Number</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#metronome"><img src="apps/previews/metronome.jpg" width="110" alt="Metronome"></a><br><b>Metronome</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#color"><img src="apps/previews/color.jpg" width="110" alt="Color Picker"></a><br><b>Color Picker</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#colortest"><img src="apps/previews/colortest.jpg" width="110" alt="Color Vision Check"></a><br><b>Color Vision Check</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#workout"><img src="apps/previews/workout.jpg" width="110" alt="Workout Maker"></a><br><b>Workout Maker</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#age"><img src="apps/previews/age.jpg" width="110" alt="Age Calculator"></a><br><b>Age Calculator</b></td>
 </tr></table>
 
 **Samples for businesses**
@@ -64,7 +109,7 @@ Mini Reader also blocks mini apps from reaching the internet, and gives each one
 
 Start from any file in [`apps/`](apps) and keep to these rules:
 
-- **Stay small.** The packed app has to fit in 2,953 characters. The ones here use between 900 and 1,700.
+- **Stay small.** The packed app has to fit in 2,953 characters. The ones here use between 900 and 2,400.
 - **Bring everything.** No images, libraries, fonts or links, because nothing can be downloaded.
 - **Give it a face.** Add a `<title>`, plus an icon and a color, with no quotes around the values:
   ```html

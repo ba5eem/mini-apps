@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Flashcards</title><meta name=icon content=🗂️><meta name=theme-color content=#6b3fa0><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#6b3fa0;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#6b3fa0}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}input,textarea{user-select:text;-webkit-user-select:text}#c{width:100%;min-height:210px;background:#fff;color:#3b1f60;font-size:28px;font-weight:800;border-radius:20px;overflow-wrap:anywhere}#c.b{background:#ffe07a}.r{margin:10px 0}form{margin-top:26px;display:grid;gap:8px}input{width:100%}::placeholder{color:inherit;opacity:.8}</style><p id=t></p><button id=c></button><div class=r><button id=a>Again</button><button id=k class=m>Got it</button></div><button id=x>Delete this card</button><form id=f><input id=q placeholder="Front" aria-label="Front"><input id=w placeholder="Back" aria-label="Back"><button>Add card</button></form><script>
+let rnd=n=>Math.random()*n|0
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let D=[['Hello in Spanish','Hola'],['Thank you in Japanese','Arigatō'],['Goodbye in French','Au revoir']],L,b
+try{D=JSON.parse(localStorage.d)}catch(e){}
+let draw=()=>{let d=L[0];t.textContent=d?L.length+' of '+D.length+' left':D.length?'Well done':'No cards yet';c.textContent=d?d[b]:D.length?'All done. Tap to go again.':'Add your first card below.';c.className=b?'b':'';a.hidden=k.hidden=!d||!b;x.hidden=!d}
+let deal=()=>{L=mix([...D]);b=0;draw()},keep=()=>save('d',JSON.stringify(D))
+c.onclick=()=>{if(L[0]){b=1-b;draw()}else deal()}
+a.onclick=()=>{L.push(L.shift());b=0;draw()}
+k.onclick=()=>{L.shift();b=0;draw()}
+x.onclick=()=>{D.splice(D.indexOf(L.shift()),1);b=0;keep();draw()}
+f.onsubmit=e=>{e.preventDefault();let u=q.value.trim(),v=w.value.trim();if(!u||!v)return;D.push([u,v]);L.push(D.at(-1));q.value=w.value='';keep();draw();q.focus()}
+deal()</script>

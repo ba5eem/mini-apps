@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Math Sprint</title><meta name=icon content=➕><meta name=theme-color content=#0b6e99><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#0b6e99;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#0b6e99}:disabled{opacity:.4}[hidden]{display:none!important}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:auto}.k button{font-size:24px;padding:13px 0}#q{font-size:54px;font-weight:800}#v{height:60px;font-size:44px;font-weight:800;color:#fd4}.no{animation:s .25s}@keyframes s{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}</style><p id=t></p><div id=q>Math Sprint</div><div id=v></div><div id=g></div><br><button id=n class=m>Start</button><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let keys=(p,f)=>{p.className='k';for(let k of[1,2,3,4,5,6,7,8,9,'',0,'⌫']){let b=btn(k,()=>f(k=='⌫'?-1:k));if(k==='')b.style.visibility='hidden';p.append(b)}}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let b=+save('b')||0,s=0,end=0,a,u=''
+let next=()=>{let m=10+s,o=rnd(3),x=rnd(m)+2,y=rnd(m)+2;if(o==2){x=rnd(Math.min(4+s/3,11))+2;y=rnd(8)+2}if(o==1&&y>x)[x,y]=[y,x];a=[x+y,x-y,x*y][o];q.textContent=x+' '+'+−×'[o]+' '+y;v.textContent=u=''}
+keys(g,k=>{if(!end)return;u=k<0?u.slice(0,-1):u+k;v.className='';v.textContent=u
+if(u==a){s++;next()}else if(u.length>=(a+'').length){void v.offsetWidth;v.className='no';u='';setTimeout(()=>{if(!u)v.textContent=''},250)}})
+n.onclick=()=>{s=0;end=Date.now()+6e4;n.hidden=1;next()}
+setInterval(()=>{if(!end)return;let l=Math.ceil((end-Date.now())/1e3);t.textContent=l+' s, score '+s
+if(l<1){end=0;b=Math.max(b,s);save('b',b);q.textContent='Score '+s;v.textContent='';t.textContent='Best '+b;n.hidden=0;n.textContent='Play again'}},100)
+t.textContent=b?'Best '+b:'Answer as many as you can.'</script>

@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Word Scramble</title><meta name=icon content=🔤><meta name=theme-color content=#e8552d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#e8552d;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#0003;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#e8552d}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}#w{min-height:64px;margin:16px 0;font-size:40px;font-weight:800;letter-spacing:.08em;border-bottom:3px solid}#g{display:flex;gap:8px;justify-content:center;margin-bottom:20px;min-height:60px}#g button{flex:1;max-width:60px;padding:0;height:60px;font-size:26px;font-weight:800;background:#fff;color:#8a2a10}#g .x{opacity:.25}</style><h1 id=m>Word Scramble</h1><p id=t></p><div id=w></div><div id=g></div><div class=r><button id=z>Clear</button><button id=k>Skip</button></div><br><button id=n class=m>Start</button><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let L='apple bacon banjo brick candy chalk cabin comet daisy ferry flute ghost kayak honey juice koala jelly magic medal mouse onion panda piano pilot pizza queen radio river robot salad sheep skirt snack storm sugar tiger tulip waffle train truck violin wizard zebra'.split(' '),b=+save('b')||0,s=0,end=0,a,v,q=[]
+let next=()=>{if(!q.length)q=mix([...L]);a=q.pop();let c;do c=mix([...a]).join('');while(c==a);g.replaceChildren(...[...c].map(l=>{let e=btn(l.toUpperCase(),()=>{if(!end||e.className)return;e.className='x';v+=l;w.textContent=v.toUpperCase();if(v==a){s++;next()}});return e}));z.onclick()}
+z.onclick=()=>{v='';w.textContent='';for(let e of g.children)e.className=''}
+k.onclick=()=>{if(end)next()}
+let stop=()=>{end=0;b=Math.max(b,s);save('b',b);m.textContent=s+(s==1?' word':' words');t.textContent='Best '+b+'. The last one was '+a+'.';n.hidden=0;n.textContent='Play again'}
+n.onclick=()=>{s=0;n.hidden=1;end=Date.now()+6e4;next()}
+setInterval(()=>{if(!end)return;let l=Math.ceil((end-Date.now())/1e3);if(l<1)return stop();m.textContent=l+' s';t.textContent='Score '+s},100)
+t.textContent=b?'Best '+b:'You have 60 seconds.'</script>

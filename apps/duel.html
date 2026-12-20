@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dice Duel</title><meta name=icon content=🎯><meta name=theme-color content=#7a1f3d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#7a1f3d;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#7a1f3d}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}#d{font-size:150px;line-height:1;margin:10px 0}.r div{padding:14px;border-radius:14px;opacity:.45;font-size:36px;font-weight:800}.r div small{display:block;font-size:16px}.r .on{background:#fff2;opacity:1}</style><div class=r><div id=p></div><div id=q></div></div><div id=d></div><p id=m></p><div class=r><button id=a class=m>Roll</button><button id=h>Keep it</button></div><script>
+let rnd=n=>Math.random()*n|0
+let s,w,pot,over
+let show=(n,t)=>{d.textContent=n?'⚀⚁⚂⚃⚄⚅'[n-1]:'🎲';m.textContent=t;[p,q].map((e,i)=>{e.innerHTML='<small>Player '+(i+1)+'</small>'+s[i];e.className=i==w?'on':''});a.textContent=over?'Play again':'Roll';h.hidden=over||!pot;h.textContent='Keep '+pot}
+let start=()=>{s=[0,0];w=pot=over=0;show(0,'First to 50 wins. Player 1 starts.')}
+a.onclick=()=>{if(over)return start()
+let n=rnd(6)+1
+if(n>1){pot+=n;show(n,'Pot: '+pot+'. Roll again or keep it?')}else{pot=0;w=1-w;show(1,'A 1! Pot lost. Player '+(w+1)+', your turn.')}}
+h.onclick=()=>{s[w]+=pot;pot=0;if(s[w]>49){over=1;show(0,'Player '+(w+1)+' wins!')}else{w=1-w;show(0,'Player '+(w+1)+', your turn.')}}
+start()</script>

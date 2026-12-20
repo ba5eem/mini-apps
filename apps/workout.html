@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Workout Maker</title><meta name=icon content=💪><meta name=theme-color content=#d7ff3e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#d7ff3e;color:#1a2200;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#0001;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#1a2200;color:#d7ff3e}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}ol{list-style:none;padding:0;margin:0 0 20px}li{padding:14px;border-radius:14px;margin:8px 0;background:#0001;font-size:21px}li.on{background:#1a2200;color:#d7ff3e}li.x{opacity:.35}#o{font-size:76px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}</style><div id=o></div><p id=t></p><ol id=l></ol><div class=r><button id=n>Shuffle</button><button id=g class=m></button></div><script>
+let rnd=n=>Math.random()*n|0
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let M='Squats,Push-ups,Jumping jacks,Plank,Lunges,High knees,Mountain climbers,Sit-ups,Glute bridges,Wall sit,Burpees,Side plank,Calf raises,Arm circles,Superman hold,Bicycle crunches'.split(','),A,a,i,rest,end,h
+let beep=f=>{try{let q=A.createOscillator(),e=A.createGain();e.gain.value=.3;q.frequency.value=f;q.connect(e);e.connect(A.destination);q.start();q.stop(A.currentTime+.2)}catch(e){}}
+let draw=()=>{l.innerHTML=a.map((m,j)=>'<li class='+(end&&j==i?'on':j<i?'x':'')+'>'+m+'</li>').join('');g.textContent=end?'Stop':'Start'}
+let deal=()=>{a=mix(M).slice(0,5);stop_('5 moves','About 4 minutes. Rest 15 seconds between moves.')}
+let stop_=(u,v)=>{end=0;i=0;o.textContent=u;t.textContent=v;draw()}
+let go=(r,s)=>{rest=r;end=Date.now()+s*1e3;beep(r?440:880);draw()}
+n.onclick=deal
+g.onclick=()=>{if(end)return stop_('Stopped','Start again when you’re ready.');try{A=A||new AudioContext;A.resume()}catch(e){}i=0;go(1,5)}
+setInterval(()=>{if(!end)return;let s=Math.ceil((end-Date.now())/1e3)
+if(s<1){if(rest)go(0,30);else if(++i<5)go(1,15);else{beep(1200);return stop_('Done!','Nice work.')}s=rest?15:30}
+o.textContent=s;t.textContent=rest?'Get ready: '+a[i]:a[i]+'. Keep going!'},100)
+deal()</script>

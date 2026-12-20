@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Lights Out</title><meta name=icon content=🌙><meta name=theme-color content=#0c1a2b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#0c1a2b;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#0c1a2b}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:auto}.k button{font-size:24px;padding:13px 0}#g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:360px;margin:0 auto 20px}#g button{aspect-ratio:1;padding:0;transition:background .15s}#g .on{background:#ffd95e;box-shadow:0 0 18px #ffd95e88}</style><h1 id=m></h1><p id=t></p><div id=g></div><div class=r><button id=z>Start over</button><button id=n class=m>New puzzle</button></div><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let keys=(p,f)=>{p.className='k';for(let k of[1,2,3,4,5,6,7,8,9,'',0,'⌫']){let b=btn(k,()=>f(k=='⌫'?-1:k));if(k==='')b.style.visibility='hidden';p.append(b)}}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let a,o,k,flip=i=>{for(let j of[i,i-5,i+5,i%5?i-1:-1,i%5<4?i+1:-1])if(j in a)a[j]^=1}
+let draw=()=>{[...g.children].map((b,i)=>{b.className=a[i]?'on':'';b.ariaLabel='Light '+(i+1)+(a[i]?' on':' off')});let w=!a.includes(1);m.textContent=w?'All dark!':'Lights Out';t.textContent=w?'Solved in '+k+(k==1?' move.':' moves.'):'Moves: '+k}
+let deal=()=>{do{a=Array(25).fill(0);mix([...a.keys()]).slice(0,7).map(flip)}while(!a.includes(1));o=[...a];k=0;draw()}
+for(let i=0;i<25;i++)g.append(btn('',()=>{if(!a.includes(1))return;flip(i);k++;draw()}))
+z.onclick=()=>{a=[...o];k=0;draw()}
+n.onclick=deal
+deal()</script>

@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>RPS Lizard Spock</title><meta name=icon content=🦎><meta name=theme-color content=#3f6b1e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#3f6b1e;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#3f6b1e}:disabled{opacity:.4}[hidden]{display:none!important}#o{font-size:76px;line-height:1.2;margin:2vh 0 10px}#g{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#g button{flex:0 1 30%;font-size:40px;padding:12px 0}small{display:block;font-size:15px}</style><p id=t></p><div id=o>🦎 🆚 🖖</div><h1 id=m>Pick one</h1><p id=e>Each move beats two others.</p><div id=g></div><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let N=['Rock','Paper','Scissors','Spock','Lizard'],E=['✊','✋','✌️','🖖','🦎'],s=0,b=+save('b')||0
+let R={10:'Paper covers rock',2:'Rock crushes scissors',4:'Rock crushes lizard',43:'Lizard poisons Spock',32:'Spock smashes scissors',24:'Scissors snip lizard',41:'Lizard eats paper',13:'Paper disproves Spock',30:'Spock vaporizes rock',21:'Scissors cut paper'}
+let say=()=>t.textContent='Streak '+s+', best '+b
+N.map((n,i)=>{let q=btn('',()=>{let j=rnd(5),w=R[i*10+j],l=R[j*10+i],d=i==j
+o.textContent=E[i]+' 🆚 '+E[j];m.textContent=d?'A draw':w?'You win':'Phone wins'
+e.textContent=d?'You both picked '+n+'.':(w||l)+'.'
+if(!d)w?save('b',b=Math.max(b,++s)):s=0
+say()});q.innerHTML=E[i]+'<small>'+n+'</small>';g.append(q)});say()</script>

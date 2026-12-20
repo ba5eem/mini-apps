@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Four in a Row</title><meta name=icon content=🔴><meta name=theme-color content=#1c47b8><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#1c47b8;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#1c47b8}:disabled{opacity:.4}[hidden]{display:none!important}#g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:400px;margin:0 auto 20px;background:#12348c;padding:10px;border-radius:16px}#g button{aspect-ratio:1;padding:0;border-radius:50%;background:#0a1f58}#g .p1{background:#ff4d4d}#g .p2{background:#ffd43b}#g .w{box-shadow:0 0 0 4px #fff}</style><h1 id=m></h1><p id=t></p><div id=g></div><button id=n class=m>New game</button><script>
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let a,end,busy,h,first=1,w=+save('w')||0,l=+save('l')||0,C=[...Array(42)].map(()=>[])
+for(let i=0;i<42;i++)for(let[y,x]of[[0,1],[1,0],[1,1],[1,-1]]){let q=[0,1,2,3].map(k=>[(i/7|0)+y*k,i%7+x*k]);if(q.every(([r,c])=>r<6&&c>=0&&c<7)){q=q.map(([r,c])=>r*7+c);q.map(j=>C[j].push(q))}}
+let won=i=>C[i].find(q=>q.every(j=>a[j]==a[i])),low=c=>{for(let i=35+c;i>=0;i-=7)if(!a[i])return i;return-1}
+let think=(p,d)=>{let b=-99,m=-1;for(let c of[3,2,4,1,5,0,6]){let i=low(c);if(i<0)continue;a[i]=p;let v=won(i)?20+d:d?-think(3-p,d-1)[0]:Math.random();a[i]=0;if(v>b){b=v;m=c}}return m<0?[0,m]:[b,m]}
+let say=s=>{m.textContent=s;t.textContent='You '+w+', phone '+l}
+let put=(c,p)=>{let i=low(c);if(i<0)return 1;a[i]=p;g.children[i].className='p'+p;let q=won(i)
+if(q){end=1;q.map(j=>g.children[j].className+=' w');p==1?save('w',++w):save('l',++l);say(p==1?'You win':'Phone wins')}else if(a.every(v=>v)){end=1;say('A draw')}}
+let bot=()=>{busy=1;say('Thinking…');h=setTimeout(()=>{busy=0;put(think(2,3)[1],2);end||say('Your turn')},350)}
+let deal=()=>{clearTimeout(h);a=Array(42).fill(0);end=busy=0;g.replaceChildren(...a.map((e,i)=>{let b=btn('',()=>{if(end||busy||put(i%7,1)||end)return;bot()});b.ariaLabel='Column '+(i%7+1);return b}));first=!first;first?bot():say('Your turn')}
+n.onclick=deal
+deal()</script>

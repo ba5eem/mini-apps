@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sudoku Mini</title><meta name=icon content=🧩><meta name=theme-color content=#dfeee6><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#dfeee6;color:#12352a;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#0001;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#12352a;color:#dfeee6}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:auto}.k button{font-size:24px;padding:13px 0}#g{display:grid;grid-template-columns:repeat(6,1fr);max-width:360px;margin:0 auto 16px;border:3px solid;border-radius:6px}#g button{aspect-ratio:1;padding:0;border-radius:0;background:#fff;font-size:26px;font-weight:500;border:1px solid #12352a55;color:#1461c9}#g .f{font-weight:800;color:#12352a;background:#eef6f1}#g .on{box-shadow:inset 0 0 0 4px #f80}#g .z{color:#d22;background:#fdd}#g button:nth-child(3n):not(:nth-child(6n)){border-right:3px solid #12352a}#g button:nth-child(n+7):nth-child(-n+12),#g button:nth-child(n+19):nth-child(-n+24){border-bottom:3px solid #12352a}#k{max-width:360px;margin:0 auto 14px;gap:6px}#k button{padding:14px 0;font-size:22px}</style><h1 id=m></h1><div id=g></div><div class=r id=k></div><button id=n class=m>New puzzle</button><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let keys=(p,f)=>{p.className='k';for(let k of[1,2,3,4,5,6,7,8,9,'',0,'⌫']){let b=btn(k,()=>f(k=='⌫'?-1:k));if(k==='')b.style.visibility='hidden';p.append(b)}}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let a,F,at,R=[...Array(36).keys()],box=i=>(i/12|0)*2+(i%6/3|0)
+let N=R.map(i=>R.filter(j=>j!=i&&(j%6==i%6||(j/6|0)==(i/6|0)||box(j)==box(i))))
+let can=(b,i)=>[1,2,3,4,5,6].filter(v=>!N[i].some(j=>b[j]==v))
+let count=b=>{let p=-1,c,n=7;for(let i of R)if(!b[i]){let q=can(b,i);if(q.length<n){n=q.length;c=q;p=i}}
+if(p<0)return 1;let t=0;for(let v of c){b[p]=v;t+=count(b);if(t>1)break}b[p]=0;return t}
+let draw=()=>{let bad=R.map(i=>a[i]&&N[i].some(j=>a[j]==a[i]));R.map(i=>{let b=g.children[i];b.textContent=a[i]||'';b.className=(F[i]?'f ':'')+(bad[i]?'z ':'')+(at==i?'on':'')})
+m.textContent=a.every(v=>v)&&!bad.includes(true)?'Solved!':'Sudoku Mini'}
+let deal=()=>{let d=mix([1,2,3,4,5,6]),o=n=>mix([...Array(6/n).keys()]).flatMap(b=>mix([...Array(n).keys()]).map(i=>b*n+i)),r=o(2),c=o(3)
+a=R.map(i=>{let y=r[i/6|0],x=c[i%6];return d[(y%2*3+(y>>1)+x)%6]})
+let left=36;for(let i of mix([...R])){if(left<15)break;let v=a[i];a[i]=0;if(count([...a])>1)a[i]=v;else left--}
+F=[...a];at=a.indexOf(0);draw()}
+R.map(i=>g.append(btn('',()=>{if(!F[i]){at=i;draw()}})))
+for(let v of[1,2,3,4,5,6,'⌫'])k.append(btn(v,()=>{a[at]=+v||0;draw()}))
+n.onclick=deal
+deal()</script>

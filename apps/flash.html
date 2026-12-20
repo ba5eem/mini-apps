@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Memory Flash</title><meta name=icon content=💡><meta name=theme-color content=#123a6b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#123a6b;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#123a6b}:disabled{opacity:.4}[hidden]{display:none!important}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:auto}.k button{font-size:24px;padding:13px 0}#g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}#g button{aspect-ratio:1;padding:0}#g .y{background:#fd4}#g .z{background:#f54}</style><h1 id=m>Memory Flash</h1><p id=t></p><div id=g></div><button id=n class=m>Start</button><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let keys=(p,f)=>{p.className='k';for(let k of[1,2,3,4,5,6,7,8,9,'',0,'⌫']){let b=btn(k,()=>f(k=='⌫'?-1:k));if(k==='')b.style.visibility='hidden';p.append(b)}}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let b=+save('b')||0,s=0,on=0,Q,h,C=[...Array(25).keys()].map(i=>{let e=btn('',()=>{
+if(!on||e.className)return
+if(!Q.has(i)){on=0;e.className='z';Q.forEach(j=>C[j].className=C[j].className||'y');b=Math.max(b,s);save('b',b);m.textContent='Round '+(s+1);t.textContent='Rounds cleared: '+s+'. Best: '+b;n.hidden=0;n.textContent='Play again';return}
+e.className='y';if(C.filter(c=>c.className).length==Q.size){on=0;s++;m.textContent='Nice';h=setTimeout(next,700)}});e.ariaLabel='Square '+(i+1);g.append(e);return e})
+let wipe=()=>C.map(c=>c.className=''),next=()=>{wipe();Q=new Set(mix([...C.keys()]).slice(0,Math.min(s+3,15)));m.textContent='Watch';t.textContent='Round '+(s+1)
+h=setTimeout(()=>{Q.forEach(i=>C[i].className='y');h=setTimeout(()=>{wipe();on=1;m.textContent='Your turn'},900+Q.size*120)},500)}
+n.onclick=()=>{s=0;n.hidden=1;next()}
+t.textContent=b?'Best: '+b:'Remember which squares light up.'</script>

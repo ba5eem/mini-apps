@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Daily Riddle</title><meta name=icon content=🗝️><meta name=theme-color content=#2d2a5a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#2d2a5a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#2d2a5a}:disabled{opacity:.4}[hidden]{display:none!important}h1{font-size:32px;margin:6vh 0;min-height:4.4em;display:grid;place-content:center}#a{width:100%;min-height:90px;font-size:24px;margin-bottom:12px}</style><p id=t></p><h1 id=m></h1><button id=a></button><button id=n>Another one</button><script>
+
+let L=`What has keys but can’t open a lock?|A piano
+What has hands but can’t clap?|A clock
+What gets wetter the more it dries?|A towel
+What has a neck but no head?|A bottle
+The more you take, the more you leave behind. What are they?|Footsteps
+What do you have to break before you can use it?|An egg
+What goes up but never comes down?|Your age
+What has teeth but can’t bite?|A comb
+What travels the world but stays in a corner?|A stamp
+What is full of holes but still holds water?|A sponge
+What has one eye but can’t see?|A needle
+What can you catch but never throw?|A cold
+What belongs to you, but other people use it more?|Your name
+What has cities but no houses, and rivers but no water?|A map
+What starts with T, ends with T and has T in it?|A teapot`.split('\n').map(q=>q.split('|')),d=new Date,k=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),i=k
+let show=()=>{m.textContent=L[i%15][0];a.textContent='Show the answer';a.className='';t.textContent=i==k?'Today’s riddle':'Bonus riddle'}
+a.onclick=()=>{a.textContent=L[i%15][1];a.className='m'}
+n.onclick=()=>{i++;if(i==k+15)i=k;show()}
+show()</script>

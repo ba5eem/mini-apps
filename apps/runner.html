@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Runner</title><meta name=icon content=🏃><meta name=theme-color content=#e07b39><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#e07b39;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,on=0,s=0,b=0,l=0,w=0,played=0
+c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px';x.scale(k,k);x.textAlign='center'
+try{b=+localStorage.b||0}catch(e){}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let over=()=>{on=0;played=1;w=performance.now()+500;b=Math.max(b,s);try{localStorage.b=b}catch(e){}}
+let R=(f,X,Y,a,h)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let y,v,j,I,d,S,G=H-190
+let start=()=>{s=0;on=1;y=G;v=j=0;I=[];d=.8}
+let tap=(X,Y)=>{if(j<2){v=-680;j++}}
+let step=t=>{S=270+Math.min(s*7,260);d-=t;if(d<0){d=.95+Math.random()*.8;I.push({x:W+30})}
+v+=1900*t;y+=v*t;if(y>G){y=G;v=j=0}
+R('#8a4217',0,G+8,W,H)
+x.font='44px system-ui'
+for(let o of I){o.x-=S*t;x.fillText('🌵',o.x,G+8)
+if(Math.abs(o.x-80)<28&&y>G-34)return over()
+if(!o.k&&o.x<50)o.k=1,s++}
+I=I.filter(o=>o.x>-40)
+x.save();x.translate(80,y+8);x.scale(-1,1);x.font='50px system-ui';x.fillText('🏃',0,0);x.restore()}
+onpointerdown=e=>{on?tap(e.clientX,e.clientY):performance.now()>w&&start()}
+let F=n=>{let t=Math.min(.03,(n-l)/1e3);l=n;x.clearRect(0,0,W,H)
+if(on){step(t);T(s,150,40)}else{T('Runner',H/2-40,44);T(played?'Score '+s+'  Best '+b:'Tap to jump. Tap again in the air.',H/2,18);T('Tap to play',H/2+40,18)}
+requestAnimationFrame(F)}
+F(0)</script>

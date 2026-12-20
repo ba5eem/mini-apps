@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf-8><title>Reflex Test</title><meta name=icon content=⚡><meta name=theme-color content=#215><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#215;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#215}:disabled{opacity:.4}[hidden]{display:none!important}#o{display:grid;place-content:center;height:calc(100dvh - 160px)}h1{font-size:64px}</style><div id=o></div><script>
+let rnd=n=>Math.random()*n|0
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let k=0,t,h,b=+save('b')||0
+let put=(c,a,z)=>{document.body.style.background=c;o.innerHTML='<h1>'+a+'</h1><p>'+z+'</p>'}
+onpointerdown=()=>{
+if(k==2){k=0;let m=Math.round(performance.now()-t);b=b?Math.min(b,m):m;save('b',b);put('#215',m+' ms','Best '+b+' ms<br>Tap to go again')}
+else if(k){clearTimeout(h);k=0;put('#215','Too soon','Wait for green next time<br>Tap to try again')}
+else{k=1;put('#a22','Wait…','Tap when it turns green');h=setTimeout(()=>{k=2;put('#185','Tap!','');t=performance.now();requestAnimationFrame(()=>t=performance.now())},1500+rnd(3e3))}}
+put('#215','Reflex',(b?'Best '+b+' ms<br>':'')+'Tap to start')</script>

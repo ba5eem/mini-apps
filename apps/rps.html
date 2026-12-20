@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rock Paper Scissors</title><meta name=icon content=✊><meta name=theme-color content=#0f7c6c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#0f7c6c;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#0f7c6c}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}#o{font-size:84px;line-height:1.2;margin:4vh 0 10px}.r button{font-size:44px;padding:14px 0}.r small{display:block;font-size:15px}</style><p id=t></p><div id=o>✊ 🆚 ❔</div><h1 id=m>Pick one</h1><p id=e>First throw is yours.</p><div class=r id=g></div><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let N=['Rock','Paper','Scissors'],E=['✊','✋','✌️'],s=0,b=+save('b')||0
+let say=()=>t.textContent='Streak '+s+', best '+b
+N.map((n,i)=>{let q=btn('',()=>{let j=rnd(3),r=(i-j+3)%3
+o.textContent=E[i]+' 🆚 '+E[j];m.textContent=['A draw','You win','Phone wins'][r]
+e.textContent=r?(r==1?n:N[j])+[' blunts ',' wraps ',' cut '][r==1?i:j]+(r==1?N[j]:n).toLowerCase()+'.':'You both picked '+n.toLowerCase()+'.'
+if(r==1)save('b',b=Math.max(b,++s));if(r==2)s=0
+say()});q.innerHTML=E[i]+'<small>'+n+'</small>';g.append(q)});say()</script>

@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Trivia</title><meta name=icon content=🧠><meta name=theme-color content=#5a2ca0><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#5a2ca0;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#5a2ca0}:disabled{opacity:.4}[hidden]{display:none!important}#g{display:grid;gap:10px}#g button{font-size:20px}.y{background:#2b6!important}.z{background:#d33!important}h1{font-size:28px;min-height:4.4em;display:grid;place-content:center}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=`Which planet has the shortest day?|Jupiter|Mars|Venus|Earth
+How many hearts does an octopus have?|Three|One|Two|Four
+Which ocean is the largest?|Pacific|Atlantic|Indian|Arctic
+What is the chemical symbol for gold?|Au|Ag|Go|Gd
+What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth
+How many strings does a violin have?|Four|Three|Five|Six
+Which is the smallest country?|Vatican City|Monaco|Malta|San Marino
+Who painted the Mona Lisa?|Leonardo da Vinci|Michelangelo|Raphael|Van Gogh
+How many bones does an adult have?|206|186|226|246
+Which metal is liquid at room temperature?|Mercury|Tin|Lead|Zinc
+How many sides does a dodecagon have?|12|10|11|20
+In which country is Machu Picchu?|Peru|Chile|Mexico|Bolivia
+Which gas do plants take in to make food?|Carbon dioxide|Oxygen|Nitrogen|Helium
+How many pieces does a chess player start with?|16|12|18|20
+Which land animal is the fastest?|Cheetah|Lion|Horse|Greyhound
+Which bird lays the largest egg?|Ostrich|Emu|Swan|Eagle
+Who first walked on the Moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins
+How many minutes are in a day?|1,440|1,240|1,640|2,400`.split('\n').map(q=>q.split('|')),b=+save('b')||0,i,s,L
+let next=()=>{if(i==10){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of 10';m.textContent='You got '+s+' of 10';return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r,...w]=L[i++],done;t.textContent='Question '+i+' of 10';m.textContent=q
+g.replaceChildren(...mix([r,...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q);next()}
+start()</script>

@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><title>Age Calculator</title><meta name=icon content=🎂><meta name=theme-color content=#ffcfb3><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#ffcfb3;color:#4a1c00;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff8;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#4a1c00;color:#ffcfb3}:disabled{opacity:.4}[hidden]{display:none!important}input,textarea{user-select:text;-webkit-user-select:text}input{width:100%;height:64px;font-size:24px;text-align:center;background:#fff;appearance:none;-webkit-appearance:none}#o{font-size:84px;font-weight:800;line-height:1.1;margin-top:26px}dl{display:grid;grid-template-columns:1fr auto;text-align:left;gap:0;margin:24px 0}dt,dd{margin:0;padding:14px 4px;border-top:1px solid #4a1c0033}</style><h1>When were you born?</h1><input id=i type=date aria-label="Date of birth"><div id=o></div><p id=t></p><dl id=l></dl><script>
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let D=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5),w=(n,s)=>n+' '+s+(n==1?'':'s')
+let go=()=>{save('i',i.value);let[Y,M,d]=i.value.split('-').map(Number),n=new Date;o.textContent=t.textContent=l.innerHTML='';if(!Y||Y<1850)return
+let b=new Date(Y,M-1,d),k=D(b,n);if(k<0)return t.textContent='That’s in the future.'
+let y=n.getFullYear()-Y,m=n.getMonth()-M+1,e=n.getDate()-d;if(e<0){m--;e=Math.max(0,e+new Date(n.getFullYear(),n.getMonth(),0).getDate())}if(m<0){y--;m+=12}
+let x=new Date(n.getFullYear(),M-1,d);if(D(n,x)<0)x=new Date(n.getFullYear()+1,M-1,d);let z=D(n,x)
+o.textContent=y;t.textContent=w(y,'year').replace(/^\d+ /,'')+', '+w(m,'month')+' and '+w(e,'day')
+l.innerHTML=[['Days alive',k.toLocaleString()],['Weeks',Math.floor(k/7).toLocaleString()],['Born on a',b.toLocaleDateString('en',{weekday:'long'})],['Next birthday',z?'in '+w(z,'day'):'Today! 🎉']].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')}
+i.value=save('i')||'';i.oninput=go
+go()</script>

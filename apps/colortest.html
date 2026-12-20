@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Color Vision Check</title><meta name=icon content=👁️><meta name=theme-color content=#f3f1ea><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#f3f1ea;color:#222;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#0001;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#222;color:#f3f1ea}:disabled{opacity:.4}[hidden]{display:none!important}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:auto}.k button{font-size:24px;padding:13px 0}canvas{width:min(78vw,300px);aspect-ratio:1;border-radius:50%}#g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}#g button:last-child{grid-column:1/-1}p{margin:0 0 10px}</style><h1 id=m></h1><p id=t></p><canvas id=c width=600 height=600></canvas><div id=g></div><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let keys=(p,f)=>{p.className='k';for(let k of[1,2,3,4,5,6,7,8,9,'',0,'⌫']){let b=btn(k,()=>f(k=='⌫'?-1:k));if(k==='')b.style.visibility='hidden';p.append(b)}}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let x=c.getContext('2d',{willReadFrequently:true}),P=[[[215,50],[30,90]],[[14,55],[78,42]],[[95,40],[28,60]],[[350,38],[150,12]],[[8,50],[65,45]],[[120,30],[35,50]]],i,s
+let plate=n=>{let[a,b]=P[i];x.clearRect(0,0,600,600);x.fillStyle='#000';x.font='800 330px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(n,300,315);let d=x.getImageData(0,0,600,600).data,C=[],on=(u,v)=>d[((v|0)*600+(u|0))*4+3]>127
+x.fillStyle='#fbfaf6';x.fillRect(0,0,600,600)
+for(let k=0;k<9e3;k++){let r=k<1500?13+rnd(6):k<4e3?9+rnd(4):6+rnd(3),u=Math.random()*600,v=Math.random()*600;if(Math.hypot(u-300,v-300)>294-r||C.some(q=>Math.hypot(q[0]-u,q[1]-v)<q[2]+r+1.5))continue
+let f=on(u,v);if([[r,0],[-r,0],[0,r],[0,-r]].some(([p,q])=>on(u+p*.8,v+q*.8)!=f))continue
+C.push([u,v,r]);let h=f?a:b;x.fillStyle=`hsl(${h[0]+rnd(9)-4} ${h[1]}% ${48+rnd(24)}%)`;x.beginPath();x.arc(u,v,r,0,7);x.fill()}}
+let next=()=>{if(i==6){c.hidden=1;m.textContent='You saw '+s+' of 6';t.textContent=s>4?'No sign of red-green trouble here. Screens vary, so this isn’t a medical test.':'Some red-green pictures were hard to see. Screens and lighting can cause that too. An eye doctor can tell you for sure.';return g.replaceChildren(btn('Start again',start,'m'))}
+let o=mix([...Array(80).keys()].map(v=>v+12)).slice(0,4),n=o[0];plate(n);m.textContent='What number is it?';t.textContent='Picture '+(i+1)+' of 6'
+g.replaceChildren(...mix(o).map(v=>btn(v,()=>{if(v==n)s++;i++;next()})),btn('I can’t see one',()=>{i++;next()}))}
+let start=()=>{i=s=0;c.hidden=0;next()}
+start()</script>
