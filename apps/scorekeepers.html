@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Score Keeper</title><meta name=icon content=🎾><meta name=theme-color content=#1f5f3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#1f5f3a;color:#fff;font:600 17px system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;height:108px;display:flex;align-items:center;justify-content:center;font-size:20px;opacity:.85}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:44px;min-width:0}.r{display:flex;gap:8px}.r>*{flex:1}.on{background:#fff;color:#1f5f3a}.p{flex:1;margin:8px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;background:#0003;position:relative}.p:active{background:#0005}.p b{font-size:min(26vw,120px);line-height:1;font-variant-numeric:tabular-nums}.p input{background:0;text-align:center;width:70%;user-select:text}.p i{position:absolute;top:14px;left:14px;width:14px;height:14px;border-radius:50%;background:#df3}.p small{opacity:.8}#m{text-align:center;min-height:24px;margin:6px 0;font-size:15px}</style><h1 id=t>Score Keeper</h1><div class=r id=K></div><div class=p onclick=pt(0) id=P0></div><div class=p onclick=pt(1) id=P1></div><div id=m></div><div class=r><button onclick=un()>↶ Undo</button><button id=nw>New match</button></div><script>
+let N=['Tennis','Badminton','Table tennis'],X,H=[],q
+let nu=s=>({s,p:[0,0],g:[0,0],S:[0,0],v:0,L:[],w:-1,n:X?X.n:['Player 1','Player 2']})
+try{X=JSON.parse(localStorage.sk)}catch(e){}X=X||nu(0)
+let sv=()=>{try{localStorage.sk=JSON.stringify(X)}catch(e){}}
+let o=i=>1-i
+let tb=()=>X.s==0&&X.g[0]==6&&X.g[1]==6
+let srv=()=>{let n=X.p[0]+X.p[1],v=X.v;if(X.s==1)return v;if(X.s==2)return n<20?v^(n>>1)%2:v^n%2;return tb()?v^((n+1)>>1)%2:v}
+let gw=i=>{let a=X.p[i],b=X.p[o(i)];return X.s==1?a>=21&&a-b>1||a==30:a>=(X.s==2?11:tb()?7:4)&&a-b>1}
+let pt=i=>{if(X.w>=0)return;H.push(JSON.stringify(X));X.p[i]++;if(self.mini)mini('buzz','light').catch(e=>0)
+if(gw(i)){let t=tb(),sc=X.p.join('–');X.p=[0,0];X.g[i]++;if(X.s==1)X.v=i;else X.v^=1
+if(X.s){X.L.push(sc);if(X.g[i]==(X.s==1?2:3))X.w=i}else{let a=X.g[i],b=X.g[o(i)];if(a==7||a>=6&&a-b>1){X.L.push(X.g.join('–')+(t?'('+sc.split('–').sort((a,b)=>a-b)[0]+')':''));X.S[i]++;X.g=[0,0];if(X.S[i]==2)X.w=i}}}
+if(X.s==1&&X.p[i]+X.p[o(i)])X.v=i;sv();d()}
+let un=()=>{if(H.length)X=JSON.parse(H.pop()),sv(),d()}
+let tl=i=>{let a=X.p[i],b=X.p[o(i)];if(X.s||tb())return a;if(a>2&&b>2)return a>b?'Ad':a<b?'':40;return[0,15,30,40][a]}
+nw.onclick=()=>{if(q||X.w>=0||!(X.p[0]+X.p[1]+X.g[0]+X.g[1]+X.S[0]+X.S[1])){X=nu(X.s);H=[];sv();d()}else q=1,nw.textContent='Tap to confirm'}
+K.innerHTML=N.map((n,j)=>`<button onclick="X=nu(${j}),H=[],sv(),d()">${n}</button>`).join('')
+let d=()=>{q=0;nw.textContent='New match';[...K.children].map((b,j)=>b.className=j==X.s?'on':'');t.textContent=N[X.s]+(X.s?' · first to '+(X.s==1?21:11):'')
+let s=srv();[P0,P1].map((P,i)=>{P.innerHTML=`${s==i&&X.w<0?'<i></i>':''}<input value="${X.n[i].replace(/"/g,"&quot;")}" onclick=event.stopPropagation() onchange="X.n[${i}]=this.value;sv()"><b>${tl(i)}</b><small>${X.s?'Games '+X.g[i]:'Sets '+X.S[i]+' · Games '+X.g[i]}</small>`})
+let a=X.p[0],b=X.p[1];m.textContent=X.w>=0?'🏆 '+X.n[X.w]+' wins! '+X.L.join(', '):(tb()?'Tiebreak · ':!X.s&&a>2&&a==b?'Deuce · ':'')+(X.L.join(', ')||'Tap a player to score')}
+d()</script>

@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Scratch Card</title><meta name=icon content=🍀><meta name=theme-color content=#2a6b3f><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;min-height:100vh;background:#2a6b3f;color:#fff;font:600 17px system-ui;text-align:center;user-select:none;-webkit-user-select:none;padding-bottom:env(safe-area-inset-bottom)}h1{margin:0;padding:56px 0 0;font-size:24px}#s{height:24px;margin:4px 0 0;opacity:.9}#w{position:relative;width:330px;height:330px;margin:24px auto 12px}#g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:100%;background:#fff;border-radius:20px;padding:6px;box-sizing:border-box}#g i{display:flex;align-items:center;justify-content:center;font:normal 64px system-ui;background:#f4f1e6;border-radius:14px}#g .h{background:#ffd54a}canvas{position:absolute;inset:0;border-radius:20px;touch-action:none}#m{min-height:48px;margin:0 20px;font-size:20px}button{font:inherit;color:#123;border:0;border-radius:16px;background:#ffd54a;min-height:56px;padding:0 32px;visibility:hidden}</style><h1>Scratch Card</h1><p id=s></p><div id=w><div id=g></div><canvas id=c width=330 height=330></canvas></div><p id=m>Scratch the silver to find 3 that match</p><button id=b>New card</button><script>
+let S='🍒🍋🔔⭐💎🍀',x=c.getContext('2d'),st={c:0,w:0},done,cells,win
+try{st=JSON.parse(localStorage.scr)||st}catch(e){}
+let sh=()=>s.textContent='Cards '+st.c+' · Wins '+st.w
+let deal=()=>{done=0;b.style.visibility='hidden';m.textContent='Scratch the silver to find 3 that match'
+win=Math.random()<.3?[...S][Math.random()*6|0]:0
+let a=[...Array(9)].map(()=>[...S][Math.random()*6|0])
+if(win){let p=[0,1,2,3,4,5,6,7,8].sort(()=>Math.random()-.5);p.slice(0,3).map(i=>a[i]=win)}
+let n={};a.map(e=>n[e]=(n[e]||0)+1)
+for(let k in n)if(k!=win&&n[k]>2)return deal()
+cells=a;g.innerHTML=a.map(e=>'<i>'+e+'</i>').join('')
+c.style.opacity=1;c.style.transition='';x.globalCompositeOperation='source-over'
+let gr=x.createLinearGradient(0,0,330,330);gr.addColorStop(0,'#c9ced6');gr.addColorStop(.5,'#eef0f3');gr.addColorStop(1,'#a9b0ba')
+x.fillStyle=gr;x.fillRect(0,0,330,330);x.fillStyle='#7a828d';x.font='700 26px system-ui';x.textAlign='center';x.fillText('SCRATCH HERE',165,172)
+x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=46}
+let lp,sc=e=>{if(done)return;let r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e,p=[t.clientX-r.left,t.clientY-r.top]
+x.beginPath();x.moveTo(...(lp||p));x.lineTo(...p);x.stroke();lp=p}
+let chk=()=>{lp=0;if(done)return;let d=x.getImageData(0,0,330,330).data,k=0;for(let i=3;i<d.length;i+=64)d[i]||k++;if(k/(d.length/64)>.6)end()}
+let end=()=>{done=1;c.style.transition='opacity .4s';c.style.opacity=0;st.c++
+if(win){st.w++;[...g.children].map((e,i)=>cells[i]==win&&e.classList.add('h'));m.textContent='Three '+win+' — you win!';self.mini&&mini('buzz','success').catch(()=>{})}else m.textContent='No match this time'
+try{localStorage.scr=JSON.stringify(st)}catch(e){}sh();b.style.visibility='visible'}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);lp=0;sc(e);c.onpointermove=sc}
+c.onpointerup=c.onpointercancel=()=>{c.onpointermove=null;chk()}
+b.onclick=deal;sh();deal()</script>

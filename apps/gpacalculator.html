@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>GPA Calculator</title><meta name=icon content=🎓><meta name=theme-color content=#312e81><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:0 16px max(24px,env(safe-area-inset-bottom));background:#312e81;color:#fff;font:600 17px system-ui}#h{height:120px;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:12px}#v{font-size:48px;font-weight:800}#c{opacity:.8;text-align:right;font-size:15px}input,select,button{font:inherit;border:0;border-radius:12px;min-height:48px;color:#312e81;background:#fff}input{padding:0 10px;min-width:0}.r{display:grid;grid-template-columns:1fr 64px 76px 44px;gap:6px;margin-bottom:8px}button{background:#fff3;color:#fff}#a{width:100%;margin:6px 0 14px}p{opacity:.75;font-size:14px;line-height:1.4}label{font-size:15px}</style><div id=h><div id=v>–</div><div id=c></div></div><div id=l></div><button id=a>+ Add course</button><label>Earlier GPA <input id=pg inputmode=decimal size=4> over <input id=pc inputmode=decimal size=4> credits</label><p>4.0 scale: A/A- 4.0/3.7, B+ 3.3, B 3.0… F 0. Middle box is credits. Fill in an earlier GPA to see your cumulative one.</p><script>
+let K='A+ 4,A 4,A- 3.7,B+ 3.3,B 3,B- 2.7,C+ 2.3,C 2,C- 1.7,D+ 1.3,D 1,D- .7,F 0'.split(',').map(s=>s.split(' ')),R=[['',3,'A']]
+try{R=JSON.parse(localStorage.gpa)||R}catch(e){}
+let o=(t,p)=>Object.assign(document.createElement(t),p)
+let d=()=>{let C=0,Q=0;R.map(([,c,g])=>{c=+c;if(c>0){C+=c;Q+=c*K.find(k=>k[0]==g)[1]}})
+v.textContent=C?(Q/C).toFixed(2):'–';let x=+pc.value,y=+pg.value
+c.innerHTML=C+' credits'+(x>0&&C?'<br>Cumulative '+((Q+x*y)/(C+x)).toFixed(2):'')
+try{localStorage.gpa=JSON.stringify(R);localStorage.gpp=pg.value+','+pc.value}catch(e){}}
+let b=()=>{l.innerHTML='';R.map((r,i)=>{let s=o('select',{onchange:e=>{r[2]=s.value;d()}});K.map(k=>s.add(new Option(k[0])));s.value=r[2]
+l.append(o('div',{className:'r'}));l.lastChild.append(o('input',{value:r[0],placeholder:'Course '+(i+1),oninput:e=>{r[0]=e.target.value;d()}}),o('input',{value:r[1],inputMode:'decimal',oninput:e=>{r[1]=e.target.value;d()}}),s,o('button',{textContent:'✕',ariaLabel:'Remove',onclick:e=>{R.splice(i,1);b()}}))});d()}
+a.onclick=()=>{R.push(['',3,'A']);b()};pg.oninput=pc.oninput=d
+try{[pg.value,pc.value]=(localStorage.gpp||',').split(',')}catch(e){}b()</script>

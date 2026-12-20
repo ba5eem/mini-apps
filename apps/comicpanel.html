@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Comic Panel</title><meta name=icon content=💥><meta name=theme-color content=#ffd23f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:76px 12px max(20px,env(safe-area-inset-bottom));background:#ffd23f;color:#111;font:700 16px system-ui;text-align:center;user-select:none;-webkit-user-select:none}h1{margin:0 0 14px;font:italic 900 24px system-ui;height:36px}canvas{width:100%;max-width:440px;aspect-ratio:8/9;display:block;margin:auto;touch-action:none;background:#fff;border:3px solid #111}div{display:flex;gap:6px;max-width:440px;margin:8px auto}input{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px;border:3px solid #111;border-radius:10px}button{flex:1;min-height:46px;font:inherit;border:3px solid #111;border-radius:10px;background:#fff;color:#111}</style><h1>COMIC PANEL</h1><canvas id=v width=800 height=900></canvas><div><input id=w placeholder="Type, then pick a bubble" maxlength=80></div><div><button id=b0>Say</button><button id=b1>Think</button><button id=b2>Caption</button><button id=b3>Boom!</button></div><div><button id=ly>Layout</button><button id=dl>Delete</button><button id=nw>New</button></div><script>
+let L=[[[0,0,1,1]],[[0,0,1,.5],[0,.5,1,.5]],[[0,0,1,.5],[0,.5,.5,.5],[.5,.5,.5,.5]],[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]]],T=['#e8f4ff','#fff1e0','#eaffea','#f6eaff'],s={l:2,b:[{x:400,y:180,t:'Tap a spot, type, then pick a bubble!',k:0},{x:600,y:690,t:'Pow',k:3}]},sel=-1,px=400,py=450,dr
+try{s=JSON.parse(localStorage.cp)||s}catch(e){}
+let sv=()=>{try{localStorage.cp=JSON.stringify(s)}catch(e){}}
+let X=v.getContext('2d')
+let wrap=(t,m)=>{let o=[],l='';t.split(' ').forEach(x=>{if(l&&X.measureText(l+' '+x).width>m){o.push(l);l=x}else l=l?l+' '+x:x});o.push(l);return o}
+let box=B=>{X.font=(B.k==3?'italic 900 40px ':B.k==2?'600 26px ':'600 30px ')+'system-ui';let t=B.k==3?B.t.toUpperCase():B.t,ln=wrap(t,280),w=Math.max(...ln.map(l=>X.measureText(l).width))+40,h=ln.length*36+28;return{ln,w,h}}
+let draw=()=>{X.fillStyle='#111';X.fillRect(0,0,800,900);L[s.l].forEach((r,i)=>{X.fillStyle=T[i];X.fillRect(r[0]*800+12,r[1]*900+12,r[2]*800-24,r[3]*900-24)})
+X.lineWidth=4;X.textAlign='center';X.textBaseline='middle'
+s.b.forEach((B,i)=>{let{ln,w,h}=box(B),x=B.x,y=B.y;X.strokeStyle=i==sel?'#e22':'#111';X.fillStyle=B.k==2?'#ffe98a':B.k==3?'#ffde00':'#fff';X.beginPath()
+if(B.k==0){X.roundRect(x-w/2,y-h/2,w,h,30);X.moveTo(x-10,y+h/2-2);X.lineTo(x-30,y+h/2+40);X.lineTo(x+20,y+h/2-2)}
+else if(B.k==1){X.ellipse(x,y,w/1.6,h/1.4,0,0,7);X.moveTo(x-w/3+12,y+h/1.4+16);X.arc(x-w/3,y+h/1.4+16,12,0,7);X.moveTo(x-w/3-12,y+h/1.4+44);X.arc(x-w/3-20,y+h/1.4+44,8,0,7)}
+else if(B.k==2)X.rect(x-w/2,y-h/2,w,h)
+else for(let a=0;a<24;a++){let r=a%2?.55:.8,q=a/24*6.283;X.lineTo(x+Math.cos(q)*w*r,y+Math.sin(q)*h*r*1.3)}
+X.closePath();X.fill();X.stroke();X.fillStyle=B.k==3?'#d00':'#111';ln.forEach((l,j)=>X.fillText(l,x,y+(j-(ln.length-1)/2)*36))})
+X.strokeStyle='#e22';X.lineWidth=3;X.beginPath();X.arc(px,py,10,0,7);X.stroke()}
+let pt=e=>{let r=v.getBoundingClientRect();return[(e.clientX-r.left)/r.width*800,(e.clientY-r.top)/r.height*900]}
+v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);let[x,y]=pt(e);sel=-1;dr=0;s.b.forEach((B,i)=>{let{w,h}=box(B);if(Math.abs(x-B.x)<w/2&&Math.abs(y-B.y)<h/2)sel=i,dr=[x-B.x,y-B.y]});if(sel<0)px=x,py=y;draw()}
+v.onpointermove=e=>{if(!dr||!e.buttons)return;let[x,y]=pt(e),B=s.b[sel];B.x=x-dr[0];B.y=y-dr[1];draw()}
+v.onpointerup=sv
+;[b0,b1,b2,b3].forEach((b,k)=>b.onclick=()=>{let t=w.value.trim();if(!t){w.focus();return}s.b.push({x:px,y:py,t,k});sel=s.b.length-1;w.value='';sv();draw()})
+ly.onclick=()=>{s.l=(s.l+1)%4;sv();draw()}
+dl.onclick=()=>{if(sel>=0){s.b.splice(sel,1);sel=-1;sv();draw()}}
+let q;nw.onclick=()=>{if(q){s.b=[];sel=-1;sv();draw();q=0;nw.textContent='New'}else{q=1;nw.textContent='Sure?';setTimeout(()=>{q=0;nw.textContent='New'},2500)}}
+draw()</script>

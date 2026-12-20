@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Simple Machines</title><meta name=icon content=⚙️><meta name=theme-color content=#9a3412><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#9a3412;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#9a3412}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='Which simple machine is',N=10,ASK=q=>TITLE+' '+q+'?'
+let DATA=`a playground seesaw:Lever,a crowbar prying a lid:Lever,a wheelbarrow:Lever,a pair of tweezers:Lever,a bottle opener:Lever,a fishing rod:Lever,a hammer pulling a nail:Lever,a wheelchair ramp:Inclined plane,a slide at the park:Inclined plane,a loading ramp for a truck:Inclined plane,a mountain road winding upward:Inclined plane,an axe blade:Wedge,a knife edge:Wedge,a doorstop:Wedge,a chisel:Wedge,the front teeth that bite food:Wedge,a zipper's slider:Wedge,a jar lid:Screw,a corkscrew:Screw,a light bulb base:Screw,a spiral staircase:Screw,a car jack you crank:Screw,a flagpole rope over a top wheel:Pulley,a crane lifting steel:Pulley,window blinds raised by a cord:Pulley,an elevator cable system:Pulley,a well bucket on a rope over a wheel:Pulley,a doorknob:Wheel and axle,a steering wheel:Wheel and axle,a screwdriver handle turning the shaft:Wheel and axle,a pencil sharpener crank:Wheel and axle,a rolling pin:Wheel and axle,a tilted plane wrapped around a rod:Screw,two inclined planes back to back:Wedge,a rigid bar turning on a fulcrum:Lever,a grooved wheel with a rope:Pulley,a flat sloped surface:Inclined plane,a big wheel fixed to a small rod:Wheel and axle`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

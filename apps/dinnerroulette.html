@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dinner Roulette</title><meta name=icon content=🍲><meta name=theme-color content=#b34a1c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:16px/1.35 system-ui}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffa}.r{display:flex;gap:8px;margin:8px 0}.r>*{flex:1}h1{position:absolute;top:60px;left:16px;margin:0;font-size:24px} body{background:#b34a1c;text-align:center}canvas{width:300px;height:300px;margin:10px auto;display:block}#r{font-size:28px;font-weight:700;min-height:40px}.on{background:#fff;color:#b34a1c;font-weight:700}textarea{width:100%;height:120px;font-size:15px}</style><h1>🍲 Dinner Roulette</h1><canvas id=c width=600 height=600></canvas><div id=r>What's for dinner?</div><div class=r><button id=g class=on>Spin</button></div><p>One dish per line. Tonight's pick won't come up again for a few spins.</p><textarea id=t aria-label=Dishes></textarea><script>
+let x=c.getContext('2d'),a=0,v=0,H=[],O='Tacos,Pasta,Stir-fry,Curry,Pizza,Soup,Burgers,Salad bowls,Fried rice,Omelette,Chili,Noodle soup'
+try{O=localStorage.dr||O;H=JSON.parse(localStorage.drh||'[]')}catch(e){}
+t.value=O.split(',').join('\n')
+let it=()=>t.value.split('\n').map(s=>s.trim()).filter(s=>s),C=['#f6c453','#ef8a3b','#e05a47','#9bc25b','#5bb5a2','#f2a7a0']
+let sv=()=>{try{localStorage.dr=it()+'';localStorage.drh=JSON.stringify(H)}catch(e){}}
+let draw=()=>{let I=it(),n=I.length||1,s=2*Math.PI/n;x.clearRect(0,0,600,600);x.font='600 26px system-ui';x.textAlign='right';x.textBaseline='middle'
+I.map((w,i)=>{x.fillStyle=H.includes(w)?'#7a3315':C[i%6];x.beginPath();x.moveTo(300,300);x.arc(300,300,280,a+i*s,a+i*s+s);x.fill();x.save();x.translate(300,300);x.rotate(a+i*s+s/2);x.fillStyle=H.includes(w)?'#fff8':'#3a1a0a';x.fillText(w.slice(0,16),260,0);x.restore()})
+x.fillStyle='#fff';x.beginPath();x.arc(300,300,30,0,7);x.fill();x.beginPath();x.moveTo(580,300);x.lineTo(600,280);x.lineTo(600,320);x.fill()}
+let pick=()=>{let I=it(),n=I.length,s=2*Math.PI/n,i=Math.floor(((-a%(2*Math.PI))+4*Math.PI)%(2*Math.PI)/s)%n;return I[i]}
+let run=()=>{a+=v;v*=.985;if(v<.002){v=0;let w=pick();r.textContent='🍽️ '+w;H=[w,...H.filter(h=>h!=w)].slice(0,Math.min(3,it().length-2));sv();draw();self.mini&&mini('buzz','success').catch(e=>0);return}
+let w=pick();if(w!=run.l)run.l=w,self.mini&&mini('buzz','light').catch(e=>0);draw();requestAnimationFrame(run)}
+g.onclick=()=>{let I=it();if(I.length<2)return r.textContent='Add at least two dishes';if(v)return;let f=I.filter(w=>!H.includes(w)),w=f[Math.random()*f.length|0],n=I.length,s=2*Math.PI/n,k=I.indexOf(w)
+let tgt=-(k*s+s*(.2+Math.random()*.6)),d=((tgt-a)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)+6*Math.PI;v=d*.015+.002;r.textContent='…';run()}
+t.oninput=()=>{H=H.filter(h=>it().includes(h));sv();draw()}
+draw()</script>

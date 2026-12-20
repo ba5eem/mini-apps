@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Hashi Bridges</title><meta name=icon content=🌉><meta name=theme-color content=#123b4f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#123b4f;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 14px;min-height:48px}.m{background:#ffd27a;color:#123b4f}.r{display:flex;gap:10px;max-width:360px;margin:auto}.r>*{flex:1}canvas{width:100%;max-width:360px;aspect-ratio:1;background:#1b5470;border-radius:16px;margin-bottom:14px}</style><h1 id=m>Hashi Bridges</h1><p id=t></p><canvas id=c></canvas><div class=r><button id=z>Clear</button><button id=n class=m>New puzzle</button></div><script>
+let rnd=n=>Math.random()*n|0,N=7,I,T,P,sel,won,wins=0,x=c.getContext('2d'),W,D=[[1,0],[-1,0],[0,1],[0,-1]]
+try{wins=+localStorage.hb||0}catch(e){}
+let at=(X,Y)=>I.findIndex(p=>p[0]==X&&p[1]==Y),K=(a,b)=>a<b?a+'-'+b:b+'-'+a
+let cells=(a,b)=>{let[p,q]=[I[a],I[b]],o=[];if(p[0]==q[0])for(let y=Math.min(p[1],q[1])+1;y<Math.max(p[1],q[1]);y++)o.push(p[0]+','+y);else for(let X=Math.min(p[0],q[0])+1;X<Math.max(p[0],q[0]);X++)o.push(X+','+p[1]);return o}
+let deg=i=>Object.entries(P).reduce((s,[k,v])=>s+(k.split('-').includes(i+'')?v:0),0)
+let deal=()=>{let U;do{I=[[rnd(N),rnd(N)]];U=new Set;let E={};for(let t=0;t<400&&I.length<11;t++){let p=I[rnd(I.length)],[dx,dy]=D[rnd(4)],L=2+rnd(3),X=p[0]+dx*L,Y=p[1]+dy*L
+if(X<0||Y<0||X>=N||Y>=N||at(X,Y)>=0||U.has(X+','+Y)||D.some(([a,b])=>at(X+a,Y+b)>=0))continue
+let ok=1;for(let s=1;s<L;s++){let k=(p[0]+dx*s)+','+(p[1]+dy*s);if(U.has(k)||at(p[0]+dx*s,p[1]+dy*s)>=0)ok=0}if(!ok)continue
+I.push([X,Y]);let b=I.length-1;cells(I.indexOf(p),b).map(k=>U.add(k));E[K(I.indexOf(p),b)]=1+rnd(2)}
+P=E;T=I.map((_,i)=>deg(i))}while(I.length<9);P={};sel=-1;won=0;draw()}
+let line=(a,b)=>{let[p,q]=[I[a],I[b]];if(p[0]!=q[0]&&p[1]!=q[1])return 0;let C=cells(a,b);if(C.some(k=>at(...k.split(',').map(Number))>=0))return 0
+let used=new Set;for(let k in P)if(P[k]&&k!=K(a,b)){let[u,v]=k.split('-');cells(+u,+v).map(e=>used.add(e))}return!C.some(k=>used.has(k))}
+let check=()=>{if(I.some((_,i)=>deg(i)!=T[i]))return 0;let s=new Set([0]),q=[0];while(q.length){let i=q.pop();for(let k in P)if(P[k]){let[u,v]=k.split('-').map(Number);let j=u==i?v:v==i?u:-1;if(j>=0&&!s.has(j)){s.add(j);q.push(j)}}}return s.size==I.length}
+let draw=()=>{W=c.width=c.height=c.clientWidth*2;let g=W/N,h=g/2,r=g*.38;x.clearRect(0,0,W,W);x.strokeStyle='#e8f4f8';x.lineWidth=W/120
+for(let k in P)if(P[k]){let[u,v]=k.split('-'),[p,q]=[I[u],I[v]],o=P[k]>1?g*.1:0,vx=p[0]==q[0];for(let s of o?[-o,o]:[0]){x.beginPath();x.moveTo(p[0]*g+h+(vx?s:0),p[1]*g+h+(vx?0:s));x.lineTo(q[0]*g+h+(vx?s:0),q[1]*g+h+(vx?0:s));x.stroke()}}
+I.map((p,i)=>{let d=deg(i);x.beginPath();x.arc(p[0]*g+h,p[1]*g+h,r,0,7);x.fillStyle=i==sel?'#ffd27a':d==T[i]?'#7ed6a0':d>T[i]?'#ff8a80':'#fff';x.fill();x.fillStyle='#123b4f';x.font=`800 ${g*.45}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText(T[i],p[0]*g+h,p[1]*g+h+2)})
+m.textContent=won?'Connected!':'Hashi Bridges';t.textContent=won?'Puzzles solved: '+wins:'Tap two islands to build a bridge (tap again for two, again to remove). Match each number and link them all.'}
+c.onclick=e=>{if(won)return;let b=c.getBoundingClientRect(),g=b.width/N,i=at((e.clientX-b.left)/g|0,(e.clientY-b.top)/g|0);if(i<0){sel=-1;return draw()}
+if(sel<0||sel==i){sel=sel==i?-1:i;return draw()}if(!line(sel,i)){sel=i;return draw()}let k=K(sel,i);P[k]=((P[k]||0)+1)%3;sel=-1
+if(check()){won=1;wins++;try{localStorage.hb=wins}catch(e){}self.mini&&mini('buzz','success').catch(()=>{})}draw()}
+z.onclick=()=>{if(!won){P={};sel=-1;draw()}};n.onclick=deal;onresize=draw
+deal()</script>

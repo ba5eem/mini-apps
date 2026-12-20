@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Poker Hands Quiz</title><meta name=icon content=♠️><meta name=theme-color content=#17603a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#17603a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#17603a}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='Name this hand',N=10,ASK=q=>q
+let DATA=`A♠ K♠ Q♠ J♠ 10♠:Royal flush,A♥︎ K♥︎ Q♥︎ J♥︎ 10♥︎:Royal flush,9♣ 8♣ 7♣ 6♣ 5♣:Straight flush,5♦︎ 4♦︎ 3♦︎ 2♦︎ A♦︎:Straight flush,K♥︎ Q♥︎ J♥︎ 10♥︎ 9♥︎:Straight flush,7♠ 7♥︎ 7♦︎ 7♣ 2♠:Four of a kind,Q♠ Q♥︎ Q♦︎ Q♣ 9♦︎:Four of a kind,3♣ 3♦︎ 3♥︎ 3♠ A♣:Four of a kind,K♠ K♥︎ K♦︎ 4♣ 4♠:Full house,8♦︎ 8♣ 8♥︎ J♠ J♦︎:Full house,2♥︎ 2♣ 2♦︎ A♠ A♥︎:Full house,A♣ J♣ 8♣ 6♣ 2♣:Flush,K♦︎ 10♦︎ 7♦︎ 4♦︎ 3♦︎:Flush,Q♥︎ 9♥︎ 8♥︎ 5♥︎ 2♥︎:Flush,10♠ 9♥︎ 8♦︎ 7♣ 6♠:Straight,5♣ 4♦︎ 3♥︎ 2♠ A♣:Straight,A♦︎ K♣ Q♥︎ J♠ 10♦︎:Straight,9♥︎ 8♠ 7♥︎ 6♦︎ 5♣:Straight,J♠ J♥︎ J♦︎ 9♣ 3♠:Three of a kind,6♦︎ 6♣ 6♥︎ K♠ 2♦︎:Three of a kind,A♠ A♦︎ A♣ 8♥︎ 5♣:Three of a kind,10♣ 10♦︎ 4♥︎ 4♠ K♣:Two pair,A♥︎ A♣ 7♦︎ 7♠ 3♥︎:Two pair,9♠ 9♦︎ 5♣ 5♥︎ Q♦︎:Two pair,Q♣ Q♦︎ 8♠ 6♥︎ 3♣:One pair,4♠ 4♥︎ A♦︎ J♣ 9♥︎:One pair,K♥︎ K♣ 10♠ 7♦︎ 2♣:One pair,A♠ J♦︎ 9♣ 6♥︎ 3♠:High card,K♣ Q♦︎ 8♥︎ 5♠ 2♦︎:High card,10♥︎ 8♣ 6♦︎ 4♠ 3♥︎:High card,Which hand beats a flush?:Full house,Which hand beats a straight?:Flush,Which hand beats three of a kind?:Straight,Which hand beats two pair?:Three of a kind,Which hand beats four of a kind?:Straight flush,Which is the lowest-ranked hand?:High card,Which is the best possible hand?:Royal flush,How is A-2-3-4-5 of mixed suits ranked?:Straight`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

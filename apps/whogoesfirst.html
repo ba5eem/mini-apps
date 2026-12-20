@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Who Goes First</title><meta name=icon content=👉><meta name=theme-color content=#111><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100vh;overflow:hidden;background:#111;color:#fff;font:600 18px system-ui;user-select:none;-webkit-user-select:none}h1{margin:0;padding:56px 0 0;text-align:center;font-size:22px}#m{position:absolute;top:84px;width:100%;text-align:center;margin:0;opacity:.8;font-size:16px}canvas{position:absolute;top:120px;left:0;touch-action:none}</style><h1>Who Goes First</h1><p id=m></p><canvas id=c></canvas><script>
+let x=c.getContext('2d'),T=new Map,H=['#ff4d4d','#4da6ff','#ffd24d','#5ce07a','#c77dff','#ff8c3a','#4de0d8','#ff6fb5','#b0b0b0','#9be04d'],pick,tm,t0,W,Hh,ac
+let fit=()=>{let d=devicePixelRatio;W=innerWidth;Hh=innerHeight-120;c.width=W*d;c.height=Hh*d;c.style.width=W+'px';c.style.height=Hh+'px';x.setTransform(d,0,0,d,0,0)}
+fit();onresize=fit
+let tone=f=>{try{ac=ac||new AudioContext;let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.4);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}catch(e){}}
+let col=()=>{let u=[...T.values()].map(p=>p.c);return H.find(h=>!u.includes(h))||H[T.size%10]}
+let arm=()=>{clearTimeout(tm);t0=0;if(pick)return;if(T.size>1){t0=performance.now();tm=setTimeout(()=>{let k=[...T.keys()];pick=k[Math.random()*k.length|0];tone(880);self.mini&&mini('buzz','success').catch(()=>{})},2500)}}
+let pos=t=>[t.clientX,t.clientY-120]
+c.addEventListener('touchstart',e=>{e.preventDefault();if(pick&&!T.size)pick=0;for(let t of e.changedTouches){T.set(t.identifier,{p:pos(t),c:col()});tone(440+T.size*60)}arm()},{passive:false})
+c.addEventListener('touchmove',e=>{e.preventDefault();for(let t of e.changedTouches)T.has(t.identifier)&&(T.get(t.identifier).p=pos(t))},{passive:false})
+let up=e=>{for(let t of e.changedTouches)T.delete(t.identifier);pick||arm()}
+c.addEventListener('touchend',up);c.addEventListener('touchcancel',up)
+let f=n=>{x.clearRect(0,0,W,Hh);let now=performance.now(),pr=t0?Math.min(1,(now-t0)/2500):0
+m.textContent=pick?(T.has(pick)?'You go first!':'Lift all fingers to play again'):T.size>1?'Hold still…':T.size?'Waiting for more fingers':'Everyone put one finger on the screen'
+if(!T.size&&!pick){x.fillStyle='#fffc';x.font='600 22px system-ui';x.textAlign='center';x.fillText('2 to 10 players',W/2,Hh/2+130);H.slice(0,4).map((h,i)=>{x.strokeStyle=h;x.lineWidth=5;x.beginPath();x.arc(W/2,Hh/2-30,40+i*22+6*Math.sin(now/300-i),0,7);x.stroke()})}
+T.forEach((p,k)=>{if(pick&&k!=pick)return;let r=pick?70+8*Math.sin(now/120):44+6*Math.sin(now/150+k)
+x.fillStyle=p.c;x.beginPath();x.arc(...p.p,r,0,7);x.fill()
+x.strokeStyle=p.c;x.lineWidth=6;x.beginPath();x.arc(...p.p,r+16,-1.57,-1.57+6.283*(pick?1:pr));x.stroke()})
+if(pick&&T.has(pick)){let p=T.get(pick).p;x.fillStyle=T.get(pick).c+'33';x.beginPath();x.arc(...p,90+20*Math.sin(now/200),0,7);x.fill()}
+requestAnimationFrame(f)}
+f()</script>

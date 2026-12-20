@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Plot Generator</title><meta name=icon content=🧵><meta name=theme-color content=#5b2142><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 16px max(20px,env(safe-area-inset-bottom));background:#5b2142;color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;text-align:center;font-size:28px}#t{text-align:center;opacity:.7;margin:4px 0 26px;font-size:15px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;width:100%}#p button{display:block;text-align:left;padding:10px 14px;margin-bottom:8px;font-weight:500;background:#fff1}#p small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}.r{display:flex;gap:8px;margin-top:6px}.m{background:#fbbf24;color:#3b0d26;font-size:19px}#f{font-weight:400;font-size:15px;opacity:.85}#f p{border-top:1px solid #fff3;padding-top:10px}</style><h1>Plot Generator</h1><div id=t>Tap any line to change just that part</div><div id=p></div><div class=r><button class=m id=n>New plot 🎲</button><button id=s style=width:40%>Save ★</button></div><div id=f></div><script>
+// ===== CONTENT =====
+let K=['Hero','Wants','But','Where','Twist'],D=[
+`a retired circus strongman|a shy apprentice cartographer|a disgraced royal chef|a twelve-year-old radio operator|a ghost who can't remember dying|a beekeeper with a secret past|a robot built to tell jokes|an elderly detective losing her sight`,
+`to win back the family farm|to find out who sent the letter|to break a hundred-year curse|to deliver a package before midnight|to clear a best friend's name|to return a stolen painting|to bring a lost dog home|to finish a dead parent's invention`,
+`a rival wants the same thing|the only map is in a language no one speaks|every lie they tell comes true|they lose their memory each night|the person who can help them vanished|they're accused of the crime themselves|their oldest friend is working against them|time runs backwards after dark`,
+`a floating market on a flooded city|a lighthouse at the edge of the map|a night train that never stops|a small seaside town in winter|a moon colony running out of air|an island where it is always autumn|a library built inside a whale|a desert outpost on the old trade road`,
+`the villain is their future self|the treasure was a seed all along|the mentor has been lying from the start|they were the missing person|the monster is protecting something|the letter was written by them|the rival is a long-lost sibling|nothing was stolen — it was hidden`].map(s=>s.split('|')),P=[],F=[]
+// ===== ENGINE =====
+try{F=JSON.parse(localStorage.pg)||[]}catch(e){}
+let pick=i=>{let o=P[i];while(P[i]==o)P[i]=D[i][Math.random()*D[i].length|0]},
+txt=()=>`${P[0][0].toUpperCase()+P[0].slice(1)} wants ${P[1]}, but ${P[2]}. Setting: ${P[3]}. Twist: ${P[4]}.`,
+u=()=>{p.replaceChildren(...K.map((k,i)=>{let b=document.createElement('button');b.innerHTML='<small>'+k+'</small>';b.append(P[i]);b.onclick=()=>{pick(i);u()};return b}));s.textContent='Save ★';
+f.innerHTML=F.length?'<p>Saved plots ('+F.length+') — tap one twice to delete</p>':'';F.forEach((t,j)=>{let e=document.createElement('p');e.textContent=t;e.onclick=()=>{if(e.dataset.x){F.splice(j,1);w();u()}else{e.dataset.x=1;e.style.opacity=.4}};f.append(e)})},
+w=()=>{try{localStorage.pg=JSON.stringify(F)}catch(e){}}
+n.onclick=()=>{K.map((k,i)=>pick(i));u()}
+s.onclick=()=>{let t=txt();if(!F.includes(t)){F.unshift(t);w()}u();s.textContent='Saved ✓'}
+n.onclick()</script>
