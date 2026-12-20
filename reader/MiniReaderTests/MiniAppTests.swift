@@ -33,6 +33,24 @@ struct MiniAppTests {
         #expect(try MiniApp(qrText: "miniapp:eNqzKcksyUm1c8lMTrXRh7AzMgFUAweu").html == "<title>Dice</title>hi")
     }
 
+    @Test func readsAColorCode() throws {
+        // Made by `npm run qr -- apps/tally.html tally-color-qr.png --color`.
+        let url = try #require(Bundle(for: BundleToken.self).url(forResource: "tally-color-qr", withExtension: "png"))
+        let texts = qrTexts(inImage: try Data(contentsOf: url))
+        #expect(texts.count == 1)
+        let app = try MiniApp(qrText: try #require(texts.first))
+        #expect(app.title == "Tally")
+        #expect(app.html.hasPrefix("<!DOCTYPE html>"))
+    }
+
+    @Test func joinsColorLayersInAnyOrder() {
+        #expect(ColorCode.join(["2/C", "miniapp:3/A", "1/B"]) == "miniapp:ABC")
+        #expect(ColorCode.join(["miniapp:3/A", "1/B"]) == nil)
+        // One layer alone, as the iPhone's Camera would hand it over, is explained and not run.
+        #expect(throws: MiniAppError.colorLayer) { try MiniApp(qrText: "miniapp:3/A") }
+        #expect(ScanResult(["miniapp:3/A"]) == .damaged)
+    }
+
     @Test("Ordinary codes are not nano apps",
           arguments: ["", "hello", "https://example.com", "WIFI:S:home;;", "data:image/png;base64,AAAA",
                       "https://example.com/?q=data:text/html;base64,aGk="])

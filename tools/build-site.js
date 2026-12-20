@@ -1,5 +1,5 @@
 // Builds the website in site/ from tools/site and apps/catalog.json. Run with: npm run build
-const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, size, LIMIT } = require('./pack');
+const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, size, LIMIT, COLOR_LIMIT } = require('./pack'), color = require('./color');
 const CATEGORIES = require('./categories');
 const root = path.join(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
@@ -111,7 +111,34 @@ function library(apps) {
   };
 }
 
-const FOOT = [['', 'Home'], ['library/', 'Library'], ['about/', 'About'], ['privacy/', 'Privacy']];
+// The colour codes page: the biggest app as an ordinary code and as a colour code, and what the tests in
+// tools/color-sim.py found. The page's sentences are checked against the test results, so they can't drift apart.
+function colorPage(apps) {
+  const a = apps.reduce((x, y) => y.bytes > x.bytes ? y : x), code = color.layers(a.link), margin = 2;
+  write('color/code.png', color.png(code, { margin }));
+  color.INKS.forEach((ink, i) => write(`color/${ink.name}.png`, color.png(code, { margin, only: i })));
+  const t = JSON.parse(read('tools/site/color-tests.json')), num = n => n.toLocaleString('en-US');
+  const row = (name, middle, px) => `<tr><th scope="row">${name}</th><td>${middle}</td>${px ? `<td>${num(px)} pixels` : '<td class="no">Never read'}</td></tr>`;
+  const says = (ok, what) => { if (!ok) throw new Error(`color.html says ${what}, and tools/site/color-tests.json no longer agrees. Change the page.`); };
+  says(t.app.color < t.app.bw && t.full.color > t.full.bw, 'a colour code reads smaller for the same app, and a full one needs a wider picture');
+  says(t.app.color_video >= t.app.bw, 'video loses the gain');
+  says(t.app.print === null && t.app.print_unmixed, 'printed inks only read once the mixing is undone');
+  says(t.six.perfect && !t.six.blurred, '64 colours read from a perfect picture and fail with a blur');
+  return {
+    C_NAME: a.title, C_KB: a.kb, C_BW: a.qr, C_BW_N: a.modules, C_N: code.n, C_SIDE: code.n + margin * 2,
+    C_NARROWER: Math.round((1 - code.n / a.modules) * 100), COLOR_LIMIT: num(COLOR_LIMIT),
+    C_TIMES: (COLOR_LIMIT / LIMIT).toFixed(1).replace('.0', ''), C_ROOM: (COLOR_LIMIT / a.bytes).toFixed(1),
+    T_PHOTOS: t.photos, T_APP_KB: (t.app.bytes / 1000).toFixed(1), T_FULL_N: t.full.squares, T_SIX_KB: (t.six.bytes / 1000).toFixed(1),
+    T_SAVING: Math.round((1 - t.app.color / t.app.bw) * 100), T_FULL_COST: Math.round((t.full.color / t.full.bw - 1) * 100),
+    T_APP_ROWS: [row('Black and white', t.app.bw_squares, t.app.bw), row('Colour, in a still photo', t.app.color_squares, t.app.color),
+      row('Colour, in a video frame', t.app.color_squares, t.app.color_video), row('Colour, printed, inks as they are', t.app.color_squares, t.app.print),
+      row('Colour, printed, ink mixing undone', t.app.color_squares, t.app.print_unmixed)].join(''),
+    T_FULL_ROWS: [row('Black and white', num(t.full.bw_bytes), t.full.bw), row('Colour, in a still photo', num(t.full.color_bytes), t.full.color),
+      row('Colour, in a video frame', num(t.full.color_bytes), t.full.color_video), row('Colour, printed, ink mixing undone', num(t.full.color_bytes), t.full.print_unmixed)].join(''),
+  };
+}
+
+const FOOT = [['', 'Home'], ['library/', 'Library'], ['color/', 'Colour codes'], ['about/', 'About'], ['privacy/', 'Privacy']];
 const pages = [];
 function page(name, dir, values) {
   let body = read('tools/site', `${name}.html`);
@@ -206,10 +233,12 @@ if (require.main === module) (async () => {
     CATEGORY_BUTTONS: CATEGORIES.map(c => [c, apps.filter(a => a.category === c.id).length]).filter(([, n]) => n)
       .map(([c, n]) => `<button aria-pressed="false" data-show="${c.id}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)} ${n}</button>`).join(''),
     ...library(apps),
+    ...colorPage(apps),
   };
   page('home', '', values);
   // Two libraries are kept: 2 is the flat code, 3 is the cube that opens into a wall. libraryVersion in package.json picks one.
   page(`library${libraryVersion}`, 'library/', values);
+  page('color', 'color/', values);
   page('about', 'about/', values);
   page('privacy', 'privacy/', values);
   page('get', 'get/', values);

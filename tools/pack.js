@@ -35,13 +35,19 @@ const read = text => {
   return Buffer.from(out);
 };
 
-exports.pack = html => {
+// The page squeezed, with its check bytes, written as text. It still has to fit in a code.
+const squeeze = (html, limit) => {
   const page = Buffer.from(html.trim());
   const small = zlib.brotliCompressSync(page, { params: { [B.BROTLI_PARAM_QUALITY]: 11, [B.BROTLI_PARAM_SIZE_HINT]: page.length } });
   const bytes = Buffer.concat([small, check(page)]);
-  if (bytes.length > LIMIT) throw new Error(`Too big: ${bytes.length} bytes, the limit is ${LIMIT}.`);
+  if (bytes.length > limit) throw new Error(`Too big: ${bytes.length} bytes, the limit is ${limit}.`);
   return PREFIX + write(bytes);
 };
+exports.pack = html => squeeze(html, LIMIT);
+// The same text for a colour code (tools/color.js), which holds three times as much.
+const COLOR_LIMIT = 8578;
+exports.COLOR_LIMIT = COLOR_LIMIT;
+exports.packColor = html => squeeze(html, COLOR_LIMIT);
 // How many bytes a packed app takes up in its code.
 exports.size = text => { const n = text.length - PREFIX.length; return (n / 3 | 0) * 2 + (n % 3 ? 1 : 0); };
 exports.unpack = text => {
