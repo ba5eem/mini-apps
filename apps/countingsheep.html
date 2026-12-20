@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Counting Sheep</title><meta name=icon content=🐏><meta name=theme-color content=#246><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:#000;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}#t{position:fixed;top:54px;left:0;right:0;font-size:44px;font-variant-numeric:tabular-nums;margin:0}p{position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));margin:0;opacity:.8}</style><canvas id=c></canvas><h1 id=t>0</h1><p id=h>Tap anywhere to help each sheep over the fence.</p><script>
+let x=c.getContext('2d'),W,H,A,N=0,G=40,S=[],nt=0,best=0,done=0
+try{best=+localStorage.cs||0}catch(e){}
+function sz(){W=c.width=innerWidth*2;H=c.height=innerHeight*2}onresize=sz;sz()
+let lv=()=>Math.min(1,N/G)
+function add(){S.push({x:-80,j:-1,y:0})}
+add()
+onpointerdown=e=>{if(e.clientY<120)return;if(done){done=0;N=0;S=[];add();h.textContent='Tap anywhere to help each sheep over the fence.';return}let s=S.find(s=>s.j<0&&s.x>=W*.5-262);if(!s)return;s.j=0;A=A||new AudioContext;A.resume();let o=A.createOscillator(),v=A.createGain(),t=A.currentTime;o.type='triangle';o.frequency.setValueAtTime(520-lv()*200,t);o.frequency.linearRampToValueAtTime(440-lv()*200,t+.4);v.gain.setValueAtTime(.12*(1-lv()*.7),t);v.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(v);v.connect(A.destination);o.start();o.stop(t+.5)}
+function sheep(px,py){x.save();x.translate(px,py);x.scale(1.5,1.5);x.translate(-px,-py);x.fillStyle='#f4f4f4';for(let k=0;k<6;k++){x.beginPath();x.arc(px-40+k*16,py-28+(k%2)*14,26,0,7);x.fill()}x.fillStyle='#333';x.beginPath();x.ellipse(px+48,py-34,18,22,.3,0,7);x.fill();x.fillRect(px-28,py,8,34);x.fillRect(px+22,py,8,34);x.restore()}
+function f(){let l=lv(),gy=H*.72,fx=W/2,sp=(5-l*3)
+let g=x.createLinearGradient(0,0,0,gy);g.addColorStop(0,`hsl(225,50%,${28-l*22}%)`);g.addColorStop(1,`hsl(230,40%,${40-l*30}%)`);x.fillStyle=g;x.fillRect(0,0,W,gy)
+x.fillStyle='#ffd';for(let i=0;i<40;i++){x.globalAlpha=l*.9*((i*37)%10/10);x.fillRect((i*197)%W,(i*131)%(gy*.8),4,4)}x.globalAlpha=1
+x.fillStyle='#fff6c8';x.beginPath();x.arc(W*.78,H*.2,50,0,7);x.fill()
+x.fillStyle=`hsl(110,30%,${30-l*22}%)`;x.fillRect(0,gy,W,H-gy)
+x.fillStyle='#a86';x.fillRect(fx-80,gy-130,12,130);x.fillRect(fx+68,gy-130,12,130);x.fillRect(fx-100,gy-120,200,16);x.fillRect(fx-100,gy-60,200,16)
+S.forEach(s=>{if(s.j<0){if(s.x<fx-260)s.x+=sp}else{s.j+=sp/520;s.x=fx-260+520*s.j;s.y=Math.sin(Math.PI*Math.min(1,s.j))*240;if(s.j>=1&&!s.c){s.c=1;N++;t.textContent=N;try{self.mini&&mini('buzz')}catch(e){}if(N>=G){done=1;best++;try{localStorage.cs=best}catch(e){}h.textContent='Forty sheep. Sweet dreams. ('+best+' sleepy nights) Tap to count again.'}}}sheep(s.x,gy-34-s.y)})
+S=S.filter(s=>s.x<W+120);if(!done&&!S.some(s=>s.j<0))add()
+x.fillStyle='#000';x.globalAlpha=l*.45;x.fillRect(0,0,W,H);x.globalAlpha=1;t.style.opacity=1-l*.6
+requestAnimationFrame(f)}
+f()</script>

@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Jump Rope Counter</title><meta name=icon content=🤾><meta name=theme-color content=#c2410c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(24px,env(safe-area-inset-bottom));background:#c2410c;color:#fff;font:600 18px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}#o{font-size:min(30vw,130px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}#m{font-variant-numeric:tabular-nums;opacity:.9}button{font:inherit;color:inherit;border:0;border-radius:16px;background:#fff3;min-height:56px;width:100%;margin-top:10px}#g{background:#fff;color:#c2410c;min-height:90px;font-size:26px}#k{min-height:70px}p{opacity:.9;margin:10px 0}#h{position:absolute;top:56px;left:0;right:0;font-size:15px;opacity:.85}</style><div id=h>Jump Rope Counter</div><div id=o>0</div><div id=m>0:00 · 0 per min</div><p id=t>Hold your iPhone in one hand or zip it in a pocket, tap Start and skip. Each bounce counts.</p><button id=g>Start</button><button id=k>Tap to add a skip by hand</button><p id=b></p><script>
+let n=0,on=0,t0,lt=0,up=1,B={},A,bz=x=>self.mini&&mini('buzz',x).catch(_=>0)
+try{B=JSON.parse(localStorage.jrc)||{}}catch(e){}
+let bp=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();g.gain.value=.2;o.frequency.value=f;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.12)}catch(e){}}
+let fm=s=>(s/60|0)+':'+String(s%60|0).padStart(2,0)
+let sh=()=>b.textContent=B.n?'Best '+B.n+' skips'+(B.r?' · fastest '+B.r+' per min':''):'Your best session is saved here.'
+let add=()=>{n++;o.textContent=n;if(n%50==0)bp(880),bz('light')}
+let tk=()=>{if(!on)return;let s=(Date.now()-t0)/1e3;m.textContent=fm(s)+' · '+(s>5?Math.round(n/s*60):0)+' per min'}
+setInterval(tk,250)
+addEventListener('devicemotion',e=>{if(!on)return;let a=e.accelerationIncludingGravity;if(!a||a.x==null)return
+let g=Math.hypot(a.x,a.y,a.z)/9.81,w=Date.now()
+if(up&&g>1.7&&w-lt>180){up=0;lt=w;add()}else if(g<1.2)up=1})
+let stop=()=>{on=0;g.textContent='Start';let s=(Date.now()-t0)/1e3,r=s>10?Math.round(n/s*60):0
+if(n>(B.n||0))B.n=n,t.textContent='New best: '+n+' skips!',bz('success');else t.textContent='Done: '+n+' skips in '+fm(s)+'.'
+if(r>(B.r||0))B.r=r;try{localStorage.jrc=JSON.stringify(B)}catch(e){}sh()}
+g.onclick=async()=>{if(on)return stop();bp(660)
+let D=self.DeviceMotionEvent;if(D&&D.requestPermission)try{if(await D.requestPermission()!='granted')t.textContent='Motion access was refused, so tap the button for each skip.'}catch(e){t.textContent='Motion sensors unavailable. Tap the button for each skip.'}
+else if(!D)t.textContent='No motion sensors here. Tap the button for each skip.'
+n=0;o.textContent=0;t0=Date.now();on=1;g.textContent='Stop';tk()}
+k.onclick=()=>{if(!on)g.onclick();else add()}
+sh()</script>

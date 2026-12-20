@@ -77,3 +77,13 @@ W8: Hot Potato taps while wiggling; Night Driver hum; Snowball/Night Driver diff
 - Group Photo Timer torch; Air Guitar shake permission and strum; Compass Treasure Trail heading; Altitude Badges false climbs; Steps Around the World step distance.
 - Drag apps don't scroll: Shield Spin, Ant Path, Firefly Jar, Sheep Herd, Brush Strokes (speed-width), Matchstick Math tap targets.
 - Logic Grid Mini fits narrow screens; Date Adder picker; number keypads in Cake Pan and Yeast converters.
+
+## Wave 10
+- New icons render: ☔ 🧇 🤹 🕶️ 🪛 🫒 🫨 ⛲ 🔸 🚨 🪸 🆗 ♊ ☂️ 🌭 😮 ↩️ 🔩 🦿 ⛅ ⁉️ ⏫ 😗 🟤 🏤.
+- Pop-ups (needs reader fix): World Builder Prompt saved towns, Song Lyric Prompt clear, Stove Fuel Timer new canister, Superlatives names.
+- Vibration: all six Wave 10 games, NPS kiosk, Tip Jar.
+- Sensors: Jump Rope Counter thresholds, Balance Test scores, Kite Flyer drag, Rainbow Finder and Sunset Countdown location, Mustache Mirror front camera.
+- Timers while closed/locked: Stove Fuel Timer, Cookie Batch Timer, Desk Break, Hand Washing.
+- Pickers and keyboards: Hiking Turnaround, Trip Prep Countdown, Pop-up Shop, Room Booking Sign, Category Rush keyboard, decimal keypads in Wave 10 calculators.
+- Share/copy: Business Card share, Elevator Pitch copy, Logo Doodle press-and-hold save.
+- Looks: Font Pairing Preview pairs differ on iOS, Light Writing Guide red readable, Wandering Planchette letters fit, Fossil Timeline scroll, Song Idea Pad key latency, Arrow Path 6×6 build time.

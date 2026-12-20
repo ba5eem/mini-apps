@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fence Post Calc</title><meta name=icon content=🚜><meta name=theme-color content=#5a4a2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#5a4a2e;color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation}h1{margin:0 0 70px;font-size:22px;text-align:center}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;min-width:0}label{display:block;font-size:13px;opacity:.8;text-transform:uppercase;margin:10px 0 4px}.r{display:flex;gap:8px}.r input{flex:1;text-align:center;font-size:22px;width:0}.r button{width:56px;font-size:26px}.g{display:flex;gap:6px;margin:8px 0}.g button{flex:1}.on{background:#fff;color:#5a4a2e}#o{background:#0003;border-radius:16px;padding:14px;margin-top:14px}#o big{display:block;font-size:30px}#o p{margin:6px 0 0;font-weight:400}</style>
+<h1>Fence Post Calc</h1><div class=g><button id=u0 onclick=U(0)>Metric</button><button id=u1 onclick=U(1)>Feet &amp; inches</button></div><div id=f></div><div id=o></div><script>
+let S='fencep',V={u:1},BG='#5a4a2e'
+U=n=>{V.u=n;r()}
+let fl=()=>{let m=!V.u,u=V.u,s=m?'cm':'in';return[['L'+u,'Fence length ('+(m?'m':'ft')+')',m?1:5,0,m?20:60],['M'+u,'Most space between posts ('+(m?'m':'ft')+')',m?.1:.5,.3,m?2.4:8],['R'+u,'Rails per bay',1,0,2],['T'+u,'Post width ('+s+')',m?1:.5,0,m?10:3.5],['W'+u,'Picket width ('+s+', 0 for none)',m?1:.5,0,m?9:3.5],['G'+u,'Gap between pickets ('+s+')',m?.5:.25,0,m?3:1]]}
+let calc=()=>{let u=V.u,k=u?12:100,L=g('L'+u)*k,M=g('M'+u)*k,t=g('T'+u),w=g('W'+u),q=g('G'+u),R=Math.round(g('R'+u))
+if(!L||!M)return'<big>Enter the sizes</big>'
+let n=Math.ceil(L/M-1e-9),c=L/n,cl=c-t,p=w&&cl>0?Math.ceil((cl+q)/(w+q)-1e-9):0,x=p?(cl-p*w)/(p+1):0,us=u?'ft':'m',sm=u?'in':'cm'
+return`<big>${n+1} posts</big>${n} bay${n>1?'s':''}, posts every ${fm(c/k,2)} ${us} center to center<p>${R*n} rails, each ${fm(c/k,2)} ${us} long to reach post centers (${fm(cl/k,2)} ${us} between post faces).</p>`+(p?`<p>${p*n} pickets: ${p} per bay, with ${fm(x,2)} ${sm} gaps so each bay comes out even.</p>`:'')+`<p>Each straight run is its own fence: add a post at every corner and both sides of a gate.</p>`}
+let $=id=>document.getElementById(id),sv=()=>{try{localStorage[S]=JSON.stringify(V)}catch(e){}}
+try{Object.assign(V,JSON.parse(localStorage[S]))}catch(e){}
+let r=()=>{let F=fl();[0,1].map(i=>{let e=$("u"+i);e&&e.classList.toggle("on",V.u==i)});f.innerHTML=F.map(([k,l,s,m,d])=>`<label for=${k}>${l}</label><div class=r><button onclick=b('${k}',-${s},${m}) aria-label=Less>−</button><input id=${k} type=number inputmode=decimal step=any min=${m} oninput=u()><button onclick=b('${k}',${s},${m}) aria-label=More>+</button></div>`).join('');F.map(([k,l,s,m,d])=>$(k).value=V[k]??d);u()}
+b=(k,s,m)=>{let e=$(k);e.value=+Math.max(m,(+e.value||0)+s).toFixed(3);u()}
+let g=k=>Math.max(0,+$(k).value||0),fm=(x,d=1)=>+x.toFixed(d)
+u=()=>{fl().map(([k])=>V[k]=$(k).value);sv();o.innerHTML=calc()}
+r()
+</script>

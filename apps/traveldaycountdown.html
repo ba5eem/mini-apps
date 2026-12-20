@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Trip Prep Countdown</title><meta name=icon content=☑️><meta name=theme-color content=#2a4a7a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box;font:inherit;color:inherit}body{margin:0;padding:60px 16px max(24px,env(safe-area-inset-bottom));min-height:100dvh;background:#2a4a7a;color:#fff;font:600 17px/1.3 system-ui}h1{margin:0;font-size:28px}#d{font-size:44px;font-weight:800;margin:4px 0}p{margin:0 0 12px;opacity:.85;font-weight:400}label{display:block;font-size:14px;margin:0 0 12px}input,select{display:block;width:100%;height:50px;margin-top:4px;border:0;border-radius:14px;padding:0 12px;background:#fff;color:#16294a;font-size:18px;font-weight:700}h3{margin:18px 0 6px;font-size:15px;opacity:.85;text-transform:uppercase;letter-spacing:.05em}.r{display:flex;gap:8px;margin:0 0 8px}button{border:0;border-radius:14px;background:#fff2;min-height:50px;padding:10px 12px}.k{flex:1;text-align:left;padding-left:44px;position:relative;font-weight:500}.k:before{content:'○';position:absolute;left:14px;font-size:20px;top:10px}.on{opacity:.55;text-decoration:line-through}.on:before{content:'✓'}.due{background:#fd54;outline:2px solid #fd5}.a{display:flex;gap:8px;margin-top:18px}.a input{flex:1;margin:0}.a select{width:96px;margin:0}#rs{width:100%;margin-top:18px}</style><h1>Trip Prep Countdown</h1><div id=d></div><p id=s></p><label>Trip day<input id=td type=date></label><div id=g></div><div class=a><input id=nt placeholder="Add a task"><select id=nd></select><button id=ad>Add</button></div><button id=rs>Untick all for a new trip</button><script>
+let K='tripprep',D=[[30,'Check passport expiry date'],[30,'Check visa or entry rules'],[21,'Arrange pet, plant or house sitter'],[14,'Book ride to the airport or station'],[14,'Tell your bank you are traveling'],[7,'Check the weather and pack list'],[7,'Get some local cash or a travel card'],[3,'Refill toiletries'],[3,'Download maps and tickets offline'],[2,'Do laundry'],[1,'Check in online'],[1,'Charge phone, power bank, headphones'],[1,'Pack, weigh and label bags'],[1,'Empty the fridge and take out trash'],[0,'Passport, tickets, wallet, keys'],[0,'Lock up and turn down the heat']]
+let v={t:'',L:D.map(([d,x])=>({d,x})),u:[]}
+try{Object.assign(v,JSON.parse(localStorage[K]))}catch(e){}
+let sv=()=>{try{localStorage[K]=JSON.stringify(v)}catch(e){}}
+let el=(t,x,c)=>{let e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e}
+for(let i of[0,1,2,3,5,7,10,14,21,30])nd.append(new Option(i?i+' d':'Day',i))
+nd.value=1
+let nm=d=>d?d==1?'1 day before':d+' days before':'Travel day'
+let go=()=>{td.value=v.t;let left=null
+if(v.t){let a=new Date,b=new Date(v.t+'T00:00');a.setHours(0,0,0,0);left=Math.round((b-a)/864e5)}
+d.style.fontSize=left==null?'24px':'';d.textContent=left==null?'Pick your trip day':left>1?left+' days to go':left==1?'Tomorrow!':left==0?'Travel day!':'Trip has started'
+let L=v.L.map((o,i)=>({...o,i})).sort((a,b)=>b.d-a.d),n=0,due=0,last
+g.replaceChildren()
+for(let o of L){if(o.d!==last){last=o.d;g.append(el('h3',nm(o.d)))}
+let r=el('div','','r'),k=el('button',o.x,'k'),on=v.u.includes(o.i)
+if(on)n++,k.classList.add('on');else if(left!=null&&left<=o.d)due++,k.classList.add('due')
+k.onclick=()=>{on?v.u=v.u.filter(x=>x!=o.i):v.u.push(o.i);sv();go()}
+let x=el('button','✕');x.ariaLabel='Remove';x.onclick=()=>{v.L.splice(o.i,1);v.u=v.u.filter(y=>y!=o.i).map(y=>y>o.i?y-1:y);sv();go()}
+r.append(k,x);g.append(r)}
+s.textContent=n+' of '+L.length+' done'+(due?' · '+due+' due now':'')}
+td.onchange=()=>{v.t=td.value;sv();go()}
+ad.onclick=()=>{let x=nt.value.trim();if(!x)return;v.L.push({d:+nd.value,x});nt.value='';sv();go()}
+rs.onclick=()=>{v.u=[];sv();go()}
+go()</script>

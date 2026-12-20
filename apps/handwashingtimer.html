@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Hand Washing Timer</title><meta name=icon content=🧼><meta name=theme-color content=#0e7490><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 20px max(24px,env(safe-area-inset-bottom));background:#0e7490;color:#fff;font:600 18px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;font-size:22px}svg{width:min(70vw,280px);margin:20px auto 6px;display:block}circle{fill:none;stroke-width:14}#r{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .2s linear}text{fill:#fff;font:800 64px system-ui}#s{font-size:26px;min-height:70px;margin:8px 0}button{font:inherit;font-size:24px;color:#0e7490;border:0;border-radius:18px;background:#fff;min-height:84px;width:100%}p{opacity:.9}label{display:flex;justify-content:center;gap:8px;align-items:center;min-height:48px}input{width:24px;height:24px}</style><h1>Hand Washing Timer</h1><svg viewBox="0 0 200 200"><circle cx=100 cy=100 r=86 stroke=#fff3></circle><circle id=r cx=100 cy=100 r=86 stroke-dasharray=540 stroke-dashoffset=540 transform="rotate(-90 100 100)"></circle><text id=n x=100 y=122 text-anchor=middle>20</text></svg><div id=s>Wet your hands, add soap, then tap Start.</div><button id=g>Start</button><label><input type=checkbox id=m checked> Play the tune</label><p id=c></p><script>
+let S=['Palms together','Backs of hands','Between your fingers','Backs of fingers','Thumbs','Fingertips in palms','Wrists','Rinse and dry'],T=20,on=0,t0,A,N=[],C={}
+let d=new Date().toDateString()
+try{C=JSON.parse(localStorage.hwt)||{}}catch(e){}if(C.d!=d)C={d,n:0,t:C.t||0}
+let sh=()=>c.textContent=C.n?'Washed '+C.n+' time'+(C.n>1?'s':'')+' today · '+C.t+' in all':'Washes are counted here.'
+// a cheerful 20-second tune: semitones from C5, one per beat
+let M=[0,4,7,4,5,9,7,0,2,5,4,2,0,4,7,12,11,9,7,5,4,7,5,2,0,4,7,4,5,9,7,4,2,5,4,2,0,0,7,0]
+let pl=()=>{try{A=A||new AudioContext;A.resume();let z=A.currentTime+.05;M.map((s,i)=>{let o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=523*2**(s/12);g.gain.setValueAtTime(.2,z+i*.5);g.gain.exponentialRampToValueAtTime(.001,z+i*.5+.45);o.connect(g).connect(A.destination);o.start(z+i*.5);o.stop(z+i*.5+.5);N.push(o)})}catch(e){}}
+let hush=()=>{N.map(o=>{try{o.stop()}catch(e){}});N=[]}
+let end=x=>{on=0;hush();g.textContent='Start';if(x){C.n++;C.t++;try{localStorage.hwt=JSON.stringify(C)}catch(e){}s.textContent='Done! '+S[7]+'.';self.mini&&mini('buzz','success').catch(_=>0)}else s.textContent='Stopped.';sh()}
+setInterval(()=>{if(!on)return;let e=(Date.now()-t0)/1e3;if(e>=T)return end(1),n.textContent='✓',r.style.strokeDashoffset=0
+n.textContent=Math.ceil(T-e);r.style.strokeDashoffset=540*(1-e/T);s.textContent=S[e/T*7|0]},100)
+g.onclick=()=>{if(on)return end(0);on=1;t0=Date.now();g.textContent='Stop';m.checked&&pl()}
+sh()</script>

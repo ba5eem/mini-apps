@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bass Line Maker</title><meta name=icon content=🐳><meta name=theme-color content=#10243a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 14px max(24px,env(safe-area-inset-bottom));background:#10243a;color:#fff;font:600 16px/1.35 system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0}p{margin:4px 0 12px;opacity:.8;font-weight:400}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px}.g{display:grid;gap:6px;margin:6px 0}#B{grid-template-columns:repeat(4,1fr)}#B button{min-height:64px;font-size:22px}#B small{display:block;font-size:12px;opacity:.75}#P{grid-template-columns:repeat(3,1fr)}#S{grid-template-columns:repeat(16,1fr);gap:2px}#S i{height:44px;border-radius:4px;background:#fff1;font:11px system-ui;display:grid;place-items:center;font-style:normal}#S i.x{background:#38bdf888}#S i.n{background:#fde047;color:#222}.on{background:#38bdf8;color:#10243a}.r{display:flex;gap:6px;align-items:center}.r>*{flex:1}#go{background:#38bdf8;color:#10243a;font-size:20px;min-height:58px}</style><h1>Bass Line Maker</h1><p>Four bars, four beats each. Tap a bar to change its chord, pick a pattern, then play the loop.</p><div class="g r"><button id=kd>Key −</button><b id=kn style=text-align:center></b><button id=ku>Key +</button></div><div class=g id=B></div><div class=g id=S></div><div class=g id=P></div><div class="g r"><button id=td>− BPM</button><b id=tn style=text-align:center></b><button id=tu>+ BPM</button></div><button id=go style=width:100%>▶ Play loop</button><script>
+let N='C C# D E♭ E F F# G A♭ A B♭ B'.split(' '),DG=[0,2,4,5,7,9,11],RN='I ii iii IV V vi vii°'.split(' '),QL=[0,1,1,0,0,1,2],
+PT={Root:'0...0...0...0...','Root–5th':'0...5...0...5...',Octave:'0.8.0.8.0.8.0.8.',Walk:'0...3...5...8...',Gallop:'0..00...5..55...',Funk:'0..8..0.5.7...8.'},
+s={k:0,b:[0,5,3,4],p:'Root–5th',t:96},A,T,stp=0,E=[]
+try{Object.assign(s,JSON.parse(localStorage.blm))}catch(e){}
+let el=(t,x,c)=>{let e=document.createElement(t);e.textContent=x;e.className=c||'';return e}
+for(let i=0;i<4;i++){let b=el('button');b.onclick=()=>{s.b[i]=(s.b[i]+1)%7;u()};B.append(b)}
+for(let i=0;i<16;i++)S.append(el('i'))
+for(let p in PT){let b=el('button',p);b.onclick=()=>{s.p=p;u()};P.append(b)}
+let u=()=>{try{localStorage.blm=JSON.stringify(s)}catch(e){}E=[];kn.textContent=N[s.k]+' major';tn.textContent=s.t+' BPM'
+s.b.map((d,i)=>{let q=QL[d],r=(s.k+DG[d])%12+33;r+=r<40?12:0;[...PT[s.p]].map((c,j)=>{if(c!='.')E[i*16+j]=r+{0:0,3:q?3:4,5:q>1?6:7,7:q>1?9:10,8:12}[c]})
+let b=B.children[i];b.textContent=N[(s.k+DG[d])%12]+['','m','dim'][q];b.append(el('small','bar '+(i+1)+' · '+RN[d]))})
+;[...P.children].map(b=>b.className=b.textContent==s.p?'on':'');dr(-1)}
+let dr=n=>[...S.children].map((e,i)=>{e.className=i==n?'n':[0,1,2,3].some(j=>E[i*4+j])?'x':'';e.textContent=i%4?'':i/4+1})
+let hit=(m,w,d)=>{let o=A.createOscillator(),f=A.createBiquadFilter(),g=A.createGain();o.type='sawtooth';o.frequency.value=440*2**((m-69)/12);f.type='lowpass';f.frequency.setValueAtTime(900,w);f.frequency.exponentialRampToValueAtTime(150,w+d);f.Q.value=6
+g.gain.setValueAtTime(0,w);g.gain.linearRampToValueAtTime(.4,w+.01);g.gain.exponentialRampToValueAtTime(.001,w+d);o.connect(f).connect(g).connect(A.destination);o.start(w);o.stop(w+d+.05)}
+let tick=(w,b)=>{let o=A.createOscillator(),g=A.createGain();o.frequency.setValueAtTime(b?150:2e3,w);o.frequency.exponentialRampToValueAtTime(40,w+.08);g.gain.setValueAtTime(b?.5:.04,w);g.gain.exponentialRampToValueAtTime(.001,w+.1);o.connect(g).connect(A.destination);o.start(w);o.stop(w+.12)}
+let nx,loop=()=>{let d=15/s.t;while(nx<A.currentTime+.1){let i=stp%64;if(E[i])hit(E[i],nx,d*1.8);if(i%4==0){tick(nx,i%8==0);dr(i>>2)}stp=i+1;nx+=d}}
+go.onclick=()=>{A=A||new AudioContext;A.resume();if(T){clearInterval(T);T=0;go.textContent='▶ Play loop';return dr(-1)}stp=0;nx=A.currentTime+.05;T=setInterval(loop,25);go.textContent='■ Stop'}
+kd.onclick=()=>{s.k=(s.k+11)%12;u()};ku.onclick=()=>{s.k=(s.k+1)%12;u()};td.onclick=()=>{s.t=Math.max(50,s.t-4);u()};tu.onclick=()=>{s.t=Math.min(180,s.t+4);u()}
+u()</script>

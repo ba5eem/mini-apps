@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Duck Pond Shooter</title><meta name=icon content=🐥><meta name=theme-color content=#a22><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#a22;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{display:block}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,M=Math,on=0,b=0,s,sh,D=[],ms=[],w8=0,A,m='',mt=0
+try{b=+localStorage.dp||0}catch(e){}
+let B=(f,d,v=.2)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type='square';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f/4,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let Z=f=>{try{self.mini&&mini('buzz',f).catch(()=>0)}catch(e){}}
+let Y=i=>H*.3+i*H*.17,SZ=[26,34,44],PT=[30,20,10]
+let N=()=>{W=innerWidth;H=innerHeight;s=0;sh=12;D=[];ms=[];on=1;m='';for(let i=0;i<3;i++)for(let j=0;j<4;j++)D.push({r:i,x:j*(W+120)/4,u:1,f:0,g:0})}
+let T=(q,X,Y,z,f='#fff')=>{x.fillStyle=f;x.font='700 '+z+'px system-ui';x.textAlign='center';x.fillText(q,X,Y)}
+let dk=(d,X,y)=>{let z=SZ[d.r],h=z*d.f;x.save();x.translate(X,y);x.scale(d.r%2?-1:1,1-d.f);x.fillStyle=d.g?'#fc2':'#eee';x.beginPath();x.ellipse(0,-z*.45,z*.7,z*.4,0,0,7);x.arc(z*.45,-z,z*.3,0,7);x.fill();x.fillStyle='#f90';x.fillRect(z*.7,-z*1.05,z*.3,z*.14);x.fillStyle='#222';x.fillRect(z*.5,-z*1.1,z*.1,z*.1);x.fillStyle='#7a4';x.fillRect(-3,0,6,z*.6);x.restore()}
+onpointerdown=e=>{let X=e.clientX,Yp=e.clientY;if(!on){if(performance.now()>w8)N();return}if(Yp<120||sh<1)return;sh--;let h=0
+for(let d of D){if(!d.u)continue;let z=SZ[d.r],y=Y(d.r);if(M.abs(X-d.x)<z*.85&&Yp<y&&Yp>y-z*1.35){d.u=0;h=1;let p=PT[d.r]*(d.g?3:1);s+=p;if(d.g)sh+=3;m='+'+p+(d.g?'  +3 shots':'');mt=1;Z(d.g?'success':'light');B(d.g?1200:700,.15);break}}
+if(!h){B(160,.2,.12);ms.push([X,Yp,0])}if(sh<1)setTimeout(()=>{on=0;w8=performance.now()+700;if(s>b){b=s;try{localStorage.dp=b}catch(e){}}},600)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#a22';x.fillRect(0,0,W,H);x.fillStyle='#c33';for(let i=0;i<W;i+=60)x.fillRect(i,0,30,H*.2);x.fillStyle='#fc3';x.fillRect(0,H*.2,W,8)
+let sp=1+(s||0)/400
+for(let i=0;i<3;i++){let y=Y(i);for(let d of D)if(d.r==i){d.x+=(i%2?-1:1)*(50+i*-10+30)*sp*e*(3-i)/2;let R=W+120;if(d.x>W+60){d.x-=R;d.u=1;d.g=M.random()<.12}if(d.x<-60){d.x+=R;d.u=1;d.g=M.random()<.12}d.f=d.u?M.max(0,d.f-e*4):M.min(1,d.f+e*6);if(d.f<1)dk(d,d.x,y)}
+x.fillStyle=['#3ad','#29c','#18b'][i];x.beginPath();x.moveTo(0,H);x.lineTo(0,y);for(let j=0;j<=W;j+=10)x.lineTo(j,y+M.sin(j/20+n/300*(i%2?-1:1))*5);x.lineTo(W,H);x.fill()}
+ms=ms.filter(q=>{q[2]+=e;x.strokeStyle='#fff';x.globalAlpha=1-q[2]*2;x.beginPath();x.arc(q[0],q[1],6+q[2]*30,0,7);x.stroke();x.globalAlpha=1;return q[2]<.5})
+x.fillStyle='#521';x.fillRect(0,H-70,W,70)
+if(on){T(s,W/2,90,40);for(let i=0;i<sh;i++){x.fillStyle='#fc3';x.fillRect(W/2-sh*9+i*18+4,H-52,10,24)}mt-=e;if(mt>0)T(m,W/2,H*.24,22)}
+else{x.fillStyle='#0008';x.fillRect(20,H*.3,W-40,250);T('DUCK POND SHOOTER',W/2,H*.3+50,26);T('Tap the ducks before they swim away.',W/2,H*.3+90,15);T('Back row 30, middle 20, front 10.',W/2,H*.3+114,15);T('Gold ducks score triple and give 3 shots.',W/2,H*.3+138,15);T(s!=null?'Score '+s+'   Best '+b:b?'Best '+b:'12 shots. Make them count.',W/2,H*.3+180,19);T('Tap to start',W/2,H*.3+222,22)}
+requestAnimationFrame(F)}
+N();on=0;s=null;F(0)</script>

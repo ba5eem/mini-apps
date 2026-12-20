@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Comic Sound Words</title><meta name=icon content=🫨><meta name=theme-color content=#ffd23f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#ffd23f;font:800 18px system-ui;touch-action:manipulation;-webkit-user-select:none;user-select:none;overflow:hidden}canvas{flex:1;width:100%;min-height:0}.r{display:flex;gap:8px;padding:8px 14px max(14px,env(safe-area-inset-bottom))}button,input{font:inherit;border:3px solid #111;border-radius:14px;min-height:54px;background:#fff;color:#111}button{flex:1}input{flex:2;min-width:0;padding:0 12px;text-transform:uppercase}#n{background:#e8282b;color:#fff}</style><canvas id=c></canvas><div class=r><input id=i maxlength=10 placeholder="Your word" aria-label="Your word"></div><div class=r><button id=s>Style</button><button id=n>Next!</button></div><script>
+let W='POW!,BAM!,KRAK!,ZAP!,WHAM!,BOOM!,THWIP!,SPLAT!,KA-CHOW!,FWOOSH!,CLANG!,ZOINK!,BLAM!,SNAP!,VRRRM!,SPLOOSH!,THUD!,ZING!,BONK!,KABOOM!'.split(','),
+C=[['#e8282b','#ffd23f','#111'],['#1d6fe0','#fff','#111'],['#ff8a00','#7a1fd1','#fff'],['#2bbf4a','#111','#ffd23f'],['#ff4fa3','#ffe600','#111'],['#111','#ff3b30','#fff']],
+w=W[0],k=0,a=0,x=c.getContext('2d'),r=0;
+function d(){let p=devicePixelRatio,X=c.clientWidth,Y=c.clientHeight;c.width=X*p;c.height=Y*p;x.setTransform(p,0,0,p,0,0);let q=C[k],cx=X/2,cy=120+(Y-120)/2,R=Math.min(X*.9,Y-120)*.48,s=Math.min(1,a/6)*.3+.7+Math.sin(a*.9)*.03*Math.max(0,1-a/12);
+x.fillStyle=q[1];x.fillRect(0,0,X,Y);x.fillStyle='rgba(0,0,0,.12)';for(let i=12;i<X;i+=16)for(let j=12;j<Y;j+=16)x.fillRect(i,j,3,3);
+x.save();x.translate(cx,cy);x.scale(s,s);x.beginPath();for(let i=0;i<32;i++){let t=i/32*6.283,m=i%2?R*.62:R*(.9+((i*37+r)%7)/40);x.lineTo(Math.cos(t)*m,Math.sin(t)*m*.82)}x.closePath();x.fillStyle=q[0];x.fill();x.lineWidth=6;x.strokeStyle='#111';x.stroke();
+x.rotate(-.12);let f=R*.9/Math.max(3,w.length)*1.9;x.font='900 '+Math.min(f,R*.55)+'px Impact,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+x.fillStyle='#111';x.fillText(w,7,7);x.lineWidth=12;x.strokeStyle='#111';x.strokeText(w,0,0);x.fillStyle=q[2]=='#111'?'#fff':q[2];x.fillText(w,0,0);x.restore();if(a<14){a++;requestAnimationFrame(d)}}
+let go=()=>{a=0;r=Math.random()*99|0;d();try{localStorage.cs=k}catch(e){}};
+n.onclick=()=>{i.value='';let v;do v=W[Math.random()*W.length|0];while(v==w);w=v;go()};
+s.onclick=()=>{k=(k+1)%C.length;go()};
+i.oninput=()=>{w=i.value.trim().toUpperCase()||W[0];go()};
+onresize=d;try{k=+localStorage.cs%C.length||0}catch(e){}go()</script>
