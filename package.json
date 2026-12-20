@@ -1,6 +1,8 @@
 {
   "private": true,
+  "readerName": "Mini Reader",
   "readerLink": "",
+  "getLink": "https://ba5eem.github.io/mini-apps/get/",
   "scripts": {
     "build": "node tools/build-site.js",
     "qr": "node tools/make-qr.js",

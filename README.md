@@ -1,8 +1,8 @@
 <div align="center">
 
-# Mini apps
+# Nano Apps
 
-**Whole games and utilities, packed inside a single QR code.**
+**Whole games and utilities, 1 to 3 KB each, packed inside a single QR code.**
 
 Scan one, and it's on your phone. No app store, no server and no internet.
 
@@ -120,12 +120,12 @@ Every picture opens the library, where you can scan the app's code.
 
 A QR code can hold 2,953 characters. That's enough for a complete web page, if you squeeze it:
 
-1. Each mini app is one HTML file, with its styles and code inside it.
+1. Each nano app is one HTML file, with its styles and code inside it.
 2. The file is compressed and written out as text, starting with `miniapp:`.
 3. That text *is* the QR code. It isn't a link to something online.
 4. Mini Reader, an iPhone app, unpacks the code, runs it and keeps it for next time.
 
-Mini Reader also blocks mini apps from reaching the internet, and gives each one its own separate storage.
+Mini Reader also blocks nano apps from reaching the internet, and gives each one its own separate storage.
 
 > [!NOTE]
 > Mini Reader isn't available to download yet, and its code isn't in this repository.
@@ -166,12 +166,14 @@ npm install
 npm run qr -- apps/orbit.html orbit.png
 ```
 
+To print one, save it as `orbit.svg` instead. That adds a small "Get Mini Reader" code beside it, for people who don't have the app yet.
+
 To put it in the library, add it to [`apps/catalog.json`](apps/catalog.json), save a tall phone screenshot as `apps/previews/<name>.jpg`, and run `npm run build`.
 
 ## What's where
 
 | | |
 |---|---|
-| [`apps/`](apps) | The mini apps, their pictures, and the library list |
+| [`apps/`](apps) | The nano apps, their pictures, and the library list |
 | [`tools/`](tools) | Packs an app into a code, and builds the website |
 | [`site/`](site) | The finished website. `npm run deploy` puts the committed version online |

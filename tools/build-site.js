@@ -8,7 +8,8 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 
 const EMAIL = 'hello@cyclebyte.dev', REPO = 'https://github.com/ba5eem/mini-apps';
 // Where people download Mini Reader. Until there is a link, pages say it's on the way.
-const reader = process.env.READER_LINK || require('../package.json').readerLink;
+const { readerName, readerLink, getLink } = require('../package.json');
+const reader = process.env.READER_LINK || readerLink;
 
 // The businesses on the home page, each with the sample app it shows.
 const SAMPLES = [
@@ -75,7 +76,8 @@ ${body}<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByt
     if (v === undefined) throw new Error(`${name}.html asks for {{${key}}}, which doesn't exist`);
     return v;
   });
-  write(`${dir}index.html`, html);
+  // The pages are written with the name Mini Reader. To rename it everywhere, change readerName in package.json.
+  write(`${dir}index.html`, html.replaceAll('Mini Reader', esc(readerName)));
 }
 
 (async () => {
@@ -85,6 +87,10 @@ ${body}<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByt
   const count = kind => apps.filter(a => a.kind === kind).length;
   const samples = SAMPLES.map(([id, place, say]) => ({ ...apps.find(a => a.id === id), place, say }));
   const first = samples[0];
+  // The small code for people who don't have the reader yet. It goes to a page here, so printed codes
+  // keep working when the app's name or App Store link changes.
+  const getCode = QR.create(getLink, { errorCorrectionLevel: 'M' }).modules.size + 4;
+  const get = `<div class="get"><p>First time?</p><div class="qr" style="--n:${getCode}" role="img" aria-label="QR code for getting Mini Reader">${await QR.toString(getLink, { type: 'svg', errorCorrectionLevel: 'M', margin: 2 })}</div><p>Get Mini Reader</p></div>`;
 
   const values = {
     ALL: apps.length, GAMES: count('game'), UTILITIES: count('utility'), SAMPLES: count('sample'), HARDWARE: apps.filter(a => a.uses).length,
@@ -94,13 +100,16 @@ ${body}<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByt
     READER_BUTTON: reader ? `<p class="row" style="margin-top:22px"><a class="btn full" href="${esc(reader)}">Get Mini Reader for iPhone</a></p>` : '',
     PICK: samples.map((s, i) => `<button aria-pressed="${!i}" data-color="${s.color}" data-ink="${s.ink}" data-say="${esc(s.say)}">${s.place}</button>`).join(''),
     SAY: esc(first.say), HERO_COLOR: first.color, HERO_INK: first.ink,
-    DEMOS: samples.map((s, i) => `<div class="demo"${i ? ' hidden' : ''}><img class="shot" src="./previews/${s.id}.jpg" width="360" height="779" alt="${s.title}, a sample app, on a phone">${s.qr}</div>`).join('\n'),
+    DEMOS: samples.map((s, i) => `<div class="demo"${i ? ' hidden' : ''}><img class="shot" src="./previews/${s.id}.jpg" width="360" height="779" alt="${s.title}, a sample app, on a phone"><div class="codes">${s.qr}${get}</div></div>`).join('\n'),
+    GET: get,
+    GET_STEPS: reader ? 'Once it’s on your iPhone, open it, tap Scan and point it at the big code.' : 'It’s coming to the App Store soon, and this page will have the link.',
     TILES: apps.map(tile).join('\n'),
   };
   page('home', '', values);
   page('library', 'library/', values);
   page('about', 'about/', values);
   page('privacy', 'privacy/', values);
+  page('get', 'get/', values);
   copy('tools/site/style.css', 'style.css');
   copy('tools/site/site.js', 'site.js');
   copy('tools/site/icon.svg', 'icon.svg');
