@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Interval Quiz</title><meta name=icon content=🎺><meta name=theme-color content=#4a2d6b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#4a2d6b;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#4a2d6b}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let LT='CDEFGAB',NAT=[0,2,4,5,7,9,11],IV=[['minor 2nd',1,1],['major 2nd',2,1],['minor 3rd',3,2],['major 3rd',4,2],['perfect 4th',5,3],['tritone',6,3],['perfect 5th',7,4],['minor 6th',8,5],['major 6th',9,5],['minor 7th',10,6],['major 7th',11,6],['octave',12,7]],AC={'-1':'♭',0:'',1:'♯'},X
+let DATA=IV.flatMap(([n,s,k])=>[...LT].map((c,i)=>{let j=(i+k)%7,a=s-((NAT[j]-NAT[i]+12)%12||(s>6?12:0));return a*a<2?c+' up to '+LT[j]+AC[a]+'~'+i+'~'+s+':'+n:''})).filter(x=>x).join(',')
+let TITLE='',N=10,ASK=q=>{let[w,i,s]=q.split('~');X=[NAT[i]+60,NAT[i]+60+ +s];m.onclick=hear;hear();return w+' is a…  🔊'}
+let Z,hear=()=>{Z=Z||new AudioContext;Z.resume();X.forEach((n,i)=>{let t=Z.currentTime+i*.6,o=Z.createOscillator(),g=Z.createGain();o.type='triangle';o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g).connect(Z.destination);o.start(t);o.stop(t+1.2)})}
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

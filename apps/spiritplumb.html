@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Plumb Line</title><meta name=icon content=🔻><meta name=theme-color content=#2b2340><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:#2b2340;color:#fff;font:600 17px/1.3 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0}#h{position:fixed;top:40px;left:0;right:0;pointer-events:none}#h b{font-size:44px;font-variant-numeric:tabular-nums}#h p{margin:2px 0}.y{background:#13624a}button{position:fixed;left:20px;right:20px;bottom:max(20px,env(safe-area-inset-bottom));height:56px;font:inherit;border:0;border-radius:14px;background:#fff;color:#2b2340}</style><canvas id=c></canvas><div id=h><b id=m>–</b><p id=l>Hold the iPhone upright</p><p id=t>Press its long edge against a post or wall.</p></div><button id=n>Start</button><script>
+let x=c.getContext('2d'),P=devicePixelRatio,g=[0,-9.8,0],R=180/Math.PI,was
+let bz=v=>{if(self.mini)mini('buzz',v).catch(()=>{})}
+let f=a=>(a<0?'−':'')+Math.abs(a).toFixed(1)+'°'
+let draw=()=>{let W=innerWidth,H=innerHeight,[X,Y,Z]=g,G=Math.hypot(X,Y,Z)||1,s=Math.atan2(X,-Y),e=Math.asin(Z/G)*R
+c.width=W*P;c.height=H*P;x.setTransform(P,0,0,P,0,0)
+let px=W/2,py=150,len=H-330,bx=px+Math.sin(s)*len,by=py+Math.cos(s)*len
+x.strokeStyle='#fff3';x.setLineDash([4,6]);x.beginPath();x.moveTo(px,py);x.lineTo(px,py+len);x.stroke();x.setLineDash([])
+x.strokeStyle='#ffd166';x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(bx,by);x.stroke()
+x.fillStyle='#ffd166';x.beginPath();x.moveTo(bx-14,by);x.lineTo(bx+14,by);x.lineTo(bx,by+34);x.fill();x.beginPath();x.arc(px,py,5,0,7);x.fill()
+let S=s*R,ok=Math.abs(S)<.3&&Math.abs(e)<.5;document.body.className=ok&&n.hidden?'y':''
+m.textContent=Math.abs(S)>45?'Turn it upright':f(S);l.textContent='Sideways '+(Math.abs(S)<.3?'plumb ✓':S>0?'leans right':'leans left')
+t.textContent='Front/back '+f(e)+(Math.abs(e)<.5?' ✓':e<0?' top leans away':' top leans toward you');if(ok&&!was)bz('success');was=ok}
+addEventListener('devicemotion',e=>{let a=e.accelerationIncludingGravity;if(!a||a.x==null)return;g=[a.x,a.y,a.z].map((v,i)=>g[i]*.8+v*.2);draw()})
+n.onclick=async()=>{let D=self.DeviceMotionEvent,ok=1;try{if(D&&D.requestPermission)ok=await D.requestPermission()=='granted'}catch(e){ok=0}
+if(ok&&D){n.hidden=1;draw()}else t.textContent='It needs the motion sensors. Close, reopen and tap Allow.'}
+onresize=draw;draw()</script>

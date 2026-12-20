@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Masyu</title><meta name=icon content=📿><meta name=theme-color content=#3a2a1a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 14px max(20px,env(safe-area-inset-bottom));background:#3a2a1a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0 0 4px;font-size:30px}p{margin:0 0 12px;min-height:44px;font-size:15px;color:#ecdcc8}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:15px 0}.m{background:#f0b860;color:#3a2a1a}.r{display:flex;gap:8px;max-width:380px;margin:0 auto 8px}.r>*{flex:1}canvas{display:block;margin:0 auto 14px;background:#f8f1e4;border-radius:14px;touch-action:none}</style><h1 id=h>Masyu</h1><p id=t></p><canvas id=c></canvas><div class=r><button id=u>Undo</button><button id=z>Clear</button><button id=n class=m>New</button></div><script>
+let N=5,D=6,rnd=n=>Math.random()*n|0,x=c.getContext('2d'),W=Math.min(innerWidth-28,380),S=W/D,O=S/2,e,q,cl,w,hist=[],P=0
+try{P=+localStorage.maW||0}catch(_){}
+c.width=c.height=W*2;c.style.width=c.style.height=W+'px';x.scale(2,2)
+let loop=e=>{let g=Array(D*D).fill(0),n=0,s=-1;e.map((v,i)=>{if(v==1){let p=i>>1;g[p]++;g[i&1?p+D:p+1]++;n++;s=p}});if(!n||g.some(d=>d&&d!=2))return 0;let m={},st=[s],k=0;while(st.length){let p=st.pop();if(m[p])continue;m[p]=1;for(let[j,o]of[[2*p,p+1],[2*p+1,p+D],[2*p-2,p-1],[2*p-2*D+1,p-D]])if(e[j]==1){k++;st.push(o)}}return k/2==n}
+let deal=()=>{let I=Array(N*N).fill(0),f=(r,k)=>r>=0&&r<N&&k>=0&&k<N&&I[r*N+k],b=()=>{let a=Array(2*D*D).fill(0);for(let p=0;p<D*D;p++){let r=p/D|0,k=p%D;if(k<N&&f(r-1,k)!=f(r,k))a[2*p]=1;if(r<N&&f(r,k-1)!=f(r,k))a[2*p+1]=1}return a}
+I[rnd(N*N)]=1;for(let t=0;t<400&&I.filter(v=>v).length<N*N*.55;t++){let i=rnd(N*N);if(I[i])continue;let r=i/N|0,k=i%N;if(!(f(r-1,k)||f(r+1,k)||f(r,k-1)||f(r,k+1)))continue;I[i]=1;if(!loop(b()))I[i]=0}
+q=b();cl=[...Array(D*D).keys()].map(p=>ty(q,p));if(cl.filter(v=>v).length<6)return deal();e=Array(2*D*D).fill(0);hist=[];w=0;draw()}
+let dd=(e,p)=>[e[2*p],e[2*p+1],p%D&&e[2*p-2],p>=D&&e[2*p-2*D+1]].map(v=>v==1),of=[1,D,-1,-D],st=(e,p)=>{let o=dd(e,p);return o.filter(v=>v).length==2?o[0]&&o[2]||o[1]&&o[3]?1:2:0},ty=(e,p)=>{let s=st(e,p),o=dd(e,p),n=of.filter((_,d)=>o[d]).map(f=>st(e,p+f));return s==2&&n.every(v=>v==1)?1:s==1&&n.includes(2)?2:0}
+let pos=p=>[O+p%D*S,O+(p/D|0)*S]
+let draw=()=>{x.clearRect(0,0,W,W);x.lineCap='round';x.strokeStyle='#d9c9ae';x.lineWidth=1;for(let i=0;i<=D;i++){x.beginPath();x.moveTo(0,i*S);x.lineTo(W,i*S);x.moveTo(i*S,0);x.lineTo(i*S,W);x.stroke()};for(let i=0;i<e.length;i++)if(e[i]){let p=i>>1,[a,b]=pos(p),[A,B]=pos(i&1?p+D:p+1);x.strokeStyle=w?'#1a9a62':'#1d4fbf';x.lineWidth=6;x.beginPath();x.moveTo(a,b);x.lineTo(A,B);x.stroke()}
+cl.map((v,p)=>{if(!v)return;let[a,b]=pos(p);x.beginPath();x.arc(a,b,S*.3,0,7);x.fillStyle=v==1?'#222':'#fff';x.fill();x.lineWidth=3;x.strokeStyle=ty(e,p)==v?'#1a9a62':st(e,p)?'#d22':'#222';x.stroke()})
+let ok=loop(e)&&cl.every((v,p)=>!v||ty(e,p)==v)
+if(ok&&!w){w=1;P++;try{localStorage.maW=P}catch(_){}draw()}
+h.textContent=w?'Loop closed!':'Masyu';t.textContent=w?'Puzzles solved: '+P:'Drag to draw one loop through every pearl. Turn on ● and go straight either side. Pass straight through ○ and turn next to it.'}
+let near=(X,Y)=>{let k=Math.round((X-O)/S),r=Math.round((Y-O)/S);return k>=0&&k<D&&r>=0&&r<D&&Math.hypot(X-O-k*S,Y-O-r*S)<S*.45?r*D+k:-1}
+let set=(i,v)=>{hist.push([i,e[i]]);e[i]=v;draw()}
+let L,xy=ev=>{let b=c.getBoundingClientRect();return[ev.clientX-b.left,ev.clientY-b.top]}
+c.onpointerdown=ev=>{if(w)return;c.setPointerCapture(ev.pointerId);L=near(...xy(ev))}
+c.onpointermove=ev=>{if(L==null||w)return;let p=near(...xy(ev));if(p<0||p==L||L<0){if(L<0)L=p;return}let a=Math.min(p,L),d=Math.abs(p-L);if(d==1&&(a%D)<N||d==D){let i=2*a+(d==D);set(i,e[i]==1?0:1)}L=p}
+c.onpointerup=_=>L=null
+u.onclick=()=>{if(w||!hist.length)return;let[i,v]=hist.pop();e[i]=v;draw()}
+z.onclick=()=>{e=e.map(_=>0);hist=[];w=0;draw()}
+n.onclick=deal
+deal()</script>

@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tea Steep Timer</title><meta name=icon content=🍵><meta name=theme-color content=#3d6b35><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#3d6b35;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:22px;height:40px}#t{font-size:76px;font-variant-numeric:tabular-nums;height:96px;margin:6px 0 0}#n{min-height:46px;opacity:.9;font-size:15px}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:8px 4px;min-width:0}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.on{background:#fff;color:#2a4d24}h3{margin:12px 0 0;font-size:13px;opacity:.75;text-align:left;text-transform:uppercase}#b{background:#fff;color:#2a4d24;font-size:22px;width:100%;height:64px;margin-top:14px}#q{height:8px;border-radius:4px;background:#0003;margin:0 0 6px}#q i{display:block;height:8px;border-radius:4px;background:#fff;width:0}</style><h1>Tea Steep Timer</h1><div id=t>0:00</div><div id=q><i id=br></i></div><div id=n></div><div id=O></div><button id=b>Start</button><script>
+// ===== CONTENT =====
+let ID='tea',G=[['Tea','Green|2|80','White|3|85','Oolong|3|90','Black|4|100','Pu-erh|3|95','Herbal|6|100','Rooibos|5|100','Jasmine|2.5|80'],['Strength','Light|-.5','Regular|0','Strong|1']]
+let w=s=>G[0][s[0]+1].split('|'),CALC=s=>Math.round((+w(s)[1]+ +G[1][s[1]+1].split('|')[1])*60)
+let NOTE=s=>{let t=w(s)[2];return'Water at '+t+' °C ('+Math.round(t*1.8+32)+' °F)'+(t<100?', just off the boil. Too hot water turns it bitter.':', freshly boiled.')}
+let DONE='Done! Take the leaves or bag out now.'
+// ===== ENGINE =====
+let S=[0,1,0],T0=0,L=0,K=0,iv;try{S=JSON.parse(localStorage[ID])}catch(e){}
+let f=s=>(s<0?'-':'')+(Math.abs(s)/60|0)+':'+('0'+(Math.abs(s)%60|0)).slice(-2),A
+let snd=k=>{try{A=A||new AudioContext;for(let j=0;j<k;j++){let o=A.createOscillator(),g=A.createGain(),z=A.currentTime+j*.3;o.frequency.value=880;g.gain.setValueAtTime(.3,z);g.gain.exponentialRampToValueAtTime(.001,z+.25);o.connect(g).connect(A.destination);o.start(z);o.stop(z+.25)}}catch(e){}if(k>1&&self.mini)mini('buzz','success').catch(()=>{})}
+let dr=()=>{let e=iv?(Date.now()-T0)/1e3:0,r=L-e;if(!iv)L=CALC(S)
+t.textContent=f(Math.ceil(iv?r:L));br.style.width=(iv?Math.min(1,e/L)*100:0)+'%'
+if(iv&&r<=0&&!K){K=1;snd(4);b.textContent='Done – reset';n.textContent=DONE}else if(!K)n.textContent=NOTE(S)
+O.innerHTML=G.map((g,i)=>'<h3>'+g[0]+'</h3><div class=g>'+g.slice(1).map((x,j)=>`<button class="${S[i]==j?'on':''}" onclick=p(${i},${j})>${x.split('|')[0]}</button>`).join('')+'</div>').join('')}
+p=(i,j)=>{if(iv)return;S[i]=j;try{localStorage[ID]=JSON.stringify(S)}catch(e){}dr()}
+b.onclick=()=>{K=0;if(iv){clearInterval(iv);iv=0;b.textContent='Start'}else{snd(1);T0=Date.now();iv=setInterval(dr,250);b.textContent='Stop'}dr()}
+dr()</script>

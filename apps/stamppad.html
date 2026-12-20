@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Stamp Pad</title><meta name=icon content=🌸><meta name=theme-color content=#fff6e8><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;background:#fff6e8;color:#3a2a1a;font:600 16px system-ui;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}p{position:fixed;top:72px;left:0;right:0;text-align:center;margin:0;opacity:.6;font-size:14px;pointer-events:none}#b{position:fixed;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px}button{flex:1;font:inherit;color:#3a2a1a;border:0;border-radius:14px;background:#3a2a1a14;height:52px}</style><canvas id=c></canvas><p>Tap to stamp · drag for a trail</p><div id=b><button id=sh></button><button id=sz></button><button id=s>Sound</button><button id=u>Undo</button><button id=z>Clear</button></div><script>
+let x=c.getContext('2d'),W,H,D,S=[],t=0,zi=1,snd=1,q=0,A,ls,R=Math.random,
+N=['Mix','Star','Heart','Flower','Dot','Leaf','Moon'],Z=[22,36,56]
+try{let o=JSON.parse(localStorage.stp);S=o.s;t=o.t;zi=o.z;snd=o.a}catch(e){}
+if(!S.length)for(let i=0;i<14;i++)S.push([.15+R()*.7,.25+R()*.5,1+i%6,R()*360,R()*6,20+R()*40])
+let sv=()=>{try{localStorage.stp=JSON.stringify({s:S,t,z:zi,a:snd})}catch(e){}},
+sp=(k,r)=>{x.beginPath();let P=Math.PI;if(k==1)for(let i=0;i<10;i++){let a=i*P/5,d=i%2?r*.45:r;x.lineTo(Math.cos(a)*d,Math.sin(a)*d)}
+else if(k==2){x.moveTo(0,r*.9);x.bezierCurveTo(-r*1.6,-r*.2,-r*.6,-r*1.3,0,-r*.45);x.bezierCurveTo(r*.6,-r*1.3,r*1.6,-r*.2,0,r*.9)}
+else if(k==3){for(let i=0;i<5;i++){let a=i*P*.4;x.moveTo(0,0);x.arc(Math.cos(a)*r*.55,Math.sin(a)*r*.55,r*.45,0,7)}}
+else if(k==4)x.arc(0,0,r*.8,0,7);else if(k==5){x.moveTo(-r,0);x.quadraticCurveTo(0,-r*.9,r,0);x.quadraticCurveTo(0,r*.9,-r,0)}
+else{x.arc(0,0,r*.85,.6,5.7);x.arc(r*.35,0,r*.65,5.2,1.1,1)}x.fill();if(k==3){x.fillStyle='#fff8';x.beginPath();x.arc(0,0,r*.25,0,7);x.fill()}},
+st=s=>{x.save();x.translate(s[0]*W,s[1]*H);x.rotate(s[4]);x.globalAlpha=.88;x.fillStyle=`hsl(${s[3]},75%,58%)`;sp(s[2],s[5]*D);x.restore()},
+dr=()=>{x.fillStyle='#fff6e8';x.fillRect(0,0,W,H);S.forEach(st)},
+rs=()=>{D=devicePixelRatio;W=c.width=innerWidth*D;H=c.height=innerHeight*D;dr()},
+ui=()=>{sh.textContent=N[t];sz.textContent=['Small','Medium','Big'][zi];s.textContent=snd?'Sound':'Quiet';z.textContent=q?'Sure?':'Clear'},
+pop=()=>{if(!snd)return;try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.frequency.setValueAtTime(300+R()*500,n);o.frequency.exponentialRampToValueAtTime(90,n+.12);g.gain.setValueAtTime(.25,n);g.gain.exponentialRampToValueAtTime(.001,n+.14);o.connect(g).connect(A.destination);o.start();o.stop(n+.15)}catch(e){}},
+put=e=>{let s=[e.clientX/innerWidth,e.clientY/innerHeight,t||1+R()*6|0,R()*360,R()*6.3,Z[zi]*(.8+R()*.4)];S.push(s);st(s);ls=[e.clientX,e.clientY];pop()}
+c.onpointerdown=e=>{if(e.clientY<120)return;q=0;ui();put(e);if(self.mini)mini('buzz','light').catch(()=>{})}
+c.onpointermove=e=>{if(ls&&Math.hypot(e.clientX-ls[0],e.clientY-ls[1])>Z[zi]*1.6)put(e)}
+c.onpointerup=c.onpointercancel=()=>{if(ls){ls=0;sv()}}
+sh.onclick=()=>{t=(t+1)%N.length;ui();sv()}
+sz.onclick=()=>{zi=(zi+1)%3;ui();sv()}
+s.onclick=()=>{snd^=1;ui();sv()}
+u.onclick=()=>{S.pop();dr();sv()}
+z.onclick=()=>{if(q){S=[];q=0;dr();sv()}else q=1;ui()}
+onresize=rs;rs();ui()</script>

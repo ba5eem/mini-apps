@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Reaction Choice</title><meta name=icon content=🚦><meta name=theme-color content=#1b1b24><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#1b1b24;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:18px;background:#fff2;min-height:120px;flex:1;font-size:40px}p{margin:0 0 8px;opacity:.85}#a{flex:1;display:grid;place-content:center;font-size:150px;line-height:1}#h{min-height:4em}#g{display:flex;gap:12px}#s{display:none;min-height:64px;font-size:20px;background:#fff;color:#1b1b24;margin-bottom:12px;flex:none}.G{color:#3d6}.R{color:#f45}</style><p id=t></p><div id=a></div><p id=h></p><button id=s onclick=start()>Start</button><div id=g><button onpointerdown=go(0) aria-label=Left>◀</button><button onpointerdown=go(1) aria-label=Right>▶</button></div><script>
+let N=20,save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let b=+save('b')||0,i,T,d,want,on,tot,err,tm,A
+let au=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.12);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.12)}catch(e){}}
+let best=()=>b?'Best '+b+' ms':'No best yet'
+let rule='<span class=G>Green</span>: tap the way it points.<br><span class=R>Red</span>: tap the opposite way.'
+let menu=m=>{on=0;a.textContent='▶';a.className='G';h.innerHTML=m+'<br>'+rule;s.style.display='block';t.textContent=best()}
+let next=()=>{on=0;a.textContent='';clearTimeout(tm);if(i==N){let sc=Math.round(tot/N)+err*100;if(!b||sc<b){b=sc;save('b',b)}return menu('Average '+Math.round(tot/N)+' ms + '+err+' mistakes × 100 = <b>'+sc+'</b>')}
+tm=setTimeout(()=>{d=Math.random()<.5;let r=Math.random()<.5;want=r?1-d:+d;a.textContent=d?'▶':'◀';a.className=r?'R':'G';T=performance.now();on=1},400+Math.random()*900)}
+let go=k=>{if(!on)returnon=0;let ms=performance.now()-T;i++
+if(k==want){tot+=ms;au(660);h.innerHTML=Math.round(ms)+' ms'}else{err++;tot+=ms;au(160);h.innerHTML='Wrong way!'}
+t.textContent=i+' of '+N+' · Mistakes '+err;setTimeout(next,350)}
+let start=()=>{i=tot=err=0;s.style.display='none';h.innerHTML=rule;t.textContent='0 of '+N;next()}
+menu('20 arrows. Score = average time + 100 ms per mistake. Lower is better.')</script>

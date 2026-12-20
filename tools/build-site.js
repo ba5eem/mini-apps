@@ -1,5 +1,5 @@
 // Builds the website in site/ from tools/site and apps/catalog.json. Run with: npm run build
-const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack } = require('./pack');
+const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, size, LIMIT } = require('./pack');
 const CATEGORIES = require('./categories');
 const root = path.join(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
@@ -44,7 +44,7 @@ async function loadApp({ file, kind, category, about, uses }) {
   copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
   return {
     id, kind, category, about, uses, link, color, title, ink: ink(color), icon: find(/name=icon content=([^ >]+)/, 'icon'),
-    chars: link.length, kb: (link.length / 1000).toFixed(1),
+    bytes: size(link), kb: (size(link) / 1000).toFixed(1),
     // The page draws every square a whole number of pixels wide (--n squares), so codes stay crisp enough to scan.
     qr: `<div class="qr" style="--n:${modules}" role="img" aria-label="QR code for ${title}">${svg}</div>`,
   };
@@ -85,9 +85,10 @@ exports.mosaic = mosaic; exports.loadApp = loadApp;
 
 // The library is one big code. It is `wide` squares across, with three 3 by 3 corners taken, so it needs this many rows.
 const rowsFor = (count, wide) => Math.ceil((count + 27) / wide);
-const WIDE = 20, NARROW = 12;
+const NARROW = 12;   // squares across on a phone. On a wide screen the code is as close to square as it can be.
 const uses = a => a.uses ? esc(a.uses.toLowerCase().replace(/gps|nfc|face id/g, m => m === 'face id' ? 'Face ID' : m.toUpperCase())) : '';
 function library(apps) {
+  const WIDE = Math.ceil(Math.sqrt(apps.length + 27));
   const order = rainbow(apps), rows = rowsFor(apps.length, WIDE), rowsM = rowsFor(apps.length, NARROW);
   const cat = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
   // --d is how far down the code a square sits (0 to 1), so the squares can light up from the top.
@@ -170,11 +171,13 @@ if (require.main === module) (async () => {
   const getCode = QR.create(getLink, { errorCorrectionLevel: 'M' }).modules.size + 4;
   const get = `<div class="get"><p>First time?</p><div class="qr" style="--n:${getCode}" role="img" aria-label="QR code for getting Mini Reader">${getSvg}</div><p>Get Mini Reader</p></div>`;
   const real = app('hotel');
+  // The home page says every nano app is under 2 KB.
+  if (apps.some(a => a.bytes >= 2000)) throw new Error('A nano app is 2 KB or more. Change "under 2 KB" in tools/site/home.html.');
 
   const values = {
     ALL: apps.length, GAMES: count('game'), UTILITIES: count('utility'), SAMPLES: count('sample'), HARDWARE: apps.filter(a => a.uses).length,
-    BIGGEST: Math.max(...apps.map(a => a.kb)).toFixed(1),
-    TOTAL_KB: Math.round(apps.reduce((n, a) => n + a.chars, 0) / 1000),
+    BIGGEST: Math.max(...apps.map(a => a.kb)).toFixed(1), LIMIT: LIMIT.toLocaleString('en-US'),
+    TOTAL_KB: Math.round(apps.reduce((n, a) => n + a.bytes, 0) / 1000),
     MAIL_IDEA: `mailto:${EMAIL}?subject=${encodeURIComponent('A nano app for my place')}&amp;body=${encodeURIComponent('My place:\n\nWhat people do while they wait:\n\nMy idea, if I have one:\n')}`,
     READER_STATUS: reader ? `<a href="${esc(reader)}">Get Mini Reader</a>.` : 'Mini Reader is coming to the App Store.',
     READER_BUTTON: reader ? `<p class="row" style="margin-top:22px"><a class="btn full" href="${esc(reader)}">Get Mini Reader for iPhone</a></p>` : '',

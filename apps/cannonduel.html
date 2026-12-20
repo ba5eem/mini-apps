@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cannon Duel</title><meta name=icon content=⚔️><meta name=theme-color content=#f2c98a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#f2c98a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W=390,H=844,M=Math,R=M.random,g=300,S=null,D=null,Q=[],P=[],hp,tu,wd,hh,ms='',wn=0,ls=0,Gy,l=0,ai=0,st=0
+try{[wn,ls]=JSON.parse(localStorage.cd)}catch(e){}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let hx=X=>Gy-hh*M.exp(-(((X-W/2)/(W*.15))**2))
+let cx=i=>i?W-40:40
+let rd=()=>{wd=(R()-.5)*80|0;hh=H*.12+R()*H*.14}
+let N=()=>{hp=[3,3];tu=0;st=1;rd();ms='Your turn: drag back and release'}
+let fire=(vx,vy)=>{let i=tu;S={x:cx(i),y:Gy-18,vx,vy,i}}
+let sim=(vx,vy)=>{let p={x:cx(1),y:Gy-18};for(let t=0;t<9;t+=.02){vx+=wd*.02;vy+=g*.02;p.x+=vx*.02;p.y+=vy*.02;if(p.y>hx(p.x)||p.x<0)return p.x}return-1e3}
+let cpu=()=>{let a=-(.6+R()*.5),bs=0,be=1e9;for(let v=150;v<700;v+=4){let d=M.abs(sim(-v*M.cos(a),v*M.sin(a))-cx(0));if(d<be){be=d;bs=v}}bs*=1+(R()-.5)*M.max(.03,.16-ai*.02);fire(-bs*M.cos(a),bs*M.sin(a))}
+onpointerdown=e=>{if(!st||hp.includes(0)){N();return}if(tu||S)return;D={a:e.clientX,b:e.clientY,x:e.clientX,y:e.clientY}}
+onpointermove=e=>{if(D){D.x=e.clientX;D.y=e.clientY}}
+let vel=()=>{let dx=(D.a-D.x)*3.2,dy=(D.b-D.y)*3.2,m=M.hypot(dx,dy),f=m>720?720/m:1;return[dx*f,dy*f]}
+onpointerup=()=>{if(D){let[a,b]=vel();D=null;M.hypot(a,b)>60&&fire(a,b)}}
+let boom=(X,Y)=>{for(let i=0;i<25;i++)P.push({x:X,y:Y,a:R()*7,v:R()*160,t:.7})
+let j=S.i?0:1;if(M.hypot(X-cx(j),Y-Gy+10)<38){hp[j]--;bz('heavy');ms=j?'Hit!':'You were hit!'}else ms=j?'Missed':'It missed'
+S=null;if(hp.includes(0)){let w=hp[1]==0;w?wn++:ls++;w||ai++;try{localStorage.cd=JSON.stringify([wn,ls])}catch(e){}ms=w?'You win! Tap for a rematch':'Defeated. Tap to try again';return}
+tu=1-tu;rd();if(tu)setTimeout(cpu,900);else ms+=' · Your turn'}
+hp=[3,3];rd()
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;Gy=H*.8
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#f2c98a';x.fillRect(0,0,W,H);x.textAlign='center'
+x.fillStyle='#6a8f3a';x.beginPath();x.moveTo(0,H);for(let X=0;X<=W;X+=4)x.lineTo(X,hx(X));x.lineTo(W,H);x.fill()
+{for(let i=0;i<2;i++){let X=cx(i),Y=Gy-14,a=i?-2.4:-.75;if(!i&&D){let[u,v]=vel();a=M.atan2(v,u)}
+x.strokeStyle='#333';x.lineWidth=9;x.beginPath();x.moveTo(X,Y);x.lineTo(X+24*M.cos(a),Y+24*M.sin(a));x.stroke();x.fillStyle=i?'#b33':'#36b';x.beginPath();x.arc(X,Y+4,15,M.PI,0);x.fill();x.fillRect(X-18,Y+4,36,10)
+x.fillStyle='#222';x.font='bold 16px system-ui';x.fillText('●'.repeat(hp[i]),X+(i?-20:20),Gy+40)}
+if(D){let[u,v]=vel(),p={x:cx(0),y:Gy-18};x.fillStyle='#0007';for(let t=0;t<30;t++){for(let j=0;j<3;j++){u+=wd*.02;v+=g*.02;p.x+=u*.02;p.y+=v*.02}x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()}}
+if(S){for(let j=0;j<3;j++){S.vx+=wd*e/3;S.vy+=g*e/3;S.x+=S.vx*e/3;S.y+=S.vy*e/3;if(S.y>hx(S.x)||S.x<-50||S.x>W+50||S.y>H){boom(S.x,M.min(S.y,H));break}}S&&(x.fillStyle='#111',x.beginPath(),x.arc(S.x,S.y,6,0,7),x.fill())}}
+P=P.filter(p=>{p.t-=e;p.x+=M.cos(p.a)*p.v*e;p.y+=M.sin(p.a)*p.v*e;x.fillStyle='#e60';x.fillRect(p.x,p.y,4,4);return p.t>0})
+x.fillStyle='#222';x.font='bold 22px system-ui';x.fillText(st?ms:'CANNON DUEL',W/2,st?165:H*.32-60,W-20);x.font='16px system-ui'
+if(st)x.fillText(`Wind ${wd<0?'← ':wd>0?'→ ':''}${M.abs(wd)}   ·   Wins ${wn}  Losses ${ls}`,W/2,195);else{x.fillText('Drag back from anywhere and let go to fire.',W/2,H*.32-20);x.fillText('Mind the wind. Three hits wins.',W/2,H*.32+5);x.font='bold 20px system-ui';x.fillText('Tap to start',W/2,H*.32+45)}
+requestAnimationFrame(F)}
+F(0)</script>

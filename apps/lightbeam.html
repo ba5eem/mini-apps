@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Light Beam Mirrors</title><meta name=icon content=🪩><meta name=theme-color content=#0d1426><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;background:#0d1426;color:#fff;font:16px system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:44px 0 6px;font-size:24px}#m{height:64px;font-size:15px;opacity:.85;text-align:center;padding:0 16px}.b{display:flex;gap:8px;padding:10px 12px calc(16px + env(safe-area-inset-bottom));width:100%;max-width:440px;margin-top:auto}button{flex:1;height:54px;border:0;border-radius:14px;font:600 19px system-ui;background:#24365e;color:#fff}</style><h1>Light Beam Mirrors</h1><div id=m></div><canvas id=c></canvas><div class=b><button id=n>New puzzle</button></div><script>
+let N=6,K,J,sr,E,mv,done,X=c.getContext('2d'),wins=0,W=Math.min(innerWidth-24,420),d=devicePixelRatio||1,u=W/(N+2);
+c.width=c.height=W*d;c.style.width=c.style.height=W+'px';X.scale(d,d);
+const R=n=>[...Array(n).keys()],
+tr=()=>{let r=sr,x=-1,a=0,b=1,p=[[r,x]];for(;;){r+=a;x+=b;p.push([r,x]);if(r<0||x<0||r>=N||x>=N)return p;let k=K[r*N+x];if(k==1)[a,b]=[-b,-a];if(k==2)[a,b]=[b,a]}},
+st=()=>{let p=tr(),e=p[p.length-1],h=J.filter(i=>p.some(([r,x])=>r*N+x==i)).length;return[p,h,e[0]==E[0]&&e[1]==E[1]]};
+try{wins=+localStorage.lbm||0}catch(e){}
+function gen(){for(;;){K=R(N*N).map(_=>Math.random()<.5?1+(Math.random()*2|0):0);sr=Math.random()*N|0;let p=tr(),q=[...new Set(p.slice(1,-1).map(([r,x])=>r*N+x))].filter(i=>!K[i]);if(p.length<13||q.length<3)continue;
+E=p[p.length-1];J=q.sort(()=>Math.random()-.5).slice(0,3);K=K.map(k=>k&&Math.random()<.6?3-k:k);if(!st()[2]||st()[1]<3)break}mv=0;done=0;draw()}
+function draw(){let[p,h,o]=st(),C=i=>(i+1.5)*u;X.clearRect(0,0,W,W);X.lineCap='round';
+for(let i=0;i<N*N;i++){let x=(i%N+1)*u,y=((i/N|0)+1)*u,k=K[i];X.fillStyle=k?'#1c2a4a':'#141e36';X.fillRect(x+1,y+1,u-2,u-2);
+if(J.includes(i)){let on=p.some(([r,z])=>r*N+z==i);X.fillStyle=on?'#ffe066':'#6b5a20';X.beginPath();X.moveTo(x+u/2,y+u*.25);X.lineTo(x+u*.75,y+u/2);X.lineTo(x+u/2,y+u*.75);X.lineTo(x+u*.25,y+u/2);X.fill()}
+if(k){X.strokeStyle='#b8c7e8';X.lineWidth=u*.1;X.beginPath();k==1?(X.moveTo(x+u*.18,y+u*.82),X.lineTo(x+u*.82,y+u*.18)):(X.moveTo(x+u*.18,y+u*.18),X.lineTo(x+u*.82,y+u*.82));X.stroke()}}
+X.fillStyle='#ff4d6d';X.beginPath();X.arc(u/2,C(sr),u*.28,0,7);X.fill();
+X.strokeStyle=done?'#7cf29b':'#5ee7ff';X.lineWidth=5;X.beginPath();X.arc(C(E[1]),C(E[0]),u*.3,0,7);X.stroke();
+X.strokeStyle=o&&h==3?'#7cf29b':'#ff4d6d';X.shadowColor=X.strokeStyle;X.shadowBlur=12;X.lineWidth=4;X.beginPath();
+p.forEach(([r,x],k)=>{X[k?'lineTo':'moveTo'](C(x),C(r))});X.stroke();X.shadowBlur=0;
+m.textContent=done?'Lit in '+mv+' taps! '+wins+' solved':'Tap mirrors to flip them. Light all 3 crystals ('+h+'/3) and send the beam into the ring.'}
+c.onpointerdown=e=>{if(done)return;let r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/u)-1,y=Math.floor((e.clientY-r.top)/u)-1,i=y*N+x;if(x<0||y<0||x>=N||y>=N||!K[i])return;K[i]=3-K[i];mv++;let s=st();if(s[2]&&s[1]==3){done=1;wins++;try{localStorage.lbm=wins}catch(e){}}draw()};
+n.onclick=gen;gen()</script>

@@ -1,6 +1,6 @@
 // Checks every app in the catalog without a browser: it packs into a QR code, has a face, and has a preview.
 // Run with: npm run check
-const fs = require('fs'), path = require('path'), { pack, LIMIT } = require('./pack');
+const fs = require('fs'), path = require('path'), { pack, unpack, size, LIMIT } = require('./pack');
 const CATEGORIES = require('./categories').map(c => c.id);
 const root = path.join(__dirname, '..'), apps = path.join(root, 'apps');
 const catalog = JSON.parse(fs.readFileSync(path.join(apps, 'catalog.json'), 'utf8'));
@@ -27,7 +27,11 @@ for (const entry of catalog) {
   const link = html.match(/(?:src|href)\s*=\s*["']?(?:https?:)?\/\//i) || html.match(/(?:fetch|XMLHttpRequest|WebSocket|import)\s*\(\s*["'`]https?:/);
   if (link) fail(file, `loads something from the internet: ${link[0]}`);
   if (html.includes('// key|text|choice>key')) storyCheck(file, html);
-  try { entry.size = pack(html).length; } catch (e) { fail(file, e.message); }
+  try {
+    const text = pack(html);
+    entry.size = size(text);
+    if (unpack(text) !== html.trim()) fail(file, "doesn't unpack to the same page");
+  } catch (e) { fail(file, e.message); }
 }
 // Story template apps: every choice leads somewhere, and every scene and ending can be reached.
 function storyCheck(file, html) {

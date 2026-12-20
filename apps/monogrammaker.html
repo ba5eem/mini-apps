@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Monogram Maker</title><meta name=icon content=🔱><meta name=theme-color content=#1d2733><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:56px 16px max(20px,env(safe-area-inset-bottom));background:#1d2733;color:#eee6d6;font:600 16px system-ui;touch-action:manipulation;text-align:center}h1{margin:0;font:600 22px Georgia,serif}p{margin:4px 0 10px;font-size:13px;opacity:.6}#v{width:min(86vw,330px);aspect-ratio:1;display:block;margin:0 auto 12px;border-radius:20px}input{width:100%;font:600 24px Georgia,serif;letter-spacing:.3em;text-align:center;text-transform:uppercase;color:inherit;background:#0004;border:2px solid #fff2;border-radius:14px;height:54px;margin-bottom:10px}.r{display:flex;gap:8px;margin-bottom:8px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:12px;background:#fff1;min-height:48px}small{font-size:12px;opacity:.55}</style><h1>Monogram Maker</h1><p>First, last, middle: classic order puts the last initial big in the center.</p><img id=v alt="Your monogram"><input id=t maxlength=3 placeholder="ABC" autocomplete=off><div class=r><button id=fb>Frame</button><button id=lb>Letters</button></div><div class=r><button id=cb>Color</button><button id=ob>Order</button></div><small>Touch and hold the badge to save or share it.</small><script>
+let c=document.createElement('canvas'),X=c.getContext('2d'),Z=600,s={t:'AMB',f:0,l:0,c:0,o:1},
+FR=['Circle','Diamond','Shield','Laurel','Square'],FT=['Georgia,serif','"Snell Roundhand","Brush Script MT",cursive','system-ui','"Didot","Bodoni 72",serif'],FN=['Serif','Script','Sans','Didone'],
+CO=[['#1f3b5c','#e9d8a6'],['#f7f1e3','#7a1f2b'],['#14321f','#d9c27a'],['#2b2b2b','#f2f2f2'],['#f3dfe3','#5a3d6e']]
+try{Object.assign(s,JSON.parse(localStorage.mg))}catch(e){}
+c.width=c.height=Z
+function fr(k){let C=Z/2;X.beginPath();if(k==0)X.arc(C,C,250,0,7);if(k==1){X.moveTo(C,30);X.lineTo(570,C);X.lineTo(C,570);X.lineTo(30,C);X.closePath()}if(k==2){X.moveTo(90,70);X.lineTo(510,70);X.quadraticCurveTo(515,400,C,560);X.quadraticCurveTo(85,400,90,70)}if(k==4)X.rect(60,60,480,480)}
+function d(){let[bg,fg]=CO[s.c],T=(s.t||'').toUpperCase().replace(/[^A-Z]/g,'')||'A';X.fillStyle=bg;X.fillRect(0,0,Z,Z);X.strokeStyle=X.fillStyle=fg;X.lineWidth=10;if(s.f==3){for(let side of[-1,1])for(let i=0;i<9;i++){let a=Math.PI*(.62+i*.09),x=300+side*Math.cos(a)*-230,y=300+Math.sin(a)*230;X.save();X.translate(x,y);X.rotate(side*(a-Math.PI/2)+(side<0?Math.PI:0));X.beginPath();X.ellipse(0,0,14,32,0,0,7);X.fill();X.restore()}X.lineWidth=4;X.beginPath();X.arc(300,300,200,0,7);X.stroke()}else{fr(s.f);X.stroke();X.lineWidth=3;X.save();X.translate(300,300);X.scale(.92,.92);X.translate(-300,-300);fr(s.f);X.stroke();X.restore()}
+let F=FT[s.l];X.textAlign='center';X.textBaseline='middle';if(T.length<3){X.font=(T.length<2?300:220)+'px '+F;X.fillText(T.length<2?T:T[0]+'·'+T[1],300,318)}else if(s.o){let[f,l,m]=T;X.font='290px '+F;X.fillText(l,300,320);X.font='150px '+F;X.fillText(f,150,320);X.fillText(m,450,320)}else{X.font='170px '+F;X.fillText(T,300,320)}
+try{v.src=c.toDataURL()}catch(e){}try{localStorage.mg=JSON.stringify(s)}catch(e){}
+fb.textContent='Frame: '+FR[s.f];lb.textContent='Letters: '+FN[s.l];ob.textContent=s.o?'Order: Classic':'Order: In a row'}
+t.value=s.t;t.oninput=()=>{s.t=t.value;d()}
+fb.onclick=()=>{s.f=(s.f+1)%5;d()}
+lb.onclick=()=>{s.l=(s.l+1)%4;d()}
+cb.onclick=()=>{s.c=(s.c+1)%5;d()}
+ob.onclick=()=>{s.o^=1;d()}
+t.onkeydown=e=>e.key=='Enter'&&t.blur()
+d()</script>

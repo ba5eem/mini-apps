@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rice Ratio</title><meta name=icon content=🍚><meta name=theme-color content=#6b4f2a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#6b4f2a;color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0 0 70px;font-size:22px;text-align:center}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:8px 4px;min-width:0}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.on{background:#fff;color:#6b4f2a}h3{margin:12px 0 0;font-size:13px;opacity:.75;text-transform:uppercase}.r{display:flex;gap:8px;align-items:center;text-align:center}.r b{flex:1;font-size:22px}.r button{width:64px;font-size:26px}#o{background:#0003;border-radius:16px;padding:14px;margin-top:12px}#o big{display:block;font-size:30px}#o p{margin:6px 0 0;font-weight:400}</style>
+<h1>Rice Ratio</h1><h3>Rice</h3><div class=g id=K></div><h3>Dry rice</h3><div class=r><button onclick=a(-1) aria-label=Less>−</button><b id=m></b><button onclick=a(1) aria-label=More>+</button></div><div id=o></div><script>
+// name|water per cup|simmer min|rest min|tip
+let R=[['White long-grain',1.5,18,10,'Rinse, boil water, add rice, cover and simmer low.'],['Jasmine',1.25,15,10,'Rinse until the water runs nearly clear.'],['Basmati',1.5,15,10,'Rinse and soak 20 min for long, separate grains.'],['Short-grain',1.1,15,10,'Rinse well. Sticky and soft: good for sushi or bowls.'],['Brown',2,45,10,'No need to rinse much. Keep the lid on.'],['Parboiled',2,20,5,'Holds its shape; no rinsing needed.'],['Black',1.75,35,10,'Rinse. Turns the water deep purple.'],['Wild',3,50,5,'Simmer until grains split, then drain any extra water.'],['Risotto',3,20,2,'Use hot stock, add a ladle at a time, stir often.']],s=0,c=2
+try{[s,c]=JSON.parse(localStorage.rice)}catch(e){}
+let q=x=>{let w=x|0,f=x-w,F={.25:'¼',.5:'½',.75:'¾'}[Math.round(f*4)/4]||'';return(w||!F?w:'')+F}
+a=k=>{c=Math.max(.5,Math.min(8,c+k/2));d()}
+p=i=>{s=i;d()}
+let d=()=>{try{localStorage.rice=JSON.stringify([s,c])}catch(e){}let[n,r,t,z,tip]=R[s],w=c*r
+K.innerHTML=R.map((x,i)=>`<button class="${i==s?'on':''}" onclick=p(${i})>${x[0]}</button>`).join('')
+m.textContent=q(c)+' cup'+(c>1?'s':'')+' · '+Math.round(c*185)+' g'
+o.innerHTML=`<big>${q(Math.round(w*4)/4)} cups water</big>${Math.round(w*240)} ml · ratio 1 : ${r}<p>Simmer ${t} min, then rest ${z} min off the heat with the lid on. Makes about ${q(Math.round(c*3*2)/2)} cups cooked.</p><p>${tip}</p>`}
+d()</script>

@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Moon Base Night Shift</title><meta name=icon content=👩‍🚀><meta name=theme-color content=#20232e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='mb',TITLE='Moon Base Night Shift',ITEM='',BG='#20232e'
+let DATA=`
+1|Night shift at Tycho Base. Everyone else is asleep when the radio crackles: three soft clicks, then silence. The signal comes from the old crater, where nobody has been in years.|Trace the signal>2|Wake Commander Osei>3
+2|The computer pins the source to a buried probe from the first landings. Its battery should have died decades ago. The clicks repeat every ninety seconds.|Suit up and drive out>4|Record and decode it>5
+3|Osei rubs her eyes. "Probes don't talk. Check the antenna and go back to bed." Then the clicks come again, louder, and she goes very quiet.|Drive out together>4+osei|Decode it first>5
+4|The rover crawls over gray dust under a black sky. At the crater rim the probe blinks a weak green light. Beside it, dust is sliding into a fresh crack.|Dig out the probe>6|Look into the crack>7
+5|The clicks are numbers: a seismic reading. Something under the base is shifting, and the old probe is the only sensor still bolted to the deep rock.|Sound the alarm>E1|Drive out to see>4
+6|Under the probe's lid is a note in faded ink: "If you hear this, the ice is moving. Wake everyone." It is signed by the first crew.|Radio the base>E1|Keep it to yourself>E2
+7|Far below, the crack glitters with ice, groaning as it shifts. The base water tanks sit right above it.|Call Osei on the radio>E3?osei|Call the base>E1|Climb down closer>E4
+E1|All Hands|Alarms ring and the crew moves the water tanks before the ground gives way. The old probe gets a new battery and a plaque.
+E2|Quiet Shift|You log it as a glitch. A week later the tanks crack and the base runs on rations. The clicks never stop.
+E3|Two Shifts|Osei is already there with ropes. Together you shore up the ice and save the tanks, and she puts you in charge of nights.
+E4|Down the Crack|The ice shifts and your tether snaps tight. You hang in the glittering dark until morning shift hauls you up, sheepish but alive.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

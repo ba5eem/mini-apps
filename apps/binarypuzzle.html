@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Binary Puzzle</title><meta name=icon content=🌓><meta name=theme-color content=#202a3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 14px max(20px,env(safe-area-inset-bottom));background:#202a3a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0 0 4px;font-size:30px}p{margin:0 0 12px;min-height:66px;font-size:15px;color:#d3dbe8}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:15px 0}.m{background:#ffb347;color:#202a3a}.r{display:flex;gap:8px;max-width:380px;margin:auto}.r>*{flex:1}#g{display:grid;gap:4px;max-width:380px;margin:0 auto 16px}#g button{aspect-ratio:1;padding:0;border-radius:8px;background:#3a4760;font-size:24px}#g .a{background:#3d8bfd}#g .b{background:#ff9f2e;color:#202a3a}#g .f{font-weight:900;text-decoration:underline}#g .x{box-shadow:inset 0 0 0 4px #f33}</style><h1 id=h>Binary Puzzle</h1><p id=t></p><div id=g></div><div class=r><button id=z>Size</button><button id=c>Clear</button><button id=n class=m>New</button></div><script>
+let N=6,rnd=n=>Math.random()*n|0,A,s,u,F,w,W=0
+try{W=+localStorage.bpW||0;N=+localStorage.bpN||6}catch(e){}
+let L=(a,i,d)=>[...Array(N)].map((_,k)=>a[d?k*N+i:i*N+k])
+let bad=a=>{let x=A.map(_=>0);for(let d of[0,1])for(let i=0;i<N;i++){let l=L(a,i,d),at=k=>d?k*N+i:i*N+k;for(let k=0;k<N-2;k++)if(l[k]>=0&&l[k]==l[k+1]&&l[k]==l[k+2])x[at(k)]=x[at(k+1)]=x[at(k+2)]=1;for(let v of[0,1])if(l.filter(q=>q==v).length>N/2)l.map((q,k)=>{if(q==v)x[at(k)]=1});if(!l.includes(-1))for(let j=0;j<i;j++)if(L(a,j,d)+''==l+'')l.map((_,k)=>x[at(k)]=1)}return x}
+let fill=i=>{if(i==N*N)return 1;for(let v of rnd(2)?[0,1]:[1,0]){s[i]=v;if(!bad(s).includes(1)&&fill(i+1))return 1}s[i]=-1;return 0}
+let deal=()=>{A=[...Array(N*N).keys()];s=A.map(_=>-1);fill(0);F=A.map(_=>rnd(100)<40);u=A.map(i=>F[i]?s[i]:-1);w=0;build()}
+let build=()=>{g.innerHTML='';g.style.gridTemplateColumns=`repeat(${N},1fr)`;for(let i of A){let b=document.createElement('button');b.onclick=()=>{if(w||F[i])return;u[i]=u[i]>0?-1:u[i]+1;draw()};g.append(b)}draw()}
+let draw=()=>{let x=bad(u);[...g.children].map((b,i)=>{b.className=(u[i]<0?'':u[i]?'b':'a')+(F[i]?' f':'')+(x[i]?' x':'');b.textContent=u[i]<0?'':u[i];b.ariaLabel=(u[i]<0?'Empty':u[i])+(F[i]?' given':'')})
+if(!u.includes(-1)&&!x.includes(1)&&!w){w=1;W++;try{localStorage.bpW=W}catch(e){}}
+h.textContent=w?'Solved!':'Binary Puzzle';z.textContent=N+'×'+N;t.textContent=w?'Puzzles solved: '+W:'Fill every square with 0 or 1. No three alike in a row, each row and column is half 0s and half 1s, and no two rows or columns match.'}
+z.onclick=()=>{N=N>6?6:8;try{localStorage.bpN=N}catch(e){}deal()}
+c.onclick=()=>{u=A.map(i=>F[i]?s[i]:-1);w=0;draw()}
+n.onclick=deal
+deal()</script>

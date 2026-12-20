@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rock Identifier</title><meta name=icon content=🪨><meta name=theme-color content=#5b4a3f><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#t{font:600 20px/1.3 system-ui;min-height:1em;margin:70px 0 14px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.o{display:block;width:100%;text-align:left;margin:0 0 8px}.r{display:flex;gap:8px;margin-top:16px}.r button{flex:1;background:#0003}.c{background:#fff;color:#222;border-radius:16px;padding:4px 18px;margin:0 0 10px}#p{opacity:.85}</style><h1 id=h></h1><p id=p></p><p id=t></p><div id=g></div><script>
+// ===== CONTENT =====
+// K: question and [answer,next]; R: result name and notes
+let ID='ri',TITLE='Rock Identifier',BG='#5b4a3f',INTRO='Pick up a rock, look closely in good light, and answer to name it.'
+let K={s:['What do you see on a fresh surface?',[['Interlocking crystals or sparkly grains','x'],['Sand, pebbles or bits cemented together','d'],['Stripes, bands or flat layers','m'],['Smooth, no grains you can see','f']]],
+x:['Describe the crystals.',[['Large, speckled: pale with dark flecks','g'],['Large, dark green to black','gb'],['Sugary, all one pale color','v']]],
+v:['Vinegar drop: does it fizz?',[['Yes, it fizzes','mb'],['No, and it scratches glass','qz']]],
+d:['How big are the grains?',[['Rounded pebbles in finer stuff','cg'],['Sand-sized, feels gritty','ss'],['Too small to see, breaks in flat sheets','sh'],['Fizzes with vinegar, or has shells','ls']]],
+m:['What do the layers look like?',[['Thin, dull sheets that split flat','sl'],['Wavy and glittery with mica flakes','sc'],['Light and dark bands of crystals','gn']]],
+f:['How does it look and feel?',[['Black and glassy, sharp edges','ob'],['Very light, full of holes, may float','pm'],['Dark gray, heavy, maybe small holes','bs'],['Fizzes with vinegar','ls'],['Waxy, breaks with curved edges','ch']]]}
+let R={g:['Granite','Igneous. Cooled slowly underground, so its crystals grew big.'],
+gb:['Gabbro','Igneous. Coarse, dark cousin of basalt.'],
+mb:['Marble','Metamorphic. Limestone baked until it recrystallized.'],
+qz:['Quartzite','Metamorphic. Sandstone fused hard enough to scratch glass.'],
+cg:['Conglomerate','Sedimentary. Cemented pebbles from an old river or beach.'],
+ss:['Sandstone','Sedimentary. Sand grains glued together.'],
+sh:['Shale','Sedimentary. Hardened mud. May hold fossils.'],
+ls:['Limestone','Sedimentary. Calcite from shells and coral.'],
+sl:['Slate','Metamorphic. Shale pressed into hard sheets.'],
+sc:['Schist','Metamorphic. Mica flakes in wavy layers.'],
+gn:['Gneiss','Metamorphic, said "nice". Minerals sorted into bands.'],
+ob:['Obsidian','Igneous. Volcanic glass. Edges can cut.'],
+pm:['Pumice','Igneous. Frothy lava full of gas bubbles.'],
+bs:['Basalt','Igneous. The commonest lava rock.'],
+ch:['Chert or flint','Sedimentary. Tiny quartz crystals; once used for tools.']}
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v!=null)localStorage[ID]=v;return localStorage[ID]}catch(e){}},F=new Set((sv()||'').split(',').filter(x=>x)),H=[]
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;if(c)e.className=c;return e}
+let go=k=>{g.textContent='';let n=K[k];if(H.at(-1)!=k)H.push(k)
+if(n){t.textContent=n[0];n[1].map(([a,b])=>{let e=el('button',a,'o');e.onclick=()=>go(b);g.append(e)})}
+else{let[a,b]=R[k];t.textContent='';let c=el('div','','c');c.append(el('h2',a),el('p',b));g.append(c)
+let s=el('button',F.has(k)?'✓ In my finds':'+ Add to my finds','o');s.onclick=()=>{F.add(k);sv([...F]+'');go(k)};g.append(s)}
+if(H.length>1){let r=el('div','','r'),b=el('button','← Back'),z=el('button','Start over');b.onclick=()=>{H.pop();go(H.pop())};z.onclick=()=>{H=[];go('s')};r.append(b,z);g.append(r)}
+p.textContent=F.size?'My finds: '+[...F].map(x=>R[x]?.[0]).filter(x=>x).join(', '):INTRO}
+go('s')</script>

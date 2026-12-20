@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Go No-Go</title><meta name=icon content=🛑><meta name=theme-color content=#1d2333><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;padding:120px 20px max(24px,env(safe-area-inset-bottom));background:#1d2333;color:#fff;font:600 18px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}#t{position:fixed;top:72px;left:0;right:0;opacity:.8}#a{flex:1;display:grid;place-items:center;border-radius:24px;background:#fff1;margin-bottom:16px;line-height:1.5;padding:16px}#c{width:62vw;height:62vw;max-width:260px;max-height:260px;border-radius:50%}button{font:inherit;color:#1d2333;border:0;border-radius:16px;background:#fff;height:60px}</style><p id=t></p><div id=a></div><button id=s>Start</button><script>
+let N=30,i,on,t0,tp,P,h,f,m,R,b=0,T
+try{b=+localStorage.gng||0}catch(e){}
+let bz=x=>{if(self.mini)mini('buzz',x).catch(()=>{})}
+let ac,beep=(q,d)=>{try{ac=ac||new AudioContext;let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=q;g.gain.value=.08;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+let hd=()=>t.textContent=i==null?'Best '+b:'Trial '+Math.min(i+1,N)+'/'+N+' · '+P+' pts'
+let intro=x=>{a.innerHTML='<p>'+(x||'')+'Tap as fast as you can when the circle is <b style=color:#4d6>green</b>.<br>Do nothing when it is <b style=color:#f55>red</b>.<br><br>30 circles. Speed scores points, a wrong tap costs 50.</p>';s.hidden=0;hd()}
+let nx=()=>{a.innerHTML='+';on=0;if(i>=N)return end();T=setTimeout(show,500+Math.random()*900)}
+let show=()=>{let g=Math.random()<.7;on=g?1:2;tp=0;a.innerHTML='<div id=c></div>';c.style.background=g?'#3c5':'#e33';t0=performance.now();T=setTimeout(()=>{if(on==1)m++;if(on==2&&!tp)P+=10;on=0;i++;hd();nx()},g?800:1100)}
+a.onpointerdown=()=>{if(!on||tp||i==null||i>=N)return;tp=1;if(on==1){let r=performance.now()-t0;R.push(r);h++;P+=Math.max(10,Math.round(100-(r-250)/6));beep(880,.05);bz('light');clearTimeout(T);on=0;i++;hd();a.innerHTML='✓ '+Math.round(r)+' ms';T=setTimeout(nx,350)}else{f++;P-=50;beep(150,.2);bz('error');a.innerHTML='✗ Red: hold still';clearTimeout(T);on=0;i++;hd();T=setTimeout(nx,700)}}
+let end=()=>{let av=R.length?Math.round(R.reduce((x,y)=>x+y)/R.length):0,nb=P>b;if(nb){b=P;try{localStorage.gng=b}catch(e){}}i=null;intro('<b style=font-size:34px>'+P+' points</b>'+(nb?' ★ New best':'')+'<br>Hits '+h+' · Wrong taps '+f+' · Missed '+m+'<br>Average '+av+' ms<br><br>');s.textContent='Play again'}
+s.onclick=()=>{i=0;P=h=f=m=0;R=[];s.hidden=1;beep(1,.01);hd();nx()}
+intro()</script>

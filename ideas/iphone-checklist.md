@@ -31,3 +31,29 @@ W4a2: avatarmaker/flagdesigner press-and-hold save
 - Dinner Roulette/Bucket List buzzes; French voice; confirm() in Tasting Notes & Bucket List.
 - Pinball 120Hz physics & flipper release; Sumo Push multi-touch; Catapult aim; date picker.
 - Animal Sounds realism; Bedtime Story speech; Writing Sprint keyboard/copy; Raffle volume; buzzes in Score Keeper etc.
+W6: Hotel Room Card copy Wi-Fi; date/time pickers in Train Memo, Hotel Room Card, Visa Checklist
+W6: Open/Closed Sign time rows at 390px; Price Tag Maker print
+W6: buzz without tap (Cold Shower, Stretch Routine, Posture Check idle); confirm() in Book Wish List
+W6: Mafia Narrator speech; Hot Seat buzz; Telephone Drawing finger tracking
+W6: Water Cycle animation smoothness; tide app time inputs
+W6: Pirate Name dropdowns and 🏴‍☠️ icon
+W6: Pitch Match mic; Rhythm Tap timing fairness
+W6: Unit Ruler calibration; Plumb Line & Protractor tilt directions; Sound Level Log screen-on; Dim Clock faintness
+W6: Egg/Tea timers end beep+buzz (screen on only)
+W6: Reaction Choice tap feel; Speed Count flash length
+W6: Number Snake drag vs scroll; Skyscrapers new-puzzle delay
+W6: Dot-to-Dot & Stamp Pad buzz/pop; Tangram drag feel
+W7: Border Days confirm(); Point-to Picture Card tabs scroll & new emoji (🫵🪥); 👩‍🚀 🧑‍🍳 icons render
+W7: Mood Ring 3s hold; Alien Translator glyphs/copy; Robot Voice & Rubber Duck sound w/ silent switch
+W7: Shadow Clock drag + location
+W7: Simple Invoice print(); prompt()/confirm() in Shift Swap & Inventory Count; copy buttons
+W7: Fermentation Log keyboard over notes
+W7: Declutter buzz; Affirmation Cards 3D flip in Safari
+W7: Lettering Script font; Monogram long-press save; Emoji Story needs iOS 14.5; Rhyme Finder spelling-based
+W7: speech in Red Light Green Light & Heads Down Thumbs Up; Freeze Dance screen lock; Fishbowl input focus
+W7: listen to Arpeggiator, Kalimba (41px tines, chords), Xylophone, Handpan, Wind Chimes tilt, Birdsong
+W7: Text Counter paste; Copy in Case Converter/List Sorter; Big Text Sign keep-awake
+W7: Chase the Dot finger-lift ends; Wall Climber tide speed
+W7: Go/No-Go tap timing; Map Memory emoji pins on canvas
+W7: States of Matter hold-to-repeat; quiz apps share localStorage key 'b' (check Mini Reader isolates storage per app)
+W7: Slitherlink & Masyu line drawing

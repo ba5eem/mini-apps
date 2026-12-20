@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rate Card</title><meta name=icon content=💱><meta name=theme-color content=#1d4d3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box;font:inherit;color:inherit}body{margin:0;padding:64px 16px calc(24px + env(safe-area-inset-bottom));min-height:100dvh;background:#1d4d3a;color:#fff;font:600 17px system-ui}h1{margin:0 0 4px;font-size:28px}p{margin:0 0 16px;opacity:.8;font-weight:400}.r{display:flex;gap:8px;align-items:center;margin-bottom:12px}input{min-width:0;height:52px;padding:0 10px;border:0;border-radius:12px;background:#fff;color:#123;font-size:20px;font-weight:700}.c{width:84px;text-transform:uppercase;text-align:center}#x{flex:1}#n{width:100%;height:72px;font-size:40px}#o{font-size:40px;font-weight:800;margin:10px 0 4px;overflow-wrap:anywhere}#o.m{font-size:20px;font-weight:500}button{height:52px;border:0;border-radius:12px;background:#0f3325;padding:0 14px}table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}td{padding:0 8px;height:46px;border-top:1px solid #fff3}td+td{text-align:right}</style><h1>Rate Card</h1><p>Enter today’s rate once. Converts offline.</p><div class=r>1 <input class=c id=l value=EUR> = <input id=x inputmode=decimal placeholder=rate> <input class=c id=h value=USD></div><input id=n inputmode=decimal placeholder=Amount><div class=r style="justify-content:space-between"><div id=o></div><button id=sw>⇅ Swap</button></div><table id=t></table><script>
+let K='ratecard',d=0,f=v=>{v=+v;return isFinite(v)?v.toLocaleString(void 0,{maximumFractionDigits:v<10?2:v<1e3?1:0}):'–'}
+try{let s=JSON.parse(localStorage[K]);l.value=s.l;h.value=s.h;x.value=s.x;d=s.d||0}catch(e){}
+let u=()=>{try{localStorage[K]=JSON.stringify({l:l.value,h:h.value,x:x.value,d})}catch(e){}
+let r=+String(x.value).replace(',','.'),a=+String(n.value).replace(',','.'),A=d?h.value:l.value,B=d?l.value:h.value,m=r>0?(d?1/r:r):NaN
+A=A.toUpperCase();B=B.toUpperCase()
+n.placeholder='Amount in '+A
+o.className=r>0&&n.value?"":"m";o.textContent=r>0?(n.value?f(a*m)+' '+B:'Type an amount'):'Enter the rate above'
+t.innerHTML=r>0?[1,2,5,10,20,50,100,200,500,1e3,5e3,1e4].map(v=>`<tr onclick="n.value=${v};u()"><td>${f(v)} ${A}</td><td>${f(v*m)} ${B}</td></tr>`).join(''):''}
+l.oninput=h.oninput=x.oninput=n.oninput=u
+sw.onclick=()=>{d^=1;n.value='';u()}
+u()</script>

@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Library of Echoes</title><meta name=icon content=📘><meta name=theme-color content=#2c2018><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='le',TITLE='Library of Echoes',ITEM='',BG='#2c2018'
+let DATA=`
+1|You stay late at the old library, and when the last lamp clicks off, the books begin to whisper. A dusty atlas clears its throat. "Finally. We need a reader."|Ask what they need>2|Head for the door>3
+2|"Someone has torn out the last page of every story," the atlas says. "The tales can't end. Help us find the pages."|Look in the reading room>4|Ask the poetry shelf>5
+3|The door is locked. Behind you a cookbook sighs. "Nobody ever stays to listen," and a fairy tale starts to cry.|Turn back and listen>2|Climb out the window>E2
+4|The reading room is full of crumpled paper. A grumpy dictionary guards it. "Say the magic word," it grumbles.|Please>6+word|Open sesame>7
+5|The poems answer in rhyme: "The pages fled where silence keeps, down the stair where the old clock sleeps."|Go down to the basement>7|Try the reading room>4
+6|The dictionary harrumphs and opens. Tucked inside its pages are a hundred last pages. "Fine. But someone must read them aloud."|Read every ending aloud>E1?word|Just put them back>E3
+7|In the basement a small worn notebook sits alone by a stopped clock. It holds the pages tight. "If the stories end," it whispers, "no one will need me."|Promise to read it too>E4|Take the pages>E3
+E1|Happily Ever After|You read until dawn. Each book sighs as its story ends. When the librarian unlocks the door, every spine has moved a little straighter.
+E2|Closing Time|You squeeze out the window. The next day the books are silent, and the whispers never come back for you.
+E3|Quiet Shelves|The pages go back, but nobody hears the endings. The stories rest, a little disappointed.
+E4|The Echo|The notebook opens. It is the library's own story, and you are in the last chapter. You read it all, and the books cheer.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

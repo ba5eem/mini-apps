@@ -9,12 +9,12 @@ Milestone 1. Written 2026-12-20. Bitzy is the working name for what the reposito
 | Part | What it is |
 |---|---|
 | `apps/` | 76 tiny apps at the time of the audit, each one HTML file: 35 games, 37 utilities, 4 business samples. 23 use iPhone hardware. (348 since.) |
-| `tools/pack.js` | Deflates an app and writes it as `miniapp:<base64url>`. Hard limit 2,953 characters, which is the most a QR code holds. |
+| `tools/pack.js` | Compresses an app with Brotli and writes it as `miniapp:` text in 41 characters that a QR code stores tightly. Hard limit 2,854 bytes, which is the most the biggest QR code holds this way. |
 | `tools/make-qr.js` | Makes a PNG code, or a printable SVG sheet with a small "Get the reader" code beside it. |
 | `tools/build-site.js` | A 100-line static generator with no framework. It fills the templates in `tools/site/` and writes `site/`. |
 | `site/` | The built site, served from GitHub Pages by `npm run deploy`. Five pages: home, library, about, privacy, get. |
 
-Packed sizes run from 0.9 KB to 2.8 KB, so "about 2 KB" is an honest headline number.
+Packed sizes run from 0.5 KB to 1.9 KB, so "under 2 KB" is an honest headline number.
 
 The reader's name is one value, `readerName` in `package.json`, and the build swaps it into every page. The App Store link is `readerLink`, which is empty, so every page says the app is "coming to the App Store".
 
@@ -82,7 +82,7 @@ Nobody found in this search offers a consumer iPhone reader with a library of re
 2. **The name.** No "Bitzy" app or trademark turned up, but **Bitzee** is a registered name for a digital pet toy (US serial 97531607). It is a different class of goods and a different spelling, and it sounds the same. A proper trademark and App Store name search is needed before printing anything.
 3. **The first scan needs the app.** Offline only begins after Bitzy is installed, and installing needs the internet. Every printed code needs the small "Get Bitzy" code beside it, which the tools already produce.
 4. **iPhone only.** A café can't put a Bitzy code on a table and expect every guest to open it.
-5. **Dense codes are hard to scan.** A 1.4 KB app makes a code about 125 squares wide. The print tool already asks for 75 mm. A coaster works, a business card doesn't.
+5. **Dense codes are hard to scan.** A typical 1.4 KB app makes a code about 129 squares wide, and the biggest one 149. The print tool already asks for 75 mm. A coaster works, a business card doesn't.
 
 ## 3. Positioning
 

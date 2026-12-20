@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Shape Rotation</title><meta name=icon content=🔄><meta name=theme-color content=#22314f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#22314f;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:64px;flex:1}p{margin:0 0 8px;opacity:.85}canvas{width:100%;max-width:420px;margin:0 auto;aspect-ratio:2;flex:none}#h{min-height:2.7em}#g{display:flex;gap:10px;margin-top:auto}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><canvas id=c width=800 height=400></canvas><p id=h>Is the right shape the left one turned, or a mirror image?</p><div id=g><button onclick=go(0)>Same, turned</button><button onclick=go(1)>Mirrored</button></div><script>
+let x=c.getContext('2d'),N=15,rnd=n=>Math.random()*n|0,save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let b=+save('b')||0,i,s,T,P,Q,ans,busy
+let rot=p=>p.map(([a,b])=>[-b,a]),mir=p=>p.map(([a,b])=>[-a,b])
+let key=p=>{let mx=Math.min(...p.map(q=>q[0])),my=Math.min(...p.map(q=>q[1]));return p.map(([a,b])=>(a-mx)+','+(b-my)).sort()+''}
+let rots=p=>{let r=[];for(let k=0;k<4;k++)r.push(key(p=rot(p)));return r}
+let shape=()=>{for(;;){let n=5+(i>7)+(i>11),p=[[0,0]],S=new Set(['0,0']);while(p.length<n){let [a,b]=p[rnd(p.length)],d=[[1,0],[-1,0],[0,1],[0,-1]][rnd(4)],q=[a+d[0],b+d[1]];if(!S.has(q+'')){S.add(q+'');p.push(q)}}
+if(!rots(p).includes(key(mir(p))))return p}}
+let draw=(p,ox,ang,col)=>{let mx=p.reduce((a,q)=>a+q[0],0)/p.length,my=p.reduce((a,q)=>a+q[1],0)/p.length,z=62
+x.save();x.translate(ox,200);x.rotate(ang);x.fillStyle=col;x.strokeStyle='#22314f';x.lineWidth=4
+for(let [a,b] of p){x.fillRect((a-mx-.5)*z,(b-my-.5)*z,z,z);x.strokeRect((a-mx-.5)*z,(b-my-.5)*z,z,z)}x.restore()}
+let round=()=>{busy=0;for(let e of g.children)e.className='';if(i==N){b=s>b?s:b;save('b',b);t.textContent='Best '+b+' of '+N;h.textContent='You got '+s+' of '+N+' in '+((Date.now()-T)/1e3|0)+' s';busy=1;g.children[0].textContent='Play again';g.children[1].style.display='none';return}
+g.children[0].textContent='Same, turned';g.children[1].style.display=''
+i++;P=shape();ans=rnd(2);Q=ans?mir(P):P;let a=(1+rnd(3))*Math.PI/2+(i>4?(rnd(2)?1:-1)*Math.PI/12*(1+rnd(2)):0)
+x.clearRect(0,0,800,400);draw(P,200,0,'#ffcf4a');draw(Q,600,a,'#ffcf4a')
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;h.textContent='Is the right shape the left one turned, or a mirror image?'}
+let go=k=>{if(busy){if(i==N)start();return}busy=1;let ok=k==ans;if(ok)s++;g.children[k].className=ok?'y':'z';if(!ok)g.children[ans].className='y'
+h.textContent=ok?'Right!':'It was '+(ans?'mirrored':'the same, turned');setTimeout(round,ok?700:1500)}
+let start=()=>{i=s=0;T=Date.now();round()}
+start()</script>

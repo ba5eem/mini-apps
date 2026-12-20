@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tower Defense Mini</title><meta name=icon content=🏯><meta name=theme-color content=#2d4a22><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2d4a22;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,M=Math,C=7,Rw=10,P=[[-1,1],[5,1],[5,4],[1,4],[1,7],[5,7],[5,9],[7,9]],T={2:{l:1,c:0},22:{l:2,c:0},40:{l:3,c:0}},E=[],Z=[],g,lv,wv,q,bt,on=0,best=0,l=0,s,ox,oy,ms
+try{best=+localStorage.td||0}catch(e){}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let road=new Set;for(let i=1;i<P.length;i++){let[a,b]=P[i-1],[u,v]=P[i];for(let t=0;t<=9;t++){let X=a+M.sign(u-a)*t,Y=b+M.sign(v-b)*t;if(M.abs(X-a)>M.abs(u-a)||M.abs(Y-b)>M.abs(v-b))break;X>=0&&X<C&&road.add(Y*C+X)}}
+let pos=d=>{for(let i=1;i<P.length;i++){let[a,b]=P[i-1],[u,v]=P[i],L=M.abs(u-a)+M.abs(v-b);if(d<=L)return[a+(u-a)*d/L,b+(v-b)*d/L];d-=L}return 0}
+let N=()=>{T={};E=[];Z=[];g=60;lv=10;wv=0;q=-1;bt=2;on=1;ms='Tap grass to build a tower (25)'}
+let wave=()=>{wv++;q=4+wv*2}
+onpointerdown=e=>{if(on<1){N();return}let i=(e.clientX-ox)/s|0,j=(e.clientY-oy)/s|0;if(e.clientX<ox||e.clientY<oy||i>=C||j>=Rw)return
+let n=j*C+i,t=T[n];if(road.has(n))return
+if(!t){if(g>=25){g-=25;T[n]={l:1,c:0};bz('light');ms='Tap a tower to upgrade it'}else ms='Need 25 gold'}
+else if(t.l<4){let p=t.l*30;if(g>=p){g-=p;t.l++;bz('light')}else ms=`Upgrade costs ${p}`}}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#2d4a22';x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle'
+s=M.min((W-16)/C,(H-280)/Rw);ox=(W-s*C)/2;oy=140
+for(let i=0;i<C*Rw;i++){x.fillStyle=road.has(i)?'#c9a66b':(i%C+(i/C|0))%2?'#4f7d3a':'#558540';x.fillRect(ox+i%C*s,oy+(i/C|0)*s,s,s)}
+if(on==1){bt-=e;if(q<0&&bt<0){wave();bt=.9}if(q>0&&bt<0){q--;bt=M.max(.35,.9-wv*.03);let h=3+wv*wv*.6+wv*2;E.push({d:0,h,m:h,v:1+M.min(wv,20)*.04+(wv%5==0?-.3:0)})}
+E=E.filter(o=>{o.d+=o.v*e;if(!pos(o.d)){lv--;bz('medium');if(lv<1){on=2;best=M.max(best,wv);try{localStorage.td=best}catch(e){}bz('error')}return 0}if(o.h<=0){g+=2+(wv/3|0);return 0}return 1})
+if(!q&&!E.length){q=-1;bt=3}}
+for(let n in T){let t=T[n],X=n%C+.5,Y=(n/C|0)+.5,r=1.5+t.l*.3;t.c-=e
+if(on==1&&t.c<=0){let o=E.filter(o=>{let[a,b]=pos(o.d);return M.hypot(a+.5-X,b+.5-Y)<r}).sort((a,b)=>b.d-a.d)[0];if(o){o.h-=t.l*t.l+1;t.c=.6;let[a,b]=pos(o.d);Z.push([X,Y,a+.5,b+.5,.1])}}
+x.fillStyle='#333';x.fillRect(ox+(X-.4)*s,oy+(Y-.4)*s,s*.8,s*.8);x.fillStyle=['#9cf','#fd5','#f85','#e5f'][t.l-1];x.beginPath();x.arc(ox+X*s,oy+Y*s,s*.28,0,7);x.fill();x.fillStyle='#000';x.font='bold '+s*.3+'px system-ui';x.fillText(t.l,ox+X*s,oy+Y*s+1)}
+E.forEach(o=>{let[a,b]=pos(o.d),X=ox+(a+.5)*s,Y=oy+(b+.5)*s;x.fillStyle=wv%5?'#c33':'#80c';x.beginPath();x.arc(X,Y,s*.25,0,7);x.fill();x.fillStyle='#0008';x.fillRect(X-s*.3,Y-s*.42,s*.6,4);x.fillStyle='#4f4';x.fillRect(X-s*.3,Y-s*.42,s*.6*o.h/o.m,4)})
+x.strokeStyle='#ff8';x.lineWidth=3;Z=Z.filter(z=>{z[4]-=e;x.beginPath();x.moveTo(ox+z[0]*s,oy+z[1]*s);x.lineTo(ox+z[2]*s,oy+z[3]*s);x.stroke();return z[4]>0})
+x.fillStyle='#fff';x.font='bold 20px system-ui'
+if(on)x.fillText(`Wave ${wv}   💰${g}   ❤️${lv}`,W/2,80),x.font='15px system-ui',x.fillText(on>1?`Overrun at wave ${wv}. Best ${best}. Tap to retry`:ms,W/2,oy+s*Rw+30,W-10),x.fillText('Upgrade: 30 / 60 / 90 · Purple waves are tanks',W/2,oy+s*Rw+58,W-10)
+else x.font='bold 32px system-ui',x.fillText('TOWER DEFENSE',W/2,80),x.font='16px system-ui',x.fillText(`Build towers by the road. Best wave ${best}. Tap to start`,W/2,oy+s*Rw+30,W-10)
+requestAnimationFrame(F)}
+F(0)</script>
