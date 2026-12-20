@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Gem Miner</title><meta name=icon content=⛑️><meta name=theme-color content=#1e130b><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}div{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}button{flex:1;height:70px;border:0;border-radius:16px;background:#5a3a20;color:#fd2;font:28px system-ui}</style><canvas id=c></canvas><div><button onpointerdown=mv(-1)>◀</button><button onpointerdown=mv(0)>▼</button><button onpointerdown=mv(1)>▶</button></div><script>let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,l=0,ac,R0=Math.random
+let B=(f,d,y='sine')=>{try{ac=ac||new AudioContext;let o=ac.createOscillator(),q=ac.createGain(),z=ac.currentTime;o.type=y;o.frequency.value=f;q.gain.setValueAtTime(.15,z);q.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(q).connect(ac.destination);o.start();o.stop(z+d)}catch(e){}}
+let T=(m,y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let Q=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}x.setTransform(k,0,0,k,0,0);x.textAlign='center';return e}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let C=7,M=[],F={},p,on=0,s=0,g=0,dp=0,b=0,cam=0,tk=0,dead=0
+try{b=+localStorage.gemminer||0}catch(e){}
+let row=j=>{while(M.length<=j){let r=M.length;M.push([...Array(C)].map(_=>r<3?0:R0()<Math.min(.3,.12+r*.003)?2:R0()<.07?3:1))}return M[j]}
+let at=(i,j)=>i<0||i>=C?9:j<0?0:row(j)[i]
+let go=()=>{M=[];F={};p={x:3,y:2};s=g=dp=0;dead=0;on=1;row(40);M[3][3]=1}
+let mv=d=>{if(!on){go();return}let i=p.x+d,j=p.y+(d?0:1),c=at(i,j);if(c==9)return
+if(c==2){if(d&&at(i+d,j)==0&&at(i,j+1)){M[j][i+d]=2;M[j][i]=0;p.x=i;B(90,.08,'square')}return}
+if(c==3){g++;B(880,.15,'triangle')}else if(c==1)B(180,.04,'square');M[j][i]=0;p.x=i;p.y=j}
+let die=m=>{on=0;dead=m;b=Math.max(b,s);B(70,.5,'sawtooth');try{localStorage.gemminer=b}catch(e){}}
+let tick=()=>{if(at(p.x,p.y+1)==0)p.y++;for(let j=p.y+14;j>=Math.max(0,p.y-12);j--)for(let i=0;i<C;i++)if(at(i,j)==2){let k=i+j*C,u=at(i,j+1),h=p.x==i&&p.y==j+1
+if(u==0&&!h){if(F[k]>2){M[j][i]=0;M[j+1][i]=2;F[k+C]=9}else F[k]=(F[k]||0)+1}else if(h&&F[k]>2)die('Squashed!');else if(!h)F[k]=0}
+dp=Math.max(dp,p.y-2);if([-1,0,1].every(d=>{let i=p.x+d,j=p.y+!d,c=at(i,j);return c==9||c==2&&!(d&&at(i+d,j)==0)}))die('Trapped!');s=dp+g*10}
+let Z=n=>{let e=Q(n);if(on&&(tk+=e)>.16){tk=0;tick()}
+let z=W/C,y0=130,ah=H-y0-100,tg=p?p.y-2.5:0;cam+=(tg-cam)*Math.min(1,e*8);x.fillStyle='#1e130b';x.fillRect(0,0,W,H)
+for(let j=Math.floor(cam);j<cam+ah/z+1;j++)for(let i=0;i<C;i++){let X=i*z,Y=y0+(j-cam)*z,c=at(i,j);if(j<3){x.fillStyle='#7bd';x.fillRect(X,Y,z,z)}
+if(c==1||c==3){x.fillStyle=j%2^i%2?'#7a4a2a':'#6e4224';x.fillRect(X,Y,z,z)}
+if(c==3){let h=z*.28,u=X+z/2,v=Y+z/2;x.fillStyle='#4ef';x.beginPath();x.moveTo(u,v-h);x.lineTo(u+h,v);x.lineTo(u,v+h);x.lineTo(u-h,v);x.fill()}
+if(c==2){let w=F[i+j*C]>0&&at(i,j+1)==0?Math.sin(n/30)*3:0;D(X+z/2+w,Y+z/2,z*.44,'#889')}}
+if(p){let X=p.x*z+z/2,Y=y0+(p.y-cam)*z+z/2;D(X,Y+z*.12,z*.3,dead?'#a44':'#f96');x.fillStyle='#fd2';x.beginPath();x.arc(X,Y-z*.05,z*.3,Math.PI,0);x.fill();D(X,Y-z*.25,z*.07,'#fff')}
+x.fillStyle='#1e130b';x.fillRect(0,0,W,y0);x.fillRect(0,y0+ah,W,H)
+T(p?`${dp} m   💎 ${g}   Score ${s}`:'',80,20);T('Best '+b,110,15,'#c96')
+if(!on){x.fillStyle='#1e130bd0';x.fillRect(0,y0,W,ah);T('GEM MINER',H*.3,40);T(dead?dead+` Score ${s}`:'Dig for gems. Rocks fall when',H*.3+40,17,'#eca');T(dead?'Tap an arrow to dig again':'nothing holds them up. Step aside!',H*.3+66,17,'#eca')}
+requestAnimationFrame(Z)}
+Z(0)</script>

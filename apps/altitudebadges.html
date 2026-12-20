@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Altitude Badges</title><meta name=icon content=🎖️><meta name=theme-color content=#22476b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 16px max(24px,env(safe-area-inset-bottom));background:#22476b;color:#fff;font:600 16px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:26px}#o{font-size:64px;font-weight:800;line-height:1.1;margin:8px 0 0;font-variant-numeric:tabular-nums}#t{min-height:44px;margin:4px 0 10px;font-weight:500}#g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}#g div{background:#0003;border-radius:14px;padding:10px 4px;font-size:12px;font-weight:500;opacity:.5}#g div.on{background:#ffd76a;color:#22476b;opacity:1}#g b{display:block;font-size:28px}button{width:100%;font:inherit;color:#22476b;border:0;border-radius:14px;background:#fff;min-height:56px}</style><h1>Altitude Badges</h1><div id=o>0 ft</div><p id=t>Lifetime feet climbed. Tap start, then take the stairs or a hill.</p><button id=b>Start climbing</button><div id=g></div><script>
+let B=[[3,'🪜','Stepladder'],[10,'🏠','Rooftop'],[30,'🌳','Tall oak'],[115,'🌲','Giant redwood'],[139,'🔺','Great Pyramid'],[330,'🗼','Iron tower'],[828,'🏙️','Tallest skyscraper'],[2037,'⛰️','Mount Mitchell'],[3776,'🗻','Mount Fuji'],[5895,'🦁','Kilimanjaro'],[8849,'🏔️','Everest'],[11000,'✈️','Jet cruising height']]
+let tot=0,on=0,ref,tm,ses=0
+try{tot=+localStorage.altb||0}catch(e){}
+let call=(k,v)=>self.mini?mini(k,v):Promise.reject(Error('Needs the iPhone reader with a barometer.'))
+let f=m=>(m*=3.281)<1e4?Math.floor(m)+' ft':(m/5280).toFixed(1)+' mi'
+let show=()=>{o.textContent=f(tot);g.innerHTML='';B.map(([m,e,n])=>{let d=document.createElement('div');d.className=tot>=m?'on':'';d.innerHTML='<b>'+e+'</b>';d.append(n,document.createElement('br'),tot>=m?f(m)+' ✓':f(m-tot)+' to go');g.append(d)})}
+let rd=q=>{let h=q.meters;if(ref==null)ref=h;let d=h-ref
+if(d>=1.5){let was=B.filter(x=>tot>=x[0]).length;tot+=d;ses+=d;ref=h;try{localStorage.altb=tot}catch(e){}
+let now=B.filter(x=>tot>=x[0]).length;if(now>was){t.textContent='New badge: '+B[now-1][2]+'!';self.mini&&mini('buzz','success').catch(()=>0)}else t.textContent='This climb: '+f(ses)+'. Keep going!'}
+else if(d<0)ref=h;show()}
+let tick=async()=>{if(!on)return;try{rd(await call('altitude'));tm=setTimeout(tick,2e3)}catch(e){on=0;b.textContent='Start climbing';t.textContent=e.message}}
+b.onclick=()=>{if(on){on=0;clearTimeout(tm);b.textContent='Start climbing';t.textContent='Paused. Only climbing counts, never the way down.';return}on=1;ref=null;b.textContent='Pause';t.textContent='Reading the air pressure… climbs of 5 ft or more count.';tick()}
+show()
+</script>

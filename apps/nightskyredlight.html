@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Red Night Light</title><meta name=icon content=🌚><meta name=theme-color content=#000000><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font:600 16px/1.4 system-ui}#l{position:fixed;inset:0;background:#f00}#u{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:70px 18px max(20px,env(safe-area-inset-bottom));color:#f44;text-align:center;transition:opacity 1s}#u>div{background:#000c;border-radius:16px;padding:10px}h1{margin:0;font-size:22px}p{margin:6px 0}#v{font-size:44px;font-weight:800}.r{display:flex;gap:10px}button{flex:1;font:inherit;border:2px solid #f448;border-radius:14px;background:#200;color:#f44;min-height:52px}</style><div id=l></div><div id=u><div><h1>Red Night Light</h1><p id=a></p></div><div><div id=v></div><p>Slide up or down anywhere to change brightness.<br>Tap the middle to hide these words.</p></div><div style=background:none><div class=r><button id=c>Deeper red</button><button id=s>Restart timer</button></div></div></div><script>
+let C=['#f00','#b00','#700','#400'],ci=0,b=.5,T=Date.now(),y0,b0,mv,hid=0
+try{let o=JSON.parse(localStorage.rnl);b=o.b;ci=o.c}catch(e){}
+let sv=()=>{try{localStorage.rnl=JSON.stringify({b,c:ci})}catch(e){}}
+let show=()=>{l.style.background=C[ci];l.style.opacity=.03+b*.97;v.textContent=Math.round(b*100)+'%';c.textContent=ci<3?'Deeper red':'Bright red'}
+let tk=()=>{let m=(Date.now()-T)/6e4,p=Math.min(100,Math.round(100*(1-Math.exp(-m/8))))
+a.textContent=(m<1?'Just started':Math.floor(m)+' min')+' in the dark · eyes roughly '+p+'% adapted (estimate)'+(m>=30?'. Fully dark-adapted.':'. White light resets this.')}
+onpointerdown=e=>{if(e.target.tagName=='BUTTON')return;y0=e.clientY;b0=b;mv=0}
+onpointermove=e=>{if(y0==null)return;let d=(y0-e.clientY)/innerHeight*1.4;if(Math.abs(d)>.02)mv=1;b=Math.max(0,Math.min(1,b0+d));show()}
+onpointerup=e=>{if(y0==null)return;y0=null;if(!mv&&e.clientY>120){hid^=1;u.style.opacity=hid?0:1;u.style.pointerEvents=hid?'none':''}sv()}
+c.onclick=()=>{ci=(ci+1)%4;show();sv()}
+s.onclick=()=>{T=Date.now();tk()}
+show();tk();setInterval(tk,1e4)
+</script>

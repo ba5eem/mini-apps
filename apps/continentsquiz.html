@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Continents Quiz</title><meta name=icon content=🌏><meta name=theme-color content=#2e6b3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#2e6b3a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#2e6b3a}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='Which continent is',N=10,ASK=q=>TITLE+' '+q+' in?'
+let DATA=`Egypt:Africa,Kenya:Africa,Nigeria:Africa,Morocco:Africa,Madagascar:Africa,Ghana:Africa,Ethiopia:Africa,Angola:Africa,Mali:Africa,Namibia:Africa,Japan:Asia,India:Asia,Mongolia:Asia,Thailand:Asia,Vietnam:Asia,Nepal:Asia,Saudi Arabia:Asia,Indonesia:Asia,Iran:Asia,Laos:Asia,France:Europe,Poland:Europe,Norway:Europe,Portugal:Europe,Greece:Europe,Ireland:Europe,Hungary:Europe,Belgium:Europe,Finland:Europe,Croatia:Europe,Canada:North America,Mexico:North America,Cuba:North America,Guatemala:North America,Honduras:North America,Jamaica:North America,Panama:North America,Greenland:North America,Brazil:South America,Peru:South America,Chile:South America,Argentina:South America,Colombia:South America,Bolivia:South America,Paraguay:South America,Uruguay:South America,Ecuador:South America,Australia:Oceania,New Zealand:Oceania,Fiji:Oceania,Papua New Guinea:Oceania,Samoa:Oceania,Tonga:Oceania,Vanuatu:Oceania,the South Pole:Antarctica,Vinson Massif:Antarctica,the Ross Ice Shelf:Antarctica,Mount Erebus:Antarctica,the Sahara Desert:Africa,the Gobi Desert:Asia,the Amazon rainforest:South America,the Andes:South America,the Alps:Europe,Mount Everest:Asia,Mount Kilimanjaro:Africa,the Grand Canyon:North America,Uluru:Oceania,the Great Barrier Reef:Oceania,the Nile delta:Africa,Lake Titicaca:South America,the Danube:Europe,the Rocky Mountains:North America`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

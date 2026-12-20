@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Character Sheet</title><meta name=icon content=🎎><meta name=theme-color content=#4a2f5e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:62px 14px max(20px,env(safe-area-inset-bottom));background:#4a2f5e;color:#fff;font:16px/1.3 system-ui;-webkit-user-select:none;user-select:none;touch-action:manipulation}h1{margin:0;font-size:22px;height:58px}h1 small{display:block;font:14px system-ui;opacity:.75}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;width:100%;text-align:left;padding:8px 12px;margin:0 0 6px}button b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;opacity:.65}.m{display:flex;gap:8px;margin-top:10px}.m button{text-align:center;background:#f6c560;color:#4a2f5e;font-weight:700}#v{margin-top:14px}p{background:#0002;border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:14px}</style><h1>Character Sheet<small>Tap a line to roll just that one.</small></h1><div id=g></div><div class=m><button id=ra>Roll all</button><button id=sa>Save</button></div><div id=v></div><script>
+let D={Name:'Ada Quill,Bram Hollis,Cora Vance,Dev Okafor,Elsie Marsh,Finn Calder,Greta Lowe,Hugo Brandt,Iris Kemp,Jonah Reyes,Kit Moreau,Lena Sato,Milo Grant,Nell Ashby,Otto Varga,Pia Lund',
+Age:'9,14,17,23,29,34,41,48,56,63,71,82',
+Job:'baker,lighthouse keeper,night nurse,locksmith,courier,librarian,beekeeper,ship cook,tailor,radio host,gardener,mechanic,schoolteacher,street magician,clockmaker,ferry pilot',
+Look:'a scarf in every weather,ink-stained fingers,a crooked smile,boots two sizes too big,silver streak in dark hair,a scar across one brow,always in bright yellow,round glasses on a cord',
+Trait:'fiercely loyal,endlessly curious,calm in a crisis,funny at the wrong time,generous to strangers,stubborn as a mule,a careful planner,brave when it counts',
+Flaw:'cannot keep a secret,holds grudges,always late,trusts too easily,afraid to ask for help,too proud to apologize,gambles on long shots,talks before thinking',
+Wants:'to win back an old friend,to see the ocean,to clear the family name,to open a little shop,to be left alone,to find a lost sibling,to prove everyone wrong,one quiet summer',
+Fears:'deep water,being forgotten,the dark,crowds,losing control,thunderstorms,hospitals,being found out',
+Secret:'once stole a famous painting,is secretly rich,has a twin nobody knows of,can\'t actually read,faked their own past,owes a debt to a dangerous person,wrote an anonymous bestseller,saw something they never reported',
+Quirk:'hums when nervous,names every plant,collects keys,never sits with back to a door,talks to birds,counts stairs aloud,always carries string,sleeps with socks on'},
+K=Object.keys(D),C={},S=[],
+pk=k=>{let a=D[k].split(','),v;do v=a[Math.random()*a.length|0];while(v==C[k]&&a.length>1);C[k]=v},
+sv=()=>{try{localStorage.cs=JSON.stringify(S)}catch(e){}},
+dr=()=>{g.innerHTML='';K.map(k=>{let e=document.createElement('button');e.innerHTML='<b>'+k+'</b>';e.append(C[k]);e.onclick=()=>{pk(k);dr()};g.append(e)});
+v.innerHTML=S.length?'<h3>Saved ('+S.length+')</h3>':'';S.map((c,i)=>{let p=document.createElement('p');p.textContent=K.map(k=>C2(c,k)).join(' · ');p.onclick=()=>{if(p.title){S.splice(i,1);sv();dr()}else{p.title=1;p.append(' — tap again to remove')}};v.append(p)})},
+C2=(c,k)=>k=='Age'?c[k]+' yrs':c[k]
+try{S=JSON.parse(localStorage.cs)||[]}catch(e){}
+ra.onclick=()=>{K.map(pk);dr()}
+sa.onclick=()=>{S.unshift({...C});S.length=Math.min(S.length,20);sv();dr()}
+K.map(pk);dr()</script>

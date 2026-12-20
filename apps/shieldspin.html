@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Shield Spin</title><meta name=icon content=🛡️><meta name=theme-color content=#0b1426><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,l=0,ac,R0=Math.random
+let B=(f,d,y='sine')=>{try{ac=ac||new AudioContext;let o=ac.createOscillator(),q=ac.createGain(),z=ac.currentTime;o.type=y;o.frequency.value=f;q.gain.setValueAtTime(.15,z);q.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(q).connect(ac.destination);o.start();o.stop(z+d)}catch(e){}}
+let T=(m,y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let Q=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}x.setTransform(k,0,0,k,0,0);x.textAlign='center';return e}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let u,v,R,A=-P/4,a0=null,A0,on=0,s=0,b=0,L=3,Dt=[],F=[],t=0,w=0,h=0,pl=0
+try{b=+localStorage.shieldspin||0}catch(e){}
+let g=e=>Math.atan2(e.clientY-v,e.clientX-u)
+onpointerdown=e=>{a0=g(e);A0=A;if(!on&&performance.now()>w){on=pl=1;s=0;L=3;Dt=[];t=1;B(440,.1)}}
+onpointermove=e=>{if(a0!=null)A=A0+g(e)-a0}
+onpointerup=onpointercancel=()=>a0=null
+let Z=n=>{let e=Q(n);u=W/2;v=H*.56;R=Math.min(W,H)*.25;let C=R*.38,M=Math.hypot(W,H)*.6
+x.fillStyle=h>0?'#3a1020':'#0b1426';x.fillRect(0,0,W,H);h-=e
+let r=x.createRadialGradient(u,v,0,u,v,C*1.7);r.addColorStop(0,'#eff');r.addColorStop(.45,'#3cf');r.addColorStop(1,'#3cf0');x.fillStyle=r;x.fillRect(u-C*2,v-C*2,C*4,C*4)
+x.strokeStyle='#1d2f52';x.lineWidth=2;x.beginPath();x.arc(u,v,R,0,P);x.stroke()
+x.strokeStyle='#fc4';x.lineWidth=14;x.lineCap='round';x.beginPath();x.arc(u,v,R,A-.5,A+.5);x.stroke()
+if(on){t-=e;if(t<0){t=Math.max(.36,1.2-s*.025);let a=R0()*P,p=110+s*3.5;Dt.push({a,r:M,p:p+R0()*40});if(s>15&&R0()<.25)Dt.push({a:a+2+R0()*2,r:M+80,p})}
+Dt=Dt.filter(d=>{d.r-=d.p*e;if(!d.o&&d.r<R+6){let q=((d.a-A)%P+P*1.5)%P-P/2;if(Math.abs(q)<.56){s++;B(600+s*6,.08);F.push({a:d.a,t:.3});return 0}d.o=1}
+if(d.r<C){L--;h=.15;B(110,.35,'square');if(!L){on=0;b=Math.max(b,s);w=n+800;try{localStorage.shieldspin=b}catch(e){}}return 0}
+let c=Math.cos(d.a),S=Math.sin(d.a),X=u+d.r*c,Y=v+d.r*S;x.strokeStyle='#f57';x.lineWidth=4;x.beginPath();x.moveTo(X,Y);x.lineTo(X+20*c,Y+20*S);x.stroke();D(X,Y,4,'#fbc');return 1})}
+F=F.filter(f=>{f.t-=e;D(u+R*Math.cos(f.a),v+R*Math.sin(f.a),(.3-f.t)*80,`rgba(255,220,90,${f.t*2})`);return f.t>0})
+if(on){T(s,88,48);T('♥'.repeat(L)+'♡'.repeat(3-L),124,22,'#f57')}else{T('SHIELD SPIN',H*.19,40);T(pl?`Score ${s}   Best ${b}`:'Drag anywhere to turn the gold shield.',H*.19+40,pl?22:17,'#9cf');T('Block the red darts before they hit the core.',H-96,16,'#9cf');T('Tap to play',H-60,22,'#fc4');if(b&&!pl)T('Best '+b,H-30,15,'#9cf')}
+requestAnimationFrame(Z)}
+Z(0)</script>

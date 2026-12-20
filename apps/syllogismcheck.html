@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset=utf-8><title>Syllogism Check</title><meta name=icon content=🦔><meta name=theme-color content=#3b4a8c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#3b4a8c;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:56px}h1{margin:0 0 16px;font-size:21px;line-height:1.3;min-height:6.5em;display:grid;place-content:center;white-space:pre-line}p{margin:0 0 12px;opacity:.85}#e{opacity:1;margin-top:14px;font-weight:500;font-size:16px;min-height:3em}.m{background:#fff;color:#3b4a8c}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><p id=e></p><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let N=10,CHOICES=['It follows','It does not follow'],ASK=q=>q.replace(/\. /g,'.\n')+'\nDoes the conclusion follow?'
+let DATA=`
+All cats are mammals. All mammals breathe air. So all cats breathe air.|It follows||A chain of two "all" steps passes the property along.
+All roses are flowers. Some flowers fade fast. So some roses fade fast.|It does not follow||The flowers that fade fast might not include any roses.
+No fish are birds. All trout are fish. So no trout are birds.|It follows||Trout sit inside fish, and fish share nothing with birds.
+All dogs have four legs. My table has four legs. So my table is a dog.|It does not follow||Having the trait does not put you in the group. That reverses the "all".
+Some pilots are artists. All artists are dreamers. So some pilots are dreamers.|It follows||The pilots who are artists must also be dreamers.
+If it rains, the road is wet. The road is wet. So it rained.|It does not follow||This affirms the consequent. A street cleaner could have wet the road.
+If it rains, the road is wet. It is raining. So the road is wet.|It follows||This is modus ponens: the condition holds, so the result does.
+If the alarm rings, I wake up. I did not wake up. So the alarm did not ring.|It follows||This is modus tollens: no result means no condition.
+If you study, you pass. You did not study. So you will not pass.|It does not follow||This denies the antecedent. You might pass for another reason.
+No reptiles have fur. Some pets have fur. So some pets are not reptiles.|It follows||The furry pets cannot be reptiles.
+All squares are rectangles. No circles are rectangles. So no circles are squares.|It follows||Every square is a rectangle, and circles are never rectangles.
+Either the key is in the car or in the house. It is not in the car. So it is in the house.|It follows||With only two options, ruling one out leaves the other.
+All bakers wake early. Sam wakes early. So Sam is a baker.|It does not follow||Lots of people wake early without baking.
+No vegans eat cheese. Some athletes are vegans. So some athletes do not eat cheese.|It follows||The vegan athletes are the ones who skip cheese.
+Some birds cannot fly. All penguins are birds. So some penguins cannot fly.|It does not follow||True in life, but the premises never say the flightless birds are penguins.
+`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(x){}}
+let Q=DATA.trim().split('\n').map(q=>q.split('|')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{e.textContent='';if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r,x,y]=L[i++],w,done
+if(x)w=mix([r,...x.split(';')]);else if(CHOICES)w=CHOICES;else{w=new Set([r]);while(w.size<4)w.add(A[rnd(A.length)]);w=mix([...w])}
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...w.map(v=>btn(v,ev=>{if(done)return;done=1;if(v==r)s++;else ev.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+e.textContent=(v==r?'Right. ':'Not quite. ')+(y||'');g.append(btn(i==N?'See score':'Next',next,'m'))})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

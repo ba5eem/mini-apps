@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Note Values</title><meta name=icon content=♩><meta name=theme-color content=#2e5d4b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#2e5d4b;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#2e5d4b}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='',N=10,ASK=q=>q+'?'
+let DATA=`How many quarter notes equal one whole note:4,How many half notes equal one whole note:2,How many eighth notes equal one whole note:8,How many sixteenth notes equal one whole note:16,How many eighth notes equal one half note:4,How many sixteenth notes equal one quarter note:4,How many eighth notes equal one quarter note:2,How many sixteenth notes equal one half note:8,How many sixteenth notes equal one eighth note:2,In 4/4 how many beats does a whole note last:4,In 4/4 how many beats does a half note last:2,In 4/4 how many beats does a dotted half note last:3,In 4/4 how many beats does a dotted quarter note last:1.5,In 4/4 how many beats does an eighth note last:0.5,In 4/4 how many beats does a sixteenth note last:0.25,In 4/4 how many beats does a dotted eighth note last:0.75,In 4/4 how many beats does a dotted whole note last:6,How many eighth notes equal one dotted quarter note:3,How many sixteenth notes equal one dotted eighth note:3,How many eighth notes equal one dotted half note:6,How many triplet eighths fit in one quarter-note beat:3,How many quarter-note triplets fit in one half note:3,In 4/4 how many beats does a quarter rest last:1,In 4/4 how many beats does a half rest last:2,How many flags does an eighth note have:1,How many flags does a sixteenth note have:2,How many flags does a thirty-second note have:3,How many thirty-second notes equal one quarter note:8`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

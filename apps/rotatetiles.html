@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rotate Tiles</title><meta name=icon content=🪁><meta name=theme-color content=#17384a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:56px 16px max(24px,env(safe-area-inset-bottom));background:#17384a;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}p{margin:6px 0 0;opacity:.85;min-height:46px}#b{display:grid;gap:2px;width:min(100%,440px);margin:14px auto;background:#0c1d27;padding:2px;border-radius:8px}#b canvas{width:100%;display:block;border-radius:2px;transition:transform .15s}#n{display:flex;gap:8px;justify-content:center}button{font:inherit;color:#fff;border:0;border-radius:12px;background:#fff2;min-width:60px;min-height:48px;padding:0 14px}.on{background:#fff;color:#17384a}.w canvas{border-radius:0}</style><h1>Rotate Tiles</h1><p id=t></p><div id=b></div><div id=n></div><script>
+let N=3,S=600,R=[],mv=0,B={},L=1,P
+try{B=JSON.parse(localStorage.rt)||{}}catch(e){}
+let rnd=n=>Math.random()*n,hsl=(h,s,l)=>`hsl(${h},${s}%,${l}%)`
+let pic=()=>{let c=document.createElement('canvas'),x=c.getContext('2d'),h=rnd(360);c.width=c.height=S
+let g=x.createLinearGradient(0,0,0,S);g.addColorStop(0,hsl(h,70,55));g.addColorStop(1,hsl(h+40,80,85));x.fillStyle=g;x.fillRect(0,0,S,S)
+x.fillStyle=hsl(h+180,90,60);x.beginPath();x.arc(100+rnd(400),80+rnd(150),50+rnd(40),0,7);x.fill()
+for(let k=0;k<3;k++){x.fillStyle=hsl(h+90+k*25,45,40-k*9);x.beginPath();x.moveTo(0,S);let y=300+k*90+rnd(60);for(let i=0;i<=S;i+=20)x.lineTo(i,y+Math.sin(i/(60+k*30)+k*2)*40);x.lineTo(S,S);x.fill()}
+let hx=60+rnd(360),hy=430;x.fillStyle='#f3e6c8';x.fillRect(hx,hy,130,100);x.fillStyle='#b4413a';x.beginPath();x.moveTo(hx-15,hy);x.lineTo(hx+65,hy-70);x.lineTo(hx+145,hy);x.fill();x.fillStyle='#5a3a22';x.fillRect(hx+20,hy+45,30,55);x.fillStyle='#8cd3ff';x.fillRect(hx+75,hy+25,35,30)
+let tx=hx>300?60:440;x.fillStyle='#6b4423';x.fillRect(tx,380,20,120);x.fillStyle=hsl(110,50,30);x.beginPath();x.arc(tx+10,360,50,0,7);x.fill()
+x.strokeStyle='#fff8';x.lineWidth=6;for(let k=0;k<4;k++){let bx=rnd(S),by=30+rnd(200);x.beginPath();x.arc(bx,by,12,3.6,5.8);x.arc(bx+24,by,12,3.6,5.8);x.stroke()}return c}
+let tile=(i,a)=>{let s=S/N,c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=s;x.translate(s/2,s/2);x.rotate(a*Math.PI/2);x.drawImage(P,(i%N)*s,(i/N|0)*s,s,s,-s/2,-s/2,s,s);return c}
+let same=i=>{let a=tile(i,0).getContext('2d').getImageData(0,0,S/N,S/N).data,d=0;for(let r=1;r<4;r++){let q=tile(i,r).getContext('2d').getImageData(0,0,S/N,S/N).data;for(let j=0;j<a.length;j+=97)d+=Math.abs(a[j]-q[j]);if(d<a.length/97*6)return 1;d=0}}
+let done=()=>R.every(r=>r==0)
+let draw=()=>{b.style.gridTemplateColumns=`repeat(${N},1fr)`;b.className=done()?'w':'';b.style.gap=done()?'0':'2px'
+b.replaceChildren(...R.map((r,i)=>{let c=tile(i,0);c.k=r;c.style.transform=`rotate(${r*90}deg)`;c.onclick=()=>{if(done())return;R[i]=++c.k%4;mv++;c.style.transform=`rotate(${c.k*90}deg)`;if(done()){let k=N+'';if(!B[k]||mv<B[k]){B[k]=mv;try{localStorage.rt=JSON.stringify(B)}catch(e){}}setTimeout(draw,200)}else info()};return c}));info()}
+let info=()=>{t.textContent=done()?`Picture complete in ${mv} turns! Best ${B[N]}`:`Turns ${mv}`+(B[N]?` · Best ${B[N]}`:'')+' · Tap a tile to turn it'
+n.replaceChildren(...[3,4,5].map(s=>{let e=document.createElement('button');e.textContent=s+'×'+s;e.className=s==N?'on':'';e.onclick=()=>{N=s;go()};return e}),Object.assign(document.createElement('button'),{textContent:'New picture',onclick:go}))}
+let go=()=>{P=pic();mv=0;R=Array.from({length:N*N},(_,i)=>same(i)?0:1+(rnd(3)|0));draw()}
+go()</script>

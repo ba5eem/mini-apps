@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ant Path</title><meta name=icon content=🐜><meta name=theme-color content=#e8d8a8><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,l=0,ac,R0=Math.random
+let B=(f,d,y='sine')=>{try{ac=ac||new AudioContext;let o=ac.createOscillator(),q=ac.createGain(),z=ac.currentTime;o.type=y;o.frequency.value=f;q.gain.setValueAtTime(.15,z);q.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(q).connect(ac.destination);o.start();o.stop(z+d)}catch(e){}}
+let T=(m,y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let Q=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}x.setTransform(k,0,0,k,0,0);x.textAlign='center';return e}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let lv=1,tr=3,b=0,on=0,Pd=[],S,E,ink=1,pt=[],len=0,bad=0,dr=0,wk=-1,msg='',pl=0,BT
+try{b=+localStorage.antpath||0}catch(e){}
+let d2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+let lay=()=>{Q(l);BT=H-120;let g=10,cw=W/g|0,ch=H/g|0
+for(let z=0;z<400;z++){S=[50+R0()*(W-100),BT];E=[50+R0()*(W-100),150+20];Pd=[];for(let i=0;i<Math.min(12,2+lv);i++)Pd.push([30+R0()*(W-60),150+50+R0()*(BT-150-100),20+R0()*(18+lv*2)])
+if(Pd.some(p=>d2(p,S)<p[2]+34||d2(p,E)<p[2]+34))continue
+let K=n=>{let X=n%cw*g+5,Y=(n/cw|0)*g+5;return X>9&&X<W-9&&Y>150-30&&Y<BT+30&&!Pd.some(p=>Math.hypot(p[0]-X,p[1]-Y)<p[2]+9)},Dd=[],a=(S[0]/g|0)+(S[1]/g|0)*cw,f=(E[0]/g|0)+(E[1]/g|0)*cw,q=[a];Dd[a]=0
+for(let o of q)for(let u of[1,-1,cw,-cw]){let n=o+u;if(Dd[n]==null&&K(n)){Dd[n]=Dd[o]+1;q.push(n)}}
+if(Dd[f]){ink=Dd[f]*g*Math.max(1.1,1.7-lv*.05)+40;break}}pt=[];len=0;bad=0;wk=-1;msg=''}
+let P2=e=>[e.clientX,e.clientY]
+onpointerdown=e=>{let p=P2(e);if(!on){on=pl=1;lv=1;tr=3;lay();return}if(wk<0&&d2(p,S)<50){dr=1;pt=[S];len=0;bad=0;msg=''}}
+onpointermove=e=>{if(!dr||bad)return;let p=P2(e),o=pt[pt.length-1],d=d2(p,o);if(d<6)return;len+=d;pt.push(p);if(len>ink){bad=1;msg='Out of ink'}else if(Pd.some(q=>d2(q,p)<q[2]+4)){bad=1;msg="Ants can't swim"}}
+onpointerup=onpointercancel=()=>{if(!dr)return;dr=0;if(!bad&&d2(pt[pt.length-1],E)<36){pt.push(E);wk=0;msg='';B(660,.15,'triangle')}else if(len>30){bad=1;tr--;B(150,.3,'square');if(!msg)msg='Finish on the sugar';if(!tr){on=0;b=Math.max(b,lv-1);try{localStorage.antpath=b}catch(e){}}}else pt=[]}
+let at=d=>{for(let i=1;i<pt.length;i++){let[X,Y]=pt[i-1],u=pt[i][0]-X,v=pt[i][1]-Y,s=Math.hypot(u,v);if(d<=s)return[X+u*d/s,Y+v*d/s,u/s,v/s];d-=s}}
+let Z=n=>{let e=Q(n);if(!S)lay();x.fillStyle='#e8d8a8';x.fillRect(0,0,W,H)
+Pd.forEach(p=>D(p[0],p[1],p[2],'#8cf'))
+D(S[0],S[1],26,'#a76');D(S[0],S[1],8,'#542');x.fillStyle='#fff';x.fillRect(E[0]-14,E[1]-14,28,28)
+if(pt.length>1){x.strokeStyle=bad?'#d33':'#7a5';x.lineWidth=5;x.lineJoin='round';x.beginPath();pt.forEach(p=>x.lineTo(p[0],p[1]));x.stroke()}
+if(wk>=0){wk+=e*130;for(let i=0;i<6;i++){let p=wk>i*22&&at(wk-i*22);if(p){for(let j=-1;j<2;j++)D(p[0]+j*5*p[2],p[1]+j*5*p[3],j?3.5:2.5,'#222')}}
+if(wk-110>len+36){lv++;lay()}}
+if(on){x.fillStyle='#542';x.fillRect(20,H-60,W-40,10);x.fillStyle=len>ink*.85?'#d33':'#7a5';x.fillRect(20,H-60,(W-40)*Math.max(0,1-len/ink),10);T('Level '+lv,80,30,'#542');T('♥'.repeat(tr)+'♡'.repeat(3-tr),112,18,'#c44');T(msg,H-80,16,'#542')}
+else{x.fillStyle='#e8d8a8a0';x.fillRect(0,0,W,H);T('ANT PATH',H*.25,42,'#542');T(pl?`Reached level ${lv}   Best ${b}`:'Draw a trail around the puddles to the sugar.',H*.25+40,15,'#542');T('Tap to play',H*.5,24,'#7a5');if(b&&!pl)T('Best '+b+' levels',H*.5+32,15,'#764')}
+requestAnimationFrame(Z)}
+Z(0)</script>

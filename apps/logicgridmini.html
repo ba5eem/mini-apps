@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Logic Grid Mini</title><meta name=icon content=❔><meta name=theme-color content=#24304a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:70px 14px max(24px,env(safe-area-inset-bottom));background:#24304a;color:#fff;font:500 16px/1.35 system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}#t{height:50px;text-align:center;font-weight:700;margin:0}ol{margin:0 0 14px;padding:12px 12px 12px 34px;background:#fff1;border-radius:14px;min-height:150px}li{margin:3px 0}table{border-collapse:collapse;margin:0 auto}td,th{padding:0;text-align:center}th{font-size:13px;font-weight:600;opacity:.85;padding:4px 2px}th.r{text-align:right;padding-right:8px;font-size:15px}td b{display:grid;place-content:center;width:46px;height:46px;margin:1px;border-radius:8px;background:#fff2;font-size:22px}td.g{padding-left:10px}.s{writing-mode:vertical-rl;transform:rotate(180deg);height:64px}button{font:inherit;font-weight:700;color:#24304a;border:0;border-radius:14px;background:#fff;min-height:54px;width:100%;margin-top:14px}#m{text-align:center;min-height:1.4em;margin:10px 0 0}</style><p id=t></p><ol id=c></ol><table id=g></table><p id=m></p><button id=k>Check</button><script>
+let C=[['owns the',['dog','cat','fish']],['drinks',['tea','coffee','juice']],['likes',['red','blue','green']],['plays',['chess','tennis','piano']]],P=['Ana','Ben','Cleo','Dev','Eli','Fay'],
+R=n=>Math.random()*n|0,mx=a=>{for(let i=a.length;i;){let j=R(i--);[a[i],a[j]]=[a[j],a[i]]}return a},
+S=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}},
+W=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],pp,cs,sol,st,M,done,n=+S('n')||0,T0
+let H='Tap a box: ✕ rules out, ● is the match.',neg=v=>v=='owns the'?'does not own the':'does not '+v.slice(0,-1)
+let make=()=>{let k=mx([0,1,2,3]).slice(0,2);cs=k.map(i=>({v:C[i][0],o:C[i][1]}));pp=mx(P.slice()).slice(0,3)
+sol=[W[R(6)],W[R(6)]];let all=[];for(let a of W)for(let b of W)all.push([a,b]);let L=[],cand=all,tries=0
+let mk=()=>{let y=R(10)<3,t;if(R(10)<6){let g=R(2),p=R(3),v=y?sol[g][p]:(sol[g][p]+1+R(2))%3;t=[0,g,p,v,y]}else{let p=R(3),v=y?sol[1][p]:(sol[1][p]+1+R(2))%3;t=[1,sol[0][p],v,y]}return t}
+let ok=(c,x)=>c[0]?(x[1][x[0].indexOf(c[1])]==c[2])==c[3]:(x[c[1]][c[2]]==c[3])==c[4]
+while(cand.length>1&&tries++<99){let c=mk();let f=cand.filter(x=>ok(c,x));if(f.length<cand.length){L.push(c);cand=f}}
+for(let i=L.length;i--;){let o=L.filter((_,j)=>j!=i);if(all.filter(x=>o.every(c=>ok(c,x))).length==1)L=o}
+return cand.length>1?[]:L}
+let say=c=>{if(c[0]){let a=cs[0],b=cs[1];return'Whoever '+a.v+' '+a.o[c[1]]+' '+(c[3]?b.v:neg(b.v))+' '+b.o[c[2]]+'.'}let a=cs[c[1]];return pp[c[2]]+' '+(c[4]?a.v:neg(a.v))+' '+a.o[c[3]]+'.'}
+let draw=()=>{let h='<tr><th></th>'+cs.map((a,g)=>a.o.map((o,i)=>'<th><div class=s>'+o+'</div></th>').join('')).join('')+'</tr>'
+pp.forEach((p,r)=>{h+='<tr><th class=r>'+p+'</th>';for(let g=0;g<2;g++)for(let i=0;i<3;i++)h+='<td class="'+(g&&!i?'g':'')+'"><b data-k='+g+r+i+'>'+['','✕','●'][M[g][r][i]]+'</b></td>';h+='</tr>'});g.innerHTML=h}
+let set=(G,r,i,v)=>{M[G][r][i]=v;if(v==2)for(let j=0;j<3;j++){if(j!=i&&M[G][r][j]!=2)M[G][r][j]=1;if(j!=r&&M[G][j][i]!=2)M[G][j][i]=1}}
+g.onclick=e=>{let b=e.target.closest('b');if(!b||done)return;let[G,r,i]=[...b.dataset.k].map(Number);set(G,r,i,(M[G][r][i]+1)%3);m.textContent='';draw()}
+k.onclick=()=>{if(done)return go();let full=1,right=1;for(let G=0;G<2;G++)for(let r=0;r<3;r++){let x=M[G][r].indexOf(2);if(x<0)full=0;else if(x!=sol[G][r])right=0}
+if(!right){m.textContent='That clashes with a clue.';return}
+if(!full){m.textContent='Fine so far. Fill every row.';return}
+done=1;n++;S('n',n);let s=Math.round((Date.now()-T0)/1e3),b=+S('b')||1e9;if(s<b)S('b',b=s);m.textContent='Solved in '+s+' s. Best '+b+' s.';k.textContent='New puzzle';t.textContent='Solved '+n}
+let go=()=>{let L;do L=make();while(L.length>6||L.length<3);c.innerHTML=L.map(x=>'<li>'+say(x)+'</li>').join('');M=[0,1].map(_=>[0,1,2].map(_=>[0,0,0]));done=0;k.textContent='Check';t.textContent='Solved '+n;m.textContent=H;T0=Date.now();draw()}
+go()</script>

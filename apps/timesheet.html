@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Time Sheet</title><meta name=icon content=🕔><meta name=theme-color content=#34495e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#34495e;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}input{user-select:text}::placeholder{color:#fffb}.r{display:flex;gap:8px;margin:8px 0}.r>*{flex:1}.on{background:#fff;color:#000}h3{margin:14px 0 4px;font-size:14px;opacity:.75;text-align:left}#L div{display:flex;align-items:center;gap:8px;text-align:left;border-bottom:1px solid #fff2;padding:2px 0;min-height:44px}#L span{flex:1}#L button{background:0;padding:0 10px;opacity:.7}.big{font:700 64px/1.1 system-ui;font-variant-numeric:tabular-nums;margin:8px 0}.s{display:flex;gap:8px}.s div{flex:1;background:#fff1;border-radius:14px;padding:8px 4px;font-size:13px}.s b{display:block;font-size:19px}.in{background:#3ecf8e;color:#032}</style><div class=big id=C>0:00</div><div id=st style=opacity:.8></div><div class=r><button id=B style=min-height:72px;font-size:22px onclick=tg()></button></div><div class=s id=S></div><h3>Shifts</h3><div id=L></div><script>
+let ld=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},sv=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}}
+let E=ld('ts',[])
+let hm=ms=>{let m=ms/6e4|0;return(m/60|0)+'h '+String(m%60).padStart(2,'0')+'m'}
+let tt=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})
+let open=()=>E.find(e=>!e.e),len=e=>(e.e||Date.now())-e.s
+tg=()=>{let o=open();if(o)o.e=Date.now();else E.unshift({s:Date.now()});sv('ts',E.slice(0,500));draw()}
+del=s=>{if(confirm('Delete this shift?'))E=E.filter(e=>e.s!=s),sv('ts',E),draw()}
+let draw=()=>{let o=open(),d=new Date,d0=new Date().setHours(0,0,0,0),w0=d0-((d.getDay()+6)%7)*864e5,tot=a=>a.reduce((s,e)=>s+len(e),0)
+C.textContent=o?hm(len(o)).replace('h ',':').replace('m',''):'0:00'
+st.textContent=o?'Clocked in at '+tt(o.s):'Not clocked in'
+B.textContent=o?'Clock out':'Clock in';B.className=o?'on':'in'
+S.innerHTML=`<div>Today<b>${hm(tot(E.filter(e=>e.s>=d0)))}</b></div><div>This week<b>${hm(tot(E.filter(e=>e.s>=w0)))}</b>from Monday</div>`
+L.innerHTML=E.slice(0,30).map(e=>`<div><span>${new Date(e.s).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})} ${tt(e.s)}–${e.e?tt(e.e):'now'}</span>${hm(len(e))}<button onclick=del(${e.s}) aria-label=Delete>✕</button></div>`).join('')||'<p>Tap Clock in to start a shift.</p>'}
+setInterval(draw,1e4);draw()</script>
