@@ -36,6 +36,20 @@ open reader/MiniReader.xcodeproj
 | 18 | VoiceOver | The found screen, cards and bar are all read out and reachable. |
 | 19 | Look at the logo beside "bitzy" on the scanning screen | The mosaic on a white tile, the same picture as the app icon. If it is blank, the Logo picture is missing from the asset catalog. |
 
+## Colour codes (an experiment)
+
+The colour code is on the website's `/color/` page. `ColorCode.swift` and the changes in `ScannerView.swift` were written without a compiler, so run the tests in Xcode first.
+
+| # | Do this | Should see |
+|---|---|---|
+| C1 | Run the tests in Xcode | `readsAColorCode` and `joinsColorLayersInAnyOrder` pass. |
+| C2 | Open `/color/` on a computer screen and point Bitzy at the big colour code | After a moment, the found screen for the app the page names, with the size the page shows. |
+| C3 | If C2 shows nothing at all, take a screenshot of the code, send it to the phone and use the photo button | The found screen. This means reading works and only the live camera does not notice the code. |
+| C4 | Scan the colour code with the iPhone's own Camera app | Bitzy opens and says it is one part of a colour code. |
+| C5 | Scan an ordinary code straight after | Works as before. |
+
+If C2 fails, the likely causes are, in order: the live camera does not read the magenta layer through the colours (C3 tells you), `capturePhoto` fails, or the three layers do not all read from the still picture (try closer, and a brighter screen).
+
 ## What did not change
 
 The network block, per-app storage, the hardware bridge, the bundle identifier, the `miniapp:` address and the saved-data keys.

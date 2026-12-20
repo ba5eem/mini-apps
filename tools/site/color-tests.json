@@ -1,0 +1,28 @@
+{
+  "photos": 20,
+  "app": {
+    "bytes": 1431,
+    "bw_squares": 129,
+    "color_squares": 77,
+    "bw": 360,
+    "color": 240,
+    "color_video": 360,
+    "print": null,
+    "print_unmixed": 320
+  },
+  "full": {
+    "bw_bytes": 2854,
+    "color_bytes": 8578,
+    "squares": 177,
+    "bw": 500,
+    "color": 550,
+    "color_video": 750,
+    "print_unmixed": 700
+  },
+  "six": {
+    "bytes": 17156,
+    "perfect": true,
+    "blurred": false,
+    "camera_colours": false
+  }
+}
