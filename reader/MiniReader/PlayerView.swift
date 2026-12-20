@@ -118,6 +118,46 @@ struct SandboxedWebView: UIViewRepresentable {
             }
         }
 
+        /// Without these three, WebKit skips `alert()`, `confirm()` and `prompt()` without showing anything.
+        private func present(_ alert: UIAlertController, in webView: WKWebView) async -> Bool {
+            var presenter = webView.window?.rootViewController
+            while presenter?.topmost is UIAlertController { try? await Task.sleep(for: .milliseconds(200)) }
+            presenter = presenter?.topmost
+            guard let presenter else { return false }
+            presenter.present(alert, animated: true)
+            return true
+        }
+
+        func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo) async {
+            await withCheckedContinuation { (reply: CheckedContinuation<Void, Never>) in
+                let alert = UIAlertController(title: app.title, message: message, preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in reply.resume() })
+                Task { if await !present(alert, in: webView) { reply.resume() } }
+            }
+        }
+
+        func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo) async -> Bool {
+            await withCheckedContinuation { reply in
+                let alert = UIAlertController(title: app.title, message: message, preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in reply.resume(returning: false) })
+                alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in reply.resume(returning: true) })
+                Task { if await !present(alert, in: webView) { reply.resume(returning: false) } }
+            }
+        }
+
+        func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?,
+                     initiatedByFrame frame: WKFrameInfo) async -> String? {
+            await withCheckedContinuation { reply in
+                let alert = UIAlertController(title: app.title, message: prompt, preferredStyle: .alert)
+                alert.addTextField { $0.text = defaultText }
+                alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in reply.resume(returning: nil) })
+                alert.addAction(UIAlertAction(title: "OK", style: .default) { [weak alert] _ in
+                    reply.resume(returning: alert?.textFields?.first?.text ?? "")
+                })
+                Task { if await !present(alert, in: webView) { reply.resume(returning: nil) } }
+            }
+        }
+
         /// Without this, WebKit turns down every request for the motion sensors and never asks.
         func webView(_ webView: WKWebView, requestDeviceOrientationAndMotionPermissionFor origin: WKSecurityOrigin,
                      initiatedByFrame frame: WKFrameInfo, decisionHandler: @escaping @MainActor (WKPermissionDecision) -> Void) {
