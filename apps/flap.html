@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Flap</title><meta name=icon content=🐤><meta name=theme-color content=#17a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#17a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,on=0,s=0,b=0,l=0,w=0,played=0
+c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px';x.scale(k,k);x.textAlign='center'
+try{b=+localStorage.b||0}catch(e){}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let over=()=>{on=0;played=1;w=performance.now()+500;b=Math.max(b,s);try{localStorage.b=b}catch(e){}}
+let R=(f,X,Y,a,h)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let y,v,d,P,z
+let start=()=>{s=0;on=1;y=H/2;z=y-100;v=-250;d=0;P=[]}
+let tap=(X,Y)=>{v=-320}
+let step=t=>{let a=150+s*3,B=W/3
+v+=950*t;y+=v*t;d-=a*t
+if(d<0){let g=Math.max(135,200-s*3);d=240;z=Math.max(190,Math.min(H-90-g,z+Math.random()*320-160));P.push({x:W+30,g,y:z})}
+if(y<15)y=15,v=0
+for(let p of P){p.x-=a*t;R('#8e5',p.x-26,0,52,p.y);R('#8e5',p.x-26,p.y+p.g,52,H)
+if(!p.k&&p.x<B-40)p.k=1,s++
+if(Math.abs(p.x-B)<38&&(y-12<p.y||y+12>p.y+p.g))return over()}
+P=P.filter(p=>p.x>-30)
+x.font='32px system-ui';x.fillText('🐤',B,y+11)
+if(y>H-12)over()}
+onpointerdown=e=>{on?tap(e.clientX,e.clientY):performance.now()>w&&start()}
+let F=n=>{let t=Math.min(.03,(n-l)/1e3);l=n;x.clearRect(0,0,W,H)
+if(on){step(t);T(s,150,40)}else{T('Flap',H/2-40,44);T(played?'Score '+s+'  Best '+b:'Tap to flap through the gaps',H/2,18);T('Tap to play',H/2+40,18)}
+requestAnimationFrame(F)}
+F(0)</script>

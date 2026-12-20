@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset=utf-8><title>Breathe</title><meta name=icon content=🫧><meta name=theme-color content=#35a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100dvh;background:#35a;color:#fff;font:600 18px system-ui;display:grid;place-items:center;text-align:center;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}#o{width:74vmin;height:74vmin;border-radius:50%;background:#fff3;transform:scale(.45);transition:transform 4s ease-in-out;grid-area:1/1}#t{grid-area:1/1;font-size:28px}#n{position:fixed;bottom:60px;left:0;right:0}</style><div id=o></div><div id=t></div><div id=n></div><script>
+let h=0,i,N=0
+let next=()=>{let q=i++%4;if(!q&&i>1)N++
+t.textContent=['Breathe in','Hold','Breathe out','Hold'][q]
+if(q%2==0)o.style.transform=q?'scale(.45)':'scale(1)'
+n.textContent=N?N+(N>1?' breaths':' breath'):'Tap to stop'}
+let stop=()=>{clearInterval(h);h=0;o.style.transform='scale(.45)';t.textContent='Tap to start';n.textContent=N?N+(N>1?' breaths done':' breath done'):'Four seconds each: in, hold, out, hold'}
+onclick=()=>{if(h)return stop();i=N=0;next();h=setInterval(next,4e3)}
+stop()</script>

@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Stack</title><meta name=icon content=🥞><meta name=theme-color content=#523><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#523;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,on=0,s=0,b=0,l=0,w=0,played=0
+c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px';x.scale(k,k);x.textAlign='center'
+try{b=+localStorage.b||0}catch(e){}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let over=()=>{on=0;played=1;w=performance.now()+500;b=Math.max(b,s);try{localStorage.b=b}catch(e){}}
+let R=(f,X,Y,a,h)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let B,q,V,C
+let start=()=>{s=0;on=1;B=[{x:W/2-80,w:160}];q=0;V=1;C=0}
+let tap=(X,Y)=>{let p=B.at(-1),L=Math.max(q,p.x),r=Math.min(q,p.x)+p.w
+if(Math.abs(q-p.x)<6)L=p.x,r=L+p.w
+if(r-L<4)return over()
+B.push({x:L,w:r-L});s++;V=s%2?-1:1;q=s%2?W:0}
+let step=t=>{let p=B.at(-1),h=34,y=i=>H-100-i*h+C
+q+=V*(150+s*8)*t;if(q<=0)q=0,V=1;if(q>=W-p.w)q=W-p.w,V=-1
+C+=(Math.max(0,B.length*h-H+380)-C)*.15
+B.forEach((o,i)=>R('hsl('+(330+i*12)+' 80% 65%)',o.x,y(i),o.w,h-2))
+R('#fff',q,y(B.length),p.w,h-2)}
+onpointerdown=e=>{on?tap(e.clientX,e.clientY):performance.now()>w&&start()}
+let F=n=>{let t=Math.min(.03,(n-l)/1e3);l=n;x.clearRect(0,0,W,H)
+if(on){step(t);T(s,150,40)}else{T('Stack',H/2-40,44);T(played?'Score '+s+'  Best '+b:'Tap to drop. Line them up.',H/2,18);T('Tap to play',H/2+40,18)}
+requestAnimationFrame(F)}
+F(0)</script>

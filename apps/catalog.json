@@ -1,6 +1,16 @@
 [
-  { "file": "orbit.html", "about": "Circle the ring, grab gold, dodge red. Remembers your best score." },
-  { "file": "tip.html", "about": "Split a bill with a tip, between as many people as you like." },
-  { "file": "tally.html", "about": "Count anything. Tap the screen to add one. Remembers the count." },
-  { "file": "list.html", "about": "A quick checklist that remembers what’s left to do." }
+  { "file": "orbit.html", "kind": "game", "about": "Circle the ring, grab gold, dodge red. Remembers your best score." },
+  { "file": "dodge.html", "kind": "game", "about": "Tap left or right to slip past the falling blocks. Remembers your best score." },
+  { "file": "stack.html", "kind": "game", "about": "Drop each layer on the last. Miss the edge and it gets thinner." },
+  { "file": "flap.html", "kind": "game", "about": "Tap to flap the bird through the gaps." },
+  { "file": "snake.html", "kind": "game", "about": "Swipe to turn, eat the apples and don’t bite yourself." },
+  { "file": "echo.html", "kind": "game", "about": "Watch the colors light up, then tap them back in order." },
+  { "file": "bricks.html", "kind": "game", "about": "Drag the bat and knock out the whole wall." },
+  { "file": "tip.html", "kind": "utility", "about": "Split a bill with a tip, between as many people as you like." },
+  { "file": "tally.html", "kind": "utility", "about": "Count anything. Tap the screen to add one. Remembers the count." },
+  { "file": "list.html", "kind": "utility", "about": "A quick checklist that remembers what’s left to do." },
+  { "file": "timer.html", "kind": "utility", "about": "A countdown with quick presets. Beeps and flashes when time’s up." },
+  { "file": "dice.html", "kind": "utility", "about": "Roll one die, two dice or up to a D100, or flip a coin." },
+  { "file": "convert.html", "kind": "utility", "about": "Miles, pounds, Fahrenheit, feet and more. Works both ways." },
+  { "file": "breathe.html", "kind": "utility", "about": "A slow circle to breathe along with, four seconds at a time." }
 ]

@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bricks</title><meta name=icon content=🧱><meta name=theme-color content=#831><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#831;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,on=0,s=0,b=0,l=0,w=0,played=0
+c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px';x.scale(k,k);x.textAlign='center'
+try{b=+localStorage.b||0}catch(e){}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let over=()=>{on=0;played=1;w=performance.now()+500;b=Math.max(b,s);try{localStorage.b=b}catch(e){}}
+let R=(f,X,Y,a,h)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let p,X,Y,u,v,K,a=W/6,wall=()=>{K=[];for(let i=0;i<30;i++)K.push([i%6*a+a/2,205+(i/6|0)*26,i/6|0])}
+let start=()=>{s=0;on=1;p=W/2;X=p;Y=H-120;u=.4;v=-.9;wall()}
+let tap=(X,Y)=>{p=X}
+let step=t=>{let S=300+Math.min(s*2,220),i
+X+=u*S*t;Y+=v*S*t
+if(X<8)u=Math.abs(u);if(X>W-8)u=-Math.abs(u);if(Y<185)v=Math.abs(v)
+if(v>0&&Y>H-108&&Y<H-84&&Math.abs(X-p)<54){let d=(X-p)/54*1.1;u=Math.sin(d);v=-Math.cos(d)}
+i=K.findIndex(q=>Math.abs(X-q[0])<a/2+6&&Math.abs(Y-q[1])<18)
+if(i>=0){let q=K[i];Math.abs(X-q[0])-a/2>Math.abs(Y-q[1])-12?u=Math.abs(u)*Math.sign(X-q[0]):v=Math.abs(v)*Math.sign(Y-q[1]);K.splice(i,1);s++}
+if(!K.length&&Y>H/2)wall()
+K.forEach(q=>R('hsl('+(10+q[2]*14)+' 90% 62%)',q[0]-a/2+2,q[1]-11,a-4,22))
+R('#fff',p-46,H-98,92,14);x.beginPath();x.arc(X,Y,8,0,7);x.fill()
+if(Y>H)over()}
+onpointerdown=e=>{on?tap(e.clientX,e.clientY):performance.now()>w&&start()}
+onpointermove=e=>{p=Math.max(46,Math.min(W-46,e.clientX))}
+let F=n=>{let t=Math.min(.03,(n-l)/1e3);l=n;x.clearRect(0,0,W,H)
+if(on){step(t);T(s,150,40)}else{T('Bricks',H/2-40,44);T(played?'Score '+s+'  Best '+b:'Drag to move the bat',H/2,18);T('Tap to play',H/2+40,18)}
+requestAnimationFrame(F)}
+F(0)</script>

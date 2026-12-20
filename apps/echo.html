@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Echo</title><meta name=icon content=🔔><meta name=theme-color content=#428><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#428;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,on=0,s=0,b=0,l=0,w=0,played=0
+c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px';x.scale(k,k);x.textAlign='center'
+try{b=+localStorage.b||0}catch(e){}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let over=()=>{on=0;played=1;w=performance.now()+500;b=Math.max(b,s);try{localStorage.b=b}catch(e){}}
+let R=(f,X,Y,a,h)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let Q,i,m,show,L,a=(W-60)/2,G=['#f55','#fc3','#4d8','#5bf'],add=()=>{Q.push(Math.random()*4|0);show=1;m=-.6;i=0}
+let start=()=>{s=0;on=1;Q=[];L=-1;add()}
+let tap=(X,Y)=>{let p=(X>W/2)+2*(Y>230+a)
+if(show||Y<220||Y>240+2*a)return
+L=p;m=0
+if(Q[i]!=p)return over()
+if(++i==Q.length)s++,add()}
+let step=t=>{m+=t;let d=Math.max(.28,.6-s*.02),n=Math.floor(m/d),u=-1
+if(show){if(m>=0)u=m%d<d*.75?Q[n]:-1;else if(m<-.4)u=L;if(n>=Q.length)show=0,L=-1}else if(m<.2)u=L
+G.forEach((f,j)=>{x.globalAlpha=j==u?1:.35;R(f,20+j%2*(a+20),220+(j>>1)*(a+20),a,a)})
+x.globalAlpha=1;T(show?'Watch':'Your turn',185,18)}
+onpointerdown=e=>{on?tap(e.clientX,e.clientY):performance.now()>w&&start()}
+let F=n=>{let t=Math.min(.03,(n-l)/1e3);l=n;x.clearRect(0,0,W,H)
+if(on){step(t);T(s,150,40)}else{T('Echo',H/2-40,44);T(played?'Score '+s+'  Best '+b:'Watch the pattern, then repeat it',H/2,18);T('Tap to play',H/2+40,18)}
+requestAnimationFrame(F)}
+F(0)</script>

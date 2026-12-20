@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><title>Convert</title><meta name=icon content=📏><meta name=theme-color content=#9de><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0;min-height:100dvh;box-sizing:border-box;padding:120px 20px 40px;font:600 18px system-ui;background:#9de;color:#023}select,input,button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff;box-sizing:border-box}select{width:100%;padding:16px;appearance:none;-webkit-appearance:none;background:#023;color:#fff;text-align:center;text-align-last:center}label{display:block;margin-top:24px}input{width:100%;font-size:44px;font-weight:800;padding:12px 16px;margin-top:6px}button{margin-top:24px;padding:16px 24px;background:#0232}</style><select id=p aria-label=Units></select><label><span id=m></span><input id=a inputmode=decimal></label><label><span id=n></span><input id=z inputmode=decimal></label><button id=g>Switch + / −</button><script>
+let U=[['Kilometers','Miles',.6213712],['Kilograms','Pounds',2.2046226],['Celsius','Fahrenheit',1.8,32],['Centimeters','Inches',.3937008],['Meters','Feet',3.2808399],['Liters','US gallons',.2641721],['Grams','Ounces',.0352740],['Milliliters','US cups',.0042268]],u=0
+try{u=+localStorage.u||0}catch(e){}
+let num=e=>parseFloat(e.value.replace(',','.')),put=(e,v)=>e.value=isNaN(v)?'':+v.toPrecision(6)
+let go=()=>put(z,num(a)*U[u][2]+(U[u][3]||0)),back=()=>put(a,(num(z)-(U[u][3]||0))/U[u][2])
+let pick=()=>{m.textContent=U[u][0];n.textContent=U[u][1];go()}
+U.map((q,i)=>p.add(new Option(q[0]+' and '+q[1].replace('US ',''),i)))
+p.value=u;p.onchange=()=>{u=+p.value;try{localStorage.u=u}catch(e){};pick()}
+a.oninput=go;z.oninput=back
+g.onclick=()=>{put(a,-num(a));go()}
+a.value=1;pick()</script>

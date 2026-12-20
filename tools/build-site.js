@@ -13,29 +13,30 @@ const ink = hex => {
 };
 
 (async () => {
-  const links = [], panels = [];
-  for (const { file, about } of JSON.parse(read('apps/catalog.json'))) {
+  const panels = [], count = { game: 0, utility: 0 };
+  fs.mkdirSync(path.join(root, 'site/previews'), { recursive: true });
+  for (const { file, kind, about } of JSON.parse(read('apps/catalog.json'))) {
     const html = read('apps', file).trim(), link = pack(html), id = path.basename(file, '.html');
     const find = (re, what) => { const m = html.match(re); if (!m) throw new Error(`${file} has no ${what}`); return esc(m[1]); };
     const title = find(/<title>([^<]+)/, 'title'), icon = find(/name=icon content=([^ >]+)/, 'icon');
     const color = find(/name=theme-color content=(#(?:[0-9a-f]{3}){1,2})\b/i, 'theme-color');
     const size = `${(link.length / 1000).toFixed(1)} KB`;
-    // Draw every square a whole number of pixels wide, so codes stay crisp enough to scan.
+    // The page draws every square a whole number of pixels wide, so codes stay crisp enough to scan.
     const margin = 2, modules = QR.create(link, { errorCorrectionLevel: 'L' }).modules.size + margin * 2;
-    const width = modules * Math.max(1, Math.floor(440 / modules));
-    const qr = await QR.toString(link, { type: 'svg', errorCorrectionLevel: 'L', margin, width });
+    const qr = await QR.toString(link, { type: 'svg', errorCorrectionLevel: 'L', margin });
+    fs.copyFileSync(path.join(root, `apps/previews/${id}.jpg`), path.join(root, `site/previews/${id}.jpg`));
+    count[kind]++;
     console.log(`${title}: ${size}`);
-    links.push(`<a href="#${id}">${title}</a>`);
-    panels.push(`<section data-id="${id}" data-color="${color}" data-ink="${ink(color)}" style="--c:${color};--ink:${ink(color)}" aria-label="${title}">
-<div class="info"><h2><span aria-hidden="true">${icon}</span>${title}</h2><p>${esc(about)}</p><p class="size">${size}, all of it in the code</p>
-<div class="actions"><a class="add" href="${link}">Add to Mini Reader</a><button class="copy">Copy</button><button class="try">Try it</button></div></div>
-<div class="screen"><iframe title="${title}, running live" sandbox="allow-scripts" data-app="${esc(html)}"></iframe></div>
+    panels.push(`<section id="${id}" data-kind="${kind}" style="--c:${color};--ink:${ink(color)};--n:${modules}" aria-label="${title}">
+<div class="info"><h2><span aria-hidden="true">${icon}</span>${title}</h2><p>${esc(about)}</p><p class="size">${size}, all of it in the code</p></div>
+<button class="shot" data-title="${title}" data-app="${esc(html)}" aria-label="Try ${title}"><img src="previews/${id}.jpg" width="360" height="779" alt="" loading="lazy"></button>
 <div class="qr" role="img" aria-label="QR code for ${title}">${qr}</div>
+<div class="actions"><a class="add" href="${link}">Add to Mini Reader</a><button class="copy">Copy</button><button class="try">Try it</button></div>
 </section>`);
   }
   const page = read('tools/site-template.html')
     .replace('FONT', () => fs.readFileSync(path.join(__dirname, 'gabarito.woff2')).toString('base64'))
-    .replace('<!--LINKS-->', () => links.join('\n')).replace('<!--PANELS-->', () => panels.join('\n'));
-  fs.mkdirSync(path.join(root, 'site'), { recursive: true });
+    .replace('ALL', count.game + count.utility).replace('GAMES', count.game).replace('UTILITIES', count.utility)
+    .replace('<!--PANELS-->', () => panels.join('\n'));
   fs.writeFileSync(path.join(root, 'site/index.html'), page);
 })().catch(e => { console.error(e.message); process.exit(1); });

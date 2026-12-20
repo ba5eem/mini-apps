@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>DODGE</title><meta name=icon content=⬇️><meta name=theme-color content=#112><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#112;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,on=0,s=0,b=0,l=0,w=0,played=0
+c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px';x.scale(k,k);x.textAlign='center'
+try{b=+localStorage.b||0}catch(e){}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let over=()=>{on=0;played=1;w=performance.now()+500;b=Math.max(b,s);try{localStorage.b=b}catch(e){}}
+let p=W/2,obs=[],tmr=0,spd=120
+let start=()=>{s=0;on=1;p=W/2;obs=[];tmr=0;spd=120}
+let tap=(X,Y)=>{p+=X<W/2?-40:40;p=Math.max(30,Math.min(W-30,p))}
+let step=t=>{tmr+=t;spd=120+s*4;if(tmr>Math.max(.4,1.2-s*.02)){tmr=0;obs.push({x:20+Math.random()*(W-40),y:180})}
+for(let i=obs.length-1;i>=0;i--){let o=obs[i];o.y+=spd*t;if(o.y>H-60){obs.splice(i,1);s++}else if(Math.abs(o.x-p)<28&&o.y>H-110&&o.y<H-50){over();break}}
+x.fillStyle='#0f8';x.fillRect(p-20,H-90,40,30);x.fillStyle='#f44';obs.forEach(o=>x.fillRect(o.x-15,o.y,30,30))}
+onpointerdown=e=>{on?tap(e.clientX,e.clientY):performance.now()>w&&start()}
+let F=n=>{let t=Math.min(.03,(n-l)/1e3);l=n;x.clearRect(0,0,W,H)
+if(on){step(t);T(s,150,40)}else{T('DODGE',H/2-40,44);T(played?'Score '+s+'  Best '+b:'Tap L/R to dodge',H/2,18);T('Tap to play',H/2+40,18)}
+requestAnimationFrame(F)}
+F(0)</script>

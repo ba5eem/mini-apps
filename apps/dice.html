@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dice</title><meta name=icon content=🎲><meta name=theme-color content=#b26><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;min-height:100dvh;box-sizing:border-box;padding:120px 20px 40px;font:600 18px system-ui;background:#b26;color:#fff;display:flex;flex-direction:column;touch-action:manipulation;user-select:none;-webkit-user-select:none}#o{flex:1;display:grid;place-content:center;text-align:center;font-size:34vw;font-weight:800;line-height:1;cursor:pointer}#o small{font-size:18px;margin-top:16px}#o.r{opacity:.5}#p{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}button{font:inherit;color:#fff;border:0;border-radius:14px;background:#0003;padding:16px 0}button.on{background:#fff;color:#b26}</style><div id=o></div><div id=p></div><script>
+let K={'Coin':[1,2],'1 die':[1,6],'2 dice':[2,6],'D10':[1,10],'D20':[1,20],'D100':[1,100]},a='1 die',h
+try{if(K[localStorage.a])a=localStorage.a}catch(e){}
+let show=t=>{let[n,f]=K[a],v=[];while(n--)v.push(Math.random()*f+1|0)
+let r=a=='Coin'?['Heads','Tails'][v[0]-1]:v.reduce((x,y)=>x+y)
+o.innerHTML=r+'<small>'+(t?'&nbsp;':v[1]?v.join(' + '):'Tap to roll again')+'</small>';o.style.fontSize=a=='Coin'?'20vw':''}
+let roll=()=>{clearInterval(h);let n=8;o.className='r';h=setInterval(()=>{show(--n);if(!n)clearInterval(h),o.className=''},60)}
+for(let q in K){let e=document.createElement('button');e.textContent=q;e.className=q==a?'on':'';e.onclick=()=>{a=q;for(let z of p.children)z.className=z==e?'on':'';try{localStorage.a=a}catch(e){};roll()};p.append(e)}
+o.onclick=roll
+roll()</script>

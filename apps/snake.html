@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Snake</title><meta name=icon content=🐍><meta name=theme-color content=#243><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#243;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,on=0,s=0,b=0,l=0,w=0,played=0
+c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px';x.scale(k,k);x.textAlign='center'
+try{b=+localStorage.b||0}catch(e){}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let over=()=>{on=0;played=1;w=performance.now()+500;b=Math.max(b,s);try{localStorage.b=b}catch(e){}}
+let R=(f,X,Y,a,h)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let N=15,z=(W-24)/N|0,M=(H-230)/z|0,S,D,Q,A,O,f,m,g=(W-z*N)/2
+let food=()=>{do f=[Math.random()*N|0,Math.random()*M|0];while(S.some(q=>q+''==f))}
+let start=()=>{s=0;on=1;S=[[7,9],[7,10],[7,11]];D=[0,-1];Q=[];m=0;food()}
+let tap=(X,Y)=>{}
+let step=t=>{m+=t
+if(m>Math.max(.08,.18-s*.003)){m=0;D=Q.shift()||D
+let n=[S[0][0]+D[0],S[0][1]+D[1]]
+if(n+''==f){S.unshift(n);s++;food()}else{S.pop()
+if(n[0]<0||n[1]<0||n[0]>=N||n[1]>=M||S.some(q=>q+''==n))return over()
+S.unshift(n)}}
+R('#132',g,180,z*N,z*M)
+S.forEach((q,i)=>R(i?'#7d5':'#cf8',g+q[0]*z+1,180+q[1]*z+1,z-2,z-2))
+x.font=z+'px system-ui';x.fillText('🍎',g+f[0]*z+z/2,180+f[1]*z+z*.86)}
+onpointerdown=e=>{on?tap(e.clientX,e.clientY):performance.now()>w&&start()}
+addEventListener('pointerdown',e=>{A=e.clientX;O=e.clientY})
+onpointermove=e=>{if(!on||!e.buttons)return
+let X=e.clientX-A,Y=e.clientY-O,q=Q.at(-1)||D
+if(Math.hypot(X,Y)<22)return
+A=e.clientX;O=e.clientY
+let n=Math.abs(X)>Math.abs(Y)?[Math.sign(X),0]:[0,Math.sign(Y)]
+if(n[0]*q[0]+n[1]*q[1]==0&&Q.length<3)Q.push(n)}
+let F=n=>{let t=Math.min(.03,(n-l)/1e3);l=n;x.clearRect(0,0,W,H)
+if(on){step(t);T(s,150,40)}else{T('Snake',H/2-40,44);T(played?'Score '+s+'  Best '+b:'Swipe to turn. Eat the apples.',H/2,18);T('Tap to play',H/2+40,18)}
+requestAnimationFrame(F)}
+F(0)</script>
