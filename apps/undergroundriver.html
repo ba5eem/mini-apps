@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Underground River</title><meta name=icon content=🛶><meta name=theme-color content=#142a2e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='ur',TITLE='Underground River',ITEM='',BG='#142a2e'
+let DATA=`
+1|Your guide, Ines, pushes the raft into the cave mouth. Your headlamps light glittering walls. The river is calm and cold.|Paddle in>2
+2|The tunnel splits. The left branch is quiet. The right branch roars and the current tugs you toward it.|Steer left>3|Let the current take you right>4
+3|A chamber opens, full of stone columns. Pale blind fish dart in the shallows. Your lamp flickers.|Swap in the spare battery>5+light|Keep going>6
+4|You shoot down a chute and spin into rapids. Ines yells, "Lean in!" A paddle snaps.|Grab the rope line>6|Paddle with your hands>7
+5|Your bright lamp shows old chalk arrows on the wall, left by cave explorers long ago.|Follow the arrows>8|Explore a side crawl>7
+6|The water rises fast. Rain outside is flooding the cave. Ines points to a high ledge.|Climb to the ledge>8|Race the flood downstream>7
+7|In the dark you bump into a wall and the raft flips. You surface gasping in a pocket of air.|Shout for Ines>E3|Feel along the wall>8?light
+8|You find a shaft of daylight high above and a narrow passage climbing toward it.|Climb out>E1?light|Wait for the water to drop>E2
+E1|Daylight|You squeeze out into a sunny meadow a mile from the start. Ines marks the new exit on her map and names it after you.
+E2|The Long Wait|You and Ines sit on the ledge through the night. By morning the water falls and you paddle out, cold, hungry and very proud.
+E3|Rescued|Ines finds you by your voice and pulls you onto the raft. You float out the way you came, shaking, and agree that next time you'll pack a spare battery.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

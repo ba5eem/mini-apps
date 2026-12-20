@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fuel Cost Split</title><meta name=icon content=⛽><meta name=theme-color content=#7c2d12><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:28px 18px max(20px,env(safe-area-inset-bottom));background:#7c2d12;color:#fff;font:600 17px system-ui;touch-action:manipulation}h1{margin:0;font-size:24px;text-align:center}#o{height:86px;text-align:center;padding-top:6px}#o b{display:block;font-size:40px;font-variant-numeric:tabular-nums}#o span{opacity:.85;font-size:15px}.u{display:flex;gap:8px;margin:12px 0}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;flex:1}.u .on{background:#fff;color:#7c2d12}label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;min-height:52px}input{font:inherit;width:42%;min-height:48px;border:0;border-radius:12px;padding:0 12px;text-align:right;font-size:18px}#r{display:flex;align-items:center;gap:10px}#r button{width:52px;flex:none;font-size:24px}#n{min-width:2ch;text-align:center;font-size:22px}</style><h1>Fuel Cost Split</h1><div id=o></div><div class=u id=U><button data-m=0>Miles · mpg · $/gal</button><button data-m=1>km · L/100 km · per L</button></div><label><span id=l1>Trip distance</span><input id=d placeholder=300 inputmode=decimal></label><label><span id=l2>Fuel economy</span><input id=e placeholder=30 inputmode=decimal></label><label><span id=l3>Fuel price</span><input id=p placeholder=3.50 inputmode=decimal></label><div class=u id=T><button data-t=0>One way</button><button data-t=1>Round trip</button></div><label>People sharing<span id=r><button id=mi>−</button><b id=n>2</b><button id=pl>+</button></span></label><script>
+let S={m:0,t:0,n:2,d:'',e:'',p:''}
+try{Object.assign(S,JSON.parse(localStorage.fcs))}catch(e){}
+d.value=S.d;e.value=S.e;p.value=S.p
+let z=v=>parseFloat((v+'').replace(',','.'))
+let up=()=>{S.d=d.value;S.e=e.value;S.p=p.value;try{localStorage.fcs=JSON.stringify(S)}catch(x){}
+U.querySelectorAll('button').forEach(b=>b.className=+b.dataset.m==S.m?'on':'');T.querySelectorAll('button').forEach(b=>b.className=+b.dataset.t==S.t?'on':'');n.textContent=S.n
+l1.textContent='Distance ('+(S.m?'km':'miles')+')';l2.textContent=S.m?'L per 100 km':'Miles per gallon';l3.textContent='Price per '+(S.m?'liter':'gallon')
+let D=z(S.d)*(S.t?2:1),E=z(S.e),P=z(S.p);if(!(D>0&&E>0&&P>=0)){o.innerHTML='<span>Enter distance, economy and price</span>';return}
+let F=S.m?D*E/100:D/E,C=F*P;o.innerHTML='<b>'+(C/S.n).toFixed(2)+' each</b><span>'+F.toFixed(1)+(S.m?' L':' gal')+' · total '+C.toFixed(2)+' · '+S.n+' people</span>'}
+U.onclick=v=>{let b=v.target.closest('button');if(b){S.m=+b.dataset.m;up()}}
+T.onclick=v=>{let b=v.target.closest('button');if(b){S.t=+b.dataset.t;up()}}
+mi.onclick=()=>{S.n>1&&S.n--;up()};pl.onclick=()=>{S.n<20&&S.n++;up()}
+oninput=up;up()</script>

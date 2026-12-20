@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Marbling</title><meta name=icon content=🍥><meta name=theme-color content=#efe6d2><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;overflow:hidden;background:#efe6d2;font:600 15px system-ui;user-select:none;-webkit-user-select:none;color:#433}canvas{position:fixed;inset:0;touch-action:none}#m{position:fixed;top:66px;width:100%;text-align:center;pointer-events:none}#b{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 10px max(14px,env(safe-area-inset-bottom));background:#efe6d2d0}button{flex:1;min-height:50px;font:inherit;color:#433;background:#0001;border:0;border-radius:12px}#k{flex:0 0 50px;border:3px solid #433}</style><canvas id=c></canvas><p id=m>Tap to drop paint. Drag to comb it.</p><div id=b><button id=k aria-label="Paint color"></button><button id=a>Drop ×5</button><button id=u>Undo</button><button id=r>New bath</button></div><script>
+let x=c.getContext('2d'),d=devicePixelRatio,W,H,D=[],C=['#1d3557','#e63946','#f1c453','#2a9d8f','#264653','#f4a261','#6d597a','#fdfcf7'],ci=0,st=null,mv=0,hs=[]
+let S=()=>{W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(d,0,0,d,0,0);dr()}
+let dr=()=>{x.fillStyle='#efe6d2';x.fillRect(0,0,W,H);for(let p of D){x.fillStyle=p.c;x.beginPath();for(let q of p.v)x.lineTo(q[0],q[1]);x.fill()}}
+let sn=()=>{hs.push(JSON.stringify(D));hs.length>15&&hs.shift()}
+let drop=(X,Y,r)=>{for(let p of D)for(let q of p.v){let dx=q[0]-X,dy=q[1]-Y,m=Math.sqrt(1+r*r/(dx*dx+dy*dy||1e-3));q[0]=X+dx*m;q[1]=Y+dy*m}
+let v=[];for(let i=0;i<120;i++){let a=i*Math.PI/60;v.push([X+r*Math.cos(a),Y+r*Math.sin(a)])}D.push({c:C[ci],v});D.length>70&&D.shift();ci=(ci+1)%C.length;col();dr()}
+let comb=(X,Y,mx,my)=>{let L=Math.hypot(mx,my);if(!L)return;let ux=mx/L,uy=my/L
+for(let p of D)for(let q of p.v){let dd=Math.abs((q[0]-X)*uy-(q[1]-Y)*ux),f=L*16/(dd+16);q[0]+=ux*f;q[1]+=uy*f}dr()}
+let col=()=>{k.style.background=C[ci]}
+c.onpointerdown=e=>{st=[e.clientX,e.clientY];mv=0;sn()}
+c.onpointermove=e=>{if(!st)return;let X=e.clientX,Y=e.clientY;if(mv||Math.hypot(X-st[0],Y-st[1])>8){mv=1;comb(X,Y,X-st[0],Y-st[1]);st=[X,Y]}}
+c.onpointerup=e=>{if(st&&!mv){drop(e.clientX,e.clientY,26+Math.random()*30);m.textContent='Keep dropping, then drag through it.'}st=null}
+k.onclick=()=>{ci=(ci+1)%C.length;col()}
+a.onclick=()=>{sn();for(let i=0;i<5;i++)drop(W*(.25+Math.random()*.5),H*(.25+Math.random()*.45),30+Math.random()*40)}
+u.onclick=()=>{hs.length&&(D=JSON.parse(hs.pop()),dr())}
+r.onclick=()=>{sn();D=[];dr();m.textContent='Tap to drop paint. Drag to comb it.'}
+onresize=S;S();for(let i=0;i<9;i++)drop(W*(.2+Math.random()*.6),H*(.2+Math.random()*.5),30+Math.random()*50);comb(W/2,H*.45,0,40);col()
+</script>

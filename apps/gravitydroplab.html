@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Gravity Drop Lab</title><meta name=icon content=🪂><meta name=theme-color content=#123a5a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;color:#fff;font:600 17px/1.2 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:0 16px max(20px,env(safe-area-inset-bottom))}#t{margin:56px 0 0;font-size:26px;font-variant-numeric:tabular-nums}#u{margin:2px 0 6px;opacity:.85;font-size:15px;min-height:2.7em}canvas{flex:1;min-height:0;width:100%}label{display:block;margin-top:8px;font-size:15px}input{width:100%;height:36px}div{display:flex;gap:8px;margin-top:8px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px}body{background:#123a5a}input{accent-color:#7df}.on{background:#7df;color:#123a5a}</style><p id=t></p><p id=u></p><canvas id=v></canvas><label id=k></label><input id=r type=range min=1 max=100 value=20 aria-label=Height><div id=p></div><div><button id=s>Drop</button></div><script>
+let x=v.getContext('2d'),W,H,G=[['Earth',9.81],['Moon',1.62],['Mars',3.71],['Jupiter',24.8]],g=0,h=20,t0=-1,y=0,lt,done=0
+let fit=()=>{W=v.width=v.clientWidth*2;H=v.height=v.clientHeight*2}
+let T=()=>Math.sqrt(2*h/G[g][1])
+let ui=()=>{h=+r.value;k.textContent='Drop height '+h+' m';t0=-1;y=0;done=0;t.textContent='Fall time '+T().toFixed(2)+' s';u.textContent='On '+G[g][0]+' it lands at '+(G[g][1]*T()).toFixed(1)+' m/s. With no air, a feather and a hammer fall together.';s.textContent='Drop';[...p.children].forEach((b,i)=>b.className=i==g?'on':'')}
+G.forEach((q,i)=>{let b=document.createElement('button');b.textContent=q[0];b.onclick=()=>{g=i;ui()};p.append(b)})
+r.oninput=ui
+s.onclick=()=>{t0=performance.now();done=0;s.textContent='Falling…'}
+let f=now=>{if(v.clientWidth*2!=W||v.clientHeight*2!=H)fit()
+let e=0;if(t0>=0){e=(now-t0)/1e3;if(e>=T()){e=T();if(!done){done=1;s.textContent='Landed in '+e.toFixed(2)+' s · drop again'}}y=.5*G[g][1]*e*e}
+x.clearRect(0,0,W,H);let top=40,bot=H-30,sc=(bot-top)/h,bx=W*.6
+x.fillStyle='#fff3';x.fillRect(0,bot,W,30);x.fillRect(bx-80,top-14,110,10)
+x.fillStyle='#fff8';x.font='24px system-ui';x.textAlign='left';let st=h>50?20:h>20?10:h>5?2:1
+for(let m=0;m<=h;m+=st){let yy=bot-m*sc;x.fillRect(30,yy,18,3);x.fillText(m+' m',56,yy+8)}
+x.fillStyle='#7df';x.beginPath();x.arc(bx,top+y*sc-22,22,0,7);x.fill()
+x.fillStyle='#fff';x.textAlign='right';x.fillText(e.toFixed(2)+' s · '+(G[g][1]*e).toFixed(1)+' m/s',W-20,40)
+requestAnimationFrame(f)}
+fit();ui();requestAnimationFrame(f)</script>

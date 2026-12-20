@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>River Crossing</title><meta name=icon content=🐐><meta name=theme-color content=#1d3b23><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#1d3b23;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:14px;min-height:48px}h1{margin:0 0 6px;font-size:30px}p{margin:0 0 10px}.m{background:#fff;color:#1d3b23}.r{display:flex;gap:10px;max-width:380px;margin:0 auto 10px}.r>*{flex:1}.k{min-height:76px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;background:#4c7a3a;border-radius:14px;padding:8px;max-width:380px;margin:auto}.k button,.b button{font-size:34px;padding:4px;width:58px;height:58px;background:#0002}#w{background:#2c6e9e;max-width:380px;margin:6px auto;border-radius:14px;padding:8px;display:flex;flex-direction:column;height:170px}.b{display:flex;gap:6px;justify-content:center;align-items:center;min-height:70px;width:170px;margin:0 auto;background:#8b5a2b;border-radius:10px 10px 40px 40px}#t{min-height:46px}</style><h1 id=m></h1><p id=t></p><div class=k id=F></div><div id=w><div class=b id=B></div></div><div class=k id=N></div><p></p><div class=r><button id=u>Undo</button><button id=x class=m>Cross ⇅</button></div><div class=r><button id=z>Restart</button><button id=n>Other puzzle</button></div><script>
+let L=[{n:'Farmer’s Trip',e:['🧑‍🌾','🐺','🐐','🥬'],c:2,h:'Get everyone across. The farmer rows and takes one thing. Never leave the wolf with the goat, or the goat with the cabbage.',p:7,
+ok:s=>[[1,2],[2,3]].every(([a,b])=>!(s[a]==s[b]&&s[a]!=s[0])),row:a=>a.includes(0)},
+{n:'Hikers and Bears',e:['🧍','🧍','🧍','🐻','🐻','🐻'],c:2,h:'Get all six across. Two fit in the boat and anyone can row. Bears may never outnumber hikers on a bank that has hikers.',p:11,
+ok:s=>[0,1].every(k=>{let h=s.slice(0,3).filter(v=>v==k).length,b=s.slice(3).filter(v=>v==k).length;return!h||b<=h}),row:a=>a.length>0}],lv=0,S,b,A,H,k,end,bs={}
+try{bs=JSON.parse(localStorage.rcBest)||{}}catch(e){}
+let Y=L[0]
+let btn=(p,i)=>{let e=document.createElement('button');e.textContent=Y.e[i];e.onclick=()=>tap(i);p.append(e)}
+let tap=i=>{if(end||S[i]!=b)return;let j=A.indexOf(i);j<0?A.length<Y.c&&A.push(i):A.splice(j,1);draw()}
+let draw=()=>{F.innerHTML=N.innerHTML=B.innerHTML='';S.map((s,i)=>btn(A.includes(i)?B:s?F:N,i));w.style.justifyContent=b?'flex-start':'flex-end'
+m.textContent=end==2?'Everyone across!':end?'Oh no!':Y.n
+t.textContent=end==2?`Done in ${k} crossings (fewest is ${Y.p}). Best: ${bs[lv]}`:end?end:Y.h
+x.disabled=!!end;u.disabled=!H.length||end==2}
+let start=()=>{Y=L[lv];S=Y.e.map(_=>0);b=0;A=[];H=[];k=0;end=0;draw()}
+x.onclick=()=>{if(!Y.row(A)){t.textContent=lv?'Someone has to be in the boat.':'Only the farmer can row.';return}
+H.push([[...S],b]);b^=1;A.map(i=>S[i]=b);A=[];k++
+if(!Y.ok(S))end=lv?'The bears outnumbered the hikers. Undo and try again.':'Something got eaten! Undo and try again.'
+else if(S.every(v=>v)){end=2;if(!bs[lv]||k<bs[lv])bs[lv]=k;try{localStorage.rcBest=JSON.stringify(bs)}catch(e){}}draw()}
+u.onclick=()=>{[S,b]=H.pop();A=[];k--;end=0;draw()}
+z.onclick=start;n.onclick=()=>{lv^=1;start()}
+start()</script>

@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tree Age Estimator</title><meta name=icon content=🎄><meta name=theme-color content=#3d5a2a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:56px 18px max(30px,env(safe-area-inset-bottom));background:#3d5a2a;color:#fff;font:16px/1.4 system-ui;text-align:center;user-select:none;-webkit-user-select:none}h1{margin:0 0 6px;font-size:22px}p{margin:6px 0;opacity:.9}canvas{display:block;margin:10px auto;width:170px;height:170px}#a{font:800 44px system-ui;margin:0}.r{display:flex;gap:8px;margin:10px 0}button,select,input{font:inherit;font-size:18px;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;flex:1;padding:0 10px}input{text-align:center;min-width:0;background:#fff;color:#223}select{width:100%;background:#fff;color:#223}option{color:#223}</style><h1>Tree Age Estimator</h1><p>Wrap a tape around the trunk at chest height (1.4 m).</p><canvas id=c width=340 height=340></canvas><p id=a></p><p id=d></p><select id=s></select><div class=r><button id=m>−</button><input id=g type=number inputmode=decimal><button id=p>+</button><button id=u></button></div><p style=font-size:14px>A rough guide for trees growing in the open. Forest trees grow slower and can be much older. Counting rings on a stump is the only sure way.</p><script>
+let T='Silver maple:3,Red maple:4.5,Sugar maple:5.5,Norway maple:4.5,White oak:5,Red oak:4,Pin oak:3,White birch:5,River birch:3.5,American elm:4,White ash:5,Green ash:4,Black walnut:4.5,Black cherry:5,Shagbark hickory:7.5,American beech:6,Basswood:3,Cottonwood:2,Quaking aspen:2,Dogwood:7,Redbud:7,Horse chestnut:8,Sweetgum:4,Tulip tree:3,Sycamore:4,White pine:5,Scotch pine:3.5,Douglas fir:5,Blue spruce:4.5,Other or unsure:4.5'.split(',').map(t=>t.split(':'))
+let S={s:0,g:150,u:0},x=c.getContext('2d')
+try{Object.assign(S,JSON.parse(localStorage.tae))}catch(e){}
+s.innerHTML=T.map((t,i)=>'<option value='+i+'>'+t[0]+'</option>').join('');s.value=S.s
+let go=f=>{let cm=S.g*(S.u?2.54:1),dia=cm/Math.PI,age=Math.round(dia/2.54*T[S.s][1])
+u.textContent=S.u?'in':'cm';if(!f)g.value=S.g
+a.textContent=cm>0?'≈ '+age+' years':'—'
+d.textContent=cm>0?'Trunk about '+(S.u?(dia/2.54).toFixed(1)+' in':dia.toFixed(0)+' cm')+' across · growth factor '+T[S.s][1]:'Enter the girth'
+x.clearRect(0,0,340,340);x.fillStyle='#c9a46a';x.beginPath();x.arc(170,170,165,0,7);x.fill();x.lineWidth=10;x.strokeStyle='#5a3a1e';x.stroke()
+let n=Math.min(age,60),k=age>60?' each ring = '+Math.ceil(age/60)+' years':'';x.lineWidth=1.5;x.strokeStyle='#8a6236'
+for(let i=1;i<=n;i++){x.beginPath();x.arc(170,170,160*Math.sqrt(i/n),0,7);x.stroke()}
+d.textContent+=k&&' ·'+k;try{localStorage.tae=JSON.stringify(S)}catch(e){}}
+s.onchange=()=>{S.s=+s.value;go()}
+g.oninput=()=>{S.g=Math.max(0,+g.value||0);go(1)}
+m.onclick=()=>{S.g=Math.max(0,S.g-(S.u?1:5));go()}
+p.onclick=()=>{S.g+=S.u?1:5;go()}
+u.onclick=()=>{S.g=Math.round(S.u?S.g*2.54:S.g/2.54);S.u^=1;go()}
+go()</script>

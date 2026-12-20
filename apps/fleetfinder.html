@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fleet Finder</title><meta name=icon content=🚢><meta name=theme-color content=#0b2440><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(30px + env(safe-area-inset-bottom));background:#0b2440;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:16px}h1{margin:0 0 6px;font-size:30px}p{margin:0 0 14px}.m{background:#fff;color:#0b2440}.r{display:flex;gap:10px;max-width:380px;margin:auto}.r>*{flex:1}#g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:380px;margin:0 auto 14px}#g>*{aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:0;border-radius:8px}#g button{background:#ffffff1a;font-size:26px}#g .s{background:#ffd166;color:#0b2440}#g .w{background:#2a6fb0}#g .f{outline:3px solid #fff8;outline-offset:-3px}.ok{color:#7ee08a}.bad{color:#ff7a7a}#f{letter-spacing:2px;color:#ffd166}</style><h1 id=m>Fleet Finder</h1><p id=t></p><p id=f>▮▮▮ ▮▮ ▮▮ ▮ ▮ ▮</p><div id=g></div><div class=r><button id=z>Clear</button><button id=n class=m>New puzzle</button></div><script>
+let N=6,F=[3,2,2,1,1,1],S,U,G,won,sv=0
+try{sv=+localStorage.bsSolved||0}catch(e){}
+let rnd=n=>Math.random()*n|0,at=(r,c)=>r>=0&&c>=0&&r<N&&c<N
+let place=()=>{for(;;){S=Array(N*N).fill(0);let ok=1
+for(let l of F){let p=0
+for(let k=0;k<300&&!p;k++){let h=rnd(2),r=rnd(N-(h?0:l-1)),c=rnd(N-(h?l-1:0)),cs=[];for(let i=0;i<l;i++)cs.push([r+(h?0:i),c+(h?i:0)])
+if(cs.every(([a,b])=>{for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(at(a+i,b+j)&&S[(a+i)*N+b+j])return 0;return 1})){cs.map(([a,b])=>S[a*N+b]=1);p=1}}
+if(!p){ok=0;break}}if(ok)return}}
+let cnt=(A,v,i,row)=>{let n=0;for(let j=0;j<N;j++)n+=A[row?i*N+j:j*N+i]==v;return n}
+let valid=()=>{for(let i=0;i<N;i++)if(cnt(U,1,i,1)!=cnt(S,1,i,1)||cnt(U,1,i,0)!=cnt(S,1,i,0))return 0
+let seen=[],sz=[]
+for(let i=0;i<N*N;i++)if(U[i]==1){let r=i/N|0,c=i%N
+for(let a of[-1,1])for(let b of[-1,1])if(at(r+a,c+b)&&U[(r+a)*N+c+b]==1)return 0
+if(!seen[i]){let q=[i],R=new Set,C=new Set,n=0;seen[i]=1
+while(q.length){let k=q.pop(),y=k/N|0,x=k%N;n++;R.add(y);C.add(x)
+for(let[a,b]of[[0,1],[0,-1],[1,0],[-1,0]]){let j=(y+a)*N+x+b;if(at(y+a,x+b)&&U[j]==1&&!seen[j]){seen[j]=1;q.push(j)}}}
+if(R.size>1&&C.size>1)return 0;sz.push(n)}}
+return sz.sort((a,b)=>b-a)+''==F+''}
+let draw=()=>{g.innerHTML='<i></i>'
+let lab=(i,row)=>{let e=document.createElement('b'),u=cnt(U,1,i,row),s=cnt(S,1,i,row);e.textContent=s;e.className=u==s?'ok':u>s?'bad':'';return e}
+for(let c=0;c<N;c++)g.append(lab(c,0))
+for(let r=0;r<N;r++){g.append(lab(r,1))
+for(let c=0;c<N;c++){let i=r*N+c,b=document.createElement('button');b.className=(U[i]==1?'s':U[i]==2?'w':'')+(G[i]?' f':'');b.textContent=U[i]==1?'●':U[i]==2?'〜':'';b.ariaLabel='Row '+(r+1)+' column '+(c+1)+(U[i]==1?' ship':U[i]==2?' water':'')
+b.onclick=()=>{if(G[i]||won)return;U[i]=(U[i]+1)%3;draw()};g.append(b)}}
+if(!won&&valid()){won=1;sv++;try{localStorage.bsSolved=sv}catch(e){};m.textContent='Fleet found!'}
+t.textContent=won?'Puzzles solved: '+sv:'Tap: ship, water, blank. Numbers count ship squares.'}
+let deal=()=>{place();U=Array(N*N).fill(0);G=[];won=0;m.textContent='Fleet Finder'
+let s=[],w=[];S.map((v,i)=>(v?s:w).push(i));for(let i of[s[rnd(s.length)],w[rnd(w.length)],w[rnd(w.length)]]){G[i]=1;U[i]=S[i]?1:2}draw()}
+z.onclick=()=>{U=U.map((v,i)=>G[i]?v:0);draw()}
+n.onclick=deal
+deal()</script>

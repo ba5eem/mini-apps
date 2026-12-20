@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Unblock Car</title><meta name=icon content=🚧><meta name=theme-color content=#2b2118><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(30px + env(safe-area-inset-bottom));background:#2b2118;color:#fff;font:600 18px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:16px}h1{margin:0 0 6px;font-size:30px}p{margin:0 0 14px}.m{background:#fff;color:#2b2118}.r{display:flex;gap:10px;max-width:380px;margin:auto}.r>*{flex:1}canvas{display:block;margin:0 auto 16px;touch-action:none}</style><h1 id=m>Unblock Car</h1><p id=t></p><canvas id=c></canvas><div class=r><button id=z>Restart</button><button id=n class=m>New puzzle</button></div><script>
+let X=c.getContext('2d'),k=devicePixelRatio,Z,P,O,Q,mv,best,won,drag,sv=0,L=['#e63946','#4cc9f0','#f4a261','#90be6d','#b388eb','#f9c74f','#43aa8b','#f28482','#577590','#ffb4a2','#8ecae6','#cdb4db']
+try{sv=+localStorage.ucSolved||0}catch(e){}
+let rnd=n=>Math.random()*n|0
+let cells=(q,p)=>{let a=[];for(let i=0;i<q[2];i++)a.push(q[3]?q[0]*6+p+i:(p+i)*6+q[1]);return a}
+let occ=(p,s)=>{let o=Array(36).fill(-1);Q.map((q,i)=>{if(i!=s)cells(q,p[i]).map(j=>o[j]=i)});return o}
+let solve=()=>{let f={},st=[O.join()],d=0;f[st[0]]=1
+while(st.length){let nx=[];for(let s of st){let p=s.split(',').map(Number);if(p[0]==4)return d
+let o=occ(p);Q.map((q,i)=>{for(let dir of[-1,1])for(let v=p[i]+dir;v>=0&&v+q[2]<=6;v+=dir){let e=dir<0?v:v+q[2]-1;if(o[q[3]?q[0]*6+e:e*6+q[1]]>=0)break;let w=[...p];w[i]=v;w=w.join();if(!f[w]){f[w]=1;nx.push(w)}}})}st=nx;d++}return 0}
+let gen=()=>{let bq,bo,bd=0;for(let t=0;t<400&&bd<9;t++){Q=[[2,0,2,1]];O=[rnd(2)];let o=occ(O,-1)
+for(let a=0;a<40&&Q.length<12;a++){let h=rnd(2),l=2+(rnd(3)>1),r=rnd(h?6:7-l),cc=rnd(h?7-l:6);if(h&&r==2)continue;let q=[r,cc,l,h],p=h?cc:r;if(cells(q,p).every(j=>o[j]<0)){Q.push(q);O.push(p);cells(q,p).map(j=>o[j]=Q.length-1)}}
+let d=solve();if(d>bd){bd=d;bq=Q;bo=O}}Q=bq;O=bo;best=bd}
+let reset=()=>{P=[...O];mv=0;won=0;draw()}
+let draw=()=>{let W=Math.min(innerWidth-32,380);if(Z!=W/6){Z=W/6;c.width=c.height=W*k;c.style.width=c.style.height=W+'px'}
+X.setTransform(k,0,0,k,0,0);X.fillStyle='#4a3a2c';X.fillRect(0,0,W,W);X.fillStyle='#5a4836'
+for(let i=0;i<36;i++)X.fillRect(i%6*Z+2,(i/6|0)*Z+2,Z-4,Z-4)
+X.fillStyle='#e63946';X.fillRect(W-5,2*Z+6,5,Z-12)
+Q.map((q,i)=>{let p=drag&&drag.i==i?drag.v:P[i],x=q[3]?p*Z:q[1]*Z,y=q[3]?q[0]*Z:p*Z,w=q[3]?q[2]*Z:Z,h=q[3]?Z:q[2]*Z
+X.fillStyle=L[i];X.beginPath();X.roundRect(x+5,y+5,w-10,h-10,10);X.fill();X.fillStyle='#0004';X.beginPath();X.roundRect(x+(q[3]?w-Z*.45:Z*.25),y+(q[3]?Z*.25:h-Z*.45),Z*.2+(q[3]?0:Z*.3),Z*.2+(q[3]?Z*.3:0),4);X.fill()})
+m.textContent=won?'Free!':'Unblock Car';t.textContent=won?`Out in ${mv} moves. Best possible: ${best}. Solved: ${sv}`:`Slide the red car out the right side. Moves: ${mv} · Par: ${best}`}
+let pos=e=>{let r=c.getBoundingClientRect();return[(e.clientX-r.left)/Z,(e.clientY-r.top)/Z]}
+c.onpointerdown=e=>{if(won)return;let[x,y]=pos(e),j=(y|0)*6+(x|0),o=occ(P),i=o[j];if(i<0)return;let q=Q[i],a=q[3]?x:y,lo=P[i],hi=P[i]
+while(lo>0&&o[q[3]?q[0]*6+lo-1:(lo-1)*6+q[1]]<0)lo--;while(hi+q[2]<6&&o[q[3]?q[0]*6+hi+q[2]:(hi+q[2])*6+q[1]]<0)hi++
+drag={i,a,s:P[i],v:P[i],lo,hi};c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(!drag)return;let[x,y]=pos(e),q=Q[drag.i];drag.v=Math.max(drag.lo,Math.min(drag.hi,drag.s+(q[3]?x:y)-drag.a));draw()}
+c.onpointerup=c.onpointercancel=()=>{if(!drag)return;let v=Math.round(drag.v),i=drag.i;drag=0;if(v!=P[i]){P[i]=v;mv++}
+if(P[0]==4){won=1;sv++;try{localStorage.ucSolved=sv}catch(e){}}draw()}
+z.onclick=reset;n.onclick=()=>{gen();reset()};onresize=draw
+gen();reset()</script>

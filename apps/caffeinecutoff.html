@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Caffeine Cutoff</title><meta name=icon content=🧋><meta name=theme-color content=#3b2a22><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#3b2a22;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:10px;min-height:44px}#c{background:#fff1;border-radius:20px;padding:16px}#c b{display:block;font-size:46px}#c.x{background:#9c3b2b}.r{display:flex;gap:8px;margin:10px 0;align-items:center}.r>*{flex:1}label{font-size:14px;opacity:.8}input{color-scheme:dark;width:100%}h3{margin:14px 0 4px;font-size:14px;opacity:.75;text-align:left}p{font-size:14px;opacity:.75;margin:6px 0}#L{font-size:15px;text-align:left}</style><div id=c></div><div class=r><label>Bedtime<input type=time id=bt></label><div><label>Hours before</label><div class=r style=margin:0><button onclick=hh(-1)>−</button><span id=hv></span><button onclick=hh(1)>+</button></div></div></div><h3>Had a drink? Tap to log it</h3><div class=r><button onclick=ad(95)>☕ Coffee</button><button onclick=ad(63)>Espresso</button><button onclick=ad(47)>🍵 Tea</button><button onclick=ad(34)>🥤 Cola</button></div><p id=e></p><div id=L></div><p>Rough averages: coffee 95 mg, espresso 63, tea 47, cola 34. Caffeine fades by about half every 5 hours, but this varies a lot by person.</p><script>
+let S={b:'22:30',h:8,d:[]};try{S=JSON.parse(localStorage.cco)||S}catch(e){}
+let sv=()=>{try{localStorage.cco=JSON.stringify(S)}catch(e){}},f=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})
+bt.value=S.b;bt.onchange=()=>{S.b=bt.value||'22:30';sv();dr()}
+hh=v=>{S.h=Math.min(12,Math.max(3,S.h+v));sv();dr()}
+ad=m=>{S.d.unshift({t:Date.now(),m});S.d=S.d.slice(0,20);sv();dr()}
+let dr=()=>{let n=Date.now(),[a,b]=S.b.split(':'),B=new Date;B.setHours(a,b,0,0);if(B-n<-3*36e5)B.setDate(B.getDate()+1)
+let C=B-S.h*36e5,l=C-n,m=Math.abs(l)/6e4|0,u=(m/60|0)+'h '+m%60+'m';hv.textContent=S.h+'h'
+c.className=l<0?'x':'';c.innerHTML=l<0?`No more caffeine today<b>${f(C)}</b>cutoff passed ${u} ago`:`Last caffeine by<b>${f(C)}</b>${u} left`
+let T=S.d.filter(d=>n-d.t<864e5),r=T.reduce((s,d)=>s+d.m*.5**((B-d.t)/18e6),0),o=T.reduce((s,d)=>s+d.m,0)
+e.textContent=T.length?`${o} mg in the last 24h · about ${Math.round(r)} mg still around at bedtime`:'Nothing logged in the last 24 hours.'
+L.innerHTML=T.map(d=>`<div>${f(d.t)} · ${d.m} mg${d.t>C?' ⚠️ after cutoff':''}</div>`).join('')}
+setInterval(dr,3e4);dr()</script>

@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Gentle Alarm</title><meta name=icon content=🐓><meta name=theme-color content=#0e1230><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px calc(24px + env(safe-area-inset-bottom));background:#0e1230;color:#fff;font:600 18px/1.4 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;transition:background 1s}#c{font-size:64px;font-weight:300;font-variant-numeric:tabular-nums;flex:1;display:flex;flex-direction:column;justify-content:center}#c small{font-size:17px;opacity:.8}button,input,select{font:inherit;color:inherit;border:0;border-radius:16px;background:#fff2;min-height:52px;padding:8px 12px}input{color-scheme:dark;font-size:30px;width:100%}.r{display:flex;gap:8px;margin-top:10px}.r>*{flex:1}p{font-size:14px;opacity:.75}[hidden]{display:none!important}</style><div id=c></div><div id=f><input type=time id=at><div class=r><select id=ru><option value=1>Rise over 1 min<option value=3 selected>Rise over 3 min<option value=5>Rise over 5 min</select></div></div><div class=r><button id=a></button></div><div class=r id=g hidden><button id=z>Snooze 5</button><button id=l>🔦 Light</button></div><p id=m>Keep this app open and the phone plugged in. The sound rises from a whisper and the screen glows like a sunrise.</p><script>
+let T='07:00',R=3,on=0,at0=0,X,G,O,lt=0,W;try{T=localStorage.gal||T;R=+localStorage.galr||3}catch(e){}
+at.value=T;ru.value=R;let sv=()=>{try{localStorage.gal=T;localStorage.galr=R}catch(e){}}
+at.onchange=()=>{T=at.value||T;sv();on&&arm()};ru.onchange=()=>{R=+ru.value;sv()}
+let nx=()=>{let[h,m]=T.split(':'),d=new Date;d.setHours(h,m,0,0);if(d<=Date.now())d.setDate(d.getDate()+1);return+d}
+let arm=()=>{at0=nx()}
+let st=()=>{if(O)O.stop(),O=0;g.hidden=1;document.body.style.background=''}
+let ring=()=>{let t=X.currentTime;G=X.createGain();G.gain.setValueAtTime(1e-4,t);G.gain.exponentialRampToValueAtTime(.6,t+R*60);G.connect(X.destination)
+O=X.createOscillator();O.frequency.value=440;let L=X.createOscillator(),q=X.createGain();L.frequency.value=.5;q.gain.value=110;L.connect(q).connect(O.frequency);L.start();O.connect(G);O.start();O.onended=()=>L.stop();g.hidden=0}
+a.onclick=async()=>{X=X||new AudioContext;X.resume();if(O){st();on=0}else{on=!on;on&&arm()}
+try{W=on?await navigator.wakeLock.request('screen'):(W&&W.release(),0)}catch(e){}dr()}
+z.onclick=()=>{st();at0=Date.now()+3e5;dr()}
+l.onclick=()=>{if(!self.mini){m.textContent='The flashlight works in the Bitzy app only.';return}lt=!lt;mini('torch',lt).catch(e=>m.textContent=e.message||e)}
+let dr=()=>{let n=Date.now(),s=Math.max(0,at0-n)/1e3|0
+if(on&&!O&&at0&&n>=at0)ring()
+let k=O?Math.min(1,(n-at0)/(R*6e4)):0
+if(O)document.body.style.background=`linear-gradient(hsl(${30+k*20},90%,${10+k*55}%),hsl(${350+k*20},70%,${8+k*30}%))`
+c.innerHTML=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'<small>'+(O?'Good morning ☀️':on?`Alarm in ${(s=Math.ceil(s/60))/60|0}h ${s%60}m`:'Alarm off')+'</small>'
+a.textContent=O?'Stop':on?'Turn alarm off':'Set alarm';f.hidden=O}
+setInterval(dr,1e3);dr()</script>

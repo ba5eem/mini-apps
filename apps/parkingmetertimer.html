@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Parking Meter Timer</title><meta name=icon content=🚓><meta name=theme-color content=#123a6b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#123a6b;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:8px;min-height:48px;min-width:0}input{width:100%;background:#fff;color:#123;user-select:text;-webkit-user-select:text}#h{height:96px;display:flex;flex-direction:column;justify-content:flex-end}#n{font:800 64px/1 system-ui;font-variant-numeric:tabular-nums}.r{display:flex;gap:8px;margin:10px 0}.r>*{flex:1}.on{background:#ffd23f;color:#123a6b}.w{background:#e8a317}.x{background:#c0392b}#bar{height:10px;border-radius:5px;background:#fff2;overflow:hidden;margin:18px 0 6px}#bar i{display:block;height:100%;background:#ffd23f}p{margin:6px 0;opacity:.85}</style><div id=h><div id=n>0:00</div><div id=e>Set how long you paid for</div></div><div id=bar><i id=f></i></div><p id=m></p><div class=r><button onclick=ad(-5)>−5</button><button onclick=ad(5)>+5</button><button onclick=ad(15)>+15</button><button onclick=ad(60)>+60</button></div><div class=r id=W></div><input id=z placeholder="Zone or spot, e.g. Blue 4, level 2"><div class=r><button id=go class=on>Start</button><button id=cx>Cancel</button></div><script>
+let S={m:60,w:10,end:0,t0:0,z:'',a:0},A,P=n=>String(n).padStart(2,'0')
+try{S=Object.assign(S,JSON.parse(localStorage.pmt))}catch(e){}
+let sv=()=>{try{localStorage.pmt=JSON.stringify(S)}catch(e){}},
+bp=(k,q)=>{try{A=A||new AudioContext();for(let i=0;i<k;i++){let o=A.createOscillator(),g=A.createGain(),w=A.currentTime+i*.3;o.frequency.value=q;g.gain.setValueAtTime(.4,w);g.gain.exponentialRampToValueAtTime(.001,w+.25);o.connect(g).connect(A.destination);o.start(w);o.stop(w+.26)}}catch(e){}
+try{self.mini&&mini('buzz',k>3?'error':'medium')}catch(e){}},
+ad=d=>{if(S.end)S.end+=d*6e4;else S.m=Math.max(5,Math.min(600,S.m+d));sv();dr()},
+dr=()=>{W.innerHTML=[5,10,15].map(x=>'<button'+(x==S.w?' class=on':'')+' onclick=S.w='+x+',sv(),dr()>Warn '+x+' min</button>').join('');z.value=z.value||S.z
+let l=S.end?S.end-Date.now():S.m*6e4,s=Math.max(0,Math.ceil(l/1e3));document.body.className=''
+n.textContent=(s>=3600?(s/3600|0)+':'+P((s/60|0)%60):(s/60|0))+':'+P(s%60)
+if(S.end){e.textContent='Expires '+new Date(S.end).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(S.z?' · '+S.z:'');f.style.width=Math.max(0,l/(S.end-S.t0))*100+'%'
+if(l<=0){document.body.style.background='#c0392b';m.textContent='Time is up! Move or top up.';if(S.a<2)S.a=2,sv(),bp(6,880)}
+else if(l<=S.w*6e4){document.body.style.background='#a8650a';m.textContent='Running out soon';if(S.a<1)S.a=1,sv(),bp(3,660)}else document.body.style.background='',m.textContent='Running. Keep this open for alerts.'}
+else{e.textContent='Set how long you paid for';f.style.width='100%';m.textContent='';document.body.style.background=''}
+go.textContent=S.end?'Restart':'Start'}
+go.onclick=()=>{try{A=A||new AudioContext();A.resume()}catch(e){}S.t0=Date.now();S.end=S.t0+S.m*6e4;S.a=0;S.z=z.value.trim();sv();dr()}
+cx.onclick=()=>{S.end=0;sv();dr()}
+z.onchange=()=>{S.z=z.value.trim();sv();dr()}
+setInterval(dr,1e3);dr()</script>

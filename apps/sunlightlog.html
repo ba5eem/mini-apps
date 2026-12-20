@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sunlight Log</title><meta name=icon content=😎><meta name=theme-color content=#f2a541><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(#f2a541,#c8553d);color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff3;padding:10px;min-height:44px}#g{display:block;margin:0 auto}.r{display:flex;gap:8px;margin:10px 0}.r button{flex:1}#go{width:100%;height:70px;font-size:21px;background:#fff;color:#c8553d}#B{display:flex;align-items:flex-end;gap:6px;height:100px;margin:12px 0 4px}#B div{flex:1;font-size:11px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}#B i{display:block;background:#fff;border-radius:4px 4px 0 0;min-height:2px;margin-bottom:3px}#B i.k{background:#ffe08a}p{margin:6px 0;font-size:14px;opacity:.85}</style><canvas id=g width=440 height=440 style=width:220px></canvas><div class=r><button onclick=a(5)>+5</button><button onclick=a(10)>+10</button><button onclick=a(15)>+15</button><button onclick=a(30)>+30</button><button onclick=a(-5) aria-label="Minus 5">−5</button></div><button id=go></button><div id=B></div><p id=k></p><button id=G></button><script>
+let H={},R=0,Q=30;try{H=JSON.parse(localStorage.sun)||{};R=+localStorage.sunr||0;Q=+localStorage.sung||30}catch(e){}
+let sv=()=>{try{localStorage.sun=JSON.stringify(H);localStorage.sunr=R;localStorage.sung=Q}catch(e){}}
+let K=t=>new Date(t).toDateString(),x=g.getContext('2d')
+a=m=>{let k=K(Date.now());H[k]=Math.max(0,(H[k]||0)+m);sv();dr()}
+go.onclick=()=>{if(R){a(Math.round((Date.now()-R)/6e4));R=0}else R=Date.now();sv();dr()}
+G.onclick=()=>{Q=Q>=90?15:Q+15;sv();dr()}
+let dr=()=>{let n=Date.now(),t=H[K(n)]||0,l=R?(n-R)/6e4|0:0,v=t+l
+x.clearRect(0,0,440,440);x.lineWidth=36;x.lineCap='round';x.strokeStyle='#fff3';x.beginPath();x.arc(220,220,180,0,7);x.stroke()
+x.strokeStyle='#fff';x.beginPath();x.arc(220,220,180,-1.57,-1.57+Math.min(v/Q,1)*6.283);v&&x.stroke()
+x.fillStyle='#fff';x.textAlign='center';x.font='800 110px system-ui';x.fillText(v,220,240);x.font='600 34px system-ui';x.fillText(v>=Q?'goal met ☀️':'of '+Q+' min outside',220,300)
+go.textContent=R?'🏠 Back inside · '+l+' min':'🌤️ Going outside'
+let s=0,d=new Date;d.setHours(12);if((H[K(d)]||0)<Q)d.setDate(d.getDate()-1);while((H[K(d)]||0)>=Q)s++,d.setDate(d.getDate()-1)
+B.innerHTML=[...Array(7)].map((_,i)=>{let d=n-(6-i)*864e5,m=H[K(d)]||0;return`<div><i class=${m>=Q?'k':''} style=height:${Math.min(m/Q,1.5)*55}px></i>${new Date(d).toLocaleDateString([],{weekday:'narrow'})}</div>`}).join('')
+k.textContent=s?`🔥 ${s} day${s>1?'s':''} in a row at your goal`:'Get outside for your goal to start a streak.'
+G.textContent='Daily goal: '+Q+' min'}
+setInterval(dr,2e4);dr()</script>
