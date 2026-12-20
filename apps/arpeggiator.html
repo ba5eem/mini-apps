@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Arpeggiator</title><meta name=icon content=🪗><meta name=theme-color content=#1d1b3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:110px 16px max(20px,env(safe-area-inset-bottom));background:#1d1b3a;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:12px 4px;min-height:48px}p{margin:0 0 14px}.r{display:flex;gap:8px;margin-bottom:10px}.r>*{flex:1;min-width:0}#n{font-size:64px;font-weight:800;line-height:1;margin:0 0 4px}#d{display:flex;gap:6px;justify-content:center;height:16px;margin-bottom:14px}#d i{width:16px;border-radius:50%;background:#fff3}#d .y{background:#ffd166}#c{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}#c button{height:72px;font-size:22px}.on{background:#ffd166!important;color:#1d1b3a}input{width:100%;accent-color:#ffd166;margin:4px 0 12px}</style><div id=n>–</div><div id=d></div><div id=c></div><div class=r id=p></div><div class=r id=o></div><div id=t></div><input id=s type=range min=60 max=220><p style=opacity:.7>Tap a chord to loop it, tap again to stop. No sound? Turn off Silent Mode.</p><script>
+let A,C=null,st=0,tm,S={b:120,p:0,o:1}
+try{Object.assign(S,JSON.parse(localStorage.arp))}catch(e){}
+let sv=()=>{try{localStorage.arp=JSON.stringify(S)}catch(e){}}
+let N='C C♯ D E♭ E F F♯ G A♭ A B♭ B'.split(' ')
+let CH=[['C',[0,4,7]],['Dm',[2,5,9]],['Em',[4,7,11]],['F',[5,9,12]],['G',[7,11,14]],['Am',[9,12,16]],['G7',[7,11,14,17]],['Cmaj7',[0,4,7,11]]]
+let btn=(t,f,el)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;el.append(b);return b}
+let mark=(el,i)=>[...el.children].map((b,j)=>b.classList.toggle('on',j==i))
+function seq(){let a=[];for(let k=0;k<S.o;k++)for(let x of C)a.push(x+12*k);a.push(C[0]+12*S.o);let p=S.p;return p==1?a.reverse():p==2?a.concat(a.slice(1,-1).reverse()):a}
+function play(m){let o=A.createOscillator(),g=A.createGain(),f=A.createBiquadFilter(),t=A.currentTime;o.type='sawtooth';o.frequency.value=261.63*2**(m/12);f.type='lowpass';f.frequency.setValueAtTime(3500,t);f.frequency.exponentialRampToValueAtTime(500,t+.25);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(f);f.connect(g);g.connect(A.destination);o.start(t);o.stop(t+.45)}
+function tick(){if(!C)return;let q=seq(),i=S.p==3?Math.random()*q.length|0:st++%q.length,m=q[i];play(m);n.textContent=N[m%12];d.innerHTML=q.map((x,j)=>'<i'+(j==i?' class=y':'')+'></i>').join('');tm=setTimeout(tick,30000/S.b)}
+CH.map(([nm,v],i)=>btn(nm,()=>{try{A=A||new AudioContext;A.resume()}catch(e){n.textContent='No audio';return}let was=C==v;C=was?null:v;mark(c,was?-1:i);clearTimeout(tm);if(C){st=0;tick()}else{n.textContent='–';d.innerHTML=''}},c))
+;['Up','Down','Up-down','Random'].map((x,i)=>btn(x,()=>{S.p=i;st=0;mark(p,i);sv()},p))
+;[1,2,3].map(k=>btn(k+' octave'+(k>1?'s':''),()=>{S.o=k;mark(o,k-1);sv()},o))
+mark(p,S.p);mark(o,S.o-1);s.value=S.b
+let ut=()=>t.textContent=S.b+' beats a minute, two notes a beat';ut()
+s.oninput=()=>{S.b=+s.value;ut();sv()}
+</script>

@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Freeze Dance</title><meta name=icon content=🕺><meta name=theme-color content=#7c3aed><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(24px,env(safe-area-inset-bottom));background:#7c3aed;color:#fff;font:600 18px/1.3 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .2s}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff3;min-height:56px;padding:12px}.r{display:flex;gap:10px;margin:10px 0}.r>*{flex:1}.on{background:#fff;color:#7c3aed}#b{font-size:min(16vw,72px);font-weight:900;margin:6vh 0 2vh}#s{opacity:.9;min-height:50px}#go{width:100%;font-size:24px;min-height:72px;background:#fff;color:#111}.fz{background:#0ea5e9}</style><div id=b>Ready?</div><div id=s>Music plays, then stops at a random moment. Freeze!</div><div class=r id=spd><button onclick=sp(0)>Slow</button><button onclick=sp(1)>Medium</button><button onclick=sp(2)>Fast</button></div><div class=r><button id=ab onclick="au=!au,ui()"></button></div><button id=go onclick=tg()>Start music</button><script>
+let A,M,on=0,T,stopAt,v=1,au=1,step=0,mel=[],sc=[0,2,4,7,9,12,14],bpm=[96,118,140],rnd=n=>Math.random()*n|0
+try{v=+localStorage.fd_v||1;au=localStorage.fd_a!='0'}catch(e){}
+let nt=(f,t,d,ty,g)=>{let o=A.createOscillator(),G=A.createGain();o.type=ty;o.frequency.value=f;G.gain.setValueAtTime(g,t);G.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(G).connect(M);o.start(t);o.stop(t+d)}
+let hz=n=>220*2**(n/12),nxt
+let song=()=>{let k=rnd(5);mel=[...Array(16)].map((_,i)=>i%4==3&&rnd(2)?-1:sc[rnd(7)]+k)}
+let tick=()=>{let t=A.currentTime+.05,b=60/bpm[v]/2,i=step++%16;if(i==0&&step>16&&!rnd(3))song()
+if(mel[i]>=0)nt(hz(mel[i]+12),t,b*1.6,'square',.07)
+if(i%2==0)nt(hz([0,0,5,7][i>>2&3]+[0,-12][i>>1&1]-12+mel[0]%5),t,b*1.8,'triangle',.25)
+if(i%4==0)nt(60,t,.15,'sine',.6);if(i%4==2){let n=A.createBufferSource(),d=A.createBuffer(1,2e3,A.sampleRate),c=d.getChannelData(0);for(let j=0;j<2e3;j++)c[j]=(Math.random()*2-1)*(1-j/2e3);n.buffer=d;let G=A.createGain();G.gain.value=.15;n.connect(G).connect(M);n.start(t)}
+if(Date.now()>stopAt)freeze();else nxt=setTimeout(tick,b*1e3)}
+let play=()=>{clearTimeout(T);clearTimeout(nxt);document.body.className='';on=1;stopAt=Date.now()+5e3+rnd(14e3);b.textContent='Dance!';s.textContent='Keep moving until the music stops';go.textContent='Pause';step=0;song();tick()}
+let freeze=()=>{on=2;clearTimeout(nxt);document.body.className='fz';b.textContent='FREEZE!';nt(880,A.currentTime,.4,'sine',.4);self.mini&&mini('buzz','heavy').catch(()=>{})
+if(au){let c=4;s.textContent='Anyone moving is out. Music in '+c;go.textContent='Play now';T=setInterval(()=>{--c?s.textContent='Anyone moving is out. Music in '+c:play()},1e3)}else{s.textContent='Anyone moving is out. Tap when ready.';go.textContent='Play again'}}
+let tg=()=>{try{A=A||new AudioContext;A.resume();if(!M){M=A.createGain();M.gain.value=.6;M.connect(A.destination)}}catch(e){s.textContent='Sound is not available here';return}
+if(on==1){on=0;clearTimeout(nxt);b.textContent='Paused';go.textContent='Resume music';s.textContent=''}else play()}
+let ui=()=>{[...spd.children].map((e,i)=>e.className=i==v?'on':'');ab.textContent='Auto restart: '+(au?'on':'off');try{localStorage.fd_v=v;localStorage.fd_a=au?1:0}catch(e){}}
+let sp=i=>{v=i;ui()}
+ui()</script>

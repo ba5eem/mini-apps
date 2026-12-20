@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pendulum Lab</title><meta name=icon content=🪀><meta name=theme-color content=#3b2a4f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#3b2a4f;color:#fff;font:600 17px/1.2 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:0 16px max(20px,env(safe-area-inset-bottom))}#t{margin:56px 0 0;font-size:26px;font-variant-numeric:tabular-nums}#u{margin:2px 0 6px;opacity:.85;font-size:15px;min-height:2.7em}canvas{flex:1;min-height:0;width:100%}label{display:block;margin-top:8px;font-size:15px}input{width:100%;accent-color:#fc6;height:36px}div{display:flex;gap:8px;margin-top:8px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px}.on{background:#fc6;color:#3b2a4f}</style><p id=t></p><p id=u></p><canvas id=v></canvas><label id=k></label><input id=r type=range min=10 max=200 value=100 aria-label="Length"><div id=p></div><div><button id=s>Count 10 swings</button></div><script>
+let x=v.getContext('2d'),W,H,G=[['Earth',9.81],['Moon',1.62],['Mars',3.71],['Jupiter',24.8]],g=0,L=1,th=.2,w=0,lt=0,n=-1,ts,last=1,c0=0
+let fit=()=>{W=v.width=v.clientWidth*2;H=v.height=v.clientHeight*2}
+let T=()=>2*Math.PI*Math.sqrt(L/G[g][1])
+let ui=()=>{L=r.value/100;k.textContent='String length '+L.toFixed(2)+' m';t.textContent='Period ≈ '+T().toFixed(2)+' s';u.textContent='On '+G[g][0]+'. Four times the length doubles the swing time; the bob’s weight changes nothing.';[...p.children].forEach((b,i)=>b.className=i==g?'on':'')}
+G.forEach((q,i)=>{let b=document.createElement('button');b.textContent=q[0];b.onclick=()=>{g=i;th=.2;w=0;ui()};p.append(b)})
+r.oninput=()=>{th=.2;w=0;ui()}
+s.onclick=()=>{n=0;s.textContent='Waiting for the center…'}
+let f=now=>{if(v.clientWidth*2!=W||v.clientHeight*2!=H)fit();let dt=Math.min(.05,(now-lt)/1e3||0);lt=now
+for(let i=0;i<20;i++){w-=G[g][1]/L*Math.sin(th)*dt/20;th+=w*dt/20}
+if(n>=0&&(th>0)!=(last>0)&&++n==1)ts=now;last=th
+if(n>=0){let e=n?(now-ts)/1e3:0,sw=n?(n-1)/2:0;s.textContent=sw>=10?'10 swings in '+e.toFixed(1)+' s · tap to redo':'Swings: '+Math.floor(sw)+' · '+e.toFixed(1)+' s';if(sw>=10)n=-1}
+x.clearRect(0,0,W,H);let ox=W/2,oy=20,sc=(H-80)/2.1,len=L*sc,bx=ox+Math.sin(th)*len,by=oy+Math.cos(th)*len
+x.fillStyle='#fff3';x.fillRect(ox-W*.3,0,W*.6,12);x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.moveTo(ox,oy);x.lineTo(bx,by);x.stroke()
+x.fillStyle='#fc6';x.beginPath();x.arc(bx,by,28,0,7);x.fill();x.fillStyle='#fff5';x.font='24px system-ui';x.textAlign='left';for(let m=.5;m<=2;m+=.5){x.fillRect(ox-W*.42,oy+m*sc,16,3);x.fillText(m+' m',ox-W*.42+22,oy+m*sc+8)}
+requestAnimationFrame(f)}
+fit();ui();requestAnimationFrame(f)</script>

@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Kalimba</title><meta name=icon content=🫴><meta name=theme-color content=#5a3a22><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;padding:110px 10px max(16px,env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 75%,#9b6a3f,#5a3a22 70%);color:#fff;font:600 16px/1.3 system-ui;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#0003;padding:12px 4px;min-height:48px}.r{display:flex;gap:8px;margin-top:10px}.r>*{flex:1}.on{background:#fff;color:#5a3a22}#g{flex:1;display:flex;gap:4px;align-items:flex-start;position:relative;padding-top:24px}#g:before{content:'';position:absolute;left:0;right:0;top:44px;height:14px;background:#3b2414;border-radius:7px;z-index:1}#g i{flex:1;border-radius:4px 4px 22px 22px;background:linear-gradient(90deg,#9aa3ad,#eef2f5 45%,#8b939c);color:#333;font-style:normal;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-size:15px;transition:transform .05s}#g .y{transform:translateY(5px);background:linear-gradient(90deg,#c9a24a,#fff0b8 45%,#b8903c)}p{margin:8px 0 0;opacity:.8;font-size:14px}</style><div id=g></div><div class=r id=k></div><div class=r id=l></div><p>Play with your thumbs. No sound? Turn off Silent Mode.</p><script>
+let A,on=new Map,S={k:0,n:0}
+try{Object.assign(S,JSON.parse(localStorage.kalimba))}catch(e){}
+let sv=()=>{try{localStorage.kalimba=JSON.stringify(S)}catch(e){}}
+let D=[14,11,7,4,0,2,5,9,12],L=[50,60,72,86,100,93,79,66,55],SC=[0,2,4,5,7,9,11],KY=[['C',0],['D',2],['G',-5]],N='C C♯ D E♭ E F F♯ G A♭ A B♭ B'.split(' ')
+let T=D.map((s,i)=>{let e=document.createElement('i');e.s=s;e.style.height=L[i]+'%';g.append(e);return e})
+function lab(){T.map(e=>{let m=e.s+KY[S.k][1],d=SC.indexOf(e.s%12)+1;e.textContent=S.n?d+(e.s>11?'°':''):N[(m%12+12)%12]})}
+function play(s){try{A=A||new AudioContext;A.resume();let t=A.currentTime,f=261.63*2**((s+KY[S.k][1])/12);for(let[r,a,d]of[[1,.35,1.8],[5.9,.06,.15],[2.01,.04,.5]]){let o=A.createOscillator(),v=A.createGain();o.type='sine';o.frequency.value=f*r;v.gain.setValueAtTime(a,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(A.destination);o.start(t);o.stop(t+d)}}catch(e){}}
+let touch=e=>{e.preventDefault();let now=new Map;for(let q of e.touches){let k=document.elementFromPoint(q.clientX,q.clientY);if(k&&k.s!=null){now.set(q.identifier,k);if(on.get(q.identifier)!=k)play(k.s)}}on=now;let V=[...on.values()];T.map(k=>k.classList.toggle('y',V.includes(k)))}
+for(let x of['touchstart','touchmove','touchend','touchcancel'])g.addEventListener(x,touch,{passive:false})
+g.onmousedown=e=>{let k=e.target;if(k.s!=null){play(k.s);k.classList.add('y');setTimeout(()=>k.classList.remove('y'),150)}}
+let grp=(el,a,key)=>{a.map((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{S[key]=i;sv();draw()};el.append(b)})}
+grp(k,KY.map(x=>'Key of '+x[0]),'k');grp(l,['Letters','Numbers'],'n')
+function draw(){[...k.children].map((b,i)=>b.className=i==S.k?'on':'');[...l.children].map((b,i)=>b.className=i==S.n?'on':'');lab()}
+draw()
+</script>

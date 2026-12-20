@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Chase the Dot</title><meta name=icon content=☝️><meta name=theme-color content=#14202e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#14202e;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,M=Math,R=M.random,st=0,s=0,b=0,l=0,px=-1,py,dx,dy,vx=0,vy=0,tx,ty,off=0,r=46,T=[],A,o,g,E=0
+try{b=+localStorage.cd||0}catch(e){}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let snd=on=>{if(!A)try{A=new AudioContext;o=A.createOscillator();g=A.createGain();g.gain.value=0;o.connect(g).connect(A.destination);o.start()}catch(e){}A&&A.resume();g&&g.gain.setTargetAtTime(on?.05:0,A.currentTime,.05)}
+let pick=()=>{tx=r+20+R()*(W-2*r-40);ty=170+R()*(H-260-r)}
+let lose=()=>{st=0;E=1;snd(0);b=M.max(b,s);try{localStorage.cd=b}catch(e){}bz('error')}
+let ps=e=>{px=e.clientX;py=e.clientY}
+onpointerdown=e=>{ps(e);if(st==0){st=1;s=0;r=46;dx=W/2;dy=H*.6;vx=vy=0;pick()}else if(st==1&&M.hypot(px-dx,py-dy)<r+10){st=2;off=0;snd(1);bz('light')}}
+onpointermove=ps
+onpointerup=onpointercancel=()=>{px=-1;if(st==2)lose()}
+let G=n=>{let e=M.min(.04,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#14202ecc';x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle'
+if(st==2){s+=e;let sp=110+s*9,a=M.atan2(ty-dy,tx-dx);vx+=(M.cos(a)*sp-vx)*e*(1.5+s*.05);vy+=(M.sin(a)*sp-vy)*e*(1.5+s*.05);dx+=vx*e;dy+=vy*e;if(M.hypot(tx-dx,ty-dy)<30)pick()
+r=M.max(24,46-s*.5);let d=M.hypot(px-dx,py-dy);if(d>r+8){off+=e;if(off>.25)lose()}else off=0;g&&g.gain&&o.frequency.setTargetAtTime(200+s*12+(off?300:0),A.currentTime,.05);T.push([dx,dy])}
+T=T.slice(-30);T.forEach((p,i)=>{x.fillStyle=`hsla(${190+s*5},90%,60%,${i/90})`;x.beginPath();x.arc(p[0],p[1],r*i/30,0,7);x.fill()})
+if(!st){dx=W/2;dy=H*.72;x.fillStyle='#6df';x.beginPath();x.arc(dx,dy,r,0,7);x.fill()}if(st){x.fillStyle=off?'#f55':`hsl(${190+s*5},90%,60%)`;x.beginPath();x.arc(dx,dy,r,0,7);x.fill();x.strokeStyle='#fff8';x.lineWidth=3;x.beginPath();x.arc(dx,dy,r+8,0,7);x.stroke()}
+x.fillStyle='#fff';x.font='bold 34px system-ui';if(st)x.fillText(s.toFixed(1)+'s',W/2,55);x.font='17px system-ui';x.fillStyle='#9ab'
+if(st==1)x.fillText('Put your finger on the dot',W/2,100);if(st==2)x.fillText('Best '+b.toFixed(1)+'s',W/2,100)
+if(!st){x.fillStyle='#fff';x.font='bold 40px system-ui';x.fillText('CHASE THE DOT',W/2,H/2-90,W-20);x.font='18px system-ui';x.fillStyle='#bcd';x.fillText(E?`You held on ${s.toFixed(1)}s`:'Keep your finger on the dot.',W/2,H/2-40);x.fillText(E?'Best '+b.toFixed(1)+'s':'It gets faster and smaller.',W/2,H/2-12);x.fillStyle='#6df';x.font='bold 22px system-ui';x.fillText('Tap to start',W/2,H/2+45)}
+requestAnimationFrame(G)}
+G(0)</script>

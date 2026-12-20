@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Wall Climber</title><meta name=icon content=🧗><meta name=theme-color content=#6b4b36><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#6b4b36;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,M=Math,R=M.random,Q=[],s=0,b=0,on=0,E=0,l=0,w=0,wt=0,sy=0,A,fall=0,G0=74
+try{b=+localStorage.wc||0}catch(e){}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let tone=(f,d)=>{if(!A)return;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}
+let add=()=>Q.push(R()<.5?0:1)
+let over=m=>{on=0;E=m;fall=1;b=M.max(b,s);w=performance.now()+900;try{localStorage.wc=b}catch(e){}bz('error');tone(120,.6)}
+onpointerdown=e=>{if(!A)try{A=new AudioContext}catch(e){}A&&A.resume();if(e.clientY<120)return;if(!on){if(performance.now()>w){on=1;E=0;fall=0;s=0;Q=[0];for(let i=0;i<12;i++)add();wt=-260;sy=0}return}
+let d=e.clientX>W/2?1:0;if(Q[1]==d){Q.shift();add();s++;sy-=G0;wt=M.max(-300,wt-34);tone(400+(s%8)*50,.08);bz('light')}else over('Wrong side! You slipped.')}
+let G=n=>{let e=M.min(.04,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;let base=H-200
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);sy+=(0-sy)*M.min(1,e*14)
+let off=(s*G0)%60;x.fillStyle='#6b4b36';x.fillRect(0,0,W,H);x.fillStyle='#5d4030';for(let i=-1;i<H/60+1;i++)for(let j=0;j<W/80+1;j++)x.fillRect(j*80+(i%2)*40,i*60+off-sy%60,76,56)
+if(on){wt+=e*(26+s*1.6);if(wt>-20)over('The tide caught you!')}
+Q.forEach((q,i)=>{let X=q?W*.68:W*.32,Y=base-i*G0-sy;x.fillStyle=['#e64','#4b8','#fc3','#59e'][(s+i)%4];x.beginPath();x.ellipse(X,Y,26,16,0,0,7);x.fill()})
+let hx=Q[0]?W*.68:W*.32,hy=base-sy+(fall?(l-w+900)*.4:0);x.fillStyle='#234';x.beginPath();x.arc(hx,hy-46,13,0,7);x.fill();x.fillRect(hx-9,hy-34,18,32);x.strokeStyle='#234';x.lineWidth=6;x.beginPath();x.moveTo(hx,hy-30);x.lineTo(Q[1]?W*.6:W*.4,hy-G0+10-sy*0);x.moveTo(hx-5,hy);x.lineTo(hx-12,hy+24);x.moveTo(hx+5,hy);x.lineTo(hx+12,hy+24);x.stroke()
+let wy=on||E?base-wt:H+50;x.fillStyle='#2a7fc9cc';x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=10)x.lineTo(i,M.min(H,wy+M.sin(i/30+l/300)*6));x.lineTo(W,H);x.fill()
+x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.font='bold 32px system-ui';x.fillText(s+' m',W/2,50);x.font='17px system-ui';x.fillText('Best '+b+' m',W/2,90)
+if(!on){x.fillStyle='#0009';x.fillRect(0,H/2-130,W,200);x.fillStyle='#fff';x.font='bold 40px system-ui';x.fillText('WALL CLIMBER',W/2,H/2-90,W-20);x.font='18px system-ui';x.fillText(E||'Tap the side of the next hold.',W/2,H/2-45);x.fillText(E?`Climbed ${s} m`:'Climb fast, the tide is rising!',W/2,H/2-18);x.fillStyle='#fc3';x.font='bold 22px system-ui';x.fillText('Tap to climb',W/2,H/2+35)}
+requestAnimationFrame(G)}
+Q=[0];for(let i=0;i<12;i++)add();G(0)</script>

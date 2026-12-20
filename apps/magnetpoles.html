@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Magnet Poles</title><meta name=icon content=🧲><meta name=theme-color content=#2a2a3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#2a2a3a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:0 16px max(20px,env(safe-area-inset-bottom))}#s{margin:60px 0 4px;opacity:.85}#t{margin:0 0 10px;min-height:2.7em}canvas{flex:1;min-height:0;width:100%}div{display:flex;gap:10px;margin-top:10px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:60px}</style><p id=s></p><p id=t></p><canvas id=v></canvas><div><button id=a>Attract</button><button id=b>Repel</button></div><div><button id=f>Flip right magnet</button></div><script>
+let x=v.getContext('2d'),W,H,L,R,d,D,Sc=0,B=0,ask=1
+try{B=+localStorage.mpb||0}catch(e){}
+let fit=()=>{W=v.width=v.clientWidth*2;H=v.height=v.clientHeight*2}
+let rep=()=>L!=R
+let sh=()=>s.textContent='Streak '+Sc+' · Best '+B
+let round=()=>{L=Math.random()<.5;R=Math.random()<.5;D=d=.2;ask=1;t.textContent='Will these two magnets attract or repel?';sh()}
+let pick=g=>{if(!ask)return;ask=0;let ok=g==rep();D=rep()?.32:.02
+if(ok){Sc++;if(Sc>B){B=Sc;try{localStorage.mpb=B}catch(e){}}}else Sc=0;sh()
+t.textContent=(ok?'Right! ':'Not quite. ')+(rep()?'Facing poles are the same, so they repel.':'Facing poles are opposite, so they attract.');setTimeout(round,2300)}
+a.onclick=()=>pick(0);b.onclick=()=>pick(1)
+f.onclick=()=>{R=!R;ask=0;D=rep()?.32:.02;t.textContent='Practice: '+(rep()?'same poles face, they push apart.':'opposite poles face, they pull together.');clearTimeout(f.t);f.t=setTimeout(round,2600)}
+let mag=(cx,cy,w,h,n)=>{x.fillStyle=n?'#e44':'#36d';x.fillRect(cx-w/2,cy-h/2,w/2,h);x.fillStyle=n?'#36d':'#e44';x.fillRect(cx,cy-h/2,w/2,h);x.fillStyle='#fff';x.font='bold '+h*.5+'px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(n?'N':'S',cx-w/4,cy);x.fillText(n?'S':'N',cx+w/4,cy)}
+let fr=()=>{if(v.clientWidth*2!=W||v.clientHeight*2!=H)fit();d+=(D-d)*.08;let cy=H/2,w=W*.32,h=Math.min(H*.2,w*.4),g=W*d,lx=W/2-g/2-w/2,rx=W/2+g/2+w/2
+x.clearRect(0,0,W,H);x.strokeStyle='#fff4';x.lineWidth=3
+if(!ask)for(let k=-2;k<=2;k++){x.beginPath();let y=cy+k*h*.35;if(rep()){let e=k*h*.5;x.moveTo(lx+w/2,y);x.quadraticCurveTo(W/2,y+e,W/2,y+e*3);x.moveTo(rx-w/2,y);x.quadraticCurveTo(W/2,y+e,W/2,y+e*3)}else{x.moveTo(lx+w/2,y);x.lineTo(rx-w/2,y)}x.stroke()}
+mag(lx,cy,w,h,L);mag(rx,cy,w,h,R);requestAnimationFrame(fr)}
+fit();round();fr()</script>

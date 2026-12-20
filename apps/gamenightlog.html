@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Game Night Log</title><meta name=icon content=🥇><meta name=theme-color content=#9a3412><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#9a3412;color:#fff;font:600 17px/1.3 system-ui;touch-action:manipulation}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:8px 12px}input{width:100%;background:#0003;margin:4px 0}.m{background:#fff;color:#9a3412;width:100%;margin:6px 0}h2{font-size:15px;text-transform:uppercase;opacity:.75;margin:18px 0 6px}.c{display:flex;flex-wrap:wrap;gap:6px}.on{background:#fde68a;color:#111}.row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #fff3;gap:8px}.row small{opacity:.75;display:block}.x{min-height:44px;min-width:44px;background:0}#tb{font-size:13px;opacity:.75;font-weight:400}</style><h2>Log a game</h2><input id=g list=gl placeholder=Game><datalist id=gl></datalist><input id=p placeholder="Winner's name"><div class=c id=pc></div><button class=m onclick=add()>Save win</button><div class=c id=f></div><h2>Leaderboard <span id=tb></span></h2><div id=lb></div><h2>History</h2><div id=hs></div><script>
+let L=[],F='',e=s=>s.replace(/[<&"]/g,'')
+try{L=JSON.parse(localStorage.gnl)||[]}catch(x){}
+let sv=()=>{try{localStorage.gnl=JSON.stringify(L)}catch(x){}}
+let u=a=>[...new Set(a)]
+let draw=()=>{let G=u(L.map(r=>r.g)),P=u(L.map(r=>r.p)),M=L.filter(r=>!F||r.g==F),W={}
+M.map(r=>W[r.p]=(W[r.p]||0)+1)
+gl.innerHTML=G.map(x=>`<option value="${e(x)}">`).join('')
+pc.innerHTML=P.slice(-8).map(x=>`<button onclick="p.value=this.textContent">${e(x)}</button>`).join('')
+f.innerHTML=G.length>1?['',...G].map(x=>`<button class=${x==F?'on':''} onclick="F=this.dataset.g;draw()" data-g="${e(x)}">${x?e(x):'All games'}</button>`).join(''):''
+tb.textContent=F?'· '+F:''
+lb.innerHTML=Object.entries(W).sort((a,b)=>b[1]-a[1]).map(([n,c],i)=>`<div class=row><span>${['🥇','🥈','🥉'][i]||''} ${e(n)}</span><b>${c} win${c>1?'s':''} · ${Math.round(c/M.length*100)}%</b></div>`).join('')||'<p>No games yet. Log the first winner above.</p>'
+hs.innerHTML=L.map((r,i)=>[r,i]).reverse().slice(0,40).map(([r,i])=>`<div class=row><span>${e(r.g)}<small>${e(r.p)} won · ${new Date(r.t).toLocaleDateString()}</small></span><button class=x aria-label=Delete onclick=del(${i})>✕</button></div>`).join('')}
+let add=()=>{let a=g.value.trim(),b=p.value.trim();if(!a||!b)return alert('Enter the game and the winner');L.push({g:a,p:b,t:Date.now()});sv();p.value='';self.mini&&mini('buzz','success').catch(()=>{});draw()}
+let del=i=>{if(confirm('Delete this game?')){L.splice(i,1);sv();draw()}}
+draw()</script>

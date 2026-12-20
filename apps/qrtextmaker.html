@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>QR Text Maker</title><meta name=icon content=📲><meta name=theme-color content=#0b3d2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:56px 16px calc(24px + env(safe-area-inset-bottom));background:#0b3d2e;color:#fff;font:600 17px/1.3 system-ui;text-align:center}h1{margin:0 0 24px;font-size:32px;height:40px;text-align:left}canvas{display:block;margin:0 auto;width:min(78vw,330px);height:min(78vw,330px);border-radius:12px;image-rendering:pixelated}textarea{display:block;width:100%;height:96px;margin-top:16px;font:400 17px/1.4 system-ui;color:#fff;background:#0005;border:2px solid #fff3;border-radius:16px;padding:12px;resize:none}#i{color:#bdc;font-size:15px;margin:8px 0}.r{display:flex;gap:10px}button{flex:1;height:52px;font:inherit;color:#0b3d2e;background:#7fe0b0;border:0;border-radius:14px}button+button{background:#fff2;color:#fff}</style><h1>QR Text Maker</h1><canvas id=q width=330 height=330></canvas><textarea id=t maxlength=300 placeholder="Text, a web address or a Wi-Fi note"></textarea><p id=i></p><div class=r><button id=b>Big view</button><button id=c>Clear</button></div><script>
+let D=[19,34,55,80,108,136],E=[7,10,15,20,26,18],
+gm=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=z<<1^(z>>>7)*285;z^=(y>>>i&1)*x}return z},
+rs=(d,n)=>{let g=Array(n).fill(0),r=1,o=Array(n).fill(0);g[n-1]=1;for(let i=0;i<n;i++){for(let j=0;j<n;j++){g[j]=gm(g[j],r);if(j+1<n)g[j]^=g[j+1]}r=gm(r,2)}for(let b of d){let f=b^o.shift();o.push(0);g.map((c,i)=>o[i]^=gm(c,f))}return o},
+enc=s=>{let u=[...new TextEncoder().encode(s)],v=D.findIndex(x=>x-2>=u.length);if(v<0)return;let bits=[],p=(x,n)=>{for(let i=n;i--;)bits.push(x>>i&1)},dc=D[v],bl=v>4?2:1,S=17+4*(v+1),M=[],F=[];
+p(4,4);p(u.length,8);u.map(x=>p(x,8));p(0,Math.min(4,dc*8-bits.length));while(bits.length%8)bits.push(0);
+let d=[];for(let i=0;i<bits.length;i+=8)d.push(parseInt(bits.slice(i,i+8).join(''),2));for(let i=0;d.length<dc;i++)d.push(i%2?17:236);
+let k=dc/bl,B=[],C=[],o=[];for(let i=0;i<bl;i++){B.push(d.slice(i*k,i*k+k));C.push(rs(B[i],E[v]))}
+for(let i=0;i<k;i++)B.map(x=>o.push(x[i]));for(let i=0;i<E[v];i++)C.map(x=>o.push(x[i]));
+let A=(x,y)=>Math.max(x<0?-x:x,y<0?-y:y),f=(x,y,b)=>{M[y*S+x]=b;F[y*S+x]=1},fi=(a,c)=>{for(let y=-4;y<5;y++)for(let x=-4;x<5;x++){let X=a+x,Y=c+y,m=A(x,y);if(X>=0&&Y>=0&&X<S&&Y<S)f(X,Y,m!=2&&m!=4)}};
+for(let i=0;i<S;i++){f(6,i,i%2==0);f(i,6,i%2==0)}
+fi(3,3);fi(S-4,3);fi(3,S-4);
+if(v){let a=S-7;for(let y=-2;y<3;y++)for(let x=-2;x<3;x++)f(a+x,a+y,A(x,y)!=1)}
+let r=8;for(let i=0;i<10;i++)r=r<<1^(r>>>9)*1335;let fb=(8<<10|r&1023)^21522,G=i=>fb>>i&1;
+for(let i=0;i<6;i++)f(8,i,G(i));f(8,7,G(6));f(8,8,G(7));f(7,8,G(8));for(let i=9;i<15;i++)f(14-i,8,G(i));
+for(let i=0;i<8;i++)f(S-1-i,8,G(i));for(let i=8;i<15;i++)f(8,S-15+i,G(i));f(8,S-8,1);
+let n=0;for(let R=S-1;R>=1;R-=2){if(R==6)R=5;for(let w=0;w<S;w++)for(let j=0;j<2;j++){let x=R-j,y=(R+1)&2?w:S-1-w,q=y*S+x;if(!F[q]){M[q]=(n<o.length*8?o[n>>3]>>7-(n&7)&1:0)^(x+y)%2==0;n++}}}
+return[M,S]},
+X=q.getContext('2d'),
+dr=()=>{let s=t.value,r=enc(s),L=new TextEncoder().encode(s).length;X.fillStyle='#fff';X.fillRect(0,0,330,330);
+if(!r){i.textContent='Too long: '+L+' of 134 bytes. Shorten it.'}
+else{let[M,S]=r,z=330/(S+8);X.fillStyle='#000';M.map((b,k)=>b&&X.fillRect(Math.floor((k%S+4)*z),Math.floor(((k/S|0)+4)*z),Math.ceil(z),Math.ceil(z)));i.textContent=s?L+' of 134 bytes · size '+S+'×'+S:'Type below. Hold the code up for any QR scanner.'}
+try{localStorage.qr=s}catch(e){}c.textContent='Clear'};
+try{t.value=localStorage.qr||''}catch(e){}
+t.oninput=dr
+c.onclick=()=>{if(c.textContent!='Clear'||!t.value){t.value='';dr()}else c.textContent='Tap to confirm'}
+b.onclick=()=>{let o=q.style.width;q.style.width=q.style.height=o?'':'94vw';b.textContent=o?'Big view':'Normal view'}
+dr()</script>

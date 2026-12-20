@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Break Rotation</title><meta name=icon content=🫗><meta name=theme-color content=#2e4a3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 16px calc(24px + env(safe-area-inset-bottom));font:600 17px/1.35 system-ui;touch-action:manipulation}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;padding:10px;min-height:44px;min-width:0}h1{margin:0 0 70px;font-size:26px}.r{display:flex;gap:8px;margin:8px 0;align-items:center}.r>*{flex:1}small{opacity:.7;font-weight:400} body{background:#2e4a3a;color:#fff}button,input{background:#fff2}input{user-select:text}::placeholder{color:#fffa}.c{display:flex;align-items:center;gap:8px;background:#fff1;border-radius:14px;padding:8px 12px;margin:6px 0}.c span{flex:1}.c button{background:0;padding:0 8px}.now{background:#f6d365;color:#2e4a3a}.done{opacity:.45}label{font-size:14px}label input{width:100%;display:block}</style><h1>🫗 Break Rotation</h1><div class=r><label>Start<input id=t type=time value=11:00></label><label>Minutes<input id=m type=number inputmode=numeric value=15 min=5></label><label>At once<input id=g type=number inputmode=numeric value=1 min=1></label></div><div class=r><input id=n placeholder="Add staff name"><button id=a style="flex:0 0 70px">Add</button></div><div id=L></div><script>
+let S;try{S=JSON.parse(localStorage.brk)}catch(e){}S=S||{n:['Alex','Sam','Priya','Jordan'],t:'11:00',m:15,g:1}
+t.value=S.t;m.value=S.m;g.value=S.g
+let sv=()=>{S.t=t.value;S.m=+m.value||15;S.g=+g.value||1;try{localStorage.brk=JSON.stringify(S)}catch(e){}},h=x=>x.replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;')
+let f=x=>new Date(x).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})
+a.onclick=()=>{let v=n.value.trim();if(v){S.n.push(v);n.value='';sv();dr()}}
+mv=i=>{if(i>0){[S.n[i-1],S.n[i]]=[S.n[i],S.n[i-1]];sv();dr()}}
+rm=i=>{S.n.splice(i,1);sv();dr()}
+t.onchange=m.oninput=g.oninput=()=>{sv();dr()}
+let dr=()=>{let [H,M]=(S.t||'11:00').split(':'),b=new Date().setHours(H,M,0,0),now=Date.now(),D=S.m*6e4
+L.innerHTML=S.n.map((x,i)=>{let s=b+(i/S.g|0)*D,e=s+D,k=now>=e?'done':now>=s?'now':''
+return`<div class="c ${k}"><span>${f(s)}–${f(e)}<br><b>${h(x)}</b>${k=='now'?' <small>on break · '+Math.ceil((e-now)/6e4)+' min left</small>':''}</span><button onclick=mv(${i}) aria-label="Move up">▲</button><button onclick=rm(${i}) aria-label=Remove>✕</button></div>`}).join('')+(S.n.length?'<p><small>Rotation ends '+f(b+Math.ceil(S.n.length/S.g)*D)+'. ▲ to change the order.</small></p>':'<p><small>Add your team to build the rotation.</small></p>')}
+setInterval(dr,3e4);dr()</script>

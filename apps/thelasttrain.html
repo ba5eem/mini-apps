@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>The Last Train</title><meta name=icon content=🚂><meta name=theme-color content=#2a1d1a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='tt',TITLE='The Last Train',ITEM='',BG='#2a1d1a'
+let DATA=`
+1|The 11:52 is the last train north tonight. Your carriage is empty except for a woman in a green coat, a sleeping boy and a conductor who will not look at you.|Talk to the woman>2|Follow the conductor>3
+2|"Don't drink the tea," she whispers. "And don't let them uncouple the last car." She slips you a brass ticket punch.|Pocket the punch>4+punch|Ask who she is>5
+3|In the corridor the conductor counts the passengers on his fingers, frowning. "One too many," he mutters, and heads for the back of the train.|Follow him to the back>4|Go back to your seat>5
+4|The rear car is full of sleeping passengers holding old paper tickets. Up front, a crewman is reaching for the coupling pin.|Stop the crewman>6|Wake the passengers>7
+5|The woman is gone. On her seat lies a ticket dated thirty years ago, for this very train. The lights flicker as the train enters a tunnel.|Run to the rear car>4|Stay put and drink the tea>E2
+6|"This car never arrives," the crewman says. "Every year someone tries to save it." He grips the pin.|Punch their tickets>E1?punch|Hold the pin in place>E3|Let him>E4
+7|You shake a man awake. He blinks at you. "Is this Northgate already?" Then the others stir, and the whole car begins to fade.|Hold on to his hand>E3|Let go>E4
+E1|Valid Ticket|Click by click you punch every old ticket. The car stays coupled, and at dawn its passengers step off at Northgate thirty years late. The woman in green waves.
+E2|Sleeper|The tea is warm and sweet. You wake at the end of the line with a ticket dated thirty years ago in your hand.
+E3|Coupled|The car stays on, but the passengers stay asleep. You ride the 11:52 every night after, keeping them company.
+E4|Uncoupled|The last car rolls back into the tunnel and is gone. The conductor finally looks at you. "Every year," he sighs.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

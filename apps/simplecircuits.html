@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Simple Circuits</title><meta name=icon content=🪫><meta name=theme-color content=#1e2b26><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#1e2b26;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:0 16px max(20px,env(safe-area-inset-bottom))}#t{margin:64px 0 8px;min-height:4em;font-size:15px;opacity:.9}canvas{flex:1;min-height:0;width:100%}div{display:flex;gap:10px;margin-top:10px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:56px}.on{background:#fc3;color:#222}</style><p id=t></p><canvas id=v></canvas><div><button id=m>Series</button><button id=c>Cells: 1</button></div><div><button id=s0>Switch A</button><button id=s1>Switch B</button><button id=s2>Main</button></div><script>
+let x=v.getContext('2d'),W,H,P=0,C=1,S=[1,1,1],ph=0
+let fit=()=>{W=v.width=v.clientWidth*2;H=v.height=v.clientHeight*2}
+let br=()=>{if(!S[2])return[0,0];if(P)return[S[0]?C:0,S[1]?C:0];let o=S[0]&&S[1]?C/2:0;return[o,o]}
+let ui=()=>{m.textContent=P?'Parallel':'Series';c.textContent='Cells: '+C;[s0,s1,s2].forEach((b,i)=>b.className=S[i]?'on':'');let b=br()
+t.textContent=!S[2]?'Main switch open: the loop is broken, so no current flows.':P?'Parallel: each bulb has its own path and gets the full battery voltage. '+(b[0]&&b[1]?'Both bright.':'Open one branch and the other stays lit.'):'Series: one path through both bulbs. '+(b[0]?'They share the voltage, so each glows dimmer.':'Any open switch breaks the whole loop.')}
+m.onclick=()=>{P^=1;ui()};c.onclick=()=>{C=C%2+1;ui()};[s0,s1,s2].forEach((b,i)=>b.onclick=()=>{S[i]^=1;ui()})
+let ln=p=>{x.beginPath();x.moveTo(...p[0]);p.slice(1).forEach(q=>x.lineTo(...q));x.stroke()}
+let sw=(X,Y,o,l,vert)=>{x.fillStyle='#fff';x.font=W/22+'px system-ui';x.fillText(l,X+(vert?W/14:0),Y-(vert?0:W/18))
+x.strokeStyle='#1e2b26';x.lineWidth=14;vert?ln([[X,Y-30],[X,Y+30]]):ln([[X-30,Y],[X+30,Y]]);x.strokeStyle=o?'#fc3':'#bbb';x.lineWidth=8;vert?ln([[X,Y-30],o?[X,Y+30]:[X+28,Y+18]]):ln([[X-30,Y],o?[X+30,Y]:[X+18,Y-28]])}
+let bulb=(X,Y,b)=>{let r=W/16;if(b){let g=x.createRadialGradient(X,Y,0,X,Y,r*3*b);g.addColorStop(0,'#ffe9');g.addColorStop(1,'#ff00');x.fillStyle=g;x.beginPath();x.arc(X,Y,r*3*b,0,7);x.fill()}x.fillStyle=b?b>1.5?'#fff':b>.7?'#fe6':'#a83':'#444';x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.strokeStyle='#999';x.lineWidth=5;x.stroke()}
+let f=()=>{if(v.clientWidth*2!=W||v.clientHeight*2!=H)fit();x.clearRect(0,0,W,H);x.textAlign='center';let l=W*.12,r=W*.88,tp=H*.15,bt=H*.85,b=br(),on=b[0]||b[1];x.lineCap='round'
+x.strokeStyle=on?'#6d8':'#577';x.lineWidth=8;ln([[l,tp],[r,tp],[r,bt],[l,bt],[l,tp]]);if(P)ln([[l,H/2],[r,H/2]])
+let by=(H/2+bt)/2;x.fillStyle='#1e2b26';x.fillRect(l-40,by-50,80,100);x.fillStyle='#ddd';for(let i=0;i<C;i++){let y=by-15+i*40-(C-1)*20;x.fillRect(l-40,y-3,80,6);x.fillRect(l-20,y+12,40,14)}
+x.fillStyle='#fff';x.font=W/24+'px system-ui';x.fillText(C*1.5+' V',l+W*.12,by+10)
+if(P){sw(W*.35,tp,S[1],'B');bulb(W*.65,tp,b[1]);sw(W*.35,H/2,S[0],'A');bulb(W*.65,H/2,b[0]);sw(W*.5,bt,S[2],'Main')}else{sw(W*.3,tp,S[2],'Main');sw(r,H/2,S[0],'A',1);sw(W*.5,bt,S[1],'B');bulb(W*.7,tp,b[0]);bulb(W*.3,bt,b[1])}
+if(on){ph=(ph+C)%60;x.fillStyle='#fc3';let pts=P&&!b[1]?[[l,bt],[l,H/2],[r,H/2],[r,bt],[l,bt]]:[[l,bt],[l,tp],[r,tp],[r,bt],[l,bt]],q=0;for(let i=0;i<4;i++){let [a,c]=pts[i],[e,g]=pts[i+1],L=Math.hypot(e-a,g-c);for(let d=(ph-q%60+600)%60;d<L;d+=60){x.beginPath();x.arc(a+(e-a)*d/L,c+(g-c)*d/L,6,0,7);x.fill()}q+=L}}
+requestAnimationFrame(f)}
+fit();ui();f()</script>
