@@ -10,23 +10,24 @@ open reader/MiniReader.xcodeproj
 
 1. Choose your iPhone (the Simulator has no camera) and press Run.
 2. Press Command-U to run the tests. There were 12; there are now 17.
+3. `Explore.json` should be in the app without any setup, because the project adds every file in the `MiniReader` folder. If Explore says "The library is missing", add `Explore.json` to the MiniReader target by hand.
 
 ## What to check on the phone
 
 | # | Do this | Expect |
 |---|---|---|
-| 1 | Delete the app, install, open | The welcome screen once: mosaic, headline in Fraunces, "Start scanning". The camera question comes after the button, not before. |
-| 2 | Home screen | The name is Bitzy and the icon is the black square with the lit orange centre. |
+| 1 | Delete the app, install, open | The welcome screen once: mosaic, headline in Fraunces, "Get started", then the home screen. The camera question comes the first time you tap "Scan a code", not before. |
+| 2 | iPhone home screen | The name is Bitzy and the icon is the mosaic with every square in colour, none grey. |
 | 3 | Point at a nano app code | A full screen in the app's colour with its name and size. Nothing runs yet. |
 | 4 | Tap Open | It plays. Close it. The same code, still in view, does not pop up again. |
 | 5 | Move away for a few seconds, point again | The found screen comes back, now saying "You already have". |
-| 6 | Scan a new one, tap Keep for later | Back to the camera. The bar at the bottom counts one more. |
+| 6 | Scan a new one, tap Keep for later | The camera closes and the home screen shows it as the last icon. |
 | 7 | Scan a new one, tap the X | Back to the camera. The count does not change. |
 | 8 | Scan an ordinary web code | A card: "No app inside this one", the address, Open in Safari. |
 | 9 | Scan a Wi-Fi code | A card: "No app inside this one". |
-| 10 | Tap the bar at the bottom | The collection slides up. Folders, drag to rearrange, Edit and delete work as before. |
-| 11 | Collection, gear, Reset All Permissions | An app that had the camera asks again. |
-| 12 | Paste a copied `miniapp:` code, from the camera and from the collection | The found screen. |
+| 10 | Tap the X on the camera | Back to the home screen. Folders, drag to rearrange, Edit and delete work as before. |
+| 11 | Home, gear, Reset All Permissions | An app that had the camera asks again. |
+| 12 | Paste a copied `miniapp:` code, from the camera and from the home screen | The found screen. |
 | 13 | Photo button, pick a picture of a code | The found screen. |
 | 14 | With an older build that has apps saved, install over it | No welcome. Every app, folder and saved score is still there. |
 | 15 | Shortcuts: "Open Nano App" | Plays the chosen app. Shortcuts made before the rename still work. |
@@ -34,9 +35,22 @@ open reader/MiniReader.xcodeproj
 | 16a | Scan a code from the live library, made with the new packing | The found screen, with the same size the website shows. If it says the app is damaged, Brotli unpacking in `MiniApp.swift` is the first place to look. (Scanning confirmed on 20 December 2026.) |
 | 17 | Dark mode, and Larger Text in Settings | Everything reads; nothing is cut off. |
 | 18 | VoiceOver | The found screen, cards and bar are all read out and reachable. |
-| 19 | Look at the logo beside "bitzy" on the scanning screen | The mosaic on a white tile, the same picture as the app icon. If it is blank, the Logo picture is missing from the asset catalog. |
+| 19 | Look at the logo beside "bitzy" at the top of the home screen | The mosaic on a white tile, the same picture as the app icon. If it is blank, the Logo picture is missing from the asset catalog. |
 | 20 | Open Pet Rock, tap Rename, type a name, OK | A box asks for the name; the rock shows it. Cancel leaves the old name. |
 | 21 | Open an app that asks before deleting (for example Acrostic Builder), delete something | A Cancel/OK question appears; Cancel keeps it, OK deletes it. |
+| H1 | Open Bitzy | The home screen, not the camera: "bitzy" top left, a black "Scan a code." card with an orange button, Paste under it, then your nano apps. Two tabs at the bottom, Home and Explore. |
+| H2 | Tap the card | The camera slides up. X at the top left closes it. |
+| H3 | With no apps (fresh install) | A panel with the small mosaic, "Nothing here yet" and "Explore the library", which switches to the Explore tab. |
+| H4 | Hold an icon, drag it, drop it on another | Edit mode, moving and folders work as before, with the card hidden while editing. |
+| H5 | Scan, tap the X on the found screen | Still in the camera. |
+| H6 | Dark mode and Larger Text on the home screen | The card and the heading read; nothing is cut off. |
+| E1 | Tap Explore | One nano app fills the screen in its colour: emoji, category, name, a line about it, size, Install. The colour runs behind the status bar and the tab bar. |
+| E2 | Swipe up, several times, fast and slow | Exactly one app per swipe. Pages never stop half way or drift. (If they drift, the paging in `ExploreView.swift` is the place to look.) |
+| E3 | Tap Install | A tap you can feel; the button becomes Open with "Installed" beside it. The app is the last icon on Home. |
+| E4 | Tap Open | It plays. Close it and you are back on the same page. |
+| E5 | Top right menu, pick Games | Only games, starting from the first. "Everything" brings all of them back. |
+| E6 | Airplane mode, then Explore, Install, Open | All of it works. |
+| E7 | Scan the code of an app you installed from Explore | The found screen says "You already have". |
 
 ## Colour codes (an experiment)
 

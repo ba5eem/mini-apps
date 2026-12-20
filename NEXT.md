@@ -10,6 +10,8 @@ Waiting on the owner for:
 3. **New sample nano apps.** Yes or no to a two-language café menu and a museum clue hunt.
 4. **The App Store address**, when there is one. Put it in `readerLink` in `package.json` and rebuild: every "Coming soon" button becomes a download button.
 
+5. **Build the three issue changes on the Mac** (written without a compiler, syntax checked only): the full-colour icon (issue 10), home screen first with a Scan button (issue 11), and the Explore tab (issue 13). Do rows H1 to H6 and E1 to E7 of `reader/TESTING.md` and send back any errors. The library inside the app is as new as the last `npm run build`.
+
 Still to do on the website:
 
 - Scan the Room Guide code on the live home page with the real app.

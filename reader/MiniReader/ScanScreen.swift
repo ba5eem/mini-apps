@@ -8,7 +8,7 @@ final class ScanPauseBox {
     var value = ScanPause()
 }
 
-/// The first screen: the camera, looking for codes. It reports the first nano app it reads and
+/// The camera, looking for codes, opened from the home screen. It reports the first nano app it reads and
 /// explains anything else it sees.
 struct ScanScreen: View {
     /// What the camera saw that wasn’t a nano app.
@@ -16,14 +16,14 @@ struct ScanScreen: View {
         case link(URL), damaged, other, noCodeInPhoto
     }
 
-    let library: Library
     /// False while something else is in front, so the camera rests.
     let isActive: Bool
     let pause: ScanPauseBox
     let onFound: (Found) -> Void
     /// Text from the paste button, which may or may not hold a nano app.
     let onPaste: (String) -> Void
-    let onCollection: () -> Void
+    /// Back to the home screen.
+    let onClose: () -> Void
 
     @State private var cameraStatus = AVCaptureDevice.authorizationStatus(for: .video)
     @State private var photo: PhotosPickerItem?
@@ -48,12 +48,11 @@ struct ScanScreen: View {
                             .padding(.vertical, 10)
                             .background(.regularMaterial, in: .capsule)
                     }
-                    collectionBar
                 }
                 .padding()
             }
             .animation(.snappy, value: notice)
-            // Asked only once the welcome has gone, so the question has some context.
+            // Asked the first time the camera is opened, so the question has some context.
             .task(id: isActive) {
                 guard isActive else { return }
                 _ = await AVCaptureDevice.requestAccess(for: .video)
@@ -92,14 +91,19 @@ struct ScanScreen: View {
         } else if cameraStatus == .authorized {
             ScannerView(isActive: isActive && scenePhase == .active) { read($0, fromCamera: true) }
         } else {
-            Color.black   // not asked yet: the question comes once the welcome has gone
+            Color.black   // not asked yet
         }
     }
 
     private var topBar: some View {
         HStack(spacing: 10) {
-            Wordmark(color: .white)
-                .shadow(color: .black.opacity(0.5), radius: 6)
+            Button("Close Camera", systemImage: "xmark", action: onClose)
+                .labelStyle(.iconOnly)
+                .font(.body.weight(.bold))
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .background(Brand.ink, in: .circle)
+                .contentShape(.circle)
             Spacer()
             // The system paste button reads the clipboard without a permission prompt.
             PasteButton(payloadType: String.self) { texts in
@@ -119,30 +123,6 @@ struct ScanScreen: View {
         }
         .padding(.horizontal)
         .padding(.top, 4)
-    }
-
-    /// Opens the collection, and shows how much is in it.
-    private var collectionBar: some View {
-        Button(action: onCollection) {
-            HStack(spacing: 6) {
-                ForEach(library.apps.suffix(5)) { app in
-                    RoundedRectangle(cornerRadius: 5, style: .continuous)
-                        .fill(app.color)
-                        .frame(width: 20, height: 20)
-                }
-                Text(library.apps.isEmpty ? "Your collection" : "\(library.apps.count) found")
-                    .font(.headline)
-                    .padding(.leading, library.apps.isEmpty ? 0 : 6)
-                Spacer()
-                Image(systemName: "chevron.up").font(.headline)
-            }
-            .padding(.horizontal, 18)
-            .frame(minHeight: 56)
-            .background(.regularMaterial, in: .rect(cornerRadius: 22))
-            .contentShape(.rect(cornerRadius: 22))
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(library.apps.isEmpty ? "Your collection, empty" : "Your collection, \(library.apps.count) nano apps")
     }
 
     /// A solid card over the camera. A link’s address shows before the button, so people can see where it goes.

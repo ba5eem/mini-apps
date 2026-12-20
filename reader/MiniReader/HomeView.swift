@@ -1,14 +1,16 @@
 import SwiftUI
 
-/// Your collection, arranged like the iPhone’s home screen: tap an icon to play, hold one to rearrange.
-/// It sits over the camera, and `RootView` decides what plays.
+/// The first screen: a big button for the camera, then your nano apps, arranged like the iPhone’s
+/// home screen. Tap an icon to play, hold one to rearrange. `RootView` decides what plays.
 struct HomeView: View {
     @Bindable var editor: HomeEditor
     let onPlay: (MiniApp) -> Void
     /// Text from the paste button, which may or may not hold a nano app.
     let onPaste: (String) -> Void
-    /// Back to the camera.
+    /// Opens the camera.
     let onScan: () -> Void
+    /// Goes to the library.
+    let onExplore: () -> Void
     /// Called when the Add to Home Screen sheet has gone, so something waiting behind it can show.
     let onSheetDismiss: () -> Void
 
@@ -18,9 +20,18 @@ struct HomeView: View {
         NavigationStack {
             ZStack {
                 ScrollView {
-                    HomeGrid(items: library.home, editor: editor, isInFolder: false, onPlay: onPlay)
-                        .padding()
+                    VStack(alignment: .leading, spacing: 0) {
+                        if !editor.isEditing { scanCard }
+                        if library.apps.isEmpty {
+                            emptyShelf
+                        } else {
+                            shelfHeading
+                            HomeGrid(items: library.home, editor: editor, isInFolder: false, onPlay: onPlay)
+                        }
+                    }
+                    .padding()
                 }
+                .background(Color(.systemGroupedBackground))
                 .accessibilityHidden(editor.openFolder != nil)
                 if let id = editor.openFolder, let folder = library.item(id) {
                     FolderView(folder: folder, editor: editor, onPlay: onPlay)
@@ -40,17 +51,12 @@ struct HomeView: View {
             .coordinateSpace(HomeEditor.space)
             .background(HomeTouches(editor: editor, isEditing: editor.isEditing))
             .onGeometryChange(for: CGSize.self) { $0.size } action: { editor.size = $0 }
-            .overlay {
-                if library.apps.isEmpty {
-                    ContentUnavailableView("Nothing found yet", systemImage: "qrcode",
-                                           description: Text("Scan a code, or paste one you copied."))
-                }
-            }
-            .navigationTitle(editor.openFolder == nil ? "Collection" : "")
+            .navigationTitle(editor.openFolder == nil ? "Home" : "")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Back to Scanning", systemImage: "chevron.down", action: onScan)
-                }
+                // The name stands where the title would be.
+                ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) }
+                ToolbarItem(placement: .topBarLeading) { Wordmark() }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if editor.isEditing {
                         Button("Done") { editor.done() }.bold()
@@ -67,9 +73,11 @@ struct HomeView: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                Group { if editor.isEditing { editBar } else { addBar } }
-                    .buttonBorderShape(.capsule)
-                    .padding(.bottom, 8)
+                if editor.isEditing {
+                    editBar
+                        .buttonBorderShape(.capsule)
+                        .padding(.bottom, 8)
+                }
             }
         }
         .sensoryFeedback(.impact, trigger: editor.drag?.id) { _, new in new != nil }
@@ -89,19 +97,86 @@ struct HomeView: View {
         else { "Delete \(editor.deleting.count) nano apps?" }
     }
 
-    private var addBar: some View {
-        HStack(spacing: 12) {
+    /// The one lit thing on the screen: it opens the camera. Paste sits beside it for a code that was copied.
+    private var scanCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
             Button(action: onScan) {
-                Label("Scan", systemImage: "qrcode.viewfinder").font(.title3.bold())
+                HStack(spacing: 16) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        (Text("Scan a ").font(Brand.title(32, relativeTo: .title))
+                         + Text("code.").font(Brand.italic(32, relativeTo: .title)))
+                        Text("Point the camera at a Bitzy code and the app is yours.")
+                            .font(.subheadline)
+                            .opacity(0.75)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "qrcode.viewfinder")
+                        .font(.system(size: 30, weight: .semibold))
+                        .frame(width: 64, height: 64)
+                        .background(Brand.hot, in: .circle)
+                        .accessibilityHidden(true)
+                }
+                .foregroundStyle(.white)
+                .padding(20)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Brand.ink, in: .rect(cornerRadius: 28, style: .continuous))
+                .overlay { RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(.white.opacity(0.12)) }
+                .contentShape(.rect(cornerRadius: 28))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Scan a code")
+            .accessibilityHint("Opens the camera")
+            HStack(spacing: 10) {
+                // The system paste button reads the clipboard without a permission prompt.
+                PasteButton(payloadType: String.self) { texts in
+                    Task { @MainActor in onPaste(texts.first ?? "") }
+                }
+                .buttonBorderShape(.capsule)
+                .tint(.secondary)
+                Text("a code you copied")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.bottom, 28)
+    }
+
+    private var shelfHeading: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text("Your nano apps")
+                .font(.title3.bold())
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+            Text("\(library.apps.count) · all offline")
+                .font(.footnote.monospaced())
+                .foregroundStyle(.secondary)
+        }
+        .padding(.bottom, 18)
+    }
+
+    /// Shown until the first nano app is kept.
+    private var emptyShelf: some View {
+        VStack(spacing: 0) {
+            Mosaic()
+                .frame(width: 120)
+            Text("Nothing here yet")
+                .font(.title3.bold())
+                .padding(.top, 18)
+            Text("Scan a code, or pick something from the library. Every app is a few kilobytes and stays on this iPhone.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.top, 6)
+            Button(action: onExplore) {
+                Label("Explore the library", systemImage: "sparkles")
             }
             .buttonStyle(.ink)
-            // The system paste button reads the clipboard without a permission prompt.
-            PasteButton(payloadType: String.self) { texts in
-                Task { @MainActor in onPaste(texts.first ?? "") }
-            }
-            .controlSize(.large)
-            .tint(.secondary)
+            .padding(.top, 18)
         }
+        .padding(24)
+        .frame(maxWidth: .infinity)
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 28, style: .continuous))
     }
 
     /// Tap icons to select them, then act on all of them at once.
