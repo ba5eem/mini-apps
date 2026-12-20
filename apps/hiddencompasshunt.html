@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Compass Treasure Trail</title><meta name=icon content=❌><meta name=theme-color content=#6b3a1f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 16px max(24px,env(safe-area-inset-bottom));background:#6b3a1f;color:#fff;font:16px/1.4 system-ui;text-align:center;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}#t{min-height:66px;margin:6px 0;font-size:18px;font-weight:600}#d{width:190px;height:190px;margin:4px auto;border-radius:50%;border:4px solid #fff5;display:grid;place-items:center;font-size:110px;line-height:1;transition:background .3s}#a{transition:transform .2s}#h{font-size:15px;opacity:.85;margin:6px 0 10px}.r{display:flex;gap:10px;margin:10px 0}button{flex:1;font:inherit;font-weight:600;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:54px}.y{background:#fff;color:#6b3a1f}input{font:inherit;font-weight:700;width:90px;text-align:center;border-radius:12px;border:0;min-height:54px;background:#fff2;color:#fff}.ok{background:#2e8b57}</style><h1>Compass Treasure Trail</h1><p id=t>One player hides a treasure and records the path. The other follows the bearings to find it.</p><div id=d><span id=a>🧭</span></div><div id=h></div><div id=c></div><script>
+let hd=null,L=[],m='menu',k=0,on=0
+try{L=JSON.parse(localStorage.cth)||[]}catch(e){}
+let sv=()=>{try{localStorage.cth=JSON.stringify(L)}catch(e){}}
+let dir=b=>['N','NE','E','SE','S','SW','W','NW'][Math.round(b/45)%8]
+let ui=(h)=>c.innerHTML=h
+let go=async()=>{if(on)return 1;try{let D=self.DeviceOrientationEvent;if(D&&D.requestPermission&&await D.requestPermission()!='granted')throw 0
+addEventListener('deviceorientation',e=>{let v=e.webkitCompassHeading;if(v==null&&e.absolute&&e.alpha!=null)v=360-e.alpha;if(v!=null){hd=v;draw()}});on=1;setTimeout(()=>hd==null&&(h.textContent='No compass found on this device.'),2500);return 1}catch(e){h.textContent='Motion sensors were not allowed.';return 0}}
+let draw=()=>{if(hd==null)return;h.textContent='Facing '+Math.round(hd)+'° '+dir(hd)
+if(m=='seek'&&k<L.length){let r=((L[k][0]-hd)%360+540)%360-180;a.style.transform='rotate('+r+'deg)';let g=Math.abs(r)<12;d.className=g?'ok':'';t.textContent=g?'Now walk '+L[k][1]+' paces straight ahead.':'Leg '+(k+1)+' of '+L.length+': turn until the arrow points up.'}}
+let menu=()=>{m='menu';a.textContent='🧭';a.style.transform='';d.className='';ui('<div class=r><button class=y id=x>Hide a treasure</button></div>'+(L.length?'<div class=r><button id=s>Follow trail ('+L.length+' legs)</button></div>':''));x.onclick=hide;if(L.length)s.onclick=seek}
+let hide=async()=>{if(!await go())return;m='hide';L=[];a.textContent='📍';list()}
+let list=()=>{t.textContent=L.length?L.map((l,i)=>(i+1)+'. '+l[1]+' paces '+dir(l[0])).join(' · '):'Start at a spot you both know. Point the top of the phone the way you walk, count your paces, then add the leg.'
+ui('<div class=r><input id=p type=number inputmode=numeric value=10 min=1 max=99 aria-label=Paces><button class=y id=g>Add leg</button></div><div class=r><button id=u>Undo</button><button id=f>Hide it here</button></div>')
+g.onclick=()=>{if(hd==null)return h.textContent='Waiting for the compass…';L.push([Math.round(hd),Math.max(1,+p.value|0)]);list()}
+u.onclick=()=>{L.pop();list()};f.onclick=()=>{if(!L.length)return;sv();t.textContent='Hidden! Walk back to the start and hand the phone over.';menu()}}
+let seek=async()=>{if(!await go())return;m='seek';k=0;a.textContent='⬆️';step()}
+let step=()=>{if(k>=L.length){m='menu';a.textContent='❌';a.style.transform='';d.className='ok';t.textContent='X marks the spot! The treasure is within a few steps. Search!';self.mini&&mini('buzz','success').catch(()=>0);return ui('<div class=r><button id=b>Done</button></div>'),b.onclick=menu}
+ui('<div class=r><button id=b>Back</button><button class=y id=n>I walked it</button></div>');n.onclick=()=>{k++;step()};b.onclick=menu;t.textContent='Leg '+(k+1)+' of '+L.length;draw()}
+menu()
+</script>

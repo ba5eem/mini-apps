@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Color Gate</title><meta name=icon content=⛩️><meta name=theme-color content=#161226><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,l=0,ac,R0=Math.random
+let B=(f,d,y='sine')=>{try{ac=ac||new AudioContext;let o=ac.createOscillator(),q=ac.createGain(),z=ac.currentTime;o.type=y;o.frequency.value=f;q.gain.setValueAtTime(.15,z);q.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(q).connect(ac.destination);o.start();o.stop(z+d)}catch(e){}}
+let T=(m,y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let Q=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}x.setTransform(k,0,0,k,0,0);x.textAlign='center';return e}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let K=['#f45','#fc3','#3d8','#4af'],q=0,G=[],on=0,s=0,b=0,t=0,w=0,m=3,p=0,pl=0
+try{b=+localStorage.colorgate||0}catch(e){}
+onpointerdown=()=>{if(on){q=(q+1)%m;p=.12;B(300+q*90,.05)}else if(performance.now()>w){on=pl=1;s=0;G=[];t=0;q=0;m=3}}
+let Z=n=>{let e=Q(n),Y=H*.7;x.fillStyle='#161226';x.fillRect(0,0,W,H)
+if(on){m=s<20?3:4;t-=e;let sp=150+s*5;if(t<0){t=Math.max(.6,1.5-s*.025);let c;do c=R0()*m|0;while(G.length&&c==G[G.length-1].c&&R0()<.5);G.push({y:110,c,a:0})}
+G=G.filter(g=>{g.y+=sp*e;if(!g.p&&g.y>=Y){if(g.c==q){g.p=1;s++;B(500+s*8,.1,'triangle')}else{on=0;b=Math.max(b,s);w=n+800;B(120,.4,'square');try{localStorage.colorgate=b}catch(e){}}}return g.y<H+40})}
+G.forEach(g=>{x.globalAlpha=g.p?.25:Math.min(1,(g.y-110)/60);x.fillStyle=K[g.c];x.fillRect(0,g.y-10,W/2-34,20);x.fillRect(W/2+34,g.y-10,W/2,20);x.globalAlpha=1})
+let r=22+p*60;p=Math.max(0,p-e);D(W/2,Y,r+6,'#fff2');D(W/2,Y,r,K[q])
+for(let i=0;i<m;i++)D(W/2+(i-(m-1)/2)*40,H-60,i==q?12:8,K[i]+(i==q?'':'8'))
+if(on){T(s,88,48)}else{x.fillStyle='#161226c0';x.fillRect(0,0,W,H);T('COLOR GATE',H*.2,40);T(pl?`Score ${s}   Best ${b}`:'Tap to change your ball\u2019s color.',H*.2+40,pl?22:17,'#bbd');T('Match each gate before it reaches you.',H*.2+68,16,'#bbd');T('Tap to play',H*.45,24,'#fc3');if(b&&!pl)T('Best '+b,H*.45+32,15,'#bbd')}
+requestAnimationFrame(Z)}
+Z(0)</script>

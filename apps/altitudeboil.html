@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Altitude Boil Point</title><meta name=icon content=♨️><meta name=theme-color content=#bc4749><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#bc4749;color:#fff;font:600 17px/1.35 system-ui;padding:120px 20px max(24px,env(safe-area-inset-bottom));text-align:center}h1{position:fixed;top:56px;left:0;right:0;margin:0;font-size:20px}#t{font-size:min(20vw,84px);font-variant-numeric:tabular-nums;margin:0}#f{font-size:22px;opacity:.9}#d{margin:10px 0 16px;min-height:46px}.r{display:flex;gap:10px;margin:10px 0}input[type=number]{flex:2;min-width:0;height:54px;border:0;border-radius:12px;font:inherit;font-size:24px;text-align:center}input[type=range]{width:100%;height:44px;accent-color:#fff}button{flex:1;height:50px;border:0;border-radius:12px;font:inherit;background:#f2e8cf;color:#6a040f}button.on{background:#386641;color:#fff}#p button{font-size:14px}small{display:block;opacity:.8;margin-top:12px}</style><h1>Boiling point at altitude</h1><p id=t></p><div id=f></div><p id=d></p><div class=r><input id=a type=number inputmode=numeric aria-label=Altitude><button id=um>m</button><button id=uf class=on>ft</button></div><input id=s type=range min=0 max=9000 step=10 aria-label="Altitude slider"><div class=r id=p><button data-m=0>Sea level</button><button data-m=1609>5,280 ft</button><button data-m=2240>7,350 ft</button><button data-m=3640>11,940 ft</button></div><small>Estimated from standard air pressure. Weather shifts it by about a degree.</small><script>
+let u=1,m=0,F=3.28084,
+bp=h=>{let P=101.325*Math.pow(1-2.25577e-5*h,5.25588),T=1/(1/373.15-8.314*Math.log(P/101.325)/40660);return [T-273.15,P]},
+sh=src=>{if(src!='a')a.value=Math.round(u?m*F:m);s.value=m;let [c,P]=bp(m),fh=c*1.8+32,dc=100-c
+t.textContent=fh.toFixed(1)+' °F';f.textContent=c.toFixed(1)+' °C · air '+P.toFixed(1)+' kPa'
+d.textContent=dc<.3?'Water boils at full heat here.':'Water boils '+(dc*1.8).toFixed(1)+' °F ('+dc.toFixed(1)+' °C) cooler than at sea level, so simmered and boiled food takes longer.'
+um.className=u?'':'on';uf.className=u?'on':'';try{localStorage.abp=JSON.stringify([m,u])}catch(e){}}
+a.oninput=()=>{let v=+a.value||0;m=Math.max(-400,Math.min(9000,u?v/F:v));sh('a')}
+s.oninput=()=>{m=+s.value;sh()}
+um.onclick=()=>{u=0;sh()};uf.onclick=()=>{u=1;sh()}
+;[...p.children].forEach(b=>b.onclick=()=>{m=+b.dataset.m;sh()})
+try{[m,u]=JSON.parse(localStorage.abp)}catch(e){}sh()</script>

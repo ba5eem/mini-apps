@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pattern Repeat</title><meta name=icon content=🧧><meta name=theme-color content=#2b2540><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;background:#2b2540;color:#fff;font:15px system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;padding:66px 16px 0;font-size:22px;height:120px}#P{display:block;width:100%;height:230px}.w{display:flex;gap:12px;padding:12px;align-items:flex-start}#E{width:224px;height:224px;touch-action:none;border-radius:6px;flex:none}.c{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}button{font:inherit;color:#fff;border:0;border-radius:12px;background:#fff2;min-height:46px}.c button:first-child{box-shadow:inset 0 0 0 2px #fff6}.s{outline:3px solid #fff}.m{display:flex;gap:6px;padding:0 12px max(16px,env(safe-area-inset-bottom))}.m button{flex:1}</style><h1>Pattern Repeat</h1><canvas id=P></canvas><div class=w><canvas id=E width=224 height=224></canvas><div class=c id=C></div></div><div class=m id=M></div><script>
+let N=8,K=['#2b2540','#f4f1e8','#e8505b','#f9c74f','#43aa8b','#4d96ff','#9b5de5','#111'],c=1,m=0,z=1,T,M2=['Grid','Mirror','Brick','Pinwheel'],
+sv=()=>{try{localStorage.pr=JSON.stringify([T,m,z])}catch(e){}}
+try{[T,m,z]=JSON.parse(localStorage.pr)}catch(e){}
+if(!T||T.length!=64){T=Array(64).fill(0);[9,10,13,14,17,18,21,22,27,28,35,36,42,45,51,52].map(i=>T[i]=i%3?2:3)}
+let ex=E.getContext('2d'),px=P.getContext('2d'),
+dr=()=>{for(let i=0;i<64;i++){ex.fillStyle=K[T[i]];ex.fillRect(i%8*28,(i>>3)*28,28,28)}
+ex.strokeStyle='#fff3';for(let i=1;i<8;i++){ex.beginPath();ex.moveTo(i*28,0);ex.lineTo(i*28,224);ex.moveTo(0,i*28);ex.lineTo(224,i*28);ex.stroke()}
+let W=P.width=P.clientWidth*2,H=P.height=460,s=[4,7,12][z]*2,X,Y;
+for(Y=0;Y*s<H;Y++)for(X=0;X*s<W;X++){let ty=Y>>3,x=X+(m==2&&ty%2?4:0),tx=x>>3,a=x&7,b=Y&7,t;
+if(m==1){if(tx%2)a=7-a;if(ty%2)b=7-b}
+if(m==3){let k=[0,1,3,2][tx%2+2*(ty%2)];for(;k--;)t=a,a=7-b,b=t}
+px.fillStyle=K[T[b*8+a]];px.fillRect(X*s,Y*s,s+.5,s+.5)}
+[...C.children].map((e,i)=>e.className=i==c?'s':'');[...M.children].map((e,i)=>e.style.background=i==m?'#fff5':'');sv()},
+pt=e=>{let r=E.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*8|0,y=(e.clientY-r.top)/r.height*8|0;if(x>=0&&x<8&&y>=0&&y<8&&T[y*8+x]!=c){T[y*8+x]=c;dr()}},b=(p,t,f)=>{let e=document.createElement('button');e.textContent=t;e.onclick=f;p.append(e);return e}
+E.onpointerdown=e=>{E.setPointerCapture(e.pointerId);pt(e)};E.onpointermove=e=>e.buttons&&pt(e)
+K.map((k,i)=>b(C,i?'':'Erase',()=>{c=i;dr()}).style.background=k)
+M2.map((t,i)=>b(M,t,()=>{m=i;dr()}))
+b(M,'Zoom',()=>{z=(z+1)%3;dr()});b(C,'Clear',()=>{T.fill(0);dr()}).style.gridColumn='span 2'
+onresize=dr;dr()</script>

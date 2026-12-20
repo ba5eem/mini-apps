@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Eight Queens</title><meta name=icon content=👸><meta name=theme-color content=#3b2a4f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:56px 16px max(24px,env(safe-area-inset-bottom));background:#3b2a4f;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}p{margin:6px 0 0;opacity:.85;min-height:46px}#b{display:grid;width:min(100%,440px);margin:14px auto;border:4px solid #1e1528;border-radius:8px;overflow:hidden}#b div{aspect-ratio:1;display:grid;place-content:center;font-size:min(8vw,36px);background:#e9dcc4;color:#222;position:relative}#b .d{background:#a6825f}#b .a:after{content:'';position:absolute;inset:0;background:#c3304a55}#b .x{background:#e44!important;color:#fff}#n{display:flex;gap:8px;justify-content:center;margin-top:8px}button{font:inherit;color:#fff;border:0;border-radius:12px;background:#fff2;min-width:52px;min-height:48px;padding:0 14px}.on{background:#fff;color:#3b2a4f}</style><h1>Eight Queens</h1><p id=t></p><div id=b></div><div id=n></div><div id=n2 style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button id=h>Hint</button><button id=c>Clear</button></div><script>
+let T={4:2,5:10,6:4,7:40,8:92},N=8,Q=[],F={},sv=()=>{try{localStorage.eq=JSON.stringify(F)}catch(e){}}
+try{F=JSON.parse(localStorage.eq)||{}}catch(e){}
+let hit=(a,b)=>a[0]==b[0]||a[1]==b[1]||Math.abs(a[0]-b[0])==Math.abs(a[1]-b[1])
+let solve=(r,p)=>{if(r==N)return p;for(let c=0;c<N;c++){let q=[r,c];if(p.every(o=>!hit(o,q))){let s=solve(r+1,[...p,q]);if(s)return s}}}
+let draw=()=>{b.style.gridTemplateColumns=`repeat(${N},1fr)`;let k=[],bad=new Set
+Q.forEach((a,i)=>Q.forEach((o,j)=>{if(i!=j&&hit(a,o))bad.add(i)}))
+b.replaceChildren(...Array.from({length:N*N},(_,i)=>{let r=i/N|0,c=i%N,d=document.createElement('div'),qi=Q.findIndex(q=>q[0]==r&&q[1]==c)
+d.className=((r+c)%2?'d':'')+(qi<0&&Q.some(q=>hit(q,[r,c]))?' a':'')+(bad.has(qi)?' x':'');if(qi>=0)d.textContent='♛'
+d.onclick=()=>{qi>=0?Q.splice(qi,1):Q.push([r,c]);draw()};return d}))
+let f=F[N]||[],won=Q.length==N&&!bad.size
+if(won){let key=Q.map(q=>q[0]*N+q[1]).sort((a,b)=>a-b).join();if(!f.includes(key)){f.push(key);F[N]=f;sv()}}
+t.textContent=won?`Solved! ${f.length} of ${T[N]} solutions found`:bad.size?'Two queens attack each other':`${Q.length} of ${N} queens placed · ${f.length}/${T[N]} found`
+n.replaceChildren(...[4,5,6,7,8].map(s=>{let e=document.createElement('button');e.textContent=s+'×'+s;e.className=s==N?'on':'';e.onclick=()=>{N=s;Q=[];draw()};return e}))}
+c.onclick=()=>{Q=[];draw()}
+h.onclick=()=>{let ok=Q.filter(a=>Q.every(o=>o==a||!hit(a,o))),s
+for(let k=0;k<200&&!s;k++){let rows=new Set(ok.map(q=>q[0]));let p=ok.slice();let rec=r=>{if(r==N)return p;if(rows.has(r))return rec(r+1);let cs=[...Array(N).keys()].sort(()=>Math.random()-.5);for(let c of cs){let q=[r,c];if(p.every(o=>!hit(o,q))){p.push(q);let z=rec(r+1);if(z)return z;p.pop()}}};s=rec(0);if(!s)ok.pop()}
+s=s||solve(0,[]);let m=s.find(q=>!Q.some(o=>o[0]==q[0]&&o[1]==q[1]));Q=ok;if(m)Q.push(m);draw()}
+draw()</script>

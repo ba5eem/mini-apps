@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Weave Pattern</title><meta name=icon content=🥻><meta name=theme-color content=#3a2e28><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;background:#3a2e28;color:#fff;font:15px system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;padding:62px 16px 0;font-size:22px;height:120px}h1 small{display:block;font:14px system-ui;opacity:.8}#V{display:block;margin:0 auto;touch-action:none}.m{display:flex;flex-wrap:wrap;gap:8px;padding:12px 12px max(16px,env(safe-area-inset-bottom))}button{flex:1 0 28%;font:inherit;color:#fff;border:0;border-radius:12px;background:#fff2;min-height:46px}.s{background:#fff5}</style><h1>Weave Pattern<small>Tap the edge threads to change colors.</small></h1><canvas id=V></canvas><div class=m id=M></div><script>
+let K=['#f4ead5','#c0392b','#1f4e79','#e0a526','#2e7d4f','#222','#8e5ea2','#e57f9a'],N=12,s=1,
+A=[2,2,0,0,2,2,0,0,2,2,3,3],B=[1,1,0,0,1,1,0,0,1,1,5,5],
+S=[['Plain',(i,j)=>(i+j)%2],['Twill',(i,j)=>(i+j)%4<2],['Satin',(i,j)=>(i*2+j)%5==0],['Basket',(i,j)=>((i>>1)+(j>>1))%2],['Herringbone',(i,j)=>((i%12<6?i+j:j-i)+48)%4<2]]
+try{[A,B,s]=JSON.parse(localStorage.wv)}catch(e){}
+let x=V.getContext('2d'),W,c,E=26,
+dr=()=>{W=Math.min(innerWidth-16,470);V.style.width=V.style.height=W+'px';V.width=V.height=W*2;x.setTransform(2,0,0,2,0,0);c=(W-E)/24;
+x.fillStyle='#0004';x.fillRect(0,0,W,W)
+for(let i=0;i<24;i++){x.fillStyle=K[A[i%N]];x.fillRect(E+i*c+1,2,c-2,E-6);x.fillStyle=K[B[i%N]];x.fillRect(2,E+i*c+1,E-6,c-2)}
+for(let j=0;j<24;j++)for(let i=0;i<24;i++){let u=S[s][1](i,j),X=E+i*c,Y=E+j*c;
+x.fillStyle=K[u?A[i%N]:B[j%N]];x.fillRect(X,Y,c,c);
+let g=u?x.createLinearGradient(X,0,X+c,0):x.createLinearGradient(0,Y,0,Y+c);g.addColorStop(0,'#0005');g.addColorStop(.35,'#fff2');g.addColorStop(1,'#0006');x.fillStyle=g;x.fillRect(X,Y,c,c)}
+[...M.children].map((e,i)=>e.className=i==s?'s':'');try{localStorage.wv=JSON.stringify([A,B,s])}catch(e){}}
+V.onpointerdown=e=>{let r=V.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;
+if(Y<E&&X>E)A[(X-E)/c%N|0]=(A[(X-E)/c%N|0]+1)%8;else if(X<E&&Y>E)B[(Y-E)/c%N|0]=(B[(Y-E)/c%N|0]+1)%8;else return;dr()}
+let b=(t,f)=>{let e=document.createElement('button');e.textContent=t;e.onclick=f;M.append(e)}
+S.map((t,i)=>b(t[0],()=>{s=i;dr()}))
+b('Shuffle',()=>{let p=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5).slice(0,3),r=()=>p[Math.random()*3|0],a=r(),d=r();A=A.map((_,i)=>i%4<2?a:r());B=B.map((_,i)=>i%4<2?d:r());dr()})
+onresize=dr;dr()</script>

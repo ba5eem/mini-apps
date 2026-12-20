@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><title>Soup Base Guide</title><meta name=icon content=🧅><meta name=theme-color content=#7a4a1f><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#q{height:8px;border-radius:4px;background:#0003}#q i{display:block;height:8px;background:#fff}.r{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.k{flex:1;text-align:left;padding-left:44px;position:relative}.k:before{content:'○';position:absolute;left:14px;font-size:20px}.on{background:#fff5}.on:before{content:'✓'}.k span{display:block;opacity:.85}small{display:block;margin:0 0 6px 9px}</style><h1 id=h></h1><p id=t></p><div id=q><i id=bar></i></div><p id=p></p><div id=g></div><script>
+// ===== CONTENT =====
+// #Section, or Name|Note|km from last stop
+let ID='sb',TITLE='Soup Base Guide',BG='#7a4a1f',DONE='bases made',UNIT='',SAY=''
+let INTRO='Ratios and simmer times for homemade stock. Start with cold water, keep it at a bare simmer, skim often and never add salt until the end. Tick the ones you have made.'
+let DATA=`
+#Meat and bone
+Chicken stock|2 lb bones or wings to 2 qt cold water, plus 2 cups onion, carrot and celery. Simmer 3 to 4 hours.
+Brown beef stock|Roast 4 lb bones at 425 °F for 45 min, add 3 qt water and 1 lb vegetables with a spoon of tomato paste. Simmer 6 to 8 hours.
+Pork or ham broth|2 lb bones or a ham hock to 2½ qt water with onion and bay. Simmer 3 to 4 hours.
+Fish stock|2 lb white fish bones, gills removed, to 1½ qt water with leek and fennel. Simmer only 25 to 30 minutes or it turns bitter.
+Shrimp shell stock|Shells of 1 lb shrimp, toasted in oil, to 1 qt water. Simmer 20 minutes.
+#Plant based
+Vegetable stock|1 lb onion, carrot, celery and leek to 2 qt water with parsley stems. Simmer 45 to 60 minutes.
+Mushroom stock|8 oz fresh mushrooms or 1 oz dried to 1½ qt water with onion and garlic. Simmer 45 minutes.
+Dashi|⅓ oz kombu soaked in 1 qt water for 30 min, heated to just below a boil, then ¾ oz bonito flakes steeped 5 minutes.
+#Finishing
+Mirepoix ratio|2 parts onion to 1 part carrot to 1 part celery by weight.
+Yield|Expect about two thirds of the water back after a long simmer. Strain, cool fast, chill within 2 hours.
+`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),L=[],km=0,sp=SAY&&self.speechSynthesis
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let up=()=>{let n=0;L.map((k,i)=>k.classList.toggle('on',on.has(i+''))&&n++);p.textContent=n+' of '+L.length+' '+DONE;bar.style.width=n/L.length*100+'%';sv([...on]+'')}
+DATA.trim().split('\n').map(l=>{if(l[0]=='#')return g.append(el('h3',l.slice(1)))
+let[a,b,d]=l.split('|'),i=L.length+'',r=el('div','','r'),k=el('button','','k')
+if(d){km+=+d;g.append(el('small','↓ '+d+' '+UNIT))}
+k.append(el('b',a),el('span',b));k.onclick=()=>{on.delete(i)||on.add(i);up()};r.append(k)
+if(sp){let s=el('button','🔊');s.ariaLabel='Say it';s.onclick=()=>{let u=new SpeechSynthesisUtterance(a);u.lang=SAY;speechSynthesis.cancel();speechSynthesis.speak(u)};r.append(s)}
+g.append(r);L.push(k)})
+t.textContent=INTRO+(km?' Total '+km.toFixed(1)+' '+UNIT+'.':'')+(SAY&&!sp?' No speech on this device.':'')
+up()</script>

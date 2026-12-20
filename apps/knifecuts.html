@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset=utf-8><title>Knife Cuts</title><meta name=icon content=🔪><meta name=theme-color content=#3b4a5c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#q{height:8px;border-radius:4px;background:#0003}#q i{display:block;height:8px;background:#fff}.r{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.k{flex:1;text-align:left;padding-left:44px;position:relative}.k:before{content:'○';position:absolute;left:14px;font-size:20px}.on{background:#fff5}.on:before{content:'✓'}.k span{display:block;opacity:.85}small{display:block;margin:0 0 6px 9px}</style><h1 id=h></h1><p id=t></p><div id=q><i id=bar></i></div><p id=p></p><div id=g></div><script>
+// ===== CONTENT =====
+// #Section, or Name|Note|km from last stop
+let ID='kc',TITLE='Knife Cuts',BG='#3b4a5c',DONE='cuts practiced',UNIT='',SAY=''
+let INTRO='The classic kitchen cuts and their sizes. Square off the vegetable first so every piece cooks evenly. Curl the fingers of your guiding hand. Tick each cut as you master it.'
+let DATA=`
+#Sticks
+▮ Batonnet|Sticks ¼ in square, 2½ in long. The start of a medium dice.
+▯ Allumette|Matchsticks ⅛ in square, 2 in long. For fries and stir fries.
+│ Julienne|Fine strips 1/16 in square, 1½ to 2 in long. For garnish and slaw.
+#Dice
+⬛ Large dice|Cubes ¾ in across. For stews and roasting.
+◼ Medium dice|Cubes ½ in across. For soups and hash.
+▪ Small dice|Cubes ¼ in across, cut from batonnet.
+· Brunoise|Tiny cubes ⅛ in across, cut from julienne. For sauces and garnish.
+#Other shapes
+◢ Paysanne|Thin flat pieces about ½ in across, ⅛ in thick. For rustic soups.
+⬭ Rondelle|Round coins cut straight across a carrot or cucumber.
+⬬ Bias|Ovals cut at a slant, for more surface and a nicer look.
+⧫ Lozenge|Diamonds ½ in across, ⅛ in thick.
+≋ Chiffonade|Leaves stacked, rolled tight and sliced into fine ribbons. For basil and greens.
+✱ Mince|Chopped as fine as you can, for garlic, shallot and herbs.
+`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),L=[],km=0,sp=SAY&&self.speechSynthesis
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let up=()=>{let n=0;L.map((k,i)=>k.classList.toggle('on',on.has(i+''))&&n++);p.textContent=n+' of '+L.length+' '+DONE;bar.style.width=n/L.length*100+'%';sv([...on]+'')}
+DATA.trim().split('\n').map(l=>{if(l[0]=='#')return g.append(el('h3',l.slice(1)))
+let[a,b,d]=l.split('|'),i=L.length+'',r=el('div','','r'),k=el('button','','k')
+if(d){km+=+d;g.append(el('small','↓ '+d+' '+UNIT))}
+k.append(el('b',a),el('span',b));k.onclick=()=>{on.delete(i)||on.add(i);up()};r.append(k)
+if(sp){let s=el('button','🔊');s.ariaLabel='Say it';s.onclick=()=>{let u=new SpeechSynthesisUtterance(a);u.lang=SAY;speechSynthesis.cancel();speechSynthesis.speak(u)};r.append(s)}
+g.append(r);L.push(k)})
+t.textContent=INTRO+(km?' Total '+km.toFixed(1)+' '+UNIT+'.':'')+(SAY&&!sp?' No speech on this device.':'')
+up()</script>

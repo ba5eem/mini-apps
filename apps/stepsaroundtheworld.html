@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Steps Around the World</title><meta name=icon content=🦶><meta name=theme-color content=#1d5e4a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 16px max(24px,env(safe-area-inset-bottom));background:#1d5e4a;color:#fff;font:16px/1.4 system-ui}h1{margin:0;font-size:24px}#o{font-size:48px;font-weight:800;margin:6px 0 0}#t{min-height:44px;margin:4px 0}#q{height:10px;border-radius:5px;background:#0003;margin:8px 0}#q i{display:block;height:10px;border-radius:5px;background:#ffd76a}.r{display:flex;gap:10px;margin:10px 0}button{flex:1;font:inherit;font-weight:600;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:54px}.y{background:#fff;color:#1d5e4a}ol{list-style:none;padding:0;margin:8px 0}li{display:flex;justify-content:space-between;padding:8px 4px;border-top:1px solid #fff2;opacity:.6}li.on{opacity:1}li.on:before{content:'✓ '}li.n{opacity:1;font-weight:700;color:#ffd76a}</style><h1>Steps Around the World</h1><div id=o>0 mi</div><p id=t></p><div id=q><i id=bar></i></div><div class=r><button class=y id=u>Add my steps</button><button id=w>+1 mi walk</button></div><ol id=l></ol><script>
+let P=`London 0,Paris 344,Rome 1106,Athens 1050,Istanbul 560,Tehran 2040,Delhi 2540,Kathmandu 820,Bangkok 2400,Beijing 3300,Tokyo 2100,Honolulu 6200,San Francisco 3860,Chicago 2990,New York 1150,Reykjavik 4200,London 1890`.split(',').map(s=>{let i=s.lastIndexOf(' ');return[s.slice(0,i),+s.slice(i)]}),c=0
+P.map(p=>p[1]=c+=p[1]);let E=c,S={m:0,t:new Date().setHours(0,0,0,0),lap:0}
+try{S=JSON.parse(localStorage.satw)||S}catch(e){}
+let sv=()=>{try{localStorage.satw=JSON.stringify(S)}catch(e){}}
+let f=n=>Math.round(n).toLocaleString()
+let show=(msg)=>{let k=S.m/1e3,n=P.findIndex(p=>p[1]>k);o.textContent=f(k*.6214)+' mi';bar.style.width=k/E*100+'%'
+t.textContent=msg||(f((P[n][1]-k)*.6214)+' mi to '+P[n][0]+(S.lap?' · trips around: '+S.lap:''))
+l.innerHTML='';P.slice(1).map((p,i)=>{let e=document.createElement('li');e.className=p[1]<=k?'on':i+1==n?'n':'';e.textContent=p[0];let b=document.createElement('span');b.textContent=f(p[1]*.6214)+' mi';e.append(b);l.append(e)})}
+let add=(m,msg)=>{let k0=S.m/1e3,a=P.filter(p=>p[1]<=k0).length;S.m+=m;if(S.m>=E*1e3)S.m-=E*1e3,S.lap++,msg='You made it all the way around!'
+let b=P.filter(p=>p[1]<=S.m/1e3).length;if(b>a)msg=(msg?msg+' ':'')+'You reached '+P[b-1][0]+'!';sv();show(msg);if(msg&&self.mini)mini('buzz','success').catch(()=>0)}
+u.onclick=async()=>{if(!self.mini)return show('Step counting needs the iPhone reader. Use +1 mi for walks instead.')
+let now=Date.now(),since=Math.max(S.t,now-6048e5);try{let r=await mini('steps',since);S.t=now;add(r.meters||r.steps*.75,'Added '+f(r.steps)+' steps.')}catch(e){show('Could not read steps: '+e.message)}}
+w.onclick=()=>add(1609)
+show(S.m?'':'Walk from London around the globe. Tap Add my steps each day; it counts up to a week back.')
+</script>

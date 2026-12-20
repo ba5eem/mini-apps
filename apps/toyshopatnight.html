@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Toy Shop at Night</title><meta name=icon content=🪆><meta name=theme-color content=#3a2440><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='ts',TITLE='Toy Shop at Night',ITEM='',BG='#3a2440'
+let DATA=`
+1|The clock in Mr. Pell's toy shop strikes midnight. On the shelf, you, a tin soldier, can suddenly move. So can everyone else.|Look around the shop>2|Wake the rag doll beside you>3+doll
+2|The music box plays by itself. Up in the rafters, two green eyes watch: the shop cat, Moth.|Hide behind the train set>4|Call the toys together>5
+3|The rag doll yawns. "Every night we have till dawn," she whispers. "And every night Moth hunts."|Make a plan with her>5|Go explore alone>4
+4|The train set chugs to life and nearly runs you over. A wind-up mouse squeaks for help, trapped under a box.|Free the mouse>6+mouse|Climb aboard the train>7
+5|The toys gather on the counter: a robot, three blocks and a teddy with one eye. "Moth is coming," the robot beeps.|Build a fort from the blocks>7|Distract Moth>6
+6|Moth leaps down, tail lashing. Her paw swipes the air an inch from your helmet.|Wind up the mouse and send it running>E1?mouse|Bang your drum>E2|Freeze like a toy>E3
+7|The fort holds and the toys cheer. Then the front door rattles. Mr. Pell is back early.|Rush back to the shelves>E3|Stay and wave>E4?doll
+E1|Chase|The wind-up mouse zips across the floor and Moth bounds after it, happy for hours. The toys dance until dawn without a scratch.
+E2|Drumroll|Your drum startles Moth so badly she hides in the window all night. The toys crown you captain of the shop.
+E3|Still|You freeze just in time. Mr. Pell finds everything in order, except a small dent in your helmet that he gently polishes.
+E4|Seen|Mr. Pell sees you wave. He sits very still, then smiles. "I always hoped," he whispers, and leaves a cookie on the counter every night after.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

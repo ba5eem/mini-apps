@@ -1,6 +1,4 @@
 # Check on a real iPhone (Mini Reader)
-
-W2a2: dualnback speech in Mini Reader?; palette/gradient clipboard may be blocked; kaleidoscope tilt+fps; mandala canvas under Close; analogy distractors occasionally plausible
 W2a8: nonogram 10x10 cells ~28px, wordsearch letters 35px (drag); drag feel on linkcolors/nonogram/wordsearch; parkmap gate pin near top
 W2a3: sunrisesunset mini('location') on device; treasurehunt trust-based; bingocaller voice needs tap
 W2a1: crossyhop swipes + emoji; dropblocks hold-repeat; bubbleshooter aim feel; savingsgoal month picker on iOS; roundRect needs iOS16
@@ -69,3 +67,13 @@ W8: Unblock Car generation lag & drag; Knight's Tour 43px squares
 W8: Clap Counter mic; Rhythm Notation tap timing; Gong long rolls; Handbells multi-touch
 W8: Wave Lab tone; Lever Lab tall stacks/buzz; Sound Speed timer responsiveness
 W8: Hot Potato taps while wiggling; Night Driver hum; Snowball/Night Driver difficulty
+
+## Wave 9
+- Reader: prompt()/confirm()/alert() now handled (reader TESTING.md 20–21). Recheck Pet Rock rename, Postcard Writer delete, Acrostic Builder delete.
+- New icons render as one picture: 🛥️ 🪦 🌁 🛟 🐬 🏪 ⛈️ 🪆 🧑‍⚖️ 🧑‍🎼 🧑‍🏫 👩‍🎤 🫱 🦶 🌫️ ♩ (text glyph).
+- Sound after first tap, incl. silent switch: agenda/stand-up/pitch timers, group apps, Mindful Minute bell, Sketch Timer chime.
+- mini('buzz'): agenda, stand-up, pitch timers, Volcano Model, Walking Meditation, Repeat Chime.
+- Repeat Chime and Practice Log timers with screen locked / reader closed.
+- Group Photo Timer torch; Air Guitar shake permission and strum; Compass Treasure Trail heading; Altitude Badges false climbs; Steps Around the World step distance.
+- Drag apps don't scroll: Shield Spin, Ant Path, Firefly Jar, Sheep Herd, Brush Strokes (speed-width), Matchstick Math tap targets.
+- Logic Grid Mini fits narrow screens; Date Adder picker; number keypads in Cake Pan and Yeast converters.

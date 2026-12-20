@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Lateral Thinking</title><meta name=icon content=🤨><meta name=theme-color content=#1f4d3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#1f4d3a;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:13px;min-height:52px}h1{margin:0 0 14px;font-size:21px;line-height:1.3;min-height:5.2em;display:grid;place-content:center}p{margin:0 0 10px;opacity:.85}#h{color:#ffe08a;min-height:1.4em;opacity:1}.m{background:#fff;color:#1f4d3a}#g{display:grid;gap:9px}.y{background:#2b6!important}.z{background:#d33!important}.k{background:none;border:2px solid #fff6;min-height:44px;padding:8px 18px;margin-bottom:10px}</style><p id=t></p><h1 id=m></h1><p id=h></p><div id=g></div><script>
+// ===== CONTENT: puzzle;hint;answer;wrong;wrong =====
+let N=8,DATA=`A man on the 10th floor rides the elevator down each day, but going up he stops at 7 and walks, unless it rains.;What does he carry on rainy days?;He is too short to reach 10 without his umbrella;He likes the exercise on dry days;The elevator only goes to 7 when it is dry
+A man asks a bartender for water. The bartender blasts a loud horn at him. The man says thanks and leaves.;He never drank the water.;He had hiccups and the scare cured them;He wanted the horn, not water;It was a birthday surprise
+A surgeon looks at a boy and says, "I can't operate on him, he is my son." The surgeon is not the boy's father.;Who else could be a parent?;The surgeon is his mother;The surgeon is his stepfather;The boy was adopted by the father
+Romeo and Juliet lie dead on the floor among broken glass and a puddle of water. The window is open.;They never left their home.;They are goldfish whose bowl was knocked over;They drank poisoned water;A burglar came through the window
+A man jumps out of a window of a 20-story building and walks away without a scratch.;Which window?;He jumped from a ground-floor window;He landed in a pool;He had a parachute
+A rooster lays an egg on top of a barn roof. Which way does it roll?;Who lays eggs?;Roosters do not lay eggs;Toward the wind;Down the steepest side
+An electric train is heading north and the wind blows east. Which way does the smoke go?;What powers it?;There is no smoke from an electric train;East with the wind;Straight up
+A man shaves many times a day but still has a beard.;Whose faces?;He is a barber;He shaves only one cheek;His beard grows very fast
+A man stands in the rain with no hat or umbrella, yet not one hair on his head gets wet.;Count his hairs.;He is bald;He stood under a tree;His hair was oiled
+How far can a dog run into the woods?;What happens past the middle?;Halfway, after that it is running out;As far as the woods go;Until it is tired`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split('\n').map(q=>q.split(';')),b=+save('lt')||0,i,s,L
+let next=()=>{h.textContent='';if(i==N){b=Math.max(b,s);save('lt',b);t.textContent='Best '+b+' of '+N*2;m.textContent='You scored '+s+' of '+N*2;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,hn,r,...w]=L[i++],done,hint=0
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=q
+let hb=btn('Hint (costs 1 point)',()=>{hint=1;h.textContent='Hint: '+hn;hb.remove()},'k')
+g.replaceChildren(hb,...mix([r,...w]).map(v=>btn(v,e=>{if(done)return;done=1;hb.remove();if(v==r)s+=2-hint;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?1200:2600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>
