@@ -25,9 +25,12 @@ npm run deploy
 ## Rules
 
 - Edit `tools/site/`, never `site/`. Run `npm run build` and commit both.
-- No framework, no bundler and no new dependencies for the site.
+- No framework, no bundler and no new dependencies for the site. The one exception is the copy of Three.js that library version 3 uses.
 - The reader's name comes from `readerName` in `package.json` (now Bitzy). Templates say "Mini Reader" and the build replaces it. What it opens is a "nano app".
-- The library is one big code: `library()` in `tools/build-site.js` makes the squares, `tools/site/library.css` and `library.js` run it. Each app's QR code is written to `site/library/a/<id>.json` and drawn only when the app is opened, so the page stays small. Keep it working with a keyboard and with reduced motion.
+- The library has two versions, and `libraryVersion` in `package.json` picks the one that is built (now 3). To go back to version 2, set it to 2, run `npm run build`, delete `site/library3*` and `site/three/`, and commit.
+  - Version 3 (`tools/site/library3.html`, `library3.css`, `library3.js`, `library3d.js`): a 3D cube of small cubes, four per app, that scrolling turns into a wall of app tiles. It uses Three.js, copied into `tools/site/three/` with its licence; nothing is loaded from another site. Without WebGL the page falls back to the search and the list by name.
+  - Version 2 (`library2.*`): one flat code, a square per app, made by `library()` in `tools/build-site.js`.
+  - Both: each app's QR code is written to `site/library/a/<id>.json` and drawn only when the app is opened. Keep them working with a keyboard and with reduced motion.
 - The mosaic on the home page is drawn by `mosaic()` in `tools/build-site.js` from the catalog. After adding apps, run `node tools/make-art.js` to redraw the link preview picture (needs Playwright).
 - Every number on the site comes from the build. Don't type sizes or counts into templates.
 - Keep the `miniapp:` prefix and the `/get/` page address. Printed codes depend on both.

@@ -12,4 +12,4 @@ Still to do on the website:
 
 - Scan the Room Guide code on the live home page with the real app.
 - Check the site with VoiceOver on an iPhone.
-- Try the new library on a real iPhone: tapping squares, the Add button, and how the code feels at 12 squares across.
+- Try library version 3 on a real iPhone and a real computer: how smooth the scroll is, tapping tiles, the Add button. It has only been run in a test browser. Version 2 is kept; see the library rule in `CLAUDE.md` for how to switch back.

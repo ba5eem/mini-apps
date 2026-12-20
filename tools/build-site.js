@@ -9,12 +9,12 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 
 const EMAIL = 'hello@cyclebyte.dev', REPO = 'https://github.com/ba5eem/mini-apps';
 // Where people download Mini Reader. Until there is a link, pages say it's on the way.
-const { readerName, readerLink, getLink } = require('../package.json');
+const { readerName, readerLink, getLink, libraryVersion = 3 } = require('../package.json');
 const reader = process.env.READER_LINK || readerLink;
 // The site's address, worked out from the Get page's address so the two can't disagree.
 const SITE = getLink.replace(/get\/$/, '');
 // Files copied as they are. The two pictures are made by tools/make-art.js.
-const STATIC = ['style.css', 'library.css', 'library.js', 'icon.svg', 'mark.svg', 'fraunces.woff2', 'fraunces-italic.woff2', 'og.png', 'touch-icon.png'];
+const STATIC = ['style.css', 'mark.svg', 'fraunces.woff2', 'fraunces-italic.woff2', 'og.png', 'touch-icon.png'];
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
 const six = hex => (hex.length === 4 ? hex.replace(/[0-9a-f]/gi, '$&$&') : hex).toLowerCase();
@@ -81,7 +81,11 @@ function mosaic(apps, link) {
   }
   return `<svg class="mosaic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"${link ? '' : ' role="img" aria-label="The Bitzy symbol"'}>${out}</svg>`;
 }
-exports.mosaic = mosaic; exports.loadApp = loadApp;
+// The small icon, for the browser tab and beside the name: the same mosaic as the iPhone app's icon
+// (the first 76 apps, which fill an 11 by 11 square), on a white tile.
+const ICON_APPS = 76;
+const icon = apps => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" rx="96" fill="#fff"/><g transform="translate(60 60)">${mosaic(apps.slice(0, ICON_APPS)).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/ style="--i:\d+"/g, '')}</g></svg>`;
+exports.mosaic = mosaic; exports.loadApp = loadApp; exports.ICON_APPS = ICON_APPS;
 
 // The library is one big code. It is `wide` squares across, with three 3 by 3 corners taken, so it needs this many rows.
 const rowsFor = (count, wide) => Math.ceil((count + 27) / wide);
@@ -114,8 +118,11 @@ function page(name, dir, values) {
   const meta = key => body.match(new RegExp(`<!--${key}: (.*?)-->\\n`))[1];
   const title = meta('title'), description = meta('description'), ROOT = dir ? '../' : './', url = SITE + dir;
   // A page can ask for files of its own with a line like <!--files: library.css library.js-->
-  const extra = (body.match(/<!--files: (.*?)-->\n/) || [, ''])[1].split(' ').filter(Boolean);
-  body = body.replace(/<!--(title|description|files): .*?-->\n/g, '');
+  // and name the files its scripts load later with <!--loads: ...-->, so they are copied and counted too.
+  const list = key => (body.match(new RegExp(`<!--${key}: (.*?)-->\\n`)) || [, ''])[1].split(' ').filter(Boolean);
+  const extra = list('files'), later = list('loads');
+  for (const f of [...extra, ...later]) copy(`tools/site/${f}`, f);
+  body = body.replace(/<!--(title|description|files|loads): .*?-->\n/g, '');
   const a = (to, label, cls) => `<a href="${ROOT}${to}"${to === dir ? ' aria-current="page"' : ''}${cls ? ` class="${cls}"` : ''}>${label}</a>`;
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -153,7 +160,7 @@ ${extra.filter(f => f.endsWith('.js')).map(f => `<script src="${ROOT}${f}" defer
   // The pages are written with the name Mini Reader. To rename it everywhere, change readerName in package.json.
   const named = html.replaceAll('Mini Reader', esc(readerName));
   // What a first visit downloads: this page, its styles and scripts and the two fonts. Pictures come on top.
-  const shared = ['style.css', ...extra, 'fraunces.woff2', 'fraunces-italic.woff2'].reduce((n, f) => n + fs.statSync(path.join(root, 'tools/site', f)).size, 0);
+  const shared = ['style.css', ...extra, ...later.filter(f => !/LICENSE$/.test(f)), 'fraunces.woff2', 'fraunces-italic.woff2'].reduce((n, f) => n + fs.statSync(path.join(root, 'tools/site', f)).size, 0);
   const kb = Math.round((Buffer.byteLength(named) + shared) / 1000);
   write(`${dir}index.html`, named.replace('{{WEIGHT}}', `This page weighs ${kb} KB before pictures. All ${values.ALL} nano apps together weigh ${values.TOTAL_KB} KB.`));
   pages.push(url);
@@ -195,11 +202,13 @@ if (require.main === module) (async () => {
     ...library(apps),
   };
   page('home', '', values);
-  page('library', 'library/', values);
+  // Two libraries are kept: 2 is the flat code, 3 is the cube that opens into a wall. libraryVersion in package.json picks one.
+  page(`library${libraryVersion}`, 'library/', values);
   page('about', 'about/', values);
   page('privacy', 'privacy/', values);
   page('get', 'get/', values);
   for (const f of STATIC) copy(`tools/site/${f}`, f);
+  write('icon.svg', icon(apps));
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 })().catch(e => { console.error(e.message); process.exit(1); });
