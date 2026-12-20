@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Orbit</title><meta name=icon content=🪐><meta name=theme-color content=#123><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#123;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,R,a,d,g,s=0,b=0,on=0,t=0,w=0,E,l=0
+try{b=+localStorage.b||0}catch(e){}
+let N=()=>{a=0;d=1;g=2;s=0;E=[];t=1;on=1}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+onpointerdown=()=>{on?d=-d:performance.now()>w&&N()}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#123';x.fillRect(0,0,W,H)
+R=Math.min(W,H)*.36;let u=W/2,v=H/2,p=q=>[u+R*Math.cos(q),v+R*Math.sin(q)]
+x.strokeStyle='#357';x.lineWidth=6;x.beginPath();x.arc(u,v,R,0,P);x.stroke()
+if(on){a+=d*e*(1.9+s*.03);t-=e
+if(t<0){t=Math.max(.45,1.3-s*.03);E.push([Math.random()*P,0])}
+let[X,Y]=p(a),[G,I]=p(g);D(G,I,11,'#fd4');D(X,Y,14,'#4ef')
+if(Math.hypot(X-G,Y-I)<25){s++;g=a+1+Math.random()*4}
+E=E.filter(o=>{o[1]+=e*R*(.55+s*.01);let i=u+o[1]*Math.cos(o[0]),j=v+o[1]*Math.sin(o[0]);D(i,j,9,'#f46');if(Math.hypot(X-i,Y-j)<21){on=0;b=Math.max(b,s);w=n+500;try{localStorage.b=b}catch(e){}}return o[1]<W+H})
+T(s,v+18,52)}else{T('ORBIT',v-30,48);T(E?`Score ${s}   Best ${b}`:'Tap to turn. Get gold, dodge red.',v+10,E?22:15);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',v+46,18)}
+requestAnimationFrame(F)}
+F(0)</script>

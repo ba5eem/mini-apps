@@ -1,0 +1,6 @@
+[
+  { "file": "orbit.html", "about": "Circle the ring, grab gold, dodge red. Remembers your best score." },
+  { "file": "tip.html", "about": "Split a bill with a tip, between as many people as you like." },
+  { "file": "tally.html", "about": "Count anything. Tap the screen to add one. Remembers the count." },
+  { "file": "list.html", "about": "A quick checklist that remembers what’s left to do." }
+]

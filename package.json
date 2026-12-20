@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-site.js",
+    "qr": "node tools/make-qr.js",
+    "deploy": "git subtree push --prefix site origin gh-pages"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf-8><title>Checklist</title><meta name=icon content=✅><meta name=theme-color content=#eef><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box;font:inherit}body{margin:0;padding:120px 20px 40px;background:#eef;color:#123;font:500 19px system-ui}form{display:flex;gap:8px}input{flex:1;min-width:0;height:52px;padding:0 16px;border:0;border-radius:14px;background:#fff}button{height:52px;border:0;border-radius:14px;padding:0 18px;background:#34c;color:#fff}ul{list-style:none;padding:0}li{padding:15px 16px;margin:8px 0;border-radius:14px;background:#fff;overflow-wrap:anywhere}.x{text-decoration:line-through;opacity:.5}</style><form id=f><input id=i placeholder="Add an item" aria-label="New item"><button>Add</button></form><ul id=u></ul><button id=k>Clear done</button><script>
+let a=[],d=()=>{u.replaceChildren(...a.map(e=>{let l=document.createElement('li');l.textContent=e[0];l.className=e[1]?'x':'';l.onclick=()=>{e[1]=!e[1];d()};return l}));k.hidden=!a.some(e=>e[1]);try{localStorage.a=JSON.stringify(a)}catch(e){}}
+try{a=JSON.parse(localStorage.a||'[]')}catch(e){}
+f.onsubmit=e=>{e.preventDefault();let v=i.value.trim();if(v)a.push([v,false]);i.value='';d()}
+k.onclick=()=>{a=a.filter(e=>!e[1]);d()}
+d()</script>

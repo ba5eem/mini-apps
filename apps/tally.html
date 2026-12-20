@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tally</title><meta name=icon content=🔢><meta name=theme-color content=#e53><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#d42;color:#fff;font:700 20px system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{border:0;font:inherit;color:inherit;background:0}#n{flex:1;font-size:min(38vw,200px);font-variant-numeric:tabular-nums}#n:active{background:#e53}div{display:flex;gap:12px;padding:0 24px 48px}div button{flex:1;height:60px;border-radius:16px;background:#a21}</style><button id=n onclick=c++,d() aria-label="Add one"></button><div><button onclick=c&&c--,d()>−1</button><button id=z>Reset</button></div><script>
+let c=0,q=0,d=()=>{n.textContent=c;n.style.fontSize=c>999?'22vw':'';q=0;z.textContent='Reset';try{localStorage.c=c}catch(e){}}
+try{c=+localStorage.c||0}catch(e){}
+z.onclick=()=>{if(q){c=0;d()}else{q=1;z.textContent='Tap to confirm'}}
+d()</script>
