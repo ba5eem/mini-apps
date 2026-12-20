@@ -112,6 +112,8 @@ if ($('#q').value) { query = $('#q').value.trim().toLowerCase(); filter(); }
 const can3d = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } };
 if (can3d()) {
   main.classList.add('three'); main.classList.toggle('calm', calm);
+  const head = () => main.style.setProperty('--head', `${$('header.bar').offsetHeight}px`);
+  head(); addEventListener('resize', head);
   import('./library3d.js')
     .then(m => { scene = m.default({ apps, calm, fits, open, isOpen: () => sheet.open }); })
     .catch(() => main.classList.remove('three', 'calm'));
