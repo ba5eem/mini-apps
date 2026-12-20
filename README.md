@@ -1,10 +1,10 @@
 <div align="center">
 
-# Nano Apps
+# Bitzy
 
-**Whole games and utilities, 1 to 3 KB each, packed inside a single QR code.**
+**Tiny digital things.** Nano apps are whole games and utilities, 1 to 3 KB each, packed inside a single QR code.
 
-Scan one, and it's on your phone. No app store, no server and no internet.
+Scan one with Bitzy, and it's on your iPhone. No download, no server and no internet.
 
 [**See the site**](https://ba5eem.github.io/mini-apps/) · [**Open the library**](https://ba5eem.github.io/mini-apps/library/)
 
@@ -664,12 +664,12 @@ A QR code can hold 2,953 characters. That's enough for a complete web page, if y
 1. Each nano app is one HTML file, with its styles and code inside it.
 2. The file is compressed and written out as text, starting with `miniapp:`.
 3. That text *is* the QR code. It isn't a link to something online.
-4. Mini Reader, an iPhone app, unpacks the code, runs it and keeps it for next time.
+4. Bitzy, an iPhone app, unpacks the code, runs it and keeps it for next time.
 
-Mini Reader also blocks nano apps from reaching the internet, and gives each one its own separate storage.
+Bitzy also blocks nano apps from reaching the internet, and gives each one its own separate storage.
 
 > [!NOTE]
-> Mini Reader isn't available to download yet, and its code isn't in this repository.
+> Bitzy isn't available to download yet, and its code isn't in this repository.
 
 ## Make your own
 
@@ -686,7 +686,7 @@ Start from any file in [`apps/`](apps) and keep to these rules:
 
 ### Using the iPhone's hardware
 
-Motion sensors, the camera and the microphone work through the normal web APIs. Call them from a tap, and Mini Reader asks the person first. For the rest, Mini Reader adds one function, `mini(name, value)`, which returns a promise:
+Motion sensors, the camera and the microphone work through the normal web APIs. Call them from a tap, and Bitzy asks the person first. For the rest, Bitzy adds one function, `mini(name, value)`, which returns a promise:
 
 | Call | What it does |
 |---|---|
@@ -698,7 +698,7 @@ Motion sensors, the camera and the microphone work through the normal web APIs. 
 | `mini('face')` | Asks for Face ID, Touch ID or the passcode |
 | `mini('nfc')` | Reads an NFC sticker's serial number |
 
-It fails with a readable message if the person says no, or if the iPhone can't do it. `mini` doesn't exist outside Mini Reader, so check `self.mini` first.
+It fails with a readable message if the person says no, or if the iPhone can't do it. `mini` doesn't exist outside Bitzy, so check `self.mini` first.
 
 Then make its code:
 
@@ -707,7 +707,7 @@ npm install
 npm run qr -- apps/orbit.html orbit.png
 ```
 
-To print one, save it as `orbit.svg` instead. That adds a small "Get Mini Reader" code beside it, for people who don't have the app yet.
+To print one, save it as `orbit.svg` instead. That adds a small "Get Bitzy" code beside it, for people who don't have the app yet.
 
 To put it in the library:
 
@@ -723,3 +723,6 @@ To put it in the library:
 | [`apps/`](apps) | The nano apps, their pictures, and the library list |
 | [`tools/`](tools) | Packs an app into a code, and builds the website |
 | [`site/`](site) | The finished website. `npm run deploy` puts the committed version online |
+| [`docs/`](docs) | Research, positioning and the design direction |
+
+The site's headline font is [Fraunces](https://github.com/undercasetype/Fraunces), used under the SIL Open Font License.
