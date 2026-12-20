@@ -15,9 +15,6 @@ ul{list-style:none}
 .skip:focus{left:16px;top:16px;z-index:9;background:#fff;color:#0b0c0e;padding:12px 16px}
 .mono{font:400 13px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--grey)}
 .hot{color:var(--hot)}
-/* Words for a finger and words for a pointer. */
-.computer{display:none}
-@media(hover:hover) and (pointer:fine){.phone{display:none}.computer{display:inline}}
 
 .btn,button{display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
 .btn.full,[aria-pressed=true]{background:var(--ink);color:var(--c)}
@@ -73,16 +70,7 @@ footer .mono{color:#a9afbc;flex-basis:100%}
 .here .qr{width:100%;padding:22px;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 40px 60px -40px #0b0c0e73}
 .here .qr svg{width:calc(var(--n)*2px);margin:0 auto}
 .here figcaption{margin-top:14px;text-align:center}
-/* The four things a nano app does without, said large. */
-.nos{padding:0 var(--pad) 88px}
-.nos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:3px solid var(--ink)}
-.nos li{padding:26px 24px 8px 0}
-.nos .big{font-size:clamp(40px,4.4vw,60px)}
-.nos em{color:var(--hot)}
-.nos li p+p{margin-top:10px;color:var(--grey);font-size:17px;max-width:17em}
-.field a:hover .lit,.field a:focus-visible .lit{animation:none;transform:scale(2.6)}
-.field .lit{transform-box:fill-box;transform-origin:center;transition:transform .15s}
-.field a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:24px;color:var(--ink)}
 .soft{background:var(--soft)}
 .soft .wrap{padding-top:96px;padding-bottom:96px}
 .things{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:44px 20px;margin-top:56px;text-align:center}
@@ -104,9 +92,9 @@ footer .mono{color:#a9afbc;flex-basis:100%}
 .menu s+s{width:70%}
 .menu s+s+s{width:82%}
 .menu .code{width:92px;margin-top:auto;align-self:flex-end;padding:0}
-.sign{width:176px;height:232px;border-radius:10px;background:#0e7c61;color:#fff;padding:16px;gap:12px;flex-direction:column;justify-content:space-between;text-align:left;transform:rotate(4deg)}
-.sign .code{width:100%}
-.sign b{font-size:20px;line-height:1.05}
+.loyalty{width:230px;height:140px;border-radius:14px;background:#0e7c61;color:#fff;padding:14px;gap:12px;align-items:center;text-align:left;transform:rotate(4deg)}
+.loyalty .code{width:92px;flex:none}
+.loyalty b{font-size:19px;line-height:1.05}
 .ask{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
 .ask>p:first-child{max-width:36em}
 .ask .mono{color:var(--ink)}
