@@ -1,0 +1,37 @@
+# Bitzy (repository: mini-apps)
+
+Tiny apps, 1 to 3 KB each, packed whole into a QR code, plus the website that shows them. The iPhone reader that opens them is being renamed from Mini Reader to **Bitzy**. Its source is not in this repository.
+
+## Layout
+
+- `apps/` one HTML file per tiny app, `catalog.json` (the library list), `previews/` (phone screenshots)
+- `tools/pack.js` packs an app into `miniapp:` text, 2,953 characters at most
+- `tools/make-qr.js` makes a code as PNG, or a printable SVG sheet
+- `tools/build-site.js` builds `site/` from `tools/site/*.html` and the catalog
+- `site/` built output, committed, deployed to GitHub Pages
+- `docs/` research, positioning and the design direction
+
+## Commands
+
+```bash
+npm install
+npm run build
+npm run qr -- apps/orbit.html orbit.png
+npm run deploy
+```
+
+## Rules
+
+- Edit `tools/site/`, never `site/`. Run `npm run build` and commit both.
+- No framework, no bundler and no new dependencies for the site.
+- The reader's name comes from `readerName` in `package.json` (now Bitzy). Templates say "Mini Reader" and the build replaces it. What it opens is a "nano app".
+- The mosaic on the home page is drawn by `mosaic()` in `tools/build-site.js` from the catalog. After adding apps, run `node tools/make-art.js` to redraw the link preview picture (needs Playwright).
+- Every number on the site comes from the build. Don't type sizes or counts into templates.
+- Keep the `miniapp:` prefix and the `/get/` page address. Printed codes depend on both.
+- Only claim what works today. See "What it must not claim yet" in `docs/research-and-positioning.md`.
+- No analytics, cookies, trackers or third-party scripts on the site.
+- Tiny apps: no network, no outside files, top 120 px left clear, `localStorage` wrapped in `try`/`catch`.
+
+## Where things stand
+
+See `ROADMAP.md` for the milestones and `NEXT.md` for the next step.

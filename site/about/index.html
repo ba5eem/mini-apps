@@ -2,41 +2,54 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How it was made · Mini Reader</title>
+<title>How it was made · Bitzy</title>
 <meta name="description" content="How whole apps ended up inside QR codes, and who designed and built it.">
+<link rel="canonical" href="https://ba5eem.github.io/mini-apps/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bitzy">
+<meta property="og:title" content="How it was made">
+<meta property="og:description" content="How whole apps ended up inside QR codes, and who designed and built it.">
+<meta property="og:url" content="https://ba5eem.github.io/mini-apps/about/">
+<meta property="og:image" content="https://ba5eem.github.io/mini-apps/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../touch-icon.png">
+<link rel="preload" href="../fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="logo" href="../"><img src="../icon.svg" alt="">Mini Reader</a><nav aria-label="Main"><a href="../library/">Library</a><a href="../about/" aria-current="page">About</a></nav></header>
+<header class="bar"><a class="logo" href="../"><img src="../icon.svg" alt="">bitzy</a><nav aria-label="Main"><a href="../library/">All 76 nano apps</a><a href="../#places">For your place</a><a href="../get/" class="get-it">Get Bitzy</a></nav></header>
 <main id="main">
 <div class="page">
 <h1>How it was made</h1>
 <p class="lead">It started with a question: if a QR code can hold a web address, can it hold the whole thing instead?</p>
 
 <dl class="nums">
-<div><dt>76</dt><dd>mini apps in the library</dd></div>
+<div><dt>76</dt><dd>nano apps in the library</dd></div>
 <div><dt>2.8 KB</dt><dd>for the biggest one, packed</dd></div>
 <div><dt>2,953</dt><dd>characters is the most a code can hold</dd></div>
 <div><dt>0</dt><dd>servers behind any of them</dd></div>
 </dl>
 
 <h2>One file, squeezed hard</h2>
-<p>Each mini app is a single web page with its design and code inside it. It’s compressed, turned into plain text and drawn as a QR code. Scan it and the same steps run backwards.</p>
+<p>Each nano app is a single web page with its design and code inside it. It’s compressed, turned into plain text and drawn as a QR code. Scan it and the same steps run backwards.</p>
 
 <h2>Why it needs an app</h2>
-<p>The first version opened through a web link, so it still needed the internet. The goal was airplane mode. An iPhone’s camera won’t open a page stored inside a code, so Mini Reader does that one job. It scans the code, unpacks the app, runs it and keeps it in your collection.</p>
+<p>The first version opened through a web link, so it still needed the internet. The goal was airplane mode. An iPhone’s camera won’t open a page stored inside a code, so Bitzy does that one job. It scans the code, unpacks the app, runs it and keeps it in your collection.</p>
 
 <h2>Safe to scan</h2>
-<p>A code can come from anywhere, so Mini Reader treats every mini app as a stranger. It blocks them all from the internet and gives each one its own separate storage.</p>
+<p>A code can come from anywhere, so Bitzy treats every nano app as a stranger. It blocks them all from the internet and gives each one its own separate storage.</p>
 
 <h2>Every character counts</h2>
 <p>With so little room, there are no libraries, images or fonts. The pictures are emoji and simple shapes. One early game arrived with three characters missing and showed nothing but a blank screen.</p>
 
 <h2>Designed and built by CycleByte</h2>
-<p>CycleByte is my one-person software studio. I designed the idea, the app and this site, and directed the build. AI wrote the code. The mini apps and the tools that pack them are <a href="https://github.com/ba5eem/mini-apps">open on GitHub</a>.</p>
+<p>CycleByte is my one-person software studio. I designed the idea, the app and this site, and directed the build. AI wrote the code. The nano apps and the tools that pack them are <a href="https://github.com/ba5eem/mini-apps">open on GitHub</a>.</p>
 
-<h2 id="support">Help with Mini Reader</h2>
+<h2 id="support">Help with Bitzy</h2>
 <p>If a code won’t scan, hold the phone so the whole code fills most of the screen, and turn up the brightness if you’re scanning from a display. For anything else, email <a href="mailto:hello@cyclebyte.dev?subject=Mini%20Reader%20help">hello@cyclebyte.dev</a>.</p>
 </div>
 
@@ -65,7 +78,7 @@
 </div>
 </section>
 </main>
-<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer"><a href="../">Home</a><a href="../library/">Library</a><a href="../about/" aria-current="page">About</a><a href="../privacy/">Privacy</a><a href="../about/#support">Support</a><a href="../about/#hire">Hire me</a><a href="https://github.com/ba5eem/mini-apps">GitHub</a></nav></footer>
-<script src="../site.js"></script>
+<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer"><a href="../">Home</a><a href="../library/">Library</a><a href="../about/" aria-current="page">About</a><a href="../privacy/">Privacy</a><a href="../about/#support">Support</a><a href="../about/#hire">Hire me</a><a href="https://github.com/ba5eem/mini-apps">GitHub</a></nav><p class="mono">This page weighs 95 KB before pictures. All 76 nano apps together weigh 131 KB.</p></footer>
+<script src="../site.js" defer></script>
 </body>
 </html>
