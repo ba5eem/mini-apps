@@ -12,4 +12,4 @@ Still to do on the website:
 
 - Scan the Room Guide code on the live home page with the real app.
 - Check the site with VoiceOver on an iPhone.
-- The library page is about 14 MB of HTML now that it holds 348 codes. Split it by category or draw the codes on demand.
+- Try the new library on a real iPhone: tapping squares, the Add button, and how the code feels at 12 squares across.
