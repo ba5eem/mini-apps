@@ -2,7 +2,7 @@
 // icon (touch-icon.png) and the iPhone app's icon. Run it when apps are added, so the mosaic in the preview stays current:
 //   node tools/make-art.js
 // It needs Playwright, which isn't installed with this project: npm install --no-save playwright
-const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { mosaic, loadApp } = require('./build-site');
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { mosaic, loadApp, ICON_APPS } = require('./build-site');
 const dir = path.join(__dirname, 'site'), font = f => `data:font/woff2;base64,${fs.readFileSync(path.join(dir, f)).toString('base64')}`;
 (async () => {
   const apps = [];
@@ -18,7 +18,7 @@ h1{margin:0;font-size:86px;line-height:.94;letter-spacing:-.02em;font-weight:800
 <div><h1>Apps so small they fit inside a <em>QR code.</em></h1><p>bitzy · tiny digital things</p></div>${mosaic(apps)}`, 1200, 630, 'og.png');
   // The home screen icons are the mosaic itself. They use the first 76 apps: that fills an 11 by 11
   // square, which still reads at icon size. The big one is the iPhone app's icon.
-  const icon = size => `<body style="margin:0;background:#fff"><style>svg{display:block;width:${size * .8}px;height:${size * .8}px;margin:${size * .1}px}svg rect{animation:none!important}</style>${mosaic(apps.slice(0, 76))}`;
+  const icon = size => `<body style="margin:0;background:#fff"><style>svg{display:block;width:${size * .8}px;height:${size * .8}px;margin:${size * .1}px}svg rect{animation:none!important}</style>${mosaic(apps.slice(0, ICON_APPS))}`;
   await shoot(icon(180), 180, 180, 'touch-icon.png');
   await shoot(icon(1024), 1024, 1024, '../../reader/MiniReader/Assets.xcassets/AppIcon.appiconset/icon.png');
   await browser.close();

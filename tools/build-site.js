@@ -14,7 +14,7 @@ const reader = process.env.READER_LINK || readerLink;
 // The site's address, worked out from the Get page's address so the two can't disagree.
 const SITE = getLink.replace(/get\/$/, '');
 // Files copied as they are. The two pictures are made by tools/make-art.js.
-const STATIC = ['style.css', 'icon.svg', 'mark.svg', 'fraunces.woff2', 'fraunces-italic.woff2', 'og.png', 'touch-icon.png'];
+const STATIC = ['style.css', 'mark.svg', 'fraunces.woff2', 'fraunces-italic.woff2', 'og.png', 'touch-icon.png'];
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
 const six = hex => (hex.length === 4 ? hex.replace(/[0-9a-f]/gi, '$&$&') : hex).toLowerCase();
@@ -81,7 +81,11 @@ function mosaic(apps, link) {
   }
   return `<svg class="mosaic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"${link ? '' : ' role="img" aria-label="The Bitzy symbol"'}>${out}</svg>`;
 }
-exports.mosaic = mosaic; exports.loadApp = loadApp;
+// The small icon, for the browser tab and beside the name: the same mosaic as the iPhone app's icon
+// (the first 76 apps, which fill an 11 by 11 square), on a white tile.
+const ICON_APPS = 76;
+const icon = apps => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" rx="96" fill="#fff"/><g transform="translate(60 60)">${mosaic(apps.slice(0, ICON_APPS)).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/ style="--i:\d+"/g, '')}</g></svg>`;
+exports.mosaic = mosaic; exports.loadApp = loadApp; exports.ICON_APPS = ICON_APPS;
 
 // The library is one big code. It is `wide` squares across, with three 3 by 3 corners taken, so it needs this many rows.
 const rowsFor = (count, wide) => Math.ceil((count + 27) / wide);
@@ -204,6 +208,7 @@ if (require.main === module) (async () => {
   page('privacy', 'privacy/', values);
   page('get', 'get/', values);
   for (const f of STATIC) copy(`tools/site/${f}`, f);
+  write('icon.svg', icon(apps));
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 })().catch(e => { console.error(e.message); process.exit(1); });
