@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pop Pair</title><meta name=icon content=🍬><meta name=theme-color content=#1a1640><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1640;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,B=[],F=[],s=0,b=0,L=0,on=0,q=null,t=0,l=0,w=0,A,M=Math,R=M.random,C=['#f45','#fb3','#4d7','#4af','#b6f','#f8c'],S='●▲■◆★♥'
+try{b=+localStorage.pp||0}catch(e){}
+let N=()=>{B=[];F=[];s=0;L=5;on=1;q=null;t=0}
+let tone=(f,d)=>{if(!A)return;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let sp=()=>{let i=R()*6|0;for(let j=0;j<2;j++)B.push({x:40+R()*(W-80),y:H+40+j*(80+R()*160),i,v:.8+R()*.4})}
+let boom=o=>{for(let j=0;j<10;j++)F.push({x:o.x,y:o.y,a:R()*7,v:60+R()*120,t:.5,i:o.i})}
+let over=()=>{on=0;b=M.max(b,s);w=performance.now()+700;try{localStorage.pp=b}catch(e){}bz('error')}
+onpointerdown=e=>{if(!A)try{A=new AudioContext}catch(e){}A&&A.resume();if(!on){performance.now()>w&&N();return}
+let o=B.find(o=>M.hypot(o.x-e.clientX,o.y-e.clientY)<40);if(!o)return
+if(!q||q==o){q=q?null:o;tone(500,.08);return}
+if(q.i==o.i){boom(o);boom(q);B=B.filter(z=>z!=o&&z!=q);s++;tone(700+s%8*60,.15);bz('light')}else{L--;tone(150,.3);bz('medium');L<1&&over()}q=null}
+let G=n=>{let e=M.min(.04,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#1a1640';x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle'
+x.fillStyle='#f45';x.fillRect(0,118,W,2)
+if(!self.q0){self.q0=1;for(let j=0;j<5;j++)sp();B.forEach(o=>o.y=140+M.random()*(H-200))}t-=e;if(t<0){t=M.max(.9,2.6-s*.05);sp()}
+B=B.filter(o=>{o.y-=e*o.v*(45+s*2.2);if(o.y<120){if(!on)return 0;L--;if(q==o)q=null;tone(200,.2);L<1&&over();return 0}return 1})
+B.forEach(o=>{x.globalAlpha=.85;x.fillStyle=C[o.i];x.beginPath();x.arc(o.x,o.y,32,0,7);x.fill();x.globalAlpha=1
+if(o==q){x.strokeStyle='#fff';x.lineWidth=5;x.stroke()}x.fillStyle='#fff';x.font='28px system-ui';x.fillText(S[o.i],o.x,o.y+1)})
+F=F.filter(p=>{p.t-=e;p.x+=M.cos(p.a)*p.v*e;p.y+=M.sin(p.a)*p.v*e;x.fillStyle=C[p.i];x.fillRect(p.x,p.y,5,5);return p.t>0})
+x.fillStyle='#fff';x.font='bold 24px system-ui'
+if(on){x.fillText(s,W/2,70);x.font='18px system-ui';x.fillText('♥'.repeat(L),W/2,100)}else{x.fillStyle='#1a1640c0';x.fillRect(0,H/2-110,W,200);x.fillStyle='#fff';x.font='bold 44px system-ui';x.fillText('POP PAIR',W/2,H/2-60);x.font='17px system-ui'
+x.fillText(L?`Score ${s}   Best ${b}`:'Tap two matching bubbles to pop them.',W/2,H/2-10);L||x.fillText('Wrong pair or a bubble escaping costs ♥',W/2,H/2+16)
+x.font='bold 20px system-ui';x.fillText((b&&!L?`Best ${b}  ·  `:'')+'Tap to play',W/2,H/2+60)}
+requestAnimationFrame(G)}
+G(0)</script>

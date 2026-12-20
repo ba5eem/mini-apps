@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Odd One Out</title><meta name=icon content=🦩><meta name=theme-color content=#6b3fa0><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#6b3fa0;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:3em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}#w{min-height:3em;margin-top:16px}.m{background:#fff;color:#6b3fa0}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><p id=w></p><script>
+// ===== CONTENT: odd;a;b;c;why =====
+let TITLE='Which one doesn’t belong?',N=10
+let DATA=`Whale;Shark;Trout;Salmon;A whale is a mammal — the rest are fish|Tomato;Carrot;Potato;Beet;A tomato grows above ground as a fruit; the rest are roots or tubers|Venus;Io;Titan;Europa;Venus is a planet — the rest are moons|Bat;Sparrow;Eagle;Owl;A bat is a mammal — the rest are birds|Spider;Ant;Beetle;Bee;A spider has 8 legs; insects have 6|Copper;Oak;Pine;Maple;Copper is a metal — the rest are trees|9;2;3;5;9 is not prime|Violin;Trumpet;Trombone;Tuba;A violin is strings — the rest are brass|Square;Cube;Sphere;Cone;A square is flat (2D)|Lisbon;Oslo;Rome;Toronto;Toronto is not a capital|Peanut;Walnut;Almond;Cashew;A peanut is a legume|Dolphin;Octopus;Squid;Cuttlefish;A dolphin is not a mollusc|Mercury;Oxygen;Nitrogen;Helium;Mercury is liquid at room temperature — the rest are gases|Tuesday;March;June;April;Tuesday is a day — the rest are months|Crocodile;Frog;Toad;Newt;A crocodile is a reptile — the rest are amphibians|Pyramid;Circle;Triangle;Hexagon;A pyramid is 3D|Strawberry;Lemon;Orange;Lime;A strawberry is not a citrus fruit|Kilogram;Meter;Mile;Inch;A kilogram measures mass, the rest length|Saturn;Mars;Earth;Mercury;Saturn is a gas giant; the rest are rocky|Koala;Kangaroo;Wombat;Raccoon;Only the raccoon is not a marsupial|Africa;Brazil;Japan;Canada;Africa is a continent — the rest are countries|15;14;28;42;15 is not a multiple of 7|Snow;Steam;Fog;Cloud;Snow is solid ice; the rest are water vapor or droplets|Granite;Ruby;Emerald;Sapphire;Granite is a common rock, not a gemstone|Lettuce;Rice;Wheat;Oats;Lettuce is not a grain|Nile;Sahara;Gobi;Kalahari;The Nile is a river — the rest are deserts|Cotton;Wool;Silk;Leather;Cotton comes from a plant|Hexagon;Triangle;Pentagon;Heptagon;A hexagon has an even number of sides`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split('|').map(q=>q.split(';')),b=+save('b')||0,i,s,L
+let next=()=>{w.textContent='';if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let q=L[i++],r=q[0],done
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=TITLE
+g.replaceChildren(...mix(q.slice(0,4)).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+w.textContent=q[4];setTimeout(next,v==r?1500:2600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

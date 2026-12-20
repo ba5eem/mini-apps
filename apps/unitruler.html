@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Unit Ruler</title><meta name=icon content=🪚><meta name=theme-color content=#f2c230><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:#f2c230;color:#231a00;font:600 17px/1.3 system-ui;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0}#h{position:fixed;top:44px;left:0;right:0;text-align:center;pointer-events:none}#h b{display:block;font-size:28px;font-variant-numeric:tabular-nums}.r{position:fixed;left:70px;right:70px;bottom:0;padding:0 0 max(20px,env(safe-area-inset-bottom));display:flex;gap:8px}button{flex:1;height:52px;font:inherit;color:#f2c230;background:#231a00;border:0;border-radius:14px}[hidden]{display:none!important}</style><canvas id=c></canvas><div id=h><b id=m>Drag to measure</b><span id=s>from the top edge</span></div><div class=r id=R><button id=K>Calibrate</button></div><div class=r id=C hidden><button id=a>−</button><button id=b>+</button><button id=d>Done</button></div><script>
+let x=c.getContext('2d'),W,H,P=devicePixelRatio,y=0,cal=0,k=6.1
+try{k=+localStorage.rk||k}catch(e){}
+let sv=()=>{try{localStorage.rk=k}catch(e){}}
+let L=(a,b,c2,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke()}
+let draw=()=>{W=innerWidth;H=innerHeight;c.width=W*P;c.height=H*P;x.setTransform(P,0,0,P,0,0);x.strokeStyle=x.fillStyle='#231a00';x.lineWidth=1;x.font='600 12px system-ui'
+if(cal){let w=53.98*k,h=85.6*k,l=(W-w)/2,t=Math.max(110,(H-h)/2-40);x.lineWidth=2;x.setLineDash([6,4]);x.beginPath();x.roundRect(l,t,w,h,3.2*k);x.stroke();x.setLineDash([]);x.textAlign='center';x.fillText('Bank-card size',W/2,t+h/2);return}
+x.textAlign='left';for(let i=0;i*k<H;i++){let n=i%10?i%5?10:16:26;L(0,i*k+.5,n,i*k+.5);if(i%10==0&&i)x.fillText(i/10,30,i*k+4)}
+x.textAlign='right';let u=25.4*k/16;for(let i=0;i*u<H;i++){let n=i%16?i%8?i%4?8:12:18:26;L(W,i*u+.5,W-n,i*u+.5);if(i%16==0&&i)x.fillText(i/16,W-30,i*u+4)}
+x.fillText('in',W-30,14);x.textAlign='left';x.fillText('cm',30,14)
+if(y){x.strokeStyle='#c0262d';x.lineWidth=2;L(0,y,W,y);let mm=y/k;m.textContent=(mm/10).toFixed(1)+' cm · '+(mm/25.4).toFixed(2)+' in';s.textContent=Math.round(mm)+' mm from the top edge'}}
+c.onpointerdown=c.onpointermove=e=>{if(cal||e.buttons==0&&e.type[7]=='m'||e.clientY<120)return;y=e.clientY;draw()}
+K.onclick=()=>{cal=1;R.hidden=1;C.hidden=0;m.textContent='Lay a bank card here';s.textContent='Tap − or + until the outline matches it';draw()}
+a.onclick=()=>{k=Math.max(3,k-.03);draw()};b.onclick=()=>{k=Math.min(12,k+.03);draw()}
+d.onclick=()=>{cal=0;sv();R.hidden=0;C.hidden=1;m.textContent='Drag to measure';s.textContent='from the top edge';draw()}
+onresize=draw;draw()</script>

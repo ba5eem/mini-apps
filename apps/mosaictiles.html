@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Mosaic Tiles</title><meta name=icon content=🧿><meta name=theme-color content=#2b2622><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;background:#2b2622;color:#fff;font:600 16px system-ui;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}p{position:fixed;top:70px;left:0;right:0;text-align:center;margin:0;font-size:15px;opacity:.7;pointer-events:none}#b{position:fixed;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom))}#b div{display:flex;gap:6px;margin-top:8px}button{flex:1;font:inherit;color:#fff;border:0;border-radius:12px;background:#ffffff1f;height:46px;min-width:0}.k{border:3px solid transparent}.k.on{border-color:#fff}</style><canvas id=c></canvas><p>Tap or drag to lay tiles · 4 pieces per square</p><div id=b><div id=pl></div><div><button id=g>Grout</button><button id=u>Undo</button><button id=fa>Fill</button><button id=z>Clear</button></div></div><script>
+let x=c.getContext('2d'),W,H,D,s,ox,oy,M=8,N=12,ci=1,gd=0,q=0,dn,hs=[],
+C=['#efe6d8','#c0392b','#e67e22','#f1c40f','#27ae60','#16a085','#2e86de','#1b2a49'],T=[]
+try{T=JSON.parse(localStorage.mos);gd=+localStorage.mog||0}catch(e){}
+if(T.length!=M*N*4)for(let i=0;i<M*N*4;i++){let j=i>>2,a=j%M,b=j/M|0,k=i%4,d=Math.max(Math.abs(a-3.5),Math.abs(b-5.5))|0;T[i]=[6,5,3,1,7,2][(d+(k%2)*((a+b)%2))%6]}
+let sv=()=>{try{localStorage.mos=JSON.stringify(T);localStorage.mog=gd}catch(e){}},
+P=[[0,0,1,0],[1,0,1,1],[1,1,0,1],[0,1,0,0]],
+dr=()=>{x.fillStyle=gd?'#111':'#d9d2c5';x.fillRect(ox-3*D,oy-3*D,M*s+6*D,N*s+6*D);let g=1.5*D;T.forEach((v,i)=>{let j=i>>2,a=ox+j%M*s,b=oy+(j/M|0)*s,p=P[i%4],cx=a+s/2,cy=b+s/2;x.fillStyle=C[v];x.beginPath();
+let q1=[a+p[0]*s,b+p[1]*s],q2=[a+p[2]*s,b+p[3]*s],sh=(q,t)=>[q[0]+(cx-q[0])*t,q[1]+(cy-q[1])*t],k=g/s*2.4;
+x.moveTo(...sh(q1,k));x.lineTo(...sh(q2,k));x.lineTo(...sh([cx,cy],0));x.fill()})},
+rs=()=>{D=devicePixelRatio;W=c.width=innerWidth*D;H=c.height=innerHeight*D;s=Math.min((W-24*D)/M,(H-260*D)/N);ox=(W-M*s)/2;oy=128*D+(H-260*D-N*s)/2;x.fillStyle='#2b2622';x.fillRect(0,0,W,H);dr()},
+ui=()=>{[...pl.children].forEach((b,i)=>b.className='k'+(i==ci?' on':''));g.textContent=gd?'Dark':'Light';z.textContent=q?'Sure?':'Clear'},
+pt=e=>{let X=(e.clientX*D-ox)/s,Y=(e.clientY*D-oy)/s;if(X<0||Y<0||X>=M||Y>=N)return;let u=X%1,v=Y%1,k=v<u?(v<1-u?0:1):(v<1-u?3:2);return((Y|0)*M+(X|0))*4+k},
+pa=e=>{let i=pt(e);if(i!=null&&T[i]!=ci){T[i]=ci;dr()}}
+C.forEach((v,i)=>{let b=document.createElement('button');b.style.background=v;b.setAttribute('aria-label','Color '+(i+1));b.onclick=()=>{ci=i;ui()};pl.append(b)})
+c.onpointerdown=e=>{if(e.clientY<120)return;hs.push(T.join());if(hs.length>40)hs.shift();dn=1;q=0;ui();pa(e)}
+c.onpointermove=e=>dn&&pa(e)
+c.onpointerup=c.onpointercancel=()=>{if(dn){dn=0;sv()}}
+g.onclick=()=>{gd^=1;dr();ui();sv()}
+u.onclick=()=>{let h=hs.pop();if(h){T=h.split(',').map(Number);dr();sv()}}
+fa.onclick=()=>{hs.push(T.join());T=T.map(()=>ci);dr();sv()}
+z.onclick=()=>{if(q){hs.push(T.join());T=T.map(()=>0);q=0;dr();sv()}else q=1;ui()}
+onresize=rs;rs();ui()</script>

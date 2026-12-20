@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Shadow Clock</title><meta name=icon content=🕗><meta name=theme-color content=#c98a3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:16px 16px max(24px,env(safe-area-inset-bottom));background:#c98a3a;color:#fff;font:16px/1.35 system-ui;text-align:center}h1{margin:20px 0 0;font-size:22px}#o{font-size:34px;font-weight:800;min-height:44px}#e{min-height:40px;font-size:14px}canvas{width:100%;max-width:360px;aspect-ratio:1;touch-action:none}.r{display:flex;gap:8px;margin:6px 0}.r label{flex:1;background:#0002;border-radius:12px;padding:6px;font-size:13px}input{font:inherit;width:100%;border:0;border-radius:8px;padding:8px;text-align:center}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#0003;min-height:48px;flex:1}p{font-size:14px;text-align:left}</style><h1>Shadow Clock</h1><div id=o>Drag to the shadow</div><div id=e></div><canvas id=c width=720 height=720></canvas><div class=r><label>Latitude<input id=la inputmode=decimal></label><label>Longitude<input id=lo inputmode=decimal></label></div><div class=r><button id=g>📍 Use my location</button><button id=n>Show now</button></div><p>Set the phone flat with the top facing true north (south if you live south of the equator). Stand a pencil at the dot, tilted toward the top at an angle equal to your latitude, so it points at the celestial pole. Drag the line onto its shadow to read the time.</p><script>
+let x=c.getContext('2d'),A=0,L={a:40,o:-new Date().getTimezoneOffset()/4};try{L=JSON.parse(localStorage.scl)||L}catch(e){}la.value=L.a;lo.value=L.o
+let R=Math.PI/180,W=720,C=360,Y=600,sg=()=>L.a<0?-1:1
+let an=h=>Math.atan2(Math.sin(Math.abs(L.a)*R)*Math.tan(h*15*R),1)*sg()+(Math.abs(h)>6?Math.PI*Math.sign(h)*sg():0)
+let eot=()=>{let d=new Date,N=(d-new Date(d.getFullYear(),0,0))/864e5,B=2*Math.PI*(N-81)/364;return 9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B)}
+let ln=(a,r,s,w)=>{x.strokeStyle=s;x.lineWidth=w;x.beginPath();x.moveTo(C,Y);x.lineTo(C+r*Math.sin(a),Y-r*Math.cos(a));x.stroke()}
+let dr=()=>{x.clearRect(0,0,W,W);x.font='600 28px system-ui';x.textAlign='center';x.fillStyle='#fff'
+for(let h=-6;h<=6;h++){let a=an(h);ln(a,520,'#fff6',3);x.fillText((h+12)%12||12,C+560*Math.sin(a)*.95,Y-560*Math.cos(a)*.95+10)}
+ln(A,560,'#3a2300',9);x.beginPath();x.arc(C,Y,12,0,7);x.fill()
+let a=A*sg(),s=Math.atan2(Math.tan(a),Math.sin(Math.abs(L.a)*R))/R/15;if(Math.abs(a)>Math.PI/2)s+=12*Math.sign(a)
+let zm=-new Date().getTimezoneOffset()/4,k=12+s-(eot()+(L.o-zm)*4)/60,hm=t=>{t=(t%24+24)%24;let H=t|0,M=Math.round((t-H)*60);if(M>59)H++,M=0;return(H%12||12)+':'+String(M).padStart(2,'0')+(H%24<12?' am':' pm')}
+o.textContent='≈ '+hm(k);e.textContent='Sun time '+hm(12+s)+' · adjusted for date and longitude'}
+let mv=v=>{let b=c.getBoundingClientRect(),X=(v.clientX-b.left)*W/b.width-C,Z=Y-(v.clientY-b.top)*W/b.height;A=Math.atan2(X,Z);dr()}
+c.onpointerdown=v=>{c.setPointerCapture(v.pointerId);mv(v)};c.onpointermove=v=>v.buttons&&mv(v)
+let sv=()=>{L={a:Math.max(-89,Math.min(89,+la.value||0)),o:+lo.value||0};try{localStorage.scl=JSON.stringify(L)}catch(e){}dr()}
+la.onchange=lo.onchange=sv
+n.onclick=()=>{let d=new Date,zm=-d.getTimezoneOffset()/4,t=d.getHours()+d.getMinutes()/60+(eot()+(L.o-zm)*4)/60-12;A=an(t);dr();if(Math.abs(t)>6)e.textContent='The sun is down or low now.'}
+g.onclick=()=>{e.textContent='Finding you…';self.mini?mini('location').then(p=>{la.value=p.lat.toFixed(1);lo.value=p.lon.toFixed(1);sv()},()=>e.textContent='Location unavailable'):navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{la.value=p.coords.latitude.toFixed(1);lo.value=p.coords.longitude.toFixed(1);sv()},()=>e.textContent='Location unavailable. Type it in instead.'):e.textContent='No location on this device.'}
+dr()</script>

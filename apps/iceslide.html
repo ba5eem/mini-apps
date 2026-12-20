@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ice Slide</title><meta name=icon content=⛸️><meta name=theme-color content=#0d2a44><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0d2a44;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,M=Math,C=8,Rw=10,lv=1,G,S,E,par,mv,p,q,d0,Z,won=0,l=0,st=0
+try{lv=+localStorage.is||1;st=+localStorage.ist||0}catch(e){}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let sv=()=>{try{localStorage.is=lv;localStorage.ist=st}catch(e){}}
+let rk=a=>()=>(a=a*1103515245+12345&2147483647)/2147483648
+let slide=(i,dx,dy,g)=>{let X=i%C,Y=i/C|0;for(;;){let u=X+dx,v=Y+dy;if(u<0||v<0||u>=C||v>=Rw||g[v*C+u])return Y*C+X;X=u;Y=v}}
+let gen=()=>{for(let sd=lv*7919;;sd++){let r=rk(sd),g=[...Array(C*Rw)].map(_=>r()<.16+M.min(lv,30)*.003),s=r()*C*Rw|0;if(g[s])continue
+let D={[s]:0},Q=[s],f=s;while(Q.length){let i=Q.shift();for(let[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){let j=slide(i,a,b,g);if(!(j in D)){D[j]=D[i]+1;Q.push(j);if(D[j]>D[f])f=j}}}
+if(D[f]>=M.min(3+lv/4|0,12)){G=g;S=s;E=f;par=D[f];return}}}
+let N=()=>{gen();p=S;q={x:S%C,y:S/C|0};mv=0;won=0}
+let go=(a,b)=>{if(won){lv++;sv();N();return}let j=slide(p,a,b,G);if(j==p)return;p=j;mv++;bz('light');if(p==E){won=1;mv<=par&&st++;sv();bz('success')}}
+let L=()=>{let s=M.min((W-24)/C,(H-330)/Rw);return[s,(W-s*C)/2,150]}
+onpointerdown=e=>d0=[e.clientX,e.clientY]
+onpointerup=e=>{if(!d0)return;let dx=e.clientX-d0[0],dy=e.clientY-d0[1];d0=0
+if(M.hypot(dx,dy)<25){if(e.clientY>H-110){if(e.clientX<W/2)N();else{lv++;sv();N()}}else if(won)go();return}
+M.abs(dx)>M.abs(dy)?go(M.sign(dx),0):go(0,M.sign(dy))}
+onkeydown=e=>{let m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];m&&go(...m)}
+N()
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#0d2a44';x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle'
+let[s,ox,oy]=L(),tx=p%C,ty=p/C|0,v=e*14
+q.x+=M.max(-v,M.min(v,tx-q.x));q.y+=M.max(-v,M.min(v,ty-q.y))
+for(let i=0;i<C*Rw;i++){let X=ox+i%C*s,Y=oy+(i/C|0)*s;x.fillStyle=G[i]?'#5b6b7a':(i%C+(i/C|0))%2?'#cfeefc':'#bde5f7';x.fillRect(X,Y,s,s)
+if(G[i]){x.fillStyle='#788999';x.beginPath();x.arc(X+s/2,Y+s/2,s*.4,0,7);x.fill()}}
+x.font=s*.7+'px system-ui';x.fillText('🚩',ox+(E%C+.5)*s,oy+((E/C|0)+.5)*s)
+x.fillStyle='#e43';x.beginPath();x.arc(ox+(q.x+.5)*s,oy+(q.y+.5)*s,s*.36,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(ox+(q.x+.4)*s,oy+(q.y+.4)*s,s*.1,0,7);x.fill()
+x.fillStyle='#fff';x.font='bold 24px system-ui';x.fillText(`Level ${lv}`,W/2,70);x.font='16px system-ui';x.fillText(`Moves ${mv}  ·  Par ${par}  ·  ★ ${st}`,W/2,105)
+x.fillText(won?(mv<=par?'★ Par! ':'Made it! ')+'Tap or swipe for the next level':'Swipe to slide. Stop on the flag.',W/2,oy+s*Rw+28,W-10)
+let b=H-100;x.fillStyle='#1f4a6e';x.fillRect(16,b,W/2-24,60);x.fillRect(W/2+8,b,W/2-24,60);x.fillStyle='#fff';x.font='bold 18px system-ui';x.fillText('↺ Restart',W/4+4,b+30);x.fillText('Skip ⏭',W*.75-4,b+30)
+requestAnimationFrame(F)}
+F(0)</script>

@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Star Battle Mini</title><meta name=icon content=✴️><meta name=theme-color content=#1d1b33><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;background:#1d1b33;color:#fff;font:16px system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:44px 0 6px;font-size:24px}#m{height:64px;font-size:15px;opacity:.85;text-align:center;padding:0 16px}.b{display:flex;gap:8px;padding:10px 12px calc(16px + env(safe-area-inset-bottom));width:100%;max-width:440px;margin-top:auto}button{flex:1;height:54px;border:0;border-radius:14px;font:600 19px system-ui;background:#3b3766;color:#fff}</style><h1>Star Battle Mini</h1><div id=m></div><canvas id=c></canvas><div class=b><button id=k>Clear</button><button id=n>New puzzle</button></div><script>
+let N=7,Q,T,t0,done,X=c.getContext('2d'),best=0,wins=0,W=Math.min(innerWidth-24,420),d=devicePixelRatio||1,u=W/N,
+P=['#f6c3c3','#f9dca8','#f5f1a6','#bfe8b8','#b5dcf2','#cfc3f4','#f2c2e4'];
+c.width=c.height=W*d;c.style.width=c.style.height=W+'px';X.scale(d,d);
+const R=n=>[...Array(n).keys()],sh=a=>{for(let i=a.length;i>1;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},
+nb=i=>[i-N,i+N,i%N?i-1:-1,i%N<N-1?i+1:-1].filter(j=>j>=0&&j<N*N),
+cnt=(r,cm,gm,pc)=>{if(r==N)return 1;let n=0;for(let x=0;x<N&&n<2;x++){let g=Q[r*N+x];if(!(cm>>x&1)&&!(gm>>g&1)&&Math.abs(x-pc)>1)n+=cnt(r+1,cm|1<<x,gm|1<<g,x)}return n},
+fm=t=>(t/60|0)+':'+(''+t%60).padStart(2,0),
+bad=i=>{let r=i/N|0,x=i%N;return T.some((v,j)=>v==2&&j!=i&&((j/N|0)==r||j%N==x||Q[j]==Q[i]||Math.abs((j/N|0)-r)<2&&Math.abs(j%N-x)<2))};
+try{[best,wins]=JSON.parse(localStorage.stb)}catch(e){}
+function gen(){for(let z=0;z<500;z++){let p;do p=sh(R(N));while(p.some((x,r)=>r&&Math.abs(x-p[r-1])<2));
+Q=R(N*N).map(_=>-1);p.forEach((x,r)=>Q[r*N+x]=r);
+for(let f=1;f;){f=0;for(let i of sh(R(N*N)))if(Q[i]<0){f=1;let a=nb(i).filter(j=>Q[j]>=0);if(a.length)Q[i]=Q[a[Math.random()*a.length|0]]}}
+if(cnt(0,0,0,-9)==1)break}
+T=Q.map(_=>0);done=0;t0=Date.now();draw()}
+function draw(){X.clearRect(0,0,W,W);X.textAlign='center';X.textBaseline='middle';
+for(let i=0;i<N*N;i++){let x=i%N*u,y=(i/N|0)*u;X.fillStyle=P[Q[i]];X.fillRect(x,y,u,u);X.strokeStyle='#0003';X.lineWidth=1;X.strokeRect(x,y,u,u);
+X.fillStyle=T[i]==2&&bad(i)?'#d00':'#2a2540';X.font=(T[i]==2?u*.7:u*.4)+'px system-ui';T[i]&&X.fillText(T[i]==2?'★':'•',x+u/2,y+u/2+2)}
+X.strokeStyle='#1d1b33';X.lineWidth=4;X.lineCap='round';X.beginPath();
+for(let i=0;i<N*N;i++){let x=i%N*u,y=(i/N|0)*u;if(i%N<N-1&&Q[i]!=Q[i+1]){X.moveTo(x+u,y);X.lineTo(x+u,y+u)}if(i<N*N-N&&Q[i]!=Q[i+N]){X.moveTo(x,y+u);X.lineTo(x+u,y+u)}}
+X.stroke();X.lineWidth=6;X.strokeRect(0,0,W,W);
+m.textContent=done?'Solved in '+fm(done)+'! Best '+fm(best)+' · '+wins+' solved':'One star in every row, column and color. Stars never touch, not even corners. Tap: star, dot, empty.'}
+c.onpointerdown=e=>{if(done)return;let r=c.getBoundingClientRect(),i=((e.clientY-r.top)/u|0)*N+((e.clientX-r.left)/u|0);if(i<0||i>=N*N)return;T[i]=[2,0,1][T[i]];
+if(T.filter(v=>v==2).length==N&&!T.some((v,j)=>v==2&&bad(j))){done=(Date.now()-t0)/1e3|0||1;wins++;if(!best||done<best)best=done;try{localStorage.stb=JSON.stringify([best,wins])}catch(e){}}draw()};
+k.onclick=()=>{if(!done){T=T.map(_=>0);draw()}};n.onclick=gen;gen()</script>

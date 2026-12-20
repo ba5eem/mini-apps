@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Meat Doneness Chart</title><meta name=icon content=🥩><meta name=theme-color content=#6b1d24><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:40px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui;touch-action:manipulation}h1{margin:0 0 4px;font-size:26px}p{margin:0 0 10px;opacity:.9}#top{min-height:80px}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:10px;min-width:0}option{color:#000}.on{background:#fff;color:#222}.r{display:flex;gap:8px;margin:0 0 8px}.r>*{flex:1} body{background:#6b1d24}.w{flex-wrap:wrap}.w button{flex:1 0 30%}#L div{display:flex;align-items:center;gap:10px;background:#0003;border-radius:12px;padding:10px 12px;margin:0 0 6px}#L i{width:22px;height:22px;border-radius:50%;flex:none}#L span{flex:1}#L b{font-size:19px}#n{font-size:14px;background:#fff1;border-radius:12px;padding:10px}</style><div id=top><h1>Meat Doneness</h1><p>Internal temperatures, read at the thickest part.</p></div><div class="r w" id=M></div><div class=r><button id=uf>°F</button><button id=uc>°C</button></div><div id=L></div><p id=n></p><script>
+// name|safe note|level:temp°F,...  (colors by index)
+let D=[['Beef & lamb','Steaks, roasts and chops. Food-safety minimum is 145 °F with a 3 minute rest.',[['Rare',125,'#c0283a'],['Medium rare',135,'#d8495a'],['Medium',145,'#e07a7a'],['Medium well',150,'#c99a8a'],['Well done',160,'#9a7a6a']]],
+['Pork','Chops, roasts and tenderloin. 145 °F with a 3 minute rest is safe and stays juicy.',[['Medium',145,'#f0b0a0'],['Well done',160,'#d8c0b0']]],
+['Poultry','Chicken, turkey and duck, whole or in pieces, plus ground poultry.',[['Safe',165,'#efe2c8'],['Thighs, tender',175,'#d9c49a']]],
+['Ground meat','Burgers, meatballs and meatloaf made from beef, pork or lamb.',[['Safe',160,'#a88a7a']]],
+['Fish','Flesh turns opaque and flakes easily with a fork.',[['Done',145,'#f4ece0']]],
+['Ham','Fresh raw ham, 145 °F with a rest. Reheat precooked ham to 140 °F.',[['Precooked',140,'#e8a090'],['Fresh',145,'#e08a7a']]]],k=0,C=0
+try{[k,C]=JSON.parse(localStorage.mdc)}catch(e){}
+let t=f=>C?Math.round((f-32)*5/9)+' °C':f+' °F'
+let up=()=>{try{localStorage.mdc=JSON.stringify([k,C])}catch(e){}
+M.innerHTML=D.map((d,i)=>'<button class="'+(i==k?'on':'')+'" onclick=k='+i+',up()>'+d[0]+'</button>').join('');uf.className=C?'':'on';uc.className=C?'on':''
+L.innerHTML=D[k][2].map(l=>'<div><i style=background:'+l[2]+'></i><span>'+l[0]+'</span><b>'+t(l[1])+'</b></div>').join('')
+n.textContent=D[k][1]+' Temperatures rise about 5 °F while meat rests, so you can pull it a little early. Safe minimums follow USDA guidance.'}
+uf.onclick=()=>{C=0;up()};uc.onclick=()=>{C=1;up()};up()</script>

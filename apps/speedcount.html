@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Speed Count</title><meta name=icon content=🐆><meta name=theme-color content=#14213d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#14213d;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:64px;font-size:26px}p{margin:0 0 8px;opacity:.85}canvas{width:100%;max-width:380px;margin:0 auto;aspect-ratio:1;flex:none;background:#0004;border-radius:20px}#h{min-height:2.7em;margin-top:8px}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}#g.o{grid-template-columns:1fr}.y{background:#2b6!important}.z{background:#d33!important}.m{background:#fca311;color:#14213d}</style><p id=t></p><canvas id=c width=600 height=600></canvas><p id=h></p><div id=g></div><script>
+let x=c.getContext('2d'),rnd=n=>Math.random()*n|0,save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let b=+save('b')||0,s,lives,n,busy
+let info=()=>t.textContent='Score '+(s||0)+' · Lives '+'♥'.repeat(lives)+' · Best '+b
+let menu=m=>{g.className='o';h.textContent=m;g.replaceChildren(btn(s==null?'Start':'Play again',start,'m'))}
+let dots=()=>{let p=[],r=n>12?30:38;while(p.length<n){let a=50+Math.random()*500,q=50+Math.random()*500;if(p.every(([u,v])=>(u-a)**2+(v-q)**2>(2*r+14)**2))p.push([a,q])}
+x.clearRect(0,0,600,600);x.fillStyle='#fca311';for(let [a,q] of p){x.beginPath();x.arc(a,q,r,0,7);x.fill()}}
+let round=()=>{g.className='';g.replaceChildren();info();n=3+rnd(3)+Math.min(s/2|0,9)
+x.clearRect(0,0,600,600);h.textContent='Get ready…'
+setTimeout(()=>{dots();h.textContent='';setTimeout(()=>{x.clearRect(0,0,600,600);ask()},Math.max(300,550-s*10))},700)}
+let ask=()=>{h.textContent='How many dots?';busy=0;let o=new Set([n]),d=[-2,-1,1,2,3,-3];while(o.size<4){let v=n+d[rnd(6)];if(v>0)o.add(v)}
+g.replaceChildren(...[...o].sort((a,b)=>a-b).map(v=>btn(v,e=>{if(busy)return;busy=1;let ok=v==n;if(ok)s++;else{lives--;e.target.className='z'}
+for(let q of g.children)if(q.textContent==n)q.className='y'
+h.textContent=ok?'Yes, '+n+'!':'It was '+n;info()
+setTimeout(()=>{if(lives)round();else{b=s>b?s:b;save('b',b);info();menu('Game over — score '+s)}},ok?600:1400)})))}
+let start=()=>{s=0;lives=3;round()}
+lives=3;n=7;dots();info();menu('Dots flash for half a second. Count them!')</script>

@@ -1,0 +1,38 @@
+<!DOCTYPE html><meta charset=utf-8><title>Acrostic Builder</title><meta name=icon content=🅰️><meta name=theme-color content=#5a2d1f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:84px 16px max(20px,env(safe-area-inset-bottom));background:#5a2d1f;color:#fbeee4;font:600 16px system-ui;touch-action:manipulation}h1{margin:0;text-align:center;font:600 22px Georgia,serif}p{text-align:center;font-size:13px;opacity:.65;margin:4px 0 12px}input{font:inherit;color:inherit;background:#0003;border:2px solid #fff2;border-radius:12px;height:50px;padding:0 10px;min-width:0}#w{width:100%;font:600 24px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin-bottom:12px}.l{display:flex;align-items:center;gap:6px;margin-bottom:8px}.l b{width:36px;font:700 32px Georgia,serif;color:#ffc58a;text-align:center}.l input{flex:1;font:18px Georgia,serif}.l button{width:44px;min-height:44px;background:#fff1;flex:none;font-size:20px}button{font:inherit;color:inherit;border:0;border-radius:12px}#sv{width:100%;min-height:50px;background:#ffc58a;color:#5a2d1f;margin-top:6px}h2{font-size:14px;opacity:.6;margin:18px 0 4px}#L div{white-space:pre-line;font:16px/1.4 Georgia,serif;padding:10px 0;border-top:1px solid #fff2}</style><h1>Acrostic Builder</h1><p>Start each line with its letter. 💡 offers a starter word.</p><input id=w maxlength=10 placeholder="NAME" autocomplete=off><div id=f></div><button id=sv>Save poem</button><h2>Saved</h2><div id=L></div><script>
+// ===== CONTENT =====
+let D=`always amazing autumn across
+brave bright beneath beyond
+curious calm carrying clever
+daring dreaming dancing deep
+every early echoes endless
+fearless found forever free
+gentle golden glowing grateful
+happy hopeful humming holding
+inside imagine into illuminate
+joyful jumping just jasmine
+kind keeping knowing kindled
+laughing loyal lighting little
+many morning makes mighty
+never noble nearly north
+open often only ocean
+playful patient proud painting
+quiet quick questions quilted
+radiant running rivers ready
+shining strong smiling softly
+true thoughtful tender tomorrow
+under upward unique unafraid
+vivid velvet voices valiant
+warm wild wondering wise
+xylophone x-ray xenial xeric
+young yearning yellow yesterday
+zesty zigzag zooming zealous`.split('\n').map(l=>l.split(' ')),A=[],L=[],I=[]
+try{let o=JSON.parse(localStorage.ab);L=o.L||[];w.value=o.w||'';A=o.A||[]}catch(e){}
+if(!w.value)w.value='HOPE'
+let st=()=>{try{localStorage.ab=JSON.stringify({L,w:w.value,A})}catch(e){}},K=()=>w.value.toUpperCase().replace(/[^A-Z]/g,'')
+function bf(){let k=K();f.innerHTML='';I=[...k].map((c,i)=>{let r=document.createElement('div'),b=document.createElement('b'),e=document.createElement('input'),h=document.createElement('button');r.className='l';b.textContent=c;e.value=A[i]||'';e.placeholder='…';e.oninput=()=>{A[i]=e.value;ck();st()};let ck=()=>b.style.opacity=e.value&&e.value[0].toUpperCase()!=c?.4:1;ck();h.textContent='💡';h.onclick=()=>{let s=D[c.charCodeAt(0)-65],x=s[Math.random()*4|0];e.value=x[0].toUpperCase()+x.slice(1)+' '+(e.value.replace(/^\S+\s?/,'')||'');A[i]=e.value;ck();st();e.focus()};r.append(b,e,h);f.append(r);return e})}
+function dl(){L_.innerHTML='';L.forEach((t,i)=>{let r=document.createElement('div');r.textContent=t;r.onclick=()=>{if(confirm('Delete this poem?')){L.splice(i,1);st();dl()}};L_.append(r)})}
+let L_=document.getElementById('L')
+w.oninput=()=>{bf();st()}
+w.onkeydown=e=>e.key=='Enter'&&I[0]&&I[0].focus()
+sv.onclick=()=>{let k=K();if(!k)return;let t=[...k].map((c,i)=>{let v=(A[i]||'').trim();return v?v[0].toUpperCase()+v.slice(1):c}).join('\n');L.unshift(k+'\n'+t);L=L.slice(0,30);st();dl();sv.textContent='Saved ✓';setTimeout(()=>sv.textContent='Save poem',1200)}
+bf();dl()</script>

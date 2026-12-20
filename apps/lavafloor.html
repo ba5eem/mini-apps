@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Lava Floor</title><meta name=icon content=🥵><meta name=theme-color content=#2a1410><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2a1410;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,M=Math,R=M.random,C=5,N=7,Z=[],p=17,cn=-1,s=0,b=0,on=0,E=0,t=0,T=0,l=0,w=0,A,S,ox,oy,P=[]
+try{b=+localStorage.lf||0}catch(e){}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let tone=(f,d,y='sine')=>{if(!A)return;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}
+let coin=()=>{let q;do q=R()*35|0;while(q==p||Z[q]);cn=q}
+let over=()=>{on=0;E=1;b=M.max(b,s);w=performance.now()+900;try{localStorage.lf=b}catch(e){}bz('error');tone(80,.7,'sawtooth')}
+onpointerdown=e=>{if(!A)try{A=new AudioContext}catch(e){}A&&A.resume();if(!on){if(performance.now()>w){on=1;Z=Array(35).fill(0);p=17;s=0;T=0;t=1;coin()}return}
+let cx=(e.clientX-ox)/S|0,cy=(e.clientY-oy)/S|0,px=p%C,py=p/C|0,dx=cx-px,dy=cy-py;if(e.clientY<oy||(!dx&&!dy))return
+M.abs(dx)>M.abs(dy)?px+=M.sign(dx):py+=M.sign(dy);if(px<0||px>=C||py<0||py>=N)return;p=py*C+px;tone(500,.06);bz('light')
+if(p==cn){s++;tone(1100,.2);bz('success');coin()}}
+let G=n=>{let e=M.min(.04,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;S=M.min((W-20)/C,(H-200)/N)|0;ox=(W-S*C)/2;oy=140
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#2a1410';x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle'
+if(on){T+=e;t-=e;if(t<0){t=M.max(.3,1.1-T*.015);let q=R()*35|0;if(!Z[q]&&q!=cn)Z[q]=.01}
+Z=Z.map(z=>z?(z+=e,z>4.2?0:z):0);if(Z[p]>1.6)over()}
+for(let i=0;i<35;i++){let X=ox+i%C*S,Y=oy+(i/C|0)*S,z=Z[i]||0
+if(z>1.6){x.fillStyle=`hsl(${15+M.sin(l/200+i)*10},100%,${50+M.sin(l/150+i*2)*6}%)`;x.fillRect(X+2,Y+2,S-4,S-4)}else{x.fillStyle=z?`hsl(25,${z*30}%,${55-z*12}%)`:'#a89a8a';x.fillRect(X+2,Y+2,S-4,S-4)
+if(z){x.strokeStyle='#311';x.lineWidth=2;x.beginPath();for(let j=0;j<4;j++){x.moveTo(X+S/2,Y+S/2);x.lineTo(X+S/2+M.cos(j*1.7+i)*S*z*.3,Y+S/2+M.sin(j*1.7+i)*S*z*.3)}x.stroke()}}}
+if(on&&cn>=0){x.fillStyle='#fd2';x.beginPath();x.arc(ox+cn%C*S+S/2,oy+(cn/C|0)*S+S/2,S*.18,0,7);x.fill()}
+let X=ox+p%C*S+S/2,Y=oy+(p/C|0)*S+S/2;x.fillStyle=on?'#246':'#2468';x.beginPath();x.arc(X,Y-S*.12,S*.14,0,7);x.fill();x.beginPath();x.ellipse(X,Y+S*.14,S*.17,S*.2,0,0,7);x.fill()
+x.fillStyle='#fff';x.font='bold 30px system-ui';x.fillText('🪙 '+s,W/2,50);x.font='17px system-ui';x.fillStyle='#fca';x.fillText(on?T.toFixed(0)+'s on the floor':'Best '+b,W/2,95)
+if(!on){x.fillStyle='#000b';x.fillRect(0,H/2-130,W,210);x.fillStyle='#fff';x.font='bold 42px system-ui';x.fillText('LAVA FLOOR',W/2,H/2-90,W-20);x.font='18px system-ui';x.fillText(E?`Coins ${s}   Best ${b}`:'Tap a tile next to you to step.',W/2,H/2-45);x.fillText(E?'You stepped in lava!':'Cracked tiles turn to lava. Grab coins.',W/2,H/2-17,W-20);x.fillStyle='#fa4';x.font='bold 22px system-ui';x.fillText('Tap to play',W/2,H/2+40)}
+requestAnimationFrame(G)}
+G(0)</script>

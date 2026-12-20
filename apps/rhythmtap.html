@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rhythm Tap</title><meta name=icon content=🪘><meta name=theme-color content=#7a2e1f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#7a2e1f;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px}p{margin:0 0 12px;opacity:.9}.m{background:#fff;color:#7a2e1f}h1{font-size:30px;margin:0 0 8px}#d{display:flex;gap:6px;justify-content:center;min-height:30px;margin:10px 0}#d i{width:22px;height:22px;border-radius:50%;background:#fff3}#d .a{background:#ffd166}#d .y{background:#4ade80}#d .z{background:#f55}#p{width:100%;height:260px;font-size:26px;border-radius:30px;margin:14px 0;background:#fff3}#p.f{background:#ffd16688}</style><p id=t></p><h1 id=h>Listen, then tap it back</h1><div id=d></div><button id=p>Tap to start</button><p id=r></p><script>
+let A,U=300,L=1,P,T=[],st=0,b=0,to;try{b=+localStorage.rb||0}catch(e){}
+let snd=(w,hi)=>{let t=A.currentTime+w,o=A.createOscillator(),g=A.createGain();o.frequency.value=hi?900:600;g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(A.destination);o.start(t);o.stop(t+.13)}
+let dots=c=>d.replaceChildren(...P.map((_,i)=>{let e=document.createElement('i');e.className=c?c[i]||'':'';return e}))
+let info=()=>t.textContent='Level '+L+' · Best '+b
+let make=()=>{let n=Math.min(3+L,10),s=new Set([0]),m=Math.min(8+L*2,16);while(s.size<n)s.add(1+Math.random()*(m-1)|0);P=[...s].sort((a,b)=>a-b)}
+let play=()=>{st=1;dots();h.textContent='Listen…';p.textContent='';snd(0,1);snd(U/1000*2,1);P.forEach((v,i)=>{snd(1.2+v*U/1000);setTimeout(()=>d.children[i].className='a',1200+v*U)})
+setTimeout(()=>{dots();st=2;T=[];h.textContent='Your turn';p.textContent='Tap'},1500+P.at(-1)*U)}
+let judge=()=>{st=3;let r=P.map((v,i)=>T[i]!=null&&Math.abs(T[i]-v*U)<Math.max(110,U*.4)?'y':'z'),ok=r.every(x=>x=='y');dots(r)
+let e=T.slice(1).map((x,i)=>Math.abs(x-P[i+1]*U)|0);r_.textContent=e.length?'Average miss '+(e.reduce((a,c)=>a+c,0)/e.length|0)+' ms':''
+if(ok){L++;if(L-1>b){b=L-1;try{localStorage.rb=b}catch(e){}}h.textContent='Spot on!';self.mini&&mini('buzz','success').catch(()=>0)}else{h.textContent='Not quite. Hear it again';self.mini&&mini('buzz','error').catch(()=>0)}
+info();p.textContent=ok?'Next rhythm':'Try again';if(ok)make()}
+let r_=r;p.onpointerdown=()=>{A=A||new AudioContext;A.resume();if(st==0||st==3){if(!P)make();return play()}if(st!=2)return
+let n=performance.now();if(!T.length)T.s=n;T.push(n-T.s);snd(0,0);p.className='f';setTimeout(()=>p.className='',90);let k=T.length-1;if(d.children[k])d.children[k].className='a'
+clearTimeout(to);if(T.length>=P.length)setTimeout(judge,250);else to=setTimeout(judge,U*6)}
+info()</script>

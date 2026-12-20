@@ -1,0 +1,43 @@
+<!DOCTYPE html><meta charset=utf-8><title>Seasonal Produce</title><meta name=icon content=🍐><meta name=theme-color content=#3d6b2a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:40px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui;touch-action:manipulation}h1{margin:0 0 4px;font-size:26px}p{margin:0 0 10px;opacity:.9}#top{min-height:80px}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:10px;min-width:0}option{color:#000}.on{background:#fff;color:#222}.r{display:flex;gap:8px;margin:0 0 8px}.r>*{flex:1} body{background:#3d6b2a}#mo{flex:2;font-size:22px;font-weight:700;background:0}h3{margin:12px 0 6px;font-size:15px;opacity:.8}.c{display:flex;flex-wrap:wrap;gap:6px}.c span{background:#0003;border-radius:20px;padding:6px 12px}.c .n{background:#fff;color:#2a4a1c;font-weight:600}</style><div id=top><h1>Seasonal Produce</h1><p>What's at its best each month. White = new this month.</p></div><div class=r><button id=pv aria-label=Previous>◀</button><button id=mo></button><button id=nx aria-label=Next>▶</button></div><div id=O></div><p style="font-size:14px;margin-top:12px">For temperate North America. Seasons shift a few weeks with your local climate.</p><script>
+// Fruit or Veg|Name|first month|last month (1-12)
+let P=`V|Asparagus|4|6
+V|Peas|5|7
+V|Radishes|4|6
+V|Rhubarb|4|6
+V|Spinach|3|5
+V|Lettuce|5|9
+V|Zucchini|6|9
+V|Tomatoes|7|9
+V|Sweet corn|7|9
+V|Green beans|6|9
+V|Peppers|7|10
+V|Eggplant|7|9
+V|Cucumbers|6|9
+V|Pumpkins|9|11
+V|Winter squash|9|12
+V|Brussels sprouts|10|12
+V|Kale|10|3
+V|Cabbage|10|2
+V|Carrots|7|11
+V|Beets|6|10
+V|Sweet potatoes|9|12
+V|Parsnips|10|3
+V|Leeks|10|3
+F|Strawberries|5|6
+F|Cherries|6|7
+F|Blueberries|7|8
+F|Raspberries|7|9
+F|Peaches|7|9
+F|Plums|7|9
+F|Melons|7|9
+F|Apples|8|11
+F|Pears|8|11
+F|Grapes|8|10
+F|Cranberries|9|11
+F|Oranges|12|3
+F|Grapefruit|12|4
+F|Lemons|12|4`.split('\n').map(l=>l.split('|')),M='January February March April May June July August September October November December'.split(' '),m=new Date().getMonth()+1
+let has=(p,x)=>+p[2]<=+p[3]?x>=p[2]&&x<=p[3]:x>=p[2]||x<=p[3]
+let up=()=>{mo.textContent=M[m-1];let pm=m>1?m-1:12
+O.innerHTML=[['V','Vegetables'],['F','Fruit']].map(([k,t])=>'<h3>'+t+'</h3><div class=c>'+P.filter(p=>p[0]==k&&has(p,m)).map(p=>'<span class="'+(has(p,pm)?'':'n')+'">'+p[1]+'</span>').join('')+'</div>').join('')}
+pv.onclick=()=>{m=m>1?m-1:12;up()};nx.onclick=()=>{m=m<12?m+1:1;up()};mo.onclick=()=>{m=new Date().getMonth()+1;up()};up()</script>

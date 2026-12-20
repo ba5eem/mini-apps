@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tents and Trees</title><meta name=icon content=⛺><meta name=theme-color content=#1f3a24><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;background:#1f3a24;color:#fff;font:16px system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:44px 0 6px;font-size:24px}#m{height:64px;font-size:15px;opacity:.85;text-align:center;padding:0 16px}.b{display:flex;gap:8px;padding:10px 12px calc(16px + env(safe-area-inset-bottom));width:100%;max-width:440px;margin-top:auto}button{flex:1;height:54px;border:0;border-radius:14px;font:600 19px system-ui;background:#3d6b45;color:#fff}</style><h1>Tents and Trees</h1><div id=m></div><canvas id=c></canvas><div class=b><button id=k>Clear</button><button id=n>New campsite</button></div><script>
+let N=7,K,T,A,B,t0,done,X=c.getContext('2d'),best=0,wins=0,W=Math.min(innerWidth-24,420),d=devicePixelRatio||1,u=W/(N+1);
+c.width=c.height=W*d;c.style.width=c.style.height=W+'px';X.scale(d,d);
+const R=n=>[...Array(n).keys()],sh=a=>{for(let i=a.length;i>1;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},
+nb=i=>[i-N,i+N,i%N?i-1:-1,i%N<N-1?i+1:-1].filter(j=>j>=0&&j<N*N),
+nr=(i,j)=>i!=j&&Math.abs((i/N|0)-(j/N|0))<2&&Math.abs(i%N-j%N)<2,
+fm=t=>(t/60|0)+':'+(''+t%60).padStart(2,0),
+rc=(a,r)=>R(N).filter(x=>a[r*N+x]==2).length,cc=(a,x)=>R(N).filter(r=>a[r*N+x]==2).length,
+bad=i=>T[i]==2&&T.some((v,j)=>v==2&&nr(i,j)),
+mt=()=>{let M={},n=0,tr=(t,s)=>nb(t).some(j=>T[j]==2&&!s[j]&&(s[j]=1)&&(M[j]==null||tr(M[j],s))&&(M[j]=t,1));K.forEach((v,t)=>v==3&&tr(t,{})&&n++);return n};
+try{[best,wins]=JSON.parse(localStorage.tnt)}catch(e){}
+function gen(){let Z=R(N*N).map(_=>0),n=0;K=Z.slice();
+for(let i of sh(R(N*N))){if(n>9||K[i]||Z.some((v,j)=>v==2&&nr(i,j)))continue;let a=nb(i).filter(j=>!K[j]&&!Z[j]);if(a.length){Z[i]=2;K[a[Math.random()*a.length|0]]=3;n++}}
+A=R(N).map(r=>rc(Z,r));B=R(N).map(x=>cc(Z,x));T=K.map(_=>0);done=0;t0=Date.now();draw()}
+function draw(){X.clearRect(0,0,W,W);X.textAlign='center';X.textBaseline='middle';X.font='700 '+u*.5+'px system-ui';
+for(let r=0;r<N;r++){let a=rc(T,r),b=cc(T,r);X.fillStyle=a==A[r]?'#8fe39a':a>A[r]?'#ff7b7b':'#fff';X.fillText(A[r],u/2,(r+1.5)*u+2);X.fillStyle=b==B[r]?'#8fe39a':b>B[r]?'#ff7b7b':'#fff';X.fillText(B[r],(r+1.5)*u,u/2+2)}
+for(let i=0;i<N*N;i++){let x=(i%N+1)*u,y=((i/N|0)+1)*u,v=T[i];X.fillStyle=v==1?'#9ccc65':'#c5e1a5';X.fillRect(x+1,y+1,u-2,u-2);
+if(K[i]){X.fillStyle='#6d4c2f';X.fillRect(x+u*.44,y+u*.55,u*.12,u*.3);X.fillStyle='#2e7d32';X.beginPath();X.arc(x+u/2,y+u*.42,u*.28,0,7);X.fill()}
+else if(v==2){X.fillStyle=bad(i)?'#e53935':'#ef8a2c';X.beginPath();X.moveTo(x+u/2,y+u*.16);X.lineTo(x+u*.85,y+u*.82);X.lineTo(x+u*.15,y+u*.82);X.fill();X.fillStyle='#5a2d0c';X.beginPath();X.moveTo(x+u/2,y+u*.45);X.lineTo(x+u*.62,y+u*.82);X.lineTo(x+u*.38,y+u*.82);X.fill()}
+else if(v==1){X.fillStyle='#558b2f';X.fillText('·',x+u/2,y+u/2)}}
+m.textContent=done?'Camp set up in '+fm(done)+'! Best '+fm(best)+' · '+wins+' solved':'Each tree gets one tent beside it (not diagonal). Tents never touch. Numbers count tents. Tap: tent, grass, empty.'}
+c.onpointerdown=e=>{if(done)return;let r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/u)-1,y=Math.floor((e.clientY-r.top)/u)-1,i=y*N+x;if(x<0||y<0||x>=N||y>=N||K[i])return;T[i]=[2,0,1][T[i]];
+if(R(N).every(r=>rc(T,r)==A[r]&&cc(T,r)==B[r])&&!T.some((v,j)=>bad(j))&&mt()==K.filter(v=>v).length){done=(Date.now()-t0)/1e3|0||1;wins++;if(!best||done<best)best=done;try{localStorage.tnt=JSON.stringify([best,wins])}catch(e){}}draw()};
+k.onclick=()=>{if(!done){T=T.map(_=>0);draw()}};n.onclick=gen;gen()</script>

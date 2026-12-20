@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Desert Caravan</title><meta name=icon content=🐪><meta name=theme-color content=#5a3a1a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='dc',TITLE="Desert Caravan",ITEM='',BG='#5a3a1a'
+let DATA=`
+1|Your caravan of six camels must reach the oasis town of Zaria in three days. The guide is sick with fever, and the map is yours now.|Take the old trade road>2|Cut straight across the dunes>3
+2|The road is long but marked with stone cairns. On the first night a stranger asks to join you, bringing two full waterskins.|Welcome him>4+water|Send him away>5
+3|The dunes are shorter but steep. By noon the wind rises and the horizon goes orange.|Shelter behind the camels>5|Push on through>E1
+4|The stranger knows the stars. "The road bends south," he says, "but the dry riverbed runs straight to Zaria."|Follow the riverbed>6|Stay on the road>5
+5|On the third day your water runs low. Shimmering ahead you see palm trees, but your guide once warned you about mirages.|Trust the palms>E2|Check the map>6
+6|The riverbed is cool and shady. At dusk you hear bells from the Zaria gate. A last steep bank stands between you and it.|Share water with the camels and climb>E3?water|Climb tired and thirsty>E4
+E1|Lost in the Storm|Sand fills the sky. When it clears your tracks are gone. You wander two extra days before nomads lead you, sunburnt, into Zaria.
+E2|Mirage|The palms melt into heat haze. You turn back, thirsty and late. You reach Zaria at last, but the market has closed.
+E3|Bells of Zaria|With water to spare, your camels climb the bank in one go. You arrive a day early, and the stranger turns out to be the merchant who hired you.
+E4|Just in Time|You stagger through the gate as the bells stop. The goods arrive safe, and you sleep for a whole day.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Light Up</title><meta name=icon content=🪔><meta name=theme-color content=#1c1f2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 14px max(20px,env(safe-area-inset-bottom));background:#1c1f2e;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0 0 4px;font-size:30px}p{margin:0 0 12px;min-height:66px;font-size:15px;color:#d6d9ea}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:15px 0}.m{background:#ffd95e;color:#1c1f2e}.r{display:flex;gap:8px;max-width:380px;margin:auto}.r>*{flex:1}#g{display:grid;gap:3px;max-width:380px;margin:0 auto 16px}#g button{aspect-ratio:1;padding:0;border-radius:6px;background:#e8eaf2;color:#1c1f2e;font-size:22px}#g .l{background:#ffe98a}#g .b{background:#0c0d14;color:#fff}#g .o{color:#5d5}#g .x{color:#f44}#g .l.x{background:#f99}</style><h1 id=h>Light Up</h1><p id=t></p><div id=g></div><div class=r><button id=z>Clear</button><button id=n class=m>New puzzle</button></div><script>
+let N=7,rnd=n=>Math.random()*n|0,mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a},A=[...Array(N*N).keys()],B,K,u,w,W=0
+try{W=+localStorage.luW||0}catch(e){}
+let nb=i=>[i-N,i+N,i%N?i-1:-1,i%N<N-1?i+1:-1].filter(j=>j>=0&&j<N*N)
+let see=(i,f)=>{for(let[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){let r=(i/N|0)+dr,c=i%N+dc;while(r>=0&&r<N&&c>=0&&c<N&&B[r*N+c]<0){f(r*N+c);r+=dr;c+=dc}}}
+let lit=b=>{let l=A.map(_=>0);for(let i of A)if(b[i]==1){l[i]=1;see(i,j=>l[j]=1)}return l}
+let deal=()=>{B=A.map(_=>rnd(5)?-1:0);let s=A.map(_=>0);for(let i of mix([...A]))if(B[i]<0&&!lit(s)[i])s[i]=1
+K=A.map(i=>B[i]<0||rnd(10)>6?-1:nb(i).filter(j=>s[j]==1).length);u=A.map(_=>0);w=0;H=s;draw()}
+let draw=()=>{let l=lit(u),x=A.map(_=>0);for(let i of A){if(u[i]==1)see(i,j=>{if(u[j]==1)x[i]=1});if(K[i]>=0){let c=nb(i).filter(j=>u[j]==1).length;x[i]=c>K[i]?1:c==K[i]?2:0}}
+;[...g.children].map((b,i)=>{let k=B[i]>=0;b.className=k?'b'+(x[i]==1?' x':x[i]==2?' o':''):(l[i]?'l':'')+(x[i]?' x':'');b.textContent=k?K[i]>=0?K[i]:'':u[i]==1?'💡':u[i]==2?'·':'';b.ariaLabel=k?'Wall '+b.textContent:u[i]==1?'Bulb':l[i]?'Lit':'Dark'})
+let ok=A.every(i=>B[i]>=0||l[i])&&!A.some(i=>x[i]==1)&&A.every(i=>K[i]<0||x[i]==2)
+if(ok&&!w){w=1;W++;try{localStorage.luW=W}catch(e){}}
+h.textContent=w?'All lit!':'Light Up';t.textContent=w?'Puzzles solved: '+W:'Tap white squares to place bulbs until every square is lit. Bulbs can’t shine on each other. A number shows how many bulbs touch that wall. Tap twice to mark “no bulb”.'}
+g.style.gridTemplateColumns=`repeat(${N},1fr)`
+for(let i of A){let b=document.createElement('button');b.onclick=()=>{if(w||B[i]>=0)return;u[i]=(u[i]+1)%3;draw()};g.append(b)}
+z.onclick=()=>{u=A.map(_=>0);w=0;draw()}
+n.onclick=deal
+deal()</script>

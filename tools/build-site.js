@@ -85,9 +85,10 @@ exports.mosaic = mosaic; exports.loadApp = loadApp;
 
 // The library is one big code. It is `wide` squares across, with three 3 by 3 corners taken, so it needs this many rows.
 const rowsFor = (count, wide) => Math.ceil((count + 27) / wide);
-const WIDE = 20, NARROW = 12;
+const NARROW = 12;   // squares across on a phone. On a wide screen the code is as close to square as it can be.
 const uses = a => a.uses ? esc(a.uses.toLowerCase().replace(/gps|nfc|face id/g, m => m === 'face id' ? 'Face ID' : m.toUpperCase())) : '';
 function library(apps) {
+  const WIDE = Math.ceil(Math.sqrt(apps.length + 27));
   const order = rainbow(apps), rows = rowsFor(apps.length, WIDE), rowsM = rowsFor(apps.length, NARROW);
   const cat = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
   // --d is how far down the code a square sits (0 to 1), so the squares can light up from the top.

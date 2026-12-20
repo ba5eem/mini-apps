@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Drone Tones</title><meta name=icon content=🔉><meta name=theme-color content=#1f4d45><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#1f4d45;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px}p{margin:0 0 12px;opacity:.9}.m{background:#fff;color:#1f4d45}h1{font-size:72px;margin:0;line-height:1}#k,.r{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.r{grid-template-columns:repeat(3,1fr)}button{padding:8px}.on{background:#ffd166;color:#1f4d45}#g{width:100%;font-size:22px}input{width:100%;height:44px;accent-color:#ffd166}label{display:block;text-align:left;margin-top:6px}</style><h1 id=h>A</h1><p id=t>Pick a note and press Play</p><div id=k></div><div class=r id=s><button>Root</button><button>Root+5th</button><button>Warm</button></div><div class=r id=o><button>Low</button><button>Mid</button><button>High</button></div><label>Volume<input id=v type=range min=0 max=1 step=.01 value=.5></label><label>Tuning A=<b id=q></b> Hz<input id=f type=range min=430 max=450 value=440></label><button id=g class=m>Play</button><script>
+let NM=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],S={n:9,s:1,o:1,a:440,v:.5},A,M,O=[];try{Object.assign(S,JSON.parse(localStorage.dt))}catch(e){}
+let sv=()=>{try{localStorage.dt=JSON.stringify(S)}catch(e){}}
+k.append(...NM.map((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{S.n=i;go()};return b}))
+let hz=x=>S.a*2**((x-69)/12)
+let stop=()=>{O.forEach(o=>o.stop(A.currentTime+.5));O=[];if(M){M.gain.setTargetAtTime(0,A.currentTime,.12);M=0}}
+let start=()=>{M=A.createGain();M.gain.value=0;M.gain.setTargetAtTime(S.v*.5,A.currentTime,.3);M.connect(A.destination);let r=36+12*S.o+S.n,L=[[r,1,'triangle']];if(S.s)L.push([r+7,.6,'triangle']);if(S.s>1)L.push([r-12,.7,'sawtooth'],[r+12,.25,'sine'])
+L.forEach(([n,g,w],i)=>[-3,3].forEach(d=>{let o=A.createOscillator(),G=A.createGain(),F=A.createBiquadFilter();F.frequency.value=1800;o.type=w;o.frequency.value=hz(n);o.detune.value=d;G.gain.value=g/3;o.connect(F).connect(G).connect(M);o.start();O.push(o)}))}
+let draw=()=>{h.textContent=NM[S.n];q.textContent=S.a;f.value=S.a;v.value=S.v;[...k.children].map((b,i)=>b.className=i==S.n?'on':'');[s,o].map((e,j)=>[...e.children].map((b,i)=>b.className=i==S[j?'o':'s']?'on':''));g.textContent=M?'Stop':'Play';t.textContent=M?NM[S.n]+' drone, '+hz(36+12*S.o+S.n).toFixed(1)+' Hz':'Pick a note and press Play'}
+let go=()=>{sv();if(M){stop();start()}draw()}
+s.onclick=e=>{let i=[...s.children].indexOf(e.target);if(i>=0){S.s=i;go()}}
+o.onclick=e=>{let i=[...o.children].indexOf(e.target);if(i>=0){S.o=i;go()}}
+v.oninput=()=>{S.v=+v.value;sv();M&&M.gain.setTargetAtTime(S.v*.5,A.currentTime,.05)}
+f.oninput=()=>{S.a=+f.value;q.textContent=S.a;sv()}
+f.onchange=go
+g.onclick=()=>{A=A||new AudioContext;A.resume();if(M)stop();else start();draw()}
+draw()</script>

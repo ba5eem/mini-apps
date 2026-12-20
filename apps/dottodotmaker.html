@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dot to Dot Maker</title><meta name=icon content=✒️><meta name=theme-color content=#f4f1ea><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;background:#f4f1ea;color:#222;font:600 16px system-ui;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}p{position:fixed;top:70px;left:0;right:0;text-align:center;margin:0;font-size:15px;pointer-events:none}#b{position:fixed;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px}button{flex:1;font:inherit;color:#222;border:0;border-radius:14px;background:#0000000f;height:52px}#m{background:#2a6df4;color:#fff}</style><canvas id=c></canvas><p id=t></p><div id=b><button id=m></button><button id=u></button><button id=z></button></div><script>
+let x=c.getContext('2d'),W,H,D,P=[],md=0,k=0,q=0,dn,
+F=[...Array(10)].map((_,i)=>{let a=i*.6283-1.5708,r=i%2?.2:.45;return[.5+Math.cos(a)*r,.48+Math.sin(a)*r*.7]})
+try{P=JSON.parse(localStorage.dtd)}catch(e){}if(!P||!P.length)P=F
+let sv=()=>{try{localStorage.dtd=JSON.stringify(P)}catch(e){}},
+T=130,B=()=>H/D-100-T,
+xy=p=>[16+p[0]*(W/D-32),T+p[1]*B()],
+dr=()=>{x.setTransform(D,0,0,D,0,0);x.fillStyle='#f4f1ea';x.fillRect(0,0,W,H);x.lineWidth=3;x.lineCap=x.lineJoin='round';
+let n=md?k:P.length;if(n>1){x.strokeStyle=dn?'#2a6df4':md?'#2a6df4':'#0003';x.beginPath();for(let i=0;i<n;i++)x.lineTo(...xy(P[i]));if(dn)x.closePath(),x.fillStyle='#2a6df422',x.fill();x.stroke()}
+x.font='600 13px system-ui';P.forEach((p,i)=>{let[a,b]=xy(p);x.fillStyle=md&&i<k?'#2a6df4':md&&i==k?'#e8443a':'#222';x.beginPath();x.arc(a,b,md&&i==k&&k?6:4.5,0,7);x.fill();x.fillStyle='#555';x.fillText(i+1,a+7,b-7)})},
+ui=()=>{m.textContent=md?'Edit':'Play';u.textContent=md?'Restart':'Undo';z.textContent=md?'Hint':q?'Sure?':'New';
+t.textContent=md?dn?'Done! All '+P.length+' dots joined 🎉':k?'Find dot '+(k+1):'Start at dot 1':P.length+' dots · tap to add, then hand it over'},
+rs=()=>{D=devicePixelRatio;W=c.width=innerWidth*D;H=c.height=innerHeight*D;dr()},
+bz=s=>self.mini&&mini('buzz',s).catch(()=>{})
+c.onpointerdown=e=>{let X=e.clientX,Y=e.clientY;if(Y<T-10||Y>H/D-90)return;q=0;
+if(!md){if(P.length<99){P.push([Math.min(1,Math.max(0,(X-16)/(W/D-32))),Math.min(1,Math.max(0,(Y-T)/B()))]);sv()}}
+else if(!dn&&k<P.length){let[a,b]=xy(P[k]);if(Math.hypot(X-a,Y-b)<26){k++;bz('light');if(k==P.length){dn=1;bz('success')}}else bz('error')}
+dr();ui()}
+m.onclick=()=>{if(!md&&P.length<3){t.textContent='Add at least 3 dots first';return}md^=1;k=0;dn=0;q=0;dr();ui()}
+u.onclick=()=>{if(md){k=0;dn=0}else P.pop(),sv();dr();ui()}
+z.onclick=()=>{if(md){if(dn)return;let[a,b]=xy(P[k]);x.strokeStyle='#e8443a';x.lineWidth=2;x.beginPath();x.arc(a,b,22,0,7);x.stroke()}else if(q){P=[];q=0;sv();dr();ui()}else q=1,ui()}
+onresize=rs;rs();ui()</script>
