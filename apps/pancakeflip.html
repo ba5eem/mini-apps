@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pancake Flip</title><meta name=icon content=🍮><meta name=theme-color content=#3b2a20><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100dvh;overflow:hidden;background:#3b2a20;color:#fff4e0;font:700 18px system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}#h{position:fixed;top:56px;left:0;right:0;text-align:center;pointer-events:none}#h b{font-size:30px}#m{position:fixed;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom));text-align:center;font-size:20px;pointer-events:none;padding:0 20px}</style><canvas id=c></canvas><div id=h><b id=sc>0</b><div id=lv></div></div><div id=m></div><script>
+let x=c.getContext('2d'),W,H,D=devicePixelRatio,st=0,sc0=0,lives=3,side=0,cook=0,sp,fl=0,best=0,msg='',stack=[],A,run=0,lt
+try{best=+localStorage.pfBest||0}catch(e){}
+let rs=()=>{W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)};onresize=rs;rs()
+let col=d=>{let k=[[250,232,190],[236,190,110],[205,135,55],[120,70,30],[40,25,15]],i=Math.min(3,d*3|0),f=d*3-i,a=k[i],b=k[i+1];return`rgb(${a.map((v,j)=>v+(b[j]-v)*f|0)})`}
+let beep=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
+let buzz=t=>self.mini&&mini('buzz',t).catch(()=>{})
+let nw=()=>{side=0;cook=0;sp=.18+stack.length*.025}
+let start=()=>{run=1;lives=3;sc0=0;stack=[];nw();msg='Tap when the side turns golden'}
+let flip=()=>{let d=cook,g=Math.abs(d-.5),p,t;if(d<.3){t='Raw!';p=0}else if(d>.72){t='Burnt!';p=0}else{p=g<.05?3:g<.11?2:1;t=['','OK','Good','Perfect!'][p]}
+if(!p){lives--;beep(150,.3);buzz('error')}else{sc0+=p;beep(400+p*150,.15);buzz(p>2?'success':'light')}
+msg=t;fl=1;if(side){if(p)stack.push(1);nw()}else{side=1;cook=0}
+if(lives<1){run=0;if(sc0>best){best=sc0;try{localStorage.pfBest=best}catch(e){}}msg='Game over · '+sc0+' points · '+stack.length+' stacked. Tap to play again'}}
+onpointerdown=()=>{if(!run)start();else if(!fl)flip()}
+let fr=t=>{let dt=Math.min(.05,(t-(lt||t))/1e3);lt=t;if(run&&!fl)cook+=dt*sp;if(run&&cook>1.05&&!fl)flip()
+if(fl)fl=Math.max(0,fl-dt*3)
+x.fillStyle='#3b2a20';x.fillRect(0,0,W,H);let cx=W/2,cy=H*.52,R=Math.min(W*.36,150)
+x.fillStyle='#222';x.fillRect(cx+R*1.05,cy-12,R*.9,24);x.beginPath();x.ellipse(cx,cy,R*1.15,R*.62,0,0,7);x.fill();x.fillStyle='#3a3a3a';x.beginPath();x.ellipse(cx,cy,R,R*.52,0,0,7);x.fill()
+let y=cy-Math.sin(fl*Math.PI)*H*.25,s=Math.cos(fl*Math.PI*2)
+{x.fillStyle=col(run?side?.5:cook:.5);x.beginPath();x.ellipse(cx,y,R*.8,Math.max(2,R*.42*Math.abs(s)),0,0,7);x.fill();x.fillStyle='#0003';if(!fl&&cook>.25)for(let i=0;i<Math.min(14,(cook-.25)*40);i++){let a=i*2.4,r=R*.6*Math.sqrt(i/14);x.beginPath();x.arc(cx+Math.cos(a)*r,y+Math.sin(a)*r*.5,3,0,7);x.fill()}
+if(run){x.fillStyle=col(cook);x.fillRect(30,H-170,W-60,14);x.fillStyle='#fff8';x.fillRect(30+(W-60)*.3,H-176,(W-60)*.42,26);x.fillStyle='#fff';x.fillRect(30+(W-60)*Math.min(1,cook)-2,H-182,4,38)}}
+for(let i=0;i<stack.length&&i<20;i++){x.fillStyle=col(.5);x.beginPath();x.ellipse(W-46,H*.86-i*7,30,8,0,0,7);x.fill()}
+sc.textContent=sc0;lv.textContent=run?'❤️'.repeat(lives)+' · side '+(side+1)+' · best '+best:'Best '+best
+m.textContent=run?msg:msg||'Tap to pour a pancake. Tap again to flip each side when it turns golden.';requestAnimationFrame(fr)}
+requestAnimationFrame(fr)</script>

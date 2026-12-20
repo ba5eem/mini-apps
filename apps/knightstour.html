@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Knight's Tour</title><meta name=icon content=🐴><meta name=theme-color content=#2a1e3f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 14px calc(24px + env(safe-area-inset-bottom));background:#2a1e3f;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:14px 6px;min-height:48px}h1{margin:0 0 6px;font-size:30px}p{margin:0 0 12px;min-height:23px}.m{background:#fff;color:#2a1e3f}.r{display:flex;gap:8px;max-width:380px;margin:0 auto 10px}.r>*{flex:1}#g{display:grid;gap:2px;max-width:380px;margin:0 auto 14px}#g button{aspect-ratio:1;min-height:0;padding:0;border-radius:4px;background:#d9c9a8;color:#2a1e3f;font-size:15px}#g .d{background:#9c7b5b}#g .v{background:#5b4a7a;color:#fff}#g .v.d{background:#4c3d68}#g .k{background:#fff;font-size:26px}#g .o{box-shadow:inset 0 0 0 4px #4fd1a5}#g .h{box-shadow:inset 0 0 0 4px #ffd166}.s{background:#fff4}</style><h1 id=m>Knight's Tour</h1><p id=t></p><div id=g></div><div class=r id=S></div><div class=r><button id=u>Undo</button><button id=h>Hint</button><button id=z class=m>Restart</button></div><script>
+let n=6,P,hint,B={}
+try{B=JSON.parse(localStorage.ktBest)||{}}catch(e){}
+let J=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]
+let nb=(i,f)=>J.map(([a,b])=>[(i/n|0)+a,i%n+b]).filter(([r,c])=>r>=0&&c>=0&&r<n&&c<n).map(([r,c])=>r*n+c).filter(j=>!f.includes(j))
+let draw=()=>{g.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;g.innerHTML='';let l=P[P.length-1],o=P.length?nb(l,P):[],w=P.length==n*n
+let bh=o.length?o.reduce((a,b)=>nb(b,[...P,b]).length<nb(a,[...P,a]).length?b:a):-1
+for(let i=0;i<n*n;i++){let e=document.createElement('button'),v=P.indexOf(i);e.className=((i/n|0)+i%n)%2?'d':'';if(v>=0)e.className+=' v';if(i==l)e.className='k';else if(o.includes(i))e.className+=hint&&i==bh?' h':' o'
+e.textContent=i==l?'♞':v>=0?v+1:'';e.ariaLabel='Square '+(i+1)+(v>=0?' visited '+(v+1):'');e.onclick=()=>{if(!P.length||o.includes(i)){P.push(i);hint=0;save();draw()}};g.append(e)}
+m.textContent=w?'Full tour!':"Knight's Tour"
+t.textContent=!P.length?'Tap a square to place the knight.':w?`All ${n*n} squares visited!`:!o.length?`Stuck after ${P.length} of ${n*n}. Undo or restart.`:`${P.length} of ${n*n} · best ${B[n]||0} · move like a knight to a green square`
+u.disabled=!P.length;h.disabled=!o.length;[...S.children].map(b=>b.className=b.v==n?'s':'')}
+let save=()=>{if(P.length>(B[n]||0)){B[n]=P.length;try{localStorage.ktBest=JSON.stringify(B)}catch(e){}}}
+for(let s of[5,6,7,8]){let b=document.createElement('button');b.v=s;b.textContent=s+'×'+s;b.onclick=()=>{n=s;P=[];draw()};S.append(b)}
+u.onclick=()=>{P.pop();draw()};h.onclick=()=>{hint=1;draw()};z.onclick=()=>{P=[];draw()}
+P=[];draw()</script>

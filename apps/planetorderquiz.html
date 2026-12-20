@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Planet Order Quiz</title><meta name=icon content=🌎><meta name=theme-color content=#2a1f5c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:70px 18px max(30px,env(safe-area-inset-bottom));background:#2a1f5c;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}p{margin:0 0 10px;opacity:.85}h1{margin:0 0 14px;font-size:24px;min-height:3.6em;display:grid;place-content:center}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:58px;padding:8px}button small{display:block;font-size:13px;opacity:.9}.y{background:#2b6}.z{background:#d33}.n{background:#fff;color:#2a1f5c;grid-column:span 2}</style><p id=t></p><h1 id=m></h1><div id=g></div><p id=f style=margin-top:14px></p><script>
+let P='Mercury,Venus,Earth,Mars,Jupiter,Saturn,Uranus,Neptune'.split(',')
+let M=[['nearest to farthest from the Sun','1,2,3,4,5,6,7,8','',' from the Sun','#'],
+['smallest to largest across','4879,12104,12742,6779,139820,116460,50724,49244',' km'],
+['lightest to heaviest (Earth = 1)','0.055,0.815,1,0.107,317.8,95.2,14.5,17.1','× Earth'],
+['shortest to longest day (one spin)','1408,5832,23.9,24.6,9.9,10.7,17.2,16.1',' h'],
+['coldest to hottest on average','167,464,15,-65,-110,-140,-195,-200','°C'],
+['least to most dense','5.43,5.24,5.51,3.93,1.33,0.69,1.27,1.64',' g/cm³']]
+let N=5,sv=v=>{try{if(v!=null)localStorage.po=v;return localStorage.po}catch(e){}},best=+sv()||0,r,s,k,O,mo,last
+let mix=a=>{for(let i=a.length;i;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+let el=(t,c,f)=>{let b=document.createElement('button');b.innerHTML=t;b.className=c||'';b.onclick=f;return b}
+let fmt=(i,v)=>mo[4]?['1st','2nd','3rd','4th','5th','6th','7th','8th'][v-1]:(+v).toLocaleString()+mo[2]
+let round=()=>{if(r==N)return end()
+do mo=M[Math.random()*M.length|0];while(mo==last);last=mo;r++;k=0
+let V=mo[1].split(',').map(Number);O=P.map((_,i)=>i).sort((a,b)=>V[a]-V[b])
+t.textContent='Round '+r+' of '+N+' · Score '+s+' · Best '+best;m.textContent='Tap the planets '+mo[0];f.textContent=''
+g.replaceChildren(...mix(P.map((_,i)=>i)).map(i=>el(P[i],'',e=>tap(e.currentTarget,i,V))))}
+let tap=(b,i,V)=>{if(k<0||b.className)return
+if(i==O[k]){b.className='y';b.innerHTML=++k+'. '+P[i]+'<small>'+fmt(i,V[i])+'</small>';s++;t.textContent='Round '+r+' of '+N+' · Score '+s+' · Best '+best
+if(k==8)return done('All 8 in order!')}
+else{b.className='z';b.innerHTML+='<small>'+fmt(i,V[i])+'</small>';f.textContent='Next was '+P[O[k]]+'. Order: '+O.map(j=>P[j]).join(', ');done('')}}
+let done=x=>{k=-1;if(x)f.textContent=x;g.append(el(r==N?'See score':'Next round','n',round))}
+let end=()=>{best=Math.max(best,s);sv(best);t.textContent='Best '+best+' of '+N*8;m.textContent='You placed '+s+' of '+N*8+' planets';f.textContent='';g.replaceChildren(el('Play again','n',start))}
+let start=()=>{r=s=0;last=0;round()}
+start()</script>

@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Night Driver</title><meta name=icon content=🚘><meta name=theme-color content=#05060c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#05060c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,on=0,l=0,w=0,z,cx,v,st=0,b=0,A,o,g,dn=0
+try{b=+localStorage.ndr||0}catch(e){}
+let C=q=>W/2+(W*.28)*Math.sin(q/420)+(W*.14)*Math.sin(q/190+1)+(W*.06)*Math.sin(q/97+2)
+let T=(m,y,s,f='#fff')=>{x.fillStyle=f;x.font='bold '+s+'px system-ui';x.fillText(m,W/2,y)}
+let N=()=>{z=0;v=240;on=1;cx=C(0);if(!A){A=new AudioContext;o=A.createOscillator();g=A.createGain();o.type='sawtooth';g.gain.value=0;o.connect(g).connect(A.destination);o.start()}A.resume();g.gain.value=.03}
+onpointerdown=e=>{if(!on){if(performance.now()>w)N();return}st=e.clientX<W/2?-1:1;dn=e.pointerId}
+onpointerup=onpointercancel=e=>{if(e.pointerId==dn)st=0}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#05060c';x.fillRect(0,0,W,H)
+if(z==null){z=0;cx=C(0)}let Y=H*.72,rw=Math.max(120,W*.36-z/400)
+if(on){z+=v*e;v=Math.min(560,v+e*6);cx+=st*e*(v*.95+60);o.frequency.value=40+v/5;if(Math.abs(cx-C(z))>rw/2-14){on=0;g.gain.value=0;b=Math.max(b,z/20|0);w=n+900;try{localStorage.ndr=b}catch(e){};let p=A.createOscillator(),q=A.createGain();p.type='square';p.frequency.value=70;q.gain.setValueAtTime(.3,A.currentTime);q.gain.exponentialRampToValueAtTime(.001,A.currentTime+.6);p.connect(q).connect(A.destination);p.start();p.stop(A.currentTime+.6)}}
+{
+x.save();x.beginPath();x.moveTo(W/2-12,Y);x.lineTo(W/2-150,Y-340);x.lineTo(W/2+150,Y-340);x.lineTo(W/2+12,Y);x.closePath();let gr=x.createLinearGradient(0,Y,0,Y-340);gr.addColorStop(0,'#fff8');gr.addColorStop(1,'#fff0');x.clip()
+for(let y=Y+40;y>Y-340;y-=6){let q=C(z+Y-y)-cx+W/2;x.fillStyle='#2a2c33';x.fillRect(q-rw/2,y-6,rw,7);if((z+Y-y)%60<30){x.fillStyle='#dc4';x.fillRect(q-2,y-6,4,7)}x.fillStyle='#eee';x.fillRect(q-rw/2,y-6,4,7);x.fillRect(q+rw/2-4,y-6,4,7)}
+x.fillStyle=gr;x.fillRect(0,0,W,H);x.restore()
+for(let i=0;i<14;i++){let q=z+i*80-z%80,y=Y-(q-z);if(y<130)break;let X=C(q)-cx+W/2;x.fillStyle=`rgba(255,80,40,${.9-i*.06})`;x.fillRect(X-rw/2-10,y,4,4);x.fillRect(X+rw/2+6,y,4,4)}
+x.fillStyle='#c22';x.fillRect(W/2-14,Y,28,46);x.fillStyle='#f55';x.fillRect(W/2-12,Y+40,8,4);x.fillRect(W/2+4,Y+40,8,4);x.fillStyle='#ffd';x.fillRect(W/2-12,Y,6,4);x.fillRect(W/2+6,Y,6,4)}
+if(on){T((z/20|0)+' m',80,30);T('◀ hold to steer ▶',H-30,16,'#778')}
+else{x.fillStyle='#000b';x.fillRect(0,H*.42-50,W,175);T('NIGHT DRIVER',H*.42,38);T(z?`Distance ${z/20|0} m   Best ${b} m`:'Steer by your headlights on a dark road.',H*.42+38,z?20:15);T(z?'':'Hold the left or right side to steer.',H*.42+62,15);T(b?`Best ${b} m. Tap to drive`:'Tap to drive',H*.42+104,20,'#fd4')}
+requestAnimationFrame(F)}
+F(0)</script>
