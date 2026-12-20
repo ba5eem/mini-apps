@@ -5,8 +5,8 @@ const fs = require('fs'), path = require('path'), { pathToFileURL } = require('u
 const { chromium } = require('playwright');
 const apps = path.join(__dirname, '..', 'apps'), out = path.join(apps, 'previews');
 const named = process.argv.slice(2).map(n => n.replace(/\.html$/, ''));
-const ids = JSON.parse(fs.readFileSync(path.join(apps, 'catalog.json'), 'utf8')).map(a => path.basename(a.file, '.html'))
-  .filter(id => named.length ? named.includes(id) : !fs.existsSync(path.join(out, `${id}.jpg`)));
+const ids = named.length ? named : JSON.parse(fs.readFileSync(path.join(apps, 'catalog.json'), 'utf8'))
+  .map(a => path.basename(a.file, '.html')).filter(id => !fs.existsSync(path.join(out, `${id}.jpg`)));
 
 (async () => {
   if (!ids.length) return console.log('Every app has a preview. Name apps to take theirs again.');
