@@ -108,3 +108,7 @@ W8: Hot Potato taps while wiggling; Night Driver hum; Snowball/Night Driver diff
 - Top 120 px: Spa Day Menu tabs, car log Odometer row, Name Badge tap area.
 - Needs a fluent reader: Emergency Card phrases (Greek, Turkish, Japanese, Chinese, Korean); Sacred Sites Walk etiquette.
 - Country Shapes Quiz outlines are simplified (Mexico, Iceland rough).
+
+## Wave 13 arcade games
+- Lasso difficulty for new players; Sonar hold-to-steer plus ping; Kite hold/release; Meteor may be too easy.
+- Spiral, Ferris, Fuse, Tightrope, Halo, Weave, Ripple: human difficulty untested. Check sound on the speaker.

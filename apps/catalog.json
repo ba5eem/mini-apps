@@ -1034,5 +1034,16 @@
   { "file": "bikecheck.html", "kind": "utility", "category": "lifestyle", "about": "Tick through air, brakes, chain, wheels, lights and helmet before you ride, and count your checked rides." },
   { "file": "petfeedinglog.html", "kind": "utility", "category": "lifestyle", "about": "Tap your name when you feed the pet so the whole household sees who fed it and when." },
   { "file": "birthdaykeeper.html", "kind": "utility", "category": "lifestyle", "about": "Keep friends' and family birthdays in one list sorted by the next one coming up, with ages they turn." },
-  { "file": "selfcarebingo.html", "kind": "game", "category": "lifestyle", "about": "A five-by-five card of small kind things to do for yourself, like a walk or an early night. Tap each one you do." }
+  { "file": "selfcarebingo.html", "kind": "game", "category": "lifestyle", "about": "A five-by-five card of small kind things to do for yourself, like a walk or an early night. Tap each one you do." },
+  { "file": "lasso.html", "kind": "game", "category": "games", "about": "Tap to throw your spinning loop and catch drifting stars before they leave the screen." },
+  { "file": "sonar.html", "kind": "game", "category": "games", "about": "Steer a sub through dark water and ping to glimpse the mines for a moment." },
+  { "file": "ferris.html", "kind": "game", "category": "games", "about": "Ride a turning wheel and tap to jump across when your car lines up with the next one." },
+  { "file": "tightrope.html", "kind": "game", "category": "games", "about": "Tap left or right to keep a swaying walker on the rope as the wind gusts harder." },
+  { "file": "fuse.html", "kind": "game", "category": "games", "about": "Tap a side to steer a running spark at each fork and keep clear of dead ends." },
+  { "file": "spiral.html", "kind": "game", "category": "games", "about": "Hop a lap in or out to dodge the blocks as your dot rides an endless spiral." },
+  { "file": "halo.html", "kind": "game", "category": "games", "about": "Tap to stop each growing ring just inside the last one, stacking halos inward and chaining perfect fits for bonus points. Remembers your best score.", "uses": "Speaker, vibration" },
+  { "file": "kite.html", "kind": "game", "category": "games", "about": "Hold to lift your kite and let go to let it sink, riding gusts and slipping past birds as the wind picks up. Remembers your best score.", "uses": "Speaker, vibration" },
+  { "file": "meteor.html", "kind": "game", "category": "games", "about": "Tap to reverse your planet around the sun as meteors streak in, collecting moons that each stop one hit. Remembers your best score.", "uses": "Speaker, vibration" },
+  { "file": "weave.html", "kind": "game", "category": "games", "about": "Tap to turn a needle as it zigzags up the cloth, threading through each open stitch as the gaps narrow. Remembers your best score.", "uses": "Speaker, vibration" },
+  { "file": "ripple.html", "kind": "game", "category": "games", "about": "Tap the pond to send out ripples that push a floating leaf onto ever smaller lily pads before time runs out. Remembers your best score.", "uses": "Speaker, vibration" }
 ]

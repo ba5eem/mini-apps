@@ -561,6 +561,19 @@ Every picture opens the library, where you can scan the app's code.
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#noodleslurpgame"><img src="apps/previews/noodleslurpgame.jpg" width="110" alt="Noodle Slurp"></a><br><b>Noodle Slurp</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#countryshapesquiz"><img src="apps/previews/countryshapesquiz.jpg" width="110" alt="Country Shapes Quiz"></a><br><b>Country Shapes Quiz</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#selfcarebingo"><img src="apps/previews/selfcarebingo.jpg" width="110" alt="Self Care Bingo"></a><br><b>Self Care Bingo</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#lasso"><img src="apps/previews/lasso.jpg" width="110" alt="Lasso"></a><br><b>Lasso</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#sonar"><img src="apps/previews/sonar.jpg" width="110" alt="Sonar"></a><br><b>Sonar</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#ferris"><img src="apps/previews/ferris.jpg" width="110" alt="Ferris"></a><br><b>Ferris</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#tightrope"><img src="apps/previews/tightrope.jpg" width="110" alt="Tightrope"></a><br><b>Tightrope</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fuse"><img src="apps/previews/fuse.jpg" width="110" alt="Fuse"></a><br><b>Fuse</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#spiral"><img src="apps/previews/spiral.jpg" width="110" alt="Spiral"></a><br><b>Spiral</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#halo"><img src="apps/previews/halo.jpg" width="110" alt="Halo"></a><br><b>Halo</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#kite"><img src="apps/previews/kite.jpg" width="110" alt="Kite"></a><br><b>Kite</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#meteor"><img src="apps/previews/meteor.jpg" width="110" alt="Meteor"></a><br><b>Meteor</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#weave"><img src="apps/previews/weave.jpg" width="110" alt="Weave"></a><br><b>Weave</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#ripple"><img src="apps/previews/ripple.jpg" width="110" alt="Ripple"></a><br><b>Ripple</b></td>
 </tr></table>
 
 **Utilities**
