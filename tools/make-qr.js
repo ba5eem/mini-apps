@@ -1,6 +1,6 @@
 // Usage: npm run qr -- <page.html> <out.png>   the app's code alone
 //        npm run qr -- <page.html> <out.svg>   ready to print, with a small code beside it for getting the reader app
-const fs = require('fs'), QR = require('qrcode'), { pack, LIMIT } = require('./pack'), { readerName, getLink } = require('../package.json');
+const fs = require('fs'), QR = require('qrcode'), { pack, size, LIMIT } = require('./pack'), { readerName, getLink } = require('../package.json');
 const [page, out] = process.argv.slice(2);
 if (!page || !out) { console.error('Usage: npm run qr -- <page.html> <out.png or out.svg>'); process.exit(1); }
 const text = pack(fs.readFileSync(page, 'utf8'));
@@ -20,4 +20,4 @@ ${words('Get ' + readerName.replace(/&/g, '&amp;').replace(/</g, '&lt;'), 63, 4.
 }
 
 (/\.svg$/i.test(out) ? sheet().then(s => fs.writeFileSync(out, s)) : QR.toFile(out, text, { errorCorrectionLevel: 'L', margin: 4, scale: 10 }))
-  .then(() => console.log(`${out}: ${text.length} of ${LIMIT} characters used`));
+  .then(() => console.log(`${out}: ${size(text)} of ${LIMIT} bytes used`));

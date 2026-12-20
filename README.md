@@ -2,7 +2,7 @@
 
 # Bitzy
 
-**Tiny digital things.** Nano apps are whole games and utilities, 1 to 3 KB each, packed inside a single QR code.
+**Tiny digital things.** Nano apps are whole games and utilities, under 2 KB each, packed inside a single QR code.
 
 Scan one with Bitzy, and it's on your iPhone. No download, no server and no internet.
 
@@ -435,10 +435,10 @@ Every picture opens the library, where you can scan the app's code.
 
 ## How it works
 
-A QR code can hold 2,953 characters. That's enough for a complete web page, if you squeeze it:
+A QR code can hold about 2.9 KB. That's enough for a complete web page, if you squeeze it:
 
 1. Each nano app is one HTML file, with its styles and code inside it.
-2. The file is compressed and written out as text, starting with `miniapp:`.
+2. The file is compressed with Brotli and written out as text, starting with `miniapp:`. The text uses only the characters a QR code stores most tightly, which keeps the code small.
 3. That text *is* the QR code. It isn't a link to something online.
 4. Bitzy, an iPhone app, unpacks the code, runs it and keeps it for next time.
 
@@ -451,7 +451,7 @@ Bitzy also blocks nano apps from reaching the internet, and gives each one its o
 
 Start from any file in [`apps/`](apps) and keep to these rules:
 
-- **Stay small.** The packed app has to fit in 2,953 characters. The ones here use between 871 and 2,912.
+- **Stay small.** The packed app has to fit in 2,854 bytes. The ones here use between 511 and 1,929. The smaller it is, the smaller its code can be printed.
 - **Bring everything.** No images, libraries, fonts or links, because nothing can be downloaded.
 - **Give it a face.** Add a `<title>`, plus an icon and a color, with no quotes around the values:
   ```html

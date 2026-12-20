@@ -1,11 +1,11 @@
 # Bitzy (repository: mini-apps)
 
-Tiny apps, 1 to 3 KB each, packed whole into a QR code, plus the website that shows them. The iPhone reader that opens them is being renamed from Mini Reader to **Bitzy**. Its source is in `reader/`.
+Tiny apps, under 2 KB each once packed, put whole into a QR code, plus the website that shows them. The iPhone reader that opens them is being renamed from Mini Reader to **Bitzy**. Its source is in `reader/`.
 
 ## Layout
 
 - `apps/` one HTML file per tiny app, `catalog.json` (the library list), `previews/` (phone screenshots)
-- `tools/pack.js` packs an app into `miniapp:` text, 2,953 characters at most
+- `tools/pack.js` packs an app into `miniapp:` text (Brotli, written in 41 characters a QR code stores tightly), 2,854 bytes at most. `MiniApp.swift` in the reader undoes it, so change both together.
 - `tools/make-qr.js` makes a code as PNG, or a printable SVG sheet
 - `tools/build-site.js` builds `site/` from `tools/site/*.html` and the catalog
 - `site/` built output, committed, deployed to GitHub Pages
