@@ -59,8 +59,8 @@ Every picture opens the library, where you can scan the app's code.
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#paddle"><img src="apps/previews/paddle.jpg" width="110" alt="Paddle"></a><br><b>Paddle</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dino"><img src="apps/previews/dino.jpg" width="110" alt="Dino Jump"></a><br><b>Dino Jump</b></td>
 </tr><tr>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#invaders"><img src="apps/previews/invaders.jpg" width="110" alt="Invaders"></a><br><b>Invaders</b></td>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#merge"><img src="apps/previews/merge.jpg" width="110" alt="2048"></a><br><b>2048</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#invaders"><img src="apps/previews/invaders.jpg" width="110" alt="Sky Defense"></a><br><b>Sky Defense</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#merge"><img src="apps/previews/merge.jpg" width="110" alt="Doubles"></a><br><b>Doubles</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#letters"><img src="apps/previews/letters.jpg" width="110" alt="Five Letters"></a><br><b>Five Letters</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#stroop"><img src="apps/previews/stroop.jpg" width="110" alt="Stroop Test"></a><br><b>Stroop Test</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#capitals"><img src="apps/previews/capitals.jpg" width="110" alt="Capitals Quiz"></a><br><b>Capitals Quiz</b></td>

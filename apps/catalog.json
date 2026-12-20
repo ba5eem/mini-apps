@@ -77,7 +77,7 @@
   { "file": "stamps.html", "kind": "sample", "category": "business", "about": "For a café: tap your iPhone on a sticker by the till to collect a stamp. Ten make a free coffee.", "uses": "NFC" },
   { "file": "dino.html", "kind": "game", "category": "games", "about": "Tap to jump the cacti and low birds as the dinosaur speeds up. Remembers your best score." },
   { "file": "invaders.html", "kind": "game", "category": "games", "about": "Drag your turret to blast waves of descending aliens before they shoot you down." },
-  { "file": "merge.html", "kind": "game", "category": "puzzles", "about": "Swipe to slide the tiles and merge equal numbers up to 2048, with undo." },
+  { "file": "merge.html", "kind": "game", "category": "puzzles", "about": "Swipe to slide the tiles and merge equal numbers into bigger and bigger tiles, with undo." },
   { "file": "letters.html", "kind": "game", "category": "puzzles", "about": "Guess the day's five-letter word in six tries and keep your streak going." },
   { "file": "pixel.html", "kind": "utility", "category": "creativity", "about": "Paint 16×16 pixel art with twelve colors, fill and undo. Keeps your drawing." },
   { "file": "spiro.html", "kind": "utility", "category": "creativity", "about": "Watch a spirograph draw itself, and change the gears, pen and color as it goes." },

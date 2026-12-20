@@ -1,4 +1,4 @@
-<!DOCTYPE html><meta charset=utf-8><title>Invaders</title><meta name=icon content=👾><meta name=theme-color content=#0b0b1e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b0b1e;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+<!DOCTYPE html><meta charset=utf-8><title>Sky Defense</title><meta name=icon content=👾><meta name=theme-color content=#0b0b1e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b0b1e;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
 let x=c.getContext('2d'),k=devicePixelRatio,W,H,p=.5,on=0,b=0,l=0,w=0,E,S,Q,L,V,dx,ox,oy,ft,sh,A
 try{b=+localStorage.b||0}catch(e){}
 let Z=(f,d)=>{if(!A)return;let o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.value=f;g.gain.value=.04;g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}
@@ -21,6 +21,6 @@ if(E.some(([i,r])=>oy+r*g*.8+g*.6>Y0-20)){L=0;on=0;b=Math.max(b,V);w=n+700;try{l
 if(!E.length){V++;M()}}
 E&&E.forEach(([i,r])=>{let a=(W-7*g)/2+ox+i*g,B=oy+r*g*.8,u=g*.12,f=['#f4a','#fc3','#4df','#7f6'][r],o=(n/400|0)%2;R(a+u*2,B,g-u*4,g*.4,f);R(a+u,B+g*.15,g-u*2,g*.2,f);R(a+u*(o?1:2),B+g*.4,u*1.5,g*.18,f);R(a+g-u*(o?2.5:3.5),B+g*.4,u*1.5,g*.18,f);R(a+u*3,B+g*.12,u,u,'#0b0b1e');R(a+g-u*4,B+g*.12,u,u,'#0b0b1e')})
 if(on){(sh<0||(n/100|0)%2)&&(R(X0-20,Y0,40,12,'#6f8'),R(X0-4,Y0-10,8,10,'#6f8'));S.forEach(s=>R(s[0]-1.5,s[1],3,10,'#fff'));Q.forEach(q=>R(q[0]-2,q[1],4,10,'#f66'));T(`Wave ${V}   ${'♥'.repeat(L)}`,90,20);T('Drag to move',H-40,13,'#668')}
-else{T('INVADERS',H/2-20,44);T(E?`Reached wave ${V}   Best ${b}`:'Drag the turret. It fires by itself.',H/2+20,E?20:15);T(b?`Best wave ${b}. Tap to play`:'Tap to play',H/2+56,18)}
+else{T('SKY DEFENSE',H/2-20,44);T(E?`Reached wave ${V}   Best ${b}`:'Drag the turret. It fires by itself.',H/2+20,E?20:15);T(b?`Best wave ${b}. Tap to play`:'Tap to play',H/2+56,18)}
 requestAnimationFrame(F)}
 F(0)</script>
