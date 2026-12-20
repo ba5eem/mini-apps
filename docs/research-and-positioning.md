@@ -118,6 +118,6 @@ Everything else follows from it: offline, instant, private, nothing to host.
 ### Naming
 
 - The app and brand: **Bitzy**.
-- What's in a code: **a tiny app**. It matches the tagline and needs no explaining.
-- The user's saved collection: **Discoveries**.
+- What's in a code: **a nano app**, the name the README already uses.
+- What the user has scanned: their **collection**.
 - The `miniapp:` prefix inside codes stays as it is. Changing it would break every code already printed.
