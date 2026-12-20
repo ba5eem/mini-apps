@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Symmetry Doodle</title><meta name=icon content=🦋><meta name=theme-color content=#0d1020><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;background:#0d1020;color:#fff;font:600 16px system-ui;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}p{position:fixed;top:72px;left:0;right:0;text-align:center;margin:0;opacity:.6;font-size:14px;pointer-events:none}#b{position:fixed;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px}button{flex:1;font:inherit;color:#fff;border:0;border-radius:14px;background:#ffffff1f;height:52px}#k{flex:0 0 52px;border:3px solid #fff}</style><canvas id=c></canvas><p>Draw anywhere · every line is mirrored</p><div id=b><button id=m></button><button id=k aria-label=Color></button><button id=w></button><button id=u>Undo</button><button id=z>Clear</button></div><script>
+let x=c.getContext('2d'),W,H,D,S=[],n=8,ci=0,wi=1,q=0,cur,
+C=['#ff5d8f','#ffd166','#06d6a0','#4cc9f0','#b388ff','#fff','#ff8c42'],L=[3,7,14]
+try{let o=JSON.parse(localStorage.sym);S=o.s;n=o.n}catch(e){}
+if(!S.length)for(let j=0;j<3;j++){let p=[];for(let i=0;i<40;i++){let a=i/40*3+j*2,r=.05+i*.006;p.push([Math.cos(a)*r*(j+1),Math.sin(a)*r*(j+1)])}S.push({n:8,c:C[j*2],w:7,p})}
+let sv=()=>{try{localStorage.sym=JSON.stringify({s:S,n})}catch(e){}},
+rs=()=>{D=devicePixelRatio;W=c.width=innerWidth*D;H=c.height=innerHeight*D;dr()},
+ln=s=>{let M=Math.min(W,H)/2,h=s.n/2;x.strokeStyle=s.c;x.lineWidth=s.w*D;for(let k=0;k<h;k++)for(let f of[1,-1]){x.save();x.translate(W/2,H/2);x.rotate(k*6.2832/h);x.scale(f,1);x.beginPath();s.p.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0]*M,q[1]*M));if(s.p.length==1)x.lineTo(s.p[0][0]*M+.1,s.p[0][1]*M);x.stroke();x.restore()}},
+dr=()=>{x.fillStyle='#0d1020';x.fillRect(0,0,W,H);x.lineCap=x.lineJoin='round';x.strokeStyle='#ffffff14';x.lineWidth=D;let h=n/2;for(let k=0;k<h;k++){let a=1.5708+k*3.1416/h,X=Math.cos(a)*H,Y=Math.sin(a)*H;x.beginPath();x.moveTo(W/2-X,H/2-Y);x.lineTo(W/2+X,H/2+Y);x.stroke()}S.forEach(ln)},
+ui=()=>{m.textContent=n+' way';k.style.background=C[ci];w.textContent=['Thin','Mid','Bold'][wi];z.textContent=q?'Sure?':'Clear'},
+pt=e=>{let M=Math.min(W,H)/2;return[(e.clientX*D-W/2)/M,(e.clientY*D-H/2)/M]}
+c.onpointerdown=e=>{cur={n,c:C[ci],w:L[wi],p:[pt(e)]};S.push(cur);q=0;ui();dr()}
+c.onpointermove=e=>{if(cur){cur.p.push(pt(e));dr()}}
+c.onpointerup=c.onpointercancel=()=>{if(cur){cur=0;sv()}}
+m.onclick=()=>{n=n==2?4:n==4?8:2;S.forEach(s=>s.n=n);dr();ui();sv()}
+k.onclick=()=>{ci=(ci+1)%C.length;ui()}
+w.onclick=()=>{wi=(wi+1)%3;ui()}
+u.onclick=()=>{S.pop();dr();sv()}
+z.onclick=()=>{if(q){S=[];q=0;dr();sv()}else q=1;ui()}
+onresize=rs;rs();ui()</script>

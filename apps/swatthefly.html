@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Swat the Fly</title><meta name=icon content=🪰><meta name=theme-color content=#e8d9b5><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#e8d9b5;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,M=Math,R=M.random,F=[],D=[],s=0,b=0,L=0,on=0,E=0,t=0,l=0,w=0,A,cx,cy,pr
+try{b=+localStorage.sf||0}catch(e){}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let tone=(f,d,y='square')=>{if(!A)return;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=y;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f/4,n+d);g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}
+let over=()=>{on=0;E=1;b=M.max(b,s);w=performance.now()+800;try{localStorage.sf=b}catch(e){}bz('error')}
+let sp=()=>{let a=R()*7,r=M.max(W,H);F.push({x:cx+M.cos(a)*r*.5,y:cy+M.sin(a)*r*.5,a:a+M.PI,v:70+s*1.5,o:0,h:0})}
+onpointerdown=e=>{if(!A)try{A=new AudioContext}catch(e){}A&&A.resume();if(!on){if(performance.now()>w){on=1;s=0;L=5;F=[];t=0}return}
+let X=e.clientX,Y=e.clientY,f=F.find(f=>M.hypot(f.x-X,f.y-Y)<44);D.push({x:X,y:Y,t:.25,k:!!f});if(f){F=F.filter(z=>z!=f);s+=f.h?2:1;tone(300,.12,'triangle');bz('medium')}else tone(90,.08)}
+let fly=f=>{x.save();x.translate(f.x,f.y);x.rotate(f.a);x.fillStyle='#cdf9';let q=M.sin(l/20)*.4;x.beginPath();x.ellipse(-2,-9,10,5,-.5+q,0,7);x.ellipse(-2,9,10,5,.5-q,0,7);x.fill();x.fillStyle='#222';x.beginPath();x.ellipse(0,0,11,7,0,0,7);x.fill();x.fillStyle='#b22';x.beginPath();x.arc(10,-4,3.5,0,7);x.arc(10,4,3.5,0,7);x.fill();x.restore()}
+let G=n=>{let e=M.min(.04,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;cx=W/2;cy=H*.58;pr=M.min(W,H)*.2
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#e8d9b5';x.fillRect(0,0,W,H);x.strokeStyle='#d6c49a';x.lineWidth=2;for(let i=0;i<W;i+=40){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}
+x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,pr,0,7);x.fill();x.strokeStyle='#ccc';x.beginPath();x.arc(cx,cy,pr*.75,0,7);x.stroke();x.fillStyle='#f4a';x.beginPath();x.arc(cx-12,cy,pr*.3,0,7);x.fill();x.fillStyle='#fc5';x.beginPath();x.arc(cx+18,cy+10,pr*.22,0,7);x.fill()
+x.textAlign='center';x.textBaseline='middle'
+if(on){t-=e;if(t<0){t=M.max(.35,1.4-s*.012);sp()}
+F.forEach(f=>{let d=M.hypot(cx-f.x,cy-f.y);if(f.h){f.h+=e;if(f.h>1.2){f.k=1;L--;bz('heavy');tone(70,.3);L<1&&over()}return}let g=M.atan2(cy-f.y,cx-f.x);f.o+=e*(3+R()*3);f.a=g+M.sin(f.o)*1.1;f.x+=M.cos(f.a)*f.v*e;f.y+=M.sin(f.a)*f.v*e;if(d<pr*.6)f.h=.01});F=F.filter(f=>!f.k)}
+F.forEach(fly)
+D=D.filter(d=>{d.t-=e;x.strokeStyle=d.k?'#a22':'#7778';x.lineWidth=4;x.beginPath();x.arc(d.x,d.y,44*(1.2-d.t),0,7);x.stroke();return d.t>0})
+x.fillStyle='#432'
+if(on){x.font='bold 30px system-ui';x.fillText(s,W/2,48);x.font='18px system-ui';x.fillText('🍰'.repeat(M.max(0,L)),W/2,92)}else{x.fillStyle='#fffd';x.fillRect(0,130,W,200);x.fillStyle='#432';x.font='bold 40px system-ui';x.fillText('SWAT THE FLY',W/2,175,W-20);x.font='18px system-ui'
+x.fillText(E?`Swatted ${s}   Best ${b}`:'Tap flies before they eat the cake.',W/2,220);x.fillText(E?'':'A fly on the plate gets 2 points.',W/2,248);x.font='bold 22px system-ui';x.fillText('Tap to play',W/2,295)}
+requestAnimationFrame(G)}
+G(0)</script>

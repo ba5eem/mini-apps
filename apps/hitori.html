@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Hitori</title><meta name=icon content=⬛><meta name=theme-color content=#2b2233><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 16px max(24px,env(safe-area-inset-bottom));background:#2b2233;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0 0 6px;font-size:30px}p{margin:0 0 14px;min-height:48px;font-size:16px;color:#dcd2e6}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:15px}.m{background:#f7c948;color:#2b2233}.r{display:flex;gap:10px;max-width:380px;margin:auto}.r>*{flex:1}#g{display:grid;gap:5px;max-width:380px;margin:0 auto 18px}#g button{aspect-ratio:1;padding:0;font-size:24px;background:#f4eefa;color:#2b2233;border-radius:10px}#g .s{background:#140f19;color:#5a4d66}#g .c{box-shadow:inset 0 0 0 4px #49a;border-radius:50%}#g .x{color:#e33}#g .s.x{background:#922;color:#fcc}</style><h1 id=h>Hitori</h1><p id=t></p><div id=g></div><div class=r><button id=z>Clear</button><button id=n class=m>New puzzle</button></div><script>
+let N=6,rnd=n=>Math.random()*n|0,mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a},A=[...Array(N*N).keys()]
+let v,s,w,W=0
+try{W=+localStorage.hitW||0}catch(e){}
+let nb=i=>[i-N,i+N,i%N?i-1:-1,i%N<N-1?i+1:-1].filter(j=>j>=0&&j<N*N)
+let conn=s=>{let o=A.filter(i=>s[i]!=1);if(!o.length)return 1;let q=[o[0]],m={[o[0]]:1};while(q.length)for(let j of nb(q.pop()))if(s[j]!=1&&!m[j])m[j]=1,q.push(j);return Object.keys(m).length==o.length}
+let deal=()=>{let p=mix([...Array(N).keys()].map(x=>x+1)),r=mix([...Array(N).keys()]),c=mix([...Array(N).keys()]);v=A.map(i=>p[(r[i/N|0]+c[i%N])%N]);let sh=A.map(_=>0),k=0
+for(let i of mix([...A])){if(k>=N*1.9)break;if(nb(i).some(j=>sh[j]))continue;sh[i]=1;if(conn(sh))k++;else sh[i]=0}
+for(let i of A)if(sh[i]){let o=mix(A.filter(j=>j!=i&&!sh[j]&&(j%N==i%N||(j/N|0)==(i/N|0))));v[i]=v[o[0]]}
+H=sh;s=A.map(_=>0);w=0;draw()}
+let bad=()=>{let x=A.map(_=>0);for(let i of A)for(let j of A)if(i<j&&s[i]!=1&&s[j]!=1&&v[i]==v[j]&&(i%N==j%N||(i/N|0)==(j/N|0)))x[i]=x[j]=1;for(let i of A)if(s[i]==1&&nb(i).some(j=>s[j]==1))x[i]=1;return x}
+let draw=()=>{let x=bad(),d=A.some(i=>x[i]&&s[i]==1),ok=!x.includes(1)&&conn(s);[...g.children].map((b,i)=>{b.textContent=v[i];b.className=(s[i]==1?'s ':s[i]==2?'c ':'')+(x[i]&&s[i]?'x':'');b.ariaLabel=v[i]+(s[i]==1?' shaded':s[i]==2?' kept':'')})
+if(ok&&!w){w=1;W++;try{localStorage.hitW=W}catch(e){}}
+h.textContent=w?'Solved!':'Hitori';t.textContent=w?'Every row and column is unique. Puzzles solved: '+W:d?'Shaded squares can’t touch side by side.':!conn(s)?'White squares must stay joined in one piece.':'Shade numbers so none repeats in a row or column. Tap twice to circle a keeper.'}
+g.style.gridTemplateColumns=`repeat(${N},1fr)`
+for(let i of A){let b=document.createElement('button');b.onclick=()=>{if(w)return;s[i]=(s[i]+1)%3;draw()};g.append(b)}
+z.onclick=()=>{H=sh;s=A.map(_=>0);w=0;draw()}
+n.onclick=deal
+deal()</script>

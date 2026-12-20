@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Crate Pusher</title><meta name=icon content=🚚><meta name=theme-color content=#2d3a2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#2d3a2e;color:#eee;font:600 18px system-ui;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;padding:52px 12px max(16px,env(safe-area-inset-bottom))}h1{margin:0;font-size:24px}p{margin:6px 0 10px;height:24px;color:#bdb}canvas{display:block;margin:10px auto 12px}button{font:inherit;color:#fff;border:0;border-radius:14px;background:#4a5d4b;height:56px}button:active{background:#6a8}#nx,#pv{grid-column:span 3}.d{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:380px;margin:auto}#nx{background:#e8a33a;color:#222}</style><h1 id=h></h1><p id=m></p><canvas id=c></canvas><div class=d><button id=u>Undo</button><button onclick=go(-7)>↑</button><button id=r>Reset</button><button onclick=go(-1)>←</button><button onclick=go(7)>↓</button><button onclick=go(1)>→</button><button id=nx hidden></button><button id=pv>Switch level</button></div><script>
+let V='########     ##. #  ##    @##     ## $   ## #  #################.  @.## #   ##     ##  $ ### $ ####     ################ #@ ###.    ###   .##     ## $ $ ##   ###################  # ##  $  ##  # ###   $ ##.# @ ##  .  ################ ##. ###   .##@   ### $   ## $#  ###    ################.    ##  .  ### $ ###  # ### $$  ### @ .##################  .## $$ .##   #.## $   ####@  ##   # ################# . .###  $ ### #$.##   @$##     ##   ##########',x=c.getContext('2d'),k=devicePixelRatio,n=0,T=0,g,p,B,U,mv,S,M=Math,sx,sy
+try{T=+localStorage.cpt||0;n=M.min(T,7)}catch(e){}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let won=()=>B.every(b=>g[b]=='.')
+let ld=i=>{n=i;let s=V.substr(n*56,56);g=[];B=[];U=[];mv=0;[...s].forEach((ch,j)=>{if(ch=='@'||ch=='+')p=j;if(ch=='$'||ch=='*')B.push(j);g[j]=ch=='#'?'#':'.+*'.includes(ch)?'.':' '});dr()}
+let go=d=>{if(won())return;let t=p+d,i=B.indexOf(t);if(g[t]=='#')return;if(i>=0){let t2=t+d;if(g[t2]=='#'||B.includes(t2))return bz('light');U.push([p,B.slice()]);B[i]=t2}else U.push([p,B.slice()]);p=t;mv++;if(won()){bz('success');if(n>=T){T=n+1;try{localStorage.cpt=T}catch(e){}}}dr()}
+u.onclick=()=>{let z=U.pop();if(z&&!won()){[p,B]=z;mv++;dr()}}
+r.onclick=()=>ld(n)
+nx.onclick=()=>ld(n<7?n+1:0)
+pv.onclick=()=>ld((n+1)%(M.min(T,7)+1))
+let dr=()=>{S=M.min((innerWidth-24)/7,(innerHeight-330)/8)|0;c.width=S*7*k;c.height=S*8*k;c.style.width=S*7+'px';x.setTransform(k,0,0,k,0,0)
+for(let j=0;j<56;j++){let X=j%7*S,Y=(j/7|0)*S;x.fillStyle=g[j]=='#'?'#6b5644':'#c9c0a8';x.fillRect(X,Y,S,S);if(g[j]=='#'){x.fillStyle='#5a4738';x.fillRect(X+1,Y+S/2,S-2,2)}if(g[j]=='.'){x.strokeStyle='#d33';x.lineWidth=3;x.beginPath();x.arc(X+S/2,Y+S/2,S*.2,0,7);x.stroke()}}
+B.forEach(b=>{let X=b%7*S,Y=(b/7|0)*S,o=g[b]=='.';x.fillStyle=o?'#7b4':'#c8812f';x.fillRect(X+4,Y+4,S-8,S-8);x.strokeStyle=o?'#4a2':'#8a5418';x.lineWidth=3;x.strokeRect(X+7,Y+7,S-14,S-14);x.beginPath();x.moveTo(X+7,Y+7);x.lineTo(X+S-7,Y+S-7);x.stroke()})
+let X=p%7*S+S/2,Y=(p/7|0)*S+S/2;x.fillStyle='#2457a6';x.beginPath();x.arc(X,Y,S*.33,0,7);x.fill();x.fillStyle='#fff';x.fillRect(X-S*.15,Y-S*.1,S*.09,S*.09);x.fillRect(X+S*.06,Y-S*.1,S*.09,S*.09)
+h.textContent='Crate Pusher · '+(n+1)+'/8';let w=won();nx.hidden=!w;pv.hidden=w;m.textContent=w?(n<7?'Solved in '+mv+' moves!':'All 8 solved! 🎉'):mv+' moves · crates onto red rings';nx.textContent=n<7?'Next':'Again'}
+c.onpointerdown=e=>{sx=e.clientX;sy=e.clientY}
+c.onpointerup=e=>{let dx=e.clientX-sx,dy=e.clientY-sy;if(M.max(M.abs(dx),M.abs(dy))>24)go(M.abs(dx)>M.abs(dy)?M.sign(dx):7*M.sign(dy))}
+onresize=dr;ld(n)</script>

@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pass and Play Trivia</title><meta name=icon content=🙋><meta name=theme-color content=#1d4ed8><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 18px max(24px,env(safe-area-inset-bottom));background:#1d4ed8;color:#fff;font:600 18px/1.3 system-ui;text-align:center;touch-action:manipulation}button,input{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:54px;padding:10px;width:100%;margin:5px 0}input{background:#0003;text-align:center}.m{background:#fff;color:#1d4ed8}h1{font-size:28px;margin:0 0 8px}p{opacity:.9;margin:0 0 12px}.ok{background:#16a34a}.no{background:#dc2626}table{width:100%;margin:10px 0;font-size:20px}td{padding:6px}</style><div id=v></div><script>
+// ===== CONTENT =====
+let Q=`Largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth
+How many legs does a spider have?|8|6|10|12
+Which ocean is the largest?|Pacific|Atlantic|Indian|Arctic
+What gas do plants take in?|Carbon dioxide|Oxygen|Nitrogen|Helium
+Fastest land animal?|Cheetah|Lion|Horse|Pronghorn
+How many continents are there?|7|5|6|8
+Tallest mountain above sea level?|Everest|K2|Kilimanjaro|Denali
+Which planet is called the Red Planet?|Mars|Venus|Mercury|Jupiter
+How many sides does a hexagon have?|6|5|7|8
+Capital of Japan?|Tokyo|Kyoto|Osaka|Seoul
+Largest mammal?|Blue whale|Elephant|Giraffe|Hippo
+Longest river in South America?|Amazon|Nile|Orinoco|Parana
+Hardest natural material?|Diamond|Gold|Quartz|Iron
+Boiling point of water at sea level in Celsius?|100|90|120|212
+Who painted the Mona Lisa?|Leonardo da Vinci|Picasso|Van Gogh|Rembrandt
+Smallest prime number?|2|1|3|0
+What is the capital of Canada?|Ottawa|Toronto|Vancouver|Montreal
+Which organ pumps blood?|Heart|Lungs|Liver|Brain
+What is 9 × 8?|72|64|81|63
+Which planet has the most famous rings?|Saturn|Uranus|Mars|Venus`.split('\n').map(l=>l.split('|'))
+// ===== ENGINE =====
+let P=[],S=[],R=3,i=0,D,st=['Alex, Sam'],h=x=>v.innerHTML=x,e=s=>s.replace(/[<&]/g,'')
+try{st=localStorage.ppt||st}catch(x){}
+let home=()=>h(`<h1>Who's playing?</h1><p>Names separated by commas</p><input id=n value="${e(st+'')}"><p>Questions each</p><div style=display:flex;gap:8px>${[2,3,4].map(n=>`<button class=${n==R?'m':''} onclick=R=${n};home()>${n}</button>`).join('')}</div><button class=m onclick=go()>Start</button>`)
+let go=()=>{let t=n.value;P=t.split(',').map(s=>e(s.trim())).filter(s=>s).slice(0,5);if(!P.length)return;try{localStorage.ppt=t}catch(x){}st=t;S=P.map(_=>0);D=Q.slice().sort(()=>Math.random()-.5);i=0;pass()}
+let pass=()=>{if(i>=P.length*R||i>=D.length)return end();h(`<h1>Pass to ${P[i%P.length]}</h1><p>Question ${(i/P.length|0)+1} of ${R}</p><button class=m onclick=ask()>I'm ${P[i%P.length]}, show me</button>`+board())}
+let ask=()=>{let q=D[i],o=q.slice(1).sort(()=>Math.random()-.5);h(`<p>${P[i%P.length]}</p><h1>${q[0]}</h1>`+o.map(a=>`<button onclick=pick(this)>${a}</button>`).join(''))}
+let pick=b=>{let r=D[i][1],k=b.textContent==r;[...v.querySelectorAll('button')].map(x=>x.className=x.textContent==r?'ok':x==b?'no':'');if(k)S[i%P.length]++;self.mini&&mini('buzz',k?'success':'error').catch(()=>{});i++;v.insertAdjacentHTML('beforeend',`<p>${k?'Correct!':'The answer is '+r}</p><button class=m onclick=pass()>Next</button>`)}
+let board=()=>'<table>'+P.map((p,j)=>`<tr><td style=text-align:left>${p}<td>${S[j]}`).join('')+'</table>'
+let end=()=>{let m=Math.max(...S),w=P.filter((_,j)=>S[j]==m);h(`<h1>${w.join(' & ')} win${w.length>1?'':'s'}!</h1>`+board()+'<button class=m onclick=go()>Play again</button><button onclick=home()>Change players</button>')}
+home()</script>

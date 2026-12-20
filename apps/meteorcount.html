@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Meteor Count</title><meta name=icon content=🎇><meta name=theme-color content=#120606><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:16px 16px max(24px,env(safe-area-inset-bottom));background:#120606;color:#d55;font:17px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:16px 0 0;font-size:20px}#n{font-size:54px;font-weight:800;line-height:1}#r{min-height:22px;font-size:15px}#b{font:800 28px system-ui;color:#f77;border:2px solid #722;border-radius:28px;background:#2a0b0b;width:100%;height:300px;margin:16px 0 10px}#b:active{background:#401010}.r{display:flex;gap:8px}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#2a0b0b;min-height:48px;flex:1}#g{display:flex;align-items:flex-end;gap:3px;height:50px;margin:12px 0 4px}#g i{flex:1;background:#822;min-height:2px;border-radius:2px}p{font-size:14px}</style><h1>Meteor Count</h1><div id=n>0</div><div id=r></div><button id=b>Tap for each meteor</button><div class=r><button id=x>Undo</button><button id=z>New session</button></div><div id=g></div><p id=s></p><p id=w></p><p>Lie back, face the darkest part of the sky and let your eyes adjust for 20 minutes. The red screen protects your night vision.</p><script>
+let S={t:0,m:[]},B=0;try{S=JSON.parse(localStorage.mcs)||S;B=+localStorage.mcb||0}catch(e){}
+let sv=()=>{try{localStorage.mcs=JSON.stringify(S);localStorage.mcb=B}catch(e){}}
+let up=()=>{let c=S.m.length,el=S.t?(Date.now()-S.t)/6e4:0;n.textContent=c;if(c>B)B=c
+r.textContent=S.t?Math.floor(el)+' min'+(el>=10?' · about '+Math.round(c/el*60)+' per hour':''):'Starts at your first tap';s.textContent='Best session: '+B
+let q=[],m=Math.max(1,Math.ceil(el/15));for(let i=0;i<Math.min(m,24);i++)q[i]=0;S.m.map(t=>{let i=(t-S.t)/9e5|0;if(i<24)q[i]=(q[i]||0)+1});let M=Math.max(1,...q)
+g.innerHTML=q.map(v=>`<i style=height:${v/M*100}%></i>`).join('');sv()}
+b.onclick=()=>{let t=Date.now();if(!S.t)S.t=t;S.m.push(t);if(self.mini)try{mini('buzz',20)}catch(e){};up()}
+x.onclick=()=>{S.m.pop();up()}
+z.onclick=()=>{if(!S.m.length||confirm('Start a new session?'))S={t:0,m:[]},up()}
+let P=[[0,3,'Quadrantids'],[3,22,'Lyrids'],[4,6,'Eta Aquariids'],[7,12,'Perseids'],[9,21,'Orionids'],[10,17,'Leonids'],[11,14,'Geminids']],y=new Date,d0=new Date(y.getFullYear(),y.getMonth(),y.getDate()-1)
+let nx=P.map(p=>{let d=new Date(y.getFullYear(),p[0],p[1]);if(d<d0)d.setFullYear(d.getFullYear()+1);return[d,p[2]]}).sort((a,b)=>a[0]-b[0])[0]
+w.textContent='Next big shower: '+nx[1]+', peaking around '+nx[0].toLocaleDateString([],{month:'long',day:'numeric'})+'.'
+setInterval(up,3e4);up()</script>

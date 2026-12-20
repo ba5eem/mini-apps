@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Barcode Checker</title><meta name=icon content=✔️><meta name=theme-color content=#1d3557><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:40px 16px calc(20px + env(safe-area-inset-bottom));background:#1d3557;color:#fff;font:600 17px/1.3 system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:26px}#d{font:700 min(8.4vw,34px) ui-monospace,monospace;letter-spacing:1px;height:44px;margin:12px 0 24px;overflow-wrap:anywhere}#d i{color:#fff5;font-style:normal}#o{background:#0004;border-radius:16px;padding:14px;min-height:150px;margin-bottom:14px}#o b{display:block;font-size:24px;margin-bottom:6px}#o p{margin:4px 0;color:#cde;font-size:16px}.ok{color:#7f7}.no{color:#f88}#k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{height:58px;font:700 24px system-ui;color:#fff;background:#fff2;border:0;border-radius:14px}button:active{background:#fff4}#k .w{background:#e63946}</style><h1>Barcode Checker</h1><div id=d></div><div id=o></div><div id=k></div><script>
+let c='',P=[[0,19,'USA or Canada'],[20,29,'store’s own code'],[30,37,'France'],[40,44,'Germany'],[45,49,'Japan'],[50,50,'UK'],[73,73,'Sweden'],[76,76,'Switzerland'],[80,83,'Italy'],[84,84,'Spain'],[87,87,'Netherlands'],[93,93,'Australia'],[94,94,'NZ']],
+P3=[[690,699,'China'],[750,750,'Mexico'],[789,790,'Brazil'],[880,880,'South Korea'],[890,890,'India'],[977,977,'a magazine (ISSN)'],[978,979,'a book (ISBN)']],
+g=s=>{let t=0;[...s].reverse().map((x,i)=>t+=x*(i%2?1:3));return(10-t%10)%10},
+i10=s=>{let t=0;for(let i=0;i<9;i++)t+=s[i]*(10-i);t=(11-t%11)%11;return t>9?'X':''+t},
+rg=s=>{let a=P3.find(([l,h])=>+s.slice(0,3)>=l&&+s.slice(0,3)<=h)||P.find(([l,h])=>+s.slice(0,2)>=l&&+s.slice(0,2)<=h);return a?'Prefix: '+a[2]+' (where the code was registered, not made)':''},
+T={7:'EAN-8',8:'EAN-8',11:'UPC-A',12:'UPC-A',13:'EAN-13',14:'GTIN-14'},
+sh=()=>{let n=c.length,x=/X/.test(c),h='',o=[];d.innerHTML=c?c:'<i>Type the digits</i>';
+let add=(b,m,...p)=>{h='<b class='+m+'>'+b+'</b>';o.push(...p)};
+if(!n)add('Enter a code','','EAN-8, UPC-A, EAN-13, GTIN-14 or ISBN-10. Leave off the last digit to work it out.');
+else if(x&&n!=10)add('X only ends an ISBN-10','no');
+else if(n==9){let k=i10(c);add('ISBN-10 check digit: '+k,'ok','Full code: '+c+k)}
+else if(n==10){let k=i10(c),y=k==c[9],b='978'+c.slice(0,9);add(y?'Valid ISBN-10':'Not valid',y?'ok':'no',y?'As ISBN-13: '+b+g(b):'Last digit should be '+k+', not '+c[9]+'.')}
+else if(n==7||n==11){let k=g(c);add(T[n]+' check digit: '+k,'ok','Full code: '+c+k);if(n==11)o.push(rg('0'+c))}
+else if(T[n]){let k=g(c.slice(0,-1)),y=k==c[n-1];add(y?'Valid '+T[n]:'Not valid',y?'ok':'no',y?'Check digit '+k+' matches.':'Last digit should be '+k+', not '+c[n-1]+'.');
+if(y&&n>11){let s=n==12?'0'+c:n==14?c.slice(1):c;o.push(rg(s));if(n==13&&/^978/.test(c)){let b=c.slice(3,12);o.push('As ISBN-10: '+b+i10(b))}}}
+else add(n<7?'Keep typing…':'Too long','',n<7?'Codes have 8, 10, 12, 13 or 14 digits.':'The longest product code is 14 digits.');
+let e=document.createElement('div');e.innerHTML=h;o.filter(Boolean).map(t=>{let p=document.createElement('p');p.textContent=t;e.append(p)});
+oo.replaceChildren(...e.childNodes);try{localStorage.bc=c}catch(e){}};
+var oo=document.getElementById('o');
+'1 2 3 4 5 6 7 8 9 X 0 ⌫'.split(' ').map(v=>{let b=document.createElement('button');b.textContent=v;if(v=='⌫')b.className='w',b.setAttribute('aria-label','Delete');b.onclick=()=>{c=v=='⌫'?c.slice(0,-1):c.length<14?c+v:c;sh()};k.append(b)});
+let cl=document.createElement('button');cl.textContent='Clear';cl.style.cssText='width:100%;margin-top:8px;font-size:18px';cl.onclick=()=>{c='';sh()};document.body.append(cl);
+try{c=localStorage.bc||''}catch(e){}
+sh()</script>

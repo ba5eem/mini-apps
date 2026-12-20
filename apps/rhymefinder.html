@@ -1,0 +1,40 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rhyme Finder</title><meta name=icon content=🎏><meta name=theme-color content=#123c3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:84px 16px max(20px,env(safe-area-inset-bottom));background:#123c3a;color:#eaf6f2;font:600 16px system-ui;touch-action:manipulation}h1{margin:0;text-align:center;font-size:22px}p{text-align:center;font-size:13px;opacity:.65;margin:4px 0 12px}input{width:100%;font:600 22px system-ui;color:inherit;background:#0004;border:2px solid #fff3;border-radius:14px;height:56px;padding:0 14px}#o{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}#o button{font:inherit;color:inherit;border:0;border-radius:22px;background:#fff1;min-height:44px;padding:0 14px}#m{margin-top:12px;opacity:.75;min-height:22px}h2{font-size:14px;opacity:.6;margin:20px 0 6px}#f{font-size:20px;line-height:1.5}</style><h1>Rhyme Finder</h1><p>Tap a rhyme to collect it.</p><input id=w placeholder="e.g. night" autocapitalize=off autocomplete=off><div id=m></div><div id=o></div><h2>Collected</h2><div id=f></div><script>
+// ===== CONTENT =====
+let R=`ight,ite,yte:light night bright sight flight tight might fight kite bite white write quite invite polite delight tonight
+ay,ey,eigh:day way say play stay gray away okay today delay holiday they weigh
+ove:love dove glove above shove of
+ue,ew,oo,ough:blue true new few view through grew knew flew shoe too zoo glue clue
+ain,ane:rain pain again train brain chain plain lane cane crane
+art,eart:heart start part art smart apart chart cart depart
+ire,yre:fire desire higher wire tire inspire admire
+ee,ea,e:sea free tree see me be key three agree degree tea plea
+ream,eem,eam:dream stream seem team beam scream gleam theme
+ong:song long strong along wrong belong among
+old,olled:gold cold old bold hold told fold rolled
+ime,yme:time rhyme climb lime chime prime crime
+ound:sound found ground round around bound wound pound
+ow,o,oe:go know slow flow show snow glow though below toe
+ar:star far car are jar scar
+ing:sing ring bring spring king thing wing swing string
+ell:bell tell well spell shell fell smell
+ace:face place space grace race chase embrace base
+ake,eak:make take wake lake break cake shake mistake awake steak
+ead,ed:head bed red said bread thread instead ahead spread
+ore,oor,our:more door floor before shore core  four pour
+un,one:sun run fun done one none begun someone
+ide,yed:side ride wide hide pride inside guide tide cried
+ear,ere,eer:here near clear fear year dear tear cheer sincere
+air,are:air care where there share stare chair prayer
+all,awl:all call fall small wall tall ball crawl
+ill:still will hill fill skill chill until thrill
+eat,eet:heat beat feet street sweet complete repeat
+er,ur,ir:her sir fur stir blur occur prefer
+y,ie,igh,ye:sky fly high why try eye cry goodbye lie sigh`.split('\n').map(l=>{let[a,b]=l.split(':');return[a.split(','),b.split(' ')]}),F=[]
+try{F=JSON.parse(localStorage.rf)||[]}catch(e){}
+let sf=()=>{f.textContent=F.join(' · ')||'Nothing yet';try{localStorage.rf=JSON.stringify(F)}catch(e){}}
+w.oninput=()=>{let q=w.value.toLowerCase().trim().replace(/[^a-z]/g,'');o.innerHTML='';if(!q){m.textContent='';return}
+let H=[],bs=0;R.forEach(([e,ws])=>{let s=ws.includes(q)?99:Math.max(0,...e.map(x=>q.endsWith(x)?x.length:0));if(s>bs){bs=s;H=[ws]}else if(s&&s==bs)H.push(ws)})
+let out=[...new Set(H.flat())].filter(x=>x!=q);m.textContent=out.length?out.length+' rhymes for “'+q+'”':'No rhymes in the word bank. Try a simpler word.'
+out.forEach(x=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{F=[x,...F.filter(y=>y!=x)].slice(0,24);sf()};o.append(b)})}
+f.onclick=()=>{if(F.length&&confirm('Clear collected words?')){F=[];sf()}}
+sf();w.value='night';w.oninput();w.onkeydown=e=>e.key=='Enter'&&w.blur()</script>

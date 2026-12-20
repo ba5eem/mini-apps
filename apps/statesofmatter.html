@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>States of Matter</title><meta name=icon content=💨><meta name=theme-color content=#17324d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#17324d;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:0 16px max(20px,env(safe-area-inset-bottom))}#h{margin:60px 0 0;font-size:30px}#t{margin:2px 0 8px;opacity:.85;min-height:2.7em;font-size:15px}canvas{flex:1;min-height:0;width:100%;border-radius:18px;background:#0c1f33}div{display:flex;gap:10px;margin-top:12px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:60px}#c{background:#38c}#w{background:#d53}input{width:100%;margin-top:12px;accent-color:#d53}</style><p id=h></p><p id=t></p><canvas id=v></canvas><input id=r type=range min=-40 max=140 value=20 aria-label=Temperature><div><button id=c>❄️ Cool</button><button id=w>🔥 Heat</button></div><script>
+let x=v.getContext('2d'),W,H,T=20,P=[],k=0,N=64
+let fit=()=>{W=v.width=v.clientWidth*2;H=v.height=v.clientHeight*2}
+for(let i=0;i<N;i++)P.push({x:0,y:0,a:Math.random()*W,b:Math.random()*H,u:0,w:0})
+let S=[['Solid (ice)','Particles are locked in place and only vibrate. Fixed shape and volume.','#9df'],['Liquid (water)','Particles touch but slide past each other. Takes the shape of its container.','#4af'],['Gas (steam)','Particles fly fast and far apart, filling all the space they have.','#fdd']]
+let st=()=>T<0?0:T<100?1:2
+let set=n=>{T=Math.max(-40,Math.min(140,n));r.value=T;let s=S[st()];h.textContent=T+' °C';t.textContent=s[0]+': '+s[1]+(T==0?' Melting point!':T==100?' Boiling point!':'')}
+r.oninput=()=>set(+r.value);let hold=(b,d)=>{let i;b.onpointerdown=()=>{set(T+d);i=setInterval(()=>set(T+d),90)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearInterval(i)}
+hold(c,-1);hold(w,1)
+let f=()=>{if(v.clientWidth*2!=W||v.clientHeight*2!=H)fit();let q=st(),c=8,g=W/(c+1),R=Math.min(W,H)/26,sp=.5+(T+40)/40
+x.fillStyle='#0c1f33';x.fillRect(0,0,W,H);P.forEach((p,i)=>{if(!p.a&&!p.b){p.a=Math.random()*W;p.b=Math.random()*H}
+if(q==0){let tx=g*(1+i%c),ty=H-g*(1+(i/c|0))*.9;p.a+=(tx-p.a)*.1;p.b+=(ty-p.b)*.1;p.x=p.a+(Math.random()-.5)*sp*3;p.y=p.b+(Math.random()-.5)*sp*3}
+else{let m=q==1?2*sp:6*sp;p.u+=(Math.random()-.5)*m*.6;p.w+=(Math.random()-.5)*m*.6+(q==1?.08:0);let s=Math.hypot(p.u,p.w);if(s>m){p.u*=m/s;p.w*=m/s}
+p.a+=p.u;p.b+=p.w;let top=q==1?H*.55:R;if(p.a<R){p.a=R;p.u=Math.abs(p.u)}if(p.a>W-R){p.a=W-R;p.u=-Math.abs(p.u)}if(p.b<top){p.b=top;p.w=Math.abs(p.w)}if(p.b>H-R){p.b=H-R;p.w=-Math.abs(p.w)}p.x=p.a;p.y=p.b}
+x.fillStyle=S[q][2];x.beginPath();x.arc(p.x,p.y,R,0,7);x.fill()});requestAnimationFrame(f)}
+fit();set(20);f()</script>

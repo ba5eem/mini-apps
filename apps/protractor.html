@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Protractor</title><meta name=icon content=🔰><meta name=theme-color content=#0e3b2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:#0e3b2e;color:#fff;font:600 17px/1.3 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0}#h{position:fixed;top:40px;left:0;right:0;pointer-events:none}#h b{font-size:56px;font-variant-numeric:tabular-nums}#h p{margin:2px 16px}.r{position:fixed;left:16px;right:16px;bottom:0;padding-bottom:max(20px,env(safe-area-inset-bottom));display:flex;gap:8px}button{flex:1;height:56px;font:inherit;border:0;border-radius:14px;background:#fff2;color:#fff}.m{background:#7ee0b5;color:#0e3b2e}[hidden]{display:none!important}</style><canvas id=c></canvas><div id=h><b id=m>–</b><p id=l>from level</p><p id=t>Stand the iPhone on its long edge, or hold it flat against the surface.</p></div><div class=r><button id=z hidden>Set first side</button><button id=k hidden>Hold</button><button id=n class=m>Start</button></div><script>
+let x=c.getContext('2d'),P=devicePixelRatio,g=[9.8,0,0],R=180/Math.PI,z0=null,hold=0,A=0
+let bz=()=>{if(self.mini)mini('buzz','light').catch(()=>{})}
+let draw=()=>{let W=innerWidth,H=innerHeight,[X,Y,Z]=g,G=Math.hypot(X,Y,Z)||1;c.width=W*P;c.height=H*P;x.setTransform(P,0,0,P,0,0)
+let r=90-Math.atan2(X,-Y)*R;if(!hold){A=(((r-(z0??0))%180)+180)%180;if(A>179.95)A=0}
+let flat=Math.abs(Z)>G*.8,cx=W/2,cy=H*.62,rd=Math.min(W*.42,200)
+x.strokeStyle='#fff4';x.lineWidth=1;for(let i=0;i<=180;i+=5){let q=Math.PI+i/R,n=i%30?i%10?6:12:20;x.beginPath();x.moveTo(cx+Math.cos(q)*rd,cy+Math.sin(q)*rd);x.lineTo(cx+Math.cos(q)*(rd-n),cy+Math.sin(q)*(rd-n));x.stroke()}
+x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.moveTo(cx-rd,cy);x.lineTo(cx+rd,cy);x.stroke()
+x.strokeStyle='#7ee0b5';x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(A/R)*rd,cy-Math.sin(A/R)*rd);x.stroke()
+x.fillStyle='#7ee0b522';x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,rd*.5,-A/R,0);x.fill()
+if(n.hidden){m.textContent=A.toFixed(1)+'°';l.textContent=(z0==null?'from level':'from the first side')+' · other side '+(180-A).toFixed(1)+'°';if(flat&&!hold)t.textContent='It’s lying flat. Stand it on its edge.';else t.textContent=hold?'Held. Tap Hold again to go live.':z0==null?'Tap “Set first side”, then lay it along the second.':'Now lay it along the second side.'}}
+addEventListener('devicemotion',e=>{let a=e.accelerationIncludingGravity;if(!a||a.x==null)return;g=[a.x,a.y,a.z].map((v,i)=>g[i]*.8+v*.2);draw()})
+z.onclick=()=>{if(z0==null){z0=90-Math.atan2(g[0],-g[1])*R;z.textContent='Back to level'}else{z0=null;z.textContent='Set first side'}hold=0;k.textContent='Hold';bz();draw()}
+k.onclick=()=>{hold^=1;k.textContent=hold?'Go live':'Hold';bz();draw()}
+n.onclick=async()=>{let D=self.DeviceMotionEvent,ok=1;try{if(D&&D.requestPermission)ok=await D.requestPermission()=='granted'}catch(e){ok=0}
+if(ok&&D){n.hidden=1;z.hidden=k.hidden=0;draw()}else t.textContent='It needs the motion sensors. Close, reopen and tap Allow.'}
+onresize=draw;draw()</script>

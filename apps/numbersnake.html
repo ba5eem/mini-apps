@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Number Snake</title><meta name=icon content=🪱><meta name=theme-color content=#3a1f3d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;background:#3a1f3d;color:#fff;font:16px system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:44px 0 6px;font-size:24px}#m{height:64px;font-size:15px;opacity:.85;text-align:center;padding:0 16px}.b{display:flex;gap:8px;padding:10px 12px calc(16px + env(safe-area-inset-bottom));width:100%;max-width:440px;margin-top:auto}button{flex:1;height:54px;border:0;border-radius:14px;font:600 19px system-ui;background:#66386b;color:#fff}canvas{touch-action:none}</style><h1>Number Snake</h1><div id=m></div><canvas id=c></canvas><div class=b><button id=k>Undo</button><button id=n>New puzzle</button></div><script>
+let N=6,M=36,H,P,t0,done,X=c.getContext('2d'),best=0,wins=0,dn=0,W=Math.min(innerWidth-24,420),d=devicePixelRatio||1,u=W/N;
+c.width=c.height=W*d;c.style.width=c.style.height=W+'px';X.scale(d,d);
+const R=n=>[...Array(n).keys()],sh=a=>{for(let i=a.length;i>1;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},
+nb=i=>[i-N,i+N,i%N?i-1:-1,i%N<N-1?i+1:-1].filter(j=>j>=0&&j<M),
+ad=(a,b)=>nb(a).includes(b),
+fm=t=>(t/60|0)+':'+(''+t%60).padStart(2,0);
+try{[best,wins]=JSON.parse(localStorage.nsn)}catch(e){}
+function gen(){let p=R(M).map(i=>{let r=i/N|0,x=i%N;return r*N+(r&1?N-1-x:x)});
+for(let z=0;z<3000;z++){if(Math.random()<.5)p.reverse();let a=nb(p[0]).filter(j=>j!=p[1]),q=p.indexOf(a[Math.random()*a.length|0]);p=p.slice(0,q).reverse().concat(p.slice(q))}
+H=R(M).map(_=>0);p.forEach((c,i)=>(!i||i==M-1||Math.random()<.3)&&(H[c]=i+1));P=[];done=0;t0=Date.now();draw()}
+function can(i){let L=P.length;if(P.includes(i))return 0;if(L&&!ad(P[L-1],i))return 0;if(H[i])return H[i]==L+1;return!H.includes(L+1)}
+function cell(e){let r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/u),y=Math.floor((e.clientY-r.top)/u);return x<0||y<0||x>=N||y>=N?-1:y*N+x}
+function go(i){if(i<0||done)return;let L=P.length,q=P.indexOf(i);if(i==P[L-2])P.pop();else if(can(i))P.push(i);else return;
+if(P.length==M){done=(Date.now()-t0)/1e3|0||1;wins++;if(!best||done<best)best=done;try{localStorage.nsn=JSON.stringify([best,wins])}catch(e){}}draw()}
+function draw(){X.clearRect(0,0,W,W);X.textAlign='center';X.textBaseline='middle';
+for(let i=0;i<M;i++){let x=i%N*u,y=(i/N|0)*u,q=P.indexOf(i);X.fillStyle=q<0?'#5a3460':`hsl(${300-q*6} 70% ${done?60:55}%)`;X.beginPath();X.roundRect(x+3,y+3,u-6,u-6,10);X.fill()}
+X.strokeStyle='#fff8';X.lineWidth=u*.12;X.lineCap=X.lineJoin='round';X.beginPath();P.forEach((i,k)=>X[k?'lineTo':'moveTo'](i%N*u+u/2,(i/N|0)*u+u/2));X.stroke();
+for(let i=0;i<M;i++){let q=P.indexOf(i),v=H[i]||q+1;if(v){X.font=(H[i]?'800 ':'500 ')+u*(H[i]?.42:.32)+'px system-ui';X.fillStyle=H[i]?'#fff':'#fffc';X.fillText(v,i%N*u+u/2,(i/N|0)*u+u/2+2)}}
+m.textContent=done?'Snake complete in '+fm(done)+'! Best '+fm(best)+' · '+wins+' solved':'Drag from 1 through every square, up, down or sideways, hitting each number in order up to '+M+'.'}
+c.onpointerdown=e=>{let i=cell(e);if(done||i<0)return;dn=1;let q=P.indexOf(i);if(q>=0)P.length=q+1;else if(!P.length&&H[i]==1)P=[i];else go(i);draw()};
+c.onpointermove=e=>dn&&go(cell(e));onpointerup=onpointercancel=()=>dn=0;
+k.onclick=()=>{if(!done){P.pop();draw()}};n.onclick=gen;gen()</script>

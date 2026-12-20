@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><title>Constellation Stories</title><meta name=icon content=🐻><meta name=theme-color content=#1d2450><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#q{height:8px;border-radius:4px;background:#0003}#q i{display:block;height:8px;background:#fff}.r{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.k{flex:1;text-align:left;padding-left:44px;position:relative}.k:before{content:'○';position:absolute;left:14px;font-size:20px}.on{background:#fff5}.on:before{content:'✓'}.k span{display:block;opacity:.85}small{display:block;margin:0 0 6px 9px}</style><h1 id=h></h1><p id=t></p><div id=q><i id=bar></i></div><p id=p></p><div id=g></div><script>
+// ===== CONTENT =====
+// #Section, or Name|Note|km from last stop
+let ID='cs',TITLE='Constellation Stories',BG='#1d2450',DONE='found in the sky',UNIT='',SAY=''
+let INTRO='The old Greek and Roman myths behind ten star patterns. Tick each one when you spot it.'
+let DATA=`
+#Northern sky, all year
+Ursa Major, the Great Bear|Zeus loved the nymph Callisto. Jealous Hera turned her into a bear, and Zeus set her among the stars. The Big Dipper is her back and tail.
+Ursa Minor, the Little Bear|Callisto's son Arcas, placed beside his mother. Polaris, the North Star, is the tip of his tail.
+Cassiopeia, the Queen|A boastful queen who said she was lovelier than the sea nymphs. She circles the pole in her chair, upside down half the night. Look for the W.
+Draco, the Dragon|The dragon Ladon, who guarded the golden apples of the Hesperides until Heracles slew him. It winds between the two bears.
+#Spring and summer
+Leo, the Lion|The Nemean lion. Heracles strangled it as his first labor. Its mane is the backward question mark.
+Lyra, the Lyre|The harp of Orpheus, whose music charmed even Hades. Bright Vega marks it.
+Cygnus, the Swan|Zeus in disguise, or Orpheus remembered as a swan. It flies down the Milky Way as the Northern Cross.
+Scorpius, the Scorpion|The scorpion sent to kill Orion. They sit on opposite sides of the sky. Red Antares is its heart.
+#Autumn and winter
+Perseus, the Hero|The youth who cut off Medusa's head and saved Andromeda from the sea monster. The star Algol is Medusa's winking eye.
+Orion, the Hunter|A giant hunter who boasted he could kill any beast. Look for the three stars of his belt in a line.
+`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),L=[],km=0,sp=SAY&&self.speechSynthesis
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let up=()=>{let n=0;L.map((k,i)=>k.classList.toggle('on',on.has(i+''))&&n++);p.textContent=n+' of '+L.length+' '+DONE;bar.style.width=n/L.length*100+'%';sv([...on]+'')}
+DATA.trim().split('\n').map(l=>{if(l[0]=='#')return g.append(el('h3',l.slice(1)))
+let[a,b,d]=l.split('|'),i=L.length+'',r=el('div','','r'),k=el('button','','k')
+if(d){km+=+d;g.append(el('small','↓ '+d+' '+UNIT))}
+k.append(el('b',a),el('span',b));k.onclick=()=>{on.delete(i)||on.add(i);up()};r.append(k)
+if(sp){let s=el('button','🔊');s.ariaLabel='Say it';s.onclick=()=>{let u=new SpeechSynthesisUtterance(a);u.lang=SAY;speechSynthesis.cancel();speechSynthesis.speak(u)};r.append(s)}
+g.append(r);L.push(k)})
+t.textContent=INTRO+(km?' Total '+km.toFixed(1)+' '+UNIT+'.':'')+(SAY&&!sp?' No speech on this device.':'')
+up()</script>

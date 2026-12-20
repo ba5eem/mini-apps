@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Text Counter</title><meta name=icon content=📃><meta name=theme-color content=#14213d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:56px 16px calc(24px + env(safe-area-inset-bottom));background:#14213d;color:#fff;font:600 17px/1.3 system-ui}h1{margin:0 0 24px;font-size:32px;height:40px}textarea{display:block;width:100%;height:30vh;font:400 17px/1.4 system-ui;color:#fff;background:#0005;border:2px solid #fff3;border-radius:16px;padding:14px;resize:none}#g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#g div{background:#fff1;border-radius:14px;padding:8px 14px;font-size:14px;color:#bcd}#g b{display:block;font-size:24px;color:#fff;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r{display:flex;gap:10px}button{flex:1;height:52px;font:inherit;color:#14213d;background:#fca311;border:0;border-radius:14px}button+button{background:#fff2;color:#fff}</style><h1>Text Counter</h1><textarea id=t placeholder="Type or paste text here"></textarea><div id=g></div><div class=r><button id=p>Paste</button><button id=c>Clear</button></div><script>
+let q=0,tm=n=>{n=Math.round(n);return n<60?n+' s':(n/60|0)+' min '+n%60+' s'},
+u=()=>{let s=t.value,w=s.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[],L=w.map(x=>x.toLowerCase()),lg=w.reduce((a,b)=>[...b].length>[...a].length?b:a,'—'),
+S=s.split(/[.!?…]+(?=\s|$)/).filter(x=>/[\p{L}\p{N}]/u.test(x)).length,P=s.split(/\n\s*\n/).filter(x=>x.trim()).length,
+v=[['Characters',[...s].length],['No spaces',[...s.replace(/\s/g,'')].length],['Words',w.length],['Unique words',new Set(L).size],['Sentences',S],['Paragraphs',P],['Lines',s?s.split('\n').length:0],['Longest word',lg],['Reading',tm(w.length/238*60)],['Speaking',tm(w.length/130*60)]];
+g.innerHTML='';v.map(([k,x])=>{let d=document.createElement('div'),b=document.createElement('b');b.textContent=typeof x=='number'?x.toLocaleString():x;d.append(b,k);g.append(d)});
+try{localStorage.tc=s}catch(e){}q=0;c.textContent='Clear'}
+try{t.value=localStorage.tc||''}catch(e){}
+t.oninput=u
+p.onclick=async()=>{try{let x=await navigator.clipboard.readText();t.value+=x;u()}catch(e){p.textContent='Hold the box to paste';setTimeout(()=>p.textContent='Paste',2e3)}}
+c.onclick=()=>{if(q||!t.value){t.value='';u()}else{q=1;c.textContent='Tap to confirm'}}
+u()</script>

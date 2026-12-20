@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Asteroid Dodge</title><meta name=icon content=☄️><meta name=theme-color content=#070b18><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#070b18;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,M=Math,R=M.random,on=0,s=0,b=0,l=0,w=0,X=200,px=null,ox,O=[],G=[],P=[],T=0,U=0,Z=[...Array(60)].map(_=>[R(),R(),R()])
+try{b=+localStorage.ad||0}catch(e){}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let N=()=>{O=[];G=[];P=[];s=0;T=0;U=0;X=W/2;on=1}
+onpointerdown=e=>{px=e.clientX;ox=X;if(!on&&performance.now()>w)N()}
+onpointermove=e=>{if(px!=null)X=M.max(20,M.min(W-20,ox+(e.clientX-px)*1.4))}
+onpointerup=onpointercancel=()=>px=null
+let rock=()=>{let r=14+R()*26,n=9,p=[];for(let i=0;i<n;i++)p.push(r*(.7+R()*.35));O.push({x:R()*W,y:-40,r,p,v:1+R()*.6,a:0,s:R()-.5})}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#070b18';x.fillRect(0,0,W,H);x.textAlign='center'
+let V=180+s*3,Y=H-110;x.fillStyle='#fff'
+Z.forEach(z=>{z[1]=(z[1]+e*V*(.2+z[2])/H/2)%1;x.globalAlpha=.3+z[2]*.6;x.fillRect(z[0]*W,z[1]*H,2,2)});x.globalAlpha=1
+if(!Z.I){Z.I=1;for(let j=0;j<9;j++)rock();O.forEach(o=>o.y=R()*H)}T-=e;if(on){U+=e;s=U*3|0}{if(T<0){T=M.max(.18,.8-U*.01);rock()}if(R()<e*.4)G.push({x:20+R()*(W-40),y:-20})}
+O=O.filter(o=>{if(on){o.y+=e*V*o.v;o.a+=o.s*e*2;if(M.hypot(o.x-X,o.y-Y)<o.r*.85+12){on=0;b=M.max(b,s);w=n+800;try{localStorage.ad=b}catch(e){}bz('heavy');for(let i=0;i<30;i++)P.push({x:X,y:Y,a:R()*7,v:R()*200,t:1})}}
+x.save();x.translate(o.x,o.y);x.rotate(o.a);x.fillStyle='#8a7766';x.strokeStyle='#b9a58f';x.lineWidth=2;x.beginPath();o.p.forEach((r,i)=>x.lineTo(r*M.cos(i*.698),r*M.sin(i*.698)));x.closePath();x.fill();x.stroke();x.restore();return o.y<H+50})
+G=G.filter(g=>{if(on)g.y+=e*V*.8;x.fillStyle='#5ef';x.beginPath();x.moveTo(g.x,g.y-10);x.lineTo(g.x+8,g.y);x.lineTo(g.x,g.y+10);x.lineTo(g.x-8,g.y);x.fill()
+if(on&&M.hypot(g.x-X,g.y-Y)<24){U+=5;bz('light');return 0}return g.y<H+20})
+if(on){x.fillStyle='#f84';x.beginPath();x.moveTo(X-7,Y+16);x.lineTo(X,Y+22+R()*10);x.lineTo(X+7,Y+16);x.fill();x.fillStyle='#e8eefc';x.beginPath();x.moveTo(X,Y-20);x.lineTo(X+15,Y+16);x.lineTo(X,Y+10);x.lineTo(X-15,Y+16);x.fill()}
+P=P.filter(p=>{p.t-=e;p.x+=M.cos(p.a)*p.v*e;p.y+=M.sin(p.a)*p.v*e;x.fillStyle='#fa4';x.fillRect(p.x,p.y,3,3);return p.t>0})
+x.fillStyle='#fff'
+if(on){x.font='bold 26px system-ui';x.fillText(s,W/2,80)}else{x.fillStyle='#070b18c0';x.fillRect(0,H/2-120,W,180);x.fillStyle='#fff';x.font='bold 40px system-ui';x.fillText('ASTEROID DODGE',W/2,H/2-70,W-20);x.font='17px system-ui'
+x.fillText(U?`Score ${s}   Best ${b}`:'Drag anywhere to steer. Grab blue gems.',W/2,H/2-25);x.font='bold 20px system-ui';x.fillText((b&&!U?`Best ${b}  ·  `:'')+'Tap to fly',W/2,H/2+20)}
+requestAnimationFrame(F)}
+F(0)</script>

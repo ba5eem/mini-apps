@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Star Catch</title><meta name=icon content=🌛><meta name=theme-color content=#0b1030><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b1030;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,M=Math,R=M.random,S=[],P=[],s=0,b=0,L=0,on=0,E=0,t=0,l=0,w=0,bx=W/2,A,K=0
+try{b=+localStorage.sc||0}catch(e){}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let tone=(f,d)=>{if(!A)return;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}
+let over=()=>{on=0;E=1;b=M.max(b,s);w=performance.now()+800;try{localStorage.sc=b}catch(e){}bz('error');tone(150,.5)}
+let mv=e=>{bx=M.max(45,M.min(W-45,e.clientX))}
+onpointerdown=e=>{if(!A)try{A=new AudioContext}catch(e){}A&&A.resume();mv(e);if(!on&&performance.now()>w){on=1;s=0;L=3;S=[];E=1;K=0;t=0}}
+onpointermove=mv
+let star=(X,Y,r,a)=>{x.beginPath();for(let i=0;i<10;i++){let q=i%2?r*.45:r,z=a+i*M.PI/5;x.lineTo(X+M.sin(z)*q,Y-M.cos(z)*q)}x.fill()}
+let G=n=>{let e=M.min(.04,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;let by=H-90
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#0b1030';x.fillRect(0,0,W,H);x.fillStyle='#fff3';for(let i=0;i<60;i++)x.fillRect(i*97%W,i*53%H,2,2)
+x.textAlign='center';x.textBaseline='middle'
+;if(!on&&!E&&!S.length)for(let i=0;i<7;i++)S.push({x:30+R()*(W-60),y:150+R()*(H-300),v:0,a:i,q:i==3?2:i==5?1:0});if(on){t-=e;if(t<0){t=M.max(.28,.9-s*.008);let r=R(),q=r<.18?1:r<.24?2:0;S.push({x:30+R()*(W-60),y:-20,v:120+s*2.5+R()*80,a:0,q})}
+S=S.filter(o=>{o.y+=o.v*e;o.a+=e*3;if(o.y>by-14&&o.y<by+16&&M.abs(o.x-bx)<52){if(o.q==1){L--;K=0;bz('heavy');tone(110,.3);L<1&&over()}else{K++;s+=o.q?5:1+(K>9);tone(o.q?1200:600+K*20,.15);bz('light')}for(let j=0;j<8;j++)P.push({x:o.x,y:by,a:R()*7,v:60+R()*90,t:.4,c:o.q==1?'#a66':'#fe6'});return 0}
+if(o.y>H+20){if(o.q!=1){L--;K=0;bz('medium');L<1&&over()}return 0}return 1})}
+S.forEach(o=>{if(o.q==1){x.fillStyle='#8a7a70';x.beginPath();x.arc(o.x,o.y,15,0,7);x.fill();x.fillStyle='#5a4a40';x.beginPath();x.arc(o.x-4,o.y-3,4,0,7);x.fill()}else{x.fillStyle=o.q?'#7ff':'#fd3';star(o.x,o.y,o.q?20:16,o.a)}})
+P=P.filter(p=>{p.t-=e;p.x+=M.cos(p.a)*p.v*e;p.y+=M.sin(p.a)*p.v*e;x.fillStyle=p.c;x.fillRect(p.x,p.y,4,4);return p.t>0})
+x.fillStyle='#c84';x.beginPath();x.moveTo(bx-48,by-12);x.lineTo(bx+48,by-12);x.lineTo(bx+36,by+22);x.lineTo(bx-36,by+22);x.fill();x.strokeStyle='#e9a560';x.lineWidth=3;for(let i=-1;i<2;i++){x.beginPath();x.moveTo(bx-44,by+i*9);x.lineTo(bx+44,by+i*9);x.stroke()}
+x.fillStyle='#fff'
+if(on){x.font='bold 30px system-ui';x.fillText(s,W/2,50);x.font='20px system-ui';x.fillText('♥'.repeat(M.max(0,L)),W/2,95)}else{x.fillStyle='#fffe';x.font='bold 42px system-ui';x.fillText('STAR CATCH',W/2,H/2-90,W-20);x.font='18px system-ui';x.fillStyle='#cde'
+x.fillText(E?`Score ${s}   Best ${b}`:'Drag the basket to catch stars.',W/2,H/2-40);x.fillText(E?'':'Blue = +5. Dodge the rocks.',W/2,H/2-12);if(!E&&b)x.fillText('Best '+b,W/2,H/2+16);x.fillStyle='#fd3';x.font='bold 22px system-ui';x.fillText('Tap to play',W/2,H/2+60)}
+requestAnimationFrame(G)}
+G(0)</script>

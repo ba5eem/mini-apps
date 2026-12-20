@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Snow Fort Siege</title><meta name=icon content=⛄><meta name=theme-color content=#2b4a6a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='sf',TITLE="Snow Fort Siege",ITEM='',BG='#2b4a6a'
+let DATA=`
+1|Snow day! Your team has built the best fort on Maple Street. Across the road, the Hill Kids are rolling snowballs and grinning.|Build the walls higher>2+walls|Make a pile of snowballs>3+balls
+2|Your walls reach your chin. Your little brother finds an old sled behind the garage.|Use it as a shield>3|Send him to scout>4
+3|The first snowball flies over the wall. The Hill Kids charge, shouting.|Throw everything you have>5|Hold the walls>6
+4|He comes back grinning. "They have a giant snowball. They're rolling it down the hill!"|Dig a trench>6|Get ready to throw>5
+5|Snowballs fly in every direction. Someone's hat sails off. Your arm is getting tired.|Charge their fort>E1?balls|Call a truce>E2
+6|The giant snowball thuds into your wall and stops. Everyone stares at it.|Turn it into a snowman>E3?walls|Fall back inside>E4
+E1|Victory March|You charge with arms full and the Hill Kids scatter, laughing. You plant a mitten on their fort as a flag.
+E2|Cocoa Truce|Both teams flop in the snow. Somebody's mom brings cocoa, and the Hill Kids help you build a bigger fort.
+E3|Snow Giant|Together both teams stack it into a huge snowman. It stays on Maple Street until March.
+E4|Fort Falls|The wall tumbles. You're buried up to your knees, laughing too hard to care. There's always tomorrow.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

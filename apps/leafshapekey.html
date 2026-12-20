@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset=utf-8><title>Leaf Shape Key</title><meta name=icon content=🍁><meta name=theme-color content=#2f5d3a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#t{font:600 20px/1.3 system-ui;min-height:1em;margin:70px 0 14px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.o{display:block;width:100%;text-align:left;margin:0 0 8px}.r{display:flex;gap:8px;margin-top:16px}.r button{flex:1;background:#0003}.c{background:#fff;color:#222;border-radius:16px;padding:4px 18px;margin:0 0 10px}#p{opacity:.85}</style><h1 id=h></h1><p id=p></p><p id=t></p><div id=g></div><script>
+// ===== CONTENT =====
+// K: question and [answer,next]; R: result name and notes
+let ID='lk',TITLE='Leaf Shape Key',BG='#2f5d3a',INTRO='Look at a leaf on the tree and how it joins the twig, then answer to name the tree.'
+let K={s:['What kind of leaf is it?',[['Needles or tiny scales','n'],['Flat and broad','b']]],
+n:['How do the needles grow?',[['In bundles of 2 to 5','pi'],['Soft tufts of many, drop in autumn','la'],['Single, flat, with pale stripes under','fi'],['Single, stiff, square','sp'],['Flat overlapping scales','ce']]],
+b:['One blade, or many leaflets on one stalk?',[['One blade','o'],['Leaflets spread from one point like a hand','hc'],['Leaflets in pairs along a stalk','c']]],
+c:['How do the leaves sit on the twig?',[['In pairs opposite each other','as'],['One at a time, alternating','wa']]],
+o:['Does it have deep lobes?',[['Yes, pointed lobes, leaves in opposite pairs','ma'],['Yes, 5 pointed lobes like a star, alternate','sg'],['Yes, rounded lobes','wo'],['Yes, pointed lobes with bristle tips','ro'],['No lobes','u']]],
+u:['What shape is the blade?',[['Heart-shaped','li'],['Long and narrow','wi'],['Round to triangle, flat stalk, trembles','as2'],['Oval, lopsided at the base','el'],['Oval, neat straight veins','be'],['Oval, double-toothed, white peeling bark','bi']]]}
+let R={pi:['Pine','Needles in bundles; cones hang down.'],
+la:['Larch','A conifer that drops its needles in autumn.'],
+fi:['Fir','Soft flat needles; cones stand upright.'],
+sp:['Spruce','Sharp four-sided needles; cones hang down.'],
+ce:['Cedar or cypress','Scales smell sharp when crushed.'],
+hc:['Horse chestnut','Shiny nuts in spiky cases. Not for eating.'],
+as:['Ash','Black winter buds and winged seeds.'],
+wa:['Walnut','Crushed leaves smell spicy.'],
+ma:['Maple','Winged seeds spin down like helicopters.'],
+sg:['Sweetgum','Spiky ball seed pods.'],
+wo:['White oak group','Acorns ripen in one year.'],
+ro:['Red oak group','Acorns take two years.'],
+li:['Linden','Sweet flowers hang from a leafy wing.'],
+wi:['Willow','Bendy twigs, often near water.'],
+as2:['Aspen or poplar','Leaves flutter in the faintest breeze.'],
+el:['Elm','Rough toothed leaves.'],
+be:['Beech','Smooth gray bark, wavy edges.'],
+bi:['Birch','Papery bark, often white.']}
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v!=null)localStorage[ID]=v;return localStorage[ID]}catch(e){}},F=new Set((sv()||'').split(',').filter(x=>x)),H=[]
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;if(c)e.className=c;return e}
+let go=k=>{g.textContent='';let n=K[k];if(H.at(-1)!=k)H.push(k)
+if(n){t.textContent=n[0];n[1].map(([a,b])=>{let e=el('button',a,'o');e.onclick=()=>go(b);g.append(e)})}
+else{let[a,b]=R[k];t.textContent='';let c=el('div','','c');c.append(el('h2',a),el('p',b));g.append(c)
+let s=el('button',F.has(k)?'✓ In my finds':'+ Add to my finds','o');s.onclick=()=>{F.add(k);sv([...F]+'');go(k)};g.append(s)}
+if(H.length>1){let r=el('div','','r'),b=el('button','← Back'),z=el('button','Start over');b.onclick=()=>{H.pop();go(H.pop())};z.onclick=()=>{H=[];go('s')};r.append(b,z);g.append(r)}
+p.textContent=F.size?'My finds: '+[...F].map(x=>R[x]?.[0]).filter(x=>x).join(', '):INTRO}
+go('s')</script>

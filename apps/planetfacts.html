@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Planet Facts</title><meta name=icon content=🌑><meta name=theme-color content=#1b2a4a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#1b2a4a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#1b2a4a}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let N=10,ASK=q=>'Which planet '+q+'?'
+let DATA=`is closest to the Sun:Mercury,is the smallest planet:Mercury,has almost no atmosphere and huge temperature swings:Mercury,is the hottest planet:Venus,spins backwards compared with most planets:Venus,has a day longer than its year:Venus,has thick clouds of sulfuric acid:Venus,is the only one known to have life:Earth,has one large moon:Earth,is the densest planet:Earth,is called the Red Planet:Mars,has Olympus Mons - the tallest volcano known:Mars,has moons named Phobos and Deimos:Mars,is the largest planet:Jupiter,has the Great Red Spot storm:Jupiter,has the moons Io and Europa:Jupiter,has the brightest and widest rings:Saturn,is less dense than water:Saturn,has the moon Titan:Saturn,is tilted on its side:Uranus,was the first found with a telescope:Uranus,has the moons Titania and Oberon:Uranus,is farthest from the Sun:Neptune,has the fastest winds:Neptune,was found by maths before it was seen:Neptune,has the moon Triton:Neptune`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

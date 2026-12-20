@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fridge Shelf Life</title><meta name=icon content=🥡><meta name=theme-color content=#1f5d73><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:40px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui;touch-action:manipulation}h1{margin:0 0 4px;font-size:26px}p{margin:0 0 10px;opacity:.9}#top{min-height:80px}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:10px;min-width:0}option{color:#000}.on{background:#fff;color:#222}.r{display:flex;gap:8px;margin:0 0 8px}.r>*{flex:1} body{background:#1f5d73}h3{margin:14px 0 6px;font-size:15px;opacity:.8}.i{display:flex;align-items:center;gap:8px;margin:0 0 6px}.i span{flex:1}.i small{display:block;opacity:.8}.i button{flex:none}#S .i{background:#0003;border-radius:12px;padding:4px 4px 4px 12px}.x{background:#e05a4a}.y{background:#d9a52b}</style><div id=top><h1>Fridge Shelf Life</h1><p>How long food keeps at 40 °F (4 °C) or colder.</p></div><h3>In my fridge</h3><div id=S></div><div id=G></div><p style="font-size:14px;margin-top:12px">Times from USDA guidance. When in doubt, throw it out.</p><script>
+// #Section, or Name|days
+let F=`#Leftovers
+Cooked meat or poultry|4
+Cooked fish|3
+Soup or stew|4
+Pizza|4
+Cooked rice|4
+Cooked pasta|5
+Cooked vegetables|4
+Hard-boiled eggs|7
+#Raw
+Ground meat|2
+Chicken or turkey|2
+Fish|2
+Steaks, chops, roasts|5
+Eggs in shell|21
+#Opened
+Lunch meat|5
+Bacon|7
+Hot dogs|7
+Milk|7
+Yogurt|10
+Soft cheese|7
+Hard cheese|21`,S_=[]
+try{S_=JSON.parse(localStorage.fsl)||[]}catch(e){}
+let sv=()=>{try{localStorage.fsl=JSON.stringify(S_)}catch(e){}},dy=t=>Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5)
+let up=()=>{S.innerHTML=S_.map((s,i)=>{let l=s.d-dy(s.t);return'<div class=i><span><b>'+s.n+'</b><small>'+(l<0?'Past its time, toss it':l==0?'Use today':l+' day'+(l>1?'s':'')+' left')+'</small></span><button class="'+(l<0?'x':l<2?'y':'')+'" onclick=S_.splice('+i+',1),sv(),up() aria-label=Remove>✕</button></div>'}).join('')||'<p>Tap + next to a food when it goes in.</p>'}
+G.innerHTML=F.split('\n').map(l=>{if(l[0]=='#')return'<h3>'+l.slice(1)+'</h3>';let[n,d]=l.split('|');return'<div class=i><span>'+n+'<small>'+(d>13?d/7+' weeks':d+' days')+'</small></span><button onclick="S_.unshift({n:\''+n+'\',d:'+d+',t:Date.now()}),sv(),up()" aria-label="Add '+n+'">＋ Add</button></div>'}).join('')
+up()</script>
