@@ -1,0 +1,66 @@
+<!DOCTYPE html><meta charset=utf-8><title>Plug & Voltage Guide</title><meta name=icon content=🔌><meta name=theme-color content=#22303f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:64px 16px calc(30px + env(safe-area-inset-bottom));background:#22303f;color:#fff;font:17px/1.35 system-ui}h1{margin:0;font-size:26px}p{margin:4px 0 18px;opacity:.75}label{display:block;font-size:13px;opacity:.7;margin:0 0 4px}select{width:100%;min-height:52px;margin:0 0 12px;padding:0 12px;border:0;border-radius:14px;font:inherit;background:#fff;color:#22303f}.b{border-radius:16px;padding:14px 16px;margin:0 0 10px;background:#ffffff14}.b b{display:block;font-size:20px;margin-bottom:2px}.g{background:#2e7d4f}.y{background:#9a6b12}.r{background:#a53a2e}dl{margin:18px 0 0;display:grid;grid-template-columns:34px 1fr;gap:8px;font-size:15px}dt{font-weight:800;text-align:center;border-radius:8px;background:#fff;color:#22303f}dd{margin:0;opacity:.85}</style><h1>Plug & Voltage</h1><p>Pick where you live and where you're going.</p><label for=h>I live in</label><select id=h></select><label for=t>Travelling to</label><select id=t></select><div id=o></div><dl id=k></dl><script>
+// ===== CONTENT =====
+// Country|plug types|volts|hertz
+let DATA=`Argentina|CI|220|50
+Australia|I|230|50
+Austria|CF|230|50
+Belgium|CE|230|50
+Brazil|CN|127/220|60
+Canada|AB|120|60
+Chile|CL|220|50
+China|ACI|220|50
+Colombia|AB|110|60
+Czechia|CE|230|50
+Denmark|CEFK|230|50
+Egypt|CF|220|50
+France|CE|230|50
+Germany|CF|230|50
+Greece|CF|230|50
+Hong Kong|G|220|50
+Iceland|CF|230|50
+India|CDM|230|50
+Indonesia|CF|230|50
+Ireland|G|230|50
+Israel|CH|230|50
+Italy|CFL|230|50
+Japan|AB|100|50/60
+Kenya|G|240|50
+Malaysia|G|240|50
+Mexico|AB|127|60
+Morocco|CE|220|50
+Netherlands|CF|230|50
+New Zealand|I|230|50
+Nigeria|DG|230|50
+Norway|CF|230|50
+Peru|ABC|220|60
+Philippines|ABC|220|60
+Poland|CE|230|50
+Portugal|CF|230|50
+Saudi Arabia|ABG|230|60
+Singapore|G|230|50
+South Africa|CMN|230|50
+South Korea|CF|220|60
+Spain|CF|230|50
+Sri Lanka|DG|230|50
+Sweden|CF|230|50
+Switzerland|CJ|230|50
+Taiwan|AB|110|60
+Thailand|ABCO|230|50
+Turkey|CF|230|50
+UAE|CDG|230|50
+United Kingdom|G|230|50
+United States|AB|120|60
+Vietnam|AC|220|50`
+let P={A:'Two flat pins',B:'Two flat pins and a round earth pin',C:'Two thin round pins (Europlug)',D:'Three large round pins in a triangle',E:'Two round pins, earth pin in the socket',F:'Two round pins, earth clips on the sides',G:'Three chunky rectangular pins',H:'Three pins in a V',I:'Two angled flat pins, plus earth',J:'Three round pins, Swiss',K:'Three round pins, Danish',L:'Three round pins in a row',M:'Three big round pins',N:'Three round pins, Brazilian',O:'Three round pins, Thai'}
+// ===== ENGINE =====
+let C=DATA.split('\n').map(l=>l.split('|')),S=[48,22]
+try{S=JSON.parse(localStorage.pv)||S}catch(e){}
+h.innerHTML=t.innerHTML=C.map((c,i)=>'<option value='+i+'>'+c[0]+'</option>').join('');h.value=S[0];t.value=S[1]
+k.innerHTML=Object.keys(P).map(x=>'<dt>'+x+'</dt><dd>'+P[x]+'</dd>').join('')
+let bx=(c,a,b)=>'<div class="b '+c+'"><b>'+a+'</b>'+b+'</div>',lo=v=>parseInt(v)<200
+let d=()=>{S=[+h.value,+t.value];let[H,T]=S.map(i=>C[i]),hp=[...H[1]],tp=[...T[1]],o2=hp.filter(x=>tp.includes(x)),s=''
+s+=bx('','In '+T[0],'Sockets: type '+tp.join(', ')+'. Power: '+T[2]+' V, '+T[3]+' Hz.')
+s+=o2.length==hp.length?bx('g','No adapter needed','Your plugs ('+hp.join(', ')+') fit there.'):o2.length?bx('y','Some plugs fit','Type '+o2.join(', ')+' fits. For type '+hp.filter(x=>!o2.includes(x)).join(', ')+' bring an adapter.'):hp.includes('C')&&/[EFJKLN]/.test(T[1])?bx('y','Thin plugs may fit','Thin two-pin type C plugs usually fit. Bring an adapter for the rest.'):bx('r','Bring an adapter','Your type '+hp.join(', ')+' plugs won\'t fit type '+tp.join(', ')+' sockets.')
+s+=lo(H[2])==lo(T[2])?bx('g','Same voltage','Your devices will work as normal.'):bx('r','Different voltage','Check each label. Chargers marked 100–240 V just need an adapter. Single-voltage items like hair dryers need a converter or a travel version.')
+o.innerHTML=s;try{localStorage.pv=JSON.stringify(S)}catch(e){}}
+h.onchange=t.onchange=d;d()</script>

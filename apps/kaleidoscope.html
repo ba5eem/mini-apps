@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Kaleidoscope</title><meta name=icon content=💠><meta name=theme-color content=#000><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;background:#000;color:#fff;font:600 17px system-ui;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}p{position:fixed;top:70px;left:0;right:0;text-align:center;margin:0;opacity:.7;font-size:15px}div{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));display:flex;gap:10px}button{flex:1;font:inherit;color:#fff;border:0;border-radius:14px;background:#fff3;height:56px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}</style><canvas id=c></canvas><p id=t>Drag to turn · tap New for fresh glass</p><div><button id=sg></button><button onclick=mk()>New</button><button id=tl>Tilt</button></div><script>
+let x=c.getContext('2d'),W,H,D,n=8,a=0,v=.003,S,h0,px
+try{n=+localStorage.kn||8}catch(e){}
+let rs=()=>{D=devicePixelRatio;W=c.width=innerWidth*D;H=c.height=innerHeight*D};onresize=rs;rs()
+let R=Math.random,mk=()=>{h0=R()*360;S=[];for(let i=0;i<30;i++)S.push({r:.1+R()*.9,t:R()*6.3,s:.04+R()*.12,k:R()*3|0,h:h0+R()*120,l:40+R()*35,o:R()*6})}
+let sl=()=>{sg.textContent=n+' mirrors';try{localStorage.kn=n}catch(e){}}
+sg.onclick=()=>{n=n>=16?4:n+2;sl()};sl();mk()
+let shape=(p,M)=>{x.beginPath();let r=p.s*M;if(p.k==0)x.arc(0,0,r,0,7);else{let m=p.k+2;for(let j=0;j<m;j++){let q=p.o+j*6.283/m;x.lineTo(Math.cos(q)*r,Math.sin(q)*r)}}x.closePath();x.fill();x.stroke()}
+let draw=()=>{a+=v;v+=(.003-v)*.02;let M=Math.hypot(W,H)/2,w=Math.PI/n;x.fillStyle='#000';x.fillRect(0,0,W,H);x.save();x.translate(W/2,H/2)
+for(let k=0;k<n*2;k++){x.save();x.rotate((k+k%2)*w);if(k%2)x.scale(1,-1);x.beginPath();x.moveTo(0,0);x.arc(0,0,M,-.002,w+.002);x.clip()
+x.fillStyle=`hsl(${h0},40%,8%)`;x.fill();x.globalCompositeOperation='lighter'
+for(let p of S){x.save();let t=p.t+a*(1+p.r);x.translate(Math.cos(t)*p.r*M*.8,Math.sin(t)*p.r*M*.8);x.rotate(a*3+p.o);x.fillStyle=`hsla(${p.h},85%,${p.l}%,.55)`;x.strokeStyle=`hsla(${p.h},90%,85%,.5)`;x.lineWidth=D;shape(p,M);x.restore()}
+x.restore()}x.restore();requestAnimationFrame(draw)}
+c.onpointerdown=e=>px=Math.atan2(e.clientY-innerHeight/2,e.clientX-innerWidth/2)
+c.onpointermove=e=>{if(px==null)return;let q=Math.atan2(e.clientY-innerHeight/2,e.clientX-innerWidth/2),d=q-px;if(d>3)d-=6.283;if(d<-3)d+=6.283;a+=d*.5;v=d*.3;px=q}
+onpointerup=onpointercancel=()=>px=null
+tl.onclick=async()=>{try{if(self.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!='granted')throw 0
+if(!self.DeviceOrientationEvent)throw 0;ondeviceorientation=e=>{if(e.gamma!=null)v=(e.gamma||0)/1500};t.textContent='Tilt left or right to turn';tl.textContent='Tilt on'}catch(e){t.textContent='Motion sensors aren’t available'}}
+draw()
+</script>

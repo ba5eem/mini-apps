@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bubble Shooter</title><meta name=icon content=🔵><meta name=theme-color content=#213><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#213;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,K=['#f45','#fc3','#4d6','#3af','#c6f'],n=9,W,H,r,T=120,G,o,s,b=0,on=0,a=-P/4,ball,j,cur,nxt,mis,lv,Sy,
+V=(R,q)=>R>=0&&q>=0&&q<n-((R+o)&1),
+X=(R,q)=>r+q*2*r+((R+o)&1)*r,Y=R=>T+r+R*r*1.732,
+Nb=(R,q)=>{let d=(R+o)&1;return[[R,q-1],[R,q+1],[R-1,q-1+d],[R-1,q+d],[R+1,q-1+d],[R+1,q+d]].filter(([i,j])=>V(i,j))},
+g=(R,q)=>(G[R]||[])[q],
+Pk=()=>{let u=[...new Set(G.flat().filter(v=>v))];return u.length?u[Math.random()*u.length|0]:K[0]},
+L=()=>{G=[];o=0;for(let R=0;R<5+Math.min(lv,4);R++)G.push([...Array(n)].map((_,q)=>V(R,q)?K[Math.random()*(3+Math.min(lv,2))|0]:0));cur=Pk();nxt=Pk();mis=0},
+N=()=>{s=0;lv=0;on=1;L()},
+Sv=()=>{b=Math.max(b,s);try{localStorage.bs=b}catch(e){}},
+Sn=(px,py)=>{let m=1e9,B;for(let R=0;R<40;R++)for(let q=0;q<n;q++)if(V(R,q)&&!g(R,q)){let d=Math.hypot(X(R,q)-px,Y(R)-py);if(d<m&&(R==0||Nb(R,q).some(([i,j])=>g(i,j)))){m=d;B=[R,q]}}
+let[R,q]=B;while(G.length<=R)G.push(Array(n).fill(0));G[R][q]=cur;
+let f=[[R,q]],S=new Set([R+','+q]);for(let i=0;i<f.length;i++)Nb(...f[i]).forEach(([u,v])=>{g(u,v)==cur&&!S.has(u+','+v)&&(S.add(u+','+v),f.push([u,v]))})
+if(f.length>2){f.forEach(([u,v])=>G[u][v]=0);let h=new Set,z=[];G[0].forEach((v,q)=>v&&(h.add('0,'+q),z.push([0,q])));for(let i=0;i<z.length;i++)Nb(...z[i]).forEach(([u,v])=>{g(u,v)&&!h.has(u+','+v)&&(h.add(u+','+v),z.push([u,v]))})
+let d=0;G.forEach((w,u)=>w.forEach((v,q)=>{v&&!h.has(u+','+q)&&(w[q]=0,d++)}));s+=f.length*10+d*d*20}else if(++mis>5){mis=0;o^=1;G.unshift([...Array(n)].map((_,q)=>V(0,q)?Pk():0))}
+while(G.length&&!G[G.length-1].some(v=>v))G.pop()
+if(!G.length){s+=500;lv++;L();return}
+if(Y(G.length-1)+r>Sy-r*2){on=0;Sv()}cur=nxt;nxt=Pk()},
+A=e=>{let d=Math.atan2(e.clientY-Sy,e.clientX-W/2);a=Math.max(-P/2+.15,Math.min(-.15,d>0?(e.clientX<W/2?-P:0):d))};
+onpointerdown=e=>{if(!on){e.clientY>T&&(N(),j=1);return}j=0;A(e)}
+onpointermove=e=>on&&e.buttons|e.pointerType=='touch'&&A(e)
+onpointerup=e=>{if(on&&!ball&&!j){A(e);ball=[W/2,Sy,Math.cos(a)*r*.9,Math.sin(a)*r*.9]}}
+let D=(px,py,f,R)=>{x.fillStyle=f;x.beginPath();x.arc(px,py,R||r-1,0,P);x.fill()},
+F=()=>{W=innerWidth;H=innerHeight;r=W/n/2;Sy=H-60-r;c.width=W*k;c.height=H*k;c.style.cssText=`width:${W}px;height:${H}px;display:block`
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#213';x.fillRect(0,0,W,H);x.fillStyle='#324';x.fillRect(0,T,W,1);x.fillRect(0,Sy-r*2,W,1)
+x.textAlign='center';x.fillStyle='#fff';x.font='bold 20px system-ui';x.fillText(`Score ${s||0}   Best ${b}`,W/2,100)
+if(G)G.forEach((w,R)=>w.forEach((v,q)=>v&&D(X(R,q),Y(R),v)))
+if(on){if(ball){for(let i=0;i<4;i++){ball[0]+=ball[2]/4;ball[1]+=ball[3]/4;if(ball[0]<r||ball[0]>W-r)ball[2]*=-1,ball[0]=Math.max(r,Math.min(W-r,ball[0]))
+if(ball[1]<T+r||G.some((w,R)=>w.some((v,q)=>v&&Math.hypot(X(R,q)-ball[0],Y(R)-ball[1])<r*1.7))){Sn(ball[0],ball[1]);ball=0;break}}ball&&D(ball[0],ball[1],cur)}
+x.setLineDash([4,8]);x.strokeStyle='#fff6';x.lineWidth=2;x.beginPath();x.moveTo(W/2,Sy);x.lineTo(W/2+Math.cos(a)*W*.4,Sy+Math.sin(a)*W*.4);x.stroke();x.setLineDash([])
+ball||D(W/2,Sy,cur);D(W/2+r*3,Sy+r*.4,nxt,r*.6);x.font='13px system-ui';x.fillText('next',W/2+r*3,Sy+r*1.8);x.fillText(6-mis+' shots till a new row',W/2-r*4.5,Sy+r*.5)}
+else{x.fillStyle='#000a';x.fillRect(0,T,W,H);x.fillStyle='#fff';x.font='bold 32px system-ui';x.fillText(s!=null?'Game over':'Bubble Shooter',W/2,H/2-30);x.font='17px system-ui';x.fillText('Drag to aim, let go to shoot.',W/2,H/2+8);x.fillText('Match 3 to pop. Tap to play.',W/2,H/2+36)}
+requestAnimationFrame(F)}
+try{b=+localStorage.bs||0}catch(e){}lv=0;L();F()</script>

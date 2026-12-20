@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Park Map</title><meta name=icon content=🌳><meta name=theme-color content=#24553a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font:16px/1.4 system-ui;padding:48px 14px max(24px,env(safe-area-inset-bottom))}h1{margin:0;font-size:24px}p{margin:4px 0}#m{position:relative;width:100%;max-width:460px;aspect-ratio:1;margin:14px auto 10px;border-radius:18px;overflow:hidden}svg{position:absolute;inset:0;width:100%;height:100%}#m button{position:absolute;width:46px;height:46px;margin:-23px;border:3px solid #fff;border-radius:50%;background:#fff3;font-size:22px;padding:0}#m .v{background:#7d7;border-color:#7d7}#m .a{transform:scale(1.25);box-shadow:0 0 0 4px #fd4}#k{background:#0003;border-radius:16px;padding:14px;max-width:460px;margin:auto;min-height:130px}#k b{font-size:19px}#t{margin-top:10px;width:100%;min-height:48px;border:0;border-radius:12px;background:#fff3;color:#fff;font:600 16px system-ui}</style><h1 id=h></h1><p id=p></p><div id=m></div><div id=k></div><script>
+// ===== CONTENT =====
+// Map shapes: color|x,y x,y ... (0-100). Pins: emoji|Name|Note|x|y
+let ID='pk',TITLE='Willow Park Map',BG='#24553a',LAND='#5f9e5a',DONE='places visited',MARK='Mark as visited',INTRO='A sample map of a made-up city park. Tap a pin to see what’s there.'
+let SHAPES=`#4a90c2|38,34 62,30 70,46 60,62 40,60 30,48
+#d9c48a|0,80 30,72 50,70 70,74 100,68 100,74 70,80 50,76 30,78 0,86
+#d9c48a|48,0 52,0 52,30 48,30
+#3f7d3c|4,4 32,6 28,26 6,24
+#3f7d3c|72,8 96,6 96,34 76,30`
+let PINS=`🚪|Main Gate|Maps, lost and found and the ranger desk. Open 7am to dusk.|50|6
+🦆|Willow Pond|Ducks, swans and a ring path. Please don't feed bread; seed is sold at the kiosk.|50|46
+🛝|Playground|Swings, climbing frame and a sand pit for under-12s. Fenced, with benches.|18|46
+🌳|Old Oak Wood|Shady trails under 200-year-old oaks. Look for woodpeckers.|18|15
+🌸|Rose Garden|Over 60 varieties, best from June to September.|84|20
+☕|Kiosk|Drinks, ice cream and duck seed. Toilets behind.|80|56
+🧺|Picnic Lawn|Open grass for picnics and games. No barbecues.|30|90
+🚻|Toilets|Including an accessible toilet and baby change.|88|86`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v!=null)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),B=[],cur=-1
+let L=PINS.split('\n').map(l=>l.split('|'))
+m.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio=none><rect width=100 height=100 fill="${LAND}"/>`+SHAPES.split('\n').map(l=>{let[c,q]=l.split('|');return`<polygon fill="${c}" points="${q}"/>`}).join('')+'</svg>'
+L.map((a,i)=>{let b=document.createElement('button');b.textContent=a[0];b.ariaLabel=a[1];b.style.left=a[3]+'%';b.style.top=a[4]+'%';b.onclick=()=>{cur=i;D()};m.append(b);B.push(b)})
+let D=()=>{B.map((b,i)=>b.className=(on.has(i+'')?'v ':'')+(i==cur?'a':''));p.textContent=INTRO+' '+[...on].filter(i=>L[i]).length+' of '+L.length+' '+DONE+'.'
+k.innerHTML=cur<0?'<b>Tap a pin</b><p>Each one is a stop. Mark it when you’ve been.</p>':'';if(cur<0)return
+let a=L[cur],t=document.createElement('button'),b=document.createElement('b'),q=document.createElement('p');b.textContent=a[0]+' '+a[1];q.textContent=a[2];t.id='t';t.textContent=on.has(cur+'')?'✓ Done · tap to undo':MARK
+t.onclick=()=>{on.delete(cur+'')||on.add(cur+'');sv([...on].join(','));D()};k.append(b,q,t)}
+D()</script>

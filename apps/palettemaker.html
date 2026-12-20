@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Palette Maker</title><meta name=icon content=🖌️><meta name=theme-color content=#222><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;padding:120px 16px max(20px,env(safe-area-inset-bottom));background:#222;color:#fff;font:600 16px system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}#p{flex:1;display:flex;flex-direction:column;border-radius:18px;overflow:hidden}#p button{flex:1;border-radius:0;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font:700 20px ui-monospace,monospace}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px}.r{display:flex;gap:8px;margin-top:10px}.r button{flex:1}#s{display:flex;gap:6px;overflow-x:auto;margin-top:10px;min-height:44px}#s button{min-width:84px;min-height:44px;flex:none;padding:0}p{margin:8px 0 0;text-align:center;opacity:.7;font-size:14px;min-height:1.3em}</style><div id=p></div><p id=t>Tap a color to lock it · hold to copy</p><div class=r><button id=md></button><button id=nw>New</button><button id=sv>Save</button></div><div id=s></div><script>
+let M=['Analogous','Complement','Triad','Shades','Random'],mi=0,P=[],K=[],S=[]
+try{S=JSON.parse(localStorage.pm)||[]}catch(e){}
+let R=Math.random,hx=(h,s,l)=>{s/=100;l/=100;let f=n=>{let k=(n+h/30)%12,c=l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1));return(c*255|0).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)}
+let lum=c=>{let v=parseInt(c.slice(1),16);return(v>>16)*.3+(v>>8&255)*.59+(v&255)*.11}
+let gen=()=>{let h=R()*360,o=[0,180,120,0,0][mi];for(let i=0;i<5;i++){if(K[i])continue
+let hh=mi==4?R()*360:mi==3?h:h+(mi==0?(i-2)*22:(i%(mi==1?2:3))*o)+R()*10,s=mi==3?50+R()*20:45+R()*45,l=mi==3?18+i*16:25+R()*55
+P[i]=hx((hh%360+360)%360,s,l)}draw()}
+let draw=()=>{p.replaceChildren(...P.map((c,i)=>{let b=document.createElement('button'),tm;b.style.background=c;b.style.color=lum(c)>140?'#111':'#fff';b.innerHTML='<span>'+c.toUpperCase()+'</span><span>'+(K[i]?'🔒':'')+'</span>'
+b.onpointerdown=()=>tm=setTimeout(()=>{tm=0;cp(c)},500);b.onpointerup=()=>{if(tm){clearTimeout(tm);K[i]=!K[i];draw()}};b.onpointerleave=()=>clearTimeout(tm);return b}));md.textContent=M[mi]}
+let cp=c=>{(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>t.textContent='Copied '+c,()=>t.textContent=c+' – copy not allowed here')}
+let ls=()=>{s.replaceChildren(...S.map((q,j)=>{let b=document.createElement('button');b.style.background='linear-gradient(90deg,'+q.map((c,i)=>c+' '+i*20+'% '+(i+1)*20+'%')+')';b.onclick=()=>{P=[...q];K=[];draw();t.textContent='Loaded · Save again to keep changes'};return b}))}
+md.onclick=()=>{mi=(mi+1)%5;K=[];gen()}
+nw.onclick=gen
+sv.onclick=()=>{S=[P.slice(),...S.filter(q=>q+''!=P+'')].slice(0,12);try{localStorage.pm=JSON.stringify(S)}catch(e){}ls();t.textContent='Saved · '+S.length+' palettes below'}
+gen();ls()
+</script>

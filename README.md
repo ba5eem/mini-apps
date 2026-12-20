@@ -71,6 +71,42 @@ Every picture opens the library, where you can scan the app's code.
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#ear"><img src="apps/previews/ear.jpg" width="110" alt="Ear Trainer"></a><br><b>Ear Trainer</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#forehead"><img src="apps/previews/forehead.jpg" width="110" alt="Forehead"></a><br><b>Forehead</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#gates"><img src="apps/previews/gates.jpg" width="110" alt="Logic Gates"></a><br><b>Logic Gates</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dropblocks"><img src="apps/previews/dropblocks.jpg" width="110" alt="Drop Blocks"></a><br><b>Drop Blocks</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#bubbleshooter"><img src="apps/previews/bubbleshooter.jpg" width="110" alt="Bubble Shooter"></a><br><b>Bubble Shooter</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#crossyhop"><img src="apps/previews/crossyhop.jpg" width="110" alt="Crossy Hop"></a><br><b>Crossy Hop</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#plinko"><img src="apps/previews/plinko.jpg" width="110" alt="Plinko"></a><br><b>Plinko</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#numbermemory"><img src="apps/previews/numbermemory.jpg" width="110" alt="Number Memory"></a><br><b>Number Memory</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dualnback"><img src="apps/previews/dualnback.jpg" width="110" alt="Dual N-Back"></a><br><b>Dual N-Back</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#mentalmath"><img src="apps/previews/mentalmath.jpg" width="110" alt="Mental Math"></a><br><b>Mental Math</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#analogypuzzle"><img src="apps/previews/analogypuzzle.jpg" width="110" alt="Analogy Puzzle"></a><br><b>Analogy Puzzle</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#wouldyourather"><img src="apps/previews/wouldyourather.jpg" width="110" alt="Would You Rather"></a><br><b>Would You Rather</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#truthordare"><img src="apps/previews/truthordare.jpg" width="110" alt="Truth or Dare"></a><br><b>Truth or Dare</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#naturebingo"><img src="apps/previews/naturebingo.jpg" width="110" alt="Nature Bingo"></a><br><b>Nature Bingo</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#scavengerhunt"><img src="apps/previews/scavengerhunt.jpg" width="110" alt="Scavenger Hunt"></a><br><b>Scavenger Hunt</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#treasurehunt"><img src="apps/previews/treasurehunt.jpg" width="110" alt="Treasure Hunt Clues"></a><br><b>Treasure Hunt Clues</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#topanswers"><img src="apps/previews/topanswers.jpg" width="110" alt="Top Answers"></a><br><b>Top Answers</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#twotruthslie"><img src="apps/previews/twotruthslie.jpg" width="110" alt="Two Truths and a Lie"></a><br><b>Two Truths and a Lie</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#charades"><img src="apps/previews/charades.jpg" width="110" alt="Charades"></a><br><b>Charades</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#forbiddenwords"><img src="apps/previews/forbiddenwords.jpg" width="110" alt="Forbidden Words"></a><br><b>Forbidden Words</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#scaletrainer"><img src="apps/previews/scaletrainer.jpg" width="110" alt="Scale Trainer"></a><br><b>Scale Trainer</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#notereader"><img src="apps/previews/notereader.jpg" width="110" alt="Note Reader"></a><br><b>Note Reader</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dragonegg"><img src="apps/previews/dragonegg.jpg" width="110" alt="Dragon Egg"></a><br><b>Dragon Egg</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#spacestation"><img src="apps/previews/spacestation.jpg" width="110" alt="Space Station"></a><br><b>Space Station</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#escaperoom"><img src="apps/previews/escaperoom.jpg" width="110" alt="Escape Room"></a><br><b>Escape Room</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#hauntedhouse"><img src="apps/previews/hauntedhouse.jpg" width="110" alt="Haunted House"></a><br><b>Haunted House</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#moneycounting"><img src="apps/previews/moneycounting.jpg" width="110" alt="Money Counting"></a><br><b>Money Counting</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#placevalue"><img src="apps/previews/placevalue.jpg" width="110" alt="Place Value"></a><br><b>Place Value</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fractions"><img src="apps/previews/fractions.jpg" width="110" alt="Fractions Lesson"></a><br><b>Fractions Lesson</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#multiplication"><img src="apps/previews/multiplication.jpg" width="110" alt="Multiplication Grid"></a><br><b>Multiplication Grid</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#nonogram"><img src="apps/previews/nonogram.jpg" width="110" alt="Nonogram"></a><br><b>Nonogram</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#wordsearch"><img src="apps/previews/wordsearch.jpg" width="110" alt="Word Search"></a><br><b>Word Search</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#sliding"><img src="apps/previews/sliding.jpg" width="110" alt="Sliding 15-Puzzle"></a><br><b>Sliding 15-Puzzle</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#linkcolors"><img src="apps/previews/linkcolors.jpg" width="110" alt="Link Colors"></a><br><b>Link Colors</b></td>
 </tr></table>
 
 **Utilities**
@@ -136,6 +172,36 @@ Every picture opens the library, where you can scan the app's code.
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#drums"><img src="apps/previews/drums.jpg" width="110" alt="Drum Pad"></a><br><b>Drum Pad</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pressure"><img src="apps/previews/pressure.jpg" width="110" alt="Weather from Pressure"></a><br><b>Weather from Pressure</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#moon"><img src="apps/previews/moon.jpg" width="110" alt="Moon Phase"></a><br><b>Moon Phase</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#daysbetween"><img src="apps/previews/daysbetween.jpg" width="110" alt="Days Between"></a><br><b>Days Between</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#countdowndate"><img src="apps/previews/countdowndate.jpg" width="110" alt="Countdown"></a><br><b>Countdown</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#loanpayment"><img src="apps/previews/loanpayment.jpg" width="110" alt="Loan Payment"></a><br><b>Loan Payment</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#savingsgoal"><img src="apps/previews/savingsgoal.jpg" width="110" alt="Savings Goal"></a><br><b>Savings Goal</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#kaleidoscope"><img src="apps/previews/kaleidoscope.jpg" width="110" alt="Kaleidoscope"></a><br><b>Kaleidoscope</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#mandaladraw"><img src="apps/previews/mandaladraw.jpg" width="110" alt="Mandala Draw"></a><br><b>Mandala Draw</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#palettemaker"><img src="apps/previews/palettemaker.jpg" width="110" alt="Palette Maker"></a><br><b>Palette Maker</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#gradientmaker"><img src="apps/previews/gradientmaker.jpg" width="110" alt="Gradient Maker"></a><br><b>Gradient Maker</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#secretsanta"><img src="apps/previews/secretsanta.jpg" width="110" alt="Secret Santa"></a><br><b>Secret Santa</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#bingocaller"><img src="apps/previews/bingocaller.jpg" width="110" alt="Bingo Caller"></a><br><b>Bingo Caller</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#sunrisesunset"><img src="apps/previews/sunrisesunset.jpg" width="110" alt="Sunrise and Sunset"></a><br><b>Sunrise and Sunset</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#mealplanner"><img src="apps/previews/mealplanner.jpg" width="110" alt="Meal Planner"></a><br><b>Meal Planner</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#grocerylist"><img src="apps/previews/grocerylist.jpg" width="110" alt="Grocery List by Aisle"></a><br><b>Grocery List by Aisle</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#recipescaler"><img src="apps/previews/recipescaler.jpg" width="110" alt="Recipe Scaler"></a><br><b>Recipe Scaler</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pizzadough"><img src="apps/previews/pizzadough.jpg" width="110" alt="Pizza Dough Calculator"></a><br><b>Pizza Dough Calculator</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#packinglist"><img src="apps/previews/packinglist.jpg" width="110" alt="Packing List"></a><br><b>Packing List</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#travelbudget"><img src="apps/previews/travelbudget.jpg" width="110" alt="Travel Budget"></a><br><b>Travel Budget</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#tripexpense"><img src="apps/previews/tripexpense.jpg" width="110" alt="Trip Expense Splitter"></a><br><b>Trip Expense Splitter</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#plugvoltage"><img src="apps/previews/plugvoltage.jpg" width="110" alt="Plug & Voltage Guide"></a><br><b>Plug & Voltage Guide</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#interval"><img src="apps/previews/interval.jpg" width="110" alt="Interval Workout"></a><br><b>Interval Workout</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#planktimer"><img src="apps/previews/planktimer.jpg" width="110" alt="Plank Timer"></a><br><b>Plank Timer</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#repcounter"><img src="apps/previews/repcounter.jpg" width="110" alt="Rep Counter"></a><br><b>Rep Counter</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#moodtracker"><img src="apps/previews/moodtracker.jpg" width="110" alt="Mood Tracker"></a><br><b>Mood Tracker</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#beatmaker"><img src="apps/previews/beatmaker.jpg" width="110" alt="Beat Maker"></a><br><b>Beat Maker</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#chordplayer"><img src="apps/previews/chordplayer.jpg" width="110" alt="Chord Player"></a><br><b>Chord Player</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#takenumberplus"><img src="apps/previews/takenumberplus.jpg" width="110" alt="Take a Number Plus"></a><br><b>Take a Number Plus</b></td>
 </tr></table>
 
 **Samples for businesses**
@@ -151,6 +217,14 @@ Every picture opens the library, where you can scan the app's code.
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#recipe"><img src="apps/previews/recipe.jpg" width="110" alt="Recipe Card"></a><br><b>Recipe Card</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#feedback"><img src="apps/previews/feedback.jpg" width="110" alt="Feedback Card"></a><br><b>Feedback Card</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#order"><img src="apps/previews/order.jpg" width="110" alt="Table Order"></a><br><b>Table Order</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#appointment"><img src="apps/previews/appointment.jpg" width="110" alt="Appointment Slots"></a><br><b>Appointment Slots</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#bookingrequest"><img src="apps/previews/bookingrequest.jpg" width="110" alt="Booking Request"></a><br><b>Booking Request</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#couponwheel"><img src="apps/previews/couponwheel.jpg" width="110" alt="Coupon Wheel"></a><br><b>Coupon Wheel</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#visitorwelcome"><img src="apps/previews/visitorwelcome.jpg" width="110" alt="Visitor Welcome Card"></a><br><b>Visitor Welcome Card</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#heritagetrail"><img src="apps/previews/heritagetrail.jpg" width="110" alt="Heritage Trail"></a><br><b>Heritage Trail</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#streetfoodmap"><img src="apps/previews/streetfoodmap.jpg" width="110" alt="Street Food Map"></a><br><b>Street Food Map</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#parkmap"><img src="apps/previews/parkmap.jpg" width="110" alt="Park Map"></a><br><b>Park Map</b></td>
 </tr></table>
 
 ## How it works
@@ -171,7 +245,7 @@ Mini Reader also blocks nano apps from reaching the internet, and gives each one
 
 Start from any file in [`apps/`](apps) and keep to these rules:
 
-- **Stay small.** The packed app has to fit in 2,953 characters. The ones here use between 860 and 2,920.
+- **Stay small.** The packed app has to fit in 2,953 characters. The ones here use between 871 and 2,912.
 - **Bring everything.** No images, libraries, fonts or links, because nothing can be downloaded.
 - **Give it a face.** Add a `<title>`, plus an icon and a color, with no quotes around the values:
   ```html

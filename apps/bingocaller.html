@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bingo Caller</title><meta name=icon content=🟡><meta name=theme-color content=#0b3d2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 14px max(20px,env(safe-area-inset-bottom));background:#0b3d2e;color:#fff;font:600 16px system-ui;text-align:center;display:flex;flex-direction:column;gap:10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}#b{width:150px;height:150px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd23f 45%,#e09c00);color:#222;display:grid;place-content:center;font:800 54px/1 system-ui}#b small{font-size:22px}#g{display:grid;grid-template-columns:1.4fr repeat(15,1fr);gap:2px;font-size:11px}#g i{font-style:normal;padding:4px 0;border-radius:4px;background:#fff1;opacity:.5}#g .on{background:#ffd23f;color:#222;opacity:1}#g .h{background:#fff3;opacity:1;font-weight:800}.r{display:flex;gap:10px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:16px;min-height:56px;background:#fff2}#c{flex:none;background:#ffd23f;color:#222;font-size:22px;font-weight:800;min-height:88px}p{margin:0;opacity:.85}</style><div id=b>–</div><p id=t></p><div id=g></div><button id=c>Call next</button><div class=r><button id=a>Auto: off</button><button id=s>Voice: on</button><button id=z>New game</button></div><script>
+let W='BINGO',C=[],v=1,A=0,q,S=x=>{try{if(x!=null)localStorage.bc=x;return localStorage.bc}catch(e){}}
+let n2=n=>W[(n-1)/15|0]
+let row=r=>{let x=document.createElement('i');x.className='h';x.textContent=W[r];g.append(x)}
+let cells=[];for(let r=0;r<5;r++)for(let c=0;c<15;c++){let x=document.createElement('i');x.textContent=r*15+c+1;cells[r*15+c+1]=x}
+for(let r=0;r<5;r++){row(r);for(let c=1;c<16;c++)g.append(cells[r*15+c])}
+let show=()=>{cells.map((x,n)=>x&&(x.className=C.includes(n)?'on':''));let n=C[C.length-1];b.innerHTML=n?'<small>'+n2(n)+'</small>'+n:'–'
+t.textContent=C.length?C.length+' called · last: '+C.slice(-4,-1).reverse().map(n=>n2(n)+n).join(', '):'Tap Call next to start';if(C.length==75)t.textContent='All 75 called';S(C+'')}
+let call=()=>{if(C.length>74)return auto(0);let n;do n=Math.random()*75+1|0;while(C.includes(n));C.push(n);show()
+if(v&&self.speechSynthesis){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(n2(n)+', '+n);u.rate=.9;speechSynthesis.speak(u)}}
+let auto=o=>{A=o;clearInterval(q);if(A)q=setInterval(call,6e3);a.textContent='Auto: '+(A?'on':'off')}
+c.onclick=call;a.onclick=()=>{auto(!A);if(A)call()}
+s.onclick=()=>{v=!v;s.textContent='Voice: '+(v?'on':'off')}
+let k=0;z.onclick=()=>{if(!k){k=1;z.textContent='Sure?';return setTimeout(()=>{k=0;z.textContent='New game'},3e3)}k=0;z.textContent='New game';auto(0);C=[];show()}
+C=(S()||'').split(',').filter(x=>x).map(Number);show()
+if(!self.speechSynthesis)s.textContent='No voice'</script>

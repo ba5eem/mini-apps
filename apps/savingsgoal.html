@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Savings Goal</title><meta name=icon content=🐷><meta name=theme-color content=#526><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box;font:inherit;color:inherit}body{margin:0;padding:120px 24px calc(40px + env(safe-area-inset-bottom));min-height:100vh;background:#315;color:#fff;font:600 18px system-ui}label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}input{width:52%;height:52px;padding:0 12px;border:0;border-radius:14px;background:#537;font-size:22px;text-align:right;color-scheme:dark}output{display:block;font-size:52px}p{color:#dce;margin:6px 0}#b{height:22px;border-radius:11px;background:#537;overflow:hidden;margin:16px 0}#b div{height:100%;background:#f9c;transition:width .3s}</style><label>Goal<input id=G inputmode=decimal value=5000></label><label>Saved so far<input id=S inputmode=decimal value=500></label><label>Interest % / yr<input id=I inputmode=decimal value=3></label><label>Reach it by<input type=month id=D></label><div id=b><div id=F></div></div>Save each month<output id=o></output><p id=s></p><p id=t></p><script>
+let v=e=>parseFloat(e.value.replace(',','.'))||0,f=x=>x.toLocaleString([],{minimumFractionDigits:2,maximumFractionDigits:2}),
+d=()=>{try{localStorage.sg=JSON.stringify([G.value,S.value,I.value,D.value])}catch(e){}
+let g=v(G),a=v(S),r=v(I)/1200,[y,m]=D.value.split('-'),z=new Date,n=(y-z.getFullYear())*12+(m-1-z.getMonth()),q=Math.pow(1+r,n),
+need=g-a*q,p=n>0?Math.max(0,r?need*r/(q-1):need/n):0;F.style.width=Math.min(100,g?a/g*100:0)+'%'
+if(!g||!D.value){o.textContent='–';s.textContent='Enter a goal and a date';t.textContent='';return}
+if(a>=g){o.textContent=f(0);s.textContent='You have already reached it.';t.textContent='';return}
+if(n<1){o.textContent='–';s.textContent='Pick a month after this one';t.textContent='';return}
+o.textContent=f(p);s.textContent=`${n} months · ${f(p/4.345)} a week`;let c=a+p*n;t.textContent=r?`You put in ${f(c)}, interest adds ${f(Math.max(0,g-c))}`:`${Math.round(a/g*100)}% saved so far`}
+try{[G.value,S.value,I.value,D.value]=JSON.parse(localStorage.sg)}catch(e){}
+if(!D.value){let z=new Date;D.value=z.getFullYear()+1+'-'+String(z.getMonth()+1).padStart(2,0)}
+G.oninput=S.oninput=I.oninput=D.oninput=d;d()</script>
