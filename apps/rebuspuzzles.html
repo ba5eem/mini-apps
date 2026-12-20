@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rebus Puzzles</title><meta name=icon content=🆒><meta name=theme-color content=#7a3b16><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#7a3b16;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center;white-space:pre-line;font:800 30px/1.3 ui-monospace,monospace;letter-spacing:.06em}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#7a3b16}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><p>What phrase does this picture make?</p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='',N=10,ASK=q=>q.replace(/\|/g,'\n')
+let DATA=`BAN ANA:Banana split,MIND|MATTER:Mind over matter,STAND|I:I understand,HEAD|HEELS:Head over heels,MAN|BOARD:Man overboard,GROUND|FEET FEET FEET|FEET FEET FEET:Six feet underground,ECNALG:A backward glance,CYCLE CYCLE CYCLE:Tricycle,WEAR|LONG:Long underwear,DICE DICE:Paradise,LOOK ULEAP:Look before you leap,GESG:Scrambled eggs,HISTORY HISTORY HISTORY:History repeats itself,SIDE SIDE:Side by side,KNEE|LIGHTS:Neon lights,NOON GOOD:Good afternoon,BOJACKX:Jack in the box,EGGS|EASY:Eggs over easy,DEATH LIFE:Life after death,YOU JUST ME:Just between you and me,MILL1ON:One in a million,WHEATHER:A bad spell of weather,ARREST|YOU'RE:You're under arrest,TIMING TIM ING:Split-second timing,ONCE|TIME:Once upon a time,O|M.D.|PH.D.|B.A.:Three degrees below zero`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

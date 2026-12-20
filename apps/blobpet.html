@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Blob Pet</title><meta name=icon content=🫠><meta name=theme-color content=#20123a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100vh;overflow:hidden;background:#20123a;color:#fff;font:17px system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:none}#i{position:fixed;top:64px;left:0;right:0;pointer-events:none}#i b{font-size:22px;display:block}canvas{display:block;width:100vw;height:100vh}#c{position:fixed;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom));height:50px;padding:0 24px;border:0;border-radius:25px;font:700 17px system-ui;background:#ffffff22;color:#fff}</style><canvas id=v></canvas><div id=i><b id=nm>Blob</b><span id=s></span></div><button id=c>New color</button><script>
+let X=v.getContext('2d'),W,H,N=24,P=[],K=['#7ee081','#ff7eb6','#6ec6ff','#ffd166','#c49bff','#ff9f68'],k=0,n=0,ex=0,ey=0,bl=0,sq=0,dr=-1;try{n=+localStorage.bpn||0;k=+localStorage.bpk||0}catch(e){}
+for(let j=0;j<N;j++)P.push({r:0,v:0});
+let rz=()=>{W=v.width=innerWidth*2;H=v.height=innerHeight*2};rz();onresize=rz;
+let sv=()=>{s.textContent=n+' poke'+(n==1?'':'s')+' · '+(n>200?'adores you':n>50?'very jiggly':n>10?'happy':'poke me!');try{localStorage.bpn=n;localStorage.bpk=k}catch(e){}};
+let R=()=>Math.min(W,H)*.28,cx=()=>W/2,cy=()=>H*.52;
+let pk=(x,y,f)=>{let a=Math.atan2(y-cy(),x-cx());P.forEach((p,j)=>{let d=Math.abs(((j/N*6.283-a+9.42)%6.283)-3.14);p.v-=f*Math.max(0,1-d/1.4)})};
+v.onpointerdown=e=>{let x=e.clientX*2,y=e.clientY*2;if(Math.hypot(x-cx(),y-cy())<R()*1.3){n++;sv();pk(x,y,R()*.12);sq=.2;dr=1;self.mini&&mini('buzz','light').catch(()=>{})}};
+v.onpointermove=e=>{ex=e.clientX*2;ey=e.clientY*2;if(dr>0)pk(ex,ey,R()*.01)};onpointerup=()=>dr=-1;
+c.onclick=()=>{k=(k+1)%K.length;sv();P.forEach(p=>p.v+=R()*.05*(Math.random()-.5))};
+let f=t=>{X.clearRect(0,0,W,H);let r=R(),x0=cx(),y0=cy()+Math.sin(t/600)*8;sq*=.9;
+P.forEach((p,j)=>{let a=P[(j+1)%N],b=P[(j+N-1)%N];p.v+=-p.r*.06+(a.r+b.r-2*p.r)*.1;p.v*=.93;p.r+=p.v});
+X.fillStyle=K[k];X.beginPath();for(let j=0;j<=N+1;j++){let p=P[j%N],a=j/N*6.283,q=r+p.r+Math.sin(t/400+j)*3,x=x0+Math.cos(a)*q*(1+sq),y=y0+Math.sin(a)*q*(1-sq)*.9;j?X.lineTo(x,y):X.moveTo(x,y)}X.fill();
+X.fillStyle='#fff3';X.beginPath();X.ellipse(x0-r*.4,y0-r*.45,r*.18,r*.1,-.5,0,7);X.fill();
+if(Math.random()<.004)bl=8;let ey2=bl-->0?.15:1;[-1,1].forEach(s=>{let e1=x0+s*r*.32,e2=y0-r*.1,a=Math.atan2((ey||e2)-e2,(ex||e1)-e1),m=ex?r*.05:0;X.fillStyle='#fff';X.beginPath();X.ellipse(e1,e2,r*.13,r*.15*ey2,0,0,7);X.fill();X.fillStyle='#222';X.beginPath();X.ellipse(e1+Math.cos(a)*m,e2+Math.sin(a)*m,r*.065,r*.075*ey2,0,0,7);X.fill()});
+X.strokeStyle='#222';X.lineWidth=r*.04;X.lineCap='round';X.beginPath();X.arc(x0,y0+r*.15,r*(sq>.05?.08:.16),.3,2.84);X.stroke();requestAnimationFrame(f)};sv();requestAnimationFrame(f)</script>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fallacy Spotter</title><meta name=icon content=🙊><meta name=theme-color content=#7a3b2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#7a3b2e;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:56px}h1{margin:0 0 16px;font-size:21px;line-height:1.3;min-height:6.5em;display:grid;place-content:center;white-space:pre-line}p{margin:0 0 12px;opacity:.85}#e{opacity:1;margin-top:14px;font-weight:500;font-size:16px;min-height:3em}.m{background:#fff;color:#7a3b2e}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><p id=e></p><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let N=10,CHOICES=0,ASK=q=>'"'+q+'"\nWhich flaw is this?'
+let DATA=`
+You can't trust her view on taxes. She failed math in school.|Attacking the person||It goes after the speaker, not the argument.
+Either we ban all cars or the city will choke on smog.|False choice||It hides the many options in between.
+If we let kids skip one test, soon nobody will take exams at all.|Slippery slope||It assumes one small step must lead to the extreme.
+Millions of people buy this phone, so it must be the best.|Bandwagon||Popularity does not make something good or true.
+My uncle smoked and lived to 95, so smoking isn't harmful.|Anecdote||One case can't outweigh the large body of evidence.
+A famous actor says this diet works, so it works.|False authority||Fame in one field is not expertise in another.
+You want shorter hours? So you think workers should be lazy.|Straw man||It twists the claim into a weaker one to knock down.
+I wore my lucky socks and we won. The socks did it.|False cause||One thing coming after another doesn't mean it caused it.
+The book is true because the book says it is true.|Circular reasoning||The conclusion is used as its own proof.
+Nobody has proven ghosts don't exist, so they do.|Appeal to ignorance||Lack of disproof is not proof.
+Why worry about my late homework when others cheat?|Whataboutism||Pointing at others doesn't answer the charge.
+It's natural, so it must be safe to eat.|Appeal to nature||Plenty of natural things are harmful.
+We've always done it this way, so it's the right way.|Appeal to tradition||Age alone doesn't make a practice correct.
+Think of the poor puppies! You must vote yes.|Appeal to emotion||Feelings are stirred instead of reasons given.
+I met two rude people from that town. Everyone there is rude.|Hasty generalization||Two cases are far too few to judge a whole town.
+`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(x){}}
+let Q=DATA.trim().split('\n').map(q=>q.split('|')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{e.textContent='';if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r,x,y]=L[i++],w,done
+if(x)w=mix([r,...x.split(';')]);else if(CHOICES)w=CHOICES;else{w=new Set([r]);while(w.size<4)w.add(A[rnd(A.length)]);w=mix([...w])}
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...w.map(v=>btn(v,ev=>{if(done)return;done=1;if(v==r)s++;else ev.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+e.textContent=(v==r?'Right. ':'Not quite. ')+(y||'');g.append(btn(i==N?'See score':'Next',next,'m'))})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

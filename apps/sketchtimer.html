@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sketch Timer</title><meta name=icon content=🤺><meta name=theme-color content=#20303a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#20303a;color:#fff;font:15px system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;padding:62px 16px 0;font-size:22px;height:120px}h1 small{display:block;font:14px system-ui;opacity:.75}#V{flex:1;min-height:0;height:0;width:100%}#t{text-align:center;font:700 44px system-ui;font-variant-numeric:tabular-nums}#q{height:6px;background:#fff2;margin:4px 16px}#q i{display:block;height:6px;background:#ffb84d;width:0}.m{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px max(14px,env(safe-area-inset-bottom))}button{flex:1 0 22%;font:inherit;color:#fff;border:0;border-radius:12px;background:#fff2;min-height:48px}.s{background:#ffb84d;color:#20303a}#go{flex-basis:60%}</style><h1>Sketch Timer<small id=n></small></h1><canvas id=V></canvas><div id=t>0:30</div><div id=q><i id=bar></i></div><div class=m id=M></div><script>
+let D=[30,60,120,300],d=0,L=0,run=0,id,x=V.getContext('2d'),P,A,tot=0,r=Math.random,R=(a,b)=>a+r()*(b-a),
+sv=()=>{try{localStorage.sk=tot}catch(e){}}
+try{tot=+localStorage.sk||0}catch(e){}
+let pose=()=>{let s=r()<.5?-1:1,t=R(-.4,.4),h=R(-.5,.5),aL=R(-.3,3),aR=R(-3,.3),f=R(0,2),hL=R(-.8,.1),hR=R(-.1,.8),k=R(0,1.3),c=r()<.3?-1:1;
+P={s,t,h,a:[[aL,aL+R(-f,0)],[aR,aR+R(0,f)]],l:[[hL,hL+c*R(0,k)],[hR,hR-c*R(0,k)]]};dr()},
+E=(p,a,n)=>[p[0]+Math.sin(a)*n,p[1]+Math.cos(a)*n],
+dr=()=>{let W=V.width=V.clientWidth*2,H=V.height=V.clientHeight*2;if(!P||H<50)return;x.setTransform(2,0,0,2,0,0);W/=2;H/=2;
+let z=Math.min(H/300,1.2),p=P,pv=[0,0],nk=E(pv,Math.PI+p.t,90),hd=E(nk,Math.PI+p.t+p.h,34),S=[],
+lim=(o,[u,v],n,m)=>{let e=E(o,u,n);S.push([o,e,E(e,v,m)])};
+p.l.map(g=>lim(pv,g,78,72));p.a.map(g=>lim(nk,g,58,54));
+let ys=[...S.flatMap(s=>s.map(q=>q[1])),hd[1]-26],mx=Math.max(...ys),mn=Math.min(...ys);z=Math.min(z,(H-30)/(mx-mn));
+x.save();x.translate(W/2,H-15-mx*z);x.scale(z*p.s,z);x.lineCap='round';x.lineJoin='round';
+x.fillStyle='#fff1';x.fillRect(-500,mx,1e3,3);
+let st=(c,w,q)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(...q[0]);q.slice(1).map(o=>x.lineTo(...o));x.stroke()};
+[S[0],S[2]].map(q=>st('#7fa3b8',17,q));st('#d8e6ee',26,[pv,nk]);[S[1],S[3]].map(q=>st('#eef5f9',17,q));
+x.fillStyle='#ffb84d';S.flat().map(q=>{x.beginPath();x.arc(...q,5,0,7);x.fill()});
+x.fillStyle='#eef5f9';x.beginPath();x.ellipse(...hd,19,24,p.t+p.h,0,7);x.fill();x.restore()},
+ui=()=>{let s=D[d]-L;t.textContent=(s/60|0)+':'+('0'+s%60).slice(-2);bar.style.width=L/D[d]*100+'%';n.textContent=tot+' poses sketched';
+[...M.children].map((e,i)=>e.className=i==d||(i==4&&run)?'s':'');go.textContent=run?'Pause':'Start'},
+bp=()=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=880;g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.4);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.4)}catch(e){}},
+nx=()=>{L=0;pose();ui()},
+tk=()=>{if(++L>=D[d]){tot++;sv();bp();nx()}ui()},
+b=(t,f)=>{let e=document.createElement('button');e.textContent=t;e.onclick=f;M.append(e);return e}
+D.map((s,i)=>b(s<60?s+'s':s/60+' min',()=>{d=i;L=0;ui()}))
+go=b('Start',()=>{run=!run;clearInterval(id);if(run){bp();id=setInterval(tk,1e3)}ui()});go.id='go'
+b('Next',nx)
+onresize=dr;pose();ui()</script>

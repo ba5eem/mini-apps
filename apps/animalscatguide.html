@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset=utf-8><title>Whose Droppings?</title><meta name=icon content=💩><meta name=theme-color content=#5b4632><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#q{height:8px;border-radius:4px;background:#0003}#q i{display:block;height:8px;background:#fff}.r{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.k{flex:1;text-align:left;padding-left:44px;position:relative}.k:before{content:'○';position:absolute;left:14px;font-size:20px}.on{background:#fff5}.on:before{content:'✓'}.k span{display:block;opacity:.85}small{display:block;margin:0 0 6px 9px}</style><h1 id=h></h1><p id=t></p><div id=q><i id=bar></i></div><p id=p></p><div id=g></div><script>
+// ===== CONTENT =====
+// #Section, or Name|Note|km from last stop
+let ID='scat',TITLE='Whose Droppings?',BG='#5b4632',DONE='found',UNIT='',SAY=''
+let INTRO='What animals leave behind, and how to tell them apart. Look, never touch, and keep dogs away. Tick each one you find.'
+let DATA=`
+#Plant eaters
+Rabbit|Round, pea-sized balls of chewed grass, often in little heaps on lawns.
+Deer|Shiny dark pellets shaped like acorns or jelly beans, about ½ in, in a pile.
+Squirrel|Small oval pellets with rounded ends, under trees and feeders.
+Mouse|Rice-grain sized, dark, with pointed ends, along walls and in cupboards.
+Rat|Bigger than mouse, ½ to ¾ in, shaped like a capsule with blunt ends.
+Goose|Green, finger-thick tubes on lawns and paths near water.
+#Meat eaters
+Fox|A twisted rope with a pointed tail, full of fur, seeds or beetle bits, left on rocks or tufts to mark the spot.
+Coyote|Like fox but thicker, about 1 in across, often full of hair and bone.
+Raccoon|Blunt tubes in shared toilets at the foot of trees, on logs or on roofs.
+Bobcat|Segmented and rounded, sometimes scraped over with soil.
+Otter|Black and tarry, packed with fish scales and bones, on rocks by water. Smells musky.
+Bear|A big heap. In summer it is often a pile of berries and seeds.
+#Small surprises
+Bat|Like mouse droppings but they crumble into shiny insect bits. Found under roosts.
+Songbird|Small and runny with a white cap. The white is how birds get rid of waste water.
+Owl pellet|Not a dropping: a gray ball of fur and bones coughed up under a roost.
+Caterpillar|Tiny ridged pellets under chewed leaves. Look up to find who made them.
+`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),L=[],km=0,sp=SAY&&self.speechSynthesis
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let up=()=>{let n=0;L.map((k,i)=>k.classList.toggle('on',on.has(i+''))&&n++);p.textContent=n+' of '+L.length+' '+DONE;bar.style.width=n/L.length*100+'%';sv([...on]+'')}
+DATA.trim().split('\n').map(l=>{if(l[0]=='#')return g.append(el('h3',l.slice(1)))
+let[a,b,d]=l.split('|'),i=L.length+'',r=el('div','','r'),k=el('button','','k')
+if(d){km+=+d;g.append(el('small','↓ '+d+' '+UNIT))}
+k.append(el('b',a),el('span',b));k.onclick=()=>{on.delete(i)||on.add(i);up()};r.append(k)
+if(sp){let s=el('button','🔊');s.ariaLabel='Say it';s.onclick=()=>{let u=new SpeechSynthesisUtterance(a);u.lang=SAY;speechSynthesis.cancel();speechSynthesis.speak(u)};r.append(s)}
+g.append(r);L.push(k)})
+t.textContent=INTRO+(km?' Total '+km.toFixed(1)+' '+UNIT+'.':'')+(SAY&&!sp?' No speech on this device.':'')
+up()</script>

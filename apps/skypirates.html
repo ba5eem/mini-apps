@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sky Pirates</title><meta name=icon content=🪝><meta name=theme-color content=#2a3550><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='sp',TITLE='Sky Pirates',ITEM='',BG='#2a3550'
+let DATA=`
+1|Your airship, the Kestrel, carries the town's winter grain. At sunset a black balloon rises out of the clouds: sky pirates, grappling hooks ready.|Climb into the clouds to hide>2|Hold course and raise the flag>3
+2|Inside the cloud you can see nothing. The pirate engine thrums close by, then a hook bites your railing.|Cut the rope>4|Climb the rope to their ship>5
+3|Captain Vell swings aboard, all grin and goggles. "Grain or gas bag," she says. "Choose."|Offer half the grain>6|Grab a grappling hook of your own>5+hook
+4|The rope falls away. You burst from the cloud straight into a lightning storm, and the pirates follow.|Dive below the storm>E2|Signal the pirates to turn back>6
+5|You land on the pirate deck. The crew are thin children and old sailors, eating bread crusts. The grain was never for selling.|Tell Vell about the town's hunger>6|Hook the pirate rudder>E3?hook|Run back to the Kestrel>E2
+6|Vell lowers her cutlass. "Our valley's crops failed. We raid or we starve." Beneath you both, two towns sit an hour apart.|Share the grain and make a trade route>E1|Pretend to agree, then call the sky guard>E4
+E1|The Grain Road|Every month the Kestrel and the black balloon fly side by side. Vell's valley sends wool, your town sends bread, and nobody raids.
+E2|Lightning|You dive under the storm. The pirates do not, and their balloon flickers and falls. You land safe, with full holds and an uneasy heart.
+E3|Rudderless|Your hook jams the pirate rudder and their ship spins helplessly. Vell laughs as she drifts away. "Next time, Captain." There will be a next time.
+E4|The Sky Guard|The guard arrives in silver ships and the pirates scatter. Your grain is safe, but that winter you hear of a valley where no smoke rises.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>The Weather Witch</title><meta name=icon content=⛈️><meta name=theme-color content=#283a4a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='ww',TITLE='The Weather Witch',ITEM='',BG='#283a4a'
+let DATA=`
+1|You are the new weather witch of Fernhollow. Your teacher left you a jar of wind, a cloud on a string and one rule: the weather always comes back around.|Visit the village square>2|Read the teacher's notebook>3
+2|The farmers want rain for their wheat. The baker wants sun for the harvest fair tomorrow. Both glare at you.|Let the cloud go over the fields>4|Keep the sky clear for the fair>5
+3|The notebook says: "Rain borrowed is rain owed. Ask the river before you ask the sky."|Walk to the river>6+river|Go to the square>2
+4|Rain falls on the wheat and the farmers cheer. But the cloud keeps growing, dark and heavy.|Open the jar of wind>7|Sing the cloud down>E2
+5|The fair is golden and bright. That night the fields crack in the heat and the farmers say nothing to you.|Call rain at midnight>4|Wait it out>E3
+6|The river is low and grumbling. "Everyone takes my water," it says. "No one gives it back."|Promise to send the rain back to it>4+promise|Ask what it wants>7
+7|A storm swirls over Fernhollow. The wind jar is open and roaring, and the cloud tugs at its string.|Send the storm up the river>E1?promise|Tie the cloud to the old oak>E4|Let go of everything>E5
+E1|Balance|The storm rains on the hills and the river swells. The fields drink, the fair stays dry and the river hums all night. You've learned the first rule.
+E2|Gentle Rain|Your song softens the cloud into drizzle. The fair is damp, the wheat is green and the baker forgives you by the next morning.
+E3|Drought|You let the sky be. A week later rain comes on its own, late but welcome. The farmers learn patience, and so do you.
+E4|Tethered|The oak holds the cloud fast. It rains on that one tree for a year, and children come to stand under it on hot days.
+E5|Wild Weather|The storm blows your hat to the next valley and floods the square. It takes months to set things right, and your teacher hears all about it.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

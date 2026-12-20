@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dragon Rider School</title><meta name=icon content=🐉><meta name=theme-color content=#3a2a20><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='drs',TITLE='Dragon Rider School',ITEM='',BG='#3a2a20'
+let DATA=`
+1|First day at the Eyrie. Your dragon is Ember, a young red with one torn wing and a temper. The flight master points at the cliff edge.|Offer Ember a smoked fish>2+friend|Climb straight on>3
+2|Ember sniffs the fish, swallows it whole and lowers her neck for you. Her scales are warm as a kettle.|Strap into the saddle>4|Check the torn wing first>5
+3|Ember bucks. You cling to her spikes as she leaps off the cliff and drops like a stone.|Pull back on the reins>6|Lean low and trust her>4
+4|Wind roars. Ember beats hard, climbing over the pine forest. Below, the other students circle a tall stone ring.|Fly through the ring>7|Race the other students>6
+5|The tear is healing badly. Ember flinches when you touch it, then lets you rub salve along the edge.|Fly gently today>4+wing|Tell the master she isn't ready>E3
+6|The reins snap tight and Ember twists in fury. You are spinning toward the rocks.|Let go of the reins>7|Scream for help>E4
+7|A storm cloud rolls over the valley. The master's horn calls everyone home, but a student below is stuck on a ledge.|Swoop down for the student>E1?friend|Turn Ember into the wind>E2?wing|Head home>E5
+E1|Rider|Ember drops, snatches the student in her claws and lands softly at the Eyrie. The master pins a bronze wing to your coat. Ember snorts smoke, pleased.
+E2|Steady Wings|Ember's mended wing holds firm in the gale. You glide home slow and steady, last but unhurt, and she nuzzles you at the stable door.
+E3|Healer|You spend a month nursing Ember instead of flying. The master says you have the patience riders lack. Next spring you fly first.
+E4|Caught|The master's old dragon catches you both in the air. No harm done, but you're sweeping the stables for a week.
+E5|Safe Home|You land in time. Later the stranded student is rescued by a teacher, and you wonder what Ember could have done.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

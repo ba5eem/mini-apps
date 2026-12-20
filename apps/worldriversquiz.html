@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>World Rivers Quiz</title><meta name=icon content=🚣><meta name=theme-color content=#155e63><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#155e63;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#155e63}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='',N=10,ASK=q=>q
+let DATA=`The longest river in Africa:Nile,The river carrying the most water on Earth:Amazon,The longest river in Asia:Yangtze,The longest river in Europe:Volga,The longest river in Australia:Murray,The river that flows through Cairo:Nile,The river that flows through Paris:Seine,The river that flows through London:Thames,The river that flows through Vienna and Budapest:Danube,The river that flows through Baghdad:Tigris,The river that flows through Rome:Tiber,The river that flows through Cologne:Rhine,The river that flows through Lisbon:Tagus,The river that meets the sea at Shanghai:Yangtze,The river that formed the Grand Canyon:Colorado,The river that flows over Victoria Falls:Zambezi,The river Hindus hold most sacred:Ganges,The river that crosses the equator twice:Congo,The deepest river in the world:Congo,The river named for its yellow silt in China:Yellow,The river Pakistan's farms depend on most:Indus,The river that flows through Phnom Penh:Mekong,The river that flows through Saint Louis and New Orleans:Mississippi,The river that ends in the Gulf of Mexico at New Orleans:Mississippi,The river that flows through Bamako and Niamey:Niger,The river at the heart of ancient Mesopotamia with the Tigris:Euphrates,The river that forms much of the US–Mexico border:Rio Grande,The river that flows through Warsaw:Vistula,The river that flows through Prague:Vltava,The river Lewis and Clark followed west:Missouri,The longest river in Canada:Mackenzie,The river that flows through Montreal:Saint Lawrence,The river that runs through Florence:Arno,The river that flows through Kyiv:Dnipro,The Siberian river joined by the Irtysh:Ob,The river that flows through Delhi:Yamuna,The river that flows through Bangkok:Chao Phraya`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

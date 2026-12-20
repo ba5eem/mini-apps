@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Brush Strokes</title><meta name=icon content=🎋><meta name=theme-color content=#efe6d2><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#efe6d2;color:#2a2420;font:15px system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;padding:62px 16px 0;font-size:22px;height:120px}h1 small{display:block;font:14px system-ui;opacity:.7}#V{flex:1;min-height:0;height:0;width:100%;touch-action:none;background:#f8f3e6}.m{display:flex;flex-wrap:wrap;gap:6px;padding:10px 10px max(14px,env(safe-area-inset-bottom))}button{flex:1 0 22%;font:inherit;color:inherit;border:0;border-radius:12px;background:#0001;min-height:46px;padding:0}.s{background:#0003}i{display:inline-block;width:18px;height:18px;border-radius:9px;vertical-align:middle}</style><h1>Brush Strokes<small>Draw slowly for thick strokes, fast for thin ones.</small></h1><canvas id=V></canvas><div class=m id=M></div><script>
+let x=V.getContext('2d'),K=['#1d1a17','#b22a1e','#1f3f6b','#7a7f86'],k=0,n=0,U=[],p,w,R=2,
+b=(t,f)=>{let e=document.createElement('button');e.innerHTML=t;e.onclick=f;M.append(e);return e},
+sv=()=>{try{localStorage.bs=V.toDataURL()}catch(e){}},
+ui=()=>[...M.children].map((e,i)=>e.className=i==n||i==k+2?'s':''),
+sz=()=>{let d=U.length?U[U.length-1]:0;V.width=V.clientWidth*R;V.height=V.clientHeight*R;x.setTransform(R,0,0,R,0,0);x.lineCap=x.lineJoin='round';if(d)x.putImageData(d,0,0)}
+sz()
+try{let im=new Image;im.onload=()=>x.drawImage(im,0,0,V.width/R,V.height/R);if(localStorage.bs)im.src=localStorage.bs}catch(e){}
+let pos=e=>{let r=V.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,t:e.timeStamp}}
+V.onpointerdown=e=>{V.setPointerCapture(e.pointerId);U.push(x.getImageData(0,0,V.width,V.height));U.length>15&&U.shift();p=pos(e);w=n?0:9;x.fillStyle=x.strokeStyle=K[k];if(!n){x.beginPath();x.arc(p.x,p.y,4,0,7);x.fill()}}
+V.onpointermove=e=>{if(!p)return;let q=pos(e),dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d<1.5)return
+if(n){x.beginPath();x.moveTo(p.x-5,p.y+5);x.lineTo(p.x+5,p.y-5);x.lineTo(q.x+5,q.y-5);x.lineTo(q.x-5,q.y+5);x.fill();x.lineWidth=1;x.stroke()}
+else{let v=d/Math.max(q.t-p.t,4),t=Math.max(2,18-v*7);w+=(t-w)*.25;x.lineWidth=w;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}
+p=q}
+V.onpointerup=V.onpointercancel=()=>{if(p){p=0;sv()}}
+b('Brush',()=>{n=0;ui()});b('Nib',()=>{n=1;ui()})
+K.map((c,i)=>b('<i style=background:'+c+'></i>',()=>{k=i;ui()}).ariaLabel='Ink '+(i+1))
+b('Undo',()=>{let d=U.pop();if(d){x.putImageData(d,0,0);sv()}})
+b('Clear',()=>{U.push(x.getImageData(0,0,V.width,V.height));x.clearRect(0,0,V.width,V.height);sv()})
+onresize=()=>{U.push(x.getImageData(0,0,V.width,V.height));sz()};ui()</script>

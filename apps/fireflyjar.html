@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Firefly Jar</title><meta name=icon content=🪲><meta name=theme-color content=#0a1530><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,l=0,ac,R0=Math.random
+let B=(f,d,y='sine')=>{try{ac=ac||new AudioContext;let o=ac.createOscillator(),q=ac.createGain(),z=ac.currentTime;o.type=y;o.frequency.value=f;q.gain.setValueAtTime(.15,z);q.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(q).connect(ac.destination);o.start();o.stop(z+d)}catch(e){}}
+let T=(m,y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let Q=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}x.setTransform(k,0,0,k,0,0);x.textAlign='center';return e}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let Fs=[],pt=[],dr=0,on=0,s=0,b=0,tm=0,pl=0,fl=0,fx=[],w=0
+try{b=+localStorage.fireflyjar||0}catch(e){}
+let nf=()=>({x:R0()*W,y:150+R0()*(H-240),a:R0()*P,v:30+R0()*30,g:R0()*P})
+let sd=(p,a,c)=>{let u=c[0]-a[0],v=c[1]-a[1],t=Math.max(0,Math.min(1,((p.x-a[0])*u+(p.y-a[1])*v)/(u*u+v*v||1)));return Math.hypot(p.x-a[0]-u*t,p.y-a[1]-v*t)}
+let ins=p=>{let r=0;for(let i=0,j=pt.length-1;i<pt.length;j=i++){let[X,Y]=pt[i],[U,V]=pt[j];if(Y>p.y!=V>p.y&&p.x<(U-X)*(p.y-Y)/(V-Y)+X)r=!r}return r}
+let brk=()=>{dr=0;fl=.3;pt=[];B(160,.2,'square')}
+onpointerdown=e=>{if(!on){if(performance.now()<w)return;on=pl=1;s=0;tm=60;Fs=[...Array(12)].map(nf);B(520,.1)}dr=1;pt=[[e.clientX,e.clientY]]}
+onpointermove=e=>{if(!dr)return;let o=pt[pt.length-1];if(Math.hypot(e.clientX-o[0],e.clientY-o[1])>5)pt.push([e.clientX,e.clientY])}
+onpointerup=onpointercancel=()=>{if(!dr)return;dr=0;let n=pt.length,L=0;for(let i=1;i<n;i++)L+=Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1])
+if(n>8&&L>90&&Math.hypot(pt[0][0]-pt[n-1][0],pt[0][1]-pt[n-1][1])<60){let c=Fs.filter(ins);if(c.length){s+=c.length*(c.length+1)/2;c.forEach(f=>{fx.push({x:f.x,y:f.y,t:1});Object.assign(f,nf(),{x:R0()<.5?-10:W+10})});B(700+c.length*120,.3,'triangle')}}pt=[]}
+let Z=n=>{let e=Q(n);if(!Fs.length)Fs=[...Array(12)].map(nf);x.fillStyle=fl>0?'#401030':'#0a1530';fl-=e;x.fillRect(0,0,W,H)
+x.fillStyle='#061008';x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=12)x.lineTo(i,H-28-Math.sin(i*.7)*12);x.lineTo(W,H);x.fill()
+if(on){tm-=e;if(tm<=0){on=0;dr=0;pt=[];b=Math.max(b,s);w=n+800;try{localStorage.fireflyjar=b}catch(e){}}}
+let sp=on?1+(60-tm)/40:.6
+Fs.forEach(f=>{f.a+=(R0()-.5)*3*e;f.x+=Math.cos(f.a)*f.v*sp*e;f.y+=Math.sin(f.a)*f.v*sp*e;if(f.x<10||f.x>W-10)f.a=Math.PI-f.a;if(f.y<150||f.y>H-80)f.a=-f.a;f.x=Math.max(5,Math.min(W-5,f.x));f.y=Math.max(145,Math.min(H-75,f.y));f.g+=e*3
+let q=.5+.5*Math.sin(f.g),r=x.createRadialGradient(f.x,f.y,0,f.x,f.y,18);r.addColorStop(0,`rgba(230,255,120,${.4+q*.6})`);r.addColorStop(1,'rgba(200,255,80,0)');x.fillStyle=r;x.fillRect(f.x-18,f.y-18,36,36);D(f.x,f.y,3,'#ffd')
+if(dr)for(let i=1;i<pt.length;i++)if(sd(f,pt[i-1],pt[i])<9){brk();break}})
+fx=fx.filter(f=>{f.t-=e;f.y-=e*90;D(f.x,f.y,4,`rgba(255,255,160,${f.t})`);return f.t>0})
+if(pt.length>1){x.strokeStyle='#cdf';x.lineWidth=3;x.lineJoin='round';x.beginPath();pt.forEach(p=>x.lineTo(p[0],p[1]));x.stroke();D(pt[0][0],pt[0][1],6,'#cdf8')}
+if(on){T(s,78,40);T(Math.ceil(tm)+' s',110,16,'#9ad')}else{T('FIREFLY JAR',H*.22,38,'#ef8');T(pl?`Caught ${s}   Best ${b}`:'Draw a loop around fireflies to catch them.',H*.22+38,pl?22:16,'#cde');T("Don't touch any. More per loop scores more.",H*.22+64,14,'#9ad');T('Tap to play',H*.6,24,'#ef8');if(b&&!pl)T('Best '+b,H*.6+30,15,'#9ad')}
+requestAnimationFrame(Z)}
+Z(0)</script>

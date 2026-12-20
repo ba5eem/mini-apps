@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sheep Herd</title><meta name=icon content=🐑><meta name=theme-color content=#5a9a3a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,l=0,ac,R0=Math.random
+let B=(f,d,y='sine')=>{try{ac=ac||new AudioContext;let o=ac.createOscillator(),q=ac.createGain(),z=ac.currentTime;o.type=y;o.frequency.value=f;q.gain.setValueAtTime(.15,z);q.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(q).connect(ac.destination);o.start();o.stop(z+d)}catch(e){}}
+let T=(m,y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let Q=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}x.setTransform(k,0,0,k,0,0);x.textAlign='center';return e}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let Sh=[],dg={x:0,y:0},tg=null,on=0,lv=1,b=0,tm=0,res=''
+try{b=+localStorage.sheepherd||0}catch(e){}
+let pen=()=>[W/2-90,150,W/2+90,270]
+let go=n=>{lv=n;let[a,,c,d]=pen();Sh=[...Array(3+lv*2)].map(_=>({x:30+R0()*(W-60),y:d+80+R0()*(H-d-190),vx:0,vy:0,p:0,a:R0()*P}));dg={x:W/2,y:H-60};tm=30+lv*5;on=1;B(500,.1)}
+onpointerdown=e=>{if(!on){go(res=='win'?lv+1:1);res=''}tg=[e.clientX,e.clientY]}
+onpointermove=e=>{if(tg)tg=[e.clientX,e.clientY]}
+onpointerup=onpointercancel=()=>tg=null
+let Z=n=>{let e=Q(n),[a,t,c,d]=pen(),g=36;if(!Sh.length){go(1);on=0}x.fillStyle='#5a9a3a';x.fillRect(0,0,W,H)
+x.fillStyle='#4a8a30';x.fillRect(a,t,c-a,d-t);x.strokeStyle='#d9b77a';x.lineWidth=6;x.beginPath();x.moveTo(W/2-g,d);x.lineTo(a,d);x.lineTo(a,t);x.lineTo(c,t);x.lineTo(c,d);x.lineTo(W/2+g,d);x.stroke()
+if(on){tm-=e;if(tg){let u=tg[0]-dg.x,v=tg[1]-dg.y,m=Math.hypot(u,v),s=Math.min(m,380*e);if(m>1){dg.x+=u/m*s;dg.y+=v/m*s}}
+Sh.forEach(s=>{let u=s.x-dg.x,v=s.y-dg.y,m=Math.hypot(u,v)
+if(!s.p&&m<120){s.vx+=u/m*900*e*(1.2-m/120);s.vy+=v/m*900*e*(1.2-m/120)}else{s.a+=(R0()-.5)*2*e;s.vx+=Math.cos(s.a)*20*e;s.vy+=Math.sin(s.a)*20*e}
+Sh.forEach(o=>{let u=s.x-o.x,v=s.y-o.y,m=Math.hypot(u,v);if(o!=s&&m<26&&m>0){s.vx+=u/m*200*e;s.vy+=v/m*200*e}})
+let k=Math.hypot(s.vx,s.vy);if(k>150){s.vx*=150/k;s.vy*=150/k}s.vx*=1-2*e;s.vy*=1-2*e
+let X=s.x+s.vx*e,Y=s.y+s.vy*e,r=12
+if(s.p){X=Math.max(a+r,Math.min(c-r,X));Y=Math.max(t+r,Math.min(d-r,Y))}else{let I=X>a-r&&X<c+r&&Y>t-r&&Y<d+r;if(I&&!(s.x>a-r&&s.x<c+r&&s.y>t-r&&s.y<d+r)&&!(s.y>=d+r-1&&Math.abs(X-W/2)<g-r)){if(s.x>a-r&&s.x<c+r){Y=s.y;s.vy*=-.5}else{X=s.x;s.vx*=-.5}}if(I&&Y<d-r){s.p=1;B(700,.15,'triangle')}
+X=Math.max(r,Math.min(W-r,X));Y=Math.max(135,Math.min(H-r-10,Y))}s.x=X;s.y=Y})
+let k=Sh.filter(s=>s.p).length;if(k==Sh.length||tm<=0){on=0;res=k==Sh.length?'win':'lose';if(res=='win'){b=Math.max(b,lv);try{localStorage.sheepherd=b}catch(e){}B(880,.4,'triangle')}else B(150,.4,'square')}}
+Sh.forEach(s=>{D(s.x,s.y,12,'#fff');D(s.x+(s.vx>0?9:-9),s.y-3,6,'#333')})
+D(dg.x,dg.y,14,'#7a4a24');D(dg.x,dg.y-8,7,'#5a3418')
+let k=Sh.filter(s=>s.p).length
+T(on?`Level ${lv}   ${k}/${Sh.length}   ${Math.ceil(tm)} s`:'Best: level '+b,90,20)
+if(!on){x.fillStyle='#2a5a1ab0';x.fillRect(0,H*.45,W,170);T(res=='win'?`Level ${lv} penned!`:res?`Time\u2019s up on level ${lv}`:'SHEEP HERD',H*.45+50,30);T(res?'':'Drag to move the dog. Sheep run from it.',H*.45+86,16);T(res=='win'?'Tap for the next level':res?'Tap to start again':'Steer every sheep into the pen.',H*.45+112,16,'#ffd')}
+requestAnimationFrame(Z)}
+Z(0)</script>

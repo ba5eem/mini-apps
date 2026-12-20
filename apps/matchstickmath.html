@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Matchstick Math</title><meta name=icon content=🧨><meta name=theme-color content=#22252b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:56px 12px max(24px,env(safe-area-inset-bottom));background:#22252b;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}p{margin:6px 0 0;opacity:.85;min-height:46px}canvas{width:100%;max-width:460px;margin:24px auto;display:block;background:#2e3239;border-radius:14px}#n{display:flex;gap:8px;justify-content:center}button{font:inherit;color:#fff;border:0;border-radius:12px;background:#fff2;min-height:50px;padding:0 18px}</style><h1>Matchstick Math</h1><p id=t></p><canvas id=c></canvas><div id=n><button id=r>Reset</button><button id=k>Skip</button><button id=a>Show answer</button></div><script>
+let M=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'],S0=[],S,G,hand=null,sol,won=0,X=c.getContext('2d'),L=36,W=62,Y=40,sk=0
+try{won=+localStorage.mm||0}catch(e){}
+let P={a:[0,0,1,0],b:[1,0,1,1],c:[1,1,1,2],d:[0,2,1,2],e:[0,1,0,2],f:[0,0,0,1],g:[0,1,1,1],h:[0,1,1,1],v:[.5,.5,.5,1.5]}
+let slots=i=>i==1?'hv':i==2.5?'':'abcdefg',IDX=[0,1,2,4,5]
+let dig=s=>{let k=[...s].sort().join('');return k?M.indexOf(k):-2}
+let val=st=>{let[a,o,b,tn,u]=st.map((s,i)=>i==1?s:dig(s));if(a<0||b<0||u<0||tn==-1||!(o=='hv'||o=='h'))return;let r=(tn==-2?0:tn*10)+u;if(tn==0)return;return(o=='h'?a-b:a+b)==r}
+let enc=n=>n>9?[M[n/10|0],M[n%10]]:['',M[n]]
+let moves=st=>{let out=[];st.forEach((s,i)=>[...s].forEach(x=>st.forEach((q,j)=>[...slots(IDX[j]==1?1:0)].forEach(y=>{if(i==j&&x==y)return;let n=st.slice();n[i]=n[i].replace(x,'');if(n[j].includes(y))return;n[j]+=y;out.push([n,i,x,j,y])}))));return out}
+let make=()=>{for(;;){let a=Math.random()*10|0,b=Math.random()*10|0,p=Math.random()<.5;if(!p&&b>a)[a,b]=[b,a];let st=[M[a],p?'hv':'h',M[b],...enc(p?a+b:a-b)],m=moves(st).filter(m=>val(m[0])===false);if(m.length){let q=m[Math.random()*m.length|0];sol=st;return q[0]}}}
+let fit=()=>{c.width=6*W*2;c.height=(2*L+2*Y)*2;X.setTransform(2,0,0,2,0,0)}
+let seg=(i,s)=>{let x=10+IDX[i]*W+(i==1?6:0),q=P[s],l=i==1?24:L,y=Y+(i==1?L-l:0);return[x+q[0]*l,y+q[1]*l,x+q[2]*l,y+q[3]*l]}
+let line=(p,on,sel)=>{X.lineCap='round';X.lineWidth=on?7:3;X.strokeStyle=sel?'#ffd54a':on?'#e9c98f':'#ffffff18';X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(p[2],p[3]);X.stroke();if(on){X.fillStyle=sel?'#ffd54a':'#d1453b';X.beginPath();X.arc(p[0]+(p[2]-p[0])*.06,p[1]+(p[3]-p[1])*.06,5,0,7);X.fill()}}
+let draw=()=>{X.clearRect(0,0,c.width,c.height);S.forEach((s,i)=>[...slots(IDX[i]==1?1:0)].forEach(x=>line(seg(i,x),s.includes(x),hand&&hand[0]==i&&hand[1]==x)))
+let ex=10+3*W+4;X.fillStyle='#e9c98f';X.fillRect(ex,Y+L-10,30,6);X.fillRect(ex,Y+L+5,30,6)
+let ok=val(S),moved=hand?0:S.reduce((n,s,i)=>n+[...s].filter(x=>!S0[i].includes(x)).length,0)
+if(ok&&moved==1&&!G){G=1;won++;try{localStorage.mm=won}catch(e){}}
+t.textContent=G?`Correct! Solved ${won}. Tap Skip for the next one.`:hand?'Tap a gap to place the match, or tap it to put it back':moved?'That is not right yet. Tap Reset to try again':`Move one match to make it true · Solved ${won}`}
+c.onclick=e=>{if(G)return;let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/2/r.width,y=(e.clientY-r.top)*c.height/2/r.height,best,bd=1e9
+S.forEach((s,i)=>[...slots(IDX[i]==1?1:0)].forEach(z=>{let p=seg(i,z),d=Math.hypot(x-(p[0]+p[2])/2,y-(p[1]+p[3])/2);if(d<bd){bd=d;best=[i,z]}}))
+if(bd>30)return;let[i,z]=best,moved=S.reduce((n,s,j)=>n+[...s].filter(x=>!S0[j].includes(x)).length,0)
+if(hand){if(hand[0]==i&&hand[1]==z){hand=null}else if(!S[i].includes(z)){S[hand[0]]=S[hand[0]].replace(hand[1],'');S[i]+=z;hand=null}}else if(S[i].includes(z)&&!moved)hand=best;draw()}
+let go=()=>{S0=make();S=S0.slice();G=0;hand=null;draw()}
+r.onclick=()=>{S=S0.slice();G=0;hand=null;draw()}
+k.onclick=go
+a.onclick=()=>{S=sol.slice();G=2;hand=null;draw();t.textContent='One answer is shown. Tap Skip for a new one.'}
+fit();go()</script>

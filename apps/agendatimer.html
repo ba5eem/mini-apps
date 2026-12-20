@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Agenda Timer</title><meta name=icon content=🕑><meta name=theme-color content=#1f4e79><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#1f4e79;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}input{user-select:text}::placeholder{color:#fffb}.r{display:flex;gap:8px;margin:8px 0}.r>*{flex:1}.on{background:#fff;color:#000}h3{margin:14px 0 4px;font-size:14px;opacity:.75;text-align:left}#L div{display:flex;align-items:center;gap:8px;text-align:left;border-bottom:1px solid #fff2;padding:2px 0;min-height:44px}#L span{flex:1}#L button{background:0;padding:0 10px;opacity:.7}.big{font:700 64px/1.1 system-ui;font-variant-numeric:tabular-nums;margin:8px 0}.ov{color:#ff8a80}#L .cu{background:#fff2;border-radius:10px;padding-left:8px}#L .dn{opacity:.55}</style><div id=N style="min-height:24px"></div><div class=big id=C>0:00</div><div id=T style=opacity:.8></div><div class=r><button id=B class=on onclick=go()>Start</button><button onclick=nx()>Next item</button><button onclick=rs()>Reset</button></div><h3>Agenda</h3><div id=L></div><div class=r><input id=it placeholder="Item" style=flex:3><input id=mn inputmode=numeric placeholder=Min><button onclick=add()>Add</button></div><script>
+let ld=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},sv=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}}
+let fm=s=>{let n=s<0;s=Math.abs(Math.round(s));return(n?"−":"")+(s/60|0)+":"+String(s%60).padStart(2,"0")}
+let A;bp=(f=880,d=.3)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
+bz=()=>{try{self.mini&&mini("buzz")}catch(e){}}
+let G=ld('ag',[{n:'Welcome',m:2},{n:'Updates',m:10},{n:'Decisions',m:15},{n:'Next steps',m:3}]),i=-1,U=[],run=0,lt,warn
+let es=s=>s.replace(/</g,'&lt;')
+add=()=>{let m=parseFloat(mn.value);if(!it.value.trim()||!(m>0))return;G.push({n:it.value.trim(),m});sv('ag',G);it.value=mn.value='';draw()}
+del=k=>{if(k>i)G.splice(k,1),sv('ag',G),draw()}
+let tick=()=>{let n=Date.now();if(run&&i>=0){U[i]+=(n-lt)/1e3;let l=G[i].m*60-U[i];if(l<=0&&!warn)warn=1,bp(660,.6),bz()}lt=n}
+go=()=>{tick();if(i<0){if(!G.length)return;i=0;U=G.map(_=>0)}run=!run;draw()}
+nx=()=>{tick();if(i<0)return go();warn=0;if(++i>=G.length){i=G.length-1;run=0;N.textContent='Done';bp(990,.4)}else bp(880,.15);draw()}
+rs=()=>{run=0;i=-1;U=[];warn=0;draw()}
+let draw=()=>{let c=G[i],P=G.reduce((s,g)=>s+g.m*60,0),l=c?c.m*60-U[i]:P
+if(N.textContent!='Done'||i<0)N.textContent=c?'Now: '+c.n:'Tap Start to begin'
+C.textContent=fm(l);C.className='big'+(l<0?' ov':'')
+T.textContent=c?'Total '+fm(U.reduce((s,u)=>s+u,0))+' of '+fm(P):'Planned '+P/60+' min'
+B.textContent=run?'Pause':'Start'
+L.innerHTML=G.map((g,k)=>`<div class=${k==i?'cu':k<i?'dn':''}><span>${es(g.n)}</span>${k<=i&&U[k]?fm(U[k])+' / ':''}${g.m} min${k>i?`<button onclick=del(${k}) aria-label=Remove>✕</button>`:''}</div>`).join('')}
+setInterval(()=>{tick();draw()},250);draw()</script>

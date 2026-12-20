@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Screen Ruler Grid</title><meta name=icon content=📱><meta name=theme-color content=#111><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:#111;font:600 16px system-ui;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0}#i{position:fixed;top:52px;left:0;right:0;text-align:center;pointer-events:none;font-size:15px}#c{position:fixed;left:12px;right:12px;bottom:0;padding-bottom:max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:8px;transition:opacity .3s}button{height:50px;border:0;border-radius:12px;font:inherit;background:rgba(40,40,40,.85);color:#fff}#c.h{opacity:0;pointer-events:none}</style><canvas id=v></canvas><div id=i></div><div id=c><button id=sm>Finer</button><button id=lg>Wider</button><button id=md></button><button id=bg></button><button id=cl>Color</button><button id=ce></button><button id=lk style="grid-column:span 2">Hide buttons</button></div><script>
+let x=v.getContext('2d'),P=devicePixelRatio,W,H,o={g:40,m:0,b:0,c:0,ce:1},M=['Grid','Thirds','Both'],C=['#ff3b30','#34c759','#0a84ff','#ffd60a','#888'],hid=0
+try{Object.assign(o,JSON.parse(localStorage.srg))}catch(e){}
+let sv=()=>{try{localStorage.srg=JSON.stringify(o)}catch(e){}},
+sp=()=>o.g,
+L=(a,b,c2,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke()},
+dr=()=>{W=innerWidth;H=innerHeight;v.width=W*P;v.height=H*P;x.setTransform(P,0,0,P,0,0);let col=C[o.c];x.fillStyle=o.b?'#fff':'#111';x.fillRect(0,0,W,H);x.strokeStyle=col
+if(o.m!=1){let s=sp(),cx=W/2,cy=H/2,n=0;x.lineWidth=1;x.globalAlpha=.55
+for(let k=-Math.ceil(cx/s);k*s<=cx;k++){let X=cx+k*s;x.lineWidth=k%5?1:2;L(X,0,X,H)}
+for(let k=-Math.ceil(cy/s);k*s<=cy;k++){let Y=cy+k*s;x.lineWidth=k%5?1:2;L(0,Y,W,Y)}x.globalAlpha=1}
+if(o.m){x.lineWidth=2;for(let k=1;k<3;k++){L(W*k/3,0,W*k/3,H);L(0,H*k/3,W,H*k/3)}}
+if(o.ce){x.lineWidth=3;L(W/2-24,H/2,W/2+24,H/2);L(W/2,H/2-24,W/2,H/2+24);x.lineWidth=1;L(0,0,W,H);L(W,0,0,H)}
+i.style.color=o.b?'#111':'#fff';i.textContent=o.m==1?'Rule of thirds':o.g+' pt squares from the center, bold every 5th'
+md.textContent=M[o.m];bg.textContent=o.b?'Dark':'Light';ce.textContent=o.ce?'No X':'Center X';sv()}
+sm.onclick=()=>{o.g=Math.max(10,o.g-(o.g>40?20:10));dr()}
+lg.onclick=()=>{o.g=Math.min(200,o.g+(o.g>=40?20:10));dr()}
+md.onclick=()=>{o.m=(o.m+1)%3;dr()};bg.onclick=()=>{o.b^=1;dr()};cl.onclick=()=>{o.c=(o.c+1)%C.length;dr()};ce.onclick=()=>{o.ce^=1;dr()}
+lk.onclick=e=>{e.stopPropagation();hid=1;c.className='h';i.textContent='Tap anywhere to show buttons'}
+v.onclick=()=>{if(hid){hid=0;c.className='';dr()}}
+onresize=dr;dr()</script>

@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Stand-Up Timer</title><meta name=icon content=🧑‍💼><meta name=theme-color content=#2d4a3e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#2d4a3e;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}input{user-select:text}::placeholder{color:#fffb}.r{display:flex;gap:8px;margin:8px 0}.r>*{flex:1}.on{background:#fff;color:#000}h3{margin:14px 0 4px;font-size:14px;opacity:.75;text-align:left}#L div{display:flex;align-items:center;gap:8px;text-align:left;border-bottom:1px solid #fff2;padding:2px 0;min-height:44px}#L span{flex:1}#L button{background:0;padding:0 10px;opacity:.7}.big{font:700 64px/1.1 system-ui;font-variant-numeric:tabular-nums;margin:8px 0}.ov{color:#ff8a80}#L .cu{background:#fff2;border-radius:10px;padding-left:8px}#L .dn{opacity:.55}</style><div id=N style=min-height:24px>Add your team, then Start</div><div class=big id=C>1:00</div><div class=r id=D></div><div class=r><button id=B class=on onclick=go()>Start</button><button onclick=nx()>Next person</button><button onclick=sh()>Shuffle</button></div><h3>Team <small id=T></small></h3><div id=L></div><div class=r><input id=nm placeholder=Name style=flex:3><button onclick=add()>Add</button></div><script>
+let ld=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},sv=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}}
+let fm=s=>{let n=s<0;s=Math.abs(Math.round(s));return(n?"−":"")+(s/60|0)+":"+String(s%60).padStart(2,"0")}
+let A;bp=(f=880,d=.3)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
+bz=()=>{try{self.mini&&mini("buzz")}catch(e){}}
+let P=ld('su',['Alex','Sam','Jo']),S=ld('sus',60),i=-1,U=[],run=0,lt,w
+let es=s=>s.replace(/</g,'&lt;')
+D.innerHTML=[30,60,90,120].map(s=>`<button onclick=S=${s},sv('sus',S),draw()>${fm(s)}</button>`).join('')
+add=()=>{let n=nm.value.trim();if(n&&i<0)P.push(n),sv('su',P),nm.value='',draw()}
+del=k=>{if(i<0)P.splice(k,1),sv('su',P),draw()}
+sh=()=>{if(i>=0)return;for(let k=P.length;k>1;){let j=Math.random()*k--|0;[P[k],P[j]]=[P[j],P[k]]}sv('su',P);draw()}
+let tick=()=>{let n=Date.now();if(run){U[i]+=(n-lt)/1e3;if(U[i]>=S&&!w)w=1,bp(660,.6),bz()}lt=n}
+go=()=>{tick();if(i<0){if(!P.length)return;i=0;U=P.map(_=>0)}else if(i>=P.length){i=-1;U=[];run=0;return draw()}run=!run;draw()}
+nx=()=>{tick();if(i<0)return go();if(i>=P.length)return;w=0;i++;if(i>=P.length)run=0,bp(990,.4);else bp(880,.15);draw()}
+let draw=()=>{let c=P[i],done=i>=P.length,l=c?S-U[i]:S,tot=U.reduce((s,u)=>s+u,0)
+N.textContent=done?'Done in '+fm(tot):c?'Speaking: '+c:'Add your team, then Start'
+C.textContent=fm(done?tot:l);C.className='big'+(c&&l<0?' ov':'')
+B.textContent=done?'New stand-up':run?'Pause':'Start'
+D.querySelectorAll('button').forEach((b,k)=>b.className=[30,60,90,120][k]==S?'on':'')
+T.textContent=P.length+' people · about '+Math.ceil(P.length*S/60)+' min'
+L.innerHTML=P.map((p,k)=>`<div class=${k==i?'cu':k<i?'dn':''}><span>${k+1}. ${es(p)}</span>${k<i||done?fm(U[k]):''}${i<0?`<button onclick=del(${k}) aria-label=Remove>✕</button>`:''}</div>`).join('')}
+setInterval(()=>{tick();draw()},250);draw()</script>

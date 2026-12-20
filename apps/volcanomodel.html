@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Volcano Model</title><meta name=icon content=🌫️><meta name=theme-color content=#2a1d2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 14px max(20px,env(safe-area-inset-bottom));background:#2a1d2e;color:#fff;font:600 16px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}canvas{width:100%;max-width:420px;aspect-ratio:1.2;border-radius:14px;display:block;margin:0 auto 10px}p{margin:0 0 10px;min-height:4em;opacity:.9}.r{display:flex;gap:6px;margin-bottom:8px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:6px}.on{background:#e85;color:#2a1d2e}#go{width:100%;background:#fff;color:#2a1d2e;min-height:56px}small{display:block;opacity:.7;margin:2px 0 4px}</style><canvas id=c width=420 height=350></canvas><p id=t>Pick the magma and how much gas it holds, then let the pressure build.</p><small>Magma</small><div class=r id=mg></div><small>Dissolved gas</small><div class=r id=gs></div><button id=go>Build pressure</button><script>
+let x=c.getContext('2d'),M=['Runny basalt','Andesite','Sticky rhyolite'],G=['Low','Medium','High'],m=0,g=1,P=0,run=0,F=0,pt=[]
+let row=(el,L,f)=>{el.replaceChildren(...L.map((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{if(run)return;f(i);paint()};return b}))}
+let paint=()=>{[...mg.children].map((b,i)=>b.className=i==m?'on':'');[...gs.children].map((b,i)=>b.className=i==g?'on':'')}
+row(mg,M,i=>m=i);row(gs,G,i=>g=i);paint()
+let K=[['#ff7a1a','#ffb347'],['#e0521a','#f08a4b'],['#b8381a','#d86a40']]
+let ex=()=>m+g
+let msg=()=>{let e=ex();return e<2?'Effusive eruption: runny, gas-poor magma lets bubbles escape easily, so lava pours out in rivers, like Hawaii.':e<3?'Strombolian bursts: gas bubbles grow and pop at the vent, flinging blobs of lava and building a cinder cone.':e<4?'Vulcanian blasts: thick magma plugs the vent until pressure breaks it, firing ash and blocks into the sky.':'Plinian eruption: sticky magma traps lots of gas, which shatters it into a towering ash column, like Vesuvius in 79 AD.'}
+let draw=()=>{x.fillStyle='#8fb7d9';x.fillRect(0,0,420,350);if(run==2&&ex()>2){x.fillStyle='#0004';x.fillRect(0,0,420,350)}
+x.fillStyle='#6b4a32';x.fillRect(0,250,420,100);x.fillStyle='#4e3626';x.beginPath();x.moveTo(40,250);x.lineTo(185,105);x.lineTo(235,105);x.lineTo(380,250);x.fill()
+let k=K[m];x.fillStyle=k[0];x.beginPath();x.ellipse(210,315,90,26,0,0,7);x.fill()
+let lv=run?Math.min(1,P/100):P/100;x.fillRect(203,105+190*(1-lv),14,210*lv)
+x.fillStyle='#fff8';for(let i=0;i<g*4+2;i++){let a=(F*.02+i*1.7)%6.28;x.beginPath();x.arc(210+Math.cos(a)*60,315+Math.sin(a*2)*10,2+g,0,7);x.fill()}
+for(let q of pt){x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill()}
+x.fillStyle='#000a';x.fillRect(10,10,24,120);x.fillStyle=P>80?'#f43':'#fc4';x.fillRect(13,127-114*P/100,18,114*P/100);x.fillStyle='#fff';x.font='bold 13px system-ui';x.fillText('Pressure',40,24)}
+let tick=()=>{F++;if(run==1){P+=.6+m*.25+g*.35;if(P>=100){P=100;run=2;F=0;t.textContent=msg();try{if(self.mini)mini('buzz')}catch(e){}}}
+if(run==2){let e=ex(),k=K[m];for(let i=0;i<4;i++)if(e<2)pt.push({x:210,y:104,vx:(Math.random()-.5)*3,vy:-Math.random()*2,r:5,c:k[i%2],l:1});else pt.push({x:210+(Math.random()-.5)*14,y:104,vx:(Math.random()-.5)*(e*1.4),vy:-2-Math.random()*e*2.2,r:e>2?6+Math.random()*6:4,c:e>2?(Math.random()<.7?'#555':'#888'):k[i%2],l:0});P=Math.max(0,100-F/2);if(F>220){run=0;go.textContent='Build pressure again'}}
+for(let q of pt){q.x+=q.vx;q.y+=q.vy;if(q.l){let s=q.x<210?-1:1;if(q.y<250+Math.abs(q.x-210)*0){q.vx=s*1.1;q.vy=.95}if(q.y>250)q.vy=q.vx=0,q.r-=.05}else{q.vy+=ex()>2?-.02:.12;q.vx*=.99;if(ex()>2)q.r+=.06}}
+pt=pt.filter(q=>q.y>-40&&q.y<352&&q.r>.5).slice(-500);draw();requestAnimationFrame(tick)}
+go.onclick=()=>{if(run)return;pt=[];P=0;run=1;go.textContent='Pressure building...';t.textContent='Gas comes out of the magma as it rises, and the bubbles push harder and harder on the rock above.'}
+tick()</script>

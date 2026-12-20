@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cemetery Walk</title><meta name=icon content=🪦><meta name=theme-color content=#4a4f5c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#q{height:8px;border-radius:4px;background:#0003}#q i{display:block;height:8px;background:#fff}.r{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.k{flex:1;text-align:left;padding-left:44px;position:relative}.k:before{content:'○';position:absolute;left:14px;font-size:20px}.on{background:#fff5}.on:before{content:'✓'}.k span{display:block;opacity:.85}small{display:block;margin:0 0 6px 9px}</style><h1 id=h></h1><p id=t></p><div id=q><i id=bar></i></div><p id=p></p><div id=g></div><script>
+// ===== CONTENT =====
+// #Section, or Name|Note|m from last stop
+let ID='cemeterywalk',TITLE='Cemetery Walk',BG='#4a4f5c',DONE='graves visited',UNIT='ft',SAY=''
+let INTRO='A sample walk around the notable graves of a made-up 1840s town cemetery. Walk softly, keep to the paths and please don\'t touch the stones.'
+let DATA=`
+#Lower slope
+Lych Gate|The roofed gate where coffins once waited out of the rain. Built 1851.
+Captain Ezra Holt|Harbor master who rowed out to save 14 sailors in the gale of 1867. His stone shows an anchor.|200
+The Weaver Sisters|Three sisters who ran the town mill and paid for its first school.|260
+Dr. Amelia Crane|The town's first woman doctor, who rode out to farms in every season.|160
+#Upper slope
+The Drummer Boy|A 15-year-old soldier. Visitors still leave small flags here.|390
+Silas Penn, Clockmaker|His stone has a carved clock face set at the hour he died.|230
+The Angel|A marble angel carved in Italy and shipped over in 1889 for a grieving family.|200
+Mayor Ruth Barlow|Mayor for 22 years, who brought the railroad to town.|300
+Old Chapel|Now a small exhibit on stone carving and the meaning of grave symbols.|330
+`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),L=[],km=0,sp=SAY&&self.speechSynthesis
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let up=()=>{let n=0;L.map((k,i)=>k.classList.toggle('on',on.has(i+''))&&n++);p.textContent=n+' of '+L.length+' '+DONE;bar.style.width=n/L.length*100+'%';sv([...on]+'')}
+DATA.trim().split('\n').map(l=>{if(l[0]=='#')return g.append(el('h3',l.slice(1)))
+let[a,b,d]=l.split('|'),i=L.length+'',r=el('div','','r'),k=el('button','','k')
+if(d){km+=+d;g.append(el('small','↓ '+d+' '+UNIT))}
+k.append(el('b',a),el('span',b));k.onclick=()=>{on.delete(i)||on.add(i);up()};r.append(k)
+if(sp){let s=el('button','🔊');s.ariaLabel='Say it';s.onclick=()=>{let u=new SpeechSynthesisUtterance(a);u.lang=SAY;speechSynthesis.cancel();speechSynthesis.speak(u)};r.append(s)}
+g.append(r);L.push(k)})
+t.textContent=INTRO+(km?' Total '+km.toFixed(0)+' '+UNIT+'.':'')+(SAY&&!sp?' No speech on this device.':'')
+up()</script>
