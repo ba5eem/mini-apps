@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it was made · Mini Reader</title>
+<meta name="description" content="How whole apps ended up inside QR codes, and who designed and built it.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="logo" href="../"><img src="../icon.svg" alt="">Mini Reader</a><nav aria-label="Main"><a href="../library/">Library</a><a href="../about/" aria-current="page">About</a></nav></header>
+<main id="main">
+<div class="page">
+<h1>How it was made</h1>
+<p class="lead">It started with a question: if a QR code can hold a web address, can it hold the whole thing instead?</p>
+
+<dl class="nums">
+<div><dt>17</dt><dd>mini apps in the library</dd></div>
+<div><dt>1.7 KB</dt><dd>for the biggest one, packed</dd></div>
+<div><dt>2,953</dt><dd>characters is the most a code can hold</dd></div>
+<div><dt>0</dt><dd>servers behind any of them</dd></div>
+</dl>
+
+<h2>One file, squeezed hard</h2>
+<p>Each mini app is a single web page with its design and code inside it. It’s compressed, turned into plain text and drawn as a QR code. Scan it and the same steps run backwards.</p>
+
+<h2>Why it needs an app</h2>
+<p>The first version opened through a web link, so it still needed the internet. The goal was airplane mode. An iPhone’s camera won’t open a page stored inside a code, so Mini Reader does that one job. It scans the code, unpacks the app, runs it and keeps it in your collection.</p>
+
+<h2>Safe to scan</h2>
+<p>A code can come from anywhere, so Mini Reader treats every mini app as a stranger. It blocks them all from the internet and gives each one its own separate storage.</p>
+
+<h2>Every character counts</h2>
+<p>With so little room, there are no libraries, images or fonts. The pictures are emoji and simple shapes. One early game arrived with three characters missing and showed nothing but a blank screen.</p>
+
+<h2>Designed and built by CycleByte</h2>
+<p>CycleByte is my one-person software studio. I designed the idea, the app and this site, and directed the build. AI wrote the code. The mini apps and the tools that pack them are <a href="https://github.com/ba5eem/mini-apps">open on GitHub</a>.</p>
+
+<h2 id="support">Help with Mini Reader</h2>
+<p>If a code won’t scan, hold the phone so the whole code fills most of the screen, and turn up the brightness if you’re scanning from a display. For anything else, email <a href="mailto:hello@cyclebyte.dev?subject=Mini%20Reader%20help">hello@cyclebyte.dev</a>.</p>
+</div>
+
+<section class="wrap hire" id="hire">
+<div>
+<h2>Like how this works? I’m looking for my next team.</h2>
+<p class="motto">Curiosity is my constant.<br>Technology is my medium.</p>
+<p><b>Baseem</b>, software &amp; systems engineer, 9 years<br>Remote, any level, full-time or contract</p>
+<p>I’m a software and systems engineer. For nine years I’ve built software that connects people, data and the physical world: real-time maps and dashboards, IoT and wearable telemetry, drones, augmented reality, cloud platforms and the apps people use every day. I’ve done it at the University of Hawaiʻi’s Applied Research Laboratory, Microsoft and my studio, CycleByte. I’m looking for a remote engineering role at any level, full-time or contract.</p>
+<ul class="tags"><li>Real-time maps &amp; dashboards</li><li>IoT &amp; wearable telemetry</li><li>Drones</li><li>Augmented reality</li><li>Cloud platforms</li><li>Node.js</li><li>React</li><li>Postgres</li></ul>
+<p class="row" style="margin-top:28px"><a class="btn full" href="https://www.linkedin.com/in/bmissaghi/">Let’s talk</a><a class="btn" href="https://github.com/ba5eem/mini-apps">Read the code</a></p>
+</div>
+<div>
+<ul class="links">
+<li><a href="https://www.linkedin.com/in/bmissaghi/"><b>LinkedIn</b><span>Work history</span></a></li>
+<li><a href="https://github.com/ba5eem"><b>GitHub</b><span>Code and open source</span></a></li>
+<li><a href="https://cyclebyte.dev"><b>CycleByte</b><span>My studio</span></a></li>
+</ul>
+<h3 style="margin-top:36px">More of my projects</h3>
+<ul class="links">
+<li><a href="https://spectavi.cyclebyte.dev/"><b>Spectavi</b><span>iPhone AR app that identifies buildings and ships</span></a></li>
+<li><a href="https://conspectus.cyclebyte.dev/"><b>Conspectus</b><span>Common operating picture for researchers</span></a></li>
+<li><a href="https://portions.cyclebyte.dev/"><b>Portions</b><span>Food portion app</span></a></li>
+<li><a href="https://matchroom.cyclebyte.dev/"><b>Matchroom</b><span>Backgammon app</span></a></li>
+</ul>
+</div>
+</section>
+</main>
+<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer"><a href="../">Home</a><a href="../library/">Library</a><a href="../about/" aria-current="page">About</a><a href="../privacy/">Privacy</a><a href="../about/#support">Support</a><a href="../about/#hire">Hire me</a><a href="https://github.com/ba5eem/mini-apps">GitHub</a></nav></footer>
+<script src="../site.js"></script>
+</body>
+</html>
