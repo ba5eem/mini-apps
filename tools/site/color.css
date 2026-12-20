@@ -1,0 +1,19 @@
+/* The colour codes page. Pictures of codes are one pixel to a square, so they are scaled by whole numbers to stay sharp. */
+.color .qr{box-shadow:0 0 0 1px var(--line)}
+.color .qr img{width:calc(var(--n)*2px);max-width:none;height:auto;image-rendering:pixelated}
+.color figure{width:fit-content;max-width:100%}
+.color figcaption{margin-top:10px}
+.pair,.layers{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:flex-end;margin-top:24px}
+.scan{margin-top:20px}
+.scan .qr{padding:12px}
+.scan .qr img{width:calc(var(--n)*3px)}
+.scroll{overflow-x:auto;margin-top:28px;max-width:44em}
+.color table{border-collapse:collapse;width:100%;font-size:16px}
+.color caption{text-align:left;font-weight:600;font-size:18px;padding-bottom:8px}
+.color th,.color td{text-align:left;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+.color thead th{border-top:0;font:400 13px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--grey)}
+.color td:last-child,.color th:last-child{padding-right:0;white-space:nowrap}
+.color td.no{color:var(--hot);font-weight:600}
+@media(min-width:620px){
+  .scan .qr img{width:calc(var(--n)*4px)}
+}

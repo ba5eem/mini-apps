@@ -1,8 +1,15 @@
 // Usage: npm run qr -- <page.html> <out.png>   the app's code alone
+//        npm run qr -- <page.html> <out.png> --color   a colour code, which is smaller or holds three times as much (see tools/color.js)
 //        npm run qr -- <page.html> <out.svg>   ready to print, with a small code beside it for getting the reader app
-const fs = require('fs'), QR = require('qrcode'), { pack, size, LIMIT } = require('./pack'), { readerName, getLink } = require('../package.json');
-const [page, out] = process.argv.slice(2);
-if (!page || !out) { console.error('Usage: npm run qr -- <page.html> <out.png or out.svg>'); process.exit(1); }
+const fs = require('fs'), QR = require('qrcode'), { pack, packColor, size, LIMIT, COLOR_LIMIT } = require('./pack'), color = require('./color'), { readerName, getLink } = require('../package.json');
+const [page, out, how] = process.argv.slice(2);
+if (!page || !out || (how && (how !== '--color' || !/\.png$/i.test(out)))) { console.error('Usage: npm run qr -- <page.html> <out.png or out.svg>\n       npm run qr -- <page.html> <out.png> --color'); process.exit(1); }
+if (how) {
+  const text = packColor(fs.readFileSync(page, 'utf8')), code = color.layers(text);
+  fs.writeFileSync(out, color.png(code, { scale: 6, margin: 4 }));
+  console.log(`${out}: ${size(text)} of ${COLOR_LIMIT} bytes used, ${code.n} squares across`);
+  return;
+}
 const text = pack(fs.readFileSync(page, 'utf8'));
 
 // Sizes are in millimeters. Dense codes need about 75 mm to scan easily from paper.

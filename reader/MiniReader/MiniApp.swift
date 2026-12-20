@@ -11,17 +11,20 @@ nonisolated struct MiniApp: Codable, Identifiable, Equatable, Sendable {
 nonisolated enum MiniAppError: LocalizedError, Equatable {
     case notAMiniApp
     case damaged
+    /// One of the three layers of a colour code, without the other two.
+    case colorLayer
 
     var errorDescription: String? {
         switch self {
         case .notAMiniApp: "That doesn’t contain a nano app."
         case .damaged: "That nano app looks damaged. Try scanning or copying it again."
+        case .colorLayer: "That’s one part of a colour code. Scan the whole code with Bitzy’s camera."
         }
     }
 }
 
 nonisolated extension MiniApp {
-    /// Understands five forms:
+    /// Understands five forms. A colour code arrives already joined into the first (see `ColorCode`).
     /// - `miniapp:<packed>` – what `tools/pack.js` writes, which the iPhone Camera can also open
     /// - `miniapp:<base64url zlib>` – the form used before that
     /// - `data:text/html;base64,…` – plain, or zlib with `format=gz`
@@ -32,7 +35,9 @@ nonisolated extension MiniApp {
         let payload: String
         let isCompressed: Bool
 
-        if text.lowercased().hasPrefix("miniapp:") {
+        if ColorCode.isFirstLayer(text) {
+            throw MiniAppError.colorLayer
+        } else if text.lowercased().hasPrefix("miniapp:") {
             payload = String(text.dropFirst("miniapp:".count))
             if let packed = Data(packed: payload) {
                 guard let html = String(data: try packed.unpacked(), encoding: .utf8) else { throw MiniAppError.damaged }
@@ -83,7 +88,7 @@ nonisolated enum ScanResult: Equatable {
             do {
                 self = .app(try MiniApp(qrText: text))
                 return
-            } catch MiniAppError.damaged {
+            } catch MiniAppError.damaged, MiniAppError.colorLayer {
                 result = .damaged
             } catch {
                 if result == .other, let url = Self.webLink(text) { result = .link(url) }

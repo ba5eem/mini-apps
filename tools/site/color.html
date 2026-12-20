@@ -1,0 +1,71 @@
+<!--title: Colour codes-->
+<!--description: An experiment: three QR codes printed on top of each other in cyan, magenta and yellow, so one square holds three times as much.-->
+<!--files: color.css-->
+<main id="main">
+<div class="page color">
+<p class="mono">Research. An experiment, not a product yet.</p>
+<h1>Three codes in <em>one square.</em></h1>
+<p class="lead">A black-and-white code gets one bit from each square: ink or no ink. Print three codes on top of each other in cyan, magenta and yellow, and each square carries three.</p>
+
+<dl class="nums">
+<div><dt>{{COLOR_LIMIT}}</dt><dd>bytes fit in one colour code</dd></div>
+<div><dt>{{LIMIT}}</dt><dd>bytes fit in a black-and-white one</dd></div>
+<div><dt>{{C_NARROWER}}%</dt><dd>narrower, for the same nano app</dd></div>
+<div><dt>8</dt><dd>colours, made from three inks</dd></div>
+</dl>
+
+<h2>One that works</h2>
+<p>This is {{C_NAME}}, the biggest nano app in the library at {{C_KB}} KB, as an ordinary code and as a colour code. Both are drawn with squares the same size.</p>
+<div class="pair">
+<figure>{{C_BW}}<figcaption class="mono">Black and white, {{C_BW_N}} squares across</figcaption></figure>
+<figure><div class="qr"><img src="code.png" width="{{C_SIDE}}" height="{{C_SIDE}}" style="--n:{{C_SIDE}}" alt="Colour code for {{C_NAME}}"></div><figcaption class="mono">Colour, {{C_N}} squares across</figcaption></figure>
+</div>
+<p>And here it is bigger, for scanning.</p>
+<figure class="scan"><div class="qr"><img src="code.png" width="{{C_SIDE}}" height="{{C_SIDE}}" style="--n:{{C_SIDE}}" alt="Colour code for {{C_NAME}}, larger"></div><figcaption class="mono">{{C_NAME}}, {{C_KB}} KB, all of it in the code</figcaption></figure>
+
+<h2>How it works</h2>
+<p>Cyan ink soaks up red light and lets the rest through. Magenta soaks up green. Yellow soaks up blue. A camera records red, green and blue separately, so each of the three shows it a different code.</p>
+<div class="layers">
+<figure><div class="qr"><img src="cyan.png" width="{{C_SIDE}}" height="{{C_SIDE}}" style="--n:{{C_SIDE}}" alt="The cyan layer alone, an ordinary QR code"></div><figcaption class="mono">Cyan, read in red light</figcaption></figure>
+<figure><div class="qr"><img src="magenta.png" width="{{C_SIDE}}" height="{{C_SIDE}}" style="--n:{{C_SIDE}}" alt="The magenta layer alone, an ordinary QR code"></div><figcaption class="mono">Magenta, read in green light</figcaption></figure>
+<figure><div class="qr"><img src="yellow.png" width="{{C_SIDE}}" height="{{C_SIDE}}" style="--n:{{C_SIDE}}" alt="The yellow layer alone, an ordinary QR code"></div><figcaption class="mono">Yellow, read in blue light</figcaption></figure>
+</div>
+<p>Each layer is an ordinary QR code, so nothing new is needed to read one. Mini Reader takes a picture, looks at its red, green and blue one at a time, reads each with the iPhone’s own QR reader and joins the three pieces. The corner markers are the same in all three layers, which is why they stay black.</p>
+<p>A scanner that sees in grey reads the magenta layer alone, because green light is most of what makes a colour look bright. That layer says it is one of three, which is how Mini Reader knows to look closer.</p>
+
+<h2>How much fits</h2>
+<p>A black-and-white code holds {{LIMIT}} bytes of packed nano app. A colour code the same size holds {{COLOR_LIMIT}}, which is {{C_TIMES}} times as much. Every nano app in the library is under 2 KB, so one colour code has room for an app {{C_ROOM}} times the size of the biggest one here.</p>
+
+<h2>What the tests found</h2>
+<p>These are tests on pretend photos, not real ones. Each code was tilted, blurred, dimmed on one side, given grain and saved as a JPEG, {{T_PHOTOS}} times at each size. A size passes when at least 9 photos in 10 read back exactly. The numbers are how wide the code has to be in the photo, in pixels: smaller is better, because it means the code can be printed smaller or scanned from further away.</p>
+<div class="scroll">
+<table>
+<caption>The same nano app, {{T_APP_KB}} KB</caption>
+<thead><tr><th scope="col">Code</th><th scope="col">Squares across</th><th scope="col">Smallest that read</th></tr></thead>
+<tbody>{{T_APP_ROWS}}</tbody>
+</table>
+</div>
+<div class="scroll">
+<table>
+<caption>A code filled to the last byte, {{T_FULL_N}} squares across</caption>
+<thead><tr><th scope="col">Code</th><th scope="col">Bytes inside</th><th scope="col">Smallest that read</th></tr></thead>
+<tbody>{{T_FULL_ROWS}}</tbody>
+</table>
+</div>
+<ul>
+<li><b>It has to be a still photo.</b> Video keeps colour at half the sharpness of brightness. In a video frame the colour code needed as many pixels as the black-and-white one, so the gain was gone. In a still photo it needed {{T_SAVING}}% fewer. Mini Reader takes a still when it sees a colour code.</li>
+<li><b>Three times the app costs little.</b> A full colour code needed a picture {{T_FULL_COST}}% wider than a full black-and-white one, for {{C_TIMES}} times the bytes.</li>
+<li><b>Printing is the hard part.</b> Real inks are not pure: magenta soaks up some blue, cyan some green. With the inks as they are, the code never read. With the mixing undone, it did. So a printed colour code will need a way to tell the reader what its inks look like, such as three small patches of ink beside it.</li>
+<li><b>Eight colours is the sensible stop.</b> Two codes per ink, at four strengths, makes 64 colours and holds {{T_SIX_KB}} KB. It read back from a perfect picture and failed with a slight blur.</li>
+</ul>
+<p>The test is <a href="{{REPO}}/blob/main/tools/color-sim.py">open on GitHub</a>, with the tools that make the codes.</p>
+
+<h2>Not known yet</h2>
+<ul>
+<li><b>A real iPhone.</b> Mini Reader’s side is written and the pieces are tested, but it hasn’t read a colour code through a real camera yet.</li>
+<li><b>A real printer.</b> Nothing here has been printed. Screens are the easy case, because their red, green and blue are clean.</li>
+<li><b>Other scanners.</b> Only Mini Reader can read a colour code. The iPhone’s Camera sees one third of it.</li>
+<li><b>One-ink printing.</b> Stamps, engraving and black-and-white printers can’t make one, so the black-and-white code stays.</li>
+</ul>
+</div>
+</main>
