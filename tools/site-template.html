@@ -5,50 +5,121 @@
 <title>Mini apps for Mini Reader</title>
 <meta name="description" content="Games and utilities small enough to fit inside a QR code.">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#ffd640;color:#15130a;font:17px/1.5 ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
-main{max-width:1240px;margin:auto;padding:clamp(40px,7vw,88px) 20px 72px}
-h1{font-size:clamp(40px,7vw,80px);line-height:1;letter-spacing:-.03em;margin:0;max-width:11em;text-wrap:balance}
-.lead{font-size:20px;max-width:34em;margin:20px 0 48px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,580px),1fr));gap:24px}
-article{background:#fff;border-radius:28px;padding:24px;max-width:600px;display:flex;flex-direction:column}
-.qr{min-height:532px;display:grid;place-items:center}
+@font-face{font-family:Gabarito;src:url(data:font/woff2;base64,FONT) format("woff2");font-weight:500 800}
+*{box-sizing:border-box;min-width:0}
+body{--c:#112233;--ink:#fff;margin:0;background:var(--c);color:var(--ink);font:500 18px/1.45 Gabarito,system-ui,sans-serif}
+h1,h2,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
+iframe{border:0;display:block;background:#000}
+
+/* Base: one full-width band per app, in the app's own color. Phones get this. */
+.top{padding:36px 22px 32px}
+h1{font-size:clamp(34px,9vw,44px);font-weight:800;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.how{margin-top:12px;max-width:32em}
+nav,.screen{display:none}
+section{background:var(--c);color:var(--ink);padding:32px 22px 34px}
+h2{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}
+h2 span{font-size:38px}
+.info p{margin-top:12px;max-width:26em}
+.info .size{font-size:16px;margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.add,button{display:grid;place-items:center;min-height:52px;padding:0 22px;border-radius:99px;border:2px solid var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:none;color:var(--ink)}
+.add{background:var(--ink);color:var(--c);flex:1 0 100%}
+.copy,.try{flex:1}
+.qr{background:#fff;border-radius:16px;padding:8px;margin-top:24px;width:fit-content;max-width:100%}
 .qr svg{display:block;max-width:100%;height:auto;shape-rendering:crispEdges}
-header{display:flex;align-items:center;gap:14px;margin-top:8px}
-.icon{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:31px;flex:none}
-h2{font-size:26px;line-height:1.1;margin:0}
-small{font-size:15px;color:#5d5946}
-@media(max-width:620px){.qr{min-height:0}}
-article p{margin:14px 0 20px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
-a.add,button{flex:1 1 150px;min-height:50px;display:grid;place-items:center;border:2px solid #15130a;border-radius:16px;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
-a.add{background:#15130a;color:#fff}
-:focus-visible{outline:3px solid #2456ff;outline-offset:3px}
-.phone{display:none}
-/* Phones tap Add; computers show the code to scan. */
-@media(hover:none) and (pointer:coarse){.qr,.computer{display:none}.phone{display:inline}header{margin-top:4px}}
-@media(hover:hover) and (pointer:fine){a.add{display:none}}
-dialog{padding:0;border:0;border-radius:32px;overflow:hidden;width:min(390px,calc(100vw - 24px));height:min(780px,calc(100dvh - 24px));background:#000}
-dialog::backdrop{background:#15130acc}
-dialog iframe{width:100%;height:100%;border:0;display:block}
-dialog button{position:absolute;top:16px;right:16px;min-height:44px;padding:0 18px;border:0;background:#fffd;color:#15130a}
+.computer{display:none}
+
+@media(hover:none) and (pointer:coarse){.qr{display:none}}
+@media(hover:hover) and (pointer:fine){.add,.copy,.phone{display:none}.computer{display:inline}}
+
+/* Computers: pick a name and the whole page becomes that app. */
+@media(min-width:860px) and (hover:hover) and (pointer:fine){
+  body{transition:background-color .5s cubic-bezier(.16,1,.3,1),color .2s;min-height:100vh;display:grid;grid-template:1fr auto auto 1fr/minmax(0,1fr) auto;gap:0 48px;max-width:1360px;margin:auto;padding:48px 56px}
+  html{background:var(--page,#112233);transition:background-color .5s cubic-bezier(.16,1,.3,1)}
+  .top{padding:0;grid-row:2}
+  h1{font-size:30px;max-width:9em}
+  .how{font-size:17px;max-width:21em}
+  nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:40px;grid-row:3}
+  nav a{font-size:clamp(44px,4.6vw,64px);font-weight:800;line-height:1.08;letter-spacing:-.03em;text-decoration:none;opacity:.62;transition:opacity .2s}
+  nav a:hover,nav a[aria-current]{opacity:1}
+  nav a[aria-current]{text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:7px}
+  main{grid-column:2;grid-row:1/-1;align-self:center}
+  section{display:none;background:none;padding:0}
+  section.on{display:grid;grid-template-columns:auto 456px;gap:24px 40px;align-items:center}
+  .screen{display:block;width:312px;height:640px;border-radius:40px;overflow:hidden;box-shadow:0 0 0 6px #0b0f14,0 0 0 8px #ffffff40;grid-row:1/3}
+  .screen iframe{width:390px;height:800px;transform:scale(.8);transform-origin:0 0}
+  .qr{margin:0;grid-column:2;align-self:end;justify-self:start}
+  .info{grid-column:2;grid-row:2;align-self:start}
+  .info h2,.actions{display:none}
+  .info p{margin:0}
+}
+/* Not enough room for the live screen: show it on request instead. */
+@media(min-width:860px) and (max-width:1219px) and (hover:hover) and (pointer:fine){
+  section.on{grid-template-columns:456px}
+  .screen{display:none}.qr,.info{grid-column:1}.actions{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+dialog{padding:0;border:0;width:min(390px,100vw);height:min(800px,100dvh);max-width:none;max-height:none;background:#000;overflow:hidden}
+@media(min-width:500px){dialog{border-radius:32px}}
+dialog::backdrop{background:#000b}
+dialog iframe{width:100%;height:100%}
+dialog button{position:absolute;top:16px;right:16px;min-height:44px;background:#fff;color:#0b0f14;border:0;display:grid!important}
 </style>
-<main>
+<body>
+<header class="top">
 <h1>Whole apps, inside a QR code</h1>
-<p class="lead"><span class="computer">Open Mini Reader on your iPhone, tap Scan and point it at a code.</span><span class="phone">With Mini Reader on your iPhone, tap Add.</span> Each one stays on your phone and works with no internet.</p>
-<div class="grid">
-<!--CARDS-->
-</div>
+<p class="how"><span class="computer">Open Mini Reader on your iPhone, tap Scan and point it at the code.</span><span class="phone">With Mini Reader on your iPhone, tap Add. If that doesn’t open it, tap Copy, then Paste in the app.</span> Each one stays on your phone and works with no internet.</p>
+</header>
+<nav aria-label="Mini apps">
+<!--LINKS-->
+</nav>
+<main>
+<!--PANELS-->
 </main>
 <dialog aria-label="Try a mini app"><iframe sandbox="allow-scripts"></iframe><button>Close</button></dialog>
 <script>
-const dialog = document.querySelector('dialog'), frame = dialog.querySelector('iframe');
-document.querySelectorAll('[data-app]').forEach(b => b.onclick = () => {
-  frame.title = b.dataset.title;
-  frame.srcdoc = b.dataset.app;
+const $$ = s => [...document.querySelectorAll(s)], dialog = document.querySelector('dialog'), stage = dialog.querySelector('iframe');
+const live = matchMedia('(min-width:1220px) and (hover:hover) and (pointer:fine)');
+
+function show() {
+  const all = $$('section'), on = all.find(s => '#' + s.dataset.id === location.hash) || all[0];
+  for (const s of all) {
+    const frame = s.querySelector('iframe'), active = s === on;
+    s.classList.toggle('on', active);
+    if (active && live.matches) { if (!frame.srcdoc) frame.srcdoc = frame.dataset.app; }
+    else frame.removeAttribute('srcdoc'); // stop apps nobody is looking at
+  }
+  $$('nav a').forEach(a => a.hash === '#' + on.dataset.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  if (matchMedia('(min-width:860px) and (hover:hover) and (pointer:fine)').matches) {
+    document.body.style.setProperty('--c', on.dataset.color);
+    document.body.style.setProperty('--ink', on.dataset.ink);
+    document.documentElement.style.setProperty('--page', on.dataset.color);
+  } else {
+    document.body.removeAttribute('style');
+    document.documentElement.removeAttribute('style');
+  }
+}
+addEventListener('hashchange', show);
+addEventListener('resize', show);
+show();
+
+$$('.copy').forEach(b => b.onclick = async () => {
+  const link = b.parentElement.querySelector('.add').getAttribute('href');
+  try { await navigator.clipboard.writeText(link); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Couldn’t copy'; }
+  setTimeout(() => b.textContent = 'Copy', 2500);
+});
+$$('.try').forEach(b => b.onclick = () => {
+  const frame = b.closest('section').querySelector('iframe');
+  stage.title = frame.title;
+  stage.srcdoc = frame.dataset.app;
   dialog.showModal();
 });
 dialog.querySelector('button').onclick = () => dialog.close();
-dialog.onclose = () => frame.srcdoc = '';
+dialog.onclose = () => stage.removeAttribute('srcdoc');
 </script>
+</body>
 </html>
