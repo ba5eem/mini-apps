@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Flags Quiz</title><meta name=icon content=🏁><meta name=theme-color content=#7a2e8c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#7a2e8c;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:110px;line-height:1.3;min-height:1.6em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#7a2e8c}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='Which country flies this flag?',N=10,ASK=q=>q
+let DATA=`🇫🇷:France,🇩🇪:Germany,🇮🇹:Italy,🇪🇸:Spain,🇵🇹:Portugal,🇮🇪:Ireland,🇬🇧:United Kingdom,🇳🇱:Netherlands,🇧🇪:Belgium,🇨🇭:Switzerland,🇦🇹:Austria,🇵🇱:Poland,🇨🇿:Czechia,🇭🇺:Hungary,🇬🇷:Greece,🇸🇪:Sweden,🇳🇴:Norway,🇫🇮:Finland,🇩🇰:Denmark,🇮🇸:Iceland,🇷🇴:Romania,🇺🇦:Ukraine,🇹🇷:Turkey,🇪🇬:Egypt,🇲🇦:Morocco,🇰🇪:Kenya,🇳🇬:Nigeria,🇬🇭:Ghana,🇿🇦:South Africa,🇯🇵:Japan,🇨🇳:China,🇰🇷:South Korea,🇮🇳:India,🇵🇰:Pakistan,🇹🇭:Thailand,🇻🇳:Vietnam,🇮🇩:Indonesia,🇵🇭:Philippines,🇳🇵:Nepal,🇸🇦:Saudi Arabia,🇮🇱:Israel,🇦🇺:Australia,🇳🇿:New Zealand,🇨🇦:Canada,🇺🇸:United States,🇲🇽:Mexico,🇯🇲:Jamaica,🇨🇺:Cuba,🇧🇷:Brazil,🇦🇷:Argentina,🇨🇱:Chile,🇨🇴:Colombia,🇵🇪:Peru,🇺🇾:Uruguay,🇪🇪:Estonia,🇱🇻:Latvia,🇱🇹:Lithuania,🇭🇷:Croatia,🇸🇰:Slovakia,🇧🇬:Bulgaria,🇷🇸:Serbia,🇬🇪:Georgia,🇰🇿:Kazakhstan,🇲🇾:Malaysia,🇸🇬:Singapore,🇧🇩:Bangladesh,🇱🇰:Sri Lanka,🇪🇹:Ethiopia,🇸🇳:Senegal,🇹🇳:Tunisia,🇩🇿:Algeria,🇱🇧:Lebanon,🇨🇷:Costa Rica,🇵🇦:Panama,🇻🇪:Venezuela,🇧🇴:Bolivia`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

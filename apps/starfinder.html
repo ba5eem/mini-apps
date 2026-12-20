@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><title>Star Finder</title><meta name=icon content=🌌><meta name=theme-color content=#0b1026><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 14px max(24px,env(safe-area-inset-bottom));background:#0b1026;color:#e8ecff;font:600 16px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0 0 4px;font-size:26px}#w{margin:0 0 6px;opacity:.8;font-size:14px;min-height:38px}canvas{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:0 auto}#i{min-height:46px;margin:6px 0;color:#ffe9a8}.r{display:flex;gap:8px;margin:8px 0}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:50px;padding:0 6px}#l{text-align:left;font-size:15px}#l div{display:flex;justify-content:space-between;padding:9px 4px;border-top:1px solid #fff2}</style><h1>Star Finder</h1><p id=w></p><canvas id=c width=840 height=840></canvas><p id=i>The brightest stars above you now.</p><div class=r><button id=g>📍 My location</button><button id=h>+1 hour</button></div><div id=l></div><script>
+let S=`Sirius,6.75,-16.7,-1.5
+Canopus,6.4,-52.7,-.7
+Arcturus,14.26,19.2,0
+Vega,18.62,38.8,0
+Capella,5.28,46,.1
+Rigel,5.24,-8.2,.1
+Procyon,7.66,5.2,.4
+Betelgeuse,5.92,7.4,.5
+Altair,19.85,8.9,.8
+Acrux,12.44,-63.1,.8
+Aldebaran,4.6,16.5,.9
+Antares,16.49,-26.4,1
+Spica,13.42,-11.2,1
+Pollux,7.76,28,1.1
+Fomalhaut,22.96,-29.6,1.2
+Deneb,20.69,45.3,1.3
+Regulus,10.14,12,1.4
+Polaris,2.53,89.3,2`.split('\n').map(l=>l.split(','))
+let x=c.getContext('2d'),D=Math.PI/180,la=40,lo=-new Date().getTimezoneOffset()/4,off=0,P=[],gu=0
+try{[la,lo,gu]=JSON.parse(localStorage.sfl)}catch(e){}
+let dir=a=>['N','NE','E','SE','S','SW','W','NW'][Math.round(a/45)%8]
+let calc=()=>{let t=Date.now()+off,d=t/864e5+2440587.5-2451545,L=(18.697374558+24.06570982441908*d)*15+lo
+P=S.map(([n,ra,de,m])=>{let H=(L-ra*15)*D,q=de*D,f=la*D,al=Math.asin(Math.sin(q)*Math.sin(f)+Math.cos(q)*Math.cos(f)*Math.cos(H)),az=(Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(f)-Math.tan(q)*Math.cos(f))/D+540)%360;return{n,m:+m,al:al/D,az}})}
+let xy=(al,az)=>{let r=(90-al)/90*380;return[420-r*Math.sin(az*D),420-r*Math.cos(az*D)]}
+let draw=()=>{calc();x.clearRect(0,0,840,840);x.fillStyle='#16204a';x.beginPath();x.arc(420,420,380,0,7);x.fill();x.strokeStyle='#fff2';x.lineWidth=2;[30,60].map(a=>{x.beginPath();x.arc(420,420,(90-a)/90*380,0,7);x.stroke()})
+x.fillStyle='#9aa6d8';x.font='700 30px system-ui';x.textAlign='center';x.textBaseline='middle';[['N',0],['E',90],['S',180],['W',270]].map(([n,a])=>x.fillText(n,...xy(-8,a)))
+P.map((s,i)=>{if(s.al<0)return;let[a,b]=xy(s.al,s.az),r=Math.max(3,9-s.m*3);x.fillStyle='#fff';x.beginPath();x.arc(a,b,r,0,7);x.fill();x.font='500 22px system-ui';x.fillStyle='#c9d1f5';x.fillText(s.n,a,b+r+16)})
+let T=new Date(Date.now()+off);w.textContent=(off?'In '+off/36e5+' h, ':'Now, ')+T.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+(gu?'your location':'guessed location: tap 📍')+' · north up'
+let v=P.filter(s=>s.al>0).sort((a,b)=>a.m-b.m);l.innerHTML=v.map(s=>`<div><span>${s.n}</span><span>${Math.round(s.al)}° ${dir(s.az)}</span></div>`).join('')||'<p>No bright stars up.</p>'}
+h.onclick=()=>{off=off<432e5?off+36e5:0;h.textContent=off<432e5?'+1 hour':'Back to now';draw()}
+g.onclick=async()=>{i.textContent='Finding you…';try{if(!self.mini)throw Error('Needs Mini Reader. Using a time zone guess.');let q=await mini('location');la=q.lat;lo=q.lon;gu=1;try{localStorage.sfl=JSON.stringify([la,lo,1])}catch(e){}i.textContent='Location set.'}catch(e){i.textContent=e.message}draw()}
+draw();setInterval(draw,6e4)</script>

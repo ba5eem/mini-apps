@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fireworks</title><meta name=icon content=🎆><meta name=theme-color content=#050816><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#050816;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font:600 15px system-ui;color:#fff}canvas{display:block;position:fixed;inset:0}#t{position:fixed;top:72px;width:100%;text-align:center;opacity:.7;pointer-events:none}#b{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 10px max(12px,env(safe-area-inset-bottom))}button{flex:1;font:inherit;color:#fff;background:#fff2;border:0;border-radius:12px;min-height:50px}</style><canvas id=c></canvas><p id=t>Tap the sky to launch</p><div id=b><button id=s>▶ Show</button><button id=m>🔊 Sound</button></div><script>
+let x=c.getContext('2d'),d=devicePixelRatio,W,H,R=[],Q=[],au,sn=1,sh=0,n=0,l=0,A=Math.random,T=Math.PI*2
+let S=()=>{W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px'}
+S();onresize=S
+let boom=v=>{if(!au||!sn)return;let t=au.currentTime,b=au.createBuffer(1,au.sampleRate,au.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(A()*2-1)*(1-i/a.length)**3
+let s=au.createBufferSource(),f=au.createBiquadFilter(),g=au.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=400+A()*600;g.gain.value=v;s.connect(f).connect(g).connect(au.destination);s.start(t)}
+let go=(X,Y)=>{R.push({x:W*(.3+A()*.4),y:H,X,Y,h:A()*360,k:A()*4|0});n++;t.textContent=n+' launched'}
+c.onpointerdown=e=>{if(!au)try{au=new AudioContext}catch(e){}au&&au.resume();go(e.clientX,Math.min(e.clientY,H-140))}
+s.onclick=()=>{sh=!sh;s.textContent=sh?'■ Stop':'▶ Show';if(!au)try{au=new AudioContext}catch(e){}}
+m.onclick=()=>{sn=!sn;m.textContent=sn?'🔊 Sound':'🔇 Muted'}
+let burst=r=>{let N=r.k==1?50:90;for(let i=0;i<N;i++){let a=T*i/N+(r.k==1?0:A()),v=r.k==1?3.2:A()*4+.5,h=r.k==3?r.h+(i%2)*150:r.h
+Q.push({x:r.X,y:r.Y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,h,w:r.k==2?.4:1})}boom(.6)}
+let F=z=>{let e=Math.min(2,(z-l)/16.7);l=z
+if(sh&&A()<.03*e)go(W*(.15+A()*.7),H*(.12+A()*.4))
+x.setTransform(d,0,0,d,0,0);x.globalCompositeOperation='source-over';x.fillStyle='#05081640';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter'
+R=R.filter(r=>{let dx=r.X-r.x,dy=r.Y-r.y,s=Math.hypot(dx,dy),p=Math.min(s,9*e);r.x+=dx/s*p||0;r.y+=dy/s*p||0
+x.fillStyle='#fd9';x.fillRect(r.x-1.5,r.y-1.5,3,8);if(s<10){burst(r);return 0}return 1})
+Q=Q.filter(p=>{p.x+=p.u*e;p.y+=p.v*e;p.v+=.05*p.w*e;p.u*=.985;p.v*=.985;p.l-=(p.w<1?.008:.013)*e
+x.fillStyle=`hsla(${p.h},100%,${55+p.l*30}%,${p.l})`;x.beginPath();x.arc(p.x,p.y,2,0,T);x.fill();return p.l>0})
+requestAnimationFrame(F)}
+go(W*.3,H*.3);go(W*.7,H*.25);n=0;requestAnimationFrame(F)</script>

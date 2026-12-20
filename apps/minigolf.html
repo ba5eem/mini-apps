@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Mini Golf</title><meta name=icon content=⛳><meta name=theme-color content=#173><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#173;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,P=Math.PI*2,M=Math,W,H,S,O,L=[[5,12,5,2],[2,12,8,2,0,7,7,1],[8,12,2,2,3,0,1,9,6,5,1,9],[5,12,5,2,2,6,2,2,6,6,2,2,4,9,2,1],[1,12,9,1,2,3,8,1,0,7,8,1],[5,13,5,1,0,4,4,1,6,4,4,1,3,8,4,1],[2,12,8,3,4,0,2,11],[5,12,5,3,3,5,4,1,3,2,1,3,6,2,1,3],[1,13,9,1,2,0,1,6,2,9,1,5,5,4,1,10,8,0,1,10]],h,b,v,n,T=0,D,Q,st,best=0,l=0,A
+try{best=+localStorage.golf||0}catch(e){}
+let N=i=>{h=i;let q=L[i];b=[q[0]+.5,q[1]+.5];v=[0,0];n=0;st=0},R=()=>{T=0;N(0)}
+let snd=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.15);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.15)}catch(e){}}
+let p=e=>[(e.clientX-O)/S,(e.clientY-130)/S]
+onpointerdown=e=>{if(e.clientY<120)return;if(st==2){h<8?N(h+1):R();return}if(!st&&!v[0]&&!v[1])D=p(e),Q=D}
+onpointermove=e=>{if(D)Q=p(e)}
+onpointerup=()=>{if(!D)return;let X=D[0]-Q[0],Y=D[1]-Q[1],m=M.hypot(X,Y),f=M.min(m*6,26);D=0;if(m<.3)return;v=[X/m*f,Y/m*f];n++;T++;snd(220)}
+let C=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(O+X*S,130+Y*S,r*S,0,P);x.fill()}
+let t=(m,X,Y,z)=>{x.font='bold '+z+'px system-ui';x.fillStyle='#fff';x.fillText(m,X,Y)}
+let F=z=>{let e=M.min(.03,(z-l)/1e3);l=z;W=innerWidth;H=innerHeight
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+S=M.min((W-16)/10,(H-170)/14);O=(W-10*S)/2;x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#173';x.fillRect(0,0,W,H)
+let q=L[h],hx=q[2]+.5,hy=q[3]+.5,w=[[-1,-1,12,1],[-1,14,12,1],[-1,0,1,14],[10,0,1,14]];for(let i=4;i<q.length;i+=4)w.push(q.slice(i,i+4))
+x.fillStyle='#3a5';x.fillRect(O,130,10*S,14*S);x.fillStyle='#a74';w.forEach(r=>x.fillRect(O+r[0]*S,130+r[1]*S,r[2]*S,r[3]*S))
+C(hx,hy,.4,'#111')
+if(st<2&&(v[0]||v[1])){let s=M.max(1,M.ceil(M.hypot(...v)*e/.08)),d=e/s
+for(let j=0;j<s;j++){b[0]+=v[0]*d;b[1]+=v[1]*d
+w.forEach(r=>{let X=M.max(r[0],M.min(b[0],r[0]+r[2])),Y=M.max(r[1],M.min(b[1],r[1]+r[3])),a=b[0]-X,o=b[1]-Y,m=M.hypot(a,o);if(m<.25&&m>0){a/=m;o/=m;b[0]=X+a*.25;b[1]=Y+o*.25;let u=v[0]*a+v[1]*o;if(u<0){v[0]-=1.8*u*a;v[1]-=1.8*u*o;snd(120)}}})
+let g=M.hypot(b[0]-hx,b[1]-hy),sp=M.hypot(...v);if(g<.4&&sp<14){st=2;v=[0,0];snd(660);setTimeout(()=>snd(880),120);if(h==8&&(!best||T<best)){best=T;try{localStorage.golf=T}catch(e){}}break}
+if(sp){let f=M.max(0,1-(1.5+sp*.6)*d/sp*1.4);v[0]*=f;v[1]*=f;if(M.hypot(...v)<.15)v=[0,0]}}}
+if(st<2)C(b[0],b[1],.25,'#fff')
+if(D){let X=D[0]-Q[0],Y=D[1]-Q[1],m=M.hypot(X,Y),f=M.min(m,26/6)/m||0;x.fillStyle='#fff';for(let i=1;i<7;i++)C(b[0]+X*f*i/6,b[1]+Y*f*i/6,.07,m*6>=26?'#fd4':'#fffb')}
+t(`Hole ${h+1}/9 · Shots ${n}`,W/2,60,20);t(`Total ${T}`+(best?` · Best ${best}`:''),W/2,90,15)
+if(st==2){x.fillStyle='#0009';x.fillRect(0,H/2-70,W,140);t(n==1?'Hole in one!':`In ${n}`,W/2,H/2-15,34);t(h<8?'Tap for next hole':`Round: ${T} shots. Tap to replay`,W/2,H/2+30,18)}
+else if(!T)t('Drag back from anywhere, let go to putt',W/2,H-24,14)
+requestAnimationFrame(F)}
+R();F(0)</script>

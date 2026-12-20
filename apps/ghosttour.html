@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ghost Tour</title><meta name=icon content=🕸️><meta name=theme-color content=#2a1f3d><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#q{height:8px;border-radius:4px;background:#0003}#q i{display:block;height:8px;background:#fff}.r{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.k{flex:1;text-align:left;padding-left:44px;position:relative}.k:before{content:'○';position:absolute;left:14px;font-size:20px}.on{background:#fff5}.on:before{content:'✓'}.k span{display:block;opacity:.85}small{display:block;margin:0 0 6px 9px}</style><h1 id=h></h1><p id=t></p><div id=q><i id=bar></i></div><p id=p></p><div id=g></div><script>
+// ===== CONTENT =====
+let ID='gt',TITLE='Old Town Ghost Walk',BG='#2a1f3d',DONE='haunts visited',UNIT='km',SAY=''
+let INTRO='A self-guided evening walk around a made-up old town. Every story is folklore. Stay on lit streets and mind the traffic.'
+let DATA=`
+#Start at the market cross
+The Market Cross|The hanging judge is said to tap his cane here at midnight.
+The Crooked Inn|A serving girl in grey still clears the tables after closing.|0.18
+Bell Lane|On foggy nights, a church bell rings that was melted down in 1790.|0.12
+#Down by the river
+Ferryman's Steps|Count the steps going down, then coming up. Locals say one goes missing.|0.26
+The Old Mill|A miller's lantern glows in the top window, though the floor fell in long ago.|0.2
+#Back up the hill
+Weavers' Row|The clack of a loom from number 7, empty for a hundred years.|0.24
+St Agnes Churchyard|A lady in white waits by the yew for a sailor who never came home.|0.15
+The Gatehouse|End here. The guard's footsteps pace the wall above you. Goodnight.|0.19
+`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),L=[],km=0,sp=SAY&&self.speechSynthesis
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let up=()=>{let n=0;L.map((k,i)=>k.classList.toggle('on',on.has(i+''))&&n++);p.textContent=n+' of '+L.length+' '+DONE;bar.style.width=n/L.length*100+'%';sv([...on]+'')}
+DATA.trim().split('\n').map(l=>{if(l[0]=='#')return g.append(el('h3',l.slice(1)))
+let[a,b,d]=l.split('|'),i=L.length+'',r=el('div','','r'),k=el('button','','k')
+if(d){km+=+d;g.append(el('small','↓ '+d+' '+UNIT))}
+k.append(el('b',a),el('span',b));k.onclick=()=>{on.delete(i)||on.add(i);up()};r.append(k)
+if(sp){let s=el('button','🔊');s.ariaLabel='Say it';s.onclick=()=>{let u=new SpeechSynthesisUtterance(a);u.lang=SAY;speechSynthesis.cancel();speechSynthesis.speak(u)};r.append(s)}
+g.append(r);L.push(k)})
+t.textContent=INTRO+(km?' Total '+km.toFixed(1)+' '+UNIT+'.':'')+(SAY&&!sp?' No speech on this device.':'')
+up()</script>

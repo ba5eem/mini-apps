@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sleep Log</title><meta name=icon content=🛌><meta name=theme-color content=#1f2a4d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#1f2a4d;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffa}.r{display:flex;gap:8px;margin:8px 0}.r>*{flex:1}.on{background:#fff;color:#000}h1{position:fixed;top:60px;left:0;right:0;margin:0;font-size:22px}.s{display:flex;gap:8px}.s div{flex:1;background:#fff1;border-radius:14px;padding:8px 4px;font-size:13px}.s b{display:block;font-size:20px}#B{display:flex;align-items:flex-end;gap:6px;height:120px;margin:14px 0 4px}#B i{flex:1;background:#8ab4ff;border-radius:6px 6px 0 0;min-height:2px}#W{display:flex;gap:6px;font-size:12px;opacity:.7}#W span{flex:1}#L div{display:flex;align-items:center;text-align:left;border-bottom:1px solid #fff2;padding:2px 0}#L span{flex:1}#L button{background:0;opacity:.7}#go{width:100%;font-size:20px;min-height:64px;margin:14px 0}.sl{background:#ffd27a;color:#333}</style><h1>🛌 Sleep Log</h1><div class=s id=S></div><div id=B></div><div id=W></div><button id=go></button><div class=r id=Q></div><div id=L></div><script>
+let E,Z='';try{E=JSON.parse(localStorage.sl)}catch(e){}E=E||[]
+let sv=()=>{try{localStorage.sl=JSON.stringify(E.slice(0,200))}catch(e){}}
+let h=m=>(m/60|0)+'h '+String(m%60|0).padStart(2,0),du=e=>(e.e-e.t)/6e4
+let tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),dy=t=>new Date(t).toLocaleDateString([],{weekday:'short'})
+go.onclick=()=>{let o=E[0];if(o&&!o.e){o.e=Date.now();if(du(o)<5)E.shift();else Z=o.t}else E.unshift({t:Date.now()});sv();draw()}
+rate=q=>{let e=E.find(e=>e.t==Z);if(e)e.q=q;Z='';sv();draw()}
+del=t=>{if(confirm('Delete this night?'))E=E.filter(e=>e.t!=t),sv(),draw()}
+let draw=()=>{let o=E[0],on=o&&!o.e,N=E.filter(e=>e.e),w=N.filter(e=>e.e>Date.now()-7*864e5),a=w.length?w.reduce((s,e)=>s+du(e),0)/w.length:0,qq=w.filter(e=>e.q)
+S.innerHTML=`<div>Last night<b>${N[0]?h(du(N[0])):'—'}</b></div><div>7-day avg<b>${a?h(a):'—'}</b></div><div>Quality<b>${qq.length?'★'+(qq.reduce((s,e)=>s+e.q,0)/qq.length).toFixed(1):'—'}</b></div>`
+let L7=N.slice(0,7).reverse();B.innerHTML=L7.map(e=>`<i style=height:${Math.min(100,du(e)/6)}%></i>`).join('');W.innerHTML=L7.map(e=>`<span>${dy(e.e)}<br>${(du(e)/60).toFixed(1)}</span>`).join('')
+go.textContent=on?'☀️ I woke up · asleep since '+tm(o.t):'🌙 Going to sleep';go.className=on?'sl':''
+Q.innerHTML=Z?'<p style=flex:2>How did you sleep?</p>'+[1,2,3,4,5].map(q=>`<button onclick=rate(${q})>${q}★</button>`).join(''):''
+L.innerHTML=N.slice(0,14).map(e=>`<div><span>${dy(e.e)} ${tm(e.t)}–${tm(e.e)} · ${h(du(e))}${e.q?' · '+'★'.repeat(e.q):''}</span><button onclick=del(${e.t}) aria-label=Delete>✕</button></div>`).join('')||'<p>Tap at bedtime, tap again when you wake.</p>'}
+draw()</script>

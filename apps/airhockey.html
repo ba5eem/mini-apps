@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Air Hockey</title><meta name=icon content=🥅><meta name=theme-color content=#0b1d33><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b1d33;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,M=Math,W,H,T=124,Bt,R,pk,m=[],S=[0,0],tp={},l=0,wt=0,win=-1,A,Y,G
+let snd=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.08);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.08)}catch(e){}}
+let L=()=>{W=innerWidth;H=innerHeight;Bt=H-24;R=M.min(W,Bt-T)*.07;Y=(T+Bt)/2;G=W*.18}
+let P=s=>{pk={x:W/2,y:Y+(s?-1:1)*R*3,u:0,v:0};wt=.6}
+let N=()=>{L();S=[0,0];win=-1;m=[{x:W/2,y:T+R*3,p:0},{x:W/2,y:Bt-R*3,p:0}];m.forEach(q=>{q.ox=q.x;q.oy=q.y});P(M.random()<.5)}
+let pd=e=>{if(win>=0){N();return}if(e.clientY<T)return;tp[e.pointerId]=e.clientY<Y?0:1;pm(e)}
+let pm=e=>{let i=tp[e.pointerId];if(i==null)return;let q=m[i],r=R*1.4;q.x=M.max(r,M.min(W-r,e.clientX));q.y=i?M.max(Y+r,M.min(Bt-r,e.clientY)):M.max(T+r,M.min(Y-r,e.clientY))}
+onpointerdown=pd;onpointermove=pm;onpointerup=onpointercancel=e=>delete tp[e.pointerId]
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let F=n=>{let e=M.max(.001,M.min(.03,(n-l)/1e3));l=n;L()
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#0b1d33';x.fillRect(0,0,W,H)
+x.fillStyle='#e8f1f8';x.fillRect(4,T,W-8,Bt-T);x.strokeStyle='#d33';x.lineWidth=3;x.beginPath();x.moveTo(4,Y);x.lineTo(W-4,Y);x.stroke();x.strokeStyle='#39c';x.beginPath();x.arc(W/2,Y,R*2.5,0,7);x.stroke()
+x.fillStyle='#111';x.fillRect(W/2-G,T-4,G*2,8);x.fillRect(W/2-G,Bt-4,G*2,8)
+if(win<0){let s=M.ceil(M.hypot(pk.u,pk.v)*e/(R*.4))||1,d=e/s;if(wt>0)wt-=e
+m.forEach(q=>{q.u=(q.x-q.ox)/e;q.v=(q.y-q.oy)/e})
+for(let j=0;j<s&&wt<=0;j++){pk.x+=pk.u*d;pk.y+=pk.v*d
+if(pk.x<4+R)pk.x=4+R,pk.u=M.abs(pk.u),snd(300);if(pk.x>W-4-R)pk.x=W-4-R,pk.u=-M.abs(pk.u),snd(300)
+let g=M.abs(pk.x-W/2)<G-R*.3
+if(pk.y<T+R){if(g&&pk.y<T){S[1]++;snd(880);P(0);break}if(!g)pk.y=T+R,pk.v=M.abs(pk.v),snd(300)}
+if(pk.y>Bt-R){if(g&&pk.y>Bt){S[0]++;snd(880);P(1);break}if(!g)pk.y=Bt-R,pk.v=-M.abs(pk.v),snd(300)}
+m.forEach(q=>{let a=pk.x-q.x,b=pk.y-q.y,h=M.hypot(a,b),r=R*2.4;if(h<r&&h){a/=h;b/=h;pk.x=q.x+a*r;pk.y=q.y+b*r;let ru=pk.u-q.u,rv=pk.v-q.v,z=ru*a+rv*b;if(z<0){pk.u-=1.9*z*a;pk.v-=1.9*z*b;snd(200)}}})}
+let sp=M.hypot(pk.u,pk.v),mx=W*4;if(sp>mx)pk.u*=mx/sp,pk.v*=mx/sp;pk.u*=1-.3*e;pk.v*=1-.3*e
+if(S[0]>6)win=0;if(S[1]>6)win=1}
+m.forEach(q=>{q.ox=q.x;q.oy=q.y})
+D(pk.x,pk.y,R,'#222');m.forEach((q,i)=>{D(q.x,q.y,R*1.4,i?'#e33':'#27c');D(q.x,q.y,R*.6,'#fff6')})
+x.font='bold 34px system-ui';x.fillStyle='#27c8';x.fillText(S[0],W-34,Y-34);x.fillStyle='#e338';x.fillText(S[1],W-34,Y+34)
+x.fillStyle='#fff';x.font='bold 22px system-ui';x.fillText('Air Hockey · first to 7',W/2,70)
+if(win>=0){x.fillStyle='#000c';x.fillRect(0,Y-70,W,140);x.fillStyle=win?'#f66':'#6af';x.font='bold 36px system-ui';x.fillText((win?'Red':'Blue')+' wins!',W/2,Y-14);x.fillStyle='#fff';x.font='18px system-ui';x.fillText(`${S[0]} – ${S[1]} · Tap to play again`,W/2,Y+28)}
+requestAnimationFrame(F)}
+N();F(0)</script>

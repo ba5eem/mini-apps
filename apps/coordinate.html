@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Coordinate Plane</title><meta name=icon content=📍><meta name=theme-color content=#123456><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 12px max(20px,env(safe-area-inset-bottom));background:#123456;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}#t{opacity:.8;margin:0;height:30px}#q{font-size:34px;margin:0;height:60px}canvas{width:100%;max-width:420px;aspect-ratio:1;background:#fff;border-radius:14px;touch-action:none}#m{min-height:3em;margin:10px 0}button{font:inherit;border:0;border-radius:14px;background:#fff;color:#123456;padding:0 30px;min-height:56px}</style><p id=t></p><p id=q></p><canvas id=c width=600 height=600></canvas><p id=m></p><button id=p hidden>Play again</button><script>
+let x=c.getContext('2d'),R=6,S=600/(2*R+2),N=10,i,s,X,Y,D,B=0,L
+try{B=+localStorage.cb||0}catch(e){}
+let P=v=>(v+R+1)*S
+let draw=()=>{x.clearRect(0,0,600,600);x.font='20px system-ui';x.textAlign='center';x.textBaseline='middle'
+for(let k=-R;k<=R;k++){x.strokeStyle=k?'#bcd':'#123456';x.lineWidth=k?1:3;x.beginPath();x.moveTo(P(k),P(-R));x.lineTo(P(k),P(R));x.moveTo(P(-R),P(k));x.lineTo(P(R),P(k));x.stroke()
+if(k&&k%2==0){x.fillStyle='#678';x.fillText(k,P(k),P(0)+18);x.fillText(k,P(0)-18,P(-k))}}
+x.fillStyle='#123456';x.fillText('x',P(R)+20,P(0));x.fillText('y',P(0),P(-R)-20)
+if(L)for(let[a,b,f]of L){x.fillStyle=f;x.beginPath();x.arc(P(a),P(-b),11,0,7);x.fill()}}
+let next=()=>{if(i==N){if(s>B){B=s;try{localStorage.cb=B}catch(e){}}q.textContent=s+' / '+N;t.textContent='Best '+B+' / '+N;m.textContent=s==N?'Perfect! Every point plotted.':'Remember: x across first, then y up or down.';p.hidden=0;D=1;return}
+i++;X=(Math.random()*13|0)-R;Y=(Math.random()*13|0)-R;D=0;L=0;draw()
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+B;q.textContent='Tap ('+X+', '+Y+')';m.textContent=i<3?'From the center go '+Math.abs(X)+(X<0?' left':' right')+', then '+Math.abs(Y)+(Y<0?' down.':' up.'):''}
+c.onpointerdown=e=>{if(D)return;let r=c.getBoundingClientRect(),a=Math.round((e.clientX-r.left)/r.width*(2*R+2)-R-1),b=-Math.round((e.clientY-r.top)/r.height*(2*R+2)-R-1)
+if(Math.abs(a)>R||Math.abs(b)>R)return;D=1;let ok=a==X&&b==Y;if(ok)s++
+L=ok?[[a,b,'#2b6']]:[[a,b,'#d33'],[X,Y,'#2b6']];draw();m.textContent=ok?'Correct!':'You tapped ('+a+', '+b+'). Green is ('+X+', '+Y+').';setTimeout(next,ok?800:2000)}
+p.onclick=()=>{p.hidden=1;i=s=0;next()}
+p.onclick()</script>

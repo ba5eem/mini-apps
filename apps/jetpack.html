@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Jetpack</title><meta name=icon content=🚀><meta name=theme-color content=#123><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#123;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,M=Math,W,H,y,v,d,Z,C,on=0,up=0,b=0,l=0,w=0,g=0,sp,co,T=130,B,A,fl=[]
+try{b=+localStorage.jet||0}catch(e){}
+let snd=(f,u=.06)=>{try{A=A||new AudioContext;let o=A.createOscillator(),q=A.createGain();o.frequency.value=f;q.gain.setValueAtTime(.2,A.currentTime);q.gain.exponentialRampToValueAtTime(.001,A.currentTime+u);o.connect(q).connect(A.destination);o.start();o.stop(A.currentTime+u)}catch(e){}}
+let N=()=>{y=H/2;v=0;d=0;Z=[];C=[];on=1;g=1;sp=220;co=0}
+onpointerdown=()=>{up=1;if(!on&&performance.now()>w)N()}
+onpointerup=onpointercancel=()=>up=0
+let F=n=>{let e=M.min(.033,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;B=H-40
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#123';x.fillRect(0,0,W,H);x.fillStyle='#234';x.fillRect(0,0,W,T);x.fillRect(0,B,W,40)
+let px=W*.25
+if(on){v+=(up?-1500:1100)*e;v=M.max(-520,M.min(620,v));y+=v*e;if(y<T+18)y=T+18,v=0;if(y>B-18)y=B-18,v=0
+let m=sp*e;d+=m;sp+=e*6
+if(up&&M.random()<.6)fl.push([px-8,y+20,0])
+if(!Z.length||Z[Z.length-1][0]<W-220-M.random()*120){let L=60+M.random()*(B-T)*.35,r=M.random()<.5,X=W+40;Z.push([X,T+L/2+M.random()*(B-T-L),L,r?0:1.57,(M.random()-.5)*2*(d>2e3)])
+let cy=T+30+M.random()*(B-T-60);for(let i=0;i<5;i++)C.push([X+110+i*26,cy])}
+Z=Z.filter(z=>{z[0]-=m;z[3]+=z[4]*e;let a=M.cos(z[3])*z[2]/2,o=M.sin(z[3])*z[2]/2,ax=2*a,ay=2*o,u=M.max(0,M.min(1,((px-z[0]+a)*ax+(y-z[1]+o)*ay)/(ax*ax+ay*ay)));if(M.hypot(z[0]-a+ax*u-px,z[1]-o+ay*u-y)<22){on=0;w=n+700;let s=(d/10|0)+co*5;b=M.max(b,s);try{localStorage.jet=b}catch(e){}snd(80,.4)}
+x.strokeStyle='#ff5';x.lineWidth=10;x.lineCap='round';x.shadowColor='#ff5';x.shadowBlur=14;x.beginPath();x.moveTo(z[0]-a,z[1]-o);x.lineTo(z[0]+a,z[1]+o);x.stroke();x.shadowBlur=0;return z[0]>-200})
+C=C.filter(q=>{q[0]-=m;if(M.hypot(q[0]-px,q[1]-y)<26){co++;snd(990);return 0}x.fillStyle='#fc3';x.beginPath();x.arc(q[0],q[1],9,0,7);x.fill();return q[0]>-20})}
+fl=fl.filter(f=>{f[2]+=e;f[1]+=e*200;f[0]-=e*120;x.fillStyle=`rgba(255,${150-f[2]*300|0},40,${1-f[2]*3})`;x.beginPath();x.arc(f[0],f[1],7-f[2]*15,0,7);x.fill();return f[2]<.3})
+if(g){x.font='40px system-ui';x.save();x.translate(px,y);x.rotate(.8+v/2e3);x.fillText('🚀',0,14);x.restore()}
+x.fillStyle='#fff';x.font='bold 26px system-ui';let s=g?(d/10|0)+co*5:0;x.fillText(g?s:'',W/2,60);x.font='15px system-ui';x.fillText(g?`${d/10|0} m · ${co} coins · Best ${b}`:'',W/2,92)
+if(!on){x.fillStyle='#000a';x.fillRect(0,H/2-90,W,180);x.fillStyle='#fff';x.font='bold 40px system-ui';x.fillText(g?'Zapped!':'JETPACK',W/2,H/2-30);x.font='17px system-ui';x.fillText(g?`Score ${s} · Best ${b}`:'Hold to fly up, let go to fall.',W/2,H/2+10);x.fillText(g?'Tap to fly again':'Dodge the zappers, grab coins (+5).',W/2,H/2+42);if(!g&&b)x.fillText(`Best ${b}`,W/2,H/2+70)}
+requestAnimationFrame(F)}
+F(0)</script>

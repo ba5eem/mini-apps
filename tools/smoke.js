@@ -41,7 +41,9 @@ async function run(browser, file, storage) {
   const queue = [...files];
   await Promise.all(Array.from({ length: 4 }, async () => {
     for (let f; (f = queue.shift());) {
-      const problems = [...await run(browser, f, true), ...await run(browser, f, false)];
+      // An app that hangs fails instead of stalling the whole run.
+      const limit = (p) => Promise.race([p, new Promise(r => setTimeout(() => r(['hung for 20 seconds']), 20000))]);
+      const problems = [...await limit(run(browser, f, true)), ...await limit(run(browser, f, false))];
       const unique = [...new Set(problems)];
       if (unique.length) failed.push(`${f}:\n    ${unique.join('\n    ')}`);
     }
