@@ -3,8 +3,8 @@
 | # | Milestone | Status |
 |---|---|---|
 | 1 | Audit and research | Done for the website and tools. The iPhone app could not be audited: its source isn't available here. See `docs/research-and-positioning.md`. |
-| 2 | Design agreement | Proposed, waiting for approval. See `docs/design-direction.md` and the design canvas. |
-| 3 | Website | Not started. Blocked on milestone 2 approval and a decision about photographs. |
+| 2 | Design agreement | Approved on the third proposal, "every square is a whole app". See `docs/design-direction.md`. |
+| 3 | Website | Built in `tools/site/` and `site/`, not yet deployed. Checked at phone and desktop widths. |
 | 4 | iPhone app | Not started. Blocked on access to the app's source, and needs a Mac with Xcode to build and test. |
 | 5 | Polish and validation | Not started. |
 

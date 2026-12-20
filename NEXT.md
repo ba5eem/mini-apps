@@ -1,13 +1,14 @@
 # Next
 
+The website redesign is built on the branch and not yet deployed. `npm run deploy` puts it online once the pull request is merged.
+
 Waiting on the owner for:
 
-1. **Approval of the design direction** ("every square is a whole app": the mosaic symbol, Fraunces, one orange, a collection that fills in), or changes to it.
-2. **The iPhone app's source.** Which repository it is in, so it can be added and audited.
-3. ~~Photographs.~~ Not needed in the current proposal: the objects are drawn.
-4. **New sample tiny apps.** Yes or no to a two-language café menu and a museum clue hunt, so the site's travel stories are real.
+1. **The iPhone app's source.** Which repository it is in, so milestone 4 can start. Building and testing it needs a Mac with Xcode.
+2. **New sample nano apps.** Yes or no to a two-language café menu and a museum clue hunt.
+3. **The App Store address**, when there is one. Put it in `readerLink` in `package.json` and rebuild: every "Coming soon" button becomes a download button.
 
-Then:
+Still to do on the website:
 
-- Write the website implementation plan and build milestone 3 in `tools/site/`.
-- Rename throughout: set `readerName` to Bitzy, update the README, replace the icon.
+- Scan the Room Guide code on the live home page with the real app.
+- Check the site with VoiceOver on an iPhone.
