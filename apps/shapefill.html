@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Shape Fill</title><meta name=icon content=◾><meta name=theme-color content=#14202e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:#14202e;color:#fff;font:600 18px system-ui;touch-action:none;user-select:none;-webkit-user-select:none}canvas{display:block}div{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px}.m{background:#ffc145;color:#14202e}</style><canvas id=c></canvas><div><button id=sz></button><button id=n class=m>New puzzle</button></div><script>
+let x=c.getContext('2d'),k=devicePixelRatio,S=[[4,4],[5,4],[5,5],[6,5],[6,6]],L=1,D={},C,Rw,P,s,fx,fy,W,H,dr,win,rnd=n=>Math.random()*n|0
+try{D=JSON.parse(localStorage.sf)||{};L=D.l??1}catch(e){}
+let nm=c=>{let a=Math.min(...c.map(p=>p[0])),b=Math.min(...c.map(p=>p[1]));return c.map(p=>[p[0]-a,p[1]-b])}
+let rot=c=>nm(c.map(([a,b])=>[-b,a]))
+let gen=()=>{[C,Rw]=S[L];for(;;){let A=Array(C*Rw).fill(-1),ps=[],ok=1
+for(let i=0;i<A.length&&ok;i++)if(A[i]<0){let p=[i],t=3+rnd(3);A[i]=ps.length;for(let g=0;p.length<t&&g<40;g++){let q=p[rnd(p.length)],d=[1,-1,C,-C][rnd(4)],j=q+d;if(j>=0&&j<A.length&&A[j]<0&&(Math.abs(d)>1||(j/C|0)==(q/C|0))){A[j]=ps.length;p.push(j)}}if(p.length<3)ok=0;ps.push(p)}
+if(ok&&ps.length<=10){P=ps.map((p,i)=>{let c=nm(p.map(j=>[j%C,j/C|0]));for(let r=rnd(4);r--;)c=rot(c);return{c,g:0,k:`hsl(${i*67}deg 80% 64%)`}}).sort(()=>Math.random()-.5);break}}win=0;dr=0;lay();draw()}
+let lay=()=>{W=innerWidth;H=innerHeight;c.width=W*k;c.height=H*k;c.style.cssText=`width:${W}px;height:${H}px`;s=Math.min(56,(W-40)/C,(H-470)/Rw);fx=(W-C*s)/2;fy=140
+let tw=(W-20)/5;P.map((p,i)=>{p.hx=10+(i%5)*tw;p.hy=fy+Rw*s+24+(i/5|0)*(tw+6);p.hw=tw})}
+let cells=p=>{if(dr&&dr.p==p)return{u:s,ox:dr.x,oy:dr.y};if(p.g)return{u:s,ox:fx+p.g[0]*s,oy:fy+p.g[1]*s};let[w,h]=bx(p),u=Math.min(s*.5,(p.hw-6)/Math.max(3,w,h));return{u,ox:p.hx+(p.hw-w*u)/2,oy:p.hy+(p.hw-h*u)/2}}
+let fits=(p,g)=>{let o={};P.map(q=>q!=p&&q.g&&q.c.map(([a,b])=>o[(q.g[1]+b)*C+q.g[0]+a]=1));return p.c.every(([a,b])=>{let X=g[0]+a,Y=g[1]+b;return X>=0&&Y>=0&&X<C&&Y<Rw&&!o[Y*C+X]})}
+let draw=()=>{x.setTransform(k,0,0,k,0,0);x.fillStyle='#14202e';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font='bold 30px system-ui';x.fillText(win?'Filled!':'Shape Fill',W/2,64);x.font='16px system-ui';x.fillText(win?'Tap New puzzle for another.':'Drag pieces into the frame. Tap to turn.',W/2,98)
+for(let i=0;i<C*Rw;i++){x.fillStyle='#22344a';x.fillRect(fx+i%C*s+1,fy+(i/C|0)*s+1,s-2,s-2)}
+for(let p of P.filter(p=>p!=dr.p).concat(dr?[dr.p]:[])){let{u,ox,oy}=cells(p);x.fillStyle=p.k;p.c.map(([a,b])=>{x.fillRect(ox+a*u+1,oy+b*u+1,u-2,u-2)})}
+sz.textContent=S[L].join('×')+' · solved '+(D[L]|0)}
+let hit=(X,Y)=>{for(let i=P.length;i--;){let p=P[i],{u,ox,oy}=cells(p);if(p.g?p.c.some(([a,b])=>X>=ox+a*u&&X<ox+a*u+u&&Y>=oy+b*u&&Y<oy+b*u+u):X>p.hx&&X<p.hx+p.hw&&Y>p.hy&&Y<p.hy+p.hw)return p}}
+let bx=p=>[0,1].map(i=>Math.max(...p.c.map(q=>q[i]))+1)
+c.onpointerdown=e=>{if(win)return;let p=hit(e.clientX,e.clientY);if(!p)return;let[a,b]=bx(p).map(v=>v*s/2);dr={p,a,b,X:e.clientX,Y:e.clientY,m:0,x:e.clientX-a,y:e.clientY-b-s};P.push(...P.splice(P.indexOf(p),1))}
+c.onpointermove=e=>{if(!dr)return;if(Math.hypot(e.clientX-dr.X,e.clientY-dr.Y)>10)dr.m=1;if(dr.m){dr.x=e.clientX-dr.a;dr.y=e.clientY-dr.b-s;draw()}}
+c.onpointerup=e=>{if(!dr)return;let p=dr.p;if(!dr.m){p.c=rot(p.c);if(p.g&&!fits(p,p.g))p.g=0}else{let g=[Math.round((dr.x-fx)/s),Math.round((dr.y-fy)/s)];p.g=fits(p,g)?g:0}dr=0
+if(P.every(p=>p.g)){win=1;D[L]=(D[L]|0)+1;sv()}draw()}
+let sv=()=>{D.l=L;try{localStorage.sf=JSON.stringify(D)}catch(e){}}
+sz.onclick=()=>{L=(L+1)%5;sv();gen()}
+n.onclick=gen
+gen()</script>

@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pair Spin</title><meta name=icon content=💕><meta name=theme-color content=#0b0b14><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b0b14;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0,R=M.random
+try{b=+localStorage.pairspin||0}catch(e){}
+let S=(f,d=.12,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z)=>{x.shadowBlur=0;x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(90,.5,'sawtooth');try{localStorage.pairspin=b}catch(e){}}
+let a,d=0,B,t,u,v,K
+let N=()=>{a=s=t=0;B=[];E=on=1}
+onpointerdown=p=>{if(!on)return performance.now()>w&&N();d=p.clientX<W/2?-1:1;S(d>0?330:260,.05)}
+onpointerup=()=>d=0
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#0b0b14';x.fillRect(0,0,W,H);x.shadowBlur=14
+if(!B)N(),on=E=0
+u=W/2;v=H*.74;K=M.min(W*.2,80);let y=[[u+K*M.cos(a),v+K*M.sin(a),'#f5a'],[u-K*M.cos(a),v-K*M.sin(a),'#4cf']]
+x.lineWidth=2;x.strokeStyle=x.shadowColor='#334';x.beginPath();x.arc(u,v,K,0,P);x.stroke()
+if(on){a+=d*e*5;t-=e;let V=230+s*5
+if(t<0){t=M.max(.78,1.3-s*.01);let k=R()*4|0,g=R()*25;let r=k<1?[0,u-14-g,0]:k<2?[u+14+g,W,0]:k<3?[u-18,u+18,0]:[u-K-30,u-K+30+g,0];B.push(R()<.5?r:[W-r[1],W-r[0],0])}
+B=B.filter(r=>{r[2]+=V*e;let z=r[2]-40
+x.fillStyle=x.shadowColor='#eee';x.fillRect(r[0],z,r[1]-r[0],40)
+y.forEach(o=>{let i=M.max(r[0],M.min(o[0],r[1]))-o[0],j=M.max(z,M.min(o[1],r[2]))-o[1];if(i*i+j*j<100)O(n)})
+if(z>v+K+12&&!r[3]){r[3]=1;s++;S(500+s*8,.06)}return z<H})}
+y.forEach(o=>D(o[0],o[1],10,o[2]))
+if(on)T(s,95,44);else{x.fillStyle='#0008';x.fillRect(0,0,W,H);T('PAIR SPIN',H/2-40,46);T(E?`Score ${s}   Best ${b}`:'Hold left or right to spin.',H/2,E?22:16);E||T('Slip both dots past the bars.',H/2+22,16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+56,18)}
+requestAnimationFrame(F)}
+F(0)</script>

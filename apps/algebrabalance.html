@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Algebra Balance</title><meta name=icon content=◼️><meta name=theme-color content=#3c096c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;background:#3c096c;color:#fff;font:17px system-ui;display:flex;flex-direction:column;padding:0 16px calc(16px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:56px 0 0;font-size:20px;height:64px}h1 small{display:block;font-weight:400;font-size:14px;color:#e0aaff;margin-top:4px}#e{font:700 30px system-ui;text-align:center;padding:8px 0}canvas{flex:1;min-height:0;width:100%}#m{min-height:66px;font-size:17px;line-height:1.35;padding:6px 0;text-align:center}#k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{height:56px;border:0;border-radius:12px;background:#7b2cbf;color:#fff;font:700 19px system-ui}button:active{background:#e0aaff;color:#3c096c}#k .g{background:#5a189a;font-size:16px;height:46px}#k .w{grid-column:span 3;background:#ffd60a;color:#3c096c}</style><h1>Algebra Balance<small id=s></small></h1><div id=e></div><canvas id=c></canvas><div id=m></div><div id=k></div><script>
+let S,Q,mv,par,str=0,best=0,sol=0,x=c.getContext('2d'),r=n=>Math.floor(Math.random()*n),V
+try{let o=JSON.parse(localStorage.alb);best=o.b;sol=o.s}catch(e){}
+let side=(a,u)=>a||u?[a?(a>1?a:'')+'x':'',u?u:''].filter(t=>t!=='').join(' + '):'0',done=()=>S.some((s,i)=>s[0]==1&&!s[1]&&!S[1-i][0])
+function nw(){V=1+r(sol>4?12:6);let a=2+r(sol>2?3:2),c=r(a),b=r(sol>1?7:4);Q=[[a,b],[c,(a-c)*V+b]];if(r(2))Q.reverse();go()}
+function go(){S=Q.map(s=>[...s]);mv=0;let[i,j]=S;par=Math.min(i[0],j[0])+Math.min(i[1],j[1])+(Math.abs(i[0]-j[0])>1);show('Get x alone. Each move changes both pans.')}
+function show(t){e.textContent=side(...S[0])+' = '+side(...S[1]);s.textContent=`Solved ${sol} · perfect streak ${str} · best ${best}`;m.innerHTML=t
+k.innerHTML=done()?'<button class=w>Next equation</button>':'<button>−1</button><button>−x</button><button>÷</button><button class=g>Reset</button><button class=g style="grid-column:span 2">Hint</button>';draw()}
+function draw(){let W=c.clientWidth,H=c.clientHeight,d=devicePixelRatio;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)
+let by=H-40;x.fillStyle='#9d4edd';x.beginPath();x.moveTo(W/2,by-60);x.lineTo(W/2-22,by+30);x.lineTo(W/2+22,by+30);x.fill();x.fillRect(16,by-66,W-32,8)
+S.forEach(([a,u],i)=>{let cx=i?W*.75:W*.25,pw=W*.44,py=by-66,y=py-8;x.fillStyle='#c77dff';x.fillRect(cx-pw/2,py-6,pw,6);x.textAlign='center';x.textBaseline='middle'
+let n=0,per=Math.floor(pw/34);for(let j=0;j<a;j++,n++){let X=cx-pw/2+17+(n%per)*34,Y=y-17-Math.floor(n/per)*34;x.fillStyle='#48cae4';x.fillRect(X-15,Y-15,30,30);x.fillStyle='#03045e';x.font='700 18px system-ui';x.fillText('x',X,Y)}
+let rw=Math.ceil(n/per),pu=Math.floor(pw/20);for(let j=0;j<u;j++){let X=cx-pw/2+10+(j%pu)*20,Y=y-rw*34-10-Math.floor(j/pu)*20;x.fillStyle='#ffd60a';x.beginPath();x.arc(X,Y,9,0,7);x.fill();x.fillStyle='#3c096c';x.font='700 11px system-ui';x.fillText(1,X,Y+1)}})}
+k.onclick=ev=>{let b=ev.target.closest('button');if(!b)return;let t=b.textContent,[L,R]=S
+if(t[0]=='N')return nw();if(t=='Reset')return go();
+if(t=='Hint')return show(L[0]&&R[0]?'Take an x off each pan.':L[1]&&R[1]?'Take a 1 off each pan.':'Divide both pans into equal groups.')
+if(t=='−1'){if(!(L[1]&&R[1]))return show('One pan has no 1s to take away.');L[1]--;R[1]--}
+if(t=='−x'){if(!(L[0]&&R[0]))return show('One pan has no x to take away.');L[0]--;R[0]--}
+if(t=='÷'){let i=L[0]?0:1,n=S[i][0];if(S[1-i][0]||S[i][1]||n<2)return show(n<2?'Only one x already.':'Get the x’s alone on one pan first.');if(S[1-i][1]%n)return show('That would not split evenly.');S[i][0]=1;S[1-i][1]/=n}
+mv++;if(done()){sol++;let p=mv<=par;str=p?str+1:0;best=Math.max(best,str);try{localStorage.alb=JSON.stringify({b:best,s:sol})}catch(e){}show(`<b>x = ${V}</b> in ${mv} move${mv>1?"s":""}${p?' — perfect!':` (best is ${par}).`}<br>Check: ${Q[0][0]}×${V}+${Q[0][1]} = ${Q[1][0]}×${V}+${Q[1][1]} = ${Q[0][0]*V+Q[0][1]}`)}else show(`Move ${mv}. Still balanced.`)}
+onresize=draw;nw()</script>

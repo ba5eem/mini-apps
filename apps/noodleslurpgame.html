@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Noodle Slurp</title><meta name=icon content=🍤><meta name=theme-color content=#8a1c1c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100dvh;overflow:hidden;background:#8a1c1c;color:#fff4dc;font:700 18px system-ui;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}#h{position:fixed;top:54px;left:0;right:0;text-align:center;pointer-events:none}#h b{font-size:34px;display:block}#m{position:fixed;left:20px;right:20px;bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;pointer-events:none;font-size:17px}</style><canvas id=c></canvas><div id=h><b id=s>0</b><span id=k></span></div><div id=m></div><script>
+let x=c.getContext("2d"),W,H,D=devicePixelRatio||1,best=0,sc,lv,ph=0,sp,zw=.3,zc=.5,on=0,bowl=1,fx=0,fl='',combo,A
+try{best=+localStorage.nsl||0}catch(e){}
+let rs=()=>{W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)};onresize=rs;rs()
+let hud=()=>{s.textContent=sc;k.textContent=on?'Combo '+combo+' · lives '+'♥'.repeat(lv):'Best '+best}
+let msg=t=>m.textContent=t
+let start=()=>{sc=0;lv=3;ph=0;sp=.9;zw=.3;combo=0;bowl=1;zc=.3+Math.random()*.4;on=1;msg('Tap when the dot is in the gold band');hud()}
+let snd=(ok)=>{try{A=A||new AudioContext();let n=A.sampleRate*.25,b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);let s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain(),t=A.currentTime;s.buffer=b;f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(ok?500:200,t);f.frequency.exponentialRampToValueAtTime(ok?2500:120,t+.25);g.gain.value=ok?.7:.5;s.connect(f).connect(g).connect(A.destination);s.start()}catch(e){}}
+let bz=t=>self.mini&&mini('buzz',t).catch(()=>{})
+onpointerdown=e=>{e.preventDefault();if(!on)return start();let p=(Math.sin(ph)+1)/2,ok=Math.abs(p-zc)<zw/2
+if(ok){combo++;sc+=1+Math.min(combo>>2,4);bowl-=.06;fx=1;fl='Slurp!';sp+=.07;zw=Math.max(.09,zw*.95);zc=zw/2+Math.random()*(1-zw);if(bowl<=0){bowl=1;sc+=10;fl='Bowl done! +10';bz('success')}else bz('light')}
+else{combo=0;lv--;fx=-1;fl='Splash!';bz('error');if(!lv){on=0;if(sc>best){best=sc;try{localStorage.nsl=best}catch(e){}}msg('Game over · '+sc+' points. Tap to play again')}}
+snd(ok);hud()}
+let t0=0;let loop=t=>{let dt=Math.min(.05,(t-t0)/1e3||0);t0=t;if(on)ph+=dt*sp*3
+x.clearRect(0,0,W,H);let cx=W/2,by=H*.62,r=Math.min(W*.42,170)
+// noodles hanging from chopsticks
+let p=on?(Math.sin(ph)+1)/2:.5,nx=cx-r*.7+p*r*1.4,ty=H*.24
+x.strokeStyle='#c98a3c';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(nx-40,ty-50);x.lineTo(nx+8,ty+6);x.moveTo(nx+40,ty-52);x.lineTo(nx-6,ty+6);x.stroke()
+x.strokeStyle='#f6d77a';x.lineWidth=5;for(let i=-2;i<3;i++){x.beginPath();x.moveTo(nx+i*4,ty);for(let y=ty;y<by;y+=6)x.lineTo(nx+i*5+Math.sin(y/14+ph*2+i)*6,y);x.stroke()}
+// bowl and broth
+x.fillStyle='#6b3410';x.beginPath();x.ellipse(cx,by,r,r*.28,0,0,7);x.fill()
+x.fillStyle='#f6d77a';x.globalAlpha=.9;for(let i=0;i<bowl*14;i++){x.beginPath();x.ellipse(cx+Math.sin(i*2.4)*r*.6,by+Math.cos(i*1.7)*r*.12,r*.25,4,i,0,7);x.fill()}x.globalAlpha=1
+x.fillStyle='#fff4dc';x.beginPath();x.moveTo(cx-r,by);x.bezierCurveTo(cx-r,by+r*1.1,cx+r,by+r*1.1,cx+r,by);x.ellipse(cx,by,r,r*.28,0,0,Math.PI);x.fill()
+x.fillStyle='#c62828';x.fillRect(cx-r*.55,by+r*.4,r*1.1,8)
+// timing bar
+let bx=cx-r,bw=r*2,yy=H*.24-80
+x.fillStyle='#0004';x.fillRect(bx,yy,bw,18);x.fillStyle='#ffc93c';x.fillRect(bx+(zc-zw/2)*bw,yy,zw*bw,18)
+x.fillStyle='#fff';x.beginPath();x.arc(bx+p*bw,yy+9,12,0,7);x.fill()
+if(fx){x.globalAlpha=Math.abs(fx);x.fillStyle=fx>0?'#ffc93c':'#7fd3ff';x.font='800 34px system-ui';x.textAlign='center';x.fillText(fl,cx,by-r*.5);x.globalAlpha=1;fx-=Math.sign(fx)*dt*1.5;if(Math.abs(fx)<.05)fx=0}
+requestAnimationFrame(loop)};requestAnimationFrame(loop)
+hud();msg('Tap when the dot is in the gold band to slurp. Tap to start')</script>

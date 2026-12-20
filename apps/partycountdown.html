@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Party Countdown</title><meta name=icon content=🥳><meta name=theme-color content=#120a2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;overflow:hidden;background:#120a2e;color:#fff;font:600 18px system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}canvas{position:fixed;inset:0;pointer-events:none}#l{margin:130px 0 0;opacity:.75}#n{font:800 min(16vw,90px) system-ui;font-variant-numeric:tabular-nums;margin:20px 0;line-height:1.1}#d{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:fixed;bottom:0;left:0;right:0;padding:16px 16px max(24px,env(safe-area-inset-bottom))}button,input{font:inherit;color:#fff;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:0 18px}input{color-scheme:dark}</style><canvas id=c></canvas><p id=l></p><div id=n></div><p id=q></p><div id=d><button id=y>New Year</button><input id=i type=time aria-label="Party time"><button id=b>Sound: off</button></div><script>
+let x=c.getContext('2d'),A,on=0,T,F=[],m=0,last=-1
+let ny=()=>{let d=new Date;return{t:+new Date(d.getFullYear()+1,0,1),n:'Happy New Year '+(d.getFullYear()+1)+'!',w:'New Year in'}}
+let set=(v)=>{try{localStorage.pc=v||''}catch(e){}}
+let at=v=>{let[h,mi]=v.split(':'),d=new Date;d.setHours(h,mi,0,0);if(d<Date.now()-6e4)d.setDate(d.getDate()+1);return{t:+d,n:'It\'s party time!',w:'Party starts at '+v+' in'}}
+let pick=()=>{let v;try{v=localStorage.pc}catch(e){}T=v?at(v):ny();i.value=v||'';m=0}
+y.onclick=()=>{set();pick()};i.onchange=()=>{set(i.value);pick()}
+b.onclick=()=>{on=!on;b.textContent='Sound: '+(on?'on':'off');if(on&&!A){A=new AudioContext}}
+let beep=(f,d)=>{if(!on||!A)return;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.3,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}
+let boom=()=>{for(let k=0;k<160;k++){let a=Math.random()*7,v=Math.random()*9+2;F.push({x:innerWidth/2,y:innerHeight/2,a:Math.cos(a)*v,b:Math.sin(a)*v-4,c:'hsl('+(Math.random()*360)+',90%,60%)',l:120})}}
+let p=n=>('0'+n).slice(-2),tick=()=>{c.width=innerWidth;c.height=innerHeight;let r=Math.ceil((T.t-Date.now())/1e3)
+if(r>0){let d=r/86400|0,h=r/3600%24|0,mi=r/60%60|0,s=r%60;l.textContent=T.w;n.textContent=r<=10?r:(d?d+'d ':'')+(d||h?p(h)+':':'')+p(mi)+':'+p(s);n.style.fontSize=r<=10?'min(60vw,300px)':'';q.textContent=r<=60?'Get ready to shout!':new Date(T.t).toDateString()
+if(r<=10&&r!=last){last=r;beep(660,.15);n.style.color='hsl('+r*36+',90%,65%)'}}
+else{if(!m){m=1;boom();beep(880,.8);if(self.mini)mini('buzz','success').catch(()=>{})}n.style.fontSize='';n.style.color='';n.textContent='🎉';l.textContent=T.n;q.textContent='Tap New Year or pick a time for the next one';if(Math.random()<.04)boom()}
+F=F.filter(f=>f.l-->0);F.forEach(f=>{f.x+=f.a;f.y+=f.b;f.b+=.12;f.a*=.99;x.fillStyle=f.c;x.globalAlpha=f.l/120;x.fillRect(f.x,f.y,5,5)})}
+pick();setInterval(tick,50)</script>

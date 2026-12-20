@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Swarm</title><meta name=icon content=🦟><meta name=theme-color content=#0a1410><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0a1410;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0,R=M.random
+try{b=+localStorage.swarm||0}catch(e){}
+let S=(f,d=.12,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z)=>{x.shadowBlur=0;x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(90,.5,'sawtooth');try{localStorage.swarm=b}catch(e){}}
+let Z,B,t,h,X,Y,j
+let N=()=>{s=t=0;h=3;B=[];Z=[];for(let i=0;i<36;i++)Z.push([R()*W,200+R()*(H-300),0,0,0]);E=on=1}
+let K=p=>{X=p.clientX;Y=p.clientY-50}
+onpointerdown=p=>{if(!on)return performance.now()>w&&N();j=1;K(p)}
+onpointermove=K
+onpointerup=()=>{if(!j||!on)return;j=0;let c=0;Z.forEach(f=>{let a=f[0]-X,b=f[1]-Y,d=M.hypot(a,b);if(!f[4]&&d<70){c++;let g=d>3?M.atan2(b,a):R()*P;f[2]=600*M.cos(g);f[3]=600*M.sin(g);f[4]=.6}});c&&S(200+c*20,.25,'sawtooth')}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#0a1410';x.fillRect(0,0,W,H);x.shadowBlur=14
+if(!Z)N(),on=E=0
+x.fillStyle=x.shadowColor='#3f8';x.fillRect(0,H-4,W,4)
+let V=55+s*1.6;if(on){t-=e
+if(t<0){t=M.max(.4,1.4-s*.02);let r=14+R()*14;B.push([r+R()*(W-2*r),130,r,r>24?3:r>19?2:1])}}
+Z.forEach(f=>{if(f[4]>0){f[4]-=e;if(f[4]<0)f[4]=-1.6;B.forEach(o=>{if(f[4]>0&&o[3]>0&&M.hypot(f[0]-o[0],f[1]-o[1])<o[2]+5){f[4]=-1.6;if(!--o[3]){s++;S(700+s*6,.08)}else S(400,.05)}})}else{f[4]=M.min(0,f[4]+e);let a=X-f[0],b=Y-f[1],d=M.hypot(a,b)+1;if(j&&!f[4]){f[2]+=a/d*1500*e;f[3]+=b/d*1500*e;f[2]*=.93;f[3]*=.93}else{f[2]+=(R()-.5)*300*e;f[3]+=(R()-.5)*300*e;f[2]*=.98;f[3]*=.98}}
+f[0]+=f[2]*e;f[1]+=f[3]*e;if(f[0]<0||f[0]>W)f[2]*=-1,f[0]=M.max(0,M.min(W,f[0]));if(f[1]<130||f[1]>H-10)f[3]*=-1,f[1]=M.max(130,M.min(H-10,f[1]))
+D(f[0],f[1],3,f[4]<0?'#553':f[4]>0?'#fff':'#ef6')})
+B=B.filter(o=>{o[1]+=on?V*e:0;x.shadowBlur=0;D(o[0],o[1],o[2],'#203');x.lineWidth=2;x.strokeStyle='#a4f';x.stroke();D(o[0],o[1],o[3]*3,'#a4f');x.shadowBlur=14
+if(on&&o[1]>H-o[2]){h--;S(120,.3,'square');if(!h)O(n);return 0}return o[3]>0})
+for(let i=0;i<h;i++)D(W-20-i*16,H-20,5,"#3f8")
+if(on)T(s,95,44);else{x.fillStyle='#0008';x.fillRect(0,0,W,H);T('SWARM',H/2-40,46);T(E?`Score ${s}   Best ${b}`:'Hold to gather fireflies.',H/2,E?22:16);E||T('Let go to burst them into the blobs.',H/2+22,16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+56,18)}
+requestAnimationFrame(F)}
+F(0)</script>

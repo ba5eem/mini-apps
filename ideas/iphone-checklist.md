@@ -97,3 +97,14 @@ W8: Hot Potato taps while wiggling; Night Driver hum; Snowball/Night Driver diff
 - Thread Pitch and Footprint Ruler: on-screen inches match a real ruler after calibration.
 - Speech works in Sight Words, First Sounds and Sneeze Counter.
 - Confirm dialogs in Market Stall and Table Turnover; Tooth Brushing beeps.
+
+## Wave 12 (past 1,000)
+- New arcade games: Tether climb speed, Ricochet drag, Pair Spin two-sided hold, Vortex and Swarm session length.
+- Prompt/confirm/alert dialogs: Gift Card Balance, Raffle Ticket Seller, Petty Cash Log, Ticket Wallet.
+- Flashlight: Torch Tag, Lantern Signal. Microphone: Applause Meter. Motion: Shake Race, Sock Matcher.
+- Location: Sun Angle, Pocket Field Journal.
+- Date pickers: Time Capsule Note, Party Countdown, Ticket Wallet. Drawing: Flip Book, Shape Fill drag and turn.
+- Long Division columns line up; Spot the Change grids fit small phones; Key Signature Quiz clef glyph.
+- Top 120 px: Spa Day Menu tabs, car log Odometer row, Name Badge tap area.
+- Needs a fluent reader: Emergency Card phrases (Greek, Turkish, Japanese, Chinese, Korean); Sacred Sites Walk etiquette.
+- Country Shapes Quiz outlines are simplified (Mexico, Iceland rough).

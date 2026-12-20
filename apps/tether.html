@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tether</title><meta name=icon content=🐵><meta name=theme-color content=#102><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#102;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0,R=M.random
+try{b=+localStorage.tether||0}catch(e){}
+let S=(f,d=.12,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z)=>{x.shadowBlur=0;x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(90,.5,'sawtooth');try{localStorage.tether=b}catch(e){}}
+let Q,X,Y,U,V,p,L,C,f,g=-1
+let G=()=>{for(let q;(q=Q[Q.length-1])[1]>C-150;)Q.push([M.max(W*.15,M.min(W*.85,q[0]+(R()-.5)*W*.7)),q[1]-105-R()*40-M.min(s,30)*1.2])}
+let N=()=>{C=0;Q=[[W/2,H*.4]];p=0;X=W/2-80;Y=H*.4+60;L=100;U=V=s=0;E=on=1}
+onpointerdown=()=>{if(!on)return performance.now()>w&&N();if(p>=0){p=-1;S(440)}else if(g>=0){p=g;let q=Q[g];L=M.min(150,M.hypot(X-q[0],Y-q[1]));if(g>s){s=g;S(600+s*9)}else S(520)}}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#102';x.fillRect(0,0,W,H);x.shadowBlur=14
+if(!Q)N(),on=E=0
+if(on){V+=900*e;X+=U*e;Y+=V*e
+if(p<0&&(X<12||X>W-12)){U=-U*.6;X=X<12?12:W-12}
+if(p>=0){let[a,o]=Q[p],dx=X-a,dy=Y-o,d=M.hypot(dx,dy)||1,i=dx/d,j=dy/d,r=U*i+V*j;X=a+i*L;Y=o+j*L;U-=r*i;V-=r*j;let v=M.hypot(U,V);if(v<1)U=-j*60,V=i*60;else if(v<480)U*=f=(v+700*e)/v,V*=f}
+else{g=-1;let m=170;Q.forEach((q,i)=>{let d=M.hypot(X-q[0],Y-q[1]);if(d<m)m=d,g=i})}
+C=M.min(C,Y-H*.45);if(s)C-=e*(14+s*1.6);G();if(Y-C>H+20)O(n)}
+x.fillStyle=x.shadowColor='#f46';x.fillRect(0,H-5,W,5)
+{x.lineWidth=3;Q.forEach((q,i)=>q[1]-C<H+20&&q[1]>C-20&&D(q[0],q[1]-C,8,i>s?'#fd4':'#567'))
+x.strokeStyle=x.shadowColor='#9ef';x.beginPath()
+if(p>=0)x.moveTo(Q[p][0],Q[p][1]-C),x.lineTo(X,Y-C);else if(g>=0)x.arc(Q[g][0],Q[g][1]-C,16,0,P);x.stroke();D(X,Y-C,11,'#4ef')}
+if(on)T(s,95,44);else{x.fillStyle='#0008';x.fillRect(0,0,W,H);T('TETHER',H/2-40,46);T(E?`Score ${s}   Best ${b}`:'Tap to let go of the peg.',H/2,E?22:16);E||T('Tap again to grab the next one.',H/2+22,16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+56,18)}
+requestAnimationFrame(F)}
+F(0)</script>

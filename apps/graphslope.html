@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Graph Slope</title><meta name=icon content=🛹><meta name=theme-color content=#023047><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;background:#023047;color:#fff;font:17px system-ui;display:flex;flex-direction:column;padding:0 16px calc(16px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:none}h1{margin:56px 0 0;font-size:20px;height:64px}h1 small{display:block;font-weight:400;font-size:14px;color:#8ecae6;margin-top:4px}canvas{width:100%;aspect-ratio:1}#o{font-size:18px;line-height:1.45;padding:8px 0;flex:1}b{color:#ffb703}#t{font-size:17px;color:#8ecae6}button{width:100%;height:54px;border:0;border-radius:12px;background:#219ebc;color:#fff;font:700 18px system-ui}button:active{background:#8ecae6}</style><h1>Graph Slope<small>Drag the two dots. They snap to whole numbers.</small></h1><canvas id=c></canvas><div id=o></div><button id=g>Challenge: match a slope</button><script>
+let N=6,A=[-3,-2],B=[3,2],T=0,hit=0,dr,x=c.getContext('2d'),g0=(a,b)=>b?g0(b,a%b):Math.abs(a)
+try{hit=+localStorage.gsl||0}catch(e){}
+let fr=(p,q)=>{if(!q)return null;if(q<0)p=-p,q=-q;let d=g0(p,q)||1;p/=d;q/=d;return q==1?''+p:p+'/'+q},TS=['1','2','-1','1/2','-2','3','-1/3','2/3','-3/2','0','3/4','-4','5/2','-2/5']
+function draw(){let W=c.clientWidth,d=devicePixelRatio,u=W/(2*N+1),P=([a,b])=>[W/2+a*u,W/2-b*u];c.width=c.height=W*d;x.setTransform(d,0,0,d,0,0);x.lineWidth=1
+for(let i=-N;i<=N;i++){x.strokeStyle=i?'#0b4a68':'#8ecae6';x.beginPath();let[p]=P([i,0]);x.moveTo(p,0);x.lineTo(p,W);x.moveTo(0,p=P([0,i])[1]);x.lineTo(W,p);x.stroke()}
+let[ax,ay]=P(A),[bx,by]=P(B),dx=B[0]-A[0],dy=B[1]-A[1];x.lineWidth=4;x.strokeStyle='#fff';x.beginPath()
+if(dx){let m=dy/dx,f=t=>P([t,A[1]+m*(t-A[0])]);x.moveTo(...f(-N-1));x.lineTo(...f(N+1))}else{x.moveTo(ax,0);x.lineTo(ax,W)}x.stroke()
+x.setLineDash([6,5]);x.lineWidth=3;x.strokeStyle='#fb8500';x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,ay);x.stroke();x.strokeStyle='#ffb703';x.beginPath();x.moveTo(bx,ay);x.lineTo(bx,by);x.stroke();x.setLineDash([])
+x.font='700 15px system-ui';x.textAlign='center';x.fillStyle='#fb8500';if(dx)x.fillText('run '+dx,(ax+bx)/2,ay+(dy>0?20:-10));x.fillStyle='#ffb703';x.textAlign=dx>0?'left':'right';if(dy)x.fillText('rise '+dy,bx+(dx>0?8:-8),(ay+by)/2)
+;[A,B].forEach(p=>{let[X,Y]=P(p);x.fillStyle='#ffb703';x.beginPath();x.arc(X,Y,11,0,7);x.fill();x.strokeStyle='#023047';x.lineWidth=3;x.stroke()})
+let m=fr(dy,dx),bi=dx?fr(A[1]*dx-dy*A[0],dx):0,eq=!dx?'x = '+A[0]:'y = '+(dy?(m=='1'?'':m=='-1'?'−':m)+'x':'')+(bi&&bi!='0'?(dy?(bi[0]=='-'?' − '+bi.slice(1):' + '+bi):bi):dy?'':'0')
+o.innerHTML=`Slope = rise ÷ run = ${dy} ÷ ${dx} = <b>${m==null?'undefined (vertical)':m}</b><br>${dy*dx>0?'Uphill left to right':dy*dx<0?'Downhill left to right':dx?'Flat':'Straight up and down'} · <b>${eq}</b>`+(T?`<div id=t>Target slope <b>${T}</b> · hits ${hit}</div>`:'')
+if(T&&m==T){hit++;try{localStorage.gsl=hit}catch(e){}do T=TS[Math.random()*TS.length|0];while(T==m);o.innerHTML+='<div>Matched! New target set.</div>';setTimeout(draw,900)}}
+let pt=e=>{let b=c.getBoundingClientRect(),u=b.width/(2*N+1),cl=v=>Math.max(-N,Math.min(N,Math.round(v)));return[cl((e.clientX-b.left-b.width/2)/u),cl((b.width/2-e.clientY+b.top)/u)]}
+c.onpointerdown=e=>{let p=pt(e),da=Math.hypot(p[0]-A[0],p[1]-A[1]),db=Math.hypot(p[0]-B[0],p[1]-B[1]);dr=da<db?A:B;c.setPointerCapture(e.pointerId);mv(e)}
+let mv=e=>{if(!dr)return;let p=pt(e),q=dr==A?B:A;if(p[0]==q[0]&&p[1]==q[1])return;dr[0]=p[0];dr[1]=p[1];draw()}
+c.onpointermove=mv;c.onpointerup=()=>dr=0
+g.onclick=()=>{do T=TS[Math.random()*TS.length|0];while(T==fr(B[1]-A[1],B[0]-A[0]));g.textContent='New target';draw()};onresize=draw;draw()</script>

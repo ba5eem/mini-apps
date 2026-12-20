@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Birthday Keeper</title><meta name=icon content=👼><meta name=theme-color content=#5b3f8c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 16px max(24px,env(safe-area-inset-bottom));background:#5b3f8c;color:#fff;font:600 16px/1.35 system-ui;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}#p{margin:2px 0 14px;opacity:.9;font-size:15px;min-height:40px}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:8px;min-width:0}option{color:#000}::placeholder{color:#fffb}input{user-select:text}.f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:16px}#n{grid-column:1/4}.k{display:flex;gap:10px;align-items:center;background:#fff1;border-radius:14px;padding:8px 6px 8px 8px;margin-bottom:8px}.k b{flex:none;width:54px;text-align:center;background:#fff2;border-radius:10px;padding:4px 0;font-size:20px;line-height:1.1}.k b small{display:block;font-size:11px;font-weight:400}.k div{flex:1}.k div small{display:block;font-weight:400;opacity:.85}.t{background:#ffd166;color:#3d2a5e}.t b{background:#fff6}.s{background:#fff3}.k button{background:0;opacity:.6;width:40px}</style><h1>Birthday Keeper</h1><p id=p></p><div class=f><input id=n placeholder=Name maxlength=30><select id=m></select><select id=d></select><input id=y inputmode=numeric placeholder="Year?" maxlength=4><button id=a style=grid-column:1/4>Add birthday</button></div><div id=L></div><script>
+let M=[...Array(12)].map((_,i)=>new Date(2000,i,1).toLocaleDateString([],{month:'short'}))
+m.innerHTML=M.map((x,i)=>`<option value=${i}>${x}`).join('');d.innerHTML=[...Array(31)].map((_,i)=>`<option>${i+1}`).join('')
+let S;try{S=JSON.parse(localStorage.bdk)}catch(e){}S=S||[]
+let sv=()=>{try{localStorage.bdk=JSON.stringify(S)}catch(e){}}
+let el=(t,c,x)=>{let e=document.createElement(t);e.className=c||'';if(x)e.textContent=x;return e}
+let nx=b=>{let t=new Date;t.setHours(0,0,0,0);let Y=t.getFullYear(),f=y=>{let x=new Date(y,b.m,b.d);if(x.getMonth()!=b.m)x=new Date(y,b.m+1,0);return x},x=f(Y);if(x<t)x=f(++Y);return[Math.round((x-t)/864e5),Y,x]}
+let draw=()=>{L.innerHTML='';let A=S.map(b=>[b,...nx(b)]).sort((a,c)=>a[1]-c[1])
+A.map(([b,n,Y,x])=>{let k=el('div','k'+(n?n<8?' s':'':' t')),q=el('b'),i=el('div','',b.n),z=el('button','',' ✕')
+q.innerHTML=x.getDate()+'<small>'+M[x.getMonth()]+'</small>';let ag=b.y?Y-b.y:0
+i.append(el('small','',(n?n==1?'Tomorrow':'In '+n+' days · '+x.toLocaleDateString([],{weekday:'long'}):'Today! 🎉')+(ag>0?' · turns '+ag:'')))
+z.ariaLabel='Remove '+b.n;z.onclick=()=>{if(confirm('Remove '+b.n+'?')){S.splice(S.indexOf(b),1);sv();draw()}};k.append(q,i,z);L.append(k)})
+let w=A.filter(a=>a[1]<31),t=A.filter(a=>!a[1])
+p.textContent=!S.length?'Add the birthdays you never want to forget.':t.length?'Today: '+t.map(a=>a[0].n).join(', ')+' 🎂':w.length+' birthday'+(w.length==1?'':'s')+' in the next 30 days · next: '+A[0][0].n}
+a.onclick=()=>{let t=n.value.trim(),v=+y.value|0;if(!t)return;S.push({n:t,m:+m.value,d:+d.value,y:v>1900&&v<=new Date().getFullYear()?v:0});n.value=y.value='';sv();draw()}
+draw()</script>

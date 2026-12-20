@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pet Feeding Log</title><meta name=icon content=🐶><meta name=theme-color content=#6b4a2b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:60px 16px max(24px,env(safe-area-inset-bottom));background:#6b4a2b;color:#fff;font:600 16px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;font-size:23px}#s{margin:4px 0 0;font-size:15px;opacity:.9;min-height:40px}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:8px 10px;min-width:0}::placeholder{color:#fffb}input{user-select:text;flex:1 0 100%}.r{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.r>button{flex:1 0 30%}.on{background:#fff;color:#6b4a2b}#B button{background:#ffcf70;color:#3a2410;font-size:18px;min-height:64px}h3{margin:16px 0 2px;font-size:14px;opacity:.75;text-align:left}#L div{display:flex;align-items:center;text-align:left;border-bottom:1px solid #fff2;font-weight:400}#L span{flex:1}#L button{background:0;opacity:.7}</style><h1>Pet Feeding Log</h1><p id=s></p><h3>Pet</h3><div class=r id=P></div><h3>Who's feeding?</h3><div class=r id=B></div><h3>Recent</h3><div id=L></div><h3>Add a pet or a person</h3><div class=r><input id=n placeholder=Name maxlength=16><button id=ap>Pet</button><button id=au>Person</button><button id=rb>Remove</button></div><script>
+let S;try{S=JSON.parse(localStorage.pfl)}catch(e){}S=S||{p:['Pet'],u:['Me'],e:[],c:0}
+let sv=()=>{try{localStorage.pfl=JSON.stringify(S)}catch(e){}}
+let ago=t=>{let m=(Date.now()-t)/6e4|0;return m<1?'just now':m<60?m+' min ago':m<1440?(m/60|0)+'h '+m%60+'m ago':(m/1440|0)+' days ago'}
+let tm=t=>{let d=new Date(t);return(d.toDateString()==new Date().toDateString()?'':d.toLocaleDateString([],{weekday:'short'})+' ')+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+let h=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';')
+let draw=()=>{let pet=S.p[S.c]||S.p[S.c=0],l=S.e.find(e=>e.p==pet),d0=new Date().setHours(0,0,0,0),n=S.e.filter(e=>e.p==pet&&e.t>=d0).length
+s.innerHTML=l?`${h(pet)} was fed <b>${ago(l.t)}</b> by ${h(l.u)}<br>${n} meal${n==1?'':'s'} today`:h(pet)+' has no meals logged yet'
+P.innerHTML=S.p.map((p,i)=>`<button class=${i==S.c?'on':''} onclick="S.c=${i};sv();draw()">${h(p)}</button>`).join('')
+B.innerHTML=S.u.map((u,i)=>`<button onclick=fed(${i})>🍽️ ${h(u)}</button>`).join('')
+L.innerHTML=S.e.slice(0,25).map(e=>`<div><span>${tm(e.t)} · ${h(e.p)} · ${h(e.u)}</span><button onclick=del(${e.t}) aria-label=Delete>✕</button></div>`).join('')||'<p>Tap a name above when you feed the pet.</p>'}
+fed=i=>{let l=S.e.find(e=>e.p==S.p[S.c]);if(l&&Date.now()-l.t<36e5&&!confirm(S.p[S.c]+' was fed '+ago(l.t)+' by '+l.u+'. Log another meal?'))return;S.e.unshift({t:Date.now(),p:S.p[S.c],u:S.u[i]});S.e=S.e.slice(0,300);sv();draw()}
+del=t=>{S.e=S.e.filter(e=>e.t!=t);sv();draw()}
+let add=k=>{let v=n.value.trim();if(v&&!S[k].includes(v)){S[k].push(v);if(k=='p')S.c=S.p.length-1}n.value='';sv();draw()}
+rb.onclick=()=>{let v=n.value.trim();for(let k of'pu'){let i=S[k].indexOf(v);if(i>=0&&S[k].length>1&&confirm('Remove '+v+'?')){S[k].splice(i,1);S.c=0}}n.value='';sv();draw()}
+ap.onclick=()=>add('p');au.onclick=()=>add('u')
+setInterval(draw,3e4);draw()</script>
+<p style="font-size:13px;opacity:.7;font-weight:400">Type a name and tap Remove to take it off.</p>
