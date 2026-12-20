@@ -9,12 +9,12 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 
 const EMAIL = 'hello@cyclebyte.dev', REPO = 'https://github.com/ba5eem/mini-apps';
 // Where people download Mini Reader. Until there is a link, pages say it's on the way.
-const { readerName, readerLink, getLink } = require('../package.json');
+const { readerName, readerLink, getLink, libraryVersion = 3 } = require('../package.json');
 const reader = process.env.READER_LINK || readerLink;
 // The site's address, worked out from the Get page's address so the two can't disagree.
 const SITE = getLink.replace(/get\/$/, '');
 // Files copied as they are. The two pictures are made by tools/make-art.js.
-const STATIC = ['style.css', 'library.css', 'library.js', 'icon.svg', 'mark.svg', 'fraunces.woff2', 'fraunces-italic.woff2', 'og.png', 'touch-icon.png'];
+const STATIC = ['style.css', 'icon.svg', 'mark.svg', 'fraunces.woff2', 'fraunces-italic.woff2', 'og.png', 'touch-icon.png'];
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
 const six = hex => (hex.length === 4 ? hex.replace(/[0-9a-f]/gi, '$&$&') : hex).toLowerCase();
@@ -114,8 +114,11 @@ function page(name, dir, values) {
   const meta = key => body.match(new RegExp(`<!--${key}: (.*?)-->\\n`))[1];
   const title = meta('title'), description = meta('description'), ROOT = dir ? '../' : './', url = SITE + dir;
   // A page can ask for files of its own with a line like <!--files: library.css library.js-->
-  const extra = (body.match(/<!--files: (.*?)-->\n/) || [, ''])[1].split(' ').filter(Boolean);
-  body = body.replace(/<!--(title|description|files): .*?-->\n/g, '');
+  // and name the files its scripts load later with <!--loads: ...-->, so they are copied and counted too.
+  const list = key => (body.match(new RegExp(`<!--${key}: (.*?)-->\\n`)) || [, ''])[1].split(' ').filter(Boolean);
+  const extra = list('files'), later = list('loads');
+  for (const f of [...extra, ...later]) copy(`tools/site/${f}`, f);
+  body = body.replace(/<!--(title|description|files|loads): .*?-->\n/g, '');
   const a = (to, label, cls) => `<a href="${ROOT}${to}"${to === dir ? ' aria-current="page"' : ''}${cls ? ` class="${cls}"` : ''}>${label}</a>`;
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -153,7 +156,7 @@ ${extra.filter(f => f.endsWith('.js')).map(f => `<script src="${ROOT}${f}" defer
   // The pages are written with the name Mini Reader. To rename it everywhere, change readerName in package.json.
   const named = html.replaceAll('Mini Reader', esc(readerName));
   // What a first visit downloads: this page, its styles and scripts and the two fonts. Pictures come on top.
-  const shared = ['style.css', ...extra, 'fraunces.woff2', 'fraunces-italic.woff2'].reduce((n, f) => n + fs.statSync(path.join(root, 'tools/site', f)).size, 0);
+  const shared = ['style.css', ...extra, ...later.filter(f => !/LICENSE$/.test(f)), 'fraunces.woff2', 'fraunces-italic.woff2'].reduce((n, f) => n + fs.statSync(path.join(root, 'tools/site', f)).size, 0);
   const kb = Math.round((Buffer.byteLength(named) + shared) / 1000);
   write(`${dir}index.html`, named.replace('{{WEIGHT}}', `This page weighs ${kb} KB before pictures. All ${values.ALL} nano apps together weigh ${values.TOTAL_KB} KB.`));
   pages.push(url);
@@ -195,7 +198,8 @@ if (require.main === module) (async () => {
     ...library(apps),
   };
   page('home', '', values);
-  page('library', 'library/', values);
+  // Two libraries are kept: 2 is the flat code, 3 is the cube that opens into a wall. libraryVersion in package.json picks one.
+  page(`library${libraryVersion}`, 'library/', values);
   page('about', 'about/', values);
   page('privacy', 'privacy/', values);
   page('get', 'get/', values);

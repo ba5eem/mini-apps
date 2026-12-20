@@ -1,0 +1,69 @@
+<!--title: Library of nano apps-->
+<!--description: Every nano app there is, as one cube of code that opens into a wall of apps. Each tile is a whole game or utility small enough to fit inside a QR code.-->
+<!--files: library3.css library3.js-->
+<!--loads: library3d.js three/three.module.min.js three/EffectComposer.js three/RenderPass.js three/UnrealBloomPass.js three/OutputPass.js three/ShaderPass.js three/Pass.js three/MaskPass.js three/CopyShader.js three/LuminosityHighPassShader.js three/OutputShader.js three/LICENSE-->
+<main id="main" class="lib">
+<section class="show" id="show" aria-label="The library">
+<div class="view" id="view">
+<canvas id="gl" tabindex="0" role="application" aria-label="A wall of {{ALL}} nano apps. Once it has formed, use the arrow keys to move and Enter to open one. Every app is also listed by name further down."></canvas>
+<div class="cap" data-from="-1" data-to=".11">
+<p class="mono step">01 · The code</p>
+<h1>{{ALL}} nano apps.<br>One <em>code.</em></h1>
+<p class="lead">Every square on this cube is part of a whole nano app. {{READER_STATUS}}</p>
+</div>
+<div class="cap" data-from=".16" data-to=".36" aria-hidden="true">
+<p class="mono step">02 · It comes apart</p>
+<p class="big">Pull it open and the apps <em>fall out.</em></p>
+<p class="lead">None is bigger than {{BIGGEST}} KB. Small enough to travel inside a code.</p>
+</div>
+<div class="cap" data-from=".42" data-to=".60" aria-hidden="true">
+<p class="mono step">03 · Each finds its shape</p>
+<p class="big">Four squares make <em>one app.</em></p>
+<p class="lead">The same pieces, regrouping. Nothing is added and nothing is thrown away.</p>
+</div>
+<div class="cap" data-from=".66" data-to=".84" aria-hidden="true">
+<p class="mono step">04 · The library</p>
+<p class="big">The cube, <em>laid flat.</em></p>
+<p class="lead">The tiles settle into a wall you can browse.</p>
+</div>
+<div class="pick" id="pick">
+<h2>Pick one. <em>Scan it.</em></h2>
+<div class="tools">
+<label class="find"><span class="sr">Search the nano apps</span><input type="search" id="q" placeholder="Search {{ALL}} nano apps" autocomplete="off" spellcheck="false"></label>
+<button id="lucky">Surprise me</button>
+<span class="mono" id="count" aria-live="polite"></span>
+</div>
+<div class="kinds" role="group" aria-label="Show">
+<button aria-pressed="true" data-show="">All {{ALL}}</button>{{CATEGORY_BUTTONS}}<button aria-pressed="false" data-show="hardware">Uses iPhone hardware {{HARDWARE}}</button>
+</div>
+</div>
+<p class="mono hint" id="hint" aria-hidden="true">Scroll</p>
+<div class="rail" id="rail" role="group" aria-label="Jump to a part of the story"></div>
+<p class="tip" id="tip" aria-hidden="true"></p>
+<p class="sr" id="said" aria-live="polite"></p>
+</div>
+</section>
+<section class="names" aria-labelledby="by-name">
+<div class="names-top"><h2 id="by-name">By <em>name</em></h2>{{GET}}</div>
+<div class="groups">
+{{NAMES}}
+</div>
+</section>
+<dialog id="sheet" aria-labelledby="sheet-title">
+<div class="sheet-bar"><button id="prev" aria-label="Previous nano app">←</button><button id="next" aria-label="Next nano app">→</button><span class="mono" id="pos"></span><button id="shut" aria-label="Close">✕</button></div>
+<div class="sheet-main">
+<div class="what">
+<p class="emoji" id="sheet-icon" aria-hidden="true"></p>
+<h2 id="sheet-title"></h2>
+<p class="about" id="sheet-about"></p>
+<p class="mono" id="sheet-size"></p>
+<p class="mono" id="sheet-uses"></p>
+<p class="how"><span class="computer">Open Mini Reader on your iPhone, tap Scan and point it at the code.</span><span class="phone">With Mini Reader on your iPhone, tap Add. If that doesn’t open it, tap Copy, then Paste in the app.</span></p>
+<div class="row actions"><a class="btn full" id="add">Add to Mini Reader</a><button id="copy">Copy</button></div>
+</div>
+<img class="shot" id="sheet-shot" width="360" height="779" alt="">
+<div class="card"><canvas id="qr" role="img" aria-label="QR code"></canvas></div>
+</div>
+</dialog>
+<script type="application/json" id="apps">{{APP_DATA}}</script>
+</main>
