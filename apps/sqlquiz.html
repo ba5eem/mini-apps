@@ -1,0 +1,38 @@
+<!DOCTYPE html><meta charset=utf-8><title>SQL Quiz</title><meta name=icon content=🗄️><meta name=theme-color content=#1f4f5f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#1f4f5f;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:24px;line-height:1.2;min-height:4.8em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}code,#g button{font-family:ui-monospace,monospace}.m{background:#fff;color:#1f4f5f;font-family:system-ui!important}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: one question per line: question~right answer~wrong~wrong~wrong =====
+let N=10,DATA=`Which keyword removes duplicate rows from results?~DISTINCT~UNIQUE~ONLY~SINGLE
+Which clause filters groups after GROUP BY?~HAVING~WHERE~FILTER~LIMIT
+Which clause filters rows before grouping?~WHERE~HAVING~ORDER BY~LIMIT
+Which clause sorts the results?~ORDER BY~SORT BY~GROUP BY~ARRANGE BY
+Which join returns only rows that match in both tables?~INNER JOIN~LEFT JOIN~FULL JOIN~CROSS JOIN
+Which join keeps every row from the first table?~LEFT JOIN~INNER JOIN~RIGHT JOIN~NATURAL JOIN
+How do you test for a missing value?~col IS NULL~col = NULL~col == NULL~ISNULL col
+In LIKE, which wildcard matches any run of characters?~%~*~?~_
+In LIKE, which wildcard matches exactly one character?~_~%~*~#
+Which command adds new rows?~INSERT~ADD~APPEND~PUT
+Which command changes existing rows?~UPDATE~MODIFY~ALTER~CHANGE
+Which command deletes a table and all its data?~DROP TABLE~DELETE TABLE~REMOVE TABLE~CLEAR TABLE
+What does COUNT(*) count?~All rows~Non-null values~Distinct values~Columns
+Which combines two queries and removes duplicates?~UNION~UNION ALL~JOIN~MERGE
+What uniquely identifies each row in a table?~Primary key~Foreign key~Index~View
+What is a column that points to a key in another table?~Foreign key~Primary key~Candidate key~Check key
+Which saves a transaction's changes?~COMMIT~SAVE~ROLLBACK~END
+Which undoes an uncommitted transaction?~ROLLBACK~UNDO~REVERT~CANCEL
+Which changes a table's structure?~ALTER TABLE~UPDATE TABLE~MODIFY TABLE~CHANGE TABLE
+Which matches any value in a list?~IN (1, 2, 3)~ANY OF (1, 2, 3)~AMONG (1, 2, 3)~CONTAINS (1, 2, 3)
+What is NULL = NULL?~Unknown (NULL)~True~False~An error
+Which is a saved query you can select from like a table?~View~Index~Trigger~Cursor`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split('\n').map(q=>q.split('~')),b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r,...w]=L[i++],done
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=q
+g.replaceChildren(...mix([r,...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1800)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

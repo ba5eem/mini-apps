@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Recipe Cost Card</title><meta name=icon content=💲><meta name=theme-color content=#5b2a12><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:60px 14px calc(120px + env(safe-area-inset-bottom));background:#fbf4ec;color:#3a1c0b;font:600 16px system-ui;touch-action:manipulation}h1{margin:0;font-size:26px}p{margin:4px 0 14px;font-weight:400;opacity:.75}button,input{font:inherit;color:inherit;border:0;border-radius:10px;min-height:44px}button{background:#ecd9c4;min-width:44px;padding:0 14px}input{width:100%;padding:0 8px;background:#fff;border:1px solid #0002;min-width:0}.c{background:#fff8;border-radius:14px;padding:8px;margin:0 0 10px}.g{display:grid;grid-template-columns:1fr 1fr 1fr 44px;gap:6px;align-items:end}label{font-size:12px;opacity:.7}.c b{display:block;text-align:right;margin-top:4px;font-variant-numeric:tabular-nums}#f{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#5b2a12;color:#fff;font-variant-numeric:tabular-nums}#f div{display:flex;justify-content:space-between;align-items:center;gap:8px}#f input{width:60px;color:#3a1c0b;text-align:center}#tt{font-size:22px}</style><h1 id=h>Banana bread</h1><p>Price per pack, pack size and the amount this recipe uses, all in the same unit (g, ml or pieces).</p><input id=nm aria-label="Recipe name" style=margin-bottom:10px><div id=l></div><button id=ad style=width:100%>+ Add ingredient</button><div id=f><div><span>Servings <input id=sv type=number inputmode=numeric></span><span>Food cost % <input id=pc type=number inputmode=numeric></span></div><div style=margin-top:6px><span id=tt></span><span id=pr></span></div></div><script>
+let S={n:'Banana bread',s:10,p:30,i:[['Flour',1.2,1000,250],['Butter',2.5,250,115],['Sugar',1.4,1000,150],['Eggs',3,12,2],['Bananas',1.5,6,3],['Baking soda',1,200,5]]}
+try{S=JSON.parse(localStorage.rc)||S}catch(e){}
+let $=n=>'$'+(isFinite(n)?n:0).toFixed(2),B=[]
+let tot=()=>{let T=0;S.i.map((r,k)=>{let c=r[1]/r[2]*r[3];c=isFinite(c)?c:0;T+=c;B[k].textContent=$(c)})
+let per=T/S.s;h.textContent=S.n||'Recipe';tt.textContent=$(T)+' · '+$(per)+' each';pr.textContent='Sell at '+$(per/(S.p/100))
+try{localStorage.rc=JSON.stringify(S)}catch(e){}}
+let inp=(v,f,lb,p,num)=>{let w=document.createElement('div'),i=document.createElement('input'),l=document.createElement('label');l.textContent=lb;i.value=v;i.ariaLabel=lb;if(num){i.type='number';i.inputMode='decimal'}i.oninput=()=>{f(num?+i.value||0:i.value);tot()};w.append(l,i);p.append(w)}
+let draw=()=>{l.innerHTML='';B=[];S.i.map((r,k)=>{let c=document.createElement('div'),g=document.createElement('div'),x=document.createElement('button'),b=document.createElement('b')
+c.className='c';g.className='g';inp(r[0],v=>r[0]=v,'Ingredient',c);c.lastChild.style.marginBottom='6px'
+inp(r[1],v=>r[1]=v,'Pack price',g,1);inp(r[2],v=>r[2]=v,'Pack size',g,1);inp(r[3],v=>r[3]=v,'Used',g,1)
+x.textContent='✕';x.ariaLabel='Remove';x.onclick=()=>{S.i.splice(k,1);draw()};g.append(x);c.append(g,b);l.append(c);B.push(b)});tot()}
+nm.value=S.n;nm.oninput=()=>{S.n=nm.value;tot()}
+sv.value=S.s;sv.oninput=()=>{S.s=Math.max(1,+sv.value||1);tot()}
+pc.value=S.p;pc.oninput=()=>{S.p=Math.min(100,Math.max(1,+pc.value||30));tot()}
+ad.onclick=()=>{S.i.push(['',0,1,0]);draw();l.lastChild.querySelector('input').focus()}
+draw()</script>

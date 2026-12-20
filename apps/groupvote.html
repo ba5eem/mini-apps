@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Group Vote</title><meta name=icon content=🗳️><meta name=theme-color content=#0f6b63><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;background:#0f6b63}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffb}.r{display:flex;gap:8px;margin:8px 0;align-items:center}.r>*{flex:1}.on{background:#fff;color:#000}h1{position:absolute;top:62px;left:16px;margin:0;font-size:24px}h3{margin:16px 0 4px;font-size:14px;opacity:.75}.w{display:flex;flex-wrap:wrap;gap:8px}#V{text-align:center}.big{width:100%;min-height:160px;font-size:24px;margin:16px 0;background:#fff3}.o{display:block;width:100%;margin:8px 0;font-size:20px;min-height:60px}.ol div{display:flex;align-items:center;border-bottom:1px solid #fff2}.ol span{flex:1;text-align:left;padding:8px 0}.ol button{background:0}.br{text-align:left;margin:10px 0}.br i{display:block;height:14px;border-radius:7px;background:#7ff0d8;margin-top:4px}.br.wn{color:#7ff0d8}h2{margin:8px 0}</style><h1>🗳️ Group Vote</h1><div id=V></div><script>
+let S,P='set',q=0,ok=0,X=s=>s.replace(/</g,'&lt;')
+try{S=JSON.parse(localStorage.gv)}catch(e){}
+S=S||{q:'',o:['Pizza','Tacos','Sushi'],v:[]}
+let sv=()=>{try{localStorage.gv=JSON.stringify(S)}catch(e){}},bz=t=>self.mini&&mini('buzz',t).catch(()=>{}),n=()=>S.v.reduce((a,b)=>a+b,0)
+if(n())P='pass'
+let dr=()=>{let h,Q=X(S.q||'Which one?')
+if(P=='set')h=`<input id=qq placeholder="Question (optional)" value="${X(S.q).replace(/"/g,'&quot;')}" oninput=S.q=this.value,sv() style=width:100%><h3>Options</h3><div class=ol>${S.o.map((o,i)=>`<div><span>${X(o)}</span><button onclick=S.o.splice(${i},1),sv(),dr() aria-label=Remove>✕</button></div>`).join('')}</div><div class=r><input id=oi placeholder="Add option" onkeydown="event.key=='Enter'&&ad()"><button onclick=ad() style="flex:0 0 80px">Add</button></div><button class="o on" onclick=st()>Start voting</button>`
+if(P=='pass')h=`<p>${ok?'✓ Vote recorded. ':''}${n()} vote${n()==1?'':'s'} so far.</p><button class=big onclick="P='vote',dr()">🙈 Pass the phone<br><small>Voter ${n()+1}, tap to vote</small></button><div class=r><button onclick=rs()>${q?'Tap again to show':'Show results'}</button><button onclick="P='set',dr()">Edit</button></div>`
+if(P=='vote')h=`<h2>${Q}</h2>${S.o.map((o,i)=>`<button class=o onclick=vt(${i})>${X(o)}</button>`).join('')}<button class=o style=background:0 onclick="P='pass',ok=0,dr()">Skip</button>`
+if(P=='res'){let m=Math.max(...S.v),w=S.o.filter((_,i)=>S.v[i]==m),N=n()||1
+h=`<h2>${Q}</h2><p>${w.length>1?'Tie: '+w.map(X).join(' & '):'🏆 '+X(w[0])} · ${n()} votes</p>`+S.o.map((o,i)=>[o,S.v[i]]).sort((a,b)=>b[1]-a[1]).map(([o,v])=>`<div class="br${v==m?' wn':''}">${X(o)} — ${v} (${Math.round(v/N*100)}%)<i style=width:${v/N*100}%></i></div>`).join('')+(w.length>1?`<button class="o on" onclick=ro()>Runoff between the tied options</button>`:'')+`<button class=o onclick="P='pass',ok=0,dr()">Keep voting</button><button class=o onclick=nv()>New vote</button>`}
+V.innerHTML=h}
+ad=()=>{let v=oi.value.trim();if(v&&!S.o.includes(v))S.o.push(v),sv();dr();oi.focus()}
+st=()=>{if(S.o.length<2)return alert('Add at least two options.');S.v=S.o.map(()=>0);P='pass';ok=q=0;sv();dr()}
+vt=i=>{S.v[i]++;sv();bz('success');P='pass';ok=1;q=0;dr()}
+rs=()=>{if(!q){q=1;return dr()}q=0;P='res';bz('medium');dr()}
+ro=()=>{let m=Math.max(...S.v);S.o=S.o.filter((_,i)=>S.v[i]==m);st()}
+nv=()=>{S.v=[];P='set';sv();dr()}
+dr()</script>

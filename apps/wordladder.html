@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Word Ladder</title><meta name=icon content=🪜><meta name=theme-color content=#2f5d3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:56px 12px 250px;background:#2f5d3a;color:#fff;font:700 17px/1.3 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}p{margin:6px 0;opacity:.9;min-height:22px}#l{margin:12px 0}#l div{display:flex;justify-content:center;gap:6px;margin:6px}#l b{width:44px;height:44px;display:grid;place-content:center;border-radius:8px;background:#fff2;font-size:24px}#l .c b{background:#fff;color:#2f5d3a}#l .c b.q{background:#fc4;color:#000}#l .e b{background:#0003;color:#fff8}#l .z b{background:#8d5;color:#000}#k{position:fixed;left:0;right:0;bottom:0;padding:8px 6px max(10px,env(safe-area-inset-bottom));background:#1f3f27;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}button{font:inherit;color:inherit;border:0;border-radius:10px;background:#fff2;min-height:48px}#k .w{grid-column:span 2}@keyframes h{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.h{animation:h .3s}</style><h1>Word Ladder</h1><p id=t></p><div id=l></div><p id=m></p><div id=k></div><script>
+// Each puzzle: words top to bottom, then a clue for every middle word
+let Z=`COLD CORD CARD WARD WARM|Thin rope|Playing ___|Hospital room
+CAT COT DOT DOG|Baby's bed|Tiny spot
+SHIP SHOP STOP STEP|A store|Halt
+FISH DISH DASH BASH BATH|A plate|A quick sprint|A big party
+BOAT COAT COST CAST CART|Winter garment|The price|Throw a fishing line
+BELL BALL HALL HALT SALT|Round toy|Long corridor|Come to a stop
+WIND WINE MINE MINT MIST|Grape drink|Belongs to me|Fresh green herb
+HEAD HEAL TEAL TELL TALL TAIL|Make better|Blue-green color|Say a story|High, like a giraffe
+LAMP LIMP LIME LINE FINE|Walk with a hurt leg|Small green citrus|A queue
+SNOW SLOW SLOT SLAT FLAT|Not fast|Coin opening|Thin wooden strip`.split('\n').map(l=>{let[w,...c]=l.split('|');return[w.split(' '),c]})
+let S={},sv=()=>{try{localStorage.wl=JSON.stringify(S)}catch(e){}};try{S=JSON.parse(localStorage.wl)||{}}catch(e){}
+S.i|=0;S.d=S.d||[]
+let W,C,n,miss,el=(x,c,s)=>{let e=document.createElement(x);if(c)e.className=c;if(s)e.textContent=s;return e}
+let pos=()=>[...W[n]].findIndex((x,j)=>x!=W[n-1][j])
+let load=()=>{[W,C]=Z[S.i%Z.length];n=1;miss=0;draw()}
+let draw=()=>{let D=n==W.length;t.textContent='Ladder '+(S.i%Z.length+1)+' of '+Z.length+' · Solved '+S.d.length
+l.replaceChildren(...W.map((w,j)=>{let d=el('div',D?'z':j<n||j==W.length-1?'':j==n?'c':'e'),p=j==n&&pos();for(let x=0;x<w.length;x++)d.append(el('b',x===p?'q':'',j<n||j==W.length-1||j==n&&x!==p?w[x]:j==n?'?':''));return d}))
+m.textContent=D?'Solved'+(miss?' with '+miss+' miss'+(miss>1?'es':''):' with no misses!')+' Tap Next.':'Clue: '+C[n-1]+'. Change one letter.'}
+let put=x=>{if(n==W.length)return;if(W[n][pos()]==x){n++;if(n==W.length-1)n++;if(n==W.length){S.d.includes(S.i%Z.length)||S.d.push(S.i%Z.length);sv()}draw()}else{miss++;l.className='h';setTimeout(_=>l.className='',300);m.textContent='Not '+W[n-1].slice(0,pos())+x+W[n-1].slice(pos()+1)+'. Clue: '+C[n-1]}}
+for(let x of'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){let b=el('button','',x);b.onclick=()=>put(x);k.append(b)}
+let B=(x,f)=>{let b=el('button','w',x);b.onclick=f;k.append(b)}
+B('Reveal',()=>{if(n<W.length)put(W[n][pos()],miss++)});B('Next',()=>{S.i++;sv();load()})
+load()</script>

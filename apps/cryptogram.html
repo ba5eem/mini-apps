@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cryptogram</title><meta name=icon content=🔐><meta name=theme-color content=#2d2a4a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:56px 12px 0;background:#2d2a4a;color:#fff;font:600 16px/1.3 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}p{margin:6px 0;opacity:.85}#q{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:14px 0 290px}#q div{display:flex;gap:2px}#q span{width:24px;font-size:22px}#q b{display:block;height:30px;border-bottom:2px solid #fff8}#q i{display:block;font:12px monospace;opacity:.7;font-style:normal}#q .s b{background:#fc46;border-color:#fc4}#q .g b{color:#7e8}#q .p b{border:0}#k{position:fixed;left:0;right:0;bottom:0;padding:8px 6px max(10px,env(safe-area-inset-bottom));background:#1d1b33;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}button{font:inherit;color:inherit;border:0;border-radius:10px;background:#fff2;min-height:48px}#k .u{opacity:.35}#k .w{grid-column:span 2}</style><h1>Cryptogram</h1><p id=t></p><p id=m>Each letter stands for another. Tap a letter, then pick its real one.</p><div id=q></div><div id=k></div><script>
+let Q=`Not all those who wander are lost.|J. R. R. Tolkien
+Imagination is more important than knowledge.|Albert Einstein
+Well done is better than well said.|Benjamin Franklin
+The journey of a thousand miles begins with one step.|Lao Tzu
+Ask not what your country can do for you.|John F. Kennedy
+That's one small step for man.|Neil Armstrong
+Brevity is the soul of wit.|William Shakespeare
+The unexamined life is not worth living.|Socrates
+Fortune favors the bold.|Virgil
+Knowledge is power.|Francis Bacon
+The only thing we have to fear is fear itself.|Franklin D. Roosevelt
+I think, therefore I am.|René Descartes
+To be or not to be, that is the question.|William Shakespeare
+The best way out is always through.|Robert Frost
+Hope is the thing with feathers.|Emily Dickinson
+Stay hungry, stay foolish.|Stewart Brand`.split('\n').map(l=>l.split('|'))
+let S={},sv=()=>{try{localStorage.cg=JSON.stringify(S)}catch(e){}};try{S=JSON.parse(localStorage.cg)||{}}catch(e){}
+S.i|=0;S.n|=0
+let A='ABCDEFGHIJKLMNOPQRSTUVWXYZ',T,C,G,sel,done,el=(n,c,x)=>{let e=document.createElement(n);if(c)e.className=c;if(x)e.textContent=x;return e}
+let load=()=>{let[a,b]=Q[S.i%Q.length],K;T=(a+' — '+b).toUpperCase();do K=[...A].sort(_=>Math.random()-.5);while(K.some((x,i)=>x==A[i]))
+C={};[...A].map((x,i)=>C[x]=K[i]);G={};sel=null;done=0;m.textContent='Each letter stands for another. Tap a letter, then pick its real one.';draw()}
+let draw=()=>{t.textContent='Puzzle '+((S.i-done)%Q.length+1)+' of '+Q.length+' · Solved '+S.n
+q.replaceChildren(...T.split(' ').map(w=>{let d=el('div');for(let x of w){let s=el('span');if(C[x]){let c=C[x];s.className=(c==sel?'s':'')+(done?' g':'');s.append(el('b','',G[c]||''),el('i','',c));s.onclick=()=>{if(!done){sel=c;draw()}}}else s.className='p',s.append(el('b','',x));d.append(s)}return d}))
+let used=Object.values(G);for(let b of k.children)if(b.textContent.length<2)b.className=used.includes(b.textContent)?'u':''}
+let put=x=>{if(done||!sel)return;for(let c in G)if(G[c]==x)delete G[c];if(x)G[sel]=x;else delete G[sel]
+let L=[...new Set([...T].filter(x=>C[x]))],f=L.every(x=>G[C[x]])
+if(f&&L.every(x=>G[C[x]]==x)){done=1;S.n++;S.i++;sv();m.textContent='Solved! Tap Next for another.'}else{m.textContent=f?'Not quite — something is off.':'';let n=L.map(x=>C[x]).find(c=>!G[c]&&c!=sel);if(x&&n)sel=n}draw()}
+for(let x of A){let b=el('button','',x);b.onclick=()=>put(x);k.append(b)}
+let B=(x,f)=>{let b=el('button','w',x);b.onclick=f;k.append(b)}
+B('Clear',()=>put(''));B('Hint',()=>{if(done)return;let x=[...T].find(x=>C[x]&&G[C[x]]!=x);if(x){sel=C[x];put(x)}});B('Next',()=>{if(!done){S.i++;sv()}load()})
+load()</script>

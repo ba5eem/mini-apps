@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cash Drawer Count</title><meta name=icon content=🏧><meta name=theme-color content=#173a2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:60px 16px calc(130px + env(safe-area-inset-bottom));background:#f2f5f1;color:#173a2e;font:600 17px system-ui;touch-action:manipulation}h1{margin:0;font-size:26px}p{margin:4px 0 16px;font-weight:400;opacity:.75}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#dbe6dd;min-height:44px;min-width:44px}input{width:64px;text-align:center;background:#fff;border:1px solid #0002}.v{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #0001}.v span{flex:1}.v b{width:84px;text-align:right;font-variant-numeric:tabular-nums}#f{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#173a2e;color:#fff;font-variant-numeric:tabular-nums}#f div{display:flex;justify-content:space-between;align-items:center;margin:2px 0}#t{font-size:26px}#f button{background:#fff2;padding:0 12px}#z{width:100%;margin-top:14px}</style><h1>Cash drawer</h1><p>Count each note and coin. The float stays in the drawer; the rest goes in the bank bag.</p><div id=l></div><button id=z>Clear counts</button><div id=f><div><span>Total</span><span id=t></span></div><div><span><button id=fd aria-label="Lower float">−</button> Float <span id=fl></span> <button id=fu aria-label="Raise float">+</button></span><span id=dp></span></div></div><script>
+let D=[100,50,20,10,5,1,.25,.1,.05,.01],C={},F=150,q
+try{C=JSON.parse(localStorage.cd)||{};F=+localStorage.cf||150}catch(e){}
+let $=n=>'$'+n.toFixed(2),R={}
+let sum=()=>{let T=0;for(let v of D){let a=(C[v]||0)*v;T+=a;R[v].b.textContent=$(a);R[v].i.value=C[v]||''}
+t.textContent=$(T);fl.textContent=$(F);let x=T-F;dp.textContent=x>=0?'Bank '+$(x):'Short '+$(-x);z.textContent='Clear counts'
+try{localStorage.cd=JSON.stringify(C);localStorage.cf=F}catch(e){}}
+let mk=(t,f,p)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;p.append(b);return b}
+for(let v of D){let r=document.createElement('div'),s=document.createElement('span'),i=document.createElement('input'),b=document.createElement('b')
+r.className='v';s.textContent=v>=1?'$'+v+' note':(v*100|0)+'¢ coin';i.type='number';i.inputMode='numeric';i.min=0;i.ariaLabel='How many '+s.textContent
+i.oninput=()=>{C[v]=Math.max(0,parseInt(i.value)||0);sum()}
+r.append(s);mk('−',()=>{C[v]=Math.max(0,(C[v]||0)-1);sum()},r).ariaLabel='One less';r.append(i);mk('+',()=>{C[v]=(C[v]||0)+1;sum()},r).ariaLabel='One more';r.append(b);l.append(r);R[v]={b,i}}
+fu.onclick=()=>{F+=10;sum()};fd.onclick=()=>{F=Math.max(0,F-10);sum()}
+z.onclick=()=>{if(q){C={};q=0;sum()}else{q=1;z.textContent='Tap again to clear';setTimeout(()=>{q=0;z.textContent='Clear counts'},3000)}}
+sum()</script>

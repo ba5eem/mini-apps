@@ -10,7 +10,7 @@ let learn=k=>{let[t,x,f]=LES[k];p.textContent='Lesson '+(k+1)+' of '+LES.length;
 let gcd=(a,b)=>b?gcd(b,a%b):a
 let next=()=>{g.innerHTML='';if(i==10){best=Math.max(best,s);save('fb',best);p.textContent='Best '+best+' of 10';q.textContent='You got '+s+' of 10';v.innerHTML='';btn('Again',start,'m');return btn('Home',home,'m')}
 p.textContent='Question '+(i+1)+' of 10 · Score '+s;let b=2+rnd(7),a=1+rnd(b-1),ty=rnd(3),ans,ch=new Set,show=''
-if(ty==0){q.textContent='What fraction is shaded?';v.innerHTML=bar(a,b);ans=a+'/'+b;ch.add(ans).add((b-a)+'/'+b).add(a+'/'+(b+1));while(ch.size<4)ch.add(1+rnd(b-1)+'/'+b)}
+if(ty==0){q.textContent='What fraction is shaded?';v.innerHTML=bar(a,b);ans=a+'/'+b;ch.add(ans).add((b-a)+'/'+b).add(a+'/'+(b+1));while(ch.size<4){let d=b+1+rnd(4),n=1+rnd(d-1);n*b-a*d&&ch.add(n+'/'+d)}}
 else if(ty==1){let c=2+rnd(7),d=1+rnd(c-1);if(a*c==d*b)d=d>1?d-1:d+1;q.textContent='Which is bigger?';v.innerHTML='';ans=a*c>d*b?a+'/'+b:d+'/'+c;ch.add(a+'/'+b).add(d+'/'+c);show=bar(a,b)+bar(d,c)}
 else{let m=2+rnd(3),r=gcd(a,b);a/=r;b/=r;q.textContent='Which equals '+a+'/'+b+'?';v.innerHTML=bar(a,b);ans=a*m+'/'+b*m;ch.add(ans);for(let e of[[a*m+1,b*m],[a+m,b+m],[a*m,b*m+m],[a*m-1,b*m]])if(ch.size<4&&e[0]<e[1]&&e[0]>0)ch.add(e.join('/'));show=bar(a*m,b*m)}
 lock=0;[...ch].slice(0,4).sort(()=>Math.random()-.5).forEach(c=>{let x=btn(c,()=>{if(lock)return;lock=1;let ok=c==ans;if(ok)s++;x.className=ok?'y':'z';[...g.children].forEach(y=>y.textContent==ans&&(y.className='y'));v.innerHTML+=show;setTimeout(()=>{i++;next()},ok?1100:2300)})})}

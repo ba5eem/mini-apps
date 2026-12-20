@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pet Fish</title><meta name=icon content=🐠><meta name=theme-color content=#0a4a6e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#0a4a6e;color:#fff;font:16px system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}#s{padding:52px 16px 6px;display:flex;gap:10px;font-size:14px}#s div{flex:1}#s i{display:block;height:8px;border-radius:4px;background:#0004;margin-top:4px}#s i b{display:block;height:8px;border-radius:4px;background:#7fe}canvas{flex:1;width:100%;min-height:0}#m{text-align:center;min-height:22px;margin:4px}#b{display:flex;gap:10px;padding:8px 16px max(16px,env(safe-area-inset-bottom))}button{flex:1;min-height:56px;border:0;border-radius:16px;background:#fff2;color:#fff;font:600 17px system-ui}</style><div id=s></div><canvas id=c></canvas><p id=m></p><div id=b><button id=F>🍤 Feed</button><button id=C>🫧 Clean</button><button id=P>✨ Play</button></div><script>
+let x=c.getContext('2d'),W,H,N=Date.now,f={x:150,y:200,vx:1,vy:0},tx=200,ty=200,pel=[],bub=[],t=0,
+S={h:80,c:90,j:70,b:N(),l:N(),n:'Bubbles'}
+try{S=Object.assign(S,JSON.parse(localStorage.fish))}catch(e){}
+let save=()=>{try{localStorage.fish=JSON.stringify(S)}catch(e){}}
+let el=(N()-S.l)/6e4;S.h=Math.max(0,S.h-el/20);S.c=Math.max(0,S.c-el/40);S.j=Math.max(0,S.j-el/30)
+let rs=()=>{W=c.width=c.offsetWidth*2;H=c.height=c.offsetHeight*2};onresize=rs;rs()
+let say=v=>m.textContent=v,bar=(k,v)=>`<div>${k}<i><b style=width:${v|0}%;background:#${v<25?'f86':'7fe'}></b></i></div>`
+let hud=()=>{let d=Math.floor((N()-S.b)/864e5);s.innerHTML=bar('Full',S.h)+bar('Clean',S.c)+bar('Happy',S.j)+`<div>Age<br><b>${d} day${d==1?'':'s'}</b></div>`}
+F.onclick=()=>{if(S.h>95)return say(S.n+' is full!');for(let i=0;i<4;i++)pel.push({x:W*(.3+Math.random()*.4),y:0})}
+C.onclick=()=>{S.c=100;for(let i=0;i<30;i++)bub.push({x:Math.random()*W,y:H,r:4+Math.random()*10});save()}
+P.onclick=()=>{S.j=Math.min(100,S.j+15);tx=Math.random()*W;ty=H*.2+Math.random()*H*.5;say(S.n+' does a happy loop!');save()}
+c.onclick=e=>{let r=c.getBoundingClientRect();tx=(e.clientX-r.left)*2;ty=(e.clientY-r.top)*2;S.j=Math.min(100,S.j+3);0}
+let fr=()=>{t++;S.h=Math.max(0,S.h-.0007);S.c=Math.max(0,S.c-.0004);S.j=Math.max(0,S.j-.0005)
+let g=x.createLinearGradient(0,0,0,H),k=S.c/100;g.addColorStop(0,`rgb(${40-20*k},${120+60*k},${150+60*k})`);g.addColorStop(1,'#243');x.fillStyle=g;x.fillRect(0,0,W,H)
+x.fillStyle='#d9c27a';x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=40)x.lineTo(i,H-30-10*Math.sin(i/90));x.lineTo(W,H);x.fill()
+x.strokeStyle='#3a8';x.lineWidth=10;for(let i=0;i<3;i++){let px=W*(.15+i*.35);x.beginPath();x.moveTo(px,H-30);for(let y=0;y<200+i*60;y+=20)x.lineTo(px+12*Math.sin(t/30+y/40+i),H-30-y);x.stroke()}
+let tg=pel.find(p=>!p.e);if(tg){tx=tg.x;ty=tg.y}else if(t%200==0){tx=Math.random()*W;ty=H*.15+Math.random()*H*.6}
+pel.map(p=>{p.y=Math.min(H-40,p.y+2);x.fillStyle='#e94';x.beginPath();x.arc(p.x,p.y,7,0,7);x.fill();if(Math.hypot(p.x-f.x,p.y-f.y)<40){p.e=1;S.h=Math.min(100,S.h+6);save()}});pel=pel.filter(p=>!p.e)
+let dx=tx-f.x,dy=ty-f.y,sp=S.h<15?1.5:3.5,d=Math.hypot(dx,dy)||1;f.vx+=(dx/d*sp-f.vx)*.04;f.vy+=(dy/d*sp-f.vy)*.04;f.x+=f.vx;f.y+=f.vy
+x.save();x.translate(f.x,f.y);x.scale(f.vx<0?-1.5:1.5,1.5);let w=Math.sin(t/6)*10,sad=S.h<20||S.c<20||S.j<20
+x.fillStyle='#f73';x.beginPath();x.moveTo(-40,0);x.lineTo(-75,-25+w);x.lineTo(-75,25+w);x.fill()
+x.fillStyle='#fa4';x.beginPath();x.ellipse(0,0,50,32,0,0,7);x.fill();
+x.fillStyle='#fff';x.beginPath();x.arc(25,-8,9,0,7);x.fill();x.fillStyle='#000';x.beginPath();x.arc(27,-8,5,0,7);x.fill()
+x.strokeStyle='#000';x.lineWidth=3;x.beginPath();x.arc(36,sad?14:4,7,sad?3.6:.3,sad?5.8:2);x.stroke();x.restore()
+if(t%40==0)bub.push({x:f.x+(f.vx<0?-50:50),y:f.y,r:5})
+x.strokeStyle='#fff9';x.lineWidth=2;bub.map(b=>{b.y-=2;x.beginPath();x.arc(b.x+3*Math.sin(b.y/20),b.y,b.r,0,7);x.stroke()});bub=bub.filter(b=>b.y>-20)
+if(t%60==0){S.l=N();save();hud();if(!m.textContent||t%600==0)say(S.h<25?S.n+' is hungry.':S.c<25?'The water is murky.':S.j<25?S.n+' is bored.':S.n+' is content.')}
+requestAnimationFrame(fr)}
+hud();say('Tap the tank and '+S.n+' will swim over.');fr()</script>

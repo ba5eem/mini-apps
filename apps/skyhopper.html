@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sky Hopper</title><meta name=icon content=🦘><meta name=theme-color content=#7cc6f2><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#7cc6f2;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,p,P,cam,on=0,b=0,s=0,l=0,w=0,tx=null,tp,dead=0,A
+try{b=+localStorage.sh||0}catch(e){}
+let beep=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.setValueAtTime(f,A.currentTime);o.frequency.exponentialRampToValueAtTime(f*2,A.currentTime+.1);g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.15);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.15)}catch(e){}}
+let add=y=>{let h=-y,t=Math.random(),pw=Math.max(50,90-h/150);P.push({x:Math.random()*(W-pw),y,w:pw,v:h>1500&&t<.3?60+h/60:0});h>800&&t>.75&&P.push({x:Math.random()*(W-pw),y:y+50,w:pw,br:1})}
+let go=()=>{p={x:W/2,y:-40,vy:-760,vx:0};P=[{x:W/2-45,y:0,w:90,v:0}];tp=0;cam=-H*.7;s=0;dead=0;on=1;while(tp>-H*1.5){tp-=gap();add(tp)}}
+let gap=()=>Math.min(150,60+(-tp)/60)*(0.7+Math.random()*.5)
+onpointerdown=e=>{tx=e.clientX;try{A=A||new AudioContext;A.resume()}catch(_){}if(!on&&performance.now()>w)go()}
+onpointermove=e=>{if(e.buttons||e.pointerType=='touch')tx=e.clientX}
+onpointerup=()=>tx=null
+let K=0;onkeydown=e=>K=e.key=='ArrowLeft'?-1:e.key=='ArrowRight'?1:K;onkeyup=()=>K=0
+let T=(m,y,z,f)=>{x.fillStyle='#fff';x.font=(f||'bold ')+z+'px system-ui';x.fillText(m,W/2,y)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';let g=x.createLinearGradient(0,0,0,H),hh=Math.min(1,s/3000);g.addColorStop(0,`hsl(${210+hh*40},70%,${70-hh*45}%)`);g.addColorStop(1,'#bfe6ff');x.fillStyle=g;x.fillRect(0,0,W,H)
+if(on){let want=tx!=null?Math.max(-1,Math.min(1,(tx-p.x)/60)):K;p.vx+=(want*420-p.vx)*Math.min(1,e*10);p.x+=p.vx*e
+if(p.x<-15)p.x=W+15;if(p.x>W+15)p.x=-15
+let oy=p.y;p.vy+=1500*e;p.y+=p.vy*e
+P.forEach(q=>{if(q.v){q.x+=q.v*e;if(q.x<0||q.x+q.w>W)q.v=-q.v}
+if(p.vy>0&&oy<=q.y&&p.y>=q.y&&p.x>q.x-12&&p.x<q.x+q.w+12&&!q.gone){if(q.br){q.gone=1;beep(150)}else{p.vy=-760;p.y=q.y;beep(330)}}})
+cam=Math.min(cam,p.y-H*.45);s=Math.max(s,Math.round(-p.y/10))
+while(tp>cam-H){tp-=gap();add(tp)}P=P.filter(q=>q.y<cam+H+40)
+if(p.y>cam+H+30){on=0;dead=1;w=n+700;self.mini&&mini('buzz','error').catch(_=>0);if(s>b){b=s;try{localStorage.sh=b}catch(e){}}}}
+if(P){P.forEach(q=>{if(q.gone)return;x.fillStyle=q.br?'#a0703c':q.v?'#4dabf7':'#2f9e44';x.beginPath();x.roundRect(q.x,q.y-cam,q.w,12,6);x.fill()})
+let Y=p.y-cam;x.fillStyle='#ff922b';x.beginPath();x.ellipse(p.x,Y-16,15,17,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(p.x-5,Y-20,4,0,7);x.arc(p.x+5,Y-20,4,0,7);x.fill();x.fillStyle='#000';x.beginPath();x.arc(p.x-5+p.vx/140,Y-20,2,0,7);x.arc(p.x+5+p.vx/140,Y-20,2,0,7);x.fill()}
+if(on){T(s+' m',90,34)}else{x.fillStyle='#0006';x.fillRect(0,H*.3,W,H*.3);T('SKY HOPPER',H*.38,40,'900 ');T(dead?'You fell! Height '+s+' m':'Hold left or right of the hopper to steer',H*.44,dead?24:16);T('Brown ledges crumble. Best '+b+' m',H*.5,16,' ');T('Tap to hop',H*.56,20)}
+requestAnimationFrame(F)}
+W=innerWidth;H=innerHeight;go();on=0;F(0)</script>
