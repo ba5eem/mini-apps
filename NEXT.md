@@ -4,7 +4,7 @@ The website redesign is live, with all 348 nano apps in the mosaic and the libra
 
 Waiting on the owner for:
 
-1. **The iPhone app's source.** Which repository it is in, so milestone 4 can start. Building and testing it needs a Mac with Xcode.
+1. **A yes to the iPhone plan** in `docs/ios-app-audit-and-plan.md`, and a Mac to build on. The `qr` folder on the MacBook Air is listed for Remote Control but isn't offered to cloud sessions yet.
 2. **New sample nano apps.** Yes or no to a two-language café menu and a museum clue hunt.
 3. **The App Store address**, when there is one. Put it in `readerLink` in `package.json` and rebuild: every "Coming soon" button becomes a download button.
 

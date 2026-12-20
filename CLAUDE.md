@@ -1,6 +1,6 @@
 # Bitzy (repository: mini-apps)
 
-Tiny apps, 1 to 3 KB each, packed whole into a QR code, plus the website that shows them. The iPhone reader that opens them is being renamed from Mini Reader to **Bitzy**. Its source is not in this repository.
+Tiny apps, 1 to 3 KB each, packed whole into a QR code, plus the website that shows them. The iPhone reader that opens them is being renamed from Mini Reader to **Bitzy**. Its source is in `reader/`.
 
 ## Layout
 
@@ -9,6 +9,7 @@ Tiny apps, 1 to 3 KB each, packed whole into a QR code, plus the website that sh
 - `tools/make-qr.js` makes a code as PNG, or a printable SVG sheet
 - `tools/build-site.js` builds `site/` from `tools/site/*.html` and the catalog
 - `site/` built output, committed, deployed to GitHub Pages
+- `reader/` the iPhone app (Xcode project, SwiftUI, iOS 18, no packages). Needs a Mac to build.
 - `docs/` research, positioning and the design direction
 
 ## Commands
@@ -31,6 +32,7 @@ npm run deploy
 - Keep the `miniapp:` prefix and the `/get/` page address. Printed codes depend on both.
 - Only claim what works today. See "What it must not claim yet" in `docs/research-and-positioning.md`.
 - No analytics, cookies, trackers or third-party scripts on the site.
+- iPhone app: keep the bundle identifier, the `miniapp:` address and the saved-data keys. Don't weaken the network block in `PlayerView.swift`. No outside packages.
 - Tiny apps: no network, no outside files, top 120 px left clear, `localStorage` wrapped in `try`/`catch`.
 
 ## Where things stand
