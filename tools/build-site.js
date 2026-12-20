@@ -25,7 +25,7 @@ const ink = hex => {
   return .2126 * r + .7152 * g + .0722 * b > .179 ? '#0b0f14' : '#fff';
 };
 
-async function loadApp({ file, kind, about }) {
+async function loadApp({ file, kind, about, uses }) {
   const html = read('apps', file).trim(), link = pack(html), id = path.basename(file, '.html');
   const find = (re, what) => { const m = html.match(re); if (!m) throw new Error(`${file} has no ${what}`); return esc(m[1]); };
   const color = find(/name=theme-color content=(#(?:[0-9a-f]{3}){1,2})\b/i, 'theme-color');
@@ -34,15 +34,15 @@ async function loadApp({ file, kind, about }) {
   const title = find(/<title>([^<]+)/, 'title');
   copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
   return {
-    id, kind, about, link, color, title, ink: ink(color), icon: find(/name=icon content=([^ >]+)/, 'icon'),
+    id, kind, about, uses, link, color, title, ink: ink(color), icon: find(/name=icon content=([^ >]+)/, 'icon'),
     kb: (link.length / 1000).toFixed(1),
     // The page draws every square a whole number of pixels wide (--n squares), so codes stay crisp enough to scan.
     qr: `<div class="qr" style="--n:${modules}" role="img" aria-label="QR code for ${title}">${svg}</div>`,
   };
 }
 
-const tile = a => `<article class="tile" id="${a.id}" data-kind="${a.kind}" style="--c:${a.color};--ink:${a.ink}" aria-label="${a.title}">
-<div class="info"><h2><span aria-hidden="true">${a.icon}</span>${a.title}</h2><p>${esc(a.about)}</p><p class="size">${a.kb} KB, all of it in the code</p></div>
+const tile = a => `<article class="tile" id="${a.id}" data-kind="${a.kind}${a.uses ? ' hardware' : ''}" style="--c:${a.color};--ink:${a.ink}" aria-label="${a.title}">
+<div class="info"><h2><span aria-hidden="true">${a.icon}</span>${a.title}</h2><p>${esc(a.about)}</p><p class="size">${a.kb} KB, all of it in the code</p>${a.uses ? `<p class="uses">Uses: ${esc(a.uses.toLowerCase().replace(/gps|nfc|face id/g, m => m === 'face id' ? 'Face ID' : m.toUpperCase()))}</p>` : ''}</div>
 <img class="shot" src="../previews/${a.id}.jpg" width="360" height="779" alt="${a.title} on a phone" loading="lazy">
 ${a.qr}
 <div class="row actions"><a class="btn full" href="${a.link}">Add to Mini Reader</a><button class="copy">Copy</button></div>
@@ -87,7 +87,7 @@ ${body}<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByt
   const first = samples[0];
 
   const values = {
-    ALL: apps.length, GAMES: count('game'), UTILITIES: count('utility'), SAMPLES: count('sample'),
+    ALL: apps.length, GAMES: count('game'), UTILITIES: count('utility'), SAMPLES: count('sample'), HARDWARE: apps.filter(a => a.uses).length,
     BIGGEST: Math.max(...apps.map(a => a.kb)).toFixed(1),
     MAIL_IDEA: `mailto:${EMAIL}?subject=${encodeURIComponent('A mini app for my business')}&amp;body=${encodeURIComponent('My business:\n\nWhat people do while they wait:\n\nMy idea, if I have one:\n')}`,
     READER_STATUS: reader ? `<a href="${esc(reader)}">Get Mini Reader</a>.` : 'Mini Reader is coming to the App Store.',

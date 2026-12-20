@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sleep Sounds</title><meta name=icon content=😴><meta name=theme-color content=#14213d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#14213d;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#14213d}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}input,textarea{user-select:text;-webkit-user-select:text}#g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}#g button{font-size:22px;padding:30px 0}#g .on,.r .on{background:#fca311;color:#14213d}input{width:100%;accent-color:#fca311;padding:0;margin:16px 0}.r{margin-bottom:16px}</style><h1>Sleep Sounds</h1><p id=t>Pick one</p><div id=g></div><label>Volume<input id=v type=range min=0 max=1 step=.01 value=.6></label><div class=r id=p></div><p>Keep this app open while it plays.<br>No sound? Turn off Silent Mode.</p><script>
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let A,G,S=[],now='',end=0,M=0,L={'🌧️ Rain':[0,'highpass',900,.5],'🌊 Waves':[1,'lowpass',500,2.2],'🌀 Fan':[1,'lowpass',260,2.6],'📺 White noise':[0,'lowpass',9e3,.35]}
+let stop=()=>{S.map(s=>{try{s.stop()}catch(e){}});S=[];now='';end=0;draw()}
+let play=n=>{let[br,ty,fr,gn]=L[n];A=A||new AudioContext;A.resume();let B=A.createBuffer(2,A.sampleRate*6,A.sampleRate),s=A.createBufferSource(),f=A.createBiquadFilter(),q=A.createGain();G=G||A.createGain();G.connect(A.destination);G.gain.value=v.value**2
+for(let c=0;c<2;c++){let d=B.getChannelData(c),y=0,l=d.length;for(let i=0;i<l;i++){let w=Math.random()*2-1;y=(y+.02*w)/1.02;d[i]=br?y*3:w}
+for(let i=0,m=9e3;i<m;i++)d[i]=d[i]*(i/m)+d[l-m+i]*(1-i/m);var len=(l-9e3)/A.sampleRate}
+s.buffer=B;s.loop=true;s.loopEnd=len;f.type=ty;f.frequency.value=fr;q.gain.value=gn;s.connect(f);f.connect(q);q.connect(G);s.start();S=[s]
+if(n[1]=='\uDF0A'){let o=A.createOscillator(),h=A.createGain();o.frequency.value=.11;h.gain.value=1.5;o.connect(h);h.connect(q.gain);o.start();S.push(o)}now=n;end=M?Date.now()+M*6e4:0;draw()}
+let draw=()=>{[...g.children].map(b=>b.className=b.textContent==now?'on':'');[...p.children].map(b=>b.className=b.m==M?'on':'');t.textContent=!now?'Pick one':end?'Stops in '+Math.ceil((end-Date.now())/6e4)+' min':'Playing. Tap again to stop.'}
+for(let n in L)g.append(btn(n,()=>{let w=now;stop();if(w!=n)play(n)}))
+for(let m of[0,15,30,60]){let b=btn(m?m+' min':'No timer',()=>{M=m;end=now&&M?Date.now()+M*6e4:0;draw()});b.m=m;b.style.padding='16px 4px';p.append(b)}
+v.oninput=()=>{if(G)G.gain.value=v.value**2}
+setInterval(()=>{if(end&&Date.now()>end)stop();else if(end)draw()},1e3)
+draw()</script>

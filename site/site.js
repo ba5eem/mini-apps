@@ -14,7 +14,7 @@ $$('.pick button').forEach((b, i, all) => b.onclick = () => {
 // Library: filter, and copy a mini app to paste into Mini Reader.
 $$('.kinds button').forEach((b, i, all) => b.onclick = () => {
   press(all, b);
-  $$('.tile').forEach(t => t.hidden = b.dataset.show && t.dataset.kind !== b.dataset.show);
+  $$('.tile').forEach(t => t.hidden = b.dataset.show && !t.dataset.kind.split(' ').includes(b.dataset.show));
 });
 $$('.copy').forEach(b => b.onclick = async () => {
   try { await navigator.clipboard.writeText(b.previousElementSibling.getAttribute('href')); b.textContent = 'Copied'; }

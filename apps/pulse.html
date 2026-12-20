@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pocket Metronome</title><meta name=icon content=🫀><meta name=theme-color content=#e11d48><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#e11d48;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#0003;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#e11d48}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}input,textarea{user-select:text;-webkit-user-select:text}#o{width:220px;height:220px;border-radius:50%;margin:4vh auto;display:grid;place-content:center;background:#fff;color:#e11d48;font-size:80px;font-weight:800;font-variant-numeric:tabular-nums}.b{animation:b .18s}@keyframes b{40%{transform:scale(1.12)}}input{width:100%;padding:0;accent-color:#fff;margin:10px 0 20px}.r{margin-bottom:10px}#p .on{background:#fff;color:#e11d48}</style><div id=o></div><p id=t>beats a minute</p><input id=i type=range min=40 max=200 aria-label=Tempo><div class=r id=p></div><button id=g class=m></button><script>
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let call=(k,v)=>self.mini?mini(k,v):Promise.reject(Error('This one needs the latest Mini Reader.'))
+let v=+save('v')||100,n=+save('n')||4,on=0,k,at,h
+let draw=()=>{o.textContent=i.value=v;g.textContent=on?'Stop':'Start';[...p.children].map(e=>e.className=e.textContent==n?'on':'');save('v',v);save('n',n)}
+let beat=()=>{if(!on)return;call('buzz',k++%n?'light':'heavy').catch(e=>{on=0;t.textContent=e.message;draw()});o.className='';void o.offsetWidth;o.className='b';at+=6e4/v;h=setTimeout(beat,Math.max(0,at-performance.now()))}
+g.onclick=()=>{on=!on;clearTimeout(h);t.textContent=on?'Hold it or put it in your pocket, screen on.':'beats a minute';if(on){k=0;at=performance.now();beat()}draw()}
+i.oninput=()=>{v=+i.value;draw()}
+for(let c of[1,2,3,4])p.append(btn(c,()=>{n=c;k=0;draw()}))
+draw()</script>

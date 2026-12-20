@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Color Grabber</title><meta name=icon content=🌈><meta name=theme-color content=#222><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#222;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#222}:disabled{opacity:.4}[hidden]{display:none!important}body{transition:background .2s}#o{position:relative;height:38dvh;border-radius:24px;background:#0005;overflow:hidden;display:grid;place-items:center;margin-bottom:14px}video{width:100%;height:100%;object-fit:cover}#o i{position:absolute;width:44px;height:44px;border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0008}#m{font-size:44px}#l{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#l button{font-size:13px;padding:16px 0}</style><div id=o><video id=v playsinline muted hidden></video><i id=i hidden></i><p id=t>Point at something and catch its color.</p></div><h1 id=m>Color Grabber</h1><p id=s>Colors shift with the light you’re in.</p><button id=n class=m>Open camera</button><div id=l></div><script>
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let buzz=v=>{if(self.mini)mini('buzz',v).catch(()=>{})}
+let noCam='No camera. Close this, open it again and tap Allow.',cam=async(v,f)=>{v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:f,width:{ideal:1920}}});await v.play()}
+let c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),h,L=[],on=0,N={Black:[20,20,20],White:[245,245,245],Gray:[130,130,130],Red:[205,35,40],Orange:[240,130,30],Yellow:[245,215,50],Green:[45,145,65],Teal:[30,150,150],Blue:[40,90,200],'Light blue':[130,190,235],Purple:[120,60,160],Pink:[240,130,175],Brown:[110,70,40],Beige:[220,200,165]}
+try{L=JSON.parse(save('l'))||[]}catch(e){}
+c.width=c.height=8
+let dark=q=>q[0]*.3+q[1]*.59+q[2]*.11<140,hex=q=>'#'+q.map(v=>v.toString(16).padStart(2,0)).join('').toUpperCase()
+let look=()=>{if(!v.videoWidth)return;let z=v.videoWidth*.05;x.drawImage(v,v.videoWidth/2-z/2,v.videoHeight/2-z/2,z,z,0,0,8,8);let d=x.getImageData(0,0,8,8).data,q=[0,0,0];for(let j=0;j<256;j++)if(j%4<3)q[j%4]+=d[j]/64
+q=q.map(Math.round);h=hex(q);document.body.style.background=h;document.body.style.color=dark(q)?'#fff':'#000';m.textContent=h
+s.textContent='Closest to '+Object.entries(N).sort((a,b)=>dist(a[1],q)-dist(b[1],q))[0][0].toLowerCase()}
+let dist=(a,b)=>a.reduce((s,v,i)=>s+(v-b[i])**2,0)
+let draw=()=>l.replaceChildren(...L.map(h=>{let q=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),b=btn(h,async()=>{try{await navigator.clipboard.writeText(h);b.textContent='Copied'}catch(e){}});b.style.background=h;b.style.color=dark(q)?'#fff':'#000';return b}))
+n.onclick=async()=>{if(on){L=[h,...L].slice(0,8);save('l',JSON.stringify(L));buzz('light');return draw()}
+try{await cam(v,'environment');on=1;v.hidden=i.hidden=0;t.hidden=1;n.textContent='Catch this color';setInterval(look,150)}catch(e){t.textContent=noCam}}
+draw()</script>

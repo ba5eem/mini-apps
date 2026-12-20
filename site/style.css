@@ -61,7 +61,7 @@ footer a{display:inline-grid;align-items:center;min-height:44px}
 .tile h2{font-size:38px;display:flex;align-items:center;gap:12px}
 .tile h2 span{font-size:32px}
 .tile .info p{margin-top:10px;max-width:30em}
-.tile .info .size{font-size:16px;margin-top:4px}
+.tile .info .size,.tile .info .uses{font-size:16px;margin-top:4px}
 .tile .actions{grid-column:1/-1}
 .tile .actions>*{flex:1 1 auto}
 .tile .qr{grid-column:1/-1}
@@ -106,9 +106,9 @@ footer a{display:inline-grid;align-items:center;min-height:44px}
 }
 @media(min-width:620px) and (hover:hover) and (pointer:fine){
   .tiles{display:flex;flex-wrap:wrap}
-  .tile{flex:1 1 560px;padding:36px 40px 40px;grid-template:auto 1fr/160px 1fr;gap:24px}
+  .tile{flex:1 1 640px;padding:36px 40px 40px;grid-template:auto 1fr/160px 1fr;gap:24px}
   .tile .info{grid-area:1/1/2/3}
   .tile .qr{grid-area:2/2}
 }
-@media(min-width:1480px){.qr svg{width:calc(var(--n)*3px)}.tile{flex-basis:700px!important}.hero .qr svg{width:calc(var(--n)*2px)}}
+@media(min-width:1640px){.qr svg{width:calc(var(--n)*3px)}.tile{flex-basis:815px!important}.hero .qr svg{width:calc(var(--n)*2px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

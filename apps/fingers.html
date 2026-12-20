@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Finger Picker</title><meta name=icon content=👆><meta name=theme-color content=#1b1030><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#1b1030;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#1b1030}:disabled{opacity:.4}[hidden]{display:none!important}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:auto}.k button{font-size:24px;padding:13px 0}body{padding:0;overflow:hidden;touch-action:none}canvas{display:block}#t{position:fixed;top:130px;left:20px;right:20px;pointer-events:none;font-size:26px;font-weight:800}</style><canvas id=c></canvas><p id=t></p><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let keys=(p,f)=>{p.className='k';for(let k of[1,2,3,4,5,6,7,8,9,'',0,'⌫']){let b=btn(k,()=>f(k=='⌫'?-1:k));if(k==='')b.style.visibility='hidden';p.append(b)}}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let buzz=v=>{if(self.mini)mini('buzz',v).catch(()=>{})}
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,C=['#ff5a5f','#ffd23f','#3ddc97','#4cc9f0','#c77dff'],T=new Map,at=0,win=null,say='Everyone, put a finger down',n_=0
+c.width=W*k;c.height=H*k;c.style.width=W+'px';x.scale(k,k)
+let touch=e=>{e.preventDefault();let L=[...e.touches];if(win!=null){if(!L.length){win=null;T.clear();n_=0}else for(let q of L)if(T.has(q.identifier))Object.assign(T.get(q.identifier),{x:q.clientX,y:q.clientY});return}
+let ids=L.map(q=>q.identifier);for(let i of T.keys())if(!ids.includes(i))T.delete(i)
+for(let q of L){let o=T.get(q.identifier);if(!o){let u=[...T.values()].map(v=>v.c);T.set(q.identifier,o={c:C.find(v=>!u.includes(v))||'#fff'});buzz('light')}o.x=q.clientX;o.y=q.clientY}
+if(T.size!=n_){n_=T.size;at=Date.now()+2500}}
+for(let e of['touchstart','touchmove','touchend','touchcancel'])c.addEventListener(e,touch,{passive:false})
+let F=()=>{let l=at-Date.now();if(win==null&&n_>1&&l<=0){win=mix([...T.keys()])[0];at=Date.now();buzz('success')}
+let w=T.get(win);x.fillStyle='#1b1030';x.fillRect(0,0,W,H)
+if(w){x.fillStyle=w.c;x.beginPath();x.arc(w.x,w.y,Math.min(1,(Date.now()-at)/450)*(H+W),0,7);x.fill();x.fillStyle='#1b1030';x.beginPath();x.arc(w.x,w.y,74,0,7);x.fill()}
+for(let[i,o]of T){if(w&&i!=win)continue;let r=56+Math.sin(Date.now()/140)*5;x.fillStyle=o.c;x.beginPath();x.arc(o.x,o.y,r,0,7);x.fill();if(!w&&n_>1){x.strokeStyle='#fff';x.lineWidth=7;x.beginPath();x.arc(o.x,o.y,r+14,-1.57,-1.57+6.28*(1-l/2500));x.stroke()}}
+t.textContent=w?'You’re the one!':n_>1?'Hold still…':n_?'One more finger at least':say;t.style.color=w?'#1b1030':'#fff';requestAnimationFrame(F)}
+F()</script>

@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Marble Maze</title><meta name=icon content=🔮><meta name=theme-color content=#1f3d36><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#1f3d36;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#1f3d36}:disabled{opacity:.4}[hidden]{display:none!important}body{padding:0;overflow:hidden;touch-action:none}canvas{display:block}#s{position:fixed;inset:0;display:grid;place-content:center;background:#1f3d36ee;padding:30px}</style><canvas id=c></canvas><div id=s><h1 id=m>Marble Maze</h1><p id=t>Hold it how you like, then tap. That’s level.</p><button id=n class=m>Start</button></div><script>
+let rnd=n=>Math.random()*n|0
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let buzz=v=>{if(self.mini)mini('buzz',v).catch(()=>{})}
+let motion=async()=>{try{let D=DeviceMotionEvent;return !D.requestPermission||await D.requestPermission()=='granted'}catch(e){return false}}
+let x=c.getContext('2d'),k=devicePixelRatio,W=innerWidth,H=innerHeight,lv=+save('l')||1,N,M,z,ox,oy=165,w,p,v,g=[0,0],b,on=0,l=0
+c.width=W*k;c.height=H*k;c.style.width=W+'px';x.scale(k,k)
+let build=()=>{N=Math.min(4+(lv>>1),10);z=(W-24)/N|0;M=(H-oy-40)/z|0;ox=(W-z*N)/2;let R=Array(N*M).fill(1),D=[...R],seen=new Set([0]),S=[0]
+while(S.length){let i=S.at(-1),q=mix([[i+1,i%N<N-1],[i-1,i%N>0],[i+N,i<N*(M-1)],[i-N,i>=N]].filter(e=>e[1]&&!seen.has(e[0])).map(e=>e[0]));if(!q.length){S.pop();continue}
+let j=q[0];if(j==i+1)R[i]=0;if(j==i-1)R[j]=0;if(j==i+N)D[i]=0;if(j==i-N)D[j]=0;seen.add(j);S.push(j)}
+w=[];R.map((r,i)=>{let X=i%N*z,Y=(i/N|0)*z;if(r&&i%N<N-1)w.push([X+z-2,Y-2,4,z+4]);if(D[i]&&i<N*(M-1))w.push([X-2,Y+z-2,z+4,4])})
+p=[z/2,z/2];v=[0,0]}
+let move=t=>{let r=z*.27;for(let j=0;j<4;j++){for(let a of[0,1]){v[a]+=Math.max(-5,Math.min(5,g[a]))*t*55;v[a]*=1-t*.25;p[a]+=v[a]*t/4;let e=[N,M][a]*z-r;if(p[a]<r||p[a]>e){p[a]=Math.max(r,Math.min(e,p[a]));v[a]*=-.3}}
+for(let[X,Y,A,B]of w){let dx=p[0]-Math.max(X,Math.min(X+A,p[0])),dy=p[1]-Math.max(Y,Math.min(Y+B,p[1])),d=Math.hypot(dx,dy);if(d&&d<r){dx/=d;dy/=d;p[0]+=dx*(r-d);p[1]+=dy*(r-d);let u=v[0]*dx+v[1]*dy;if(u<0){v[0]-=u*dx*1.3;v[1]-=u*dy*1.3}}}}
+if(Math.hypot(p[0]-(N-.5)*z,p[1]-(M-.5)*z)<z*.3){buzz('success');on=0;save('l',++lv);build();m.textContent='Level '+lv;t_.textContent='Nice roll. Ready for the next one?';n.textContent='Next maze';s.hidden=0}}
+let t_=document.getElementById('t'),F=q=>{let d=Math.min(.03,(q-l)/1e3);l=q;if(on)move(d);x.clearRect(0,0,W,H);x.save();x.translate(ox,oy);x.fillStyle='#fff';x.font='bold 22px system-ui';x.textAlign='center';x.fillText('Level '+lv,N*z/2,-18)
+x.fillStyle='#000a';x.beginPath();x.arc((N-.5)*z,(M-.5)*z,z*.34,0,7);x.fill();x.strokeStyle=x.fillStyle='#ffd166';x.lineWidth=4;x.strokeRect(0,0,N*z,M*z);for(let q of w)x.fillRect(...q)
+x.fillStyle='#4cc9f0';x.beginPath();x.arc(p[0],p[1],z*.27,0,7);x.fill();x.restore();requestAnimationFrame(F)}
+addEventListener('devicemotion',e=>{let q=e.accelerationIncludingGravity;if(!q||q.x==null)return;b=b||[q.x,q.y];g=[q.x-b[0],b[1]-q.y]})
+n.onclick=async()=>{if(!await motion())return t_.textContent='It needs the motion sensors. Close, reopen and tap Allow.';b=0;on=1;s.hidden=1}
+build();F(0)</script>

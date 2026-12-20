@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Steady Hand</title><meta name=icon content=🫳><meta name=theme-color content=#274690><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#274690;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#274690}:disabled{opacity:.4}[hidden]{display:none!important}#o{width:230px;height:230px;margin:26px auto;border-radius:50%;border:4px solid #fff5;display:grid;place-content:center}#d{width:60px;height:60px;border-radius:50%;background:#ffd23f}#m{font-size:60px;font-variant-numeric:tabular-nums}</style><h1 id=m>0.0</h1><p id=t>Arm out, phone flat on your palm. No tables.</p><div id=o><div id=d></div></div><button id=n class=m>Start</button><script>
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let buzz=v=>{if(self.mini)mini('buzz',v).catch(()=>{})}
+let motion=async()=>{try{let D=DeviceMotionEvent;return !D.requestPermission||await D.requestPermission()=='granted'}catch(e){return false}}
+let b=+save('b')||0,on=0,a=0,s,q
+addEventListener('devicemotion',e=>{let v=e.acceleration;if(!on||!v||v.x==null)return;a=a*.85+Math.hypot(v.x,v.y,v.z)*.15;let u=(Date.now()-s)/1e3
+if(u<0){m.textContent=Math.ceil(-u);return}
+t.textContent='Hold still';let L=Math.max(.22,1.1-u*.03),f=a/L;q=a<.03?q||Date.now():0;m.textContent=u.toFixed(1);d.style.transform='translate('+v.x/L*50+'px,'+v.y/L*50+'px) scale('+(1+f)+')';d.style.background=f>.7?'#ff5a4d':'#ffd23f'
+if(q&&Date.now()-q>2500&&u>3)end('That feels like a table. Pick it up!',0);else if(f>1)end('You wobbled.',u)})
+let end=(w,u)=>{on=0;buzz('error');b=Math.max(b,u);save('b',b);m.textContent=u.toFixed(1)+' s';t.textContent=w+(b?' Best '+b.toFixed(1)+' s.':'');d.style.transform='';n.hidden=0;n.textContent='Try again'}
+n.onclick=async()=>{if(!await motion())return t.textContent='It needs the motion sensors. Close, reopen and tap Allow.';a=q=0;s=Date.now()+3e3;on=1;n.hidden=1;t.textContent='Get steady…'}
+if(b)t.textContent+=' Best '+b.toFixed(1)+' s.'</script>

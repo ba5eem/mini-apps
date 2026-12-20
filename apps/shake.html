@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Shake Dice</title><meta name=icon content=🎰><meta name=theme-color content=#b3261e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#b3261e;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#0003;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#fff;color:#b3261e}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}#o{min-height:270px;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;align-content:center;font-size:104px;line-height:1.1}.s{animation:s .12s infinite}@keyframes s{25%{transform:translate(-8px,5px) rotate(-3deg)}75%{transform:translate(8px,-5px) rotate(3deg)}}.r .on{background:#fff;color:#b3261e}.r{gap:6px;margin-bottom:12px}</style><h1 id=m>Shake Dice</h1><p id=t>How many dice?</p><div id=o></div><div class=r id=p></div><button id=n class=m>Start</button><script>
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let buzz=v=>{if(self.mini)mini('buzz',v).catch(()=>{})}
+let motion=async()=>{try{let D=DeviceMotionEvent;return !D.requestPermission||await D.requestPermission()=='granted'}catch(e){return false}}
+let k=+save('k')||2,on=0,busy=0
+let show=()=>{let v=[...Array(k)].map(()=>rnd(6));o.textContent='';for(let i of v){let s=document.createElement('span');s.textContent='⚀⚁⚂⚃⚄⚅'[i]+'\uFE0E';o.append(s)}return v.reduce((a,b)=>a+b+1,0)}
+let roll=()=>{if(busy)return;busy=1;o.className='s';let j=8,h=setInterval(()=>{let s=show();buzz('light');if(!--j){clearInterval(h);o.className='';busy=0;buzz('heavy');m.textContent=k>1?'Total '+s:'You rolled '+s}},75)}
+for(let i=1;i<7;i++)p.append(btn(i,()=>{save('k',k=i);draw();show()}))
+let draw=()=>[...p.children].map((b,i)=>b.className=i+1==k?'on':'')
+addEventListener('devicemotion',e=>{let a=e.acceleration;if(on&&a&&Math.hypot(a.x,a.y,a.z)>14)roll()})
+n.onclick=async()=>{if(!on&&await motion()){on=1;t.textContent='Shake to roll, or tap the button.';n.textContent='Roll'}else if(!on){on=1;t.textContent='No motion access, so tap to roll.';n.textContent='Roll'}roll()}
+draw();show()</script>

@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bubble Level</title><meta name=icon content=🫧><meta name=theme-color content=#c8e64c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px 40px;background:#c8e64c;color:#1d2600;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;background:#0001;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 20px}.m{background:#1d2600;color:#c8e64c}:disabled{opacity:.4}[hidden]{display:none!important}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}#o{position:relative;width:min(72vw,290px);aspect-ratio:1;margin:24px auto;border-radius:50%;background:#1d2600;overflow:hidden}#o:after{content:'';position:absolute;inset:36%;border:3px solid #c8e64c;border-radius:50%}#d{position:absolute;inset:38%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c8e64c)}.y #o{background:#14804a}#m{font-size:70px;font-variant-numeric:tabular-nums}</style><h1 id=m>0.0°</h1><p id=t>Lay your iPhone on something.</p><div id=o><div id=d></div></div><div class=r><button id=z hidden>This is level</button><button id=n class=m>Start</button></div><script>
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let buzz=v=>{if(self.mini)mini('buzz',v).catch(()=>{})}
+let motion=async()=>{try{let D=DeviceMotionEvent;return !D.requestPermission||await D.requestPermission()=='granted'}catch(e){return false}}
+let a=[0,0,-9.8],f=JSON.parse(save('f')||'[0,0]'),was,D=180/Math.PI
+let draw=()=>{let[x,y,z]=a,G=Math.hypot(x,y,z)||1,flat=Math.abs(z)>G*.75,A,u=0,v=0
+if(flat){let p=Math.asin(x/G)*D-f[0],q=Math.asin(y/G)*D-f[1];A=Math.hypot(p,q);u=-p;v=q;t.textContent='Lying flat'}
+else{let e=Math.atan2(x,-y)*D;A=e-Math.round(e/90)*90;u=-A;A=Math.abs(A);t.textContent='On its edge'}
+let l=Math.hypot(u,v),s=l>12?12/l:1;d.style.transform='translate('+u*s*28+'%,'+v*s*28+'%)';d.style.translate=u*s*.9+'vw '+v*s*.9+'vw'
+m.textContent=A.toFixed(1)+'°';let ok=A<.6;document.body.className=ok?'y':'';if(ok&&!was)buzz('light');was=ok}
+addEventListener('devicemotion',e=>{let g=e.accelerationIncludingGravity;if(!g||g.x==null)return;a=[g.x,g.y,g.z].map((v,i)=>a[i]*.85+v*.15);draw()})
+z.onclick=()=>{let G=Math.hypot(...a);if(Math.abs(a[2])>G*.75){f=[Math.asin(a[0]/G)*D,Math.asin(a[1]/G)*D];save('f',JSON.stringify(f));draw()}}
+n.onclick=async()=>{if(await motion()){n.hidden=1;z.hidden=0}else t.textContent='It needs the motion sensors. Close, reopen and tap Allow.'}</script>
