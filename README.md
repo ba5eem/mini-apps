@@ -18,7 +18,6 @@ Every picture opens the library, where you can scan the app's code.
 
 <table><tr>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#orbit"><img src="apps/previews/orbit.jpg" width="110" alt="Orbit"></a><br><b>Orbit</b></td>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dodge"><img src="apps/previews/dodge.jpg" width="110" alt="DODGE"></a><br><b>DODGE</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#stack"><img src="apps/previews/stack.jpg" width="110" alt="Stack"></a><br><b>Stack</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#flap"><img src="apps/previews/flap.jpg" width="110" alt="Flap"></a><br><b>Flap</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#snake"><img src="apps/previews/snake.jpg" width="110" alt="Snake"></a><br><b>Snake</b></td>
