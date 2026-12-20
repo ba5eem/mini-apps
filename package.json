@@ -6,6 +6,10 @@
   "scripts": {
     "build": "node tools/build-site.js",
     "qr": "node tools/make-qr.js",
+    "check": "node tools/check.js",
+    "smoke": "node tools/smoke.js",
+    "previews": "node tools/previews.js",
+    "test": "node tools/check.js && node tools/smoke.js",
     "deploy": "git subtree push --prefix site origin gh-pages"
   },
   "dependencies": {

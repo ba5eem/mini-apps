@@ -168,7 +168,12 @@ npm run qr -- apps/orbit.html orbit.png
 
 To print one, save it as `orbit.svg` instead. That adds a small "Get Mini Reader" code beside it, for people who don't have the app yet.
 
-To put it in the library, add it to [`apps/catalog.json`](apps/catalog.json), save a tall phone screenshot as `apps/previews/<name>.jpg`, and run `npm run build`.
+To put it in the library:
+
+1. Add it to [`apps/catalog.json`](apps/catalog.json) with a `category` from [`tools/categories.js`](tools/categories.js).
+2. Run `npm run previews` to save its phone screenshot as `apps/previews/<name>.jpg`, or save your own.
+3. Run `npm test`. It checks every app fits in a code, has a title, icon and color, loads nothing from the internet, runs without errors, keeps the top 120 pixels clear, and still works with storage switched off.
+4. Run `npm run build`.
 
 ## What's where
 

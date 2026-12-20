@@ -60,7 +60,7 @@ footer a{display:inline-grid;align-items:center;min-height:44px}
 .top{padding:28px 22px 32px}
 .top h1,.page h1{font-size:clamp(40px,6vw,72px)}
 .kinds{margin-top:22px;gap:8px}
-.kinds button{min-height:44px;padding:0 16px}
+.kinds button{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:6px}
 .tile{background:var(--c);color:var(--ink);padding:32px 22px 34px;display:grid;grid-template-columns:1fr 104px;gap:22px 18px;align-items:start}
 .tile h2{font-size:38px;display:flex;align-items:center;gap:12px}
 .tile h2 span{font-size:32px}

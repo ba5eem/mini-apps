@@ -1,5 +1,6 @@
 // Builds the website in site/ from tools/site and apps/catalog.json. Run with: npm run build
 const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack } = require('./pack');
+const CATEGORIES = require('./categories');
 const root = path.join(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
 const write = (file, text) => { const p = path.join(root, 'site', file); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); };
@@ -26,7 +27,7 @@ const ink = hex => {
   return .2126 * r + .7152 * g + .0722 * b > .179 ? '#0b0f14' : '#fff';
 };
 
-async function loadApp({ file, kind, about, uses }) {
+async function loadApp({ file, kind, category, about, uses }) {
   const html = read('apps', file).trim(), link = pack(html), id = path.basename(file, '.html');
   const find = (re, what) => { const m = html.match(re); if (!m) throw new Error(`${file} has no ${what}`); return esc(m[1]); };
   const color = find(/name=theme-color content=(#(?:[0-9a-f]{3}){1,2})\b/i, 'theme-color');
@@ -35,14 +36,14 @@ async function loadApp({ file, kind, about, uses }) {
   const title = find(/<title>([^<]+)/, 'title');
   copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
   return {
-    id, kind, about, uses, link, color, title, ink: ink(color), icon: find(/name=icon content=([^ >]+)/, 'icon'),
+    id, kind, category, about, uses, link, color, title, ink: ink(color), icon: find(/name=icon content=([^ >]+)/, 'icon'),
     kb: (link.length / 1000).toFixed(1),
     // The page draws every square a whole number of pixels wide (--n squares), so codes stay crisp enough to scan.
     qr: `<div class="qr" style="--n:${modules}" role="img" aria-label="QR code for ${title}">${svg}</div>`,
   };
 }
 
-const tile = a => `<article class="tile" id="${a.id}" data-kind="${a.kind}${a.uses ? ' hardware' : ''}" style="--c:${a.color};--ink:${a.ink}" aria-label="${a.title}">
+const tile = a => `<article class="tile" id="${a.id}" data-kind="${a.kind} ${a.category}${a.uses ? ' hardware' : ''}" style="--c:${a.color};--ink:${a.ink}" aria-label="${a.title}">
 <div class="info"><h2><span aria-hidden="true">${a.icon}</span>${a.title}</h2><p>${esc(a.about)}</p><p class="size">${a.kb} KB, all of it in the code</p>${a.uses ? `<p class="uses">Uses: ${esc(a.uses.toLowerCase().replace(/gps|nfc|face id/g, m => m === 'face id' ? 'Face ID' : m.toUpperCase()))}</p>` : ''}</div>
 <img class="shot" src="../previews/${a.id}.jpg" width="360" height="779" alt="${a.title} on a phone" loading="lazy">
 ${a.qr}
@@ -103,6 +104,9 @@ ${body}<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByt
     DEMOS: samples.map((s, i) => `<div class="demo"${i ? ' hidden' : ''}><img class="shot" src="./previews/${s.id}.jpg" width="360" height="779" alt="${s.title}, a sample app, on a phone"><div class="codes">${s.qr}${get}</div></div>`).join('\n'),
     GET: get,
     GET_STEPS: reader ? 'Once it’s on your iPhone, open it, tap Scan and point it at the big code.' : 'It’s coming to the App Store soon, and this page will have the link.',
+    // One filter button per category that has apps, in the categories' order.
+    CATEGORY_BUTTONS: CATEGORIES.map(c => [c, apps.filter(a => a.category === c.id).length]).filter(([, n]) => n)
+      .map(([c, n]) => `<button aria-pressed="false" data-show="${c.id}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)} ${n}</button>`).join(''),
     TILES: apps.map(tile).join('\n'),
   };
   page('home', '', values);
