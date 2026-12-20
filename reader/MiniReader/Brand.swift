@@ -50,24 +50,17 @@ extension ButtonStyle where Self == InkButtonStyle {
     static func ink(fill: Color, text: Color) -> InkButtonStyle { InkButtonStyle(fill: fill, text: text) }
 }
 
-/// The mark: one corner of a QR code with its center lit.
+/// The small logo: the mosaic, the same picture as the app's icon, on a white tile.
+/// The picture is Logo in the asset catalog, drawn by tools/make-art.js.
 struct BitzyMark: View {
-    var size: CGFloat = 30
+    var size: CGFloat = 34
 
     var body: some View {
-        RoundedRectangle(cornerRadius: size * 0.25, style: .continuous)
-            .fill(Brand.ink)
+        Image("Logo")
+            .resizable()
+            .interpolation(.high)
             .frame(width: size, height: size)
-            .overlay {
-                RoundedRectangle(cornerRadius: size * 0.11, style: .continuous)
-                    .strokeBorder(.white, lineWidth: size * 0.1)
-                    .padding(size * 0.2)
-            }
-            .overlay {
-                RoundedRectangle(cornerRadius: size * 0.035, style: .continuous)
-                    .fill(Brand.hot)
-                    .frame(width: size * 0.16, height: size * 0.16)
-            }
+            .clipShape(.rect(cornerRadius: size * 0.22, style: .continuous))
             .accessibilityHidden(true)
     }
 }

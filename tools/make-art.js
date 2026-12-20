@@ -21,5 +21,7 @@ h1{margin:0;font-size:86px;line-height:.94;letter-spacing:-.02em;font-weight:800
   const icon = size => `<body style="margin:0;background:#fff"><style>svg{display:block;width:${size * .8}px;height:${size * .8}px;margin:${size * .1}px}svg rect{animation:none!important}</style>${mosaic(apps.slice(0, ICON_APPS))}`;
   await shoot(icon(180), 180, 180, 'touch-icon.png');
   await shoot(icon(1024), 1024, 1024, '../../reader/MiniReader/Assets.xcassets/AppIcon.appiconset/icon.png');
+  // The same picture, small, for the logo beside the name inside the iPhone app.
+  await shoot(icon(240), 240, 240, '../../reader/MiniReader/Assets.xcassets/Logo.imageset/logo.png');
   await browser.close();
 })();
