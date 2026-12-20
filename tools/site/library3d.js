@@ -179,12 +179,15 @@ export default function start({ apps, calm, fits, open, isOpen }) {
   }
   addEventListener('scroll', readScroll, { passive: true });
   const STOPS = [0, .27, .52, .76, 1];
-  const names = ['The code', 'It comes apart', 'Each finds its shape', 'The library', 'Pick one'];
+  const names = ['Tiny', 'Nothing to install', 'Offline', 'The library', 'Pick one'];
   if (!calm) STOPS.forEach((s, i) => {
     const b = document.createElement('button'); b.ariaLabel = names[i];
     b.onclick = () => scrollTo({ top: show.getBoundingClientRect().top + scrollY + s * STORY * vh, behavior: 'smooth' });
     rail.append(b);
   });
+  // The quick way: straight to the wall, by the button or with #wall on the address.
+  const toWall = smooth => scrollTo({ top: show.getBoundingClientRect().top + scrollY + STORY * vh, behavior: smooth ? 'smooth' : 'instant' });
+  const skip = $('#skip'); skip.onclick = () => { toWall(false); canvas.focus({ preventScroll: true }); };
   const caps = [...view.querySelectorAll('.cap')], hint = $('#hint');
   let wasLive = null;
   const live = () => p > .92;
@@ -193,6 +196,7 @@ export default function start({ apps, calm, fits, open, isOpen }) {
     const on = p > .9;
     if (on !== wasLive) { wasLive = on; pick.classList.toggle('on', on); pick.inert = !on; }
     hint.style.opacity = p < .04 ? 1 : 0;
+    skip.hidden = on;
     let near = 0; STOPS.forEach((s, i) => { if (Math.abs(s - p) < Math.abs(STOPS[near] - p)) near = i; });
     [...rail.children].forEach((b, i) => b.classList.toggle('on', i === near));
   }
@@ -323,7 +327,9 @@ export default function start({ apps, calm, fits, open, isOpen }) {
   new ResizeObserver(() => { layout(); wake(); }).observe(view);
   canvas.addEventListener('webglcontextlost', e => e.preventDefault());
   canvas.addEventListener('webglcontextrestored', wake);
-  layout(); p = target; q = qT; chrome(); frame();
+  layout();
+  if (location.hash === '#wall') { toWall(false); readScroll(); }
+  p = target; q = qT; chrome(); frame();
 
   return {
     // The search or a category button changed what is showing.
