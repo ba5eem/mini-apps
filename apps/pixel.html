@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pixel Art</title><meta name=icon content=🖼️><meta name=theme-color content=#222><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100vh;background:#222;color:#ddd;font:600 14px system-ui;display:flex;flex-direction:column;align-items:center;touch-action:none;user-select:none;-webkit-user-select:none}p{margin:70px 0 14px;height:36px}canvas{width:min(94vw,56vh);aspect-ratio:1;border-radius:6px;background:#fff;image-rendering:pixelated}#p{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:auto;padding:14px 14px max(18px,env(safe-area-inset-bottom));width:min(100%,420px);box-sizing:border-box}button{height:46px;border:3px solid #444;border-radius:10px;font:inherit;color:#fff;padding:0}.s{border-color:#fff}</style><p id=m>Tap or drag to paint</p><canvas id=c width=16 height=16></canvas><div id=p></div><script>
+let x=c.getContext('2d'),P='#000 #fff #e33 #f92 #fd3 #3c5 #1a7 #3bf #36e #93d #f6b #a62'.split(' '),G=Array(256).fill(-1),s=0,U=[],B=[],q,F=0
+try{let o=JSON.parse(localStorage.g);o.length==256&&(G=o)}catch(e){}
+let D=()=>{x.clearRect(0,0,16,16);G.forEach((v,i)=>{x.fillStyle=v<0?(i%16+(i>>4))%2?'#eee':'#fff':P[v];x.fillRect(i%16,i>>4,1,1)});try{localStorage.g=JSON.stringify(G)}catch(e){}}
+let A=(l,f)=>{let b=document.createElement('button');b.innerHTML=l;b.style.background=f;b.onclick=()=>{B.map(e=>e.className='');b.className='s'};p.append(b);B.push(b);return b}
+P.map((f,i)=>A('',f).addEventListener('click',()=>{s=i;F=0}))
+A('⌫','#555').addEventListener('click',()=>{s=-1;F=0})
+let K=A('🪣','#555');K.onclick=()=>{F=!F;K.className=F?'s':'';m.textContent=F?'Fill: tap an area':'Painting'}
+A('↶','#555').onclick=()=>{U.length&&(G=U.pop(),D())}
+let Z=A('🗑','#555');Z.onclick=()=>{if(q){U.push(G.slice());G.fill(-1);D();q=0;m.textContent='Cleared. ↶ to undo'}else{q=1;m.textContent='Tap 🗑 again to clear'}}
+B[0].className='s'
+let pt=e=>{let r=c.getBoundingClientRect(),i=(e.clientX-r.left)/r.width*16|0,j=(e.clientY-r.top)/r.height*16|0;i>=0&&i<16&&j>=0&&j<16&&G[j*16+i]!=s&&(G[j*16+i]=s,D())}
+let fl=(i,o)=>{if(i<0||i>255||G[i]!=o)return;G[i]=s;i%16<15&&fl(i+1,o);i%16&&fl(i-1,o);fl(i+16,o);fl(i-16,o)}
+c.onpointerdown=e=>{if(F){let r=c.getBoundingClientRect(),i=(e.clientY-r.top)/r.height*16<<4|(e.clientX-r.left)/r.width*16;G[i]!=s&&(U.push(G.slice()),fl(i,G[i]),D());return}U.push(G.slice());U.length>40&&U.shift();q=0;m.textContent=s<0?'Erasing':'Painting';c.setPointerCapture(e.pointerId);pt(e);c.onpointermove=pt}
+onpointerup=()=>c.onpointermove=null
+D()</script>

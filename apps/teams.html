@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Team Picker</title><meta name=icon content=🎽><meta name=theme-color content=#6b2a6e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffb}.r{display:flex;gap:8px;margin:8px 0}.r>*{flex:1}.on{background:#fff;color:#000} body{background:#6b2a6e}textarea{width:100%;height:130px;font:inherit;color:inherit;background:#fff2;border:0;border-radius:12px;padding:10px;user-select:text}.v{font:800 26px system-ui;flex:0 0 70px!important;align-self:center}#T{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;text-align:left}#T div{border-radius:14px;padding:10px;background:#fff1}#T b{display:block;margin-bottom:4px}small{opacity:.75}</style><textarea id=N placeholder="One name per line (or commas)"></textarea><small id=c></small><div class=r id=M></div><div class=r><button id=m>−</button><span class=v id=v></span><button id=p>+</button></div><div class=r><button id=g class=on>Shuffle</button></div><div id=T></div><script>
+let S=(k,x)=>{try{if(x!=null)localStorage['tp'+k]=x;return localStorage['tp'+k]}catch(e){}}
+let md=S('m')||'teams',n=+S('n')||2,C=['#e85d75','#4a90e2','#f5a623','#3ec28f','#9b6bdf','#e0e05a']
+N.value=S('v')||''
+let names=()=>[...new Set(N.value.split(/[\n,]/).map(s=>s.trim()).filter(Boolean))]
+let draw=()=>{let L=names();c.textContent=L.length+' name'+(L.length==1?'':'s');v.textContent=n;M.innerHTML='';for(let x of['teams','size']){let b=document.createElement('button');b.textContent=x=='teams'?'Number of teams':'Players per team';b.className=x==md?'on':'';b.onclick=()=>{md=x;S('m',x);draw()};M.append(b)}S('n',n)}
+let go=()=>{let L=names();for(let i=L.length;i>1;){let j=crypto.getRandomValues(new Uint32Array(1))[0]%i--;[L[i],L[j]]=[L[j],L[i]]}
+let k=Math.max(1,Math.min(L.length,md=='teams'?n:Math.ceil(L.length/n))),G=[...Array(k)].map(()=>[]);L.map((x,i)=>G[i%k].push(x))
+T.innerHTML=L.length<2?'<p>Add at least two names.</p>':G.map((g,i)=>`<div style="border-left:6px solid ${C[i%6]}"><b>Team ${i+1}</b>${g.map(x=>x.replace(/</g,'&lt;')).join('<br>')}</div>`).join('');g_.textContent='Reshuffle'}
+let g_=g;g.onclick=go
+m.onclick=()=>{n=Math.max(md=='teams'?2:1,n-1);draw()};p.onclick=()=>{n=Math.min(20,n+1);draw()}
+N.oninput=()=>{S('v',N.value);draw()}
+draw()</script>

@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Baby Log</title><meta name=icon content=🍼><meta name=theme-color content=#3d4f7a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffb}.r{display:flex;gap:8px;margin:8px 0}.r>*{flex:1}.on{background:#fff;color:#000} body{background:#3d4f7a}.s{display:flex;gap:8px;margin-bottom:6px}.s div{flex:1;background:#fff1;border-radius:14px;padding:8px 4px;font-size:13px}.s b{display:block;font-size:19px}h3{margin:12px 0 0;font-size:14px;opacity:.75;text-align:left}#L div{display:flex;align-items:center;gap:8px;text-align:left;border-bottom:1px solid #fff2;padding:2px 0}#L span{flex:1}#L button{background:0;padding:0 8px;opacity:.7}input{width:80px;flex:0 0 80px!important;user-select:text}.sl{background:#ffd27a;color:#333}</style><div class=s id=S></div><h3>Feed</h3><div class=r><button onclick="add('feed','Left')">Left</button><button onclick="add('feed','Right')">Right</button><input id=ml inputmode=numeric placeholder=ml><button onclick="add('feed',(+ml.value||'?')+' ml')">Bottle</button></div><h3>Diaper</h3><div class=r><button onclick="add('diaper','Wet')">💧 Wet</button><button onclick="add('diaper','Dirty')">💩 Dirty</button><button onclick="add('diaper','Both')">Both</button></div><div class=r><button id=sb></button></div><h3>Recent</h3><div id=L></div><script>
+let E;try{E=JSON.parse(localStorage.bl)}catch(e){}E=E||[]
+let sv=()=>{try{localStorage.bl=JSON.stringify(E.slice(0,300))}catch(e){}}
+let ago=t=>{let m=(Date.now()-t)/6e4|0;return m<60?m+'m':(m/60|0)+'h '+m%60+'m'}
+let tm=t=>{let d=new Date(t);return(d.toDateString()==new Date().toDateString()?'':d.toLocaleDateString([],{weekday:'short'})+' ')+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+let I={feed:'🍼',diaper:'🧷',sleep:'😴'}
+let sleeping=()=>E.find(e=>e.k=='sleep'&&!e.e)
+add=(k,v)=>{E.unshift({t:Date.now(),k,v});sv();draw()}
+sb.onclick=()=>{let s=sleeping();if(s)s.e=Date.now(),sv(),draw();else add('sleep','')}
+del=t=>{E=E.filter(e=>e.t!=t);sv();draw()}
+let draw=()=>{let d0=new Date().setHours(0,0,0,0),s=sleeping(),T=E.filter(e=>e.t>=d0)
+S.innerHTML=['feed','diaper','sleep'].map(k=>{let l=E.find(e=>e.k==k),n=T.filter(e=>e.k==k).length;return`<div>${I[k]} ${k=='sleep'&&s?'asleep':'last'}<b>${l?ago(k=='sleep'&&!s?l.e:l.t):'—'}</b>${n} today</div>`}).join('')
+sb.textContent=s?'☀️ Woke up (asleep '+ago(s.t)+')':'😴 Fell asleep';sb.className=s?'sl':''
+L.innerHTML=E.slice(0,20).map(e=>`<div><span>${I[e.k]} ${tm(e.t)}${e.k=='sleep'?e.e?'–'+tm(e.e)+' · '+ago(e.t+Date.now()-e.e).replace(/^0m$/,'<1m'):' · sleeping':''} ${e.v}</span><button onclick=del(${e.t}) aria-label=Delete>✕</button></div>`).join('')||'<p>Nothing logged yet.</p>'}
+setInterval(draw,3e4);draw()</script>

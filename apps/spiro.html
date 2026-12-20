@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Spirograph</title><meta name=icon content=🌀><meta name=theme-color content=#10121c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100vh;background:#10121c;color:#ccd;font:600 14px system-ui;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}canvas{margin-top:110px;width:100%;flex:1;min-height:0;touch-action:none}#u{padding:6px 18px max(16px,env(safe-area-inset-bottom))}label{display:flex;align-items:center;gap:10px;height:40px}label b{width:72px}input{flex:1;height:40px;accent-color:#8af}nav{display:flex;gap:10px;margin-top:6px}button{flex:1;height:48px;border:0;border-radius:12px;background:#2a2f48;color:#fff;font:inherit}</style><canvas id=c></canvas><div id=u><label><b>Ring</b><input id=R type=range min=40 max=120 value=96></label><label><b>Gear</b><input id=r type=range min=5 max=95 value=53></label><label><b>Pen</b><input id=p type=range min=0 max=100 value=70></label><nav><button id=k>Color</button><button id=z>Clear</button><button id=s>Pause</button></nav></div><script>
+let x=c.getContext('2d'),q=devicePixelRatio,t=0,h=200,on=1,W,H,col=()=>`hsl(${h},90%,65%)`
+try{let o=JSON.parse(localStorage.s);R.value=o[0];r.value=o[1];p.value=o[2]}catch(e){}
+let Z=()=>{W=c.clientWidth;H=c.clientHeight;c.width=W*q;c.height=H*q;x.setTransform(q,0,0,q,0,0);x.lineWidth=1.6;x.lineCap='round';t=0;k.style.background=col()}
+let Pt=a=>{let B=+R.value,S=Math.min(W,H)/2/B*.96,b=Math.min(+r.value,B-1),d=+p.value/100*b;return[W/2+S*((B-b)*Math.cos(a)+d*Math.cos((B-b)/b*a)),H/2+S*((B-b)*Math.sin(a)-d*Math.sin((B-b)/b*a))]}
+let F=()=>{if(on){x.strokeStyle=col();x.beginPath();x.moveTo(...Pt(t));for(let i=0;i<40;i++){t+=.02;x.lineTo(...Pt(t))}x.stroke();h=(h+.15)%360;k.style.background=col()}requestAnimationFrame(F)}
+let C=()=>{x.clearRect(0,0,W,H);t=0}
+onresize=Z;[R,r,p].map(e=>e.oninput=()=>{C();try{localStorage.s=JSON.stringify([R.value,r.value,p.value])}catch(e){}})
+k.onclick=()=>{h=(h+67)%360}
+z.onclick=C
+s.onclick=()=>{on=!on;s.textContent=on?'Pause':'Draw'}
+Z();F()</script>

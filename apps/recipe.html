@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset=utf-8><title>Recipe Card</title><meta name=icon content=🥞><meta name=theme-color content=#f3e3c3><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));background:#f3e3c3;color:#3a2410;font:17px/1.4 system-ui;-webkit-user-select:none;user-select:none}h1{margin:0}p{margin:4px 0 14px;opacity:.8}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#0000000d;min-height:48px;padding:10px 14px}#v{display:flex;align-items:center;gap:12px;margin:0 0 8px}#v button{width:56px;font-size:24px}#n{flex:1;text-align:center;font-weight:700}h3{margin:22px 0 8px}.k{display:block;width:100%;text-align:left;margin:0 0 6px;padding-left:44px;position:relative}.k:before{content:'○';position:absolute;left:14px}.on{opacity:.5;text-decoration:line-through}.on:before{content:'✓'}.k b{font-variant-numeric:tabular-nums}.t{margin:2px 0 10px 44px;background:#b5651d;color:#fff;font-weight:700}.t.r{background:#c33}</style><h1 id=h></h1><p id=d></p><div id=v><button id=m aria-label=Fewer>−</button><span id=n></span><button id=a aria-label=More>+</button></div><h3>Ingredients</h3><div id=I></div><h3>Method</h3><div id=S></div><script>
+// ===== CONTENT =====
+let ID='pc',NAME='Fluffy Pancakes',ABOUT='Makes about 8. Ready in 25 minutes.',SERVES=4
+// amount|unit|ingredient   (amounts are for SERVES people)
+let ING=`190|g|plain flour
+2|tbsp|sugar
+2|tsp|baking powder
+0.5|tsp|salt
+300|ml|milk
+1||egg(s)
+45|g|butter, melted, plus a little for the pan`
+// step|timer in seconds (optional)
+let STEPS=`Whisk the flour, sugar, baking powder and salt in a large bowl.
+In a jug, whisk the milk, egg and melted butter.
+Pour the wet into the dry and stir until just combined. A few lumps are fine. Let it rest.|300
+Heat a non-stick pan over medium heat and wipe it with a little butter.
+Pour in about 60 ml of batter per pancake. Cook until bubbles pop on top.|120
+Flip and cook the other side until golden.|60
+Keep warm in a low oven while you cook the rest. Serve with fruit or syrup.`
+// ===== ENGINE =====
+let sv=(k,v)=>{try{if(v!=null)localStorage[ID+k]=v;return localStorage[ID+k]}catch(e){}}
+let s=+sv('s')||SERVES,on=new Set((sv('t')||'').split(',')),A,el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let F={.25:'¼',.5:'½',.75:'¾'},num=(x,u)=>{if(/g|ml/.test(u))return x<20?Math.round(x):Math.round(x/5)*5;let q=Math.round(x*4)/4,w=q|0,f=F[q-w]||'';return q?(w||'')+f||'0':'¼'}
+h.textContent=NAME;d.textContent=ABOUT
+let tick=(id,k)=>{k.onclick=()=>{on.delete(id)||on.add(id);k.classList.toggle('on',on.has(id));sv('t',[...on]+'')};k.classList.toggle('on',on.has(id))}
+let Q=ING.split('\n').map((l,i)=>{let[x,u,w]=l.split('|'),k=el('button','','k'),b=el('b');k.append(b,' '+w);tick('i'+i,k);I.append(k);return()=>b.textContent=num(x*s/SERVES,u)+(u?' '+u:'')})
+let beep=()=>{try{for(let i=0;i<3;i++){let o=A.createOscillator();o.connect(A.destination);o.frequency.value=880;o.start(A.currentTime+i*.4);o.stop(A.currentTime+i*.4+.2)}}catch(e){}}
+let fmt=n=>(n/60|0)+':'+(n%60+'').padStart(2,0)
+STEPS.split('\n').map((l,i)=>{let[w,t]=l.split('|'),k=el('button',(i+1)+'. '+w,'k');tick('s'+i,k);S.append(k)
+if(t){let b=el('button','⏱ '+fmt(t),'t'),end=0,iv;b.onclick=()=>{try{A=A||new AudioContext;A.resume()}catch(e){}
+if(end){clearInterval(iv);end=0;b.className='t';b.textContent='⏱ '+fmt(t);return}
+end=Date.now()+t*1e3;b.className='t r';let f=()=>{let n=Math.ceil((end-Date.now())/1e3);if(n<=0){clearInterval(iv);end=0;b.className='t';b.textContent='Done! ⏱ '+fmt(t);beep()}else b.textContent='Stop '+fmt(n)};f();iv=setInterval(f,250)};S.append(b)}})
+let up=()=>{n.textContent='Serves '+s;Q.map(f=>f());sv('s',s)}
+m.onclick=()=>{if(s>1)s--;up()};a.onclick=()=>{if(s<12)s++;up()}
+up()</script>

@@ -57,6 +57,20 @@ Every picture opens the library, where you can scan the app's code.
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#candles"><img src="apps/previews/candles.jpg" width="110" alt="Blow Out the Candles"></a><br><b>Blow Out the Candles</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#runner"><img src="apps/previews/runner.jpg" width="110" alt="Runner"></a><br><b>Runner</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#paddle"><img src="apps/previews/paddle.jpg" width="110" alt="Paddle"></a><br><b>Paddle</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dino"><img src="apps/previews/dino.jpg" width="110" alt="Dino Jump"></a><br><b>Dino Jump</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#invaders"><img src="apps/previews/invaders.jpg" width="110" alt="Invaders"></a><br><b>Invaders</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#merge"><img src="apps/previews/merge.jpg" width="110" alt="2048"></a><br><b>2048</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#letters"><img src="apps/previews/letters.jpg" width="110" alt="Five Letters"></a><br><b>Five Letters</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#stroop"><img src="apps/previews/stroop.jpg" width="110" alt="Stroop Test"></a><br><b>Stroop Test</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#capitals"><img src="apps/previews/capitals.jpg" width="110" alt="Capitals Quiz"></a><br><b>Capitals Quiz</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#lighthouse"><img src="apps/previews/lighthouse.jpg" width="110" alt="The Lighthouse"></a><br><b>The Lighthouse</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#manor"><img src="apps/previews/manor.jpg" width="110" alt="Mystery at the Manor"></a><br><b>Mystery at the Manor</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#clock"><img src="apps/previews/clock.jpg" width="110" alt="Clock Reading"></a><br><b>Clock Reading</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#ear"><img src="apps/previews/ear.jpg" width="110" alt="Ear Trainer"></a><br><b>Ear Trainer</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#forehead"><img src="apps/previews/forehead.jpg" width="110" alt="Forehead"></a><br><b>Forehead</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#gates"><img src="apps/previews/gates.jpg" width="110" alt="Logic Gates"></a><br><b>Logic Gates</b></td>
 </tr></table>
 
 **Utilities**
@@ -105,6 +119,23 @@ Every picture opens the library, where you can scan the app's code.
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#floors"><img src="apps/previews/floors.jpg" width="110" alt="Floor Counter"></a><br><b>Floor Counter</b></td>
 </tr><tr>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#secret"><img src="apps/previews/secret.jpg" width="110" alt="Secret Note"></a><br><b>Secret Note</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pixel"><img src="apps/previews/pixel.jpg" width="110" alt="Pixel Art"></a><br><b>Pixel Art</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#spiro"><img src="apps/previews/spiro.jpg" width="110" alt="Spirograph"></a><br><b>Spirograph</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#wheel"><img src="apps/previews/wheel.jpg" width="110" alt="Spin the Wheel"></a><br><b>Spin the Wheel</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pomodoro"><img src="apps/previews/pomodoro.jpg" width="110" alt="Pomodoro"></a><br><b>Pomodoro</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#unitprice"><img src="apps/previews/unitprice.jpg" width="110" alt="Unit Price"></a><br><b>Unit Price</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#zones"><img src="apps/previews/zones.jpg" width="110" alt="Time Difference"></a><br><b>Time Difference</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#brew"><img src="apps/previews/brew.jpg" width="110" alt="Coffee Ratio"></a><br><b>Coffee Ratio</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#habits"><img src="apps/previews/habits.jpg" width="110" alt="Habit Tracker"></a><br><b>Habit Tracker</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#babylog"><img src="apps/previews/babylog.jpg" width="110" alt="Baby Log"></a><br><b>Baby Log</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#chessclock"><img src="apps/previews/chessclock.jpg" width="110" alt="Chess Clock"></a><br><b>Chess Clock</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#teams"><img src="apps/previews/teams.jpg" width="110" alt="Team Picker"></a><br><b>Team Picker</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#phrases"><img src="apps/previews/phrases.jpg" width="110" alt="Phrasebook"></a><br><b>Phrasebook</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#drums"><img src="apps/previews/drums.jpg" width="110" alt="Drum Pad"></a><br><b>Drum Pad</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pressure"><img src="apps/previews/pressure.jpg" width="110" alt="Weather from Pressure"></a><br><b>Weather from Pressure</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#moon"><img src="apps/previews/moon.jpg" width="110" alt="Moon Phase"></a><br><b>Moon Phase</b></td>
 </tr></table>
 
 **Samples for businesses**
@@ -114,6 +145,12 @@ Every picture opens the library, where you can scan the app's code.
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#coffee"><img src="apps/previews/coffee.jpg" width="110" alt="Coffee Match"></a><br><b>Coffee Match</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#hotel"><img src="apps/previews/hotel.jpg" width="110" alt="Room Guide"></a><br><b>Room Guide</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#stamps"><img src="apps/previews/stamps.jpg" width="110" alt="Tap to Collect"></a><br><b>Tap to Collect</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#museum"><img src="apps/previews/museum.jpg" width="110" alt="Museum Guide"></a><br><b>Museum Guide</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#walk"><img src="apps/previews/walk.jpg" width="110" alt="Walking Loop"></a><br><b>Walking Loop</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#recipe"><img src="apps/previews/recipe.jpg" width="110" alt="Recipe Card"></a><br><b>Recipe Card</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#feedback"><img src="apps/previews/feedback.jpg" width="110" alt="Feedback Card"></a><br><b>Feedback Card</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#order"><img src="apps/previews/order.jpg" width="110" alt="Table Order"></a><br><b>Table Order</b></td>
 </tr></table>
 
 ## How it works
@@ -134,7 +171,7 @@ Mini Reader also blocks nano apps from reaching the internet, and gives each one
 
 Start from any file in [`apps/`](apps) and keep to these rules:
 
-- **Stay small.** The packed app has to fit in 2,953 characters. The ones here use between 900 and 2,800.
+- **Stay small.** The packed app has to fit in 2,953 characters. The ones here use between 860 and 2,920.
 - **Bring everything.** No images, libraries, fonts or links, because nothing can be downloaded.
 - **Give it a face.** Add a `<title>`, plus an icon and a color, with no quotes around the values:
   ```html

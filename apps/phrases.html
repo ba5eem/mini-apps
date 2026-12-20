@@ -1,0 +1,56 @@
+<!DOCTYPE html><meta charset=utf-8><title>Phrasebook</title><meta name=icon content=🗣️><meta name=theme-color content=#a3322a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#q{height:8px;border-radius:4px;background:#0003}#q i{display:block;height:8px;background:#fff}.r{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.k{flex:1;text-align:left;padding-left:44px;position:relative}.k:before{content:'○';position:absolute;left:14px;font-size:20px}.on{background:#fff5}.on:before{content:'✓'}.k span{display:block;opacity:.85}small{display:block;margin:0 0 6px 9px}</style><h1 id=h></h1><p id=t></p><div id=q><i id=bar></i></div><p id=p></p><div id=g></div><script>
+// ===== CONTENT =====
+// #Section, or Name|Note|km from last stop
+let ID='ph',TITLE='Spanish Phrasebook',BG='#a3322a',DONE='learned',UNIT='',SAY='es-ES'
+let INTRO='Tap 🔊 to listen, tap a phrase once learned.'
+let DATA=`
+#Greetings
+Hola|OH-lah · Hello
+Buenos días|BWEH-nos DEE-as · Good morning
+Adiós|ah-DYOS · Goodbye
+Por favor|por fah-VOR · Please
+Gracias|GRAH-thyas · Thank you
+De nada|deh NAH-dah · You're welcome
+Perdón|pehr-DON · Sorry
+¿Cómo está?|KO-mo es-TAH · How are you?
+Me llamo…|meh YAH-mo · My name is…
+No entiendo|no en-TYEN-do · I don't understand
+¿Habla inglés?|AH-blah een-GLES · Do you speak English?
+#Food
+La carta|lah KAR-tah · The menu
+Quisiera…|kee-SYEH-rah · I would like…
+Agua|AH-gwah · Water
+Un café|oon kah-FEH · A coffee
+Una cerveza|OO-nah ther-VEH-thah · A beer
+Soy vegetariano|soy veh-heh-tah-RYAH-no · I'm vegetarian
+Soy alérgico a…|soy ah-LEHR-hee-ko ah · I'm allergic to…
+¡Está delicioso!|es-TAH deh-lee-THYO-so · It's delicious!
+La cuenta|lah KWEN-tah · The bill
+#Directions
+¿Dónde está…?|DON-deh es-TAH · Where is…?
+El baño|el BAH-nyo · The toilet
+La estación|lah es-tah-THYON · The station
+A la izquierda|ah lah eeth-KYEHR-dah · On the left
+A la derecha|ah lah deh-REH-chah · On the right
+Todo recto|TOH-do REK-to · Straight on
+¿Cuánto cuesta?|KWAN-to KWES-tah · How much is it?
+#Emergencies
+¡Ayuda!|ah-YOO-dah · Help!
+Una ambulancia|OO-nah am-boo-LAN-thyah · An ambulance
+Un médico|oon MEH-dee-ko · A doctor
+¡Policía!|po-lee-THEE-ah · Police!
+Estoy perdido|es-TOY pehr-DEE-do · I'm lost
+`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),L=[],km=0,sp=SAY&&self.speechSynthesis
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let up=()=>{let n=0;L.map((k,i)=>k.classList.toggle('on',on.has(i+''))&&n++);p.textContent=n+' of '+L.length+' '+DONE;bar.style.width=n/L.length*100+'%';sv([...on]+'')}
+DATA.trim().split('\n').map(l=>{if(l[0]=='#')return g.append(el('h3',l.slice(1)))
+let[a,b,d]=l.split('|'),i=L.length+'',r=el('div','','r'),k=el('button','','k')
+if(d){km+=+d;g.append(el('small','↓ '+d+' '+UNIT))}
+k.append(el('b',a),el('span',b));k.onclick=()=>{on.delete(i)||on.add(i);up()};r.append(k)
+if(sp){let s=el('button','🔊');s.ariaLabel='Say it';s.onclick=()=>{let u=new SpeechSynthesisUtterance(a);u.lang=SAY;speechSynthesis.cancel();speechSynthesis.speak(u)};r.append(s)}
+g.append(r);L.push(k)})
+t.textContent=INTRO+(km?' Total '+km.toFixed(1)+' '+UNIT+'.':'')+(SAY&&!sp?' No speech on this device.':'')
+up()</script>
