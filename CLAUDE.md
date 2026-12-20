@@ -27,6 +27,7 @@ npm run deploy
 - Edit `tools/site/`, never `site/`. Run `npm run build` and commit both.
 - No framework, no bundler and no new dependencies for the site.
 - The reader's name comes from `readerName` in `package.json` (now Bitzy). Templates say "Mini Reader" and the build replaces it. What it opens is a "nano app".
+- The library is one big code: `library()` in `tools/build-site.js` makes the squares, `tools/site/library.css` and `library.js` run it. Each app's QR code is written to `site/library/a/<id>.json` and drawn only when the app is opened, so the page stays small. Keep it working with a keyboard and with reduced motion.
 - The mosaic on the home page is drawn by `mosaic()` in `tools/build-site.js` from the catalog. After adding apps, run `node tools/make-art.js` to redraw the link preview picture (needs Playwright).
 - Every number on the site comes from the build. Don't type sizes or counts into templates.
 - Keep the `miniapp:` prefix and the `/get/` page address. Printed codes depend on both.
