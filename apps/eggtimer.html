@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Egg Timer</title><meta name=icon content=🐣><meta name=theme-color content=#c77d12><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#c77d12;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:22px;height:40px}#t{font-size:76px;font-variant-numeric:tabular-nums;height:96px;margin:6px 0 0}#n{min-height:46px;opacity:.9;font-size:15px}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:8px 4px;min-width:0}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.on{background:#fff;color:#8a520a}h3{margin:12px 0 0;font-size:13px;opacity:.75;text-align:left;text-transform:uppercase}#b{background:#fff;color:#8a520a;font-size:22px;width:100%;height:64px;margin-top:14px}#q{height:8px;border-radius:4px;background:#0003;margin:0 0 6px}#q i{display:block;height:8px;border-radius:4px;background:#fff;width:0}</style><h1>Egg Timer</h1><div id=t>0:00</div><div id=q><i id=br></i></div><div id=n></div><div id=O></div><button id=b>Start</button><script>
+// ===== CONTENT =====
+let ID='egg',G=[['How done','Soft|6','Jammy|7','Medium|8.5','Hard|11'],['Size','Medium|-.5','Large|0','X-Large|.75'],['Egg from','Fridge|0','Room temp|-1']]
+let v=(i,s)=>+G[i][s[i]+1].split('|')[1],CALC=s=>Math.round((v(0,s)+v(1,s)+v(2,s))*60)
+let NOTE=s=>['Runny yolk, just-set white. Good for toast soldiers.','Thick, jammy yolk. Great on ramen or salad.','Mostly set yolk, soft in the middle.','Fully set yolk. Best for slicing or egg salad.'][s[0]]+' Lower eggs into water at a rolling boil, then start.'
+let DONE='Done! Move eggs to cold water for a minute so they stop cooking.'
+// ===== ENGINE =====
+let S=[0,1,0],T0=0,L=0,K=0,iv;try{S=JSON.parse(localStorage[ID])}catch(e){}
+let f=s=>(s<0?'-':'')+(Math.abs(s)/60|0)+':'+('0'+(Math.abs(s)%60|0)).slice(-2),A
+let snd=k=>{try{A=A||new AudioContext;for(let j=0;j<k;j++){let o=A.createOscillator(),g=A.createGain(),z=A.currentTime+j*.3;o.frequency.value=880;g.gain.setValueAtTime(.3,z);g.gain.exponentialRampToValueAtTime(.001,z+.25);o.connect(g).connect(A.destination);o.start(z);o.stop(z+.25)}}catch(e){}if(k>1&&self.mini)mini('buzz','success').catch(()=>{})}
+let dr=()=>{let e=iv?(Date.now()-T0)/1e3:0,r=L-e;if(!iv)L=CALC(S)
+t.textContent=f(Math.ceil(iv?r:L));br.style.width=(iv?Math.min(1,e/L)*100:0)+'%'
+if(iv&&r<=0&&!K){K=1;snd(4);b.textContent='Done – reset';n.textContent=DONE}else if(!K)n.textContent=NOTE(S)
+O.innerHTML=G.map((g,i)=>'<h3>'+g[0]+'</h3><div class=g>'+g.slice(1).map((x,j)=>`<button class="${S[i]==j?'on':''}" onclick=p(${i},${j})>${x.split('|')[0]}</button>`).join('')+'</div>').join('')}
+p=(i,j)=>{if(iv)return;S[i]=j;try{localStorage[ID]=JSON.stringify(S)}catch(e){}dr()}
+b.onclick=()=>{K=0;if(iv){clearInterval(iv);iv=0;b.textContent='Start'}else{snd(1);T0=Date.now();iv=setInterval(dr,250);b.textContent='Stop'}dr()}
+dr()</script>

@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dim Clock</title><meta name=icon content=🌘><meta name=theme-color content=#000><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:#000;font:200 20px system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:none}#t{position:fixed;font-size:min(24vw,120px);font-variant-numeric:tabular-nums;letter-spacing:-.03em;transition:top 2s,left 2s,opacity 1s;white-space:nowrap}#t small{font-size:.25em;margin-left:.2em}#d{display:block;font-size:.16em;letter-spacing:.05em;text-align:center}#u{position:fixed;left:16px;right:16px;bottom:0;padding:0 0 max(20px,env(safe-area-inset-bottom));display:flex;gap:8px;transition:opacity .4s}#u button{flex:1;height:52px;font:500 16px system-ui;color:#999;background:#161616;border:0;border-radius:14px}#h{position:fixed;top:50%;width:100%;text-align:center;color:#444;font-size:15px;transition:opacity .4s}.o{opacity:0;pointer-events:none}</style><div id=t></div><p id=h>Tap to change brightness or color</p><div id=u class=o><button id=a>Dimmer</button><button id=b>Brighter</button><button id=c>Color</button><button id=f>12/24</button></div><script>
+let C=['#f22','#f90','#ccc','#3c6'],s={l:2,c:0,h:0},tm,X=0,Y=0
+try{Object.assign(s,JSON.parse(localStorage.dc))}catch(e){}
+let sv=()=>{try{localStorage.dc=JSON.stringify(s)}catch(e){}}
+let L=[.08,.15,.28,.5,1]
+let draw=mv=>{let d=new Date,H=d.getHours(),M=(''+d.getMinutes()).padStart(2,0),p='';if(s.h){p=H<12?'am':'pm';H=H%12||12}
+t.innerHTML=H+':'+M+(p?'<small>'+p+'</small>':'')+'<span id=d>'+d.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'})+'</span>';t.style.color=C[s.c];t.style.opacity=L[s.l]
+if(mv){let w=innerWidth-t.offsetWidth,h=innerHeight-t.offsetHeight-260;X=Math.random()*Math.max(0,w);Y=130+Math.random()*Math.max(0,h)}t.style.left=X+'px';t.style.top=Y+'px'}
+let show=()=>{u.className='';h.className='o';clearTimeout(tm);tm=setTimeout(()=>u.className='o',4e3)}
+onclick=e=>{if(e.target.tagName!='BUTTON')show()}
+a.onclick=()=>{s.l=Math.max(0,s.l-1);go()};b.onclick=()=>{s.l=Math.min(4,s.l+1);go()};c.onclick=()=>{s.c=(s.c+1)%4;go()};f.onclick=()=>{s.h^=1;go()}
+let go=()=>{sv();draw();show()},m=-1
+setInterval(()=>{let n=new Date().getMinutes();draw(n!=m);m=n},1e3);draw(1);setTimeout(()=>h.className='o',5e3)</script>

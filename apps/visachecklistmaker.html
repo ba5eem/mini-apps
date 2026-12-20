@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Visa Checklist</title><meta name=icon content=🛂><meta name=theme-color content=#3c2f6b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box;font:inherit;color:inherit}body{margin:0;padding:64px 16px calc(24px + env(safe-area-inset-bottom));background:#3c2f6b;color:#fff;font:600 17px system-ui}h1{margin:0 0 4px;font-size:28px}p{margin:0 0 12px;opacity:.8;font-weight:400;font-size:15px}input{height:50px;border:0;border-radius:12px;background:#fff;color:#213;padding:0 10px;min-width:0}.r{display:flex;gap:8px;margin-bottom:10px;align-items:center}#nw{flex:1}button{height:50px;min-width:50px;border:0;border-radius:12px;background:#271d4d;padding:0 12px}#ch button{height:44px;margin:0 6px 6px 0;font-size:14px;background:#5a4b8e}#L div{display:flex;align-items:center;gap:8px;min-height:56px;border-top:1px solid #fff2}#L span{flex:1}#L .d span{text-decoration:line-through;opacity:.55}#L button{background:0;font-size:20px}.k{width:44px;font-size:24px!important}#pg{font-size:20px;margin:12px 0 4px}</style><h1>Visa Checklist</h1><p>Your own list of papers to gather. Check the official requirements for your trip.</p><div class=r>Appointment <input id=dt type=date style="flex:1"></div><div id=dl></div><div id=pg></div><div id=L></div><div class=r style="margin-top:10px"><input id=nw placeholder="Add an item"><button id=ad>Add</button></div><p>Quick add:</p><div id=ch></div><script>
+let Q=['Passport','Passport copy','Photos','Application form','Fee receipt','Bank statements','Travel insurance','Flight booking','Hotel booking','Invitation letter','Employer letter','ID card copy'],K='visalist',L0=[],D=''
+try{let s=JSON.parse(localStorage[K]);L0=s.L||[];D=s.D||''}catch(e){}
+dt.value=D
+let e=t=>t.replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;'),sv=()=>{try{localStorage[K]=JSON.stringify({L:L0,D:dt.value})}catch(x){}},
+ad1=t=>{t=t.trim();if(t&&!L0.some(i=>i.t==t))L0.push({t,d:0});dr()},
+dr=()=>{sv();let k=L0.filter(i=>i.d).length;pg.textContent=L0.length?k+' of '+L0.length+' ready':'Add the items you need below.'
+L.innerHTML=L0.map((i,j)=>`<div class=${i.d?'d':''}><button class=k onclick=tg(${j})>${i.d?'☑':'☐'}</button><span>${e(i.t)}</span><button onclick=rm(${j}) aria-label=Remove>✕</button></div>`).join('')
+ch.innerHTML=Q.filter(q=>!L0.some(i=>i.t==q)).map(q=>`<button onclick="ad1('${q}')">+ ${q}</button>`).join('')
+let n=dt.value&&Math.ceil((new Date(dt.value+'T00:00')-new Date().setHours(0,0,0,0))/864e5);dl.textContent=dt.value?(n>0?n+' days to go':n==0?'Today':'Date has passed'):''}
+tg=j=>{L0[j].d^=1;dr()};rm=j=>{L0.splice(j,1);dr()}
+ad.onclick=()=>{ad1(nw.value);nw.value=''};nw.onkeydown=x=>x.key=='Enter'&&ad.onclick();dt.onchange=dr
+dr()</script>

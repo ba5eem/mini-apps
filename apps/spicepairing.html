@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Spice Pairing</title><meta name=icon content=🌶️><meta name=theme-color content=#8c3b1a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#8c3b1a;color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0 0 70px;font-size:22px;text-align:center}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:8px 4px;min-width:0}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.on{background:#fff;color:#8c3b1a}h3{margin:12px 0 0;font-size:13px;opacity:.75;text-transform:uppercase}.r{display:flex;gap:8px;align-items:center;text-align:center}.r b{flex:1;font-size:22px}.r button{width:64px;font-size:26px}#o{background:#0003;border-radius:16px;padding:14px;margin-top:12px}#o big{display:block;font-size:30px}#o p{margin:6px 0 0;font-weight:400}</style>
+<h1>Spice Pairing</h1><div id=o></div><h3>Pick an ingredient</h3><div class=g id=K></div><script>
+// ===== CONTENT =====
+let D=`Chicken|paprika, cumin, garlic, thyme, smoked paprika, turmeric|Try: paprika + garlic + a pinch of cayenne as a rub.
+Beef|black pepper, cumin, chili, coriander, allspice, clove|Try: cumin + coriander + chili for tacos.
+Pork|fennel seed, sage, paprika, mustard seed, five-spice, clove|Try: fennel seed + garlic for sausage-style flavor.
+Lamb|cumin, coriander, cinnamon, rosemary, mint, sumac|Try: cumin + cinnamon + coriander for kebabs.
+Fish|dill, fennel seed, coriander, lemon pepper, paprika, ginger|Try: coriander + lemon zest on white fish.
+Shrimp|garlic, chili flakes, smoked paprika, celery salt, cumin|Try: chili flakes + garlic, then lime.
+Tofu|ginger, five-spice, chili, turmeric, garlic, white pepper|Try: five-spice + a little sugar, then pan-fry.
+Eggs|paprika, black pepper, turmeric, chives, cumin, za'atar|Try: za'atar on fried eggs.
+Lentils|cumin, turmeric, coriander, garam masala, mustard seed, bay|Try: cumin + mustard seed fried in oil, poured on top.
+Beans|cumin, oregano, chipotle, smoked paprika, bay, epazote|Try: cumin + chipotle in black beans.
+Potato|rosemary, paprika, garlic, black pepper, cumin, dill|Try: smoked paprika + garlic on roast potatoes.
+Squash|cinnamon, nutmeg, sage, cumin, chili, ginger|Try: cumin + chili on roast squash.
+Carrot|cumin, coriander, ginger, cinnamon, caraway, dill|Try: cumin + honey on roast carrots.
+Cauliflower|turmeric, cumin, curry powder, sumac, chili, coriander|Try: turmeric + cumin, roast until golden.
+Tomato|basil, oregano, chili flakes, fennel seed, smoked paprika, cumin|Try: oregano + chili flakes in sauce.
+Mushroom|thyme, garlic, black pepper, smoked paprika, nutmeg, five-spice|Try: thyme + garlic + black pepper.
+Rice|turmeric, cumin, cardamom, saffron, bay, cinnamon|Try: a bay leaf + 2 cardamom pods in the pot.
+Apple|cinnamon, nutmeg, ginger, cardamom, clove, allspice|Try: cinnamon + a pinch of cardamom.
+Chocolate|cinnamon, chili, cardamom, sea salt, ginger, orange zest|Try: cinnamon + a pinch of chili.
+Banana|cinnamon, nutmeg, cardamom, ginger, allspice, vanilla|Try: cardamom in banana bread.`
+// ===== ENGINE =====
+let L=D.split('\n').map(l=>l.split('|')),s=0;try{s=+localStorage.sp||0}catch(e){}
+p=i=>{s=i;try{localStorage.sp=i}catch(e){}d()}
+let d=()=>{let[n,x,t]=L[s];o.innerHTML=`<big>${n}</big><p>${x.split(', ').map(y=>'• '+y).join('<br>')}</p><p><i>${t}</i></p>`
+K.innerHTML=L.map((x,i)=>`<button class="${i==s?'on':''}" onclick=p(${i})>${x[0]}</button>`).join('')}
+d()</script>

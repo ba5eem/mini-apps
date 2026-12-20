@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Herb Swap</title><meta name=icon content=🌱><meta name=theme-color content=#2f6b4a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#2f6b4a;color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0 0 70px;font-size:22px;text-align:center}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:8px 4px;min-width:0}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.on{background:#fff;color:#2f6b4a}h3{margin:12px 0 0;font-size:13px;opacity:.75;text-transform:uppercase}.r{display:flex;gap:8px;align-items:center;text-align:center}.r b{flex:1;font-size:22px}.r button{width:64px;font-size:26px}#o{background:#0003;border-radius:16px;padding:14px;margin-top:12px}#o big{display:block;font-size:30px}#o p{margin:6px 0 0;font-weight:400}</style>
+<h1>Herb Swap</h1><div class=g style=grid-template-columns:1fr\ 1fr id=W></div><h3>Amount</h3><div class=r><button onclick=a(-1) aria-label=Less>−</button><b id=m></b><button onclick=a(1) aria-label=More>+</button></div><div id=o></div><h3>Herb</h3><div class=g id=K></div><script>
+// name|fresh per dried|stand-in|note
+let H=[['Basil',3,'oregano or thyme','Dried basil is milder; add it early.'],['Oregano',3,'marjoram or basil','Dried oregano is strong and keeps well.'],['Thyme',3,'oregano or savory','Holds up to long cooking.'],['Rosemary',3,'thyme or sage','Crumble dried needles finely.'],['Sage',3,'rosemary or thyme','For rubbed sage, use a little less.'],['Parsley',3,'chervil or celery leaf','Dried parsley is faint; fresh is best.'],['Cilantro',3,'parsley plus lime','Dried cilantro is weak; add more to taste.'],['Dill',3,'fennel fronds or tarragon','Add dill at the end.'],['Mint',3,'basil','Dried mint suits sauces and teas.'],['Tarragon',3,'chervil or a pinch of fennel seed','Tastes of anise; go slowly.'],['Chives',3,'green onion tops','Dried chives lose most flavor.'],['Marjoram',3,'oregano (use less)','Sweeter and softer than oregano.'],['Bay leaf',2,'a pinch of thyme','By count: 2 fresh leaves = 1 dried. Remove before serving.']],h=0,u=0,c=4
+try{[h,u,c]=JSON.parse(localStorage.hs)}catch(e){}
+// amount c in quarter teaspoons
+let f=t=>{if(t>=3&&t%3==0)return t/3+' Tbsp';let w=t|0,k=Math.round((t-w)*12);if(k==12)w++,k=0;let F={3:'¼',4:'⅓',6:'½',8:'⅔',9:'¾'}[k]||(k?'½':'');return(w||!F?w:'')+F+' tsp'}
+let fx=t=>t<.2?'a pinch':f(t)
+a=k=>{c=Math.max(1,Math.min(48,c+(H[h][0][0]=='B'&&h>11?k:c>=12?k*4:c>=4?k*2:k)));d()}
+p=i=>{h=i;d()};v=i=>{u=i;d()}
+let d=()=>{try{localStorage.hs=JSON.stringify([h,u,c])}catch(e){}let[n,r,s,t]=H[h],b=n=='Bay leaf',from=u?'dried':'fresh',to=u?'fresh':'dried',y=u?c*r:c/r
+W.innerHTML=['Fresh → dried','Dried → fresh'].map((x,i)=>`<button class="${i==u?'on':''}" onclick=v(${i})>${x}</button>`).join('')
+m.textContent=b?c+' '+from+(c>1?' leaves':' leaf'):f(c/4)+' '+from
+o.innerHTML=`<big>${b?(Math.round(y*2)/2)+' '+to+' leaves':fx(y/4)+' '+to}</big>${n}, ratio ${r} fresh : 1 dried<p>${t}</p><p>None at all? Try ${s}.</p>`
+K.innerHTML=H.map((x,i)=>`<button class="${i==h?'on':''}" onclick=p(${i})>${x[0]}</button>`).join('')}
+d()</script>

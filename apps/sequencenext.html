@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sequence Next</title><meta name=icon content=🔜><meta name=theme-color content=#0d6e6e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#0d6e6e;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:64px;font-size:26px}h1{margin:0 0 8px;font-size:30px;min-height:2.6em;display:grid;place-content:center;font-variant-numeric:tabular-nums;word-spacing:6px}p{margin:0 0 12px;opacity:.85}#w{min-height:2.8em}.m{background:#fff;color:#0d6e6e;font-size:20px}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><p id=w></p><div id=g></div><script>
+let N=10,rnd=n=>Math.random()*n|0,R=(a,b)=>a+rnd(b-a+1)
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+// each maker returns [terms (5 = 4 shown + answer), rule]
+let K=[
+()=>{let a=R(1,30),d=R(2,12);return[[0,1,2,3,4].map(i=>a+i*d),'Add '+d+' each time']},
+()=>{let a=R(60,120),d=R(3,11);return[[0,1,2,3,4].map(i=>a-i*d),'Subtract '+d+' each time']},
+()=>{let a=R(1,5),r=R(2,3);return[[0,1,2,3,4].map(i=>a*r**i),'Multiply by '+r]},
+()=>{let o=R(1,6);return[[0,1,2,3,4].map(i=>(i+o)**2),'Square numbers: '+o+'², '+(o+1)+'², …']},
+()=>{let a=R(1,6),b=R(1,6),x=[a,b];while(x.length<6)x.push(x.at(-1)+x.at(-2));return[x.slice(1),'Add the two before']},
+()=>{let a=R(1,20),d=R(1,4),x=[a];for(let i=1;i<5;i++)x.push(x[i-1]+d*i);return[x,'Gaps grow by '+d+': +'+d+', +'+2*d+', +'+3*d+'…']},
+()=>{let a=R(2,20),p=R(3,9),q=R(1,5),x=[a];for(let i=1;i<5;i++)x.push(x[i-1]+(i%2?p:-q));return[x,'Alternate +'+p+' and −'+q]},
+()=>{let a=R(1,4),x=[a];for(let i=1;i<5;i++)x.push(x[i-1]*2+1);return[x,'Double, then add 1']},
+()=>{let a=R(400,960)*8;return[[0,1,2,3,4].map(i=>a/2**i),'Halve each time']},
+()=>{let o=R(1,4);return[[0,1,2,3,4].map(i=>(i+o)**3),'Cube numbers']},
+()=>{let a=R(2,9),x=[a];for(let i=1;i<5;i++)x.push(x[i-1]*(i+1));return[x,'Multiply by 2, then 3, then 4…']}]
+let b=+save('b')||0,i,s,lv
+let next=()=>{w.textContent='';if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+i++;let [x,rule]=K[rnd(Math.min(K.length,4+i))](),r=x[4],d=Math.abs(x[4]-x[3])||1,o=new Set([r]),done
+for(let k of mix([1,-1,2,-2,d,-d,3,x[3]-r+r%10||5]))if(o.size<4&&r+k>0)o.add(r+k)
+while(o.size<4)o.add(r+R(4,20))
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=x.slice(0,4).join(', ')+', ?'
+g.replaceChildren(...mix([...o]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+m.textContent=x.join(', ');w.textContent=rule;setTimeout(next,v==r?1400:2600)})))}
+let start=()=>{i=s=0;next()}
+start()</script>

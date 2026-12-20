@@ -31,3 +31,15 @@ W4a2: avatarmaker/flagdesigner press-and-hold save
 - Dinner Roulette/Bucket List buzzes; French voice; confirm() in Tasting Notes & Bucket List.
 - Pinball 120Hz physics & flipper release; Sumo Push multi-touch; Catapult aim; date picker.
 - Animal Sounds realism; Bedtime Story speech; Writing Sprint keyboard/copy; Raffle volume; buzzes in Score Keeper etc.
+W6: Hotel Room Card copy Wi-Fi; date/time pickers in Train Memo, Hotel Room Card, Visa Checklist
+W6: Open/Closed Sign time rows at 390px; Price Tag Maker print
+W6: buzz without tap (Cold Shower, Stretch Routine, Posture Check idle); confirm() in Book Wish List
+W6: Mafia Narrator speech; Hot Seat buzz; Telephone Drawing finger tracking
+W6: Water Cycle animation smoothness; tide app time inputs
+W6: Pirate Name dropdowns and 🏴‍☠️ icon
+W6: Pitch Match mic; Rhythm Tap timing fairness
+W6: Unit Ruler calibration; Plumb Line & Protractor tilt directions; Sound Level Log screen-on; Dim Clock faintness
+W6: Egg/Tea timers end beep+buzz (screen on only)
+W6: Reaction Choice tap feel; Speed Count flash length
+W6: Number Snake drag vs scroll; Skyscrapers new-puzzle delay
+W6: Dot-to-Dot & Stamp Pad buzz/pop; Tangram drag feel

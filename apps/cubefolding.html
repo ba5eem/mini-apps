@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cube Folding</title><meta name=icon content=🟫><meta name=theme-color content=#3a2a1e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#3a2a1e;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:64px;flex:1;font-size:20px}p{margin:0 0 6px;opacity:.85}canvas{width:100%;max-width:400px;margin:0 auto;aspect-ratio:400/430;flex:none}#h{min-height:2.7em}#g{display:flex;gap:10px;margin-top:auto}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><canvas id=c width=800 height=860></canvas><p id=h></p><div id=g><button onclick=go(1)>Yes, it folds</button><button onclick=go(0)>No</button></div><script>
+let x=c.getContext('2d'),N=12,rnd=n=>Math.random()*n|0,save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+x.scale(2,2)
+let CO=['#e44','#fc2','#3b6','#39f','#c5e','#f82'],SY='●■◆✚★▲',OP=[2,5,0,4,3,1]
+let NM=[[0,1,0],[0,0,1],[0,-1,0],[-1,0,0],[1,0,0],[0,0,-1]],NP=[[1,0],[1,1],[1,2],[0,1],[2,1],[3,1]]
+let b=+save('b')||0,i,s,col,ans,busy,Q='Can this net fold into this cube?'
+let poly=(p,f,k)=>{x.beginPath();p.forEach(([a,b])=>x.lineTo(a,b));x.closePath();x.fillStyle=f;x.fill();x.strokeStyle='#3a2a1e';x.lineWidth=3;x.stroke();if(k>=0){let mx=p.reduce((a,q)=>a+q[0],0)/4,my=p.reduce((a,q)=>a+q[1],0)/4;x.fillStyle='#0009';x.fillText(SY[k],mx,my+2)}}
+let round=()=>{busy=0;for(let e of g.children)e.className='';if(i==N){b=s>b?s:b;save('b',b);t.textContent='Best '+b+' of '+N;h.textContent='You got '+s+' of '+N;busy=1;g.children[0].textContent='Play again';g.children[1].style.display='none';return}
+g.children[0].textContent='Yes, it folds';g.children[1].style.display='';i++
+col=[0,1,2,3,4,5].sort(()=>Math.random()-.5)
+let n=NM.map(v=>[...v]);for(let k=0;k<9;k++){let r=rnd(2);n=n.map(([a,b,c])=>r?[a,-c,b]:[c,b,-a])}
+let f=T=>n.findIndex(v=>v+''==T+''),v=[f([0,1,0]),f([0,0,1]),f([1,0,0])]
+ans=rnd(2);if(!ans){if(rnd(2))v=[v[0],v[2],v[1]];else{let k=rnd(3);v[k]=OP[v[(k+1+rnd(2))%3]]}}
+x.clearRect(0,0,400,430);x.font='bold 30px system-ui';x.textAlign='center';x.textBaseline='middle'
+NP.forEach(([a,b],k)=>{let X=30+a*85,Y=8+b*85;poly([[X,Y],[X+85,Y],[X+85,Y+85],[X,Y+85]],CO[col[k]],col[k])})
+let C=200,Y=345,S=75,e=S*.87;x.font='bold 24px system-ui'
+poly([[C,Y-S],[C+e,Y-S/2],[C,Y],[C-e,Y-S/2]],CO[col[v[0]]],col[v[0]])
+poly([[C-e,Y-S/2],[C,Y],[C,Y+S],[C-e,Y+S/2]],CO[col[v[1]]],col[v[1]])
+poly([[C,Y],[C+e,Y-S/2],[C+e,Y+S/2],[C,Y+S]],CO[col[v[2]]],col[v[2]])
+poly([[C-e,Y-S/2],[C,Y],[C,Y+S],[C-e,Y+S/2]],'#0002',-1)
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;h.textContent=Q}
+let go=k=>{if(busy){if(i==N)start();return}busy=1;let ok=k==ans;if(ok)s++;g.children[1-k].className=ok?'y':'z';if(!ok)g.children[1-ans].className='y'
+h.textContent=(ok?'Right! ':'')+(ans?'It folds that way.':'That cube can’t come from this net.');setTimeout(round,ok?1000:2200)}
+let start=()=>{i=s=0;round()}
+start()</script>

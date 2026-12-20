@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Futoshiki</title><meta name=icon content=🔼><meta name=theme-color content=#2b2d5c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;background:#2b2d5c;color:#fff;font:16px system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:44px 0 6px;font-size:24px}#m{height:64px;font-size:15px;opacity:.85;text-align:center;padding:0 16px}.b{display:flex;gap:8px;padding:10px 12px;width:100%;max-width:440px}.b:last-child{padding-bottom:calc(16px + env(safe-area-inset-bottom));margin-top:auto}button{flex:1;height:54px;border:0;border-radius:14px;font:600 20px system-ui;background:#454a8c;color:#fff}</style><h1>Futoshiki</h1><div id=m></div><canvas id=c></canvas><div class=b id=p></div><div class=b><button id=n>New puzzle</button></div><script>
+let N=5,S,G,F,I,sel=-1,t0,done,X=c.getContext('2d'),best=0,wins=0,W=Math.min(innerWidth-24,420),d=devicePixelRatio||1,s=W/6.8,g=s*.45,u=s+g;
+c.width=c.height=W*d;c.style.width=c.style.height=W+'px';X.scale(d,d);
+const sh=a=>{for(let i=a.length;i>1;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},R=n=>[...Array(n).keys()],
+ok=(f,i,v)=>{for(let k=0;k<N;k++)if(f[(i/N|0)*N+k]==v||f[k*N+i%N]==v)return 0;for(let[a,b]of I)if(a==i&&f[b]&&v>f[b]||b==i&&f[a]&&f[a]>v)return 0;return 1},
+cnt=f=>{let i=f.indexOf(0),n=0;if(i<0)return 1;for(let v=1;v<=N&&n<2;v++)if(ok(f,i,v)){f[i]=v;n+=cnt(f);f[i]=0}return n},
+fm=t=>(t/60|0)+':'+(''+t%60).padStart(2,0),
+bad=i=>{let v=F[i];if(!v)return 0;for(let k=0;k<N;k++){let a=(i/N|0)*N+k,b=k*N+i%N;if(a!=i&&F[a]==v||b!=i&&F[b]==v)return 1}for(let[a,b]of I)if((a==i||b==i)&&F[a]&&F[b]&&F[a]>F[b])return 1;return 0};
+try{[best,wins]=JSON.parse(localStorage.fut)}catch(e){}
+function gen(){let p=sh(R(N)),a=sh(R(N)),b=sh(R(N)),P=[];S=R(N*N).map(i=>p[(a[i/N|0]+b[i%N])%N]+1);
+for(let i=0;i<N*N;i++){i%N<N-1&&P.push([i,i+1]);i<N*N-N&&P.push([i,i+N])}
+I=[];F=S.map(_=>0);G=[];
+for(let q of sh(P)){if(I.length>17||cnt(F.slice())<2)break;I.push(S[q[0]]<S[q[1]]?q:[q[1],q[0]])}
+for(let i of sh(R(N*N))){if(cnt(F.slice())<2)break;G.push(i);F[i]=S[i]}
+sel=-1;done=0;t0=Date.now();draw()}
+function draw(){X.clearRect(0,0,W,W);X.textAlign='center';X.textBaseline='middle';
+for(let i=0;i<N*N;i++){let x=i%N*u,y=(i/N|0)*u,q=G.includes(i);X.fillStyle=i==sel?'#ffd166':q?'#3a3f7a':'#5b62b8';X.beginPath();X.roundRect(x,y,s,s,9);X.fill();X.font='700 '+s*.55+'px system-ui';X.fillStyle=bad(i)?'#ff5a5f':i==sel?'#222':q?'#c9ceff':'#fff';F[i]&&X.fillText(F[i],x+s/2,y+s/2+2)}
+X.font='700 '+g*.95+'px system-ui';X.fillStyle='#ffd166';
+for(let[a,b]of I){let i=Math.min(a,b),h=Math.abs(a-b)==1,l=a==i,x=i%N*u,y=(i/N|0)*u;X.fillText(h?l?'<':'>':l?'∧':'∨',h?x+s+g/2:x+s/2,h?y+s/2:y+s+g/2)}
+m.textContent=done?'Solved in '+fm(done)+'! Best '+fm(best)+' · '+wins+' solved':'Use 1–5 once in every row and column. Obey every sign.'+(wins?' · '+wins+' solved':'')}
+function chk(){if(F.every((v,i)=>v&&!bad(i))){done=(Date.now()-t0)/1e3|0||1;wins++;if(!best||done<best)best=done;sel=-1;try{localStorage.fut=JSON.stringify([best,wins])}catch(e){}}draw()}
+for(let v=0;v<=N;v++){let b=document.createElement('button');b.textContent=v||'⌫';b.onclick=()=>{if(sel<0||done)return;F[sel]=v;chk()};p.append(b)}
+c.onpointerdown=e=>{let r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,i=(y/u|0)*N+(x/u|0);if(!done&&x%u<s&&y%u<s&&!G.includes(i)){sel=i;draw()}};
+n.onclick=gen;gen()</script>

@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Random Animal</title><meta name=icon content=🦦><meta name=theme-color content=#2a7d5f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#2a7d5f;color:#fff;font:18px system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;padding:52px 20px 0;height:120px;font-size:22px}#s{font:15px system-ui;opacity:.85;margin-top:4px}main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px}#e{font-size:96px;line-height:1.1}#t{font:700 26px/1.3 system-ui;margin:16px 0 10px}#u{opacity:.9;line-height:1.45}nav{padding:0 24px calc(24px + env(safe-area-inset-bottom));display:flex;gap:12px}button,select{flex:1;height:60px;border:0;border-radius:16px;font:700 20px system-ui;background:#fff;color:#2a7d5f}select{background:#fff3;color:#fff;text-align:center}option{color:#000}</style><h1>Random Animal<div id=s></div></h1><main><div id=e></div><div id=t></div><div id=u></div></main><nav><button id=b>Another animal</button></nav><script>
+const r=a=>a[Math.random()*a.length|0],K='ra';let n=0,L;try{n=+localStorage[K]||0}catch(x){}
+const sh=(a,b,c)=>{e.textContent=a;t.textContent=b;u.textContent=c;document.querySelector('main').animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],250)},
+cnt=()=>s.textContent=n?'Animals met: '+n+(n>1?' times':' time'):'Tap below to meet an animal',
+go=()=>{let v;do v=g();while(v[1]==L&&v[1]);L=v[1];sh(...v);n++;try{localStorage[K]=n}catch(x){}cnt()}
+b.onclick=go
+// ===== CONTENT =====
+const D=`🦦|Sea otter|Sea otters hold hands while they sleep so they don't drift apart.
+🐙|Octopus|An octopus has three hearts and blue blood.
+🦒|Giraffe|A giraffe's tongue can be about 50 cm long and is dark to resist sunburn.
+🐨|Koala|Koalas sleep up to 20 hours a day, because eucalyptus gives little energy.
+🦩|Flamingo|Flamingos are pink because of pigments in the shrimp and algae they eat.
+🐘|Elephant|Elephants can recognise themselves in a mirror.
+🦉|Owl|Owls can't move their eyes, so they turn their heads up to 270 degrees.
+🐧|Emperor penguin|Emperor penguin dads keep the egg warm on their feet for about two months.
+🦈|Shark|Sharks have existed for over 400 million years, longer than trees.
+🐝|Honeybee|Honeybees tell each other where flowers are with a waggle dance.
+🦥|Sloth|Sloths are so slow that algae grows in their fur.
+🐬|Dolphin|Bottlenose dolphins give each other signature whistles, like names.
+🦘|Kangaroo|A newborn kangaroo is about the size of a jelly bean.
+🐢|Tortoise|Some giant tortoises live for more than 150 years.
+🦔|Hedgehog|A hedgehog has around 5,000 to 7,000 spines.
+🐆|Cheetah|Cheetahs can reach about 100 km/h in just a few seconds.
+🦇|Bat|Bats are the only mammals that can truly fly.
+🐫|Camel|A camel's hump stores fat, not water.
+🐋|Blue whale|The blue whale is the largest animal ever known, bigger than any dinosaur.
+🐄|Cow|Cows have best friends and get stressed when they are separated.
+🐸|Wood frog|The wood frog can freeze solid in winter and thaw out alive in spring.
+🐼|Giant panda|Pandas spend 10 to 16 hours a day eating bamboo.`.split('\n'),g=()=>{let[a,b,c]=r(D).split('|');return[a,b,c]}
+go();n--;try{localStorage[K]=n}catch(x){}
+cnt()</script>

@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sound Level Log</title><meta name=icon content=📉><meta name=theme-color content=#3a1f2b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#3a1f2b;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{position:absolute;top:56px;left:0;right:0;margin:0;font-size:24px}#m{font-size:72px;font-variant-numeric:tabular-nums;line-height:1}canvas{width:100%;height:200px;margin:14px 0;background:#0003;border-radius:14px}dl{display:grid;grid-template-columns:1fr auto;text-align:left;margin:0 0 16px}dt,dd{margin:0;padding:9px 4px;border-top:1px solid #fff2}button{width:100%;height:56px;font:inherit;border:0;border-radius:14px;background:#ff8fab;color:#3a1f2b;margin-top:8px}.s{background:#fff2;color:#fff}p{margin:4px 0;opacity:.8;font-size:15px}</style><h1>Sound Level Log</h1><div id=m>–</div><p id=t>Peak loudness each minute, for an hour. Keep the screen on.</p><canvas id=c></canvas><dl id=l></dl><button id=n>Start the hour</button><button id=z class=s>Clear log</button><script>
+let L=[],T0=0,N,B=new Float32Array(2048),pk=0,cur=0,iv
+try{let o=JSON.parse(localStorage.sll);L=o.L;T0=o.T}catch(e){}
+let sv=()=>{try{localStorage.sll=JSON.stringify({L,T:T0})}catch(e){}}
+let col=v=>v<55?'#7ee0b5':v<70?'#ffd166':v<85?'#ff9f43':'#ff5a5f'
+let draw=()=>{let x=c.getContext('2d'),P=devicePixelRatio,W=c.clientWidth,H=200;c.width=W*P;c.height=H*P;x.scale(P,P);let w=(W-20)/60
+x.fillStyle='#fff3';x.font='11px system-ui';x.textAlign='left';for(let d of[40,60,80,100]){let y=H-10-(d-30)/80*(H-30);x.fillRect(10,y,W-20,1);x.fillText(d,12,y-3)}
+L.concat(N&&L.length<60?[pk]:[]).forEach((v,i)=>{let h=Math.max(2,(v-30)/80*(H-30));x.fillStyle=col(v);x.fillRect(10+i*w+1,H-10-h,Math.max(1,w-2),h)})
+let k=L.length;if(!k){l.innerHTML='';return}let mx=Math.max(...L),at=L.indexOf(mx),av=L.reduce((a,b)=>a+b,0)/k,q=L.filter(v=>v>=70).length
+l.innerHTML=[['Minutes logged',k+' / 60'],['Loudest peak',Math.round(mx)+' dB, minute '+(at+1)],['Average peak',Math.round(av)+' dB'],['Minutes over 70 dB',q]].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')}
+let stop=()=>{clearInterval(iv);N=0;n.textContent=L.length<60?'Continue':'Start a new hour';m.style.color=''}
+let tick=()=>{N.getFloatTimeDomainData(B);let s=0;for(let v of B)s+=v*v;cur=Math.max(20,Math.min(120,20*Math.log10(Math.sqrt(s/2048)+1e-9)+100));pk=Math.max(pk,cur);m.textContent=Math.round(cur)+' dB';m.style.color=col(cur)
+let i=Math.floor((Date.now()-T0)/6e4);if(i>L.length){while(L.length<Math.min(i,60))L.push(pk);pk=cur;sv();if(L.length>=60){stop();t.textContent='The hour is done.'}}
+if(N)t.textContent='Minute '+(L.length+1)+' of 60 · this minute’s peak '+Math.round(pk)+' dB';draw()}
+n.onclick=async()=>{if(N){stop();t.textContent='Paused.';return}
+try{let A=new AudioContext,s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});N=A.createAnalyser();N.fftSize=2048;A.createMediaStreamSource(s).connect(N);await A.resume()}catch(e){N=0;t.textContent='No microphone. Close this, open it again and tap Allow.';return}
+if(!T0||L.length>=60){L=[];T0=Date.now()}else T0=Date.now()-L.length*6e4;pk=0;n.textContent='Pause';iv=setInterval(tick,150)}
+z.onclick=()=>{if(N)stop();L=[];T0=0;sv();m.textContent='–';t.textContent='Log cleared.';draw()}
+draw()</script>

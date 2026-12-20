@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Paper Snowflake</title><meta name=icon content=❄️><meta name=theme-color content=#1d3c6e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;background:#1d3c6e;color:#fff;font:600 16px system-ui;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}p{position:fixed;top:70px;left:0;right:0;text-align:center;margin:0;font-size:15px;opacity:.8;pointer-events:none}#b{position:fixed;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px}button{flex:1;font:inherit;color:#fff;border:0;border-radius:14px;background:#ffffff26;height:52px}#f{background:#fff;color:#1d3c6e}</style><canvas id=c></canvas><p id=t></p><div id=b><button id=f></button><button id=u>Undo</button><button id=z>New</button></div><script>
+let x=c.getContext('2d'),W,H,D,K=[],md=1,q=0,cur,S=600,O=document.createElement('canvas'),o=O.getContext('2d'),Q=document.createElement('canvas'),y=Q.getContext('2d'),P=Math.PI,
+G=[[[-.05,-.15],[.05,-.15],[0,-.28]],[[-.2,-.38],[-.06,-.45],[-.2,-.52]],[[.25,-.56],[.08,-.65],[.25,-.74]],[[0,-.52],[.04,-.6],[0,-.68],[-.04,-.6]],[[-.3,-.76],[-.1,-.86],[-.3,-.96]],[[-.06,-1.1],[.06,-1.1],[0,-.9]],[[.35,-1.1],[.16,-1],[.35,-.85]]]
+O.width=O.height=S
+try{K=JSON.parse(localStorage.snf)}catch(e){}if(!K||!K.length)K=G
+let sv=()=>{try{localStorage.snf=JSON.stringify(K)}catch(e){}},
+mk=()=>{o.clearRect(0,0,S,S);o.globalCompositeOperation='source-over';o.fillStyle='#fff';o.beginPath();o.moveTo(S/2,S);o.arc(S/2,S,S*.995,-P*.5-P/12-.01,-P*.5+P/12+.01);o.fill();
+o.globalCompositeOperation='destination-out';K.forEach(k=>{o.beginPath();k.forEach(p=>o.lineTo(S/2+p[0]*S,S+p[1]*S));o.fill()})},
+F=()=>Math.min((H-270*D)/S,(W-40*D)/(.6*S)),oy=()=>H-110*D,
+dr=()=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#1d3c6e';x.fillRect(0,0,W,H);
+if(md){let R=Math.min(W,H)/2-24*D;Q.width=Q.height=R*2;y.translate(R,R);for(let k=0;k<12;k++){y.save();y.rotate(k*P/6);if(k%2)y.scale(-1,1);y.drawImage(O,-R/2,-R,R,R);y.restore()}x.shadowColor='#0007';x.shadowBlur=24*D;x.drawImage(Q,W/2-R,H/2+10*D-R);x.shadowBlur=0}
+else{let f=F()*S;x.strokeStyle='#ffffff40';x.lineWidth=D;x.setLineDash([6*D,6*D]);x.beginPath();x.moveTo(W/2,oy());x.arc(W/2,oy(),f,-P*.5-P/12,-P*.5+P/12);x.closePath();x.stroke();x.setLineDash([]);x.drawImage(O,W/2-f/2,oy()-f,f,f);
+if(cur){x.strokeStyle='#e33';x.lineWidth=3*D;x.beginPath();cur.forEach(p=>x.lineTo(W/2+p[0]*f,oy()+p[1]*f));x.stroke()}}},
+ui=()=>{f.textContent=md?'Fold':'Unfold';z.textContent=q?'Sure?':'New';t.textContent=md?'Tap Fold to cut your own':'Draw loops to cut away paper · '+K.length+' cuts'},
+rs=()=>{D=devicePixelRatio;W=c.width=innerWidth*D;H=c.height=innerHeight*D;dr()},
+pt=e=>{let f=F()*S;return[(e.clientX*D-W/2)/f,(e.clientY*D-oy())/f]}
+c.onpointerdown=e=>{if(md||e.clientY<120)return;cur=[pt(e)];q=0;ui()}
+c.onpointermove=e=>{if(cur){cur.push(pt(e));dr()}}
+c.onpointerup=c.onpointercancel=()=>{if(cur){if(cur.length>3){K.push(cur.map(p=>[+p[0].toFixed(3),+p[1].toFixed(3)]));mk();sv()}cur=0;dr();ui()}}
+f.onclick=()=>{md^=1;q=0;dr();ui()}
+u.onclick=()=>{K.pop();mk();sv();dr();ui()}
+z.onclick=()=>{if(q){K=[];q=0;md=0;mk();sv();dr()}else q=1;ui()}
+mk();onresize=rs;rs();ui()</script>

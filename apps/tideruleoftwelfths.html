@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tide Rule of Twelfths</title><meta name=icon content=🌊><meta name=theme-color content=#0e4a6b><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));background:#0e4a6b;color:#fff;font:16px/1.4 system-ui}h1{margin:0 0 70px}.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:14px;opacity:.9}input{display:block;width:100%;box-sizing:border-box;font:inherit;min-height:48px;border:0;border-radius:12px;padding:8px;margin-top:4px;background:#fff;color:#123}#n{font:700 26px system-ui;margin:16px 0 4px}table{width:100%;border-collapse:collapse;margin-top:10px}td{padding:8px 4px;border-bottom:1px solid #fff3}td:last-child{text-align:right}.on{background:#fff3}canvas{width:100%;height:140px;margin-top:12px}small{opacity:.8}</style><h1>Tide Rule of Twelfths</h1><div class=f><label>First tide time<input id=a type=time value=06:00></label><label>Height (m)<input id=ah type=number step=.1 value=0.8></label><label>Next tide time<input id=b type=time value=12:15></label><label>Height (m)<input id=bh type=number step=.1 value=4.4></label></div><p id=n></p><small>Rule: in each sixth of the time between tides the water moves 1, 2, 3, 3, 2, 1 twelfths of the range. A rough guide only; real tides vary. Use official tide tables for safety.</small><canvas id=c width=700 height=280></canvas><table id=g></table><script>
+let F=[a,ah,b,bh],K='tt',m=s=>{let[h,i]=s.split(':');return h*60+ +i},T=x=>{x=(x%1440+1440)%1440;return String(x/60|0).padStart(2,'0')+':'+String(Math.round(x%60)).padStart(2,'0')},X=c.getContext('2d')
+try{let s=JSON.parse(localStorage[K]);F.map((e,i)=>e.value=s[i])}catch(e){}
+let C=[0,1,3,6,9,11,12]
+let H=(f,h0,h1)=>{let i=Math.min(5,f*6|0),r=f*6-i;return h0+(h1-h0)*(C[i]+(C[i+1]-C[i])*r)/12}
+let up=()=>{try{localStorage[K]=JSON.stringify(F.map(e=>e.value))}catch(e){}
+let t0=m(a.value),t1=m(b.value),h0=+ah.value,h1=+bh.value;if(t1<=t0)t1+=1440
+let d=t1-t0,now=new Date,tn=now.getHours()*60+now.getMinutes();if(tn<t0)tn+=1440
+g.innerHTML='';for(let k=0;k<7;k++){let r=g.insertRow(),f=k/6;r.insertCell().textContent=T(t0+d*f);r.insertCell().textContent=k?'+'+(C[k]-C[k-1])+'/12':'start';r.insertCell().textContent=H(f,h0,h1).toFixed(2)+' m';if(tn>=t0+d*(k-.5)/6&&tn<t0+d*(k+.5)/6)r.className='on'}
+let f=(tn-t0)/d;n.textContent=isNaN(d+h0+h1)?'Enter both tides':f>=0&&f<=1?'Now ≈ '+H(f,h0,h1).toFixed(2)+' m, '+(h1>h0?'rising':'falling'):'Now is outside this tide'
+let W=700,lo=Math.min(h0,h1),hi=Math.max(h0,h1)||1,Y=v=>250-(v-lo)/((hi-lo)||1)*220;X.clearRect(0,0,W,280);X.fillStyle='#4fb3e8';X.beginPath();X.moveTo(0,280)
+for(let x=0;x<=W;x+=5)X.lineTo(x,Y(H(x/W,h0,h1)));X.lineTo(W,280);X.fill()
+if(f>=0&&f<=1){X.fillStyle='#fff';X.fillRect(f*W-2,0,4,280)}}
+F.map(e=>e.oninput=up);up()</script>

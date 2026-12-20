@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Deep Sea Station</title><meta name=icon content=🐙><meta name=theme-color content=#0b2233><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='ds',TITLE="Deep Sea Station",ITEM='',BG='#0b2233'
+let DATA=`
+1|Alarm lights wash Lab Four red. Two hundred meters down, sea water sprays from a cracked seam in the hull. Doctor Ruiz is trapped behind the next hatch.|Seal the crack>2|Open the hatch for Ruiz>3
+2|You slap a patch kit on the seam. It holds, for now. The pressure gauge keeps creeping toward the red line.|Grab the spare air tank>4+tank|Go get Ruiz>3
+3|Ruiz squeezes through, soaked. "The main pump is dead. We can reach the escape pod, or try to restart the pump from the flooded room."|Head for the pod>5|Dive to the pump>6
+4|With the tank strapped on you feel braver. Water now covers the floor to your ankles, and the lights flicker.|Get Ruiz>3
+5|The pod hatch is jammed. Ruiz pulls; you push. Behind you, the patch groans.|Keep forcing it>E1|Go back for the pump>6
+6|The pump room is fully flooded. The restart lever is at the bottom of the dark water.|Dive with the tank>E2?tank|Hold your breath and dive>E3|Turn back to the pod>5
+E1|Ascent|The hatch gives way. You and Ruiz shoot toward the surface in the pod, watching the station's lights fade below. You are alive, and that is enough.
+E2|Station Saved|With air on your back you reach the lever easily. The pump roars and the water drains. Ruiz cheers over the intercom.
+E3|Close Call|You pull the lever just as your lungs give out. Ruiz drags you up. The station is saved, though you'll be coughing for a week.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

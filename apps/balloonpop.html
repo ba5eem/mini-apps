@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Balloon Pop</title><meta name=icon content=📌><meta name=theme-color content=#7ec8f0><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#7ec8f0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,M=Math,R=M.random,B=[],F=[],s=0,b=0,L=0,E=0,on=0,t=0,l=0,w=0,K=0,A,C=['#e33','#f90','#3b4','#36e','#c3c','#fd2']
+try{b=+localStorage.bp||0}catch(e){}
+let tone=(f,d,y='triangle')=>{if(!A)return;let o=A.createOscillator(),g=A.createGain();o.type=y;o.frequency.setValueAtTime(f,A.currentTime);o.frequency.exponentialRampToValueAtTime(f/3,A.currentTime+d);g.gain.setValueAtTime(.2,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}
+let bz=v=>{self.mini&&mini('buzz',v).catch(()=>{})}
+let N=()=>{B=[];F=[];s=0;L=5;K=0;on=1;t=0;E=1}
+let over=()=>{on=0;b=M.max(b,s);w=performance.now()+700;try{localStorage.bp=b}catch(e){}bz('error')}
+let sp=()=>{let r=R(),q=r<.12?1:r<.17?2:0;B.push({x:40+R()*(W-80),y:H+50,y0:R()*7,v:.8+R()*.5,c:q==1?'#222':q==2?'#fc0':C[R()*6|0],q})}
+onpointerdown=e=>{if(!A)try{A=new AudioContext}catch(e){}A&&A.resume();if(!on){performance.now()>w&&N();return}
+let o=B.find(o=>M.hypot(o.x-e.clientX,o.y-e.clientY)<42);if(!o){K=0;return}B=B.filter(z=>z!=o)
+for(let j=0;j<12;j++)F.push({x:o.x,y:o.y,a:R()*7,v:80+R()*150,t:.4,c:o.c})
+if(o.q==1){L-=2;tone(90,.4,'sawtooth');bz('heavy');K=0;L<1&&over()}else{K++;s+=(o.q==2?5:1)*M.min(5,1+(K/5|0));tone(o.q==2?900:500+R()*200,.15);bz('light')}}
+let G=n=>{let e=M.min(.04,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#4aa3dc');g.addColorStop(1,'#c9ecff');x.fillStyle=g;x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle'
+if(!self.q0){self.q0=1;for(let j=0;j<8;j++)sp();B.forEach(o=>o.y=120+R()*(H-200))}t-=e;if(t<0){t=M.max(.3,1.1-s*.006);sp()}
+B=B.filter(o=>{o.y-=e*o.v*(70+s*.8);o.y0+=e*2;if(o.y<70){if(on&&o.q!=1){L--;K=0;bz('medium');L<1&&over()}return 0}return 1})
+B.forEach(o=>{let X=o.x+M.sin(o.y0)*8;x.strokeStyle='#5559';x.lineWidth=1.5;x.beginPath();x.moveTo(X,o.y+38);x.quadraticCurveTo(X+8,o.y+60,X,o.y+80);x.stroke()
+x.fillStyle=o.c;x.beginPath();x.ellipse(X,o.y,30,37,0,0,7);x.fill();x.fillStyle='#fff6';x.beginPath();x.ellipse(X-10,o.y-14,6,10,-.5,0,7);x.fill()
+if(o.q==1){x.font='24px system-ui';x.fillText('💀',X,o.y)}if(o.q==2){x.fillStyle='#fff';x.font='bold 18px system-ui';x.fillText('+5',X,o.y)}})
+F=F.filter(p=>{p.t-=e;p.x+=M.cos(p.a)*p.v*e;p.y+=M.sin(p.a)*p.v*e;x.fillStyle=p.c;x.fillRect(p.x,p.y,6,4);return p.t>0})
+x.fillStyle='#123'
+if(on){x.font='bold 26px system-ui';x.fillText(s,W/2,40);x.font='18px system-ui';x.fillText('♥'.repeat(M.max(0,L))+(K>4?`  combo ×${M.min(5,1+(K/5|0))}`:''),W/2,100)}else{x.fillStyle='#fffc';x.fillRect(0,H/2-115,W,190);x.fillStyle='#123';x.font='bold 44px system-ui';x.fillText('BALLOON POP',W/2,H/2-70,W-20);x.font='17px system-ui'
+if(E)x.fillText(`Score ${s}   Best ${b}`,W/2,H/2-25);else{x.fillText('Pop balloons before they escape.',W/2,H/2-30);x.fillText('Gold = +5. Never pop the 💀 ones.',W/2,H/2-5)}
+x.font='bold 20px system-ui';x.fillText('Tap to play',W/2,H/2+45)}
+requestAnimationFrame(G)}
+G(0)</script>
