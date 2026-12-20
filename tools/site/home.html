@@ -4,7 +4,7 @@
 <section class="hero wrap">
 <div class="hero-words">
 <h1>Apps so small they fit inside a <em>QR code.</em></h1>
-<p class="lead">Not a link to an app. The app. Under 2 KB of it, printed in ink. Scan one with Mini Reader and it’s on your iPhone, with no download and no internet.</p>
+<p class="lead">Not a link to an app. The app. Under 2 KB of it, printed in ink. Scan one with Mini Reader and it opens instantly, with no download and no internet.</p>
 <p class="row cta">{{CTA}}<span class="mono">Free. No ads, tracking or account.</span></p>
 </div>
 <figure class="hero-mosaic">
@@ -19,10 +19,10 @@
 <p class="giant" aria-hidden="true">2 <em>KB</em></p>
 <div>
 <h2 class="plain">One photo on your phone is about 3 MB. In that space you could keep 1,500 nano apps.</h2>
-<p class="dim">Here are 1,500 squares. <span class="hot">The lit one</span> is a whole game, with a score it remembers.</p>
+<p class="dim">Here are 1,500 squares. <a class="hot" href="./library/#{{LIT_ID}}">The lit one</a> is {{LIT_NAME}}, a whole game with a score it remembers. <span class="phone">Tap</span><span class="computer">Click</span> it.</p>
 </div>
 </div>
-<svg class="field" role="img" aria-label="A field of 1,500 small squares with one lit in orange" viewBox="0 0 596 356"><defs><pattern id="d" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="8" height="8" rx="2" fill="#2b2e35"/></pattern></defs><rect width="596" height="356" fill="url(#d)"/><rect class="lit" x="372" y="156" width="8" height="8" rx="2" fill="#ff4d1a"/></svg>
+<svg class="field" viewBox="0 0 596 356"><defs><pattern id="d" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="8" height="8" rx="2" fill="#2b2e35"/></pattern></defs><rect width="596" height="356" fill="url(#d)" aria-hidden="true"/><a href="./library/#{{LIT_ID}}" aria-label="Open {{LIT_NAME}}, the lit square"><rect x="358" y="142" width="36" height="36" fill="#0000"/><rect class="lit" x="372" y="156" width="8" height="8" rx="2" fill="#ff4d1a"/></a></svg>
 </div>
 </section>
 
@@ -34,19 +34,27 @@
 <div>
 <h2>Nobody has to host it. It’s <em>already here.</em></h2>
 <p class="lead">Every other QR code is an address. Your phone reads it, goes online, and waits for a website. A nano app code has no address in it. The whole app is written into the squares, so the moment it’s scanned, it has arrived.</p>
-<ul class="facts mono"><li>No server</li><li>No loading</li><li>No signal needed</li><li>Nothing sent anywhere</li></ul>
 </div>
+</section>
+
+<section class="nos" aria-label="What a nano app does without">
+<ul>
+<li><p class="big">No <em>server.</em></p><p>Nothing to host and nothing that can go down.</p></li>
+<li><p class="big">No <em>loading.</em></p><p>It opens the instant it’s scanned. There is nothing to download.</p></li>
+<li><p class="big">No <em>signal.</em></p><p>The app is in the code, so it works offline.</p></li>
+<li><p class="big">Nothing <em>sent.</em></p><p>Mini Reader blocks the internet for every nano app, so it can’t track anyone.</p></li>
+</ul>
 </section>
 
 <section class="soft" id="places">
 <div class="wrap">
 <h2>Now anything you can print on can hold an <em>app.</em></h2>
-<p class="lead">A coaster. A key card. The back of a menu. These are real nano apps from the library, where they belong.</p>
+<p class="lead">A coaster. A key card. The back of a menu. A code needs a square about {{CM_MIN}} to {{CM_MAX}} cm wide. These are real nano apps from the library, where they belong.</p>
 <ul class="things">
-<li><div class="stage"><div class="thing coaster"><span class="code">{{MINI}}</span></div></div><h3>A game on the coaster</h3><p><a href="./library/#coffee">Coffee Match</a>, for the wait</p><p class="mono"><i style="background:{{C_coffee}}"></i>{{KB_coffee}} KB</p></li>
-<li><div class="stage"><div class="thing keycard"><b>Your Hotel</b><span class="code">{{MINI}}</span></div></div><h3>The Wi-Fi, on the key</h3><p><a href="./library/#hotel">Room Guide</a>, before you’re online</p><p class="mono"><i style="background:{{C_hotel}}"></i>{{KB_hotel}} KB</p></li>
-<li><div class="stage"><div class="thing menu"><b>Menu</b><s></s><s></s><s></s><span class="code">{{MINI}}</span></div></div><h3>Play while it bakes</h3><p><a href="./library/#pizza">Pizza Rush</a>, on the menu</p><p class="mono"><i style="background:{{C_pizza}}"></i>{{KB_pizza}} KB</p></li>
-<li><div class="stage"><div class="thing loyalty"><span class="code">{{MINI}}</span><b>Every tenth one free</b></div></div><h3>A card that counts</h3><p><a href="./library/#stamps">Tap to Collect</a>, on a loyalty card</p><p class="mono"><i style="background:{{C_stamps}}"></i>{{KB_stamps}} KB</p></li>
+<li><div class="stage"><div class="thing coaster"><span class="code">{{MINI}}</span></div></div><h3>A game on the coaster</h3><p><a href="./library/#coffee">Coffee Match</a>, for the wait</p><p class="mono"><i style="background:{{C_coffee}}"></i>{{KB_coffee}} KB · prints about {{CM_coffee}} cm wide</p></li>
+<li><div class="stage"><div class="thing keycard"><b>Your Hotel</b><span class="code">{{MINI}}</span></div></div><h3>The Wi-Fi, on the key</h3><p><a href="./library/#hotel">Room Guide</a>, before you’re online</p><p class="mono"><i style="background:{{C_hotel}}"></i>{{KB_hotel}} KB · prints about {{CM_hotel}} cm wide</p></li>
+<li><div class="stage"><div class="thing menu"><b>Menu</b><s></s><s></s><s></s><span class="code">{{MINI}}</span></div></div><h3>Play while it bakes</h3><p><a href="./library/#pizza">Pizza Rush</a>, on the menu</p><p class="mono"><i style="background:{{C_pizza}}"></i>{{KB_pizza}} KB · prints about {{CM_pizza}} cm wide</p></li>
+<li><div class="stage"><div class="thing sign"><b>Every tenth one free</b><span class="code">{{MINI}}</span></div></div><h3>A stamp card on the counter</h3><p><a href="./library/#stamps">Tap to Collect</a>, on a sign by the till</p><p class="mono"><i style="background:{{C_stamps}}"></i>{{KB_stamps}} KB · prints about {{CM_stamps}} cm wide</p></li>
 </ul>
 <div class="ask">
 <p>Run a café, a hotel or a museum? One can be made for your place. There’s nothing to host and nothing collected from your guests. They need an iPhone with Mini Reader, and a change means a new code to print.</p>
