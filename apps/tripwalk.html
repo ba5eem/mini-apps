@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Trip Walking Distance</title><meta name=icon content=👞><meta name=theme-color content=#1f5560><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#1f5560;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}::placeholder{color:#fffb}input{user-select:text;-webkit-user-select:text}.r{display:flex;gap:8px;margin:8px 0;align-items:center}.r>*{flex:1}.on{background:#fff;color:#1f5560}h3{margin:14px 0 4px;font-size:14px;opacity:.8;text-align:left}#H b{display:block;font-size:56px;font-variant-numeric:tabular-nums;line-height:1.1}#H{font-size:15px}#M{min-height:22px;font-size:14px;color:#ffd36b}#G{display:flex;align-items:flex-end;gap:6px;height:130px;margin:10px 0}#G div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:11px}#G i{display:block;background:#7fe0c9;border-radius:6px 6px 2px 2px;min-height:2px;margin:2px 0}#G .t i{background:#ffd36b}p{font-size:14px;opacity:.85;font-weight:500}label{flex:0 0 auto!important;font-size:14px}</style><div id=H></div><div id=M></div><div class=r><button class=on onclick=up()>Update from iPhone</button></div><div id=G></div><p id=E></p><h3>Trip started</h3><div class=r><input type=date id=D aria-label="Trip start date"><button id=U onclick=tu() style="flex:0 0 70px"></button></div><h3>Or type today's steps</h3><div class=r><input id=st inputmode=numeric placeholder=Steps aria-label=Steps><label>stride in</label><input id=sl inputmode=numeric aria-label="Stride in inches" style="flex:0 0 70px"><button onclick=mn() style="flex:0 0 64px">Save</button></div><script>
+let S={s:0,d:{},u:1,l:30};try{Object.assign(S,JSON.parse(localStorage.twd))}catch(e){}
+let sv=()=>{try{localStorage.twd=JSON.stringify(S)}catch(e){}}
+let day=t=>new Date(t).setHours(0,0,0,0),k=t=>new Date(t).toISOString().slice(0,10)
+if(!S.s)S.s=day(Date.now())
+let u=m=>S.u?(m/1609.34).toFixed(m<16e3?2:1)+' mi':(m/1e3).toFixed(m<1e4?2:1)+' km'
+let K=t=>k(t+432e5),nx=t=>day(t+9e7)
+D.value=K(S.s);sl.value=S.l
+D.onchange=()=>{let v=D.value.split('-');S.s=new Date(v[0],v[1]-1,v[2]).getTime()||S.s;sv();dr()}
+tu=()=>{S.u^=1;sv();dr()}
+let msg=t=>M.textContent=t
+up=async()=>{if(!self.mini)return msg('Open in Bitzy to read your steps, or type them below.');msg('Reading…');try{let n=Date.now(),r=[];for(let t=Math.max(S.s,day(n-6*864e5));t<=n;t=nx(t))r.push([t,await mini('steps',t)]);for(let i=0;i<r.length;i++){let a=r[i][1],b=r[i+1]?r[i+1][1]:{steps:0,meters:0};S.d[K(r[i][0])]=[a.steps-b.steps,a.meters-b.meters]}sv();msg('Updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}));dr()}catch(e){msg(e.message||e)}}
+mn=()=>{let n=+st.value;S.l=+sl.value||30;if(!(n>0))return st.focus();S.d[K(day(Date.now()))]=[n,n*S.l*.0254];st.value='';sv();msg('Saved');dr()}
+let F=[[400,'laps of a running track'],[5e3,'parkruns'],[42195,'marathons']]
+let dr=()=>{let n=day(Date.now()),L=[],T=0,ts=0;for(let t=S.s;t<=n;t=nx(t)){let v=S.d[K(t)]||[0,0];L.push([t,v]);T+=v[1];ts+=v[0]}
+let td=S.d[K(n)]||[0,0];U.textContent=S.u?'mi':'km'
+H.innerHTML=`Today<b>${u(td[1])}</b>${td[0].toLocaleString()} steps · trip total ${u(T)} over ${L.length} day${L.length>1?'s':''}`
+let mx=Math.max(1,...L.map(x=>x[1][1]));G.innerHTML=L.slice(-10).map(([t,v])=>`<div class=${t==n?'t':''}>${v[1]?u(v[1]).split(' ')[0]:''}<i style=height:${v[1]/mx*90}%></i>${new Date(t).toLocaleDateString([],{weekday:'narrow'})}</div>`).join('')
+let f=F.filter(x=>T>=x[0]).pop()||F[0];E.textContent=T?`So far that's about ${(T/f[0]).toFixed(1)} ${f[1]}, ${ts.toLocaleString()} steps in all.`:'Walk around, then tap Update. The iPhone keeps up to a week of steps.'}
+dr()</script>

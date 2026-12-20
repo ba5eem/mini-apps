@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Gatekeeper</title><meta name=icon content=🛅><meta name=theme-color content=#101830><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#101830;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,b=0,s=0,on=0,w=0,l=0,A,E,o=0,t,nx,h,f=0,Q
+try{b=+localStorage.gk||0}catch(e){}
+let B=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.15);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.15)}catch(e){}}
+let D=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,c)=>{x.fillStyle=c||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let hurt=()=>{h--;f=.3;B(150);try{self.mini&&mini('buzz','heavy')}catch(e){}if(h<1){on=0;b=Math.max(b,s);w=performance.now()+700;try{localStorage.gk=b}catch(e){}}}
+onpointerdown=()=>{if(on){o=.28;B(300)}else if(performance.now()>w){s=0;h=3;E=[];t=0;nx=1.5;Q=1;on=1;B(440)}}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=f>0?'#3a1020':'#101830';x.fillRect(0,0,W,H);f-=e
+let u=W/2,v=H/2+40,R=46,G=R+26,S=150+s*3
+D(u,v,R,'#3b7bff');D(u-12,v-10,12,'#6ea0ff')
+if(on){t+=e;o-=e
+while(nx<t+3){let r=Math.random()<Math.min(.55,.25+s*.012),y=nx;E.push([Math.random()*P,y,r]);nx+=Math.max(.42,1.1-s*.02)*(.8+Math.random()*.5)}
+E=E.filter(d=>{let r=G+(d[1]-t)*S;if(r<=G){if(o>0){if(d[2])hurt();else{s++;B(700)}}else if(d[2])B(220);else hurt();return 0}
+D(u+r*Math.cos(d[0]),v+r*Math.sin(d[0]),10,d[2]?'#ff4d6d':'#3ee07a');return 1})}
+x.lineWidth=7;x.strokeStyle=o>0?'#ffffff30':'#ffd24a';x.setLineDash(o>0?[4,12]:[]);x.beginPath();x.arc(u,v,G,0,P);x.stroke();x.setLineDash([])
+if(on){T(s,70,46);T('●'.repeat(h),104,18,'#ff4d6d')}else{T('GATEKEEPER',v-130,38);T(Q?`Score ${s}   Best ${b}`:'Tap to open the gate. Green in, red out.',v+120,Q?22:15,'#cde');T(b&&!Q?`Best ${b}. Tap to play`:'Tap to play',v+156,18,'#ffd24a')}
+requestAnimationFrame(F)}
+F(0)</script>

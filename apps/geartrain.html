@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Gear Train</title><meta name=icon content=🦾><meta name=theme-color content=#2b2f36><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2b2f36;color:#fff;font:600 18px system-ui;user-select:none;-webkit-user-select:none;overflow:hidden}canvas{position:fixed;inset:0}#b{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;gap:12px}button{flex:1;font:inherit;border:0;border-radius:16px;padding:16px 8px;min-height:64px;background:#e9a23b;color:#2b2f36;font-size:19px}</style><canvas id=c></canvas><div id=b><button id=p>↻ Clockwise</button><button id=q>↺ Counter</button></div><script>
+let x=c.getContext('2d'),M=Math,D=devicePixelRatio,W,H,lv=1,bs=1,st=0,G,dn=0,t0,ms,rn=M.random
+try{lv=+localStorage.gtl||1;bs=+localStorage.gtb||1}catch(e){}
+let sv=()=>{try{localStorage.gtl=lv;localStorage.gtb=bs}catch(e){}}
+let mk=()=>{W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';let n=3+M.min(lv,9),y0=150,y1=H-120
+for(;;){G=[{x:30+rn()*(W-60),y:y0+40+rn()*(y1-y0-80),r:24+rn()*18,d:1,a:0}];let ok=1
+for(let i=1;i<n&&ok;i++){let p=G[i-1],r=20+rn()*22,bt=lv>2&&rn()<.3?rn()<.5?1:2:0,L=p.r+r+(bt?40+rn()*60:3),f=0
+for(let k=0;k<150&&!f;k++){let t=rn()*7,g={x:p.x+L*M.cos(t),y:p.y+L*M.sin(t),r,b:bt,a:rn()*7,d:bt==1?p.d:-p.d};if(g.x-r<8||g.x+r>W-8||g.y-r<y0||g.y+r>y1)continue;if(G.every((h,j)=>j==i-1||M.hypot(h.x-g.x,h.y-g.y)>h.r+g.r+30)){G.push(g);f=1}}ok=f}
+if(ok)break}dn=0;dw(0)}
+let gear=(g,col)=>{let n=M.round(g.r/3.2);x.beginPath();for(let i=0;i<n*4;i++){let t=g.a+i/(n*4)*M.PI*2,r=i%4<2?g.r+5:g.r-2;x.lineTo(g.x+r*M.cos(t),g.y+r*M.sin(t))}x.fillStyle=col;x.fill();x.fillStyle='#2b2f36';x.beginPath();x.arc(g.x,g.y,g.r*.3,0,7);x.fill()}
+let dw=dt=>{x.setTransform(D,0,0,D,0,0);x.fillStyle='#2b2f36';x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle'
+x.strokeStyle='#9ab';x.lineWidth=3;G.forEach((g,i)=>{if(dn)g.a+=g.d*dt*1.6*22/g.r;if(g.b){let p=G[i-1],t=M.atan2(g.y-p.y,g.x-p.x)+M.PI/2,s=g.b==2?-1:1;x.beginPath();for(let k of[1,-1]){x.moveTo(p.x+k*p.r*M.cos(t),p.y+k*p.r*M.sin(t));x.lineTo(g.x+s*k*g.r*M.cos(t),g.y+s*k*g.r*M.sin(t))}x.stroke()}})
+G.forEach((g,i)=>gear(g,i?i==G.length-1?'#e9a23b':'#8d96a3':'#4caf7a'))
+let f=G[0],e=G[G.length-1];x.fillStyle='#fff';x.font='700 '+f.r*.9+'px system-ui';x.fillText('↻',f.x,f.y-1);x.fillText(dn?e.d>0?'↻':'↺':'?',e.x,e.y)
+x.font='700 24px system-ui';x.fillText(`Level ${lv}`,W/2,64);x.font='16px system-ui';x.fillStyle='#cdd';x.fillText(`Best ${bs} · streak ${st}`,W/2,94);x.fillText(ms||'Which way will the gold gear turn?',W/2,120)
+if(lv>2&&!dn)x.fillText('Belts keep the turn; crossed belts flip it.',W/2,H-110)}
+let an=v=>{if(dn)return mk(),ms='';let ok=v==G[G.length-1].d;st=ok?st+1:0;ms=ok?'Right! Tap a button for the next one.':'Not quite. Watch, then tap to go on.';if(ok){lv++;bs=M.max(bs,lv)}sv();dn=1;t0=0;self.mini&&mini('buzz',ok?'success':'error').catch(()=>{})}
+p.onclick=()=>an(1);q.onclick=()=>an(-1);onresize=mk
+let F=t=>{dw(t0?M.min(.05,(t-t0)/1e3):0);t0=t;requestAnimationFrame(F)}
+mk();requestAnimationFrame(F)</script>

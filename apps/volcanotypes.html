@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Volcano Types</title><meta name=icon content=💢><meta name=theme-color content=#6b2a1c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#q{height:8px;border-radius:4px;background:#0003}#q i{display:block;height:8px;background:#fff}.r{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.k{flex:1;text-align:left;padding-left:44px;position:relative}.k:before{content:'○';position:absolute;left:14px;font-size:20px}.on{background:#fff5}.on:before{content:'✓'}.k span{display:block;opacity:.85}small{display:block;margin:0 0 6px 9px}</style><h1 id=h></h1><p id=t></p><div id=q><i id=bar></i></div><p id=p></p><div id=g></div><script>
+// ===== CONTENT =====
+// #Section, or Name|Note|km from last stop
+let ID='vt',TITLE='Volcano Types',BG='#6b2a1c',DONE='types learned',UNIT='',SAY=''
+let INTRO='How a volcano looks depends on its magma: runny lava spreads wide, sticky lava piles up steep. Tick each type once you can spot it.'
+let DATA=`
+#Built by lava
+Shield volcano|Broad, gentle slopes built by thousands of runny basalt flows. Eruptions are mostly calm. Example: Mauna Loa, Hawaii.
+Fissure eruption|Lava pours from a long crack instead of a cone, sometimes flooding huge areas. Example: Laki, Iceland, 1783.
+Lava dome|Thick, sticky lava squeezes out and piles up in a steep mound, often inside a crater. Example: Mount St. Helens' dome.
+#Built by lava and ash
+Stratovolcano|Tall, steep cone of layered lava and ash. Gas-rich sticky magma makes violent blasts. Examples: Mount Fuji, Vesuvius.
+Cinder cone|Small, steep hill of loose lava bits thrown out of one vent. Many grow in months and erupt only once. Example: Parícutin, Mexico.
+#Collapsed or hidden
+Caldera|A huge bowl left when a magma chamber empties and the ground above falls in. Example: Crater Lake, Oregon.
+Supervolcano|A caldera system that has erupted over 240 cubic miles at once. Example: Yellowstone, last huge eruption about 630,000 years ago.
+Submarine volcano|Erupts under the sea, along mid-ocean ridges and hot spots. Most of Earth's lava erupts here, unseen.
+Maar|A wide, low crater made when rising magma hits groundwater and explodes. Often fills with water. Example: Eifel lakes, Germany.
+`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),L=[],km=0,sp=SAY&&self.speechSynthesis
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let up=()=>{let n=0;L.map((k,i)=>k.classList.toggle('on',on.has(i+''))&&n++);p.textContent=n+' of '+L.length+' '+DONE;bar.style.width=n/L.length*100+'%';sv([...on]+'')}
+DATA.trim().split('\n').map(l=>{if(l[0]=='#')return g.append(el('h3',l.slice(1)))
+let[a,b,d]=l.split('|'),i=L.length+'',r=el('div','','r'),k=el('button','','k')
+if(d){km+=+d;g.append(el('small','↓ '+d+' '+UNIT))}
+k.append(el('b',a),el('span',b));k.onclick=()=>{on.delete(i)||on.add(i);up()};r.append(k)
+if(sp){let s=el('button','🔊');s.ariaLabel='Say it';s.onclick=()=>{let u=new SpeechSynthesisUtterance(a);u.lang=SAY;speechSynthesis.cancel();speechSynthesis.speak(u)};r.append(s)}
+g.append(r);L.push(k)})
+t.textContent=INTRO+(km?' Total '+km.toFixed(1)+' '+UNIT+'.':'')+(SAY&&!sp?' No speech on this device.':'')
+up()</script>

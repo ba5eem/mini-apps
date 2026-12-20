@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>String Art</title><meta name=icon content=❇️><meta name=theme-color content=#14121c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#14121c;color:#fff;font:15px system-ui;user-select:none;-webkit-user-select:none}header{height:120px;padding:56px 16px 0}h1{margin:0;font-size:22px}#i{color:#bbc}canvas{flex:1;min-height:0;width:100%}footer{padding:0 14px max(14px,env(safe-area-inset-bottom))}label{display:flex;align-items:center;gap:10px;height:46px}label b{width:64px;text-align:right;font-variant-numeric:tabular-nums}input{flex:1;height:44px;accent-color:#e8a}.r{display:flex;gap:8px;margin-top:6px}button{flex:1;min-height:50px;border:0;border-radius:14px;font:inherit;color:#fff;background:#2e2a3e}</style><header><h1>String Art</h1><div id=i></div></header><canvas id=c></canvas><footer><label>Pins<input id=n type=range min=8 max=200><b id=nb></b></label><label>Jump<input id=k type=range min=2 max=99 step=.01><b id=kb></b></label><div class=r><button id=s>Shape</button><button id=h>Color</button><button id=a>Play</button></div></footer><script>
+let sv=v=>{try{if(v)localStorage.sa=v;return localStorage.sa}catch(e){}},o=JSON.parse(sv()||0)||{n:100,k:2,s:0,h:0},X=c.getContext('2d'),W,H,pl=0,t0,
+SH=['Circle','Square','Star web'],HU=[[330,40],[180,260],[30,60],[90,160],[0,360]]
+let pins=(N,s)=>{let P=[],R=Math.min(W,H)*.45,cx=W/2,cy=H/2;for(let j=0;j<N;j++){let a=j/N*2*Math.PI-Math.PI/2
+if(s==1){let q=j/N*4,e=q|0,f=q-e,C=[[-1,-1],[1,-1],[1,1],[-1,1]],A=C[e],B=C[(e+1)%4];P.push([cx+R*.9*(A[0]+(B[0]-A[0])*f),cy+R*.9*(A[1]+(B[1]-A[1])*f)])}
+else{let r=s==2&&j%2?R*.55:R;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}}return P}
+let draw=()=>{let N=o.n,K=o.k,P=pins(N,o.s),[h1,h2]=HU[o.h];X.fillStyle='#14121c';X.fillRect(0,0,W,H);X.lineWidth=devicePixelRatio*.8;X.globalCompositeOperation='lighter'
+for(let j=0;j<N;j++){let b=j*K%N,f=b|0,g=b-f,A=P[f],B=P[(f+1)%N],T=[A[0]+(B[0]-A[0])*g,A[1]+(B[1]-A[1])*g];X.strokeStyle=`hsla(${h1+(h2-h1)*j/N},90%,62%,.55)`;X.beginPath();X.moveTo(...P[j]);X.lineTo(...T);X.stroke()}
+X.globalCompositeOperation='source-over';X.fillStyle='#fff';P.map(p=>{X.beginPath();X.arc(...p,devicePixelRatio*1.3,0,7);X.fill()})
+nb.textContent=N;kb.textContent='×'+K.toFixed(2);n.value=N;k.value=K;s.textContent=SH[o.s];i.textContent=N+' pins, each strung to pin × '+K.toFixed(2)}
+let fit=()=>{let r=c.getBoundingClientRect(),d=devicePixelRatio;W=c.width=r.width*d;H=c.height=r.height*d;draw()}
+let keep=()=>{sv(JSON.stringify(o));draw()}
+n.oninput=()=>{o.n=+n.value;keep()};k.oninput=()=>{o.k=+k.value;keep()}
+s.onclick=()=>{o.s=(o.s+1)%3;keep()};h.onclick=()=>{o.h=(o.h+1)%HU.length;keep()}
+let tick=t=>{if(!pl)return;o.k=o.k+(t-t0)/4e3;if(o.k>99)o.k=2;t0=t;draw();requestAnimationFrame(tick)}
+a.onclick=()=>{pl=!pl;a.textContent=pl?'Pause':'Play';if(pl){t0=performance.now();requestAnimationFrame(tick)}else keep()}
+onresize=fit;fit()</script>

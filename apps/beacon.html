@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Beacon</title><meta name=icon content=📽️><meta name=theme-color content=#012><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#012;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext("2d"),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math.random
+try{b=+localStorage.bc||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||Fc;x.font="bold "+z+"px system-ui";x.fillText(m,W/2,y)}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(1e-3,t+(d||.12));o.connect(g).connect(A.destination);o.start();o.stop(t+.3)}catch(e){}}
+let O=n=>{on=0;b=Math.max(b,s);w=n+600;S(110,.4);try{localStorage.bc=b}catch(e){}}
+let Z=()=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}x.setTransform(k,0,0,k,0,0);x.textAlign="center";x.fillStyle=Bk||"#012";x.fillRect(0,0,W,H)}
+let U=(t,h,v)=>{T(t,v-30,46);T(G?`Score ${s}   Best ${b}`:h,v+10,G?22:15);T(b&&!G?`Best ${b}. Tap to play`:"Tap to play",v+46,18)},G=0
+
+let Bk,Fc="#fff"
+let a,E,t,h=0
+let N=()=>{G=1;s=0;a=-P/4;E=[];t=1;on=1}
+onpointerdown=()=>{on?h=1:performance.now()>w&&N()}
+onpointerup=onpointercancel=()=>h=0
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;Z()
+let u=W/2,v=H/2,R=Math.min(W,H)*.17,Q=Math.hypot(W,H)
+if(on)a+=h*e*3.3
+x.fillStyle="rgba(255,230,120,.22)";x.beginPath();x.moveTo(u,v);x.arc(u,v,Q,a-.3,a+.3);x.fill()
+for(let i=0;i<14;i++)D(u+R*Math.cos(i*P/14),v+R*Math.sin(i*P/14),7+i%3*2,"#567")
+D(u,v,17,"#eee");D(u,v,9,h?"#fd4":"#c33")
+if(on){t-=e;if(t<0){t=Math.max(.8,2.6-s*.06);let q=M()*P;E.push([q,Math.min((W/2-24)/Math.abs(Math.cos(q)),(H/2-24)/Math.abs(Math.sin(q))),0,0])}
+let sp=Math.min(60,20+s*.9)
+E=E.filter(o=>{let d=Math.abs(((o[0]-a)%P+P*1.5)%P-P/2)
+if(o[3])o[1]+=e*90;else{if(d<.3&&(o[2]+=e)>.35){o[3]=1;s++;S(500+s*8)}o[1]-=e*sp;if(o[1]<R+10)O(n)}
+let X=u+o[1]*Math.cos(o[0]),Y=v+o[1]*Math.sin(o[0]);x.save();x.translate(X,Y);x.rotate(o[0]+P/4)
+x.fillStyle=o[3]?"#5e8":"#f84";x.beginPath();x.moveTo(0,-14);x.lineTo(9,10);x.lineTo(-9,10);x.fill();x.restore()
+if(!o[3]&&o[2]){x.strokeStyle="#fd4";x.lineWidth=3;x.beginPath();x.arc(X,Y,16,0,P*o[2]/.35);x.stroke()}
+return o[1]<Q})
+T(s,80,40)}else U("BEACON","Hold to sweep. Light every ship.",v)
+requestAnimationFrame(F)}
+F(0)</script>

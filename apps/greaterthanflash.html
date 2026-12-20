@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bigger Fraction</title><meta name=icon content=🪺><meta name=theme-color content=#5a2e1e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#5a2e1e;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:64px;font-size:26px}p{margin:0 0 8px;opacity:.9}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}#g.o{grid-template-columns:1fr}.y{background:#2b6!important}.z{background:#d33!important}.m{background:#fd3;color:#222}#h{min-height:3em;margin-top:auto}#k{height:6px;background:#fff3;border-radius:3px;margin-bottom:14px}#k i{display:block;height:100%;background:#fd3;border-radius:3px}#g button{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:54px;line-height:1.05}#g u{text-decoration:none;border-bottom:4px solid;padding:0 10px}#g.o button{min-height:64px;font-size:26px}</style><p id=t></p><div id=k><i id=w></i></div><p id=h></p><div id=g></div><script>
+let rnd=n=>Math.random()*n|0,R=(a,b)=>a+rnd(b-a+1),save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let b=+save('b')||0,s,st,end,busy,F,tm
+let info=()=>t.textContent='Score '+(s||0)+' · Streak '+(st||0)+' · Best '+b
+let menu=m=>{g.className='o';h.textContent=m;let e=document.createElement('button');e.textContent=s==null?'Start':'Play again';e.className='m';e.onclick=go;g.replaceChildren(e)}
+let fr=()=>{let lv=Math.min(s/6|0,3),d=R(2,[6,9,12,15][lv]),n=R(1,d-1);return[n,d]}
+let go=()=>{s=0;st=0;end=Date.now()+6e4;clearInterval(tm);tm=setInterval(tick,100);g.className='';next()}
+let tick=()=>{let l=end-Date.now();w.style.width=Math.max(0,l/600)+'%';if(l<=0){clearInterval(tm);if(s>b)b=s,save('b',b);info();menu('Time! '+s+' points. Best '+b+'.')}}
+let next=()=>{busy=0;info();let a,c,g2=s>12?.12:s>5?.25:1;do a=fr(),c=fr();while(a[0]*c[1]==c[0]*a[1]||Math.abs(a[0]/a[1]-c[0]/c[1])>g2);F=[a,c];h.textContent='Tap the bigger one';
+g.replaceChildren(...F.map((f,i)=>{let e=document.createElement('button');e.innerHTML='<u>'+f[0]+'</u>'+f[1];e.onclick=()=>pick(e,i);return e}))}
+let v=f=>f[0]/f[1],pick=(e,i)=>{if(busy||end<Date.now())return;busy=1;let k=v(F[i])>v(F[1-i])?i:1-i,ok=i==k;ok?(st++,s+=1+(st>4)):(st=0,end-=3e3);[...g.children].map((c,j)=>c.className=j==k?'y':j==i?'z':'');
+let [[p,q],[r,u]]=F;h.textContent=p+'/'+q+' ≈ '+v(F[0]).toFixed(2)+'  vs  '+r+'/'+u+' ≈ '+v(F[1]).toFixed(2)+(ok?'':' · cross-multiply: '+p*u+' vs '+r*q);setTimeout(next,ok?600:1800)}
+info();menu('Two fractions, tap the larger one. They get closer as you score. Sixty seconds; a wrong tap costs 3.')
+</script>

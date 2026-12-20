@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bearing Keeper</title><meta name=icon content=⬆️><meta name=theme-color content=#123c2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#123c2e;color:#fff;font:600 17px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:background .3s}.off{background:#8a1f1f}#h{padding:48px 16px 0;min-height:120px}#h b{display:block;font-size:34px;font-variant-numeric:tabular-nums}canvas{flex:1;min-height:0;width:100%}#t{margin:4px 16px 8px;font-weight:400;min-height:44px}.r{display:flex;gap:8px;padding:0 16px 8px}.r:last-child{padding-bottom:max(16px,env(safe-area-inset-bottom))}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px}#go{background:#fff;color:#123c2e;font-size:20px}.on{background:#fff5}</style><div id=h><b id=s>---°</b><span id=d>Compass heading</span></div><canvas id=c></canvas><p id=t>Tap Start, point the top of the phone where you want to go, then lock it.</p><div class=r id=w></div><div class=r><button id=go>Start</button></div><script>
+let h=null,L=null,tol=15,x=c.getContext('2d'),bz=0,ac,run=0
+try{L=localStorage.bkl!=null&&localStorage.bkl!==''?+localStorage.bkl:null;tol=+localStorage.bkt||15}catch(e){}
+let sv=()=>{try{localStorage.bkl=L==null?'':L;localStorage.bkt=tol}catch(e){}}
+let N=['N','NE','E','SE','S','SW','W','NW'],dir=a=>N[Math.round(a/45)%8],df=()=>((h-L+540)%360)-180
+;[10,15,30].map(v=>{let b=document.createElement('button');b.textContent='±'+v+'°';b.onclick=()=>{tol=v;sv();ui()};w.append(b)})
+let beep=()=>{try{let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.value=.2;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.15)}catch(e){}}
+let ui=()=>{[...w.children].map(b=>b.classList.toggle('on',b.textContent=='±'+tol+'°'))
+go.textContent=!run?'Start':L==null?'Lock this heading':'Unlock'
+let D=devicePixelRatio,W=c.clientWidth,H=c.clientHeight,R=Math.min(W,H)/2-12
+c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,W/2*D,H/2*D)
+x.strokeStyle='#fff6';x.lineWidth=2;x.beginPath();x.arc(0,0,R,0,7);x.stroke()
+x.save();x.rotate(-(h||0)*Math.PI/180);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='700 18px system-ui'
+for(let a=0;a<360;a+=45){x.save();x.rotate(a*Math.PI/180);x.fillStyle=a?'#fff':'#ff6b6b';x.fillText(N[a/45],0,-R+18);x.restore()}
+if(L!=null){x.rotate(L*Math.PI/180);x.fillStyle='#ffd43b';x.beginPath();x.moveTo(0,-R+34);x.lineTo(-14,-R+60);x.lineTo(14,-R+60);x.fill()}
+x.restore();x.fillStyle='#fff';x.fillRect(-2,-R*.7,4,R*.7)
+if(h==null)return
+s.textContent=Math.round(h)+'° '+dir(h)
+let off=L!=null&&Math.abs(df())>tol;document.body.classList.toggle('off',off)
+d.textContent=L==null?'Compass heading':'Keep to '+Math.round(L)+'° '+dir(L)
+t.textContent=L==null?'Point where you want to go, then lock it.':off?'Off course: turn '+(df()>0?'left ':'right ')+Math.abs(Math.round(df()))+'°':'On course. The yellow mark is your bearing.'
+if(off&&Date.now()-bz>2000){bz=Date.now();beep();self.mini&&mini('buzz','heavy').catch(()=>{})}}
+addEventListener('deviceorientation',e=>{let v=e.webkitCompassHeading;if(v==null&&e.absolute&&e.alpha!=null)v=360-e.alpha;if(v!=null){h=v;ui()}})
+go.onclick=async()=>{if(!run){try{ac=new AudioContext}catch(e){}
+try{if(self.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!='granted')throw 0}catch(e){t.textContent='Motion access was not allowed. Allow it to use the compass.';return}
+run=1;setTimeout(()=>{if(h==null)t.textContent='No compass found on this device.'},2500)}
+else if(h!=null)L=L==null?h:null,sv()
+ui()}
+onresize=ui;ui()</script>

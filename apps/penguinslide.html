@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Penguin Slide</title><meta name=icon content=🛷><meta name=theme-color content=#1d3557><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1d3557;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,M=Math,W,H,b=0,on=0,l=0,w=0,p,h=0,sx,t,fi,F2=[],nf,m=0,G0
+try{b=+localStorage.pengB||0}catch(e){}
+let T=(s,X,Y,z,c)=>{x.fillStyle=c||'#fff';x.font='bold '+z+'px system-ui';x.fillText(s,X,Y)}
+let A=X=>M.min(170,50+X*.003),g=X=>G0+A(X)*(M.sin(X*.006)*.6+M.sin(X*.0023+1)*.4),dg=X=>A(X)*(.0036*M.cos(X*.006)+.00092*M.cos(X*.0023+1))
+let N=()=>{p={x:0,y:g(0)-40,vx:260,vy:0,a:0};sx=-500;t=0;fi=0;F2=[];nf=500;on=1}
+onpointerdown=e=>{if(!on){l>w&&N();return}h=1}
+onpointerup=onpointercancel=()=>h=0
+let F=z=>{let e=M.min(.04,(z-l)/1e3);l=z
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';G0=H*.62
+let gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1d3557');gr.addColorStop(1,'#e98a6b');x.fillStyle=gr;x.fillRect(0,0,W,H)
+if(on){t+=e;for(let i=0;i<4;i++){let d=e/4;p.vy+=(h?2600:900)*d;p.x+=p.vx*d;p.y+=p.vy*d;let y=g(p.x),s=dg(p.x),n=M.hypot(1,s)
+if(p.y>=y){p.y=y;let v=(p.vx+p.vy*s)/n;p.vx=M.max(120,v/n);p.vy=p.vx*s;p.o=1}else p.o=0;p.vx*=1-(.03+p.vx*3e-4)*d}
+sx=M.max(sx+(150+t*5)*e,p.x-900);while(nf<p.x+W*2){F2.push([nf,g(nf)-30-M.random()*150]);nf+=280+M.random()*400}
+F2=F2.filter(f=>{if(M.hypot(f[0]-p.x,f[1]-p.y+14)<34){fi++;p.vx+=70;return 0}return f[0]>p.x-W})
+m=M.max(0,p.x/30|0);if(p.x<sx){on=0;b=M.max(b,m);w=l+800;try{localStorage.pengB=b}catch(e){}}}
+let cx=p?p.x-W*.3:0,cy=p?M.min(0,p.y-260):0;x.save();x.translate(-cx,-cy)
+x.fillStyle='#f4f8ff';x.beginPath();x.moveTo(cx,H+cy);for(let X=cx-10;X<cx+W+20;X+=8)x.lineTo(X,g(X));x.lineTo(cx+W+20,H+cy);x.fill()
+x.strokeStyle='#9cc3e8';x.lineWidth=4;x.beginPath();for(let X=cx-10;X<cx+W+20;X+=8)x.lineTo(X,g(X)+4);x.stroke()
+for(let[X,Y]of F2){x.fillStyle='#ff9f1c';x.beginPath();x.ellipse(X,Y,14,7,0,0,7);x.moveTo(X+10,Y);x.lineTo(X+22,Y-8);x.lineTo(X+22,Y+8);x.fill()}
+if(p){x.save();x.translate(p.x,p.y);x.rotate(M.atan2(p.vy,p.vx));let r=h?13:16;x.fillStyle='#111';x.beginPath();x.ellipse(0,-r,h?r*1.2:r*1.5,r,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(2,-r*.6,h?r:r*1.2,r*.6,0,0,7);x.fill();x.fillStyle='#fb3';x.fillRect(r*1.3,-r*1.2,7,4);x.fillStyle='#fff';x.fillRect(r*.8,-r*1.5,4,4);x.restore()
+x.fillStyle='#fffd';x.fillRect(cx-50,cy,sx-cx+50,H)
+for(let i=0;i<30;i++){let a=(i*97+t*300)%H;x.fillRect(sx-((i*53)%140)+M.sin(t*3+i)*8,cy+a,5,5)}}
+x.restore()
+if(on){T(m+' m',W/2,82,36,'#fff');T(`Storm ${(p.x-sx)/30|0} m behind   ·   Best ${b} m`,W/2,108,15,p.x-sx<200?'#f99':'#cde')}
+else{x.fillStyle='#0008';x.fillRect(0,H*.25,W,180);T('PENGUIN SLIDE',W/2,H*.25+60,34);T(p?`${m} m   Best ${b} m`:'Hold to dive down hills, let go to fly.',W/2,H*.25+100,p?22:15);T('Grab fish, outrun the storm. Tap to play',W/2,H*.25+138,15,'#cde')}
+requestAnimationFrame(F)}
+F(0)</script>

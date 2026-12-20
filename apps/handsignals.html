@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Hand Signals Abroad</title><meta name=icon content=🤌><meta name=theme-color content=#7a3e8c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#7a3e8c;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#7a3e8c}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='',N=10,ASK=q=>q+' means…'
+let DATA=`In Bulgaria, nodding your head:No,In Greece, tipping your head back:No,In India, a side-to-side head wobble:Yes or I see,In Japan, the thumb-and-finger ring sign:Money,In France, the thumb-and-finger ring sign:Zero or worthless,In Brazil, the thumb-and-finger ring sign:A rude insult,In Iran, a thumbs up:A rude insult,In Germany, a raised thumb when counting:The number one,In Britain, tapping the side of your nose:Keep it secret,In Italy, pinched fingertips shaken upward:What do you want?,In Italy, flicking fingers out from under your chin:I don't care,In Italy, pulling down your lower eyelid:Watch out,In Japan, waving a hand in front of your face:No or not me,In Japan, a palm-down hand waving toward you:Come here,In the Philippines, pointing with pursed lips:Look over there,In Thailand, palms pressed together with a bow:Hello and respect,In Thailand, patting someone's head:Disrespect,In the Middle East, showing the soles of your feet:Disrespect,In Malaysia, a hand on your heart after a handshake:A sincere greeting,In the Philippines, beckoning with one curled finger:Calling a dog,In Britain, a V sign with palm facing you:A rude insult,In Japan, a deep bow:Apology or respect`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(/,(?=In )/).map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

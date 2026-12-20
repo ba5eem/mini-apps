@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Darts</title><meta name=icon content=☸️><meta name=theme-color content=#1b2430><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1b2430;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,P=Math.PI,W,H,b=0,on=0,l=0,t=0,w=0,h=0,br=1,m=1,s=0,n=1,rs=0,dt,A=[0,0],ms='',U,V,R,nx=0,
+S=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5],Q=Math.sin
+try{b=+localStorage.dartB||0}catch(e){}
+let need=()=>15+n*10
+let N=()=>{s=0;n=1;rs=0;dt=[];on=1;br=1;ms='';nx=0}
+let T=(q,X,Y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(q,X,Y)}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let G=(r1,r2,a,f)=>{x.fillStyle=f;x.beginPath();x.arc(U,V,r2*R,a,a+P/10);x.arc(U,V,r1*R,a+P/10,a,1);x.fill()}
+let sc=(X,Y)=>{let d=Math.hypot(X-U,Y-V)/R,v=S[Math.floor(((Math.atan2(X-U,V-Y)/P*180+369)%360)/18)]
+return d<.0374?[50,'BULL']:d<.0935?[25,'25']:d>1?[0,'MISS']:d>.953?[v*2,'DOUBLE '+v]:d>.582&&d<.629?[v*3,'TRIPLE '+v]:[v,''+v]}
+onpointerdown=e=>{if(!on){performance.now()>w&&N();return}if(e.clientY>120)h=1}
+onpointerup=()=>{if(h&&on&&!nx&&dt.length<3){let[p,q]=sc(...A);s+=p;rs+=p;dt.push([...A]);ms=q+(p?'  +'+p:'');if(dt.length>2)nx=performance.now()+1100}h=0}
+let F=z=>{let e=Math.min(.05,(z-l)/1e3);l=z;t+=e
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#1b2430';x.fillRect(0,0,W,H)
+U=W/2;V=H*.47;R=Math.min(W*.4,H*.28);D(U,V,R*1.18,'#000')
+for(let i=0;i<20;i++){let a=-P/2+(i-.5)*P/10,o=i%2;G(.953,1,a,o?'#183':'#d23');G(.629,.953,a,o?'#f1e3bf':'#111');G(.582,.629,a,o?'#183':'#d23');G(.0935,.582,a,o?'#f1e3bf':'#111')
+x.textBaseline='middle';T(S[i],U+R*1.09*Math.cos(a+P/20),V+R*1.09*Math.sin(a+P/20),R*.09|0);x.textBaseline='alphabetic'}
+D(U,V,R*.0935,'#183');D(U,V,R*.0374,'#d23')
+if(on){if(z>nx&&nx){nx=0;if(rs>=need()){n++;rs=0;dt=[];ms='Round '+n}else{on=0;b=Math.max(b,s);w=z+700;try{localStorage.dartB=b}catch(e){}}}
+br=h?Math.max(0,br-e/2.2):Math.min(1,br+e/1.4);m+=((h?br>0?.3:1.7:1)-m)*Math.min(1,e*5)
+let a=R*(.07+.03*n)*m,o=R*Math.min(.6,.15+.05*n);A=[U+o*Q(t*.5)+a*(Q(t*1.9)+.6*Q(t*3.3+1)),V+o*Q(t*.37+2)+a*(Q(t*1.4+3)+.6*Q(t*2.6+2))]
+for(let[X,Y]of dt){x.strokeStyle='#fd4';x.lineWidth=3;x.beginPath();x.moveTo(X,Y);x.lineTo(X+12,Y+16);x.stroke();D(X,Y,3.5,'#fff')}
+if(!nx){x.strokeStyle='#4ef';x.lineWidth=2;x.beginPath();x.arc(...A,12,0,7);x.moveTo(A[0]-18,A[1]);x.lineTo(A[0]+18,A[1]);x.moveTo(A[0],A[1]-18);x.lineTo(A[0],A[1]+18);x.stroke()}
+T(s,U,72,40);T(`Round ${n}  ·  ${rs} of ${need()}`,U,104,17,rs>=need()?'#7e7':'#bcd')
+let y=V+R*1.18+44;T(ms,U,y,24,'#fd4');T('Darts '+'● '.repeat(3-dt.length),U,y+34,17,'#bcd')
+x.fillStyle='#345';x.fillRect(U-80,y+50,160,10);x.fillStyle=br>.25?'#4ef':'#f64';x.fillRect(U-80,y+50,160*br,10);T('breath',U,y+80,13,'#89a')}
+else{x.fillStyle='#000a';x.fillRect(0,0,W,H);T('DARTS',U,V-40,48);T(dt?`Score ${s}   Best ${b}`:'Hold to steady your aim, let go to throw.',U,V,dt?22:15);T('Score enough each round to go on. Tap to play',U,V+36,14,'#bcd')}
+requestAnimationFrame(F)}
+F(0)</script>

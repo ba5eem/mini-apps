@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Twin Orbit</title><meta name=icon content=♋><meta name=theme-color content=#012><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#012;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,R,u,v,s=0,b=0,on=0,w=0,l=0,A,E,f=0
+try{b=+localStorage['twinorbit']||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let C=(r,f,z,a=0,e=P)=>{x.strokeStyle=f;x.lineWidth=z;x.beginPath();x.arc(u,v,r,a,e);x.stroke()}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let S=q=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=q;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(A.destination);o.start();o.stop(t+.2)}catch(e){}}
+let Z=()=>{S(880+s*20);f=1;try{self.mini&&mini('buzz','light')}catch(e){}}
+let O=n=>{on=0;S(120);b=Math.max(b,s);w=n+500;try{localStorage['twinorbit']=b}catch(e){}}
+let Q=(a,c)=>{a=(a-c)%P;return Math.abs(a<-P/2?a+P:a>P/2?a-P:a)}
+let a,d,I,N=()=>{a=0;d=1;s=0;I=[[2,0,0],[4,1,0]];E=[];on=1;t=1},t
+let H1=()=>{d=-d;S(500)}
+onpointerdown=n=>{n=performance.now();if(on)H1(n);else if(n>w)N()}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#012';x.fillRect(0,0,W,H);f=Math.max(0,f-e*4)
+R=Math.min(W,H)*.38;u=W/2;v=H/2+20
+let p=q=>[u+R*Math.cos(q),v+R*Math.sin(q)]
+C(R,'#234',6);let A1=p(a||0),B1=p(Math.PI-(a||0));if(on){a+=d*e*(1.7+Math.min(s,40)*.025);t-=e
+if(t<0){t=Math.max(.5,1.6-s*.04);E.length<Math.min(2+s/3,8)&&E.push([Math.random()*P,2,-.7])}
+A1=p(a);B1=p(Math.PI-a)
+I.forEach(o=>{let[X,Y]=p(o[0]),M=o[1]?B1:A1;D(X,Y,11,o[1]?'#f7c':'#4cf');if(Math.hypot(X-M[0],Y-M[1])<24){Z();s++;o[0]=Math.random()*P}})
+E=E.filter(o=>{o[2]+=e;let[X,Y]=p(o[0]),q=Math.min(1,o[2]+.7);if(o[2]<0){x.globalAlpha=.35;D(X,Y,10,'#f43');x.globalAlpha=1}else{D(X,Y,10,'#f43');[A1,B1].some(M=>Math.hypot(X-M[0],Y-M[1])<21)&&O(n)}return o[2]<4})
+}D(...A1,14,'#4cf');D(...B1,14,'#f7c')
+if(on)T(s,90,48);else{x.fillStyle='#0129';x.fillRect(0,0,W,H);T('TWIN ORBIT',v-40,48);T(E?`Score ${s}   Best ${b}`:'Tap to reverse. Match colors, dodge red.',v,E?22:15);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',v+36,18)}
+requestAnimationFrame(F)}
+F(0)</script>

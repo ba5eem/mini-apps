@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Snail Tank</title><meta name=icon content=🐌><meta name=theme-color content=#164><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;overflow:hidden;background:#164;font:17px system-ui;color:#fff;user-select:none;-webkit-user-select:none}canvas{display:block;touch-action:none}#h{position:fixed;top:56px;left:0;right:0;text-align:center;font-weight:700;pointer-events:none}#h small{display:block;font-weight:400;opacity:.8;margin-top:4px}#b{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:20px;right:20px;height:58px;border:0;border-radius:29px;background:#fd5;color:#530;font:700 18px system-ui}#b:disabled{opacity:.5}</style><canvas id=c></canvas><div id=h></div><button id=b></button><script>
+let x=c.getContext('2d'),W,H,F=[],S,g=0,P,col=['#e74','#fb3','#a6e','#4bd','#f8a','#7d5','#eee','#c84'];
+try{S=JSON.parse(localStorage.st)}catch(e){}S=S||{g:0,s:[{x:.5,z:1,c:0}]};
+let z=()=>{W=c.width=innerWidth;H=c.height=innerHeight},sv=()=>{try{localStorage.st=JSON.stringify(S)}catch(e){}},
+cost=()=>10*2**S.s.length,
+hud=()=>{h.innerHTML='🫧 '+S.g+' pearls<small>Tap the water to drop food · '+S.s.length+' snail'+(S.s.length>1?'s':'')+'</small>';b.textContent=S.s.length<12?'New snail · '+cost()+' pearls':'Tank is full!';b.disabled=S.g<cost()||S.s.length>11};
+onresize=z;z();hud();
+c.onpointerdown=e=>{if(e.clientY>130&&F.length<30)F.push({x:e.clientX,y:e.clientY,v:0})};
+b.onclick=()=>{if(S.g>=cost()){S.g-=cost();S.s.push({x:Math.random(),z:1,c:S.s.length%8});sv();hud();self.mini&&mini('buzz','success').catch(()=>{})}};
+let L=t=>{let G=H-90;x.fillStyle='#164';x.fillRect(0,0,W,H);let w=x.createLinearGradient(0,0,0,H);w.addColorStop(0,'#2a8a9a');w.addColorStop(1,'#0e4a5a');x.fillStyle=w;x.fillRect(0,0,W,G);x.fillStyle='#c9a86a';x.fillRect(0,G,W,H-G);
+for(let i=0;i<W;i+=40){x.strokeStyle='#3b7';x.lineWidth=6;x.beginPath();x.moveTo(i+20,G);x.quadraticCurveTo(i+20+Math.sin(t/900+i)*14,G-60,i+20+Math.sin(t/700+i)*8,G-90-i%70);x.stroke()}
+for(let i=F.length;i--;){let f=F[i];f.y=Math.min(G-4,f.y+1.5);x.fillStyle='#a52';x.beginPath();x.arc(f.x,f.y,4,0,7);x.fill()}
+for(let s of S.s){let p=s.x*W,y=G-4,r=16+s.z*3,n=null,d=1e9;for(let f of F)if(f.y>=G-5&&Math.abs(f.x-p)<d)d=Math.abs(f.x-p),n=f;
+if(n){let q=Math.sign(n.x-p)*Math.min(.5,d);s.x+=q/W;s.d=q<0?-1:1;if(d<r){F.splice(F.indexOf(n),1);S.g+=Math.round(s.z);if(s.z<6)s.z+=.1;sv();hud()}}
+let k=s.d||1,o=Math.sin(t/200+s.c)*1.5;x.fillStyle='#cdb';x.beginPath();x.ellipse(p+k*r*.3,y,r*1.4+o,r*.35,0,0,7);x.fill();x.fillRect(p+k*r*1.1-2,y-r*.9,4,r*.7);
+x.fillStyle=col[s.c];x.beginPath();x.arc(p-k*r*.2,y-r*.75,r,0,7);x.fill();x.strokeStyle='#0005';x.lineWidth=2;x.beginPath();for(let a=0;a<12;a+=.2)x.lineTo(p-k*r*.2+Math.cos(a*k)*a*r/12,y-r*.75+Math.sin(a*k)*a*r/12);x.stroke()}
+requestAnimationFrame(L)};requestAnimationFrame(L)</script>

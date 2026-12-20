@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pace Counter</title><meta name=icon content=🚶‍♀️><meta name=theme-color content=#3b2f63><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#3b2f63;color:#fff;font:600 17px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}#h{padding:46px 16px 0;min-height:120px}#h b{display:block;font-size:30px;font-variant-numeric:tabular-nums}#h span{opacity:.8}#p{flex:1;margin:8px 16px;border-radius:28px;background:#fff;color:#3b2f63;font-size:96px;font-weight:800;font-variant-numeric:tabular-nums;min-height:0}#p small{display:block;font-size:18px}#p:active{background:#e4dcff}#t{margin:0 16px 8px;font-weight:400;font-size:15px;opacity:.85}.r{display:flex;gap:8px;padding:0 16px 8px}.r:last-child{padding-bottom:max(16px,env(safe-area-inset-bottom))}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px}</style><div id=h><b id=s></b><span id=d></span></div><button id=p></button><p id=t>Tap the big button each time your left foot lands. One tap is one pace, two steps.</p><div class=r><button id=u>Undo</button><button id=z>Reset</button></div><div class=r><button id=k>−</button><button id=l></button><button id=m>+</button></div><div class=r><button id=cb>Calibrate over 100 yd</button></div><script>
+let n=0,pl=1.5,cal=0,AC
+try{n=+localStorage.pcn||0;pl=+localStorage.pcl||1.5}catch(e){}
+let sv=()=>{try{localStorage.pcn=cal?keep:n;localStorage.pcl=pl}catch(e){}}
+let ui=()=>{let m=n*pl
+p.innerHTML=n+'<small>'+(cal?'paces over 100 yd':'paces')+'</small>'
+s.textContent=cal?'Calibrating':m<1609?Math.round(m*3.281)+' ft':(m/1609.34).toFixed(2)+' mi'
+d.textContent=cal?'Walk 100 yd, then tap Done':(m/1609.34).toFixed(2)+' miles · '+Math.round(m*1.0936)+' yards'
+l.textContent=(pl*3.281).toFixed(1)+' ft';cb.textContent=cal?'Done':'Calibrate over 100 yd';sv()}
+let tick=()=>{try{AC=AC||new AudioContext;let o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.04)}catch(e){}
+self.mini&&mini('buzz','light').catch(()=>{})}
+p.onclick=()=>{n++;tick();ui()}
+u.onclick=()=>{n&&n--;ui()}
+z.onclick=()=>{n=0;ui()}
+k.onclick=()=>{pl=Math.max(.5,pl-.01);ui()}
+m.onclick=()=>{pl=Math.min(3,pl+.01);ui()}
+let keep=0
+cb.onclick=()=>{if(!cal){keep=n;n=0;cal=1;t.textContent='Mark 100 yd on a track or map. Tap each left-foot landing as you walk it at your normal pace.'}
+else{if(n>10)pl=91.44/n;t.textContent=n>10?'Your pace is now '+pl.toFixed(2)+' m.':'Too few paces to calibrate. Kept your old pace.';n=keep;cal=0}ui()}
+ui()</script>

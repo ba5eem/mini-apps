@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Color Blind Preview</title><meta name=icon content=🥽><meta name=theme-color content=#20242c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#20242c;color:#fff;font:15px/1.35 system-ui;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:22px}header{height:120px;padding:56px 16px 0}#i{color:#bcc}canvas{flex:1;min-height:0;margin:0 12px;border-radius:14px;background:#fff;touch-action:none}.r{display:flex;gap:6px;padding:8px 12px 0}button{flex:1;min-height:46px;border:0;border-radius:12px;font:inherit;color:#fff;background:#3a404c;padding:0 2px}.on{background:#fff;color:#000;font-weight:700}#p button{border:3px solid #0000}#p .on{border-color:#fff}footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}</style><header><h1>Color Blind Preview</h1><div id=i></div></header><canvas id=v></canvas><footer><div class=r id=p></div><div class=r id=w></div><div class=r><button id=u>Undo</button><button id=x>Clear</button><button id=e>Sample</button></div></footer><script>
+let C=['#e53935','#43a047','#1e88e5','#fdd835','#fb8c00','#8e24aa','#ec407a','#000'],col=C[0],vw=0,
+V=[['Normal','Your drawing as you see it.'],['Protan','Red-weak: about 1 in 100 men. Reds look dark.'],['Deutan','Green-weak: the most common, about 1 in 20 men.'],['Tritan','Blue-yellow: rare, about 1 in 10,000 people.'],['Mono','No color at all: very rare.']],
+M=[0,[.152286,1.052583,-.204868,.114503,.786281,.099216,-.003882,-.048116,1.051998],[.367322,.860646,-.227968,.280085,.672501,.047413,-.01182,.04294,.968881],[1.255528,-.076749,-.178779,-.078411,.930809,.147602,.004733,.691367,.3039],[.2126,.7152,.0722,.2126,.7152,.0722,.2126,.7152,.0722]],
+L=[],G=[],d=document.createElement('canvas'),D=d.getContext('2d'),X=v.getContext('2d'),S=[],q
+for(let i=0;i<256;i++){let c=i/255;L[i]=c<.04045?c/12.92:((c+.055)/1.055)**2.4}
+for(let i=0;i<4096;i++){let c=i/4095;G[i]=255*(c<.0031308?12.92*c:1.055*c**(1/2.4)-.055)+.5|0}
+let mk=(h,t,f)=>{let b=document.createElement('button');b.innerHTML=t;b.onclick=f;h.append(b);return b},
+pick=(h,i)=>[...h.children].map((c,j)=>c.classList.toggle('on',i==j))
+let show=()=>{q=0;X.drawImage(d,0,0);i.textContent=V[vw][1]+(vw?' An approximation.':'');if(!vw)return
+let m=M[vw],im=X.getImageData(0,0,v.width,v.height),a=im.data,c=(x,n)=>G[Math.max(0,Math.min(4095,x*4095|0))]
+for(let k=0;k<a.length;k+=4){let r=L[a[k]],g=L[a[k+1]],b=L[a[k+2]];a[k]=c(m[0]*r+m[1]*g+m[2]*b);a[k+1]=c(m[3]*r+m[4]*g+m[5]*b);a[k+2]=c(m[6]*r+m[7]*g+m[8]*b)}
+X.putImageData(im,0,0)},Q=()=>q||(q=requestAnimationFrame(show))
+let save=()=>{S.push(D.getImageData(0,0,d.width,d.height));S.length>20&&S.shift()},
+wipe=()=>{D.fillStyle='#fff';D.fillRect(0,0,d.width,d.height)},
+samp=()=>{save();wipe();let W=d.width,H=d.height;C.slice(0,7).map((c,k)=>{D.fillStyle=c;D.beginPath();D.arc(W*(.2+.3*(k%3)),H*(.15+.25*(k/3|0)),W*.12,0,7);D.fill()});D.fillStyle='#000';D.font='bold '+W/9+'px system-ui';D.textAlign='center';D.fillText('Draw here',W/2,H*.85);Q()}
+C.map((c,k)=>{let b=mk(p,'',()=>{col=c;pick(p,k)});b.style.background=c;b.ariaLabel='Color '+(k+1)})
+V.map((n,k)=>mk(w,n[0],()=>{vw=k;pick(w,k);show()}))
+pick(p,0);pick(w,0)
+u.onclick=()=>{S.length&&D.putImageData(S.pop(),0,0);Q()};x.onclick=()=>{save();wipe();Q()};e.onclick=samp
+let P,f=z=>{let r=v.getBoundingClientRect();return[(z.clientX-r.left)*v.width/r.width,(z.clientY-r.top)*v.height/r.height]}
+v.onpointerdown=z=>{save();P=f(z);v.onpointermove(z)}
+v.onpointermove=z=>{if(!P)return;let n=f(z);D.strokeStyle=col;D.lineWidth=v.width/22;D.lineCap='round';D.beginPath();D.moveTo(...P);D.lineTo(...n);D.stroke();P=n;Q()}
+onpointerup=onpointercancel=()=>P=0
+let r=v.getBoundingClientRect();d.width=v.width=r.width*1.5|0;d.height=v.height=r.height*1.5|0;samp();S=[]</script>

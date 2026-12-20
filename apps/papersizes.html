@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Paper Sizes</title><meta name=icon content=📂><meta name=theme-color content=#1e3a5f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#1e3a5f;color:#fff;font:600 16px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}#h{padding:50px 16px 0;min-height:120px}#h b{display:block;font-size:22px}#h span{font-weight:400;opacity:.85}canvas{flex:1;min-height:0;width:100%}#g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 12px max(16px,env(safe-area-inset-bottom))}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;border-bottom:4px solid var(--c)}.on{background:#fff4}#u{grid-column:span 2}</style><div id=h><b id=s>Paper Sizes</b><span id=d>Tap sizes to compare them at the same scale</span></div><canvas id=c></canvas><div id=g></div><script>
+let P='A2 420 594,A3 297 420,A4 210 297,A5 148 210,A6 105 148,B4 250 353,B5 176 250,Letter 215.9 279.4,Legal 215.9 355.6,Tabloid 279.4 431.8,Card 88.9 50.8,Photo 101.6 152.4'.split(',').map((l,i)=>{let[n,w,h]=l.split(' ');return{n,w:+w,h:+h,c:`hsl(${i*137%360} 85% 65%)`}})
+let on=new Set(['A4','Letter']),last='A4',I=0,x=c.getContext('2d')
+try{on=new Set(JSON.parse(localStorage.pps));I=+localStorage.ppu||0}catch(e){}
+let f=v=>I?(v/25.4).toFixed(2).replace(/\.?0+$/,'')+' in':Math.round(v*10)/10+' mm'
+P.map(p=>{let b=document.createElement('button');b.textContent=p.n;b.style.setProperty('--c',p.c);b.onclick=()=>{on.delete(p.n)?last=[...on].pop():(on.add(p.n),last=p.n);draw()};p.b=b;g.append(b)})
+let u=document.createElement('button');u.id='u';u.onclick=()=>{I=1-I;draw()};g.append(u)
+let draw=()=>{let D=devicePixelRatio,W=c.clientWidth,H=c.clientHeight,S=P.filter(p=>on.has(p.n)),mw=Math.max(1,...S.map(p=>p.w)),mh=Math.max(1,...S.map(p=>p.h)),k=Math.min((W-30)/mw,(H-20)/mh)
+c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)
+let ox=(W-mw*k)/2,oy=(H-mh*k)/2
+S.sort((a,b)=>b.w*b.h-a.w*a.h).map(p=>{x.fillStyle=p.c.replace(')',' / .15)');x.strokeStyle=p.c;x.lineWidth=3;x.fillRect(ox,oy+(mh-p.h)*k,p.w*k,p.h*k);x.strokeRect(ox,oy+(mh-p.h)*k,p.w*k,p.h*k)
+x.fillStyle=p.c;x.font='700 14px system-ui';x.textAlign='right';x.fillText(p.n,ox+p.w*k-6,oy+(mh-p.h)*k+18)})
+P.map(p=>p.b.classList.toggle('on',on.has(p.n)))
+let L=P.find(p=>p.n==last&&on.has(p.n))
+s.textContent=L?L.n:'Paper Sizes';d.textContent=L?f(L.w)+' × '+f(L.h):'Tap sizes to compare them at the same scale'
+u.textContent=I?'Inches':'Millimeters'
+try{localStorage.pps=JSON.stringify([...on]);localStorage.ppu=I}catch(e){}}
+onresize=draw;draw()</script>

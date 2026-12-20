@@ -87,3 +87,13 @@ W8: Hot Potato taps while wiggling; Night Driver hum; Snowball/Night Driver diff
 - Pickers and keyboards: Hiking Turnaround, Trip Prep Countdown, Pop-up Shop, Room Booking Sign, Category Rush keyboard, decimal keypads in Wave 10 calculators.
 - Share/copy: Business Card share, Elevator Pitch copy, Logo Doodle press-and-hold save.
 - Looks: Font Pairing Preview pairs differ on iOS, Light Writing Guide red readable, Wandering Planchette letters fit, Fossil Timeline scroll, Song Idea Pad key latency, Arrow Path 6×6 build time.
+
+## Wave 11 and the arcade batch
+- New icons show correctly (Infinity, Wheel of Dharma, Projector and others).
+- Arcade hold controls feel right: Magnet Core, Drifter, Splitter, Beacon. Sounds play after the first tap.
+- Gravity Well is not too hard at the start. Beat Ring and Pulse Ring timing feel fair on the phone.
+- Loop Pedal and Bubble Blower use the microphone; check the permission prompt.
+- Rain Stick tilt, Bearing Keeper compass, Trip Walk steps, Navigation by Sun.
+- Thread Pitch and Footprint Ruler: on-screen inches match a real ruler after calibration.
+- Speech works in Sight Words, First Sounds and Sneeze Counter.
+- Confirm dialogs in Market Stall and Table Turnover; Tooth Brushing beeps.
