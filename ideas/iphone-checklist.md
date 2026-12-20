@@ -57,3 +57,15 @@ W7: Chase the Dot finger-lift ends; Wall Climber tide speed
 W7: Go/No-Go tap timing; Map Memory emoji pins on canvas
 W7: States of Matter hold-to-repeat; quiz apps share localStorage key 'b' (check Mini Reader isolates storage per app)
 W7: Slitherlink & Masyu line drawing
+W8: SWOT Board copy; Sales Tally confirm()
+W8: speech in Simon Says/Hide and Seek/Sardines; share sheet in card/toast/thank-you apps; Birthday card confirm(); Tree Age dropdown/keypad
+W8: Pancake Flip timing & buzz
+W8: Parking meter/laundry alerts (screen on, buzz w/o tap); Sticky Notes paste; Tap Code sounds
+W8: Gentle Alarm foreground/locked sound; time pickers in dark mode
+W8: Snack Roulette buzz; Weird Fact Flip 3D flip; Lucky Color theme; Rest Stop Timer alerts
+W8: Chopstick Practice slip speed
+W8: Tie-Dye restore & twist speed; Marbling smoothness; icons 👚 🍥 🔯
+W8: Unblock Car generation lag & drag; Knight's Tour 43px squares
+W8: Clap Counter mic; Rhythm Notation tap timing; Gong long rolls; Handbells multi-touch
+W8: Wave Lab tone; Lever Lab tall stacks/buzz; Sound Speed timer responsiveness
+W8: Hot Potato taps while wiggling; Night Driver hum; Snowball/Night Driver difficulty

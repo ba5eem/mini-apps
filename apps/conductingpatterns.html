@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Conducting Patterns</title><meta name=icon content=🙌><meta name=theme-color content=#14332e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 16px 20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:#14332e;color:#fff;font:600 18px system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;flex:1}.r{display:flex;gap:10px;margin:10px 0}canvas{width:100%;max-width:420px;aspect-ratio:1;background:#0f2622;border-radius:18px}.on,#g{background:#fff;color:#14332e}input{width:100%;accent-color:#7fe0c3;height:44px}#d{min-height:48px}</style><div id=d></div><canvas id=c width=600 height=600></canvas><div class=r id=b></div><label><span id=o></span> beats a minute<input id=i type=range min=40 max=160></label><div class=r><button id=g>Start</button></div><script>
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let X=c.getContext('2d'),n=+save('cn')||4,v=+save('cv')||72,on=0,A,at,k,t0=performance.now()
+let P={2:[[300,470],[370,330]],3:[[300,470],[480,370],[330,190]],4:[[300,470],[140,370],[470,370],[330,190]],6:[[300,470],[220,430],[130,370],[400,410],[490,360],[330,190]]}
+let D={2:'Down, then up',3:'Down, out to the right, up',4:'Down, left, right, up',6:'Down, two to the left, two to the right, up'}
+let pt=(j,u)=>{let p=P[n],a=p[j],b=p[(j+1)%n],e=u*u*(3-2*u),m=[(a[0]+b[0])/2,Math.min(a[1],b[1])-110];return[0,1].map(q=>(1-e)*(1-e)*a[q]+2*e*(1-e)*m[q]+e*e*b[q])}
+let tone=(t,f)=>{let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(A.destination);o.start(t);o.stop(t+.06)}
+let frame=()=>{let B=60/v,s=(performance.now()-t0)/1e3/B,j=Math.floor(s)%n,u=s%1;X.clearRect(0,0,600,600);X.lineWidth=6;X.lineCap='round';X.strokeStyle='#7fe0c333';X.beginPath();for(let q=0;q<n;q++)for(let w=0;w<=1;w+=.05)X.lineTo(...pt(q,w));X.stroke()
+X.font='bold 34px system-ui';X.textAlign='center';P[n].map((p,q)=>{X.fillStyle=q==j&&u<.25?'#ffd166':'#7fe0c3';X.beginPath();X.arc(p[0],p[1],10,0,7);X.fill();X.fillText(q+1,p[0]+(p[0]<300?-34:34),p[1]+40)})
+X.strokeStyle='#fff';X.beginPath();for(let w=Math.max(0,u-.35);w<=u;w+=.03)X.lineTo(...pt(j,w));X.stroke();let h=pt(j,u);X.fillStyle='#fff';X.beginPath();X.arc(h[0],h[1],22,0,7);X.fill();requestAnimationFrame(frame)}
+let beat=()=>{while(on&&at<A.currentTime+.12){tone(at,k++%n?880:1320);at+=60/v}}
+let ui=()=>{o.textContent=i.value=v;d.textContent=n+' beats: '+D[n];g.textContent=on?'Stop clicks':'Start clicks';[...b.children].map(e=>e.className=e.textContent==n?'on':'');save('cn',n);save('cv',v)}
+let sync=()=>{t0=performance.now();if(on){k=0;at=A.currentTime+.02}}
+for(let q of[2,3,4,6]){let e=document.createElement('button');e.textContent=q;e.onclick=()=>{n=q;sync();ui()};b.append(e)}
+i.oninput=()=>{v=+i.value;sync();ui()}
+g.onclick=()=>{on=!on;if(on){A=A||new AudioContext;A.resume();sync();self.H=self.H||setInterval(beat,25)}ui()}
+ui();frame()</script>

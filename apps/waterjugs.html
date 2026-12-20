@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Water Jugs</title><meta name=icon content=🧃><meta name=theme-color content=#0e2a33><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(30px + env(safe-area-inset-bottom));background:#0e2a33;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:14px 6px;min-height:48px}h1{margin:0 0 6px;font-size:30px}p{margin:0 0 14px}.m{background:#fff;color:#0e2a33}.r{display:flex;gap:10px;max-width:380px;margin:0 auto 10px}.r>*{flex:1}.j{display:flex;flex-direction:column;gap:8px;align-items:center}.v{position:relative;width:100px;border:4px solid #cde;border-top:0;border-radius:0 0 18px 18px;overflow:hidden;background:repeating-linear-gradient(#0000 0 calc(var(--u) - 1px),#fff3 0 var(--u))}.w{position:absolute;bottom:0;left:0;right:0;background:#3ab0e0;transition:height .35s}.v b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;text-shadow:0 1px 3px #000}.j button{width:100%}:disabled{opacity:.35}#d{color:#ffd166}</style><h1 id=m>Water Jugs</h1><p id=t></p><p id=d></p><div class=r style=align-items:end id=g></div><div class=r><button id=u>Undo</button><button id=z>Restart</button><button id=n class=m>Next</button></div><script>
+let V=[[3,5,4],[2,5,1],[4,7,5],[3,7,5],[5,8,2],[4,9,6],[5,11,7],[7,10,8],[6,11,9],[8,13,3],[9,14,10],[7,12,11]],lv=0,J,H,mv,par,B={},won
+try{B=JSON.parse(localStorage.wjBest)||{};lv=+localStorage.wjLv||0}catch(e){}
+let el=(t,p,h)=>{let e=document.createElement(t);if(h)e.innerHTML=h;p.append(e);return e}
+let step=(s,a)=>{let[A,Bc]=V[lv],x=s[0],y=s[1],c=[A,Bc];s=[x,y];let i=a>>1,o=1-i
+if(a%2==0&&a<4)s[i]=c[i];else if(a<4)s[i]=0;else{i=a-4;o=1-i;let q=Math.min(s[i],c[o]-s[o]);s[i]-=q;s[o]+=q}return s}
+let bfs=()=>{let f={'0,0':1},q=[[0,0]],d=0;while(q.length){let nx=[];for(let s of q){if(s.includes(V[lv][2]))return d;for(let a=0;a<6;a++){let w=step(s,a);if(!f[w]){f[w]=1;nx.push(w)}}}q=nx;d++}}
+let go=a=>{if(won)return;H.push(J);J=step(J,a);mv++;if(J.includes(V[lv][2])){won=1;if(!B[lv]||mv<B[lv])B[lv]=mv;try{localStorage.wjBest=JSON.stringify(B)}catch(e){}}draw()}
+let setup=()=>{J=[0,0];H=[];mv=0;won=0;par=bfs();g.innerHTML='';let mx=V[lv][1]
+V[lv].slice(0,2).map((c,i)=>{let j=el('div',g);j.className='j';let v=el('div',j,'<i class=w></i><b></b>');v.className='v';v.style.height=c*230/mx+'px';v.style.setProperty('--u',230/mx+'px');el('span',j).textContent=c+' L jug'
+;[['Fill',i*2],['Empty',i*2+1],[i?'⬅ Pour':'Pour ➡',4+i]].map(([l,a])=>{let b=el('button',j);b.textContent=l;b.onclick=()=>go(a)})});draw()}
+let draw=()=>{let[A,Bc,T]=V[lv];[...g.querySelectorAll('.v')].map((v,i)=>{v.firstChild.style.height=J[i]/[A,Bc][i]*100+'%';v.lastChild.textContent=J[i]})
+m.textContent=won?'Exactly '+T+' liters!':'Level '+(lv+1)+' of '+V.length
+t.textContent='Get exactly '+T+' liters in one jug. Moves: '+mv+' · Par: '+par
+d.textContent=won?(mv<=par?'⭐⭐⭐ Perfect!':'Solved. Try for par.'):B[lv]?'Your best: '+B[lv]+' moves':''
+u.disabled=!H.length||won;n.textContent=lv<V.length-1?'Next':'First'}
+u.onclick=()=>{J=H.pop();mv--;draw()}
+z.onclick=setup
+n.onclick=()=>{lv=(lv+1)%V.length;try{localStorage.wjLv=lv}catch(e){}setup()}
+setup()</script>

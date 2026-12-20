@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rope Swing</title><meta name=icon content=🐒><meta name=theme-color content=#1d4d3a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1d4d3a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,on=0,s=0,b=0,l=0,w=0,K,h,px,py,vx,vy,L,th,om,cx=0,A,G=1400,R=Math.random,gt
+try{b=+localStorage.rsw||0}catch(e){}
+let S=f=>{if(!A)return;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+.15);o.connect(g).connect(A.destination);o.start();o.stop(n+.15)}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let Hk=()=>{let q=K[K.length-1];K.push({x:q.x+170+R()*Math.min(150,50+s*6),y:H*(.22+R()*.22),v:0})}
+let N=()=>{K=[{x:W*.3,y:H*.3,v:1}];for(let i=0;i<8;i++)Hk();h=K[0];L=170;th=-1.1;om=0;s=0;cx=0;on=1}
+let At=q=>{let dx=px-q.x,dy=py-q.y;L=Math.max(60,Math.hypot(dx,dy));th=Math.atan2(dx,dy);om=(vx*Math.cos(th)-vy*Math.sin(th))/L;h=q;if(!q.v){q.v=1;s++;S(660)}else S(440)}
+let Nr=()=>{let m,d=280;K.forEach(q=>{let e=Math.hypot(px-q.x,py-q.y);if(q.x>px-40&&q!=gt&&e<d){d=e;m=q}});return m}
+onpointerdown=e=>{A=A||new AudioContext;A.resume();if(e.clientY<120&&on)return;if(!on){if(performance.now()>w)N();return}if(h){vx=L*om*Math.cos(th);vy=-L*om*Math.sin(th);gt=h;h=0;S(330)}else{let q=Nr();if(q)At(q)}}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d4d3a');g.addColorStop(1,'#0b2219');x.fillStyle=g;x.fillRect(0,0,W,H)
+x.fillStyle='#062';for(let i=0;i<9;i++){let X=((i*97-cx*.3)%(W+120)+W+120)%(W+120)-60;x.fillRect(X,H*.1,14,H)}
+x.fillStyle='#3a8';x.fillRect(0,H-40,W,40);x.fillStyle='#4b9';T('~ ~ ~ ~ ~ ~',H-14,20,'#7dc')
+if(on){if(h){om+=-G/L*Math.sin(th)*e;th+=om*e;px=h.x+L*Math.sin(th);py=h.y+L*Math.cos(th)}else{vy+=G*e;px+=vx*e;py+=vy*e;if(py>H-30){on=0;b=Math.max(b,s);w=n+700;try{localStorage.rsw=b}catch(e){}S(150)}}
+cx+=(px-W*.35-cx)*Math.min(1,e*3);while(K[K.length-1].x<cx+W*2)Hk();K=K.filter(q=>q.x>cx-200||q==h)}
+x.save();x.translate(-cx,0)
+K&&K.forEach(q=>{D(q.x,q.y,9,q.v?'#fd4':'#cba');x.strokeStyle='#432';x.lineWidth=4;x.beginPath();x.moveTo(q.x,0);x.lineTo(q.x,q.y-8);x.stroke()})
+if(K){if(h){x.strokeStyle='#dc9';x.lineWidth=3;x.beginPath();x.moveTo(h.x,h.y);x.lineTo(px,py);x.stroke()}else if(on){let q=Nr();if(q){x.setLineDash([6,8]);x.strokeStyle='#fff8';x.beginPath();x.moveTo(px,py);x.lineTo(q.x,q.y);x.stroke();x.setLineDash([])}}
+D(px,py,16,'#a63');D(px,py-14,11,'#a63');D(px-4,py-15,2,'#000');D(px+4,py-15,2,'#000')}
+x.restore()
+if(on){T(s,90,44);T(h?'Tap to let go':'Tap to grab the nearest hook',H-60,17)}
+else{T('ROPE SWING',H*.5,44);T(K?`Score ${s}   Best ${b}`:'Tap to let go at the top of the swing,',H*.5+38,K?22:16);T(K?'':'tap again to grab the next hook.',H*.5+62,16);T(b?`Best ${b}. Tap to play`:'Tap to play',H*.5+104,20,'#fd4')}
+requestAnimationFrame(F)}
+F(0)</script>

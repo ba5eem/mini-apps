@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Skyline Silhouette</title><meta name=icon content=🌇><meta name=theme-color content=#ff8c42><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;overflow:hidden;font:600 15px system-ui;user-select:none;-webkit-user-select:none;color:#fff}canvas{position:fixed;inset:0;touch-action:none}#m{position:fixed;top:64px;width:100%;text-align:center;pointer-events:none;text-shadow:0 1px 4px #0008}#b{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 10px max(14px,env(safe-area-inset-bottom));background:#0006}button{flex:1;min-height:50px;font:inherit;color:#fff;background:#fff2;border:0;border-radius:12px}</style><canvas id=c></canvas><p id=m>Drag up and down to build your skyline.</p><div id=b><button id=s>Sunset</button><button id=w>Lights off</button><button id=t>Spires</button><button id=r>Clear</button></div><script>
+let x=c.getContext('2d'),d=devicePixelRatio,W,H,B=22,N=40,h=[],sp=[],K=[['Sunset',['#3d1c5c','#c0396b','#ff8c42','#ffd36b'],'#fff1b8'],['Dusk',['#0f1a3d','#4b3f8f','#c86f9b'],'#ffd9e6'],['Dawn',['#5fa8d3','#f6c6a4','#ffe7b3'],'#fff'],['Night',['#02030d','#101a3f'],'#eee8c8']],ki=0,wn=0,pr=null,G=0,dn=0
+let ld=()=>{try{let o=JSON.parse(localStorage.skyl);h=o.h;sp=o.s;ki=o.k;wn=o.w}catch(e){}},sv=()=>{try{localStorage.skyl=JSON.stringify({h,s:sp,k:ki,w:wn})}catch(e){}}
+let S=()=>{W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(d,0,0,d,0,0);G=H-80;dr()}
+let rnd=i=>(Math.sin(i*91.7)*4e4)%1
+let dr=()=>{let k=K[ki],g=x.createLinearGradient(0,0,0,G);k[1].forEach((v,i)=>g.addColorStop(i/(k[1].length-1),v));x.fillStyle=g;x.fillRect(0,0,W,H)
+if(ki==3)for(let i=0;i<70;i++){x.fillStyle='#fff'+(i%3+5);x.fillRect(Math.abs(rnd(i))*W,Math.abs(rnd(i+99))*G*.7,1.5,1.5)}
+x.fillStyle=k[2];x.beginPath();x.arc(W*.62,G-(ki==2?H*.3:ki==0?H*.4:G*.7),ki==3?24:56,0,7);x.fill()
+x.fillStyle='#0b0b12';x.fillRect(0,G,W,H);for(let i=0;i<N;i++){let v=h[i]||0;if(!v)continue;let X=i*B;x.fillRect(X,G-v,B+.5,v)
+if(sp[i]){x.beginPath();x.moveTo(X+3,G-v);x.lineTo(X+B/2,G-v-v*.35);x.lineTo(X+B-3,G-v);x.fill()}
+if(wn){x.fillStyle='#ffd77a';for(let y=G-v+10;y<G-8;y+=12)for(let q=4;q<B-5;q+=7)rnd(i*31+y*7+q)>.25&&x.fillRect(X+q,y,3,5);x.fillStyle='#0b0b12'}}}
+let put=(X,Y)=>{let i=X/B|0;if(i<0||i>=N)return;let v=Math.max(0,Math.round((G-Y)/16)*16);let a=pr==null?i:pr;for(let j=Math.min(a,i);j<=Math.max(a,i);j++)h[j]=v;pr=i;dr()}
+c.onpointerdown=e=>{pr=null;dn=1;m.style.display='none';put(e.clientX,e.clientY)}
+c.onpointermove=e=>{dn&&put(e.clientX,e.clientY)}
+onpointerup=()=>{dn&&sv();pr=null;dn=0}
+s.onclick=()=>{ki=(ki+1)%K.length;s.textContent=K[ki][0];dr();sv()}
+w.onclick=()=>{wn^=1;w.textContent='Lights '+(wn?'on':'off');dr();sv()}
+t.onclick=()=>{sp=h.map((v,i)=>v>G*.35&&rnd(i)>.5?1:0);dr();sv()}
+r.onclick=()=>{h=[];sp=[];dr();sv();m.style.display=''}
+ld();h.length||(h=[...Array(N)].map((_,i)=>i>2&&i<37?(48+Math.abs(rnd(i))*260|0)>>4<<4:0),wn=1);s.textContent=K[ki][0];w.textContent='Lights '+(wn?'on':'off');onresize=S;S();h.some(v=>v)&&(m.style.display='none')
+</script>

@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Laundry Timer</title><meta name=icon content=🧦><meta name=theme-color content=#2a5d8f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#2a5d8f;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:8px;min-height:48px;min-width:44px}#h{height:96px;display:flex;flex-direction:column;justify-content:flex-end}#n{font:800 64px/1 system-ui;font-variant-numeric:tabular-nums}.st{display:flex;align-items:center;gap:8px;background:#fff1;border-radius:14px;padding:8px 10px;margin:8px 0;text-align:left}.st span{flex:1}.st b{min-width:64px;text-align:center}.cur{outline:3px solid #9fe3ff}.dn{opacity:.5}.on{background:#9fe3ff;color:#123}.r{display:flex;gap:8px;margin:14px 0}.r>*{flex:1}p{margin:8px 0;opacity:.85}</style><div id=h><div id=n>Ready</div><div id=e>Set your stages, then start</div></div><div id=L></div><p id=m></p><div class=r><button id=go class=on>Start wash</button><button id=cx>Reset</button></div><script>
+let S={d:[45,10,60],i:-1,end:0,a:0},N=['🧼 Wash','🔁 Extra rinse/spin','🌀 Dry'],A,P=n=>String(n).padStart(2,'0')
+try{S=Object.assign(S,JSON.parse(localStorage.lyt))}catch(e){}
+let sv=()=>{try{localStorage.lyt=JSON.stringify(S)}catch(e){}},
+bp=k=>{try{A=A||new AudioContext();for(let i=0;i<k;i++){let o=A.createOscillator(),g=A.createGain(),w=A.currentTime+i*.35;o.frequency.value=i%2?660:880;g.gain.setValueAtTime(.4,w);g.gain.exponentialRampToValueAtTime(.001,w+.3);o.connect(g).connect(A.destination);o.start(w);o.stop(w+.31)}}catch(e){}try{self.mini&&mini('buzz','success')}catch(e){}},
+ad=(k,v)=>{S.d[k]=Math.max(0,Math.min(240,S.d[k]+v));sv();dr()},
+nx=()=>{let j=S.i+1;while(j<3&&!S.d[j])j++;return j},
+dr=()=>{L.innerHTML=N.map((x,k)=>'<div class="st'+(k==S.i?' cur':k<S.i?' dn':'')+'"><span>'+x+'</span><button onclick=ad('+k+',-5)>−</button><b>'+(S.d[k]?S.d[k]+' min':'skip')+'</b><button onclick=ad('+k+',5)>+</button></div>').join('')
+let l=S.end-Date.now(),s=Math.max(0,Math.ceil(l/1e3)),j=nx()
+if(S.i>=0&&S.end){n.textContent=(s/60|0)+':'+P(s%60);e.textContent=N[S.i]+' · done at '+new Date(S.end).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})
+if(l<=0){n.textContent='Done';m.textContent=j<3?'Move the load, then start '+N[j].replace(/^\S+ /,'').toLowerCase():'All done! Fold it while it is warm.';if(!S.a)S.a=1,sv(),bp(5)}else m.textContent='Keep this open to hear the alert.'}
+else n.textContent='Ready',e.textContent='Set your stages, then start',m.textContent=''
+go.textContent=j<3?'Start '+N[j].replace(/^\S+ /,'').toLowerCase():'Start over';document.body.style.background=S.end&&l<=0?'#1e7a52':''}
+go.onclick=()=>{try{A=A||new AudioContext();A.resume()}catch(e){}let j=nx();if(j>2){S.i=-1;S.end=0;j=nx()}if(j>2)return m.textContent='Give at least one stage some time.';S.i=j;S.end=Date.now()+S.d[j]*6e4;S.a=0;sv();dr()}
+cx.onclick=()=>{S.i=-1;S.end=0;sv();dr()}
+setInterval(dr,1e3);dr()</script>

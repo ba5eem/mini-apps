@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Name That Rhythm</title><meta name=icon content=🪇><meta name=theme-color content=#3a1f4d><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 16px 20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:#3a1f4d;color:#fff;font:600 18px system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:50px;flex:1}.r{display:flex;gap:10px;margin:10px 0}#C button{display:block;width:100%;padding:4px;margin:8px 0;background:#fbf7ec;border:4px solid #fbf7ec}#C canvas{width:100%;display:block}#C .y{border-color:#2ecc71}#C .n{border-color:#e74c3c}.on{background:#fff;color:#3a1f4d}#m{min-height:46px}</style><div id=s></div><div class=r id=L></div><div id=m>Press Play, listen, and pick the bar you heard.</div><div id=C></div><div class=r><button id=g>Play</button><button id=x>Next</button></div><script>
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let A,lv=+save('nl')||1,best=+save('nb')||0,st=0,Q,a,done,B=.6
+let O={q:[0],e:[0,.5],r:[],h:[0],s:[0,.25,.5,.75]},W={h:2}
+let on=b=>{let o=[],n=0;for(let t of b){for(let x of O[t])o.push(n+x);n+=W[t]||1}return o}
+let make=()=>{let k='qqrhees'.slice(0,lv>2?7:lv>1?6:4),b,n;do{b=[];n=0;while(n<4){let t=k[Math.random()*k.length|0];if(t=='h'&&n>2)continue;b.push(t);n+=W[t]||1}}while(on(b).length<2);return b}
+let tone=(at,f,d,g,y)=>{let o=A.createOscillator(),e=A.createGain();o.type=y||'sine';o.frequency.value=f;e.gain.setValueAtTime(g,at);e.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(e).connect(A.destination);o.start(at);o.stop(at+d)}
+let draw=(R,c)=>{let X=c.getContext('2d'),Y=125,w=160,n=0;X.fillStyle='#111';X.fillRect(20,Y-1,680,3);X.lineWidth=5
+let hd=(x,f)=>{X.beginPath();X.ellipse(x,Y,17,12,-.4,0,7);f?X.fill():X.stroke();X.fillRect(x+13,Y-95,5,95)}
+for(let t of R){let x=60+n*w;if(t=='q')hd(x,1);if(t=='h')hd(x,0);if(t=='e'){hd(x,1);hd(x+80,1);X.fillRect(x+13,Y-97,85,14)}if(t=='s'){for(let i=0;i<4;i++)hd(x+i*36,1);X.fillRect(x+13,Y-97,113,12);X.fillRect(x+13,Y-77,113,10)}if(t=='r'){X.beginPath();X.moveTo(x-6,Y-80);X.lineTo(x+10,Y-60);X.lineTo(x-6,Y-40);X.lineTo(x+10,Y-20);X.stroke()}n+=W[t]||1}}
+let ui=()=>{s.textContent='Streak '+st+' · Best '+best;[...L.children].map((b,i)=>b.className=i+1==lv?'on':'')}
+let key=b=>b.join('')
+let next=()=>{Q=[];while(Q.length<3){let b=make();if(!Q.some(q=>key(on(q))==key(on(b))))Q.push(b)}a=Math.random()*3|0;done=0;C.innerHTML='';Q.map((b,i)=>{let k=document.createElement('button'),c=document.createElement('canvas');c.width=720;c.height=150;k.setAttribute('aria-label','Choice '+(i+1));k.append(c);draw(b,c);k.onclick=()=>pick(i,k);C.append(k)});m.textContent='Press Play, listen, and pick the bar you heard.';ui()}
+let pick=(i,k)=>{if(done)return;if(!A)return m.textContent='Press Play first.';done=1;C.children[a].className='y';if(i==a){st++;best=Math.max(best,st);save('nb',best);m.textContent='Yes! Press Next.';if(self.mini)mini('buzz','success').catch(()=>0)}else{k.className='n';st=0;m.textContent='Not that one. The green bar was played.'}ui()}
+g.onclick=()=>{A=A||new AudioContext;A.resume();let t=A.currentTime+.15;for(let i=0;i<8;i++)tone(t+i*B,i%4?900:1300,.05,.2);for(let o of on(Q[a]))tone(t+(4+o)*B,520,.15,.7,'triangle')}
+x.onclick=next
+;['Quarters','Eighths','Sixteenths'].map((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{lv=i+1;save('nl',lv);st=0;next()};L.append(b)})
+next()</script>

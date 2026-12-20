@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tap Code</title><meta name=icon content=🔨><meta name=theme-color content=#2e3440><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#2e3440;color:#eceff4;font:600 17px/1.4 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:8px}input{width:100%;background:#eceff4;color:#2e3440;user-select:text;-webkit-user-select:text}#g{display:grid;grid-template-columns:30px repeat(5,1fr);gap:5px;margin:12px 0}#g i{font-style:normal;opacity:.6;align-self:center}#o{min-height:70px;background:#0003;border-radius:12px;padding:10px;font:700 19px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;margin:10px 0}.r{display:flex;gap:8px}.r>*{flex:1}.on{background:#88c0d0;color:#2e3440}p{font-size:14px;opacity:.75;margin:6px 0}</style><input id=t placeholder="Type letters, or numbers like 23 15" autocomplete=off><div id=o></div><div class=r><button id=pl>▶ Play taps</button><button onclick="t.value='';u()">Clear</button></div><div id=g></div><p>Tap a letter to add it. Row first, then column. K is sent as C.</p><script>
+let R=['ABCDE','FGHIJ','LMNOP','QRSTU','VWXYZ'],A,P,
+cd=c=>{c=c=='K'?'C':c;for(let r=0;r<5;r++){let k=R[r].indexOf(c);if(k>=0)return[r+1,k+1]}},
+enc=s=>[...s.toUpperCase()].map(c=>c==' '?'/':(c=cd(c))?c.join(''):'').filter(x=>x).join(' '),
+u=()=>{let v=t.value.trim();try{localStorage.tc=t.value}catch(e){}
+if(/^[\d\s\/]+$/.test(v)&&v){let d=v.replace(/\s/g,'').replace(/\//g,' ');o.innerHTML='<b>'+d.replace(/(\d)(\d)/g,(m,a,b)=>a>0&&a<6&&b>0&&b<6?R[a-1][b-1]:'?').replace(/\d/g,'?')+'</b>'}
+else o.innerHTML=v?enc(v).split(' ').map(x=>x=='/'?' / ':'•'.repeat(x[0])+' '+'•'.repeat(x[1])).join(' &nbsp;')+'<p>'+enc(v)+'</p>':'Type a message to encode or decode.'}
+g.innerHTML='<i></i>'+[1,2,3,4,5].map(n=>'<i>'+n+'</i>').join('')+R.map((r,i)=>'<i>'+(i+1)+'</i>'+[...r].map(c=>'<button onclick="t.value+=\''+c+'\';u()">'+(c=='C'?'C/K':c)+'</button>').join('')).join('')
+let tk=w=>{let o=A.createOscillator(),g=A.createGain();o.frequency.value=180;g.gain.setValueAtTime(.6,w);g.gain.exponentialRampToValueAtTime(.001,w+.06);o.connect(g).connect(A.destination);o.start(w);o.stop(w+.07)}
+pl.onclick=()=>{try{A=A||new AudioContext();A.resume()}catch(e){return o.textContent='Sound is not available here.'}
+let v=t.value,s=/\d/.test(v)?v.replace(/\D/g,'').match(/../g)||[]:enc(v).split(' '),w=A.currentTime+.1
+s.forEach(x=>{if(x=='/'){w+=1;return}for(let j=0;j<2;j++){for(let n=0;n<x[j];n++)tk(w),w+=.22;w+=.45}w+=.5})
+pl.className='on';clearTimeout(P);P=setTimeout(()=>pl.className='',(w-A.currentTime)*1e3)}
+try{t.value=localStorage.tc||''}catch(e){}t.oninput=u;u()</script>
