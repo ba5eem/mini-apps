@@ -1,3 +1,4 @@
+import Compression
 import Foundation
 
 /// A web page small enough to live inside one QR code.
@@ -20,8 +21,9 @@ nonisolated enum MiniAppError: LocalizedError, Equatable {
 }
 
 nonisolated extension MiniApp {
-    /// Understands four forms:
-    /// - `miniapp:<base64url zlib>` – the compact form, which the iPhone Camera can also open
+    /// Understands five forms:
+    /// - `miniapp:<packed>` – what `tools/pack.js` writes, which the iPhone Camera can also open
+    /// - `miniapp:<base64url zlib>` – the form used before that
     /// - `data:text/html;base64,…` – plain, or zlib with `format=gz`
     /// - a web link carrying such a `data:` page after its `#`
     /// - the page's own code, even inside a chat reply with ``` fences around it
@@ -32,6 +34,11 @@ nonisolated extension MiniApp {
 
         if text.lowercased().hasPrefix("miniapp:") {
             payload = String(text.dropFirst("miniapp:".count))
+            if let packed = Data(packed: payload) {
+                guard let html = String(data: try packed.unpacked(), encoding: .utf8) else { throw MiniAppError.damaged }
+                self.init(title: Self.title(in: html), html: html)
+                return
+            }
             isCompressed = true
         } else if let start = text.range(of: "data:text/html"),
                   start.lowerBound == text.startIndex || text[..<start.lowerBound].contains("#"),
@@ -92,7 +99,7 @@ nonisolated enum ScanResult: Equatable {
     }
 }
 
-/// A nano app that was just read, and how many characters its code held.
+/// A nano app that was just read, and how many bytes its code held.
 nonisolated struct Found: Identifiable, Equatable, Sendable {
     let app: MiniApp
     let size: Int
@@ -100,7 +107,8 @@ nonisolated struct Found: Identifiable, Equatable, Sendable {
 
     init(text: String) throws {
         app = try MiniApp(qrText: text)
-        size = text.trimmingCharacters(in: .whitespacesAndNewlines).count
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        size = Data(packed: String(text.dropFirst("miniapp:".count)))?.count ?? text.count
     }
 
     /// The first nano app among the codes in view, the same one `ScanResult` picks.
@@ -149,6 +157,55 @@ nonisolated struct ScanPause: Sendable {
 }
 
 private nonisolated extension Data {
+    /// The bytes of a packed nano app, or nil if the text isn't written with the packing alphabet.
+    /// Three characters make two bytes, lowest first. A last pair of characters makes one byte.
+    init?(packed text: String) {
+        let alphabet = Array("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*+-.".utf8)
+        var values: [Int] = []
+        for character in text.utf8 {
+            guard let value = alphabet.firstIndex(of: character) else { return nil }
+            values.append(value)
+        }
+        guard !values.isEmpty, values.count % 3 != 1 else { return nil }
+
+        self.init()
+        for start in stride(from: 0, to: values.count, by: 3) {
+            let group = values[start..<Swift.min(start + 3, values.count)]
+            let number = group.reversed().reduce(0) { $0 * 41 + $1 }
+            if group.count == 3 {
+                guard number <= 0xFFFF else { return nil }
+                append(UInt8(number >> 8))
+                append(UInt8(number & 0xFF))
+            } else {
+                guard number <= 0xFF else { return nil }
+                append(UInt8(number))
+            }
+        }
+    }
+
+    /// The page inside a packed nano app: Brotli, then two bytes of CRC-16 to catch a damaged code.
+    func unpacked() throws -> Data {
+        let room = 1 << 18   // far more than a code can hold, and a ceiling on what it can unpack to
+        guard count > 2 else { throw MiniAppError.damaged }
+        let buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: room)
+        defer { buffer.deallocate() }
+        let written = dropLast(2).withUnsafeBytes { source in
+            compression_decode_buffer(buffer, room, source.bindMemory(to: UInt8.self).baseAddress!, source.count,
+                                      nil, COMPRESSION_BROTLI)
+        }
+        guard written > 0, written < room else { throw MiniAppError.damaged }
+        let page = Data(bytes: buffer, count: written)
+
+        var check: UInt16 = 0xFFFF
+        for byte in page {
+            check ^= UInt16(byte) << 8
+            for _ in 0..<8 { check = check & 0x8000 != 0 ? check << 1 ^ 0x1021 : check << 1 }
+        }
+        let expected = suffix(2).reduce(UInt16(0)) { $0 << 8 | UInt16($1) }
+        guard check == expected else { throw MiniAppError.damaged }
+        return page
+    }
+
     /// Accepts standard and URL-safe base64, with or without padding.
     init?(anyBase64 text: String) {
         var base64 = text.replacingOccurrences(of: "-", with: "+")

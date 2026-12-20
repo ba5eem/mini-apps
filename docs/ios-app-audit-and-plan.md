@@ -6,7 +6,7 @@ Read on 20 December 2026 from `reader/` (2,000 lines of Swift, SwiftUI, iOS 18, 
 
 | Part | File | What it does |
 |---|---|---|
-| Reading a code | `MiniApp.swift` | Understands `miniapp:` text, `data:` pages, a link carrying a page after `#`, and raw page code. Checks the zlib checksum, so a damaged code is reported and never run. |
+| Reading a code | `MiniApp.swift` | Understands `miniapp:` text, `data:` pages, a link carrying a page after `#`, and raw page code. Checks the code's checksum, so a damaged code is reported and never run. |
 | Deciding what a scan is | `MiniApp.swift` (`ScanResult`) | Nano app, ordinary web link, damaged, or something else. A nano app wins over a link in the same view. |
 | Camera | `ScannerView.swift`, `ScanView.swift` | Apple's `DataScannerViewController`, QR only. Also reads a code from a saved photo. Shows a link's address before offering Safari. Handles camera off and no camera. |
 | Running | `PlayerView.swift` | A `WKWebView` with a rule list that blocks `http`, `https`, `ws`, `wss` and `ftp`. The page is never loaded unless the block compiled. Navigation is limited to the page itself, `about:`, `data:` and `blob:`. |

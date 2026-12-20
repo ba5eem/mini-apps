@@ -30,10 +30,14 @@ open reader/MiniReader.xcodeproj
 | 13 | Photo button, pick a picture of a code | The found screen. |
 | 14 | With an older build that has apps saved, install over it | No welcome. Every app, folder and saved score is still there. |
 | 15 | Shortcuts: "Open Nano App" | Plays the chosen app. Shortcuts made before the rename still work. |
-| 16 | Scan a `miniapp:` code with the iPhone's own Camera app | Bitzy opens on the found screen. (The Camera handing over was confirmed on the old build.) |
+| 16 | Scan a `miniapp:` code with the iPhone's own Camera app | Bitzy opens on the found screen. (Confirmed with the new packing on 20 December 2026.) |
+| 16a | Scan a code from the live library, made with the new packing | The found screen, with the same size the website shows. If it says the app is damaged, Brotli unpacking in `MiniApp.swift` is the first place to look. (Scanning confirmed on 20 December 2026.) |
 | 17 | Dark mode, and Larger Text in Settings | Everything reads; nothing is cut off. |
 | 18 | VoiceOver | The found screen, cards and bar are all read out and reachable. |
+| 19 | Look at the logo beside "bitzy" on the scanning screen | The mosaic on a white tile, the same picture as the app icon. If it is blank, the Logo picture is missing from the asset catalog. |
 
 ## What did not change
 
-Reading codes, the network block, per-app storage, the hardware bridge, the bundle identifier, the `miniapp:` address and the saved-data keys.
+The network block, per-app storage, the hardware bridge, the bundle identifier, the `miniapp:` address and the saved-data keys.
+
+Reading codes did change: `MiniApp.swift` now unpacks the smaller Brotli packing as well as the older one. Its tests pass in Xcode.

@@ -1,6 +1,7 @@
 {
   "private": true,
   "readerName": "Bitzy",
+  "libraryVersion": 3,
   "readerLink": "",
   "getLink": "https://ba5eem.github.io/mini-apps/get/",
   "scripts": {

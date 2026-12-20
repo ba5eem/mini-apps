@@ -1,5 +1,5 @@
 // Builds the website in site/ from tools/site and apps/catalog.json. Run with: npm run build
-const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack } = require('./pack');
+const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, size, LIMIT } = require('./pack');
 const CATEGORIES = require('./categories');
 const root = path.join(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
@@ -9,12 +9,12 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 
 const EMAIL = 'hello@cyclebyte.dev', REPO = 'https://github.com/ba5eem/mini-apps';
 // Where people download Mini Reader. Until there is a link, pages say it's on the way.
-const { readerName, readerLink, getLink } = require('../package.json');
+const { readerName, readerLink, getLink, libraryVersion = 3 } = require('../package.json');
 const reader = process.env.READER_LINK || readerLink;
 // The site's address, worked out from the Get page's address so the two can't disagree.
 const SITE = getLink.replace(/get\/$/, '');
 // Files copied as they are. The two pictures are made by tools/make-art.js.
-const STATIC = ['style.css', 'site.js', 'icon.svg', 'mark.svg', 'fraunces.woff2', 'fraunces-italic.woff2', 'og.png', 'touch-icon.png'];
+const STATIC = ['style.css', 'mark.svg', 'fraunces.woff2', 'fraunces-italic.woff2', 'og.png', 'touch-icon.png'];
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
 const six = hex => (hex.length === 4 ? hex.replace(/[0-9a-f]/gi, '$&$&') : hex).toLowerCase();
@@ -34,13 +34,17 @@ async function loadApp({ file, kind, category, about, uses }) {
   const html = read('apps', file).trim(), link = pack(html), id = path.basename(file, '.html');
   const find = (re, what) => { const m = html.match(re); if (!m) throw new Error(`${file} has no ${what}`); return esc(m[1]); };
   const color = find(/name=theme-color content=(#(?:[0-9a-f]{3}){1,2})\b/i, 'theme-color');
-  const margin = 2, modules = QR.create(link, { errorCorrectionLevel: 'L' }).modules.size + margin * 2;
+  const code = QR.create(link, { errorCorrectionLevel: 'L' }).modules, margin = 2, modules = code.size + margin * 2;
+  // The code's squares, four to a letter, so the library can draw it only when someone asks for it.
+  let bits = '';
+  for (let i = 0; i < code.data.length; i += 4) bits += ((code.data[i] << 3) | (code.data[i + 1] << 2) | (code.data[i + 2] << 1) | code.data[i + 3]).toString(16);
+  write(`library/a/${id}.json`, JSON.stringify({ link, n: code.size, bits }));
   const svg = await QR.toString(link, { type: 'svg', errorCorrectionLevel: 'L', margin });
   const title = find(/<title>([^<]+)/, 'title');
   copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
   return {
     id, kind, category, about, uses, link, color, title, ink: ink(color), icon: find(/name=icon content=([^ >]+)/, 'icon'),
-    chars: link.length, kb: (link.length / 1000).toFixed(1),
+    bytes: size(link), kb: (size(link) / 1000).toFixed(1),
     // The page draws every square a whole number of pixels wide (--n squares), so codes stay crisp enough to scan.
     qr: `<div class="qr" style="--n:${modules}" role="img" aria-label="QR code for ${title}">${svg}</div>`,
   };
@@ -49,11 +53,12 @@ async function loadApp({ file, kind, category, about, uses }) {
 // The Bitzy symbol: a square shaped like a QR code, where every other square is one nano app in its own
 // color, in rainbow order with the greys last. It grows by itself as apps are added to the catalog.
 // --i runs from 0 to 90 however many apps there are, so the squares always light up in about a second.
+const rainbow = apps => [...apps].sort((a, b) => {
+  const A = hsl(a.color), B = hsl(b.color), ga = A[1] < .12, gb = B[1] < .12;
+  return ga !== gb ? ga - gb : ga ? A[2] - B[2] : A[0] - B[0] || A[2] - B[2];
+});
 function mosaic(apps, link) {
-  const order = [...apps].sort((a, b) => {
-    const A = hsl(a.color), B = hsl(b.color), ga = A[1] < .12, gb = B[1] < .12;
-    return ga !== gb ? ga - gb : ga ? A[2] - B[2] : A[0] - B[0] || A[2] - B[2];
-  });
+  const order = rainbow(apps);
   let N = 11; while (N * N - 27 < order.length) N++; // three 3 by 3 corners are taken
   const size = 520, gap = 7, cell = (size - gap * (N - 1)) / N, at = i => (i * (cell + gap)).toFixed(1), n = v => v.toFixed(1);
   const corners = [[0, 0], [0, N - 3], [N - 3, 0]];
@@ -76,14 +81,35 @@ function mosaic(apps, link) {
   }
   return `<svg class="mosaic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"${link ? '' : ' role="img" aria-label="The Bitzy symbol"'}>${out}</svg>`;
 }
-exports.mosaic = mosaic; exports.loadApp = loadApp;
+// The small icon, for the browser tab and beside the name: the same mosaic as the iPhone app's icon
+// (the first 76 apps, which fill an 11 by 11 square), on a white tile.
+const ICON_APPS = 76;
+const icon = apps => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" rx="96" fill="#fff"/><g transform="translate(60 60)">${mosaic(apps.slice(0, ICON_APPS)).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/ style="--i:\d+"/g, '')}</g></svg>`;
+exports.mosaic = mosaic; exports.loadApp = loadApp; exports.ICON_APPS = ICON_APPS;
 
-const tile = a => `<article class="tile" id="${a.id}" data-kind="${a.kind} ${a.category}${a.uses ? ' hardware' : ''}" style="--c:${a.color};--ink:${a.ink}" aria-label="${a.title}">
-<div class="info"><h2><span aria-hidden="true">${a.icon}</span>${a.title}</h2><p>${esc(a.about)}</p><p class="size">${a.kb} KB, all of it in the code</p>${a.uses ? `<p class="uses">Uses: ${esc(a.uses.toLowerCase().replace(/gps|nfc|face id/g, m => m === 'face id' ? 'Face ID' : m.toUpperCase()))}</p>` : ''}</div>
-<img class="shot" src="../previews/${a.id}.jpg" width="360" height="779" alt="${a.title} on a phone" loading="lazy">
-${a.qr}
-<div class="row actions"><a class="btn full" href="${a.link}">Add to Mini Reader</a><button class="copy">Copy</button></div>
-</article>`;
+// The library is one big code. It is `wide` squares across, with three 3 by 3 corners taken, so it needs this many rows.
+const rowsFor = (count, wide) => Math.ceil((count + 27) / wide);
+const NARROW = 12;   // squares across on a phone. On a wide screen the code is as close to square as it can be.
+const uses = a => a.uses ? esc(a.uses.toLowerCase().replace(/gps|nfc|face id/g, m => m === 'face id' ? 'Face ID' : m.toUpperCase())) : '';
+function library(apps) {
+  const WIDE = Math.ceil(Math.sqrt(apps.length + 27));
+  const order = rainbow(apps), rows = rowsFor(apps.length, WIDE), rowsM = rowsFor(apps.length, NARROW);
+  const cat = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+  // --d is how far down the code a square sits (0 to 1), so the squares can light up from the top.
+  const squares = order.map((a, i) => `<a class="sq" id="${a.id}" href="#${a.id}" style="--c:${six(a.color)};--d:${(i / order.length).toFixed(2)}" aria-label="${a.title}, ${a.kb} KB"></a>`).join('');
+  // Pale squares fill the last row. The wide and the narrow code need different numbers of them.
+  const spare = wide => wide * rowsFor(apps.length, wide) - 27 - apps.length;
+  const fillers = Array.from({ length: Math.max(spare(WIDE), spare(NARROW)) }, (_, i) => `<i class="sq none${i < spare(WIDE) ? ' w' : ''}${i < spare(NARROW) ? ' n' : ''}"></i>`).join('');
+  const eyes = '<i class="eye a"></i><i class="eye b"></i><i class="eye c"></i>';
+  const names = CATEGORIES.map(c => [c, apps.filter(a => a.category === c.id).sort((a, b) => a.title.localeCompare(b.title))]).filter(([, list]) => list.length)
+    .map(([c, list]) => `<div class="group" data-group="${c.id}"><h3><span aria-hidden="true">${c.icon}</span> ${esc(c.name)}</h3><ul>${list.map(a => `<li><a href="#${a.id}">${a.title}</a></li>`).join('')}</ul></div>`).join('\n');
+  // What the page needs to know about each app. The code itself is fetched when the app is opened.
+  const data = order.map(a => ({ id: a.id, t: a.title, i: a.icon, c: six(a.color), ink: a.ink, a: a.about, kb: a.kb, g: cat[a.category] ? cat[a.category].name : '', k: [a.category, ...(a.uses ? ['hardware'] : [])], u: uses(a) }));
+  return {
+    ROWS: rows, ROWS_M: rowsM, WIDE, NARROW, SQUARES: eyes + squares + fillers, NAMES: names,
+    APP_DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
+  };
+}
 
 const FOOT = [['', 'Home'], ['library/', 'Library'], ['about/', 'About'], ['privacy/', 'Privacy']];
 const pages = [];
@@ -91,7 +117,12 @@ function page(name, dir, values) {
   let body = read('tools/site', `${name}.html`);
   const meta = key => body.match(new RegExp(`<!--${key}: (.*?)-->\\n`))[1];
   const title = meta('title'), description = meta('description'), ROOT = dir ? '../' : './', url = SITE + dir;
-  body = body.replace(/<!--(title|description): .*?-->\n/g, '');
+  // A page can ask for files of its own with a line like <!--files: library.css library.js-->
+  // and name the files its scripts load later with <!--loads: ...-->, so they are copied and counted too.
+  const list = key => (body.match(new RegExp(`<!--${key}: (.*?)-->\\n`)) || [, ''])[1].split(' ').filter(Boolean);
+  const extra = list('files'), later = list('loads');
+  for (const f of [...extra, ...later]) copy(`tools/site/${f}`, f);
+  body = body.replace(/<!--(title|description|files|loads): .*?-->\n/g, '');
   const a = (to, label, cls) => `<a href="${ROOT}${to}"${to === dir ? ' aria-current="page"' : ''}${cls ? ` class="${cls}"` : ''}>${label}</a>`;
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -113,13 +144,12 @@ function page(name, dir, values) {
 <link rel="icon" href="${ROOT}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${ROOT}touch-icon.png">
 <link rel="preload" href="${ROOT}fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${ROOT}style.css">
+<link rel="stylesheet" href="${ROOT}style.css">${extra.filter(f => f.endsWith('.css')).map(f => `\n<link rel="stylesheet" href="${ROOT}${f}">`).join('')}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="logo" href="${ROOT}"><img src="${ROOT}icon.svg" alt="">bitzy</a><nav aria-label="Main">${a('library/', `All ${values.ALL} nano apps`)}<a href="${ROOT}#places">For your place</a>${a('get/', 'Get Mini Reader', 'get-it')}</nav></header>
 ${body}<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer">${FOOT.map(([to, label]) => a(to, label)).join('')}<a href="${ROOT}about/#support">Support</a><a href="${ROOT}about/#hire">Hire me</a><a href="${REPO}">GitHub</a></nav><p class="mono">{{WEIGHT}}</p></footer>
-<script src="${ROOT}site.js" defer></script>
-</body>
+${extra.filter(f => f.endsWith('.js')).map(f => `<script src="${ROOT}${f}" defer></script>\n`).join('')}</body>
 </html>
 `.replace(/\{\{(\w+)\}\}/g, (m, key) => {
     if (key === 'WEIGHT') return m; // filled in below, once the page's size is known
@@ -129,8 +159,8 @@ ${body}<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByt
   });
   // The pages are written with the name Mini Reader. To rename it everywhere, change readerName in package.json.
   const named = html.replaceAll('Mini Reader', esc(readerName));
-  // What a first visit downloads: this page, the styles, the script and the two fonts. Pictures come on top.
-  const shared = ['style.css', 'site.js', 'fraunces.woff2', 'fraunces-italic.woff2'].reduce((n, f) => n + fs.statSync(path.join(root, 'tools/site', f)).size, 0);
+  // What a first visit downloads: this page, its styles and scripts and the two fonts. Pictures come on top.
+  const shared = ['style.css', ...extra, ...later.filter(f => !/LICENSE$/.test(f)), 'fraunces.woff2', 'fraunces-italic.woff2'].reduce((n, f) => n + fs.statSync(path.join(root, 'tools/site', f)).size, 0);
   const kb = Math.round((Buffer.byteLength(named) + shared) / 1000);
   write(`${dir}index.html`, named.replace('{{WEIGHT}}', `This page weighs ${kb} KB before pictures. All ${values.ALL} nano apps together weigh ${values.TOTAL_KB} KB.`));
   pages.push(url);
@@ -148,11 +178,13 @@ if (require.main === module) (async () => {
   const getCode = QR.create(getLink, { errorCorrectionLevel: 'M' }).modules.size + 4;
   const get = `<div class="get"><p>First time?</p><div class="qr" style="--n:${getCode}" role="img" aria-label="QR code for getting Mini Reader">${getSvg}</div><p>Get Mini Reader</p></div>`;
   const real = app('hotel');
+  // The home page says every nano app is under 2 KB.
+  if (apps.some(a => a.bytes >= 2000)) throw new Error('A nano app is 2 KB or more. Change "under 2 KB" in tools/site/home.html.');
 
   const values = {
     ALL: apps.length, GAMES: count('game'), UTILITIES: count('utility'), SAMPLES: count('sample'), HARDWARE: apps.filter(a => a.uses).length,
-    BIGGEST: Math.max(...apps.map(a => a.kb)).toFixed(1),
-    TOTAL_KB: Math.round(apps.reduce((n, a) => n + a.chars, 0) / 1000),
+    BIGGEST: Math.max(...apps.map(a => a.kb)).toFixed(1), LIMIT: LIMIT.toLocaleString('en-US'),
+    TOTAL_KB: Math.round(apps.reduce((n, a) => n + a.bytes, 0) / 1000),
     MAIL_IDEA: `mailto:${EMAIL}?subject=${encodeURIComponent('A nano app for my place')}&amp;body=${encodeURIComponent('My place:\n\nWhat people do while they wait:\n\nMy idea, if I have one:\n')}`,
     READER_STATUS: reader ? `<a href="${esc(reader)}">Get Mini Reader</a>.` : 'Mini Reader is coming to the App Store.',
     READER_BUTTON: reader ? `<p class="row" style="margin-top:22px"><a class="btn full" href="${esc(reader)}">Get Mini Reader for iPhone</a></p>` : '',
@@ -167,14 +199,16 @@ if (require.main === module) (async () => {
     // One filter button per category that has apps, in the categories' order.
     CATEGORY_BUTTONS: CATEGORIES.map(c => [c, apps.filter(a => a.category === c.id).length]).filter(([, n]) => n)
       .map(([c, n]) => `<button aria-pressed="false" data-show="${c.id}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)} ${n}</button>`).join(''),
-    TILES: apps.map(tile).join('\n'),
+    ...library(apps),
   };
   page('home', '', values);
-  page('library', 'library/', values);
+  // Two libraries are kept: 2 is the flat code, 3 is the cube that opens into a wall. libraryVersion in package.json picks one.
+  page(`library${libraryVersion}`, 'library/', values);
   page('about', 'about/', values);
   page('privacy', 'privacy/', values);
   page('get', 'get/', values);
   for (const f of STATIC) copy(`tools/site/${f}`, f);
+  write('icon.svg', icon(apps));
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 })().catch(e => { console.error(e.message); process.exit(1); });

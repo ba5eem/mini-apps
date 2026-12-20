@@ -1,0 +1,43 @@
+<!--title: Library of nano apps-->
+<!--description: Every nano app there is, as one big code. Each square is a whole game or utility small enough to fit inside a QR code.-->
+<!--files: library2.css library2.js-->
+<main id="main" class="lib">
+<section class="floor">
+<div class="side">
+<h1>{{ALL}} apps.<br>One <em>code.</em></h1>
+<p class="lead">Every square is a whole nano app. Pick one. {{READER_STATUS}}</p>
+<label class="find"><span class="sr">Search the nano apps</span><input type="search" id="q" placeholder="Search {{ALL}} nano apps" autocomplete="off" spellcheck="false"></label>
+<p class="row luck"><button id="lucky">Surprise me</button><span class="mono" id="count" aria-live="polite"></span></p>
+<div class="kinds" role="group" aria-label="Show">
+<button aria-pressed="true" data-show="">All {{ALL}}</button>{{CATEGORY_BUTTONS}}<button aria-pressed="false" data-show="hardware">Uses iPhone hardware {{HARDWARE}}</button>
+</div>
+</div>
+<div class="board">
+<p class="mono readout" id="readout" aria-hidden="true">&nbsp;</p>
+<div class="grid" id="code" style="--wide:{{WIDE}};--narrow:{{NARROW}};--rows:{{ROWS}};--rows-n:{{ROWS_M}}">{{SQUARES}}<i class="scan" aria-hidden="true"></i></div>
+</div>
+</section>
+<section class="names" aria-labelledby="by-name">
+<div class="names-top"><h2 id="by-name">By <em>name</em></h2>{{GET}}</div>
+<div class="groups">
+{{NAMES}}
+</div>
+</section>
+<dialog id="sheet" aria-labelledby="sheet-title">
+<div class="sheet-bar"><button id="prev" aria-label="Previous nano app">←</button><button id="next" aria-label="Next nano app">→</button><span class="mono" id="pos"></span><button id="shut" aria-label="Close">✕</button></div>
+<div class="sheet-main">
+<div class="what">
+<p class="emoji" id="sheet-icon" aria-hidden="true"></p>
+<h2 id="sheet-title"></h2>
+<p class="about" id="sheet-about"></p>
+<p class="mono" id="sheet-size"></p>
+<p class="mono" id="sheet-uses"></p>
+<p class="how"><span class="computer">Open Mini Reader on your iPhone, tap Scan and point it at the code.</span><span class="phone">With Mini Reader on your iPhone, tap Add. If that doesn’t open it, tap Copy, then Paste in the app.</span></p>
+<div class="row actions"><a class="btn full" id="add">Add to Mini Reader</a><button id="copy">Copy</button></div>
+</div>
+<img class="shot" id="sheet-shot" width="360" height="779" alt="">
+<div class="card"><canvas id="qr" role="img" aria-label="QR code"></canvas></div>
+</div>
+</dialog>
+<script type="application/json" id="apps">{{APP_DATA}}</script>
+</main>

@@ -22,6 +22,17 @@ struct MiniAppTests {
         #expect(try MiniApp(qrText: "data:text/html;base64," + page).title == "Dice")
     }
 
+    @Test func readsAPackedCode() throws {
+        // Made by tools/pack.js from "<title>Dice</title>hi".
+        let app = try MiniApp(qrText: "miniapp:+R1SLJZTH+TH6HF6HAP5FW69ZTH+TH6HF+$FAM0T2")
+        #expect(app.html == "<title>Dice</title>hi")
+        #expect(app.title == "Dice")
+    }
+
+    @Test func stillReadsTheOlderPackedForm() throws {
+        #expect(try MiniApp(qrText: "miniapp:eNqzKcksyUm1c8lMTrXRh7AzMgFUAweu").html == "<title>Dice</title>hi")
+    }
+
     @Test("Ordinary codes are not nano apps",
           arguments: ["", "hello", "https://example.com", "WIFI:S:home;;", "data:image/png;base64,AAAA",
                       "https://example.com/?q=data:text/html;base64,aGk="])
@@ -31,6 +42,8 @@ struct MiniAppTests {
 
     @Test("Broken nano apps are reported, not run",
           arguments: ["miniapp:", "miniapp:!!!!", "miniapp:AAAAAAAAAAAA", "miniapp:eNrLyAQAATsA0w",
+                      "miniapp:+R1SLJZTH+TH6HF6HAP5FW69ZTH+TH6HF+$FAM0T3", "miniapp:+R1SLJZTH+TH6HF6HAP5FW69ZTH+TH7HF+$FAM0T2",
+                      "miniapp:+R1SLJZTH+TH6HF6HAP5FW69ZTH+TH6HF",
                       "data:text/html;base64,", "data:text/html;format=gz;base64,aGVsbG8gd29ybGQ="])
     func rejectsDamagedCodes(text: String) {
         #expect(throws: MiniAppError.damaged) { try MiniApp(qrText: text) }
@@ -178,6 +191,8 @@ struct MiniAppTests {
         #expect(Found(in: ["https://example.com", page]) == found)
         #expect(Found(in: ["https://example.com", "hello"]) == nil)
         #expect(throws: MiniAppError.damaged) { try Found(text: "miniapp:!!!!") }
+        // A packed code counts its bytes, the way the website does.
+        #expect(try Found(text: "miniapp:+R1SLJZTH+TH6HF6HAP5FW69ZTH+TH6HF+$FAM0T2").size == 27)
     }
 
     @Test func aClosedCodeStaysQuietUntilItLeavesView() {
