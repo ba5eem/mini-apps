@@ -35,9 +35,9 @@ Read on 20 December 2026 from `reader/` (2,000 lines of Swift, SwiftUI, iOS 18, 
 
 ## One correction to the positioning
 
-The app registers the `miniapp:` address, and its code says the iPhone's Camera app can open a `miniapp:` code once the reader is installed. If that holds on a real phone, the site's rule "don't claim it works with the iPhone camera" can soften to "with Bitzy installed, the Camera app opens them too". Test on a phone before saying so.
+The app registers the `miniapp:` address, so once it is installed the iPhone's Camera app opens a `miniapp:` code and hands it to Bitzy. The owner confirmed this on a phone on 20 December 2026. The site now says: you need Bitzy first, and after that the Camera opens these codes too.
 
-## Proposed changes
+## The changes (approved 20 December 2026, written, not yet built)
 
 Each one keeps the existing structure and adds no packages.
 

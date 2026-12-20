@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One icon with its name: a mini app, or a folder showing what’s inside.
+/// One icon with its name: a nano app, or a folder showing what’s inside.
 struct HomeTile: View {
     static let iconSize: CGFloat = 64
     let item: HomeItem
@@ -22,7 +22,7 @@ struct HomeTile: View {
         .frame(maxWidth: .infinity)
         .contentShape(.rect)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(item.isFolder ? "\(title), folder, \(item.apps.count) mini apps" : title)
+        .accessibilityLabel(item.isFolder ? "\(title), folder, \(item.apps.count) nano apps" : title)
     }
 
     @ViewBuilder private var icon: some View {
@@ -100,7 +100,7 @@ struct HomeGrid: View {
         Image(systemName: isSelected ? "checkmark.circle.fill" : "minus.circle.fill")
             .font(.system(size: 24))
             .symbolRenderingMode(.palette)
-            .foregroundStyle(isSelected ? .white : Color(.label), isSelected ? .blue : Color(.systemGray4))
+            .foregroundStyle(isSelected ? .white : Color(.label), isSelected ? Brand.hot : Color(.systemGray4))
             .frame(width: 44, height: 44)
             .offset(x: -HomeTile.iconSize / 2 + 4, y: -18)
             .accessibilityHidden(true)

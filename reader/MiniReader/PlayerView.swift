@@ -12,7 +12,7 @@ struct PlayerView: View {
             SandboxedWebView(app: app, library: library, failed: $failed)
                 .ignoresSafeArea()
             if failed {
-                ContentUnavailableView("Couldn’t start this mini app", systemImage: "exclamationmark.triangle")
+                ContentUnavailableView("Couldn’t start this nano app", systemImage: "exclamationmark.triangle")
             }
             Button("Close", systemImage: "xmark") { dismiss() }
                 .labelStyle(.iconOnly)
@@ -42,7 +42,7 @@ struct SandboxedWebView: UIViewRepresentable {
      {"trigger":{"url-filter":"^ftp://"},"action":{"type":"block"}}]
     """
 
-    /// Gives pages `mini(name, value)`. Location goes through it too: every mini app shares one web
+    /// Gives pages `mini(name, value)`. Location goes through it too: every nano app shares one web
     /// address, so WebKit's own location prompt could carry one app's answer over to the next.
     static let bridge = """
     Object.defineProperty(Navigator.prototype, 'geolocation', { value: undefined });
@@ -93,7 +93,7 @@ struct SandboxedWebView: UIViewRepresentable {
             self.library = library
         }
 
-        /// Asks once per sensor. “Allow” is remembered; “Don’t Allow” lasts until the mini app is closed.
+        /// Asks once per sensor. “Allow” is remembered; “Don’t Allow” lasts until the nano app is closed.
         private var answers: [Hardware.Sensor: Task<Bool, Never>] = [:]
         private func allow(_ sensor: Hardware.Sensor, in webView: WKWebView?) async -> Bool {
             if library.isAllowed(sensor, for: app) { return true }

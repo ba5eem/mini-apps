@@ -22,14 +22,14 @@ struct MiniAppTests {
         #expect(try MiniApp(qrText: "data:text/html;base64," + page).title == "Dice")
     }
 
-    @Test("Ordinary codes are not mini apps",
+    @Test("Ordinary codes are not nano apps",
           arguments: ["", "hello", "https://example.com", "WIFI:S:home;;", "data:image/png;base64,AAAA",
                       "https://example.com/?q=data:text/html;base64,aGk="])
     func rejectsOtherCodes(text: String) {
         #expect(throws: MiniAppError.notAMiniApp) { try MiniApp(qrText: text) }
     }
 
-    @Test("Broken mini apps are reported, not run",
+    @Test("Broken nano apps are reported, not run",
           arguments: ["miniapp:", "miniapp:!!!!", "miniapp:AAAAAAAAAAAA", "miniapp:eNrLyAQAATsA0w",
                       "data:text/html;base64,", "data:text/html;format=gz;base64,aGVsbG8gd29ybGQ="])
     func rejectsDamagedCodes(text: String) {
@@ -134,5 +134,80 @@ struct MiniAppTests {
         for other in ["WIFI:S:home;;", "tel:123", "javascript:alert(1)", "file:///etc", "https://", "hello"] {
             #expect(ScanResult([other]) == .other)
         }
+    }
+
+    @Test @MainActor func welcomeShowsOnceAndNeverToSomeoneWithApps() throws {
+        let name = "test-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let library = Library(defaults: defaults)
+        #expect(library.needsWelcome)
+        library.welcomed()
+        #expect(!library.needsWelcome)
+        #expect(!Library(defaults: defaults).needsWelcome)
+
+        let other = "test-\(UUID().uuidString)"
+        let upgraded = try #require(UserDefaults(suiteName: other))
+        defer { upgraded.removePersistentDomain(forName: other) }
+        Library(defaults: upgraded).add(MiniApp(title: "A", html: "a"))
+        #expect(!Library(defaults: upgraded).needsWelcome)
+    }
+
+    @Test @MainActor func resetsEveryPermissionAtOnce() throws {
+        let name = "test-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let a = MiniApp(title: "A", html: "a"), b = MiniApp(title: "B", html: "b")
+        let library = Library(defaults: defaults)
+        #expect(!library.hasAnyAllowedSensors)
+        library.allow(.camera, for: a)
+        library.allow(.location, for: b)
+        #expect(library.hasAnyAllowedSensors)
+        library.forgetAllSensors()
+        let reopened = Library(defaults: defaults)
+        #expect(!reopened.hasAnyAllowedSensors)
+        #expect(!reopened.isAllowed(.camera, for: a))
+        #expect(!reopened.isAllowed(.location, for: b))
+    }
+
+    @Test func foundCountsTheCodeAndMatchesTheScanResult() throws {
+        let page = "data:text/html;base64," + Data("<title>Dice</title>hi".utf8).base64EncodedString()
+        let found = try Found(text: "  " + page + "\n")
+        #expect(found.app.title == "Dice")
+        #expect(found.size == page.count)
+        #expect(Found(in: ["https://example.com", page]) == found)
+        #expect(Found(in: ["https://example.com", "hello"]) == nil)
+        #expect(throws: MiniAppError.damaged) { try Found(text: "miniapp:!!!!") }
+    }
+
+    @Test func aClosedCodeStaysQuietUntilItLeavesView() {
+        // `shouldSkip` changes the pause, so each answer is taken before it is checked.
+        var pause = ScanPause()
+        let start = Date(timeIntervalSince1970: 0)
+        let beforeClosing = pause.shouldSkip("a", at: start)
+        #expect(!beforeClosing)
+        pause.dismiss("a", at: start)
+        let rightAfter = pause.shouldSkip("a", at: start + 1)
+        #expect(rightAfter)
+        let stillInView = pause.shouldSkip("a", at: start + 3.5)   // each sighting restarts the wait
+        #expect(stillInView)
+        let afterLeaving = pause.shouldSkip("a", at: start + 7)    // out of view for more than three seconds
+        #expect(!afterLeaving)
+        pause.dismiss("a", at: start + 8)
+        let anotherCode = pause.shouldSkip("b", at: start + 8.5)   // a different code is never held back
+        #expect(!anotherCode)
+        let afterAnother = pause.shouldSkip("a", at: start + 9)
+        #expect(!afterAnother)
+        pause.dismiss("a", at: start + 10)
+        pause.resume(at: start + 60)                               // back from playing it
+        let backFromPlaying = pause.shouldSkip("a", at: start + 61)
+        #expect(backFromPlaying)
+    }
+
+    @Test func picksTextThatReadsOnTheAppColor() {
+        #expect(MiniApp(title: "A", html: "<meta name=theme-color content=#fff>").prefersDarkText)
+        #expect(MiniApp(title: "A", html: "<meta name=theme-color content=#f00>").prefersDarkText)
+        #expect(!MiniApp(title: "A", html: "<meta name=theme-color content=#123>").prefersDarkText)
+        #expect(!MiniApp(title: "A", html: "no color").prefersDarkText)
     }
 }

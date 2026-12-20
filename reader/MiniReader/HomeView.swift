@@ -1,26 +1,29 @@
 import SwiftUI
 
-/// Your collection, arranged like the iPhone’s home screen: tap an icon to play, or scan a code to add one.
+/// Your collection, arranged like the iPhone’s home screen: tap an icon to play, hold one to rearrange.
+/// It sits over the camera, and `RootView` decides what plays.
 struct HomeView: View {
-    @State private var editor: HomeEditor
-    @State private var playing: MiniApp?
-    @State private var isScanning = false
-    @State private var scanned: MiniApp?
-    @State private var linkError: String?
+    @Bindable var editor: HomeEditor
+    let onPlay: (MiniApp) -> Void
+    /// Text from the paste button, which may or may not hold a nano app.
+    let onPaste: (String) -> Void
+    /// Back to the camera.
+    let onScan: () -> Void
+    /// Called when the Add to Home Screen sheet has gone, so something waiting behind it can show.
+    let onSheetDismiss: () -> Void
 
-    init(library: Library = .shared) { _editor = State(initialValue: HomeEditor(library: library)) }
     private var library: Library { editor.library }
 
     var body: some View {
         NavigationStack {
             ZStack {
                 ScrollView {
-                    HomeGrid(items: library.home, editor: editor, isInFolder: false) { playing = $0 }
+                    HomeGrid(items: library.home, editor: editor, isInFolder: false, onPlay: onPlay)
                         .padding()
                 }
                 .accessibilityHidden(editor.openFolder != nil)
                 if let id = editor.openFolder, let folder = library.item(id) {
-                    FolderView(folder: folder, editor: editor) { playing = $0 }
+                    FolderView(folder: folder, editor: editor, onPlay: onPlay)
                         .id(id)
                         .transition(.scale(scale: 0.9).combined(with: .opacity))
                 }
@@ -39,16 +42,28 @@ struct HomeView: View {
             .onGeometryChange(for: CGSize.self) { $0.size } action: { editor.size = $0 }
             .overlay {
                 if library.apps.isEmpty {
-                    ContentUnavailableView("No mini apps yet", systemImage: "qrcode",
+                    ContentUnavailableView("Nothing found yet", systemImage: "qrcode",
                                            description: Text("Scan a code, or paste one you copied."))
                 }
             }
-            .navigationTitle(editor.openFolder == nil ? "Mini Reader" : "")
+            .navigationTitle(editor.openFolder == nil ? "Collection" : "")
             .toolbar {
-                if editor.isEditing {
-                    Button("Done") { editor.done() }.bold()
-                } else if !library.apps.isEmpty {
-                    Button("Edit") { editor.edit() }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Back to Scanning", systemImage: "chevron.down", action: onScan)
+                }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    if editor.isEditing {
+                        Button("Done") { editor.done() }.bold()
+                    } else {
+                        if !library.apps.isEmpty {
+                            Button("Edit") { editor.edit() }
+                        }
+                        NavigationLink {
+                            SettingsView(library: library)
+                        } label: {
+                            Label("Settings", systemImage: "gearshape")
+                        }
+                    }
                 }
             }
             .safeAreaInset(edge: .bottom) {
@@ -59,21 +74,7 @@ struct HomeView: View {
         }
         .sensoryFeedback(.impact, trigger: editor.drag?.id) { _, new in new != nil }
         .sensoryFeedback(.selection, trigger: editor.folderTarget) { _, new in new != nil }
-        .sheet(isPresented: $isScanning, onDismiss: playScanned) {
-            ScanView { app in
-                library.add(app)
-                scanned = app
-                isScanning = false
-            }
-        }
-        .sheet(item: $editor.addingToHomeScreen, onDismiss: playScanned) { AddToHomeScreenView(app: $0) }
-        .fullScreenCover(item: $playing) { PlayerView(app: $0, library: library).id($0.id) }
-        .onChange(of: Launcher.shared.requested, initial: true) { _, app in
-            guard let app else { return }
-            Launcher.shared.requested = nil
-            play(app)
-        }
-        .onOpenURL { open($0.absoluteString) }   // from the Camera, or an Add button on a web page
+        .sheet(item: $editor.addingToHomeScreen, onDismiss: onSheetDismiss) { AddToHomeScreenView(app: $0) }
         .alert(deleteTitle, isPresented: .constant(!editor.deleting.isEmpty)) {
             Button("Delete", role: .destructive) { editor.deleteConfirmed() }
             Button("Cancel", role: .cancel) { editor.deleting = [] }
@@ -81,30 +82,22 @@ struct HomeView: View {
             Text(editor.deleting.count == 1 ? "Its saved data goes too. You’ll need its QR code to add it again."
                                             : "Their saved data goes too. You’ll need their QR codes to add them again.")
         }
-        .alert("Couldn’t open that", isPresented: .constant(linkError != nil)) {
-            Button("OK") { linkError = nil }
-        } message: {
-            Text(linkError ?? "")
-        }
     }
 
     private var deleteTitle: String {
         if editor.deleting.count == 1, let app = editor.deleting.first.flatMap(library.app) { "Delete \(app.title)?" }
-        else { "Delete \(editor.deleting.count) mini apps?" }
+        else { "Delete \(editor.deleting.count) nano apps?" }
     }
 
     private var addBar: some View {
         HStack(spacing: 12) {
-            Button { isScanning = true } label: {
-                Label("Scan", systemImage: "qrcode.viewfinder")
-                    .font(.title3.bold())
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 8)
+            Button(action: onScan) {
+                Label("Scan", systemImage: "qrcode.viewfinder").font(.title3.bold())
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.ink)
             // The system paste button reads the clipboard without a permission prompt.
             PasteButton(payloadType: String.self) { texts in
-                Task { @MainActor in open(texts.first ?? "") }
+                Task { @MainActor in onPaste(texts.first ?? "") }
             }
             .controlSize(.large)
             .tint(.secondary)
@@ -143,47 +136,5 @@ struct HomeView: View {
         }
         .controlSize(.large)
         .font(.headline)
-    }
-
-    /// The player can only appear once the sheet has gone.
-    private func playScanned() {
-        guard let scanned else { return }
-        playing = scanned
-        self.scanned = nil
-    }
-
-    /// Plays an app asked for from outside, closing whatever is in the way first.
-    private func play(_ app: MiniApp) {
-        editor.done()
-        editor.deleting = []
-        if isScanning || editor.addingToHomeScreen != nil {
-            scanned = app
-            isScanning = false
-            editor.addingToHomeScreen = nil
-        } else {
-            playing = app
-        }
-    }
-
-    private func open(_ text: String) {
-        do {
-            let app = try MiniApp(qrText: text)
-            library.add(app)
-            play(app)
-        } catch {
-            linkError = error.localizedDescription
-        }
-    }
-}
-
-@main
-struct MiniReaderApp: App {
-    init() {
-        Library.shared.onChange = { MiniReaderShortcuts.updateAppShortcutParameters() }
-        MiniReaderShortcuts.updateAppShortcutParameters()
-    }
-
-    var body: some Scene {
-        WindowGroup { HomeView() }
     }
 }

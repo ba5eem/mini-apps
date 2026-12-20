@@ -1,8 +1,8 @@
 import CryptoKit
 import WebKit
 
-/// Each mini app gets its own on-device store, so `localStorage` survives closing it
-/// and no mini app can read another's data.
+/// Each nano app gets its own on-device store, so `localStorage` survives closing it
+/// and no nano app can read another's data.
 extension MiniApp {
     /// Derived from the exact code, so a page can't claim another's data by copying its name.
     nonisolated var storageID: UUID {

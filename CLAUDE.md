@@ -9,7 +9,7 @@ Tiny apps, 1 to 3 KB each, packed whole into a QR code, plus the website that sh
 - `tools/make-qr.js` makes a code as PNG, or a printable SVG sheet
 - `tools/build-site.js` builds `site/` from `tools/site/*.html` and the catalog
 - `site/` built output, committed, deployed to GitHub Pages
-- `reader/` the iPhone app (Xcode project, SwiftUI, iOS 18, no packages). Needs a Mac to build.
+- `reader/` the iPhone app (Xcode project, SwiftUI, iOS 18, no packages). Needs a Mac to build. `reader/TESTING.md` is the phone checklist.
 - `docs/` research, positioning and the design direction
 
 ## Commands

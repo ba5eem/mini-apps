@@ -8,9 +8,9 @@ final class Launcher {
     var requested: MiniApp?
 }
 
-/// A mini app as Shortcuts sees it.
+/// A nano app as Shortcuts sees it.
 nonisolated struct MiniAppEntity: AppEntity {
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Mini App"
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Nano App"
     static let defaultQuery = MiniAppQuery()
 
     let id: String
@@ -43,11 +43,11 @@ nonisolated struct MiniAppQuery: EntityStringQuery {
 }
 
 struct OpenMiniApp: AppIntent {
-    nonisolated static let title: LocalizedStringResource = "Open Mini App"
-    nonisolated static let description = IntentDescription("Opens one of your mini apps in Mini Reader.")
+    nonisolated static let title: LocalizedStringResource = "Open Nano App"
+    nonisolated static let description = IntentDescription("Opens one of your nano apps in Bitzy.")
     nonisolated static let openAppWhenRun = true
 
-    @Parameter(title: "Mini App") var app: MiniAppEntity
+    @Parameter(title: "Nano App") var app: MiniAppEntity
 
     nonisolated static var parameterSummary: some ParameterSummary { Summary("Open \(\.$app)") }
 
@@ -60,13 +60,13 @@ struct OpenMiniApp: AppIntent {
 
 nonisolated enum MissingMiniApp: Error, CustomLocalizedStringResourceConvertible {
     case deleted
-    var localizedStringResource: LocalizedStringResource { "That mini app isn’t in Mini Reader anymore. Scan its code to add it again." }
+    var localizedStringResource: LocalizedStringResource { "That nano app isn’t in Bitzy anymore. Scan its code to add it again." }
 }
 
 /// Makes the action show up in Shortcuts and Siri without any setup.
 struct MiniReaderShortcuts: AppShortcutsProvider {
     nonisolated static var appShortcuts: [AppShortcut] {
-        AppShortcut(intent: OpenMiniApp(), phrases: ["Open \(\.$app) in \(.applicationName)", "Open a mini app in \(.applicationName)"],
-                    shortTitle: "Open Mini App", systemImageName: "qrcode")
+        AppShortcut(intent: OpenMiniApp(), phrases: ["Open \(\.$app) in \(.applicationName)", "Open a nano app in \(.applicationName)"],
+                    shortTitle: "Open Nano App", systemImageName: "qrcode")
     }
 }

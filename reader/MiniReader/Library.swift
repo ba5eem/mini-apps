@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// One spot on the home screen: a mini app, or a folder when it has a name.
+/// One spot on the home screen: a nano app, or a folder when it has a name.
 nonisolated struct HomeItem: Codable, Identifiable, Equatable, Sendable {
     let id: UUID
     var name: String?
@@ -12,7 +12,7 @@ nonisolated struct HomeItem: Codable, Identifiable, Equatable, Sendable {
     init(folder name: String, apps: [UUID]) { (id, self.name, self.apps) = (UUID(), name, apps) }
 }
 
-/// The mini apps on the phone, and how the person has arranged them.
+/// The nano apps on the phone, and how the person has arranged them.
 @Observable
 final class Library {
     static let shared = Library()
@@ -23,16 +23,21 @@ final class Library {
     private static let key = "miniApps"
     private static let homeKey = "homeScreen"
 
-    /// Sensors the person has said yes to, by mini app. Tied to the exact code, so a changed
+    /// Sensors the person has said yes to, by nano app. Tied to the exact code, so a changed
     /// or copycat app has to ask again.
     private var allowed: [String: [String]]
     private static let allowedKey = "allowedSensors"
+
+    /// True once the person has been past the welcome screen.
+    private var isWelcomed: Bool
+    private static let welcomedKey = "welcomed"
 
     init(defaults: UserDefaults = .standard) {
         func load<T: Decodable>(_ key: String) -> [T] {
             defaults.data(forKey: key).flatMap { try? JSONDecoder().decode([T].self, from: $0) } ?? []
         }
         self.defaults = defaults
+        isWelcomed = defaults.bool(forKey: Self.welcomedKey)
         allowed = defaults.dictionary(forKey: Self.allowedKey) as? [String: [String]] ?? [:]
         let apps: [MiniApp] = load(Self.key)
         self.apps = apps
@@ -72,6 +77,17 @@ final class Library {
         takeOut(ids)
         save()
         defaults.set(allowed, forKey: Self.allowedKey)
+    }
+
+    // MARK: Welcome
+
+    /// The welcome shows once, and never to someone who already has nano apps.
+    var needsWelcome: Bool { !isWelcomed && apps.isEmpty }
+
+    func welcomed() {
+        guard !isWelcomed else { return }
+        isWelcomed = true
+        defaults.set(true, forKey: Self.welcomedKey)
     }
 
     // MARK: Arranging
@@ -159,6 +175,14 @@ final class Library {
 
     func forgetSensors(for app: MiniApp) {
         allowed[app.storageID.uuidString] = nil
+        defaults.set(allowed, forKey: Self.allowedKey)
+    }
+
+    var hasAnyAllowedSensors: Bool { !allowed.isEmpty }
+
+    /// Every nano app has to ask again.
+    func forgetAllSensors() {
+        allowed = [:]
         defaults.set(allowed, forKey: Self.allowedKey)
     }
 

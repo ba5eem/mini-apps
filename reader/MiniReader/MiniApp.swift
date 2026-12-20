@@ -13,8 +13,8 @@ nonisolated enum MiniAppError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .notAMiniApp: "That doesn’t contain a mini app."
-        case .damaged: "That mini app looks damaged. Try scanning or copying it again."
+        case .notAMiniApp: "That doesn’t contain a nano app."
+        case .damaged: "That nano app looks damaged. Try scanning or copying it again."
         }
     }
 }
@@ -59,13 +59,13 @@ nonisolated extension MiniApp {
     }
 
     private static func title(in html: String) -> String {
-        guard let match = html.firstMatch(of: /(?i)<title>([^<]{1,60})/) else { return "Mini app" }
+        guard let match = html.firstMatch(of: /(?i)<title>([^<]{1,60})/) else { return "Nano app" }
         let title = match.1.trimmingCharacters(in: .whitespacesAndNewlines)
-        return title.isEmpty ? "Mini app" : title
+        return title.isEmpty ? "Nano app" : title
     }
 }
 
-/// What to do with the codes in view. A mini app wins over a link, because printed mini apps have a
+/// What to do with the codes in view. A nano app wins over a link, because printed nano apps have a
 /// small “get the reader” link beside them.
 nonisolated enum ScanResult: Equatable {
     case app(MiniApp), link(URL), damaged, other
@@ -89,6 +89,62 @@ nonisolated enum ScanResult: Equatable {
         guard let url = URL(string: text.trimmingCharacters(in: .whitespacesAndNewlines)),
               ["http", "https"].contains(url.scheme?.lowercased()), url.host()?.isEmpty == false else { return nil }
         return url
+    }
+}
+
+/// A nano app that was just read, and how many characters its code held.
+nonisolated struct Found: Identifiable, Equatable, Sendable {
+    let app: MiniApp
+    let size: Int
+    var id: String { app.id }
+
+    init(text: String) throws {
+        app = try MiniApp(qrText: text)
+        size = text.trimmingCharacters(in: .whitespacesAndNewlines).count
+    }
+
+    /// The first nano app among the codes in view, the same one `ScanResult` picks.
+    init?(in texts: [String]) {
+        for text in texts {
+            if let found = try? Found(text: text) {
+                self = found
+                return
+            }
+        }
+        return nil
+    }
+
+    /// Such as “1.4 KB”, counted the way the website counts it.
+    var sizeText: String {
+        (Double(size) / 1000).formatted(.number.precision(.fractionLength(1))) + " KB"
+    }
+}
+
+/// Stops a code that was just dealt with from popping up again while it is still in front of the camera.
+nonisolated struct ScanPause: Sendable {
+    private var id: String?
+    private var lastSeen = Date.distantPast
+    private static let rest: TimeInterval = 3
+
+    /// The person has finished with this nano app.
+    mutating func dismiss(_ id: String, at now: Date = .now) {
+        self.id = id
+        lastSeen = now
+    }
+
+    /// The camera is looking again after something else was in front.
+    mutating func resume(at now: Date = .now) {
+        if id != nil { lastSeen = now }
+    }
+
+    /// True for the code just dismissed, until it has been out of view for three seconds.
+    mutating func shouldSkip(_ id: String, at now: Date = .now) -> Bool {
+        guard id == self.id, now.timeIntervalSince(lastSeen) < Self.rest else {
+            self.id = nil
+            return false
+        }
+        lastSeen = now
+        return true
     }
 }
 
