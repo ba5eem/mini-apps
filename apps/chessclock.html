@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Chess Clock</title><meta name=icon content=♟️><meta name=theme-color content=#222><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#222;color:#fff;font:600 17px system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding-bottom:env(safe-area-inset-bottom)}#bar{height:120px;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;opacity:.7;pointer-events:none}button,select{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:44px;padding:0 14px}option{color:#000}.p{flex:1;margin:0 10px;border-radius:20px;background:#444;font:800 min(20vw,90px) system-ui;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:center;justify-content:center}.p small{font:600 15px system-ui;opacity:.7}#A{transform:rotate(180deg)}.on{background:#f2f2f2;color:#111}.f{background:#d33!important;color:#fff}#c{display:flex;gap:8px;justify-content:center;padding:8px}</style><div id=bar>Chess Clock</div><button class=p id=A></button><div id=c><select id=s aria-label=Preset></select><button id=g>Pause</button><button id=z>Reset</button></div><button class=p id=B></button><script>
+let P=[[1,0],[3,2],[5,0],[10,0],[15,10]],k=1,T,run=-1,at,mv,fl=-1,paused=0
+try{let v=localStorage.cc;if(v)k=+v}catch(e){}
+s.innerHTML=P.map((p,i)=>`<option value=${i}>${p[0]} min${p[1]?' + '+p[1]+' s':''}`).join('');s.value=k
+let reset=()=>{T=[P[k][0]*6e4,P[k][0]*6e4];run=-1;fl=-1;paused=0;mv=[0,0];draw()}
+let fmt=ms=>{let s=Math.max(0,ms)/1e3;return s<10?s.toFixed(1):(s/60|0)+':'+String(s%60|0).padStart(2,0)}
+let now=()=>{if(run>=0&&!paused){let t=performance.now();T[run]-=t-at;at=t;if(T[run]<=0&&fl<0){T[run]=0;fl=run;bar.textContent='Flag! '+(run?'Bottom':'Top')+' player is out of time'+(self.mini?'':' (no vibration here)');if(self.mini)mini('buzz','error').catch(e=>bar.textContent+=' · '+e.message)}}}
+let draw=()=>{now();[A,B].map((e,i)=>{e.innerHTML=fmt(T[i])+`<small>${fl==i?'Time!':run==i?(paused?'Paused':'Your move'):run<0?'Tap to start opponent':'Moves '+mv[i]}</small>`;e.className='p'+(fl==i?' f':run==i?' on':'')});g.textContent=paused?'Resume':'Pause';g.disabled=run<0||fl>=0;if(fl<0)bar.textContent=P[k][1]?'Increment '+P[k][1]+' s':'Chess Clock'}
+let tap=i=>{if(fl>=0||paused)return;now();if(run<0||run==i){if(run==i){T[i]+=P[k][1]*1e3;mv[i]++}run=1-i;at=performance.now();if(self.mini)mini('buzz','light').catch(e=>0)}draw()}
+A.onclick=()=>tap(0);B.onclick=()=>tap(1)
+g.onclick=()=>{now();paused=!paused;at=performance.now();draw()}
+z.onclick=reset
+s.onchange=()=>{k=+s.value;try{localStorage.cc=k}catch(e){}reset()}
+setInterval(draw,100);reset()</script>

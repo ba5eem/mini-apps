@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Drop Blocks</title><meta name=icon content=🟦><meta name=theme-color content=#112><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;background:#112;color:#fff;font:700 18px system-ui;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}#h{height:120px;display:flex;align-items:flex-end;gap:24px;padding-bottom:8px}canvas{flex:1;min-height:0;touch-action:none}#k{display:flex;gap:10px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));width:100%}button{flex:1;height:64px;border:0;border-radius:16px;background:#335;color:#fff;font:700 26px system-ui}button:active{background:#557}</style><div id=h></div><canvas id=c></canvas><div id=k><button id=L>◀</button><button id=O>⟳</button><button id=R>▶</button><button id=V>▼</button></div><script>
+let x=c.getContext('2d'),C=10,Q=20,B,p,nx,s,l,b=0,on=0,t=0,lt=0,
+S=['0,1,2,3','1,2,5,6','0,1,5,6','1,2,4,5','0,4,5,6','2,4,5,6','1,4,5,6'].map(z=>z.split(',').map(i=>[i%4,i>>2])),
+K=['#4dd','#fd4','#f55','#5d5','#48f','#f94','#c6f'],
+P=()=>{let i=Math.random()*7|0;return{s:S[i].map(a=>[...a]),c:K[i],x:3,y:0,i}},
+F=(q,dx,dy,s)=>(s||q.s).every(([a,e])=>{let X=q.x+a+dx,Y=q.y+e+dy;return X>=0&&X<C&&Y<Q&&(Y<0||!B[Y][X])}),
+N=()=>{B=[...Array(Q)].map(()=>Array(C).fill(0));p=P();nx=P();s=l=0;on=1;t=0},
+M=d=>{on&&F(p,d,0)&&(p.x+=d)},
+Ro=()=>{if(!on||p.i==1)return;let r=p.s.map(([a,e])=>[(p.i?2:3)-e,a]);for(let k of[0,-1,1,-2,2])if(F(p,k,0,r)){p.s=r;p.x+=k;return}},
+D=()=>{if(F(p,0,1)){p.y++;return 1}
+p.s.forEach(([a,e])=>{if(p.y+e<0)on=0;else B[p.y+e][p.x+a]=p.c});if(!on)return E()
+let n=0;B=B.filter(r=>r.some(v=>!v)||!++n);while(B.length<Q)B.unshift(Array(C).fill(0));s+=[0,100,300,500,800][n]*(1+(l/10|0));l+=n
+p=nx;nx=P();if(!F(p,0,0)){on=0;E()}},
+E=()=>{b=Math.max(b,s);try{localStorage.db=b}catch(e){}},
+H=n=>{let e=n-lt;lt=n;if(on&&(t+=e)>Math.max(90,700-(l/10|0)*60)){t=0;D()}
+let W=c.clientWidth,Hh=c.clientHeight,k=devicePixelRatio,z=Math.floor(Math.min(W/C,Hh/Q)),ox=(W-z*C)/2|0;c.width=W*k;c.height=Hh*k;x.scale(k,k)
+x.fillStyle='#223';x.fillRect(ox,0,z*C,z*Q);let R=(X,Y,f)=>{x.fillStyle=f;x.fillRect(ox+X*z+1,Y*z+1,z-2,z-2)}
+B.forEach((r,Y)=>r.forEach((v,X)=>v&&R(X,Y,v)))
+if(on){let g=0;while(F(p,0,g+1))g++;p.s.forEach(([a,e])=>{x.globalAlpha=.25;R(p.x+a,p.y+e+g,p.c);x.globalAlpha=1;p.y+e>=0&&R(p.x+a,p.y+e,p.c)})}
+else{x.fillStyle='#000a';x.fillRect(ox,0,z*C,z*Q);x.fillStyle='#fff';x.textAlign='center';x.font='bold 28px system-ui';x.fillText(s?'Game over':'Drop Blocks',W/2,Hh/2-20);x.font='600 16px system-ui';x.fillText('Tap here to play',W/2,Hh/2+14);x.fillText('Clear full rows. ▼ drops.',W/2,Hh/2+40)}
+h.innerHTML=`<span>Score ${s}</span><span>Lines ${l}</span><span>Best ${b}</span>`;requestAnimationFrame(H)}
+try{b=+localStorage.db||0}catch(e){}N();on=0;s=0
+c.onpointerdown=()=>{on||N()}
+let A=(e,f)=>{let i;e.onpointerdown=v=>{v.preventDefault();f();clearInterval(i);e!=O&&(i=setTimeout(()=>i=setInterval(f,80),220))};e.onpointerup=e.onpointerleave=e.onpointercancel=()=>clearInterval(i)}
+A(L,()=>M(-1));A(R,()=>M(1));A(O,Ro);V.onpointerdown=()=>{if(on){while(D()===1)s+=2}}
+requestAnimationFrame(H)</script>

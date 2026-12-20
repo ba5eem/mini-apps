@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Spin the Wheel</title><meta name=icon content=🎡><meta name=theme-color content=#1d1b2e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100vh;background:#1d1b2e;color:#fff;font:600 16px system-ui;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none}#m{margin-top:66px;height:44px;font-size:24px;text-align:center}canvas{width:min(92vw,46vh);aspect-ratio:1;touch-action:none}textarea{width:min(88vw,400px);height:21vh;margin-top:14px;border:0;border-radius:12px;padding:10px;font:16px system-ui;background:#2c2945;color:#fff;box-sizing:border-box}nav{display:flex;gap:10px;width:min(88vw,400px);margin:10px 0 max(16px,env(safe-area-inset-bottom))}button{flex:1;height:50px;border:0;border-radius:12px;background:#f5b62a;color:#222;font:inherit}#e{background:#3d3960;color:#fff}</style><div id=m aria-live=polite>Flick or tap to spin</div><canvas id=c></canvas><textarea id=t hidden placeholder="One choice per line"></textarea><nav><button id=s>Spin</button><button id=e>Edit</button></nav><script>
+let x=c.getContext('2d'),P=Math.PI*2,a=0,v=0,I,ly,lt,A,last=-1,Lb=()=>t.value.split('\n').map(s=>s.trim()).filter(s=>s).slice(0,24)
+t.value='Pizza\nTacos\nSushi\nBurgers\nPasta\nSalad'
+try{localStorage.w&&(t.value=localStorage.w)}catch(e){}
+let D=()=>{let l=Lb(),n=l.length||1,S=c.clientWidth*devicePixelRatio,r=S/2;c.width=c.height=S;x.translate(r,r);x.font=`600 ${S/(n>12?28:20)}px system-ui`;x.textAlign='right';x.textBaseline='middle'
+for(let i=0;i<n;i++){x.save();x.rotate(a+i*P/n);x.fillStyle=`hsl(${i*360/n},70%,${i%2?55:62}%)`;x.beginPath();x.moveTo(0,0);x.arc(0,0,r*.94,0,P/n);x.fill();x.rotate(P/n/2);x.fillStyle='#111';x.fillText((l[i]||'Add choices').slice(0,16),r*.88,0);x.restore()}
+x.fillStyle='#fff';x.beginPath();x.arc(0,0,r*.08,0,P);x.fill();x.beginPath();x.moveTo(r*.86,0);x.lineTo(r,-r*.06);x.lineTo(r,r*.06);x.fill()}
+let tick=()=>{if(!A)return;let o=A.createOscillator(),g=A.createGain();o.frequency.value=1200;g.gain.value=.05;g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.03);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.03)}
+let F=()=>{a+=v/60;v*=.985;let l=Lb(),n=l.length||1,k=Math.floor((((-a)%P+P)%P)/(P/n));if(k!=last){last=k;tick()}D()
+if(Math.abs(v)>.2)requestAnimationFrame(F);else{v=0;I=0;m.textContent=l.length?'🎉 '+l[k]:'Add some choices'}}
+let Go=s=>{try{A=A||new AudioContext}catch(e){}if(I||!Lb().length)return;t.hidden=1;e.textContent='Edit';v=s;I=1;m.textContent='…';F()}
+s.onclick=()=>Go(14+Math.random()*10)
+c.onpointerdown=p=>{ly=p.clientY;lt=p.timeStamp}
+c.onpointerup=p=>{let d=(p.clientY-ly)/(p.timeStamp-lt+1);Go(Math.min(30,Math.max(12,Math.abs(d)*10))*(d<0?-1:1)*(1+Math.random()*.2))}
+e.onclick=()=>{t.hidden=!t.hidden;e.textContent=t.hidden?'Edit':'Done';D()}
+t.oninput=()=>{try{localStorage.w=t.value}catch(e){}D()}
+onresize=D;D()</script>

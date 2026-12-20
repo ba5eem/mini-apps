@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tasting Notes</title><meta name=icon content=🍷><meta name=theme-color content=#5a1f33><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:16px/1.35 system-ui}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffa}.r{display:flex;gap:8px;margin:8px 0}.r>*{flex:1}h1{position:absolute;top:60px;left:16px;margin:0;font-size:24px} body{background:#5a1f33}.on{background:#fff;color:#5a1f33}#F{display:flex;flex-wrap:wrap;gap:6px}#F button{flex:0 0 auto;min-height:40px;padding:6px 12px;font-size:15px}#S button{font-size:26px;background:0;padding:0;color:#fc6}textarea{width:100%;height:64px}.c{background:#fff1;border-radius:14px;padding:10px 12px;margin:8px 0;position:relative}.c p{margin:4px 0;opacity:.85;font-size:14px}.c button{position:absolute;right:4px;top:4px;background:0}</style><h1>🍷 Tasting Notes</h1><div class=r id=T></div><input id=n placeholder="Name, origin, roaster…" style=width:100%><div class=r id=S></div><div id=F></div><textarea id=x placeholder=Notes></textarea><div class=r><button id=sv class=on>Save note</button></div><div class=r id=V></div><div id=L></div><script>
+let K={Wine:'Fruity Berry Citrus Oak Vanilla Earthy Floral Spicy Dry Sweet Tannic Crisp Buttery',Coffee:'Chocolate Nutty Caramel Fruity Citrus Floral Bright Smoky Bitter Sweet Bold Smooth',Tea:'Grassy Floral Malty Smoky Fruity Honey Citrus Earthy Astringent Sweet Toasty Minty'}
+let D;try{D=JSON.parse(localStorage.tn)}catch(e){}D=D||[]
+let st=()=>{try{localStorage.tn=JSON.stringify(D)}catch(e){}},ty='Wine',rt=0,fl=new Set,vw='All'
+let es=s=>s.replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;'),st5=r=>'★'.repeat(r)+'☆'.repeat(5-r)
+let bt=(p,t,c,f)=>{let b=document.createElement('button');b.textContent=t;b.className=c?'on':'';b.onclick=f;p.append(b)}
+let draw=()=>{T.innerHTML=S.innerHTML=F.innerHTML=V.innerHTML=''
+for(let k in K)bt(T,k,k==ty,()=>{ty=k;fl.clear();draw()})
+for(let i=1;i<6;i++)bt(S,i>rt?'☆':'★',0,()=>{rt=rt==i?0:i;draw()})
+K[ty].split(' ').map(f=>bt(F,f,fl.has(f),()=>{fl.delete(f)||fl.add(f);draw()}))
+;['All',...Object.keys(K)].map(k=>bt(V,k,k==vw,()=>{vw=k;draw()}))
+let l=D.filter(d=>vw=='All'||d.t==vw).sort((a,b)=>b.r-a.r||b.d-a.d)
+L.innerHTML=l.map(d=>`<div class=c><b>${es(d.n)}</b> <small>${d.t}</small><br><span style=color:#fc6>${st5(d.r)}</span> <small>${new Date(d.d).toLocaleDateString()}</small><p>${d.f.join(', ')}</p><p>${es(d.x)}</p><button onclick=del(${d.d}) aria-label=Delete>✕</button></div>`).join('')||'<p>No notes yet. Your best-rated will sit at the top.</p>'}
+del=t=>{if(confirm('Delete this note?')){D=D.filter(d=>d.d!=t);st();draw()}}
+sv.onclick=()=>{let v=n.value.trim();if(!v)return n.focus();D.push({t:ty,n:v,r:rt,f:[...fl],x:x.value.trim(),d:Date.now()});n.value=x.value='';rt=0;fl.clear();st();draw()}
+draw()</script>

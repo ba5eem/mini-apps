@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fortune Teller</title><meta name=icon content=🦢><meta name=theme-color content=#5b3a8c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;min-height:100vh;background:#5b3a8c;color:#fff;font:600 17px system-ui;text-align:center;user-select:none;-webkit-user-select:none;padding-bottom:max(24px,env(safe-area-inset-bottom))}h1{margin:0;padding:56px 0 0;font-size:24px}canvas{display:block;margin:8px auto 0;width:300px;height:300px}#m{min-height:52px;margin:6px 24px;font-size:19px}#o{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 24px;max-width:360px;margin:auto}button{font:inherit;font-size:20px;border:0;border-radius:16px;min-height:60px;color:#222;background:#fff}button:disabled{opacity:.5}</style><h1>Fortune Teller</h1><canvas id=c width=600 height=600></canvas><p id=m></p><div id=o></div><script>
+let F=['A small surprise is coming your way this week.','Someone is thinking kindly of you right now.','Say yes to the next invitation you get.','Your lucky color today is the one you picked.','A friend will make you laugh until you cry.','Something you lost will turn up soon.','Try something new tomorrow. It will go well.','You will hear good news before the weekend.','A tiny risk will pay off big.','Today is a great day to be brave.','You will learn a secret, so keep it well.','Your next idea will be your best one.']
+let C=[['RED','#e23b3b'],['BLUE','#2f6fe0'],['GREEN','#2d9a4b'],['YELLOW','#f2c230']],x=c.getContext('2d'),st=0,busy,picked=[],fz
+let draw=(t,lab)=>{x.clearRect(0,0,600,600);x.save();x.translate(300,300)
+let g=t?[0,1]:[1,0];C.map((k,i)=>{let sx=i%2?1:-1,sy=i<2?-1:1;x.save();x.translate(sx*(40*g[0]+4),sy*(40*g[1]+4))
+x.fillStyle=k[1];x.beginPath();x.moveTo(0,0);x.lineTo(sx*230,0);x.lineTo(sx*230,sy*230);x.lineTo(0,sy*230);x.closePath();x.fill()
+x.fillStyle='#fff';x.globalAlpha=.25;x.beginPath();x.moveTo(0,0);x.lineTo(sx*230,sy*230);x.lineTo(sx*230,0);x.fill();x.globalAlpha=1
+x.fillStyle='#fff';x.font='700 34px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(lab?lab[i]:k[0],sx*120,sy*130);x.restore()})
+x.restore()}
+let wait=ms=>new Promise(r=>setTimeout(r,ms))
+let spell=async(n,word)=>{busy=1;o.querySelectorAll('button').forEach(b=>b.disabled=1)
+for(let i=0;i<n;i++){draw(i%2,fz);m.textContent=word?word.slice(0,i+1):(i+1)+'';self.mini&&mini('buzz','light').catch(()=>{});await wait(380)}busy=0;return n%2}
+let opts=(a,f)=>{o.innerHTML='';a.map(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>busy||f(v);o.append(b)})}
+let nums=t=>t?[1,2,3,4].map(n=>n*2):[1,2,3,4].map(n=>n*2-1)
+let start=()=>{fz=0;draw(0);m.textContent='Pick a color';opts(C.map(k=>k[0]),async w=>{let t=await spell(w.length,w);step(t,1)})}
+let step=(t,k)=>{let a=nums(t);fz=a;draw(t,a);m.textContent='Pick a number'+(k>1?' to open':'');opts(a,async v=>{
+if(k<2){let t2=await spell(v);step(t2,2)}else{draw(t,a);let s=[...F].sort(()=>Math.random()-.5)[0];m.textContent='✨ '+s;self.mini&&mini('buzz','success').catch(()=>{});opts(['Play again'],start);o.firstChild.style.gridColumn='span 2'}})}
+start()</script>

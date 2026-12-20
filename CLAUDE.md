@@ -17,6 +17,7 @@ Tiny apps, 1 to 3 KB each, packed whole into a QR code, plus the website that sh
 npm install
 npm run build
 npm run qr -- apps/orbit.html orbit.png
+npm test          # checks every app, then runs each in a phone-sized browser (needs Playwright)
 npm run deploy
 ```
 

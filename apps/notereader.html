@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Note Reader</title><meta name=icon content=🎶><meta name=theme-color content=#f3ecdc><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:70px 14px max(24px,env(safe-area-inset-bottom));background:#f3ecdc;color:#2a2238;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:30px}#s{opacity:.75;margin:4px 0 6px;height:44px}canvas{width:100%;height:210px;display:block}#f{min-height:26px;margin:6px 0 10px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#2a22381a;min-height:56px}#a{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}#a button{font-size:22px}.r{display:flex;gap:8px;margin-bottom:14px}.r>*{flex:1}.on{background:#2a2238;color:#f3ecdc}.y{background:#3c9d5d!important;color:#fff}.n{background:#c4384a!important;color:#fff}</style><h1>Note Reader</h1><p id=s></p><div class=r id=l></div><canvas id=c width=720 height=420></canvas><p id=f>Name the note.</p><div id=a></div><script>
+let L='CDEFGAB',M={Treble:[[30,0]],Bass:[[18,1]],Both:[[30,0],[18,1]]},R=[[28,40],[16,28]]
+let st=(k,v)=>{try{if(v!=null)localStorage['nr'+k]=v;return localStorage['nr'+k]}catch(e){}}
+let md=st('m')||'Treble',x=c.getContext('2d'),A,d,cl,sk=0,ok=0,lock,t0
+let B=(t,f,p)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;p.append(b);return b}
+let draw=()=>{let w=720,g=30,by=290;x.clearRect(0,0,w,420);x.strokeStyle=x.fillStyle='#2a2238';x.lineWidth=3;for(let i=0;i<5;i++){x.beginPath();x.moveTo(20,by-i*g);x.lineTo(w-20,by-i*g);x.stroke()}
+x.font='bold 30px system-ui';x.textAlign='left';x.fillText(cl?'Bass':'Treble',30,by-5*g-30);x.font='190px serif';x.fillText(cl?'𝄢':'𝄞',30,cl?by-g*1.4:by+g*.9)
+let p=d-[30,18][cl],y=by-p*g/2,nx=420;x.lineWidth=4;for(let q=-2;q>=p;q-=2)ln(nx,by-q*g/2);for(let q=10;q<=p;q+=2)ln(nx,by-q*g/2)
+x.save();x.translate(nx,y);x.rotate(-.35);x.beginPath();x.ellipse(0,0,22,15,0,0,7);x.fill();x.restore();x.lineWidth=4;x.beginPath();p<4?(x.moveTo(nx+20,y-6),x.lineTo(nx+20,y-100)):(x.moveTo(nx-20,y+6),x.lineTo(nx-20,y+100));x.stroke()}
+let ln=(nx,y)=>{x.beginPath();x.moveTo(nx-40,y);x.lineTo(nx+40,y);x.stroke()}
+let hud=()=>{s.innerHTML='Streak '+sk+' · Best '+(+st(md)||0)+'<br><small>'+ok+' right this session</small>';[...l.children].map(b=>b.className=b.textContent==md?'on':'');for(let e of a.children)e.className=''}
+let next=()=>{let o=M[md][Math.random()*M[md].length|0];cl=o[1];let r=R[cl],n;do n=r[0]+(Math.random()*(r[1]-r[0]+1)|0);while(n==d);d=n;lock=0;t0=Date.now();f.textContent='Name the note.';hud();draw()}
+let pick=i=>{if(lock)return;lock=1;let y=i==d%7,o=d/7|0,m=12*(o+1)+[0,2,4,5,7,9,11][d%7],nm=L[d%7]+o;A=A||new AudioContext;A.resume();let os=A.createOscillator(),g=A.createGain();os.type='triangle';os.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.35,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.8);os.connect(g);g.connect(A.destination);os.start();os.stop(A.currentTime+.9)
+if(y){sk++;ok++;if(sk>(+st(md)||0))st(md,sk)}else sk=0;hud();a.children[d%7].className='y';if(!y)a.children[i].className='n';f.textContent=(y?'Yes! ':'No, it is ')+nm+' ('+((Date.now()-t0)/1e3).toFixed(1)+'s)';setTimeout(next,y?700:1600)}
+for(let k in M)B(k,()=>{md=k;st('m',k);sk=0;next()},l)
+;[...L].map((n,i)=>B(n,()=>pick(i),a))
+next()</script>

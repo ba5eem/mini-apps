@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Place Value</title><meta name=icon content=💯><meta name=theme-color content=#3b2f7a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 18px max(24px,env(safe-area-inset-bottom));background:#3b2f7a;color:#fff;font:600 18px/1.3 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:58px}p{margin:0;opacity:.8}#n{display:flex;justify-content:center;gap:4px;margin:58px 0 10px}#n div{width:46px;font:800 44px/1.2 system-ui;font-variant-numeric:tabular-nums;border-radius:10px}#n small{display:block;font:600 10px system-ui;opacity:0;text-transform:uppercase;min-height:24px}#n.r small{opacity:.8}#n .h{background:#ffd166;color:#3b2f7a}#q{font-size:21px;min-height:56px;display:grid;place-content:center;margin-bottom:12px}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}.m{background:#fff;color:#3b2f7a;grid-column:span 2}</style><p id=p></p><div id=n></div><div id=q></div><div id=g></div><script>
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let PL=['ones','tens','hundreds','thousands','ten thousands','hundred thousands'],rnd=n=>Math.random()*n|0,best=+save('pb')||0,i,s,D,lock
+let mix=a=>{for(let k=a.length;k;){let j=rnd(k--);[a[k],a[j]]=[a[j],a[k]]}return a}
+let fmt=v=>v.toLocaleString('en-US')
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;g.append(b);return b}
+let next=()=>{g.innerHTML='';n.className='';if(i==10){best=Math.max(best,s);save('pb',best);n.innerHTML='';q.textContent='You got '+s+' of 10';p.textContent='Best '+best+' of 10';return btn('Play again',start,'m')}
+let L=3+Math.min(3,i/3|0),v=10**(L-1)+rnd(9*10**(L-1));D=[...''+v];p.textContent='Question '+(i+1)+' of 10 · Score '+s
+let k=rnd(L),pos=L-1-k,d=+D[pos],ty=rnd(3),ans,ch
+if(ty==2&&d==0)ty=0
+if(ty==0){ans=''+d;q.textContent='Which digit is in the '+PL[k]+' place?';ch=new Set([ans,...D]);while(ch.size<4)ch.add(''+rnd(10))}
+else if(ty==1){ans=PL[k];q.textContent='What place is the highlighted digit in?';ch=new Set([ans]);while(ch.size<4)ch.add(PL[rnd(L+1)%6])}
+else{ans=fmt(d*10**k);q.textContent='What is the value of the highlighted digit?';ch=new Set([ans]);for(let e=0;ch.size<4;e++)ch.add(fmt(d*10**(e%6)))}
+n.innerHTML=D.map((c,j)=>'<div class='+(ty&&j==pos?'h':'')+'>'+c+'<small>'+PL[L-1-j].replace(' ','<br>')+'</small></div>').join('')
+lock=0;mix([...ch].slice(0,4)).forEach(c=>{let b=btn(c,()=>{if(lock)return;lock=1;n.className='r';n.children[pos].className='h';let ok=c==ans;if(ok)s++;b.className=ok?'y':'z';[...g.children].forEach(x=>x.textContent==ans&&(x.className='y'));setTimeout(()=>{i++;next()},ok?900:1900)})})}
+let start=()=>{i=s=0;next()}
+start()</script>

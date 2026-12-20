@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fruit Slash</title><meta name=icon content=🍉><meta name=theme-color content=#2a1a3a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2a1a3a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,M=Math,W,H,o=[],tr=[],bits=[],s=0,lv=3,on=0,b=0,l=0,t=0,w=0,A,dn=0,cb=0,cbt=0,ch=0,F=[...'🍉🍊🍎🍋🍐🍑🥝🍍']
+try{b=+localStorage.fruit||0}catch(e){}
+let snd=(f,d=.08,y='triangle')=>{try{A=A||new AudioContext;let q=A.createOscillator(),g=A.createGain();q.type=y;q.frequency.setValueAtTime(f,A.currentTime);q.frequency.exponentialRampToValueAtTime(f/3,A.currentTime+d);g.gain.setValueAtTime(.25,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);q.connect(g).connect(A.destination);q.start();q.stop(A.currentTime+d)}catch(e){}}
+let N=()=>{o=[];bits=[];s=0;lv=3;on=1;t=1;ch=0}
+let end=()=>{on=0;w=performance.now()+700;b=M.max(b,s);try{localStorage.fruit=b}catch(e){}snd(90,.5,'sawtooth')}
+onpointerdown=e=>{dn=1;tr=[[e.clientX,e.clientY,0]];if(!on&&performance.now()>w)N()}
+onpointerup=()=>dn=0
+onpointermove=e=>{if(!dn)return;let X=e.clientX,Y=e.clientY,p=tr[tr.length-1];tr.push([X,Y,0]);if(!on)return
+o.forEach(f=>{if(f.c)return;let ax=X-p[0],ay=Y-p[1],L=ax*ax+ay*ay||1,u=M.max(0,M.min(1,((f.x-p[0])*ax+(f.y-p[1])*ay)/L));if(M.hypot(p[0]+ax*u-f.x,p[1]+ay*u-f.y)<f.r){f.c=1;if(f.b)return end();s++;ch++;snd(500+ch*60);for(let i=0;i<2;i++)bits.push({x:f.x,y:f.y,v:f.v+(i?-1:1)*120,u:-200,e:f.e,r:f.r,a:i})}})}
+let D=z=>{let e=M.min(.033,(z-l)/1e3);l=z;W=innerWidth;H=innerHeight
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#2a1a3a';x.fillRect(0,0,W,H)
+let G=H*1.1
+if(on){t-=e;if(t<0){t=M.max(.45,1.4-s*.015);ch=0;let n=1+M.random()*M.min(4,1+s/15)|0;for(let i=0;i<n;i++){let X=W*(.2+M.random()*.6);o.push({x:X,y:H+40,v:(W/2-X)*(.4+M.random()*.6),u:-M.sqrt(2*G*H*(.55+M.random()*.3)),r:34,b:M.random()<M.min(.25,.05+s/200),e:F[M.random()*8|0]})}}}
+o=o.filter(f=>{f.x+=f.v*e;f.u+=G*e;f.y+=f.u*e;if(f.c)return 0;if(f.y>H+60&&f.u>0){if(on&&!f.b&&--lv<1)end();return 0}x.font='60px system-ui';x.fillText(f.b?'💣':f.e,f.x,f.y);return 1})
+bits=bits.filter(f=>{f.x+=f.v*e;f.u+=G*e;f.y+=f.u*e;x.save();x.beginPath();x.rect(f.x-40+(f.a?40:0),f.y-40,40,80);x.clip();x.font='60px system-ui';x.fillText(f.e,f.x,f.y);x.restore();return f.y<H+60})
+tr.forEach(p=>p[2]+=e);tr=tr.filter(p=>p[2]<.15);x.strokeStyle='#fff';x.lineWidth=5;x.lineCap='round';x.beginPath();tr.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke()
+x.fillStyle='#fff';x.font='bold 40px system-ui';x.fillText(s,W/2,60);x.font='22px system-ui';x.fillText(on?'❤️'.repeat(lv)+'🖤'.repeat(3-lv):'',W/2,100)
+if(!on){x.font='bold 44px system-ui';x.fillText(t?'Game over':'FRUIT SLASH',W/2,H/2-50);x.font='18px system-ui';x.fillText(t?`Score ${s} · Best ${b}`:'Swipe fruit. Never touch a 💣.',W/2,H/2);x.fillText(t?'Tap to play again':(b?`Best ${b} · `:'')+'Tap to play',W/2,H/2+36);x.fillText('Drop 3 fruit and it ends',W/2,H/2+70)}
+requestAnimationFrame(D)}
+D(0)</script>

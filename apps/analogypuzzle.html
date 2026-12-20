@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Analogy Puzzle</title><meta name=icon content=🔗><meta name=theme-color content=#7a3b14><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#7a3b14;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#7a3b14}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='Complete the analogy',N=10,ASK=q=>{let[a,b,c]=q.split('/');return a+' is to '+b+' as '+c+' is to …'}
+let DATA=`hot/cold/up/down,bird/nest/bee/hive,puppy/dog/kitten/cat,finger/hand/toe/foot,pen/write/knife/cut,day/night/summer/winter,fish/water/bird/air,book/read/song/sing,glove/hand/sock/foot,doctor/hospital/teacher/school,cow/milk/hen/egg,eye/see/ear/hear,ice/cold/fire/hot,hungry/eat/tired/sleep,author/book/composer/symphony,petal/flower/leaf/tree,king/queen/prince/princess,wheel/car/wing/plane,painter/brush/writer/pen,bread/baker/meat/butcher,lion/roar/dog/bark,seed/plant/egg/bird,ink/pen/paint/brush,lock/key/door/handle,ship/sea/train/track,clock/time/scale/weight,thermometer/temperature/ruler/length,caterpillar/butterfly/tadpole/frog,sheep/wool/silkworm/silk,tree/forest/star/galaxy,rain/umbrella/sun/sunscreen,word/sentence/note/melody,actor/stage/athlete/field,mouse/squeak/snake/hiss,water/thirst/food/hunger,bee/honey/spider/web,chapter/book/scene/play,captain/ship/pilot/plane,cub/bear/calf/cow,whisper/shout/walk/run,brick/wall/page/book,carpenter/wood/mason/stone,needle/sew/shovel/dig,gloves/winter/sandals/summer,cent/dollar/minute/hour,sculptor/statue/potter/vase,flock/sheep/pack/wolf,library/books/museum/art,hand/clap/foot/stomp,heart/blood/lungs/air,coach/team/conductor/orchestra,ear/earring/neck/necklace,tooth/toothbrush/hair/comb,rose/thorn/cactus/spine,eagle/soar/fish/swim,gold/metal/oak/wood,square/cube/circle/sphere,three/triangle/eight/octagon,frog/amphibian/snake/reptile,happy/sad/early/late,question/answer/problem/solution,smile/joy/frown/sorrow`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>{let p=q.split('/');return[p.slice(0,3).join('/'),p[3]]}),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

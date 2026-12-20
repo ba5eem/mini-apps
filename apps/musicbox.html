@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Music Box</title><meta name=icon content=🎐><meta name=theme-color content=#3d2b1f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:64px 14px max(14px,env(safe-area-inset-bottom));background:#3d2b1f;color:#fbeee0;font:600 16px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;height:56px;font-size:24px}#g{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:420px;margin:0 auto}#g i{height:min(40px,4.5dvh);border-radius:50%;background:#fff1;border:2px solid #fbeee022}#g .y{background:#f6c26b;border-color:#f6c26b}#g .p{border-color:#fff8}#g .p.y{background:#fff}.r{display:flex;gap:8px;max-width:420px;margin:12px auto 0}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:50px}.m{background:#f6c26b;color:#3d2b1f}p{margin:8px 0 0;font-size:13px;opacity:.6}</style><h1>Music Box</h1><div id=g></div><div class=r><button id=pl class=m>Play</button><button id=sp></button></div><div class=r><button id=rn>Surprise me</button><button id=cl>Clear</button></div><p>Tap the dots to write a tune. No sound? Turn off Silent Mode.</p><script>
+let S=v=>{try{if(v)localStorage.mbx=v;return localStorage.mbx}catch(e){}}
+let R=12,C=8,M=[0,2,4,7,9],G=[...Array(R*C)].map((_,i)=>(S()||'')[i]==1),A,on=0,q=0,ps=-1,at,h,T=[90,120,150],ti=1
+for(let i=0;i<R*C;i++){let d=document.createElement('i');d.onpointerdown=()=>{G[i]=!G[i];if(G[i]){au();ding(i/C|0,A.currentTime)}dr()};g.append(d)}
+let fq=r=>{let k=R-1-r;return 523.25*2**((M[k%5]+12*(k/5|0)-12)/12)}
+let au=()=>{A=A||new AudioContext;A.resume()}
+let ding=(r,t)=>{let f=fq(r);for(let[m,v,d]of[[1,.25,1.6],[3,.06,.4],[5.4,.04,.2]]){let o=A.createOscillator(),e=A.createGain();o.frequency.value=f*m;e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(1e-4,t+d);o.connect(e).connect(A.destination);o.start(t);o.stop(t+d)}}
+let dr=()=>{[...g.children].map((d,i)=>d.className=(G[i]?'y':'')+(on&&i%C==ps?' p':''));S(G.map(b=>+b).join('')||'0');pl.textContent=on?'Stop':'Play';sp.textContent=['Slow','Medium','Fast'][ti]}
+let tk=()=>{while(at<A.currentTime+.1){for(let r=0;r<R;r++)if(G[r*C+q])ding(r,at);let s=q;setTimeout(()=>{if(on){ps=s;dr()}},(at-A.currentTime)*1e3);q=(q+1)%C;at+=60/T[ti]/2}}
+pl.onclick=()=>{on=!on;clearInterval(h);if(on){au();q=0;at=A.currentTime+.05;h=setInterval(tk,25)}dr()}
+sp.onclick=()=>{ti=(ti+1)%3;dr()}
+cl.onclick=()=>{G.fill(!1);dr()}
+rn.onclick=()=>{G.fill(!1);let r=5+Math.random()*4|0;for(let c=0;c<C;c++){r=Math.max(0,Math.min(R-1,r+(Math.random()*5|0)-2));if(c%4==3&&Math.random()<.3)continue;G[r*C+c]=!0;if(c%2==0)G[Math.min(R-1,r+2)*C+c]=!0}dr()}
+if(!G.some(b=>b))rn.onclick();dr()
+</script>

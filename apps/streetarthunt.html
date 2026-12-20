@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Street Art Hunt</title><meta name=icon content=🌆><meta name=theme-color content=#8a2d5c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#q{height:8px;border-radius:4px;background:#0003}#q i{display:block;height:8px;background:#fff}.r{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.k{flex:1;text-align:left;padding-left:44px;position:relative}.k:before{content:'○';position:absolute;left:14px;font-size:20px}.on{background:#fff5}.on:before{content:'✓'}.k span{display:block;opacity:.85}small{display:block;margin:0 0 6px 9px}</style><h1 id=h></h1><p id=t></p><div id=q><i id=bar></i></div><p id=p></p><div id=g></div><script>
+// ===== CONTENT =====
+// #Section, or Name|Note|km from last stop
+let ID='sah',TITLE='Street Art Hunt',BG='#8a2d5c',DONE='murals found',UNIT='km',SAY=''
+let INTRO='A sample walking trail for a made-up arts district. Swap in your own walls. Tick each piece when you find it, and look for the hidden detail.'
+let DATA=`
+#Canal side
+The Tidal Fox|A giant orange fox curls around a lock gate. Find the tiny boat in its tail.
+Paper Birds|Fifty folded cranes stencilled up a stairwell. One is painted gold.|0.3
+Lock Keeper's Daughter|A portrait made only of blue dots. Step back ten paces to see her smile.|0.2
+#Old market
+Market Song|A wall of singing vegetables above the fruit stalls. Count the carrots.|0.4
+Shutter Gallery|Twelve painted shop shutters. Only visible early or after six.|0.1
+The Long Table|A 30 m dinner scene where every guest is a local trader.|0.2
+#Railway arches
+Night Train|Glow-in-the-dark stars under Arch 4. Best at dusk.|0.5
+Hands|Hundreds of hand prints from a school project, in every color.|0.2
+The Last Word|A crossword painted on a gable end. The answers are all street names.|0.3
+`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),L=[],km=0,sp=SAY&&self.speechSynthesis
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let up=()=>{let n=0;L.map((k,i)=>k.classList.toggle('on',on.has(i+''))&&n++);p.textContent=n+' of '+L.length+' '+DONE;bar.style.width=n/L.length*100+'%';sv([...on]+'')}
+DATA.trim().split('\n').map(l=>{if(l[0]=='#')return g.append(el('h3',l.slice(1)))
+let[a,b,d]=l.split('|'),i=L.length+'',r=el('div','','r'),k=el('button','','k')
+if(d){km+=+d;g.append(el('small','↓ '+d+' '+UNIT))}
+k.append(el('b',a),el('span',b));k.onclick=()=>{on.delete(i)||on.add(i);up()};r.append(k)
+if(sp){let s=el('button','🔊');s.ariaLabel='Say it';s.onclick=()=>{let u=new SpeechSynthesisUtterance(a);u.lang=SAY;speechSynthesis.cancel();speechSynthesis.speak(u)};r.append(s)}
+g.append(r);L.push(k)})
+t.textContent=INTRO+(km?' Total '+km.toFixed(1)+' '+UNIT+'.':'')+(SAY&&!sp?' No speech on this device.':'')
+up()</script>

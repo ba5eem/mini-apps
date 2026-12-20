@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pattern Recall</title><meta name=icon content=🔲><meta name=theme-color content=#123047><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#123047;color:#fff;font:600 18px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}#g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px auto;max-width:400px}#g b{aspect-ratio:1;border-radius:12px;background:#fff2;transition:background .15s}#g .l{background:#5cf}#g .y{background:#3c7}#g .z{background:#e44}#g .m{background:#5cf6}button{font:inherit;color:#123047;background:#fff;border:0;border-radius:14px;padding:16px 30px;min-height:56px}h1{margin:0;font-size:24px}p{margin:8px 0;opacity:.85;min-height:1.4em}</style><h1 id=h></h1><p id=t></p><div id=g></div><button id=go>Start</button><script>
+let S=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let B=+S('b')||0,L,P,F,on,C=[]
+let z=m=>{if(self.mini)mini('buzz',m).catch(e=>0)}
+for(let i=0;i<25;i++){let c=document.createElement('b');c.onpointerdown=()=>tap(i);g.append(c);C.push(c)}
+let hd=()=>h.textContent='Level '+(L||1)+' · Best '+B
+let cl=k=>C.forEach((c,i)=>c.className=k(i)||'')
+let round=()=>{on=0;go.hidden=1;P=new Set;F=new Set;let n=Math.min(L+2,16);while(P.size<n)P.add(Math.random()*25|0)
+hd();t.textContent='Memorise '+n+' squares';cl(i=>P.has(i)&&'l')
+setTimeout(()=>{cl(i=>0);t.textContent='Tap the '+n+' squares';on=1},800+n*150)}
+let tap=i=>{if(!on||F.has(i))return;F.add(i)
+if(P.has(i)){C[i].className='y';z('light');if(F.size==P.size){on=0;t.textContent='Correct!';L++;setTimeout(round,700)}}
+else{on=0;C[i].className='z';z('error');P.forEach(j=>F.has(j)||(C[j].className='m'));if(L-1>B){B=L-1;S('b',B)}hd();t.textContent='Reached level '+L+'. Missed ones are faded.';go.textContent='Try again';go.hidden=0}}
+go.onclick=()=>{L=1;round()}
+hd();t.textContent='Remember the lit squares, then tap them'</script>

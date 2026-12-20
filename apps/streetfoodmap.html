@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Street Food Map</title><meta name=icon content=🥟><meta name=theme-color content=#5a2a1e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font:16px/1.4 system-ui;padding:48px 14px max(24px,env(safe-area-inset-bottom))}h1{margin:0;font-size:24px}p{margin:4px 0}#m{position:relative;width:100%;max-width:460px;aspect-ratio:1;margin:14px auto 10px;border-radius:18px;overflow:hidden}svg{position:absolute;inset:0;width:100%;height:100%}#m button{position:absolute;width:46px;height:46px;margin:-23px;border:3px solid #fff;border-radius:50%;background:#fff3;font-size:22px;padding:0}#m .v{background:#7d7;border-color:#7d7}#m .a{transform:scale(1.25);box-shadow:0 0 0 4px #fd4}#k{background:#0003;border-radius:16px;padding:14px;max-width:460px;margin:auto;min-height:130px}#k b{font-size:19px}#t{margin-top:10px;width:100%;min-height:48px;border:0;border-radius:12px;background:#fff3;color:#fff;font:600 16px system-ui}</style><h1 id=h></h1><p id=p></p><div id=m></div><div id=k></div><script>
+// ===== CONTENT =====
+// Map shapes: color|x,y x,y ... (0-100). Pins: emoji|Name|Note|x|y
+let ID='sf',TITLE='Night Market Food Map',BG='#5a2a1e',LAND='#7a3d2c',DONE='stalls tried',MARK='Mark as tried',INTRO='A sample map of a made-up night market. Tap a pin to see the stall.'
+let SHAPES=`#a0522d|0,44 100,44 100,56 0,56
+#a0522d|44,0 56,0 56,100 44,100
+#3d6f8f|72,72 100,64 100,100 66,100
+#3f7a3f|4,4 30,4 30,30 4,30`
+let PINS=`🥟|Dumpling Cart|Pork and chive dumplings, steamed or pan-fried. Ten for the price of eight before 7pm.|22|50
+🍢|Skewer Grill|Chicken, mushroom and corn skewers over charcoal. Ask for the sweet chili glaze.|50|20
+🍜|Noodle Bar|Hand-pulled noodles in a slow beef broth. Small or large bowls, counter seats only.|78|50
+🌮|Taco Window|Grilled fish and pickled onion tacos. Vegetarian bean tacos too.|50|80
+🥭|Fruit Stand|Fresh mango, pineapple and coconut, cut while you wait.|17|17
+🍡|Sweet Corner|Rice dumplings on a stick, roasted sweet potato and hot ginger tea.|80|26
+🥤|Juice Press|Sugarcane and lime pressed to order, over ice.|22|76
+🪑|Seating Area|Shared tables by the fountain. Trash and recycling bins here.|84|84`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v!=null)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),B=[],cur=-1
+let L=PINS.split('\n').map(l=>l.split('|'))
+m.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio=none><rect width=100 height=100 fill="${LAND}"/>`+SHAPES.split('\n').map(l=>{let[c,q]=l.split('|');return`<polygon fill="${c}" points="${q}"/>`}).join('')+'</svg>'
+L.map((a,i)=>{let b=document.createElement('button');b.textContent=a[0];b.ariaLabel=a[1];b.style.left=a[3]+'%';b.style.top=a[4]+'%';b.onclick=()=>{cur=i;D()};m.append(b);B.push(b)})
+let D=()=>{B.map((b,i)=>b.className=(on.has(i+'')?'v ':'')+(i==cur?'a':''));p.textContent=INTRO+' '+[...on].filter(i=>L[i]).length+' of '+L.length+' '+DONE+'.'
+k.innerHTML=cur<0?'<b>Tap a pin</b><p>Each one is a stop. Mark it when you’ve been.</p>':'';if(cur<0)return
+let a=L[cur],t=document.createElement('button'),b=document.createElement('b'),q=document.createElement('p');b.textContent=a[0]+' '+a[1];q.textContent=a[2];t.id='t';t.textContent=on.has(cur+'')?'✓ Done · tap to undo':MARK
+t.onclick=()=>{on.delete(cur+'')||on.add(cur+'');sv([...on].join(','));D()};k.append(b,q,t)}
+D()</script>

@@ -1,6 +1,6 @@
 # Next
 
-The website redesign is built on the branch and not yet deployed. `npm run deploy` puts it online once the pull request is merged.
+The website redesign is live, with all 348 nano apps in the mosaic and the library.
 
 Waiting on the owner for:
 
@@ -12,3 +12,4 @@ Still to do on the website:
 
 - Scan the Room Guide code on the live home page with the real app.
 - Check the site with VoiceOver on an iPhone.
+- The library page is about 14 MB of HTML now that it holds 348 codes. Split it by category or draw the codes on demand.

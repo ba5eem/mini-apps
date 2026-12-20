@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Hangul Drill</title><meta name=icon content=🥢><meta name=theme-color content=#24477a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#24477a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#24477a}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}#m{font-size:80px;min-height:2.2em}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='How do you read',N=15,ASK=q=>q
+let DATA=`가:ga,나:na,다:da,라:ra,마:ma,바:ba,사:sa,아:a,자:ja,차:cha,카:ka,타:ta,파:pa,하:ha,야:ya,어:eo,여:yeo,오:o,요:yo,우:u,유:yu,으:eu,이:i,애:ae,에:e,와:wa,워:wo,의:ui,고:go,누:nu,도:do,루:ru,므:meu,비:bi,소:so,주:ju,치:chi,코:ko,투:tu,피:pi,후:hu,거:geo,너:neo,서:seo,묘:myo,뉴:nyu,까:kka,따:tta,빠:ppa,싸:ssa,짜:jja,ㄱ:g/k,ㄴ:n,ㄷ:d/t,ㄹ:r/l,ㅁ:m,ㅂ:b/p,ㅅ:s,ㅇ:ng or silent,ㅈ:j,ㅊ:ch,ㅋ:k,ㅌ:t,ㅍ:p,ㅎ:h,ㅏ:vowel a,ㅓ:vowel eo,ㅗ:vowel o,ㅜ:vowel u,ㅡ:vowel eu,ㅣ:vowel i`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

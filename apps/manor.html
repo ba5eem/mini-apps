@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Mystery at the Manor</title><meta name=icon content=🏚️><meta name=theme-color content=#3a1f2b><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='mm',TITLE='Mystery at the Manor',ITEM='Clues',BG='#3a1f2b'
+let DATA=`
+1|Lord Ashby lies dead in his locked study beside a cold cup of tea. Three people were in the house: Violet his niece, Graves the butler and Dr Penrose.|Examine the study>2|Question Violet>3|Question Graves>4|Question the doctor>5|Accuse someone>9
+2|The tea smells of bitter almonds: poison. The window is latched from inside.|Back to the hall>1+tea
+3|"Uncle was cutting me out of his will," Violet sobs. "But I was in the garden all evening. Ask the gardener."|Ask the gardener>7+alibi|Back to the hall>1
+4|"I made his lordship's tea at nine," says Graves. "The doctor insisted on carrying it in himself."|Back to the hall>1+cup
+5|"A weak heart," says Dr Penrose. "A natural end." His medical bag sits open on a chair.|Look in his bag>8+vial|Back to the hall>1
+7|"Miss Violet? Covering the roses with me, eight till gone ten."|Back to the hall>1
+8|Inside is an empty vial, freshly rinsed, labelled in the doctor's hand: "cyanide, for wasps".|Back to the hall>1
+9|Everyone gathers in the library. Who poisoned Lord Ashby?|Violet>E2|Graves>E3|Dr Penrose>10|Not yet>1
+10|"Prove it," says the doctor coldly.|You carried the tea, and your vial is empty>E1?vial|I just know>E4
+E1|Case Closed|Faced with the vial and the tea he carried, Penrose breaks. Ashby had found out about his debts. The inspector leads him away.
+E2|Wrong Suspect|The gardener confirms Violet's alibi. By morning Dr Penrose has quietly left the country.
+E3|The Butler Didn't Do It|Graves is led away in shock. The real poisoner is never caught, and the papers have fun with your name.
+E4|No Proof|Without evidence the case collapses, and Dr Penrose sues you for slander.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

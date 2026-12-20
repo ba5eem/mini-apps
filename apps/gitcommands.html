@@ -1,0 +1,44 @@
+<!DOCTYPE html><meta charset=utf-8><title>Git Commands Cards</title><meta name=icon content=🌲><meta name=theme-color content=#3a2418><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(24px,env(safe-area-inset-bottom));background:#3a2418;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}p{position:absolute;top:60px;left:0;right:0;margin:0;opacity:.8}button{font:inherit;color:inherit;border:0;border-radius:16px;background:#fff2;padding:14px;min-height:56px}#c{flex:1;min-height:300px;margin-bottom:12px;background:#fff;color:#3a2418;font-size:22px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:16px}#c code{font:700 21px/1.4 ui-monospace,monospace;color:#c4501e;overflow-wrap:anywhere}#c small{font-size:14px;opacity:.6}.r{display:flex;gap:10px}.r button{flex:1}#y{background:#3a6}#a{background:#c53}</style><p id=t></p><button id=c></button><div class=r><button id=a>Again</button><button id=y>Knew it</button></div><script>
+let D=`Start tracking a new folder|git init
+Copy a repository from a URL|git clone URL
+See what's changed and staged|git status
+Stage one file for the next commit|git add FILE
+Stage every change|git add -A
+Save staged changes with a message|git commit -m "msg"
+Fix the message of the last commit|git commit --amend
+Show history, one line per commit|git log --oneline
+Show unstaged changes|git diff
+Show staged changes|git diff --staged
+List branches|git branch
+Create a branch and switch to it|git switch -c NAME
+Switch to an existing branch|git switch NAME
+Merge another branch into this one|git merge NAME
+Replay your commits on top of main|git rebase main
+Delete a merged branch|git branch -d NAME
+Download changes without merging|git fetch
+Download and merge changes|git pull
+Upload your commits|git push
+Push a new branch and track it|git push -u origin NAME
+List remotes with URLs|git remote -v
+Unstage a file, keep the edits|git restore --staged FILE
+Throw away edits to a file|git restore FILE
+Shelve changes for later|git stash
+Bring back shelved changes|git stash pop
+Make a commit that undoes another|git revert HASH
+Move branch back one commit, keep changes|git reset --soft HEAD~1
+Copy one commit onto this branch|git cherry-pick HASH
+Who last changed each line|git blame FILE
+Tag the current commit|git tag v1.0
+Show one commit in full|git show HASH
+Find where HEAD has been|git reflog`.split('\n').map(l=>l.split('|')),K=new Set,q=[],f=0,cur,n=0
+try{K=new Set(JSON.parse(localStorage.k))}catch(e){}
+let sv=()=>{try{localStorage.k=JSON.stringify([...K])}catch(e){}}
+let mix=a=>a.sort(()=>Math.random()-.5)
+let deal=()=>{q=mix(D.map((_,i)=>i).filter(i=>!K.has(i)));if(!q.length)q=mix(D.map((_,i)=>i))}
+let draw=()=>{if(!q.length)deal();cur=q.shift();f=0;show()}
+let show=()=>{let [w,m]=D[cur];t.textContent=K.size+' of '+D.length+' known'+(n?' · '+n+' this session':'');c.replaceChildren();let a=document.createElement('div');a.textContent=w;c.append(a)
+if(f){let e=document.createElement('code');e.textContent=m;c.append(e)}else{let s=document.createElement('small');s.textContent='Tap to show the command';c.append(s)}}
+c.onclick=()=>{f=!f;show()}
+y.onclick=()=>{K.add(cur);n++;sv();draw()}
+a.onclick=()=>{K.delete(cur);sv();q.splice(Math.min(3,q.length),0,cur);draw()}
+draw()</script>

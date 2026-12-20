@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Magic Square</title><meta name=icon content=✨><meta name=theme-color content=#2a1f4a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#2a1f4a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px}h1{margin:0 0 8px;font-size:34px;line-height:1.1}p{margin:0 0 16px}.m{background:#ffd76e;color:#2a1f4a}.r{display:flex;gap:10px;max-width:360px;margin:auto}.r>*{flex:1}#g{display:grid;gap:6px;max-width:360px;margin:0 auto 16px}#g *{aspect-ratio:1;display:grid;place-items:center;padding:0;font-size:26px}#g button{background:#fff;color:#2a1f4a;font-weight:800}#g .on{background:#ffd76e;transform:scale(.92)}#g i{font-style:normal;font-size:17px;color:#ff8a8a}#g .ok{color:#7ee0a0}#q{min-height:24px}</style><h1 id=m>Magic Square</h1><p id=t></p><div id=g></div><p id=q></p><div class=r><button id=u>3 × 3</button><button id=w>4 × 4</button></div><script>
+let rnd=n=>Math.random()*n|0,S,M,a,k,sel,won,best={}
+try{best=JSON.parse(localStorage.ms)||{}}catch(e){}
+let B={3:[2,7,6,9,5,1,4,3,8],4:[16,3,2,13,5,10,11,8,9,6,7,12,4,15,14,1]}
+let sums=()=>{let r=[],c=[],d=0,e=0;for(let y=0;y<S;y++){r[y]=c[y]=0}
+a.map((v,i)=>{let y=i/S|0,x=i%S;r[y]+=v;c[x]+=v;if(x==y)d+=v;if(x+y==S-1)e+=v});return[r,c,d,e]}
+let draw=()=>{let[r,c,d,e]=sums(),ok=v=>v==M?'ok':'';g.style.gridTemplateColumns=`repeat(${S+1},1fr)`;g.innerHTML=''
+for(let y=0;y<=S;y++)for(let x=0;x<=S;x++){let i=y*S+x,el
+if(y<S&&x<S){el=document.createElement('button');el.textContent=a[i];if(sel===i)el.className='on';el.onclick=()=>tap(i)}
+else{el=document.createElement('i');let v=y<S?r[y]:x<S?c[x]:d;el.textContent=v;el.className=ok(v)}g.append(el)}
+won=r.concat(c,d,e).every(v=>v==M)
+q.textContent='Diagonals '+d+' ↘ '+e+' ↙'
+m.textContent=won?'Magic!':'Magic Square'
+t.textContent=won?`Solved in ${k} swap${k==1?'':'s'}. Best ${best[S]}.`:`Swap numbers so every row, column and diagonal adds to ${M}. Swaps: ${k}`+(best[S]?' · Best '+best[S]:'')}
+let tap=i=>{if(won)return;if(sel==null)sel=i;else{if(sel!=i){[a[sel],a[i]]=[a[i],a[sel]];k++}sel=null}
+draw();if(won){if(!best[S]||k<best[S])best[S]=k;try{localStorage.ms=JSON.stringify(best)}catch(e){}draw();self.mini&&mini('buzz','success').catch(()=>{})}}
+let deal=s=>{S=s;M=S*(S*S+1)/2;a=[...B[S]];let f=rnd(8),T=[...a.keys()].map(i=>{let y=i/S|0,x=i%S;if(f&1)x=S-1-x;if(f&2)y=S-1-y;return f&4?x*S+y:y*S+x});a=T.map(i=>a[i])
+do{for(let j=0;j<S*2;j++){let p=rnd(S*S),q=rnd(S*S);[a[p],a[q]]=[a[q],a[p]]}draw()}while(won);k=0;sel=null;draw()}
+u.onclick=()=>deal(3);w.onclick=()=>deal(4)
+deal(3)</script>

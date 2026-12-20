@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Crossy Hop</title><meta name=icon content=🐸><meta name=theme-color content=#3a5><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#3a5;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,n=9,W,H,z,La,px,pr,s,b=0,on=0,l=0,cy=0,dead=0,sx,sy,
+R=Math.random,
+Ln=i=>{if(!La[i]){let t=i<2?0:R()<.45?1:R()<.5?2:0,v=(1+R()*1.8+Math.min(i/40,1.5))*(R()<.5?-1:1),o=[],q=0;
+if(t){let m=t==1?1+R()*2|0:2+R()*2|0;while(q<n+3){o.push([q,m]);q+=m+(t==1?2+R()*4:1.2+R()*2)}}
+else for(let j=0;j<n;j++)i>1&&R()<.18&&j!=4&&o.push([j,1]);La[i]={t,v:t?v:0,o}}return La[i]},
+N=()=>{La={};px=4;pr=0;s=0;on=1;dead=0},
+Hit=(L,p)=>L.o.some(([q,m])=>p>q-.1&&p<q+m+.1),
+Mv=(dx,dy)=>{if(!on)return;let r=pr+dy,L=Ln(r),q=Math.round(px+dx);if(q<0||q>=n||r<0||!L.t&&Hit(L,q+.5))return
+pr=r;px=L.t==2?px+dx:q;s=Math.max(s,pr)},
+Die=()=>{on=0;dead=performance.now();b=Math.max(b,s);try{localStorage.ch=b}catch(e){}},
+F=t=>{let e=Math.min(.05,(t-l)/1e3);l=t;W=innerWidth;H=innerHeight;z=W/n;c.width=W*k;c.height=H*k;c.style.cssText=`width:${W}px;height:${H}px;display:block`;x.setTransform(k,0,0,k,0,0)
+if(La){let w=n+3;for(let i in La){let L=La[i];L.o.forEach(o=>{if(L.t){o[0]+=L.v*e;o[0]>n+1&&(o[0]-=w+1);o[0]<-o[1]-1&&(o[0]+=w+1)}})}
+if(on){let L=Ln(pr);if(L.t==2){Hit(L,px+.5)?px+=L.v*e:Die();(px<-.4||px>n-.6)&&Die()}if(L.t==1&&Hit(L,px+.5))Die()}
+cy+=(pr-cy)*Math.min(1,e*8)}
+let by=H*.72;for(let i=Math.floor(cy-(H-by)/z)-1;i<cy+by/z+1;i++){if(i<0)continue;let L=La?Ln(i):{t:0,o:[]},y=by-(i-cy)*z
+x.fillStyle=['#4b6','#445','#38c'][L.t];i%2&&!L.t&&(x.fillStyle='#5c7');x.fillRect(0,y,W,z)
+L.o.forEach(([q,m])=>{x.fillStyle=L.t==1?['#f54','#fc3','#e6f','#fff'][i%4]:L.t?'#a63':'#274';x.beginPath();x.roundRect(q*z+2,y+(L.t?z*.15:3),m*z-4,L.t?z*.7:z-6,8);x.fill()})}
+if(La){let y=by-(pr-cy)*z;x.font=z*.8+'px system-ui';x.textAlign='center';x.fillText(on||!dead?'🐸':'💥',px*z+z/2,y+z*.8)}
+x.fillStyle='#0008';x.fillRect(0,0,W,120);x.fillStyle='#fff';x.textAlign='center';x.font='bold 30px system-ui';x.fillText(s||0,W/2,82);x.font='600 15px system-ui';x.fillText('Best '+b,W/2,106)
+if(!on){x.fillStyle='#000a';x.fillRect(0,H/2-90,W,170);x.fillStyle='#fff';x.font='bold 32px system-ui';x.fillText(dead?'Splat!':'Crossy Hop',W/2,H/2-40);x.font='17px system-ui';x.fillText('Tap to hop forward, swipe to turn.',W/2,H/2);x.fillText('Dodge cars, ride logs. Tap to play.',W/2,H/2+30)}
+requestAnimationFrame(F)}
+onpointerdown=e=>{sx=e.clientX;sy=e.clientY}
+onpointerup=e=>{if(e.clientY<120&&sy<120)return;if(!on){performance.now()-dead>600&&N();return}let dx=e.clientX-sx,dy=e.clientY-sy
+Math.hypot(dx,dy)<25?Mv(0,1):Math.abs(dx)>Math.abs(dy)?Mv(dx>0?1:-1,0):Mv(0,dy<0?1:-1)}
+try{b=+localStorage.ch||0}catch(e){}N();on=0;F(0)</script>

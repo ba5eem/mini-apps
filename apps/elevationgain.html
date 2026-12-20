@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Elevation Gain</title><meta name=icon content=⛰️><meta name=theme-color content=#7c4a1e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 18px max(24px,env(safe-area-inset-bottom));background:#7c4a1e;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:26px}#o{font-size:min(30vw,120px);font-weight:800;line-height:1;margin:14px 0 0;font-variant-numeric:tabular-nums}#o small{font-size:.3em}p{margin:6px 0 10px;min-height:44px}canvas{width:100%;height:120px;background:#0002;border-radius:14px}dl{display:grid;grid-template-columns:1fr auto;text-align:left;margin:10px 0}dt,dd{margin:0;padding:10px 4px;border-top:1px solid #fff3}.r{display:flex;gap:10px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:56px}#b{background:#fff;color:#7c4a1e}</style><h1>Elevation Gain</h1><div id=o>0<small> m</small></div><p id=t>Climbed so far. Tap start at the bottom of your walk.</p><canvas id=c width=700 height=240></canvas><dl id=l></dl><div class=r><button id=b>Start</button><button id=r>Reset</button></div><script>
+let call=(k,v)=>self.mini?mini(k,v):Promise.reject(Error('This one needs the latest Mini Reader.'))
+let on=0,z,ref,up=0,dn=0,hi,lo,cur=0,P=[],best=0,T0,tm,x=c.getContext('2d')
+try{best=+localStorage.egb||0}catch(e){}
+let ft=m=>m.toFixed(0)+' m'
+let dur=()=>{let s=T0?(Date.now()-T0)/1e3|0:0;return(s/3600|0)+':'+String(s/60%60|0).padStart(2,'0')}
+let show=()=>{o.innerHTML=up.toFixed(0)+'<small> m</small>';l.innerHTML=[['Height now (from start)',(cur>0?'+':'')+ft(cur)],['Descended',ft(dn)],['Highest / lowest',hi==null?'—':ft(hi)+' / '+ft(lo)],['Time',dur()],['Best climb',ft(best)]].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')
+x.clearRect(0,0,700,240);if(P.length>1){let a=Math.min(...P),m=Math.max(...P)-a||1;x.beginPath();P.map((v,i)=>x.lineTo(i/(P.length-1)*700,225-(v-a)/m*210));x.lineTo(700,240);x.lineTo(0,240);x.fillStyle='#f6c27a';x.fill()}}
+let rd=q=>{if(z==null)z=q.meters,ref=0,hi=lo=0;cur=q.meters-z;let d=cur-ref
+if(d>=2)up+=d,ref=cur;else if(d<=-2)dn-=d,ref=cur
+hi=Math.max(hi,cur);lo=Math.min(lo,cur);P.push(cur);if(P.length>600)P=P.filter((_,i)=>i%2)
+if(up>best){best=up;try{localStorage.egb=best}catch(e){}}show()}
+let tick=async()=>{if(!on)return;try{rd(await call('altitude'));tm=setTimeout(tick,2e3)}catch(e){on=0;b.textContent='Start';t.textContent=e.message}}
+b.onclick=()=>{if(on){on=0;clearTimeout(tm);b.textContent='Resume';t.textContent='Paused. Tap resume to carry on.';return}on=1;T0=T0||Date.now();b.textContent='Pause';t.textContent='Reading the air pressure… counts climbs of 2 m or more.';tick()}
+r.onclick=()=>{on=0;clearTimeout(tm);z=null;up=dn=cur=0;hi=lo=null;P=[];T0=0;b.textContent='Start';t.textContent='Climbed so far. Tap start at the bottom of your walk.';show()}
+show()</script>

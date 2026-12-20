@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Interval Workout</title><meta name=icon content=⏲️><meta name=theme-color content=#223><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(24px,env(safe-area-inset-bottom));color:#fff;font:600 18px/1.3 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:12px;min-height:56px;min-width:56px}.r{display:flex;gap:10px;margin:10px 0;align-items:center}.r>*{flex:1;min-width:0}[hidden]{display:none!important}body{background:#223;transition:background .3s}.r b{flex:2}#o{font-size:min(34vw,160px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:6px 0}#h{font-size:30px;margin:0}.m{background:#fff;color:#223}p{margin:6px 0;opacity:.85}</style><p id=h>Interval Workout</p><div id=o></div><p id=R></p><div id=S><div class=r id=P></div><div id=k></div><p id=T></p></div><div class=r><button id=x hidden>Stop</button><button id=g class=m>Start</button></div><script>
+let A,bp=(f,d=.15)=>{try{A=A||new AudioContext;A.resume();let o=A.createOscillator(),g=A.createGain();g.gain.value=.3;o.frequency.value=f;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(_){}}
+let PS=[['Tabata',20,10,8],['HIIT',40,20,10],['30/30',30,30,10]],C=[20,10,8],M=[5,0,1],X=[300,300,50],D=[5,5,1],L=['Get ready','Work','Rest'],Q=['#a60','#c22','#173'],run=0,W=0,ph,ri,end,lf,ls
+let fm=s=>(s/60|0)+':'+(''+s%60).padStart(2,0)
+try{let c=JSON.parse(localStorage.iv);if(c.length==3)C=c;W=+localStorage.ivw||0}catch(_){}
+let sh=()=>{try{localStorage.iv=JSON.stringify(C);localStorage.ivw=W}catch(_){}k.innerHTML=['Work','Rest','Rounds'].map((n,j)=>'<div class=r><button onclick=ad('+j+',-1)>−</button><b>'+n+'<br>'+C[j]+(j<2?' s':'')+'</b><button onclick=ad('+j+',1)>+</button></div>').join('');T.textContent='Total '+fm(C[2]*C[0]+(C[2]-1)*C[1])+' · '+W+' done';o.textContent=fm(C[0]);R.textContent=C[2]+' rounds'}
+let ad=(j,d)=>{C[j]=Math.max(M[j],Math.min(X[j],C[j]+d*D[j]));sh()}
+P.innerHTML=PS.map((p,j)=>'<button onclick=C=PS['+j+'].slice(1),sh()>'+p[0]+'</button>').join('')
+let go=(p,s)=>{ph=p;end=Date.now()+s*1e3;ls=s;document.body.style.background=Q[p];h.textContent=L[p];o.textContent=fm(s);bp(p==1?880:p==2?440:520,.3)}
+let stop=m=>{run=0;g.textContent='Start';x.hidden=1;S.hidden=0;document.body.style.background='';sh();h.textContent=m||'Interval Workout'}
+g.onclick=()=>{if(!run){run=1;ri=1;lf=0;S.hidden=1;x.hidden=0;g.textContent='Pause';go(0,5)}else if(lf){end=Date.now()+lf;lf=0;g.textContent='Pause'}else{lf=end-Date.now()||1;g.textContent='Resume';h.textContent='Paused'}}
+x.onclick=()=>stop()
+setInterval(()=>{if(!run||lf)return;let s=Math.ceil((end-Date.now())/1e3)
+if(s<1){if(ph==1){if(ri>=C[2]){W++;bp(1200,.6);return stop('Done! Great work')}if(C[1])return go(2,C[1])}if(ph)ri++;return go(1,C[0])}
+if(s<ls&&s<4)bp(660);ls=s;o.textContent=fm(s);h.textContent=L[ph];R.textContent='Round '+ri+' of '+C[2]},100)
+sh()</script>

@@ -8,7 +8,7 @@ Milestone 1. Written 2026-12-20. Bitzy is the working name for what the reposito
 
 | Part | What it is |
 |---|---|
-| `apps/` | 76 tiny apps, each one HTML file: 35 games, 37 utilities, 4 business samples. 23 use iPhone hardware. |
+| `apps/` | 76 tiny apps at the time of the audit, each one HTML file: 35 games, 37 utilities, 4 business samples. 23 use iPhone hardware. (348 since.) |
 | `tools/pack.js` | Deflates an app and writes it as `miniapp:<base64url>`. Hard limit 2,953 characters, which is the most a QR code holds. |
 | `tools/make-qr.js` | Makes a PNG code, or a printable SVG sheet with a small "Get the reader" code beside it. |
 | `tools/build-site.js` | A 100-line static generator with no framework. It fills the templates in `tools/site/` and writes `site/`. |

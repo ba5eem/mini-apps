@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>The Museum After Dark</title><meta name=icon content=🦕><meta name=theme-color content=#231c3a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='nm',TITLE='The Museum After Dark',ITEM='',BG='#231c3a'
+let DATA=`
+1|You fell asleep on a bench in the dinosaur hall. Now the lights are off, the doors are locked, and somewhere a bone is clattering.|Follow the noise>2|Look for the night guard>3
+2|The T. rex skeleton has stepped off its plinth and is sniffing the gift shop. It turns its huge skull toward you.|Throw it a plastic bone>4|Hide behind a mammoth>5
+3|In the Egyptian room the guard is fast asleep. A sarcophagus lid slides open with a long creak.|Wake the guard>6|Peek inside>7
+4|The T. rex catches the bone and wags its tail like a puppy. It lowers its head, as if offering a ride.|Climb on>8|Back away slowly>5
+5|The mammoth is warm. It wraps its trunk gently around you and carries you toward the planetarium.|Go along>9
+6|The guard wakes, screams at the walking mummy, and runs off with the only keys.|Chase the guard>E2|Talk to the mummy>7
+7|A small mummy sits up. "I have not seen the stars in three thousand years," she whispers.|Show her the planetarium>9|Close the lid>E3
+8|You ride the T. rex through the halls at a gallop, past knights and stuffed lions cheering you on.|Ride to the front doors>E1
+9|Under the dome the stars come out. The mummy, the mammoth and a dozen exhibits watch in silence, then sigh with joy.|Stay till morning>E4
+E1|Grand Exit|The T. rex nudges open the doors at dawn and is back on its plinth before the staff arrive. Nobody believes your story.
+E2|Locked In|The guard drives off. You spend the night in the gift shop, guarded by a very curious T. rex.
+E3|Just a Dream|The lid closes. You wake on the bench at opening time, a single grain of desert sand in your hand.
+E4|Night Sky|At sunrise everyone shuffles back to their places. The little mummy waves goodbye. You come back every week.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

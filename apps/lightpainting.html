@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Light Painting</title><meta name=icon content=🌠><meta name=theme-color content=#000><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font:600 15px system-ui;color:#fff}canvas{display:block;position:fixed;inset:0}#t{position:fixed;top:70px;width:100%;text-align:center;opacity:.6;pointer-events:none;transition:opacity 1s}#b{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 10px max(12px,env(safe-area-inset-bottom));background:#0008}button{flex:1;font:inherit;color:#fff;background:#fff2;border:0;border-radius:12px;min-height:50px}</style><canvas id=c></canvas><p id=t>Paint with light. Use several fingers.</p><div id=b><button id=h>🌈</button><button id=w>Thin</button><button id=f>Fade: off</button><button id=k>Clear</button></div><script>
+let x=c.getContext('2d'),d=devicePixelRatio,P={},H=['🌈',0,45,120,190,280,320],hi=0,W=[['Thin',4],['Medium',9],['Thick',18]],wi=0,fd=0,hu=0
+let S=()=>{c.width=innerWidth*d;c.height=innerHeight*d;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';x.setTransform(d,0,0,d,0,0)}
+S();onresize=S
+h.onclick=()=>{hi=(hi+1)%H.length;h.textContent=hi?'●':'🌈';h.style.color=hi?`hsl(${H[hi]},100%,60%)`:''}
+w.onclick=()=>{wi=(wi+1)%3;w.textContent=W[wi][0]}
+f.onclick=()=>{fd=!fd;f.textContent='Fade: '+(fd?'on':'off')}
+k.onclick=()=>{x.clearRect(0,0,c.width,c.height)}
+c.onpointerdown=e=>{t.style.opacity=0;P[e.pointerId]=[e.clientX,e.clientY]}
+c.onpointermove=e=>{let p=P[e.pointerId];if(!p)return;let X=e.clientX,Y=e.clientY,z=W[wi][1],q=hi?H[hi]:hu=(hu+2)%360
+x.globalCompositeOperation='lighter';x.lineCap='round';x.shadowBlur=z*2.5;x.shadowColor=x.strokeStyle=`hsl(${q},100%,55%)`
+x.lineWidth=z;x.beginPath();x.moveTo(...p);x.lineTo(X,Y);x.stroke()
+x.shadowBlur=0;x.strokeStyle=`hsla(${q},100%,92%,.8)`;x.lineWidth=z/3;x.stroke();P[e.pointerId]=[X,Y]}
+c.onpointerup=c.onpointercancel=e=>delete P[e.pointerId]
+let F=()=>{if(fd){x.globalCompositeOperation='destination-out';x.fillStyle='#0002';x.fillRect(0,0,innerWidth,innerHeight)}requestAnimationFrame(F)}
+F()</script>

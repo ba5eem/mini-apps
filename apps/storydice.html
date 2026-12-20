@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Story Dice</title><meta name=icon content=🎴><meta name=theme-color content=#5a1e3c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:120px 18px max(24px,env(safe-area-inset-bottom));background:#5a1e3c;color:#fff;font:600 16px/1.4 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{position:absolute;top:60px;left:0;right:0;margin:0;font-size:26px}#d{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:360px;margin:0 auto}#d button{aspect-ratio:1;font-size:min(13vw,56px);background:#fff;border-radius:20px;box-shadow:0 5px #0004;transition:transform .3s}#d .s{transform:rotate(200deg) scale(.7)}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px}#r{background:#ffcf5a;color:#5a1e3c;font-size:19px}.r{display:flex;gap:10px;max-width:360px;margin:18px auto 0}.r>*{flex:1}p{margin:14px auto 0;max-width:360px;font-weight:400;opacity:.85}#c{font-size:22px;font-variant-numeric:tabular-nums}</style><h1>Story Dice</h1><div id=d></div><p id=s></p><div class=r><button id=r>Roll all</button><button id=c>1:00</button></div><p>Tap one die to roll it again. Tell a story that uses every picture, in order. Tap the clock for a one-minute challenge.</p><script>
+let F=['🏰🌋🏝️🏠🌲🚀','🐉🐱👻🤖🦉🧙','🔑🗺️💎📜⌛🔮','⚡🌧️🌙🔥❄️🌈','👑🎭🎁💌🎈🗡️','🚂⛵🚲🛸🐎🎢','😱😴😂😢😡🤔','🍎🎂🍕🧁🍯🍵','👣❤️💀⭐🕰️🎵'].map(s=>[...new Intl.Segmenter().segment(s)].map(x=>x.segment))
+let O=['Once upon a time…','Nobody believed it, but…','It all started when…','On the strangest day of my life…','Long ago, far away…','You won\'t believe this, but…'],T=0,h
+let L=v=>{try{if(v)localStorage.sdc=v;return localStorage.sdc}catch(e){}},V=(L()||'').split(',').map(Number),B=[]
+let sh=i=>{B[i].textContent=F[i][V[i]|0]}
+let rl=i=>{let b=B[i];b.className='s';setTimeout(()=>{V[i]=Math.random()*6|0;sh(i);b.className='';L(V)},150);self.mini&&mini('buzz','light').catch(()=>{})}
+F.map((_,i)=>{let b=document.createElement('button');b.ariaLabel='Die '+(i+1);b.onclick=()=>rl(i);d.append(b);B.push(b);sh(i)})
+let op=()=>s.textContent='Start with: “'+O[Math.random()*O.length|0]+'”'
+r.onclick=()=>{F.map((_,i)=>rl(i));op()}
+let ck=()=>{c.textContent=T&&T<60?'0:'+String(T).padStart(2,'0'):'1:00'}
+c.onclick=()=>{clearInterval(h);if(T){T=0;ck();return}T=60;ck();h=setInterval(()=>{T--;ck();if(!T){clearInterval(h);c.textContent='Time!';self.mini&&mini('buzz','success').catch(()=>{})}},1e3)}
+if(!V[8]&&V[8]!==0||V.length<9)V=F.map(()=>Math.random()*6|0),F.map((_,i)=>sh(i));op()
+</script>

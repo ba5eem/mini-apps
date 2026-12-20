@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Capo and Transposer</title><meta name=icon content=🎻><meta name=theme-color content=#2b2140><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:120px 18px max(24px,env(safe-area-inset-bottom));background:#2b2140;color:#fff;font:600 16px/1.4 system-ui;touch-action:manipulation}h1{position:absolute;top:60px;margin:0;font-size:26px}textarea,pre{display:block;width:100%;font:600 18px/1.5 ui-monospace,monospace;color:inherit;border:0;border-radius:14px;background:#fff1;padding:12px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word}textarea{height:110px;resize:none}pre{background:#fff;color:#2b2140;min-height:52px}.r{display:flex;align-items:center;gap:10px;margin-bottom:10px}.r b{flex:1}.r span{width:64px;text-align:center;font-size:22px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-width:52px;min-height:50px;font-size:22px}small{opacity:.7}</style><h1>Capo and Transposer</h1><small>Chords (type or paste)</small><textarea id=i spellcheck=false></textarea><div class=r><b>Transpose</b><button>−</button><span id=tv></span><button>+</button></div><div class=r><b>Capo</b><button>−</button><span id=cv></span><button>+</button></div><div class=r><b>Spelling</b><button id=fl style="min-width:110px;font-size:17px"></button></div><small id=a></small><pre id=o1></pre><small id=b></small><pre id=o2></pre><script>
+let S=(k,v)=>{try{if(v!=null)localStorage['ct'+k]=v;return localStorage['ct'+k]}catch(e){}}
+let SH='C C# D D# E F F# G G# A A# B'.split(' '),FL='C Db D Eb E F Gb G Ab A Bb B'.split(' '),t=+S('t')||0,c=+S('c')||0,f=+S('f')||0
+i.value=S('x')||'G  D  Em  C\nG  D  C  C\nAm7  D/F#  G'
+let ix=(l,a)=>(SH.indexOf(l+a)+1||FL.indexOf(l+a)+1)-1
+let tr=(s,n)=>s.replace(/(^|[\s(|,])([A-G])([#b]?)((?:maj|min|m|dim|aug|sus|add|\d|\+|°)*)(?:\/([A-G])([#b]?))?(?=$|[\s|),])/g,(_,p,l,a,q,L,B)=>{let N=f?FL:SH,k=x=>N[((x+n)%12+12)%12];return p+k(ix(l,a))+q+(L?'/'+k(ix(L,B)):'')})
+let ks=n=>(n>0?'+':'')+n
+let go=()=>{tv.textContent=ks(t);cv.textContent=c;fl.textContent=f?'Flats ♭':'Sharps ♯';S('t',t);S('c',c);S('f',f);S('x',i.value)
+a.textContent=t?'Sounds as ('+ks(t)+' semitones)':'Sounds as (original key)';o1.textContent=tr(i.value,t)
+b.textContent=c?'Play these shapes with capo on fret '+c:'No capo: play as above';o2.textContent=tr(i.value,t-c)}
+let [d,u,e,g]=document.querySelectorAll('.r button')
+d.onclick=()=>{t=t<-10?-11:t-1;go()};u.onclick=()=>{t=t>10?11:t+1;go()}
+e.onclick=()=>{c=Math.max(0,c-1);go()};g.onclick=()=>{c=Math.min(11,c+1);go()}
+fl.onclick=()=>{f^=1;go()};i.oninput=go;go()
+</script>

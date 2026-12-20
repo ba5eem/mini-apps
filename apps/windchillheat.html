@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Feels Like</title><meta name=icon content=🌡️><meta name=theme-color content=#246><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#246;color:#fff;font:600 17px system-ui;padding:56px 20px max(24px,env(safe-area-inset-bottom));transition:background .4s}h1{margin:0 0 70px;font-size:24px}#o{text-align:center;padding:8px 0 14px}#v{font-size:84px;font-weight:800;line-height:1}#k,#w{margin:6px 0 0;opacity:.9}label{display:block;margin:14px 0 0}label b{float:right}input{width:100%;height:44px;accent-color:#fff}.r{display:flex;gap:10px;margin-top:18px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;min-height:50px;background:#fff2}.on{background:#fff;color:#123}small{display:block;margin-top:18px;opacity:.75;font-weight:400;font-size:14px}</style><h1>Feels Like</h1><div id=o><div id=v></div><p id=k></p><p id=w></p></div><label>Air temperature <b id=tl></b><input id=t type=range></label><label>Wind <b id=sl></b><input id=s type=range min=0 max=60 value=10></label><label>Humidity <b id=hl></b><input id=h type=range min=5 max=100 value=50></label><div class=r><button id=uc>°C · km/h</button><button id=uf>°F · mph</button></div><small>Wind chill (NWS 2001) counts below 10 °C / 50 °F with wind over 5 km/h. Heat index (NWS) counts from 27 °C / 80 °F. Shade, sun and clothing change how it really feels.</small><script>
+let F=0
+try{F=+localStorage.wcf||0}catch(e){}
+let set=f=>{let c=F?(+t.value-32)*5/9:+t.value,w=F?+s.value*1.609:+s.value;F=f;t.min=-40;t.max=F?115:46;t.value=Math.round(F?c*9/5+32:c);s.max=F?60:100;s.value=Math.round(F?w/1.609:w);uf.className=F?'on':'';uc.className=F?'':'on';try{localStorage.wcf=F}catch(e){}go()}
+let go=()=>{let T=+t.value,V=+s.value,R=+h.value,u=F?'°F':'°C',f=F?T:T*9/5+32,m=F?V:V/1.609,r=f,lab='About the same as the air'
+tl.textContent=T+u;sl.textContent=V+(F?' mph':' km/h');hl.textContent=R+'%'
+if(f<=50&&m>3){r=35.74+.6215*f-35.75*m**.16+.4275*f*m**.16;lab='Wind chill'}
+else if(f>=80){let H=.5*(f+61+(f-68)*1.2+R*.094);if(H>=80){H=-42.379+2.04901523*f+10.14333127*R-.22475541*f*R-.00683783*f*f-.05481717*R*R+.00122874*f*f*R+.00085282*f*R*R-.00000199*f*f*R*R
+if(R<13&&f<=112)H-=(13-R)/4*Math.sqrt((17-Math.abs(f-95))/17);if(R>85&&f<=87)H+=(R-85)/10*(87-f)/5}r=H;lab='Heat index'}
+let o=F?r:(r-32)*5/9;v.textContent=Math.round(o)+u
+let d=Math.round(o-T);k.textContent=lab+(d?' · '+(d>0?'+':'')+d+'° vs air':'')
+w.textContent=r<-17?'Bitterly cold: cover all skin':r<14?'Very cold':r<32?'Cold':r<50?'Chilly':r<80?'Comfortable':r<90?'Warm':r<103?'Hot':r<125?'Very hot':'Extremely hot'
+document.body.style.background=r<32?'#246':r<50?'#2a6a8a':r<80?'#2b7a5a':r<90?'#b8741a':r<103?'#c4502a':'#a3222a'}
+t.value=F?68:20;set(F)
+t.oninput=s.oninput=h.oninput=go;uc.onclick=()=>set(0);uf.onclick=()=>set(1)</script>

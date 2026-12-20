@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tipping Customs</title><meta name=icon content=💸><meta name=theme-color content=#14423a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:72px 16px calc(96px + env(safe-area-inset-bottom));background:#14423a;color:#fff;font:16px/1.35 system-ui}h1{margin:0 0 4px}p{margin:0 0 14px;opacity:.85}input{font:inherit;color:#123;width:100%;min-height:52px;border:0;border-radius:14px;padding:0 16px;background:#fff}.c{background:#fff1;border-radius:14px;padding:12px 14px;margin:12px 0 0}.c b{font-size:19px}.c em{float:right;font-style:normal;color:#8fe3c4;font-weight:700}#f{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#0c2b26;display:flex;gap:10px;align-items:center}#f input{flex:1}</style><h1>Tipping Customs</h1><p>What to tip in restaurants, taxis and hotels. Enter a bill below to see the usual tip. Always check for a service charge first.</p><input id=q type=search placeholder="Search a country…"><div id=l></div><div id=f><label for=v>Bill</label><input id=v type=number inputmode=decimal placeholder=0></div><script>
+let D=`United States|18|Restaurants 18–20%. Bars $1–2 a drink. Taxis 15–20%. Hotel housekeeping $2–5 a night.
+Canada|15|Restaurants 15–20%. Taxis 10–15%. Bars $1–2 a drink.
+Mexico|10|Restaurants 10–15%. Round up taxis. Small tips for baggers and guides.
+United Kingdom|10|Restaurants 10–12.5% if no service charge is on the bill. Not expected at pub bars. Round up taxis.
+Ireland|10|Restaurants 10–15% for table service. Round up taxis.
+France|5|Service is included (service compris). Leave a few euros for good service.
+Germany|10|Round up or add 5–10%, and say the total when you pay. Round up taxis.
+Italy|0|A cover charge (coperto) is common. Leave €1–2 or round up if you liked it.
+Spain|5|Not expected. Round up or 5–10% for great service.
+Portugal|5|Optional, 5–10% in restaurants. Round up taxis.
+Netherlands|5|Round up or 5–10%.
+Greece|5|5–10% in restaurants. Round up taxis.
+Switzerland|0|Service is included. Rounding up is a kind extra.
+Nordic countries|0|Service is included. Rounding up is optional.
+Turkey|10|5–10% in restaurants. Round up taxis.
+Egypt|10|10–15% in restaurants, even with a service charge. Small tips for help are customary.
+United Arab Emirates|10|A service charge is often added; otherwise 10%.
+India|10|10% if no service charge. Small tips for porters and drivers.
+Thailand|5|Leave small change or round up. 10% in upscale places.
+Vietnam|5|Not traditional but welcome in tourist areas.
+China|0|Generally not expected. Tour guides and drivers may expect a tip.
+Japan|0|No tipping. It can confuse or embarrass staff.
+South Korea|0|Not expected.
+Singapore|0|A 10% service charge is usually on the bill. No extra needed.
+Australia|0|Not expected. Round up or 10% for great service.
+New Zealand|0|Not expected. Rounding up is welcome.
+Brazil|0|A 10% service charge is usually on the bill.
+Argentina|10|10% in restaurants, left in cash.
+South Africa|10|10–15% in restaurants. Small change for car guards and fuel attendants.`.split('\n')
+let go=()=>{let t=q.value.toLowerCase().trim(),b=+v.value;l.innerHTML='';D.map(d=>{if(t&&!d.toLowerCase().includes(t))return;let[n,p,s]=d.split('|'),c=document.createElement('div');c.className='c';c.innerHTML=`<em>${b&&+p?(b*p/100).toFixed(2)+' ('+p+'%)':''}</em><b>${n}</b><br>${s}`;l.append(c)});l.innerHTML||(l.textContent='No match.')}
+q.oninput=v.oninput=go;go()</script>

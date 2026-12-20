@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Singing Bowl</title><meta name=icon content=🥣><meta name=theme-color content=#2a1a10><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px}.r{display:flex;gap:10px;margin-bottom:10px}.r>*{flex:1;min-width:0}p{margin:0 0 16px}.on,.m{background:#fff;color:#000}
+body{background:radial-gradient(#4a2e18,#1a0f08)}button{padding:14px 2px;font-size:16px}#c{width:100%;height:300px;touch-action:none;display:block;margin:0 0 14px}small{opacity:.75}</style><p id=s>Tap the bowl to strike it. Hold and circle to make it sing.</p><canvas id=c></canvas><div class=r id=z></div><div class=r id=q></div><p><small>Bell every few minutes, to time a quiet sit. Keep the screen on.<br>No sound? Turn off Silent Mode.</small></p><script>
+let sv=(k,x)=>{try{if(x!=null)localStorage['sb'+k]=x;return localStorage['sb'+k]}catch(e){}}
+let A,F=+sv('f')||196,P=[1,2.76,5.4,8.93],gl=0,rb,lp,iv=0,T,X=c.getContext('2d'),W,H
+let ac=()=>{A=A||new AudioContext;A.resume()}
+let ring=(a,d)=>{ac();let n=A.currentTime;P.map((p,k)=>[0,1.5].map(b=>{let o=A.createOscillator(),g=A.createGain();o.frequency.value=F*p+b*(k+1);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(a*.22/(k+1)/(k+1),n+.01);g.gain.exponentialRampToValueAtTime(1e-4,n+d/(k*.6+1));o.connect(g).connect(A.destination);o.start(n);o.stop(n+d)}));gl=1}
+let rub=()=>{ac();if(!rb){rb=A.createGain();rb.gain.value=0;rb.connect(A.destination);[1,1.004].map(m=>{let o=A.createOscillator();o.frequency.value=F*m;o.connect(rb);o.start()})}}
+let r,la,sp=0
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);ring(.9,12);la=null;sp=0}
+c.onpointermove=e=>{if(!e.buttons&&e.pointerType=='mouse')return;let b=c.getBoundingClientRect(),a=Math.atan2(e.clientY-b.top-H/2,e.clientX-b.left-W/2);if(la!=null){let d=Math.abs(((a-la+9.42)%6.28)-3.14);sp=Math.min(1,sp*.8+d*2)}la=a;rub();rb.gain.setTargetAtTime(sp*.12,A.currentTime,.3);gl=Math.max(gl,sp)}
+c.onpointerup=c.onpointercancel=()=>{if(rb)rb.gain.setTargetAtTime(0,A.currentTime,.8);sp=0}
+let dr=()=>{W=c.width=c.clientWidth;H=c.height=300;let R=Math.min(W,H)*.4;X.fillStyle='rgba(255,200,120,'+gl*.35+')';X.beginPath();X.arc(W/2,H/2,R*(1.1+gl*.15),0,7);X.fill();let g=X.createRadialGradient(W/2-R/3,H/2-R/3,R/5,W/2,H/2,R);g.addColorStop(0,'#e8b86a');g.addColorStop(1,'#7a4a1a');X.fillStyle=g;X.beginPath();X.arc(W/2,H/2,R,0,7);X.fill();X.fillStyle='#3a2210';X.beginPath();X.arc(W/2,H/2,R*.72,0,7);X.fill();gl*=.985;requestAnimationFrame(dr)}
+let mk=(el,L,cur,f)=>{el.innerHTML='';L.map(([t,v])=>{let b=document.createElement('button');b.textContent=t;b.className=v==cur()?'on':'';b.onclick=()=>{f(v);mk(el,L,cur,f)};el.append(b)})}
+mk(z,[['Small',392],['Medium',262],['Large',196],['Deep',131]],()=>F,v=>{F=v;sv('f',v);if(rb){rb.disconnect();rb=0};ring(.9,10)})
+mk(q,[['Off',0],['3 min',3],['5 min',5],['10 min',10]],()=>iv,v=>{iv=v;clearInterval(T);if(v){ring(.9,12);T=setInterval(()=>ring(.9,12),v*6e4)}})
+dr()</script>

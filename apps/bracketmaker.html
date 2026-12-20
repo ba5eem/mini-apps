@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bracket Maker</title><meta name=icon content=🏟️><meta name=theme-color content=#7a1f2b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;background:#7a1f2b}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffb}.r{display:flex;gap:8px;margin:8px 0;align-items:center}.r>*{flex:1}.on{background:#fff;color:#000}h1{position:absolute;top:62px;left:16px;margin:0;font-size:24px}h3{margin:16px 0 4px;font-size:14px;opacity:.75}.w{display:flex;flex-wrap:wrap;gap:8px}textarea{width:100%;height:220px;user-select:text}.m{background:#fff1;border-radius:14px;padding:4px;margin:6px 0;display:flex;flex-direction:column;gap:4px}.m button{text-align:left;background:#fff1}.m button:disabled{opacity:.45}.m .on{background:#fff;color:#000}h2{margin:18px 0 4px;font-size:17px}#CH{font-size:26px;text-align:center;background:#ffd16633;border-radius:16px;padding:16px;margin:12px 0}</style><h1>🏟️ Bracket Maker</h1><div id=V></div><script>
+let S,q=0,X=s=>s.replace(/</g,'&lt;')
+try{S=JSON.parse(localStorage.bm)}catch(e){}
+let sv=()=>{try{localStorage.bm=JSON.stringify(S)}catch(e){}},bz=t=>self.mini&&mini('buzz',t).catch(()=>{})
+let pl=(k,m)=>k?[S.w[k-1][2*m],S.w[k-1][2*m+1]]:[S.s[2*m],S.s[2*m+1]]
+let fix=()=>{S.w.map((r,k)=>r.map((x,m)=>{let p=pl(k,m);if(!k&&p.includes(-1))r[m]=p[0]<0?p[1]:p[0];else if(!p.includes(x)||p.includes(null))r[m]=null}))}
+mk=()=>{let n=E.value.split('\n').map(s=>s.trim()).filter(s=>s).slice(0,64);if(n.length<2)return alert('Enter at least two names, one per line.');if(sh.checked)n.sort(()=>Math.random()-.5)
+let N=2;while(N<n.length)N*=2;let o=[0];while(o.length<N){let L=o.length*2;o=o.flatMap(x=>[x,L-1-x])}
+S={n,s:o.map(x=>x<n.length?x:-1),w:[]};for(let r=N/2;r>=1;r/=2)S.w.push(Array(r).fill(null));fix();sv();dr()}
+pk=(k,m,x)=>{S.w[k][m]=S.w[k][m]==x?null:x;fix();sv();bz(k==S.w.length-1&&S.w[k][m]!=null?'success':'light');dr()}
+rs=()=>{if(!q){q=1;return dr()}q=0;let t=S.n.join('\n');S=0;sv();dr();E.value=t}
+let rn=(k,R)=>R-k==1?'Final':R-k==2?'Semifinals':R-k==3?'Quarterfinals':'Round '+(k+1)
+let dr=()=>{if(!S){V.innerHTML=`<p>Enter players or teams, one per line, best seed first.</p><textarea id=E placeholder="Team A
+Team B
+Team C
+Team D"></textarea><label class=r style=justify-content:start><input type=checkbox id=sh style="flex:0 0 44px">Shuffle into random order</label><button class=on style=width:100% onclick=mk()>Make bracket</button>`;return}
+let R=S.w.length,c=S.w[R-1][0],h=c!=null?`<div id=CH>🏆 ${X(S.n[c])}</div>`:'<p>Tap the winner of each match.</p>'
+S.w.map((r,k)=>{h+=`<h2>${rn(k,R)}</h2>`;r.map((x,m)=>{let p=pl(k,m);if(!k&&p.includes(-1))return;h+=`<div class=m>${p.map(y=>y==null?'<button disabled>…</button>':`<button class="${x==y?'on':''}" onclick=pk(${k},${m},${y})>${x==y?'✓ ':''}${X(S.n[y])}</button>`).join('')}</div>`})})
+V.innerHTML=h+`<button style="width:100%;margin-top:16px" onclick=rs()>${q?'Tap again to start over':'New bracket'}</button>`}
+dr()</script>

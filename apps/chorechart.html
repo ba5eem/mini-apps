@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Chore Chart</title><meta name=icon content=🧹><meta name=theme-color content=#2a7a5a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;background:#2a7a5a}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}::placeholder{color:#fffb}.r{display:flex;gap:8px;margin:8px 0;align-items:center}.r>*{flex:1}.on{background:#fff;color:#000}h1{position:absolute;top:62px;left:16px;margin:0;font-size:24px}h3{margin:16px 0 4px;font-size:14px;opacity:.75}.w{display:flex;flex-wrap:wrap;gap:8px}.ch{background:#fff1;border-radius:14px;padding:8px;margin:8px 0}.ch span{text-align:left;padding-left:4px}.x{flex:0 0 44px!important;background:0}.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.g button{padding:0}.t{outline:2px solid #fff}#T{margin:10px 0;opacity:.85}</style><h1>🧹 Chore Chart</h1><div id=P class=w></div><div id=T></div><div id=C></div><div class=r><input id=ci placeholder="New chore"><button onclick=ac()>Add chore</button></div><h3>People</h3><div class=r><input id=pi placeholder=Name><button onclick=ap()>Add</button><button id=rm onclick=rp()>Remove</button></div><script>
+let S,D='MTWTFSS',X=s=>s.replace(/</g,'&lt;'),q=0,td=(new Date().getDay()+6)%7,wk=()=>{let n=new Date;n.setHours(0,0,0,0);n.setDate(n.getDate()-td);return+n}
+try{S=JSON.parse(localStorage.cc)}catch(e){}
+S=S||{p:['Me'],c:[],d:{},s:0,l:{}}
+let sv=()=>{try{localStorage.cc=JSON.stringify(S)}catch(e){}},bz=t=>self.mini&&mini('buzz',t).catch(()=>{})
+let st=p=>S.c.filter(c=>c.p==p).reduce((a,c)=>a+[...D].filter((_,j)=>S.d[c.i+'_'+j]).length,0)
+if(S.w!=wk()){if(S.w)S.p.map(p=>S.l[p]=st(p));S.d={};S.w=wk();sv()}
+let dr=()=>{let p=S.p[S.s],my=S.c.filter(c=>c.p==p)
+P.innerHTML=S.p.map((n,i)=>`<button class="${i==S.s?'on':''}" onclick=S.s=${i},q=0,sv(),dr()>${X(n)} ⭐${st(n)}</button>`).join('')
+T.innerHTML=`<b>${st(p)}</b> of ${my.length*7} done this week`+(S.l[p]!=null?` · last week ${S.l[p]}⭐`:'')
+C.innerHTML=my.map(c=>`<div class=ch><div class=r style=margin:0><span>${X(c.n)}</span><button class=x onclick=dc(${c.i}) aria-label=Delete>✕</button></div><div class=g>${[...D].map((d,j)=>{let k=c.i+'_'+j;return`<button class="${S.d[k]?'on':''}${j==td?' t':''}" onclick=tg('${k}')>${S.d[k]?'✓':d}</button>`}).join('')}</div></div>`).join('')||`<p>No chores for ${X(p)} yet. Add one below.</p>`
+rm.textContent=q?'Sure?':'Remove';rm.hidden=S.p.length<2}
+tg=k=>{if(S.d[k])delete S.d[k];else{S.d[k]=1;bz('light')}let p=S.p[S.s];if(S.c.filter(c=>c.p==p).every(c=>S.d[c.i+'_'+td]))bz('success');sv();dr()}
+ac=()=>{let n=ci.value.trim();if(n){S.c.push({n,p:S.p[S.s],i:Date.now()});ci.value='';sv();dr()}}
+dc=i=>{S.c=S.c.filter(c=>c.i!=i);sv();dr()}
+ap=()=>{let n=pi.value.trim();if(n&&!S.p.includes(n)){S.p.push(n);S.s=S.p.length-1;pi.value='';q=0;sv();dr()}}
+rp=()=>{if(!q){q=1;return dr()}let p=S.p[S.s];S.p.splice(S.s,1);S.c=S.c.filter(c=>c.p!=p);S.s=q=0;sv();dr()}
+dr()</script>

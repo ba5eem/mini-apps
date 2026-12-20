@@ -1,0 +1,56 @@
+<!DOCTYPE html><meta charset=utf-8><title>Would You Rather</title><meta name=icon content=⚖️><meta name=theme-color content=#5b3fa8><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 18px max(24px,env(safe-area-inset-bottom));background:#5b3fa8;color:#fff;font:700 21px/1.3 system-ui;text-align:center;display:flex;flex-direction:column;gap:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:26px}p{margin:0;opacity:.8;font-size:15px}button{font:inherit;color:inherit;border:0;border-radius:20px;padding:18px;min-height:56px}.o{flex:1;background:#e0457b;transition:.2s}#b{background:#2a9d8f}.n{background:#fff;color:#5b3fa8}.d{opacity:.35;transform:scale(.96)}.k{outline:4px solid #fff}i{font-style:normal;opacity:.7;font-size:16px}</style><h1>Would you rather…</h1><button class=o id=a></button><i>or</i><button class=o id=b></button><button class=n id=x>Next question</button><p id=t></p><script>
+let D=`have a pet dragon|a pet unicorn
+be able to fly|be invisible
+live by the sea|live in the mountains
+never be cold|never be hot
+talk to animals|speak every language
+eat only pizza|eat only ice cream
+travel to the past|travel to the future
+have a robot helper|have a magic carpet
+be the funniest person|be the smartest person
+live in a treehouse|live in a castle
+always be early|always be late
+read minds|see the future
+have no homework|have no chores
+explore space|explore the deep ocean
+be a famous singer|be a famous athlete
+have a rewind button|have a pause button
+sleep in a hammock|sleep in a bubble
+breathe underwater|run as fast as a cheetah
+only whisper|only shout
+have a tail|have wings
+win a gold medal|win an award for a book
+live without music|live without films
+be a giant|be tiny as an ant
+have super strength|have super speed
+camp in a forest|stay in a fancy hotel
+never need sleep|never need to eat
+be a wizard|be a superhero
+always have a song stuck in your head|always have an itchy nose
+know every recipe|know every map
+ride a dinosaur|ride a giant eagle
+live on the Moon|live on a boat forever
+have a clone|have a time machine
+lose your phone|lose your keys
+laugh at everything|never laugh at all
+own a zoo|own a sweet shop
+have hands for feet|feet for hands
+be stuck in a lift|be stuck on a roller coaster
+eat a spoon of mustard|a spoon of hot sauce
+see in the dark|hear through walls
+only wear yellow|only wear stripes
+build a snowman|build a sandcastle
+be a chef|be an astronaut
+know when it will rain|know what is for dinner
+have 10 siblings|have none
+live in a big city|live on a farm
+teleport anywhere|fly anywhere slowly
+star in a cartoon|star in a video game
+have a talking dog|have a cat that does chores`.split`
+`,i,n=0,S=v=>{try{if(v!=null)localStorage.wyr=v;return localStorage.wyr}catch(e){}}
+i=+S()||0
+let show=()=>{let[p,q]=D[i*31%D.length].split`|`;a.textContent=p;b.textContent=q;a.className=b.className='o';t.textContent=n+' answered this time · '+D.length+' questions'}
+let pick=(e,f)=>{e.className='o k';f.className='o d';n++;t.textContent=n+' answered this time · tap Next'}
+a.onclick=()=>pick(a,b);b.onclick=()=>pick(b,a)
+x.onclick=()=>{i++;S(i);show()}
+show()</script>

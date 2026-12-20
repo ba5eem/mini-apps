@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>Moon Phase</title><meta name=icon content=🌔><meta name=theme-color content=#0b1026><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:70px 20px calc(24px + env(safe-area-inset-bottom));background:#0b1026;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;flex:1}h1{margin:0;font-size:30px}#d{opacity:.7;margin:4px 0 0}canvas{width:min(70vw,38vh);aspect-ratio:1;margin:3vh 0}#p{font-size:20px;margin:0 0 14px;font-variant-numeric:tabular-nums}dl{display:grid;grid-template-columns:1fr auto;text-align:left;margin:0 0 16px}dt,dd{margin:0;padding:10px 4px;border-top:1px solid #fff2}div{display:flex;gap:10px}</style><h1 id=n></h1><p id=d></p><canvas id=c width=400 height=400></canvas><p id=p></p><dl id=l></dl><div><button id=a>‹ Day</button><button id=t>Today</button><button id=b>Day ›</button></div><script>
+let S=29.530588853,E=Date.UTC(2000,0,6,18,14),D=864e5,o=0
+let N=['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent']
+let fmt=t=>new Date(t).toLocaleDateString(void 0,{weekday:'short',month:'short',day:'numeric'})
+let draw=()=>{let now=Date.now()+o*D,g=((now-E)/D%S+S)%S,th=g/S*2*Math.PI,k=Math.cos(th),x=c.getContext('2d'),r=180,C=200
+x.clearRect(0,0,400,400);x.fillStyle='#232a47';x.beginPath();x.arc(C,C,r,0,7);x.fill();x.fillStyle='#f4efd9'
+for(let y=-r;y<r;y++){let w=Math.sqrt(r*r-(y+.5)**2),a=th<Math.PI?w*k:-w,b=th<Math.PI?w:-w*k;x.fillRect(C+a,C+y,b-a,1)}
+n.textContent=N[Math.floor(g/S*8+.5)%8];d.textContent=(o?fmt(now):'Tonight')+' · '+g.toFixed(1)+' days old'
+p.textContent=Math.round((1-k)*50)+'% lit'
+let f=(S/2-g+S)%S,m=S-g;l.innerHTML=[['Next full moon',fmt(now+f*D)+(f<1?' (today)':'')],['Next new moon',fmt(now+m*D)],['Days to full',f.toFixed(1)]].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('');t.disabled=!o}
+let go=v=>{o=v?o+v:0;draw()};a.onclick=()=>go(-1);b.onclick=()=>go(1);t.onclick=()=>go(0)
+let X;ontouchstart=e=>X=e.touches[0].clientX;ontouchend=e=>{let v=e.changedTouches[0].clientX-X;if(Math.abs(v)>60)go(v<0?1:-1)}
+draw()</script>

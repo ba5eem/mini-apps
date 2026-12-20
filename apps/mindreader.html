@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf-8><title>Mind Reader</title><meta name=icon content=🪄><meta name=theme-color content=#1d1340><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;padding:56px 16px max(20px,env(safe-area-inset-bottom));background:#1d1340;color:#fff;font:17px/1.4 system-ui;text-align:center}h1{margin:0 0 4px;font-size:22px}#p{min-height:50px;margin:0 0 12px;opacity:.9}#g{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:5px;align-content:center}#g span{background:#fff1;border-radius:8px;padding:9px 0;font:600 17px system-ui;font-variant-numeric:tabular-nums}#big{flex:1;display:flex;align-items:center;justify-content:center;font:800 120px system-ui;color:#f9d65c}#b{display:flex;gap:10px;margin-top:16px}button{flex:1;min-height:58px;border:0;border-radius:16px;font:700 19px system-ui;background:#7b5cff;color:#fff}#n{background:#fff2}</style><h1>Mind Reader</h1><p id=p></p><div id=g></div><div id=big hidden></div><div id=b><button id=y>Start</button><button id=n hidden>No</button></div><script>
+let o,k,s,R=a=>a.sort(()=>Math.random()-.5),T=0
+try{T=+localStorage.mr||0}catch(e){}
+let show=()=>{let b=o[k];g.innerHTML='';R(Array.from({length:63},(_,i)=>i+1).filter(v=>v&b)).map(v=>{let e=document.createElement('span');e.textContent=v;g.append(e)});p.textContent=`Card ${k+1} of 6. Is your number here?`}
+let go=()=>{o=R([1,2,4,8,16,32]);k=s=0;big.hidden=1;g.hidden=0;n.hidden=0;y.textContent='Yes';show()}
+let ans=v=>{if(v)s+=o[k];if(++k<6)return show()
+g.hidden=1;n.hidden=1;big.hidden=0;big.textContent=s||'?';T++;try{localStorage.mr=T}catch(e){}
+p.textContent=s?`Your number is… (read ${T} mind${T>1?'s':''} so far)`:'Hmm, it wasn\'t on any card. Pick between 1 and 63!';y.textContent='Again'}
+p.textContent='Think of a whole number from 1 to 63. Keep it secret. I will show you six cards; just tell me if your number is on each one.'
+y.onclick=()=>n.hidden?go():ans(1);n.onclick=()=>ans(0)</script>

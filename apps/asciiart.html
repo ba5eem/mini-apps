@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>ASCII Art</title><meta name=icon content=⌨️><meta name=theme-color content=#0b1a0f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:76px 10px max(20px,env(safe-area-inset-bottom));background:#0b1a0f;color:#7f7;font:600 16px system-ui;text-align:center;user-select:none;-webkit-user-select:none}h1{margin:0 0 14px;font:700 20px ui-monospace,monospace;height:36px}canvas{width:100%;max-width:440px;aspect-ratio:3/4;display:block;margin:auto;touch-action:none;background:#000;border:1px solid #3a5}div{display:flex;flex-wrap:wrap;gap:5px;max-width:440px;margin:8px auto;justify-content:center}button{min-width:44px;height:44px;font:700 20px ui-monospace,monospace;border:1px solid #3a5;border-radius:8px;background:#122;color:#7f7}.s{background:#7f7;color:#000}.w{flex:1;font:600 16px system-ui}#m{min-height:1.3em;font-size:14px;margin:4px}</style><h1>ASCII_ART</h1><canvas id=v width=600 height=800></canvas><div id=p></div><div><button class=w id=cp>Copy text</button><button class=w id=un>Undo</button><button class=w id=cl>Clear</button></div><p id=m></p><script>
+let W=30,H=32,C='#@%*+=-:.o/\\|_()<>^~ ',G,k=0,U=[],q
+try{G=JSON.parse(localStorage.aa)}catch(e){}
+if(!G||G.length!=W*H){G=Array(W*H).fill(' ');[' /\\_/\\','( o.o )',' > ^ <','','hello!'].forEach((l,j)=>[...l].forEach((c,i)=>G[(12+j)*W+11+i]=c))}
+let X=v.getContext('2d'),cw=600/W,ch=800/H
+let draw=()=>{X.fillStyle='#000';X.fillRect(0,0,600,800);X.fillStyle='#132';for(let i=0;i<W;i+=5)for(let j=0;j<H;j+=4)X.fillRect(i*cw+cw/2-1,j*ch+ch/2-1,2,2)
+X.font='600 '+ch*.95+'px ui-monospace,monospace';X.textAlign='center';X.textBaseline='middle';X.fillStyle='#7f7';G.forEach((c,i)=>c!=' '&&X.fillText(c,(i%W+.5)*cw,((i/W|0)+.5)*ch))}
+let sv=()=>{try{localStorage.aa=JSON.stringify(G)}catch(e){}}
+;[...C].forEach((c,i)=>{let b=document.createElement('button');b.textContent=c==' '?'⌫':c;b.ariaLabel=c==' '?'Erase':c;b.onclick=()=>{k=i;[...p.children].forEach((x,j)=>x.className=j==i?'s':'')};p.append(b)})
+p.children[0].className='s'
+let at=e=>{let r=v.getBoundingClientRect(),i=(e.clientX-r.left)/r.width*W|0,j=(e.clientY-r.top)/r.height*H|0;if(i>=0&&j>=0&&i<W&&j<H&&G[j*W+i]!=C[k]){G[j*W+i]=C[k];draw()}}
+v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);U.push(G.join(''));if(U.length>30)U.shift();at(e)}
+v.onpointermove=e=>e.buttons&&at(e);v.onpointerup=sv
+un.onclick=()=>{if(U.length){G=[...U.pop()];sv();draw()}}
+cl.onclick=()=>{if(q){U.push(G.join(''));G.fill(' ');sv();draw();q=0;cl.textContent='Clear'}else{q=1;cl.textContent='Sure?';setTimeout(()=>{q=0;cl.textContent='Clear'},2500)}}
+cp.onclick=()=>{let t=[];for(let j=0;j<H;j++)t.push(G.slice(j*W,j*W+W).join('').trimEnd());t=t.join('\n').replace(/^\n+|\n+$/g,'');if(!t.trim())return m.textContent='Draw something first';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>m.textContent='Copied! Paste it anywhere with a fixed-width font.',()=>m.textContent='Copy is not allowed here')}
+draw()</script>

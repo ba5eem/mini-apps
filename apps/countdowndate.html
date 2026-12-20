@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf-8><title>Countdown</title><meta name=icon content=🗓️><meta name=theme-color content=#412><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box;font:inherit;color:inherit}body{margin:0;padding:120px 24px calc(40px + env(safe-area-inset-bottom));min-height:100vh;background:#301;color:#fff;font:600 20px system-ui}input{display:block;width:100%;height:56px;margin:6px 0 16px;padding:0 12px;border:0;border-radius:14px;background:#523;font-size:22px;color-scheme:dark}h1{font-size:30px;margin:0 0 8px;overflow-wrap:anywhere}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px}#g div{background:#523;border-radius:16px;padding:14px;font-size:14px;color:#dbc}#g b{display:block;font-size:44px;color:#fff;font-variant-numeric:tabular-nums}p{color:#dbc}</style><input id=t placeholder="What are you counting to?" maxlength=40><input type=datetime-local id=w><h1 id=h></h1><div id=g></div><p id=p></p><script>
+let L=['days','hours','minutes','seconds'],S=()=>{try{localStorage.cd=JSON.stringify([t.value,w.value])}catch(e){}},
+F=()=>{h.textContent=t.value||'Your big day';let v=w.value?new Date(w.value)-new Date():NaN
+if(isNaN(v)){g.innerHTML='';p.textContent='Pick a date and time above.';return}
+let a=Math.abs(v)/1e3,n=[a/86400,a/3600%24,a/60%60,a%60].map(Math.floor)
+g.innerHTML=n.map((x,i)=>`<div><b>${x}</b>${x==1?L[i].slice(0,-1):L[i]}</div>`).join('')
+p.textContent=v<0?'This was '+Math.floor(a/86400)+' days ago.':'Until '+new Date(w.value).toLocaleString([],{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}
+try{[t.value,w.value]=JSON.parse(localStorage.cd)}catch(e){}
+if(!w.value){let d=new Date();d.setMonth(11,25);d.setHours(0,0,0,0);d<new Date()&&d.setFullYear(d.getFullYear()+1);w.value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);t.value||(t.value='Winter holiday')}
+t.oninput=w.oninput=()=>{S();F()};F();setInterval(F,1e3)</script>

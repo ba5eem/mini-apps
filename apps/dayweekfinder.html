@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><title>Day of the Week Finder</title><meta name=icon content=📆><meta name=theme-color content=#3730a3><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px calc(30px + env(safe-area-inset-bottom));background:#3730a3;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation}input,button{font:inherit;border:0;border-radius:14px;min-height:52px}input{width:100%;padding:12px;color:#3730a3;background:#fff;text-align:center}#o{font-size:56px;font-weight:800;margin:20px 0 0}#s{color:#cce;margin:0 0 6px}.r{display:flex;gap:8px}.r button{flex:1;background:#fff2;color:#fff}dl{display:grid;grid-template-columns:1fr auto;text-align:left;margin:16px 0 0}dt,dd{margin:0;padding:11px 4px;border-top:1px solid #fff3;font-size:16px}dd{font-variant-numeric:tabular-nums}</style><input id=i type=date><div id=o></div><p id=s></p><div class=r><button onclick=M(-1)>◀ Day</button><button onclick=M(0)>Today</button><button onclick=M(1)>Day ▶</button></div><dl id=l></dl><script>
+let D=864e5,p=n=>String(n).padStart(2,'0'),f=t=>t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate()),g=()=>{let[y,m,d]=i.value.split('-');return new Date(y,m-1,d)}
+let wd=(t,o)=>t.toLocaleDateString(void 0,o||{weekday:'long'})
+let S=()=>{if(!i.value)return;let t=g(),n=new Date;n=new Date(n.getFullYear(),n.getMonth(),n.getDate());t.setFullYear(i.value.slice(0,4))
+let k=Math.round((t-n)/D),y=t.getFullYear(),j=Math.round((t-new Date(y,0,1))/D)+1,q=new Date(t);q.setDate(q.getDate()+3-(q.getDay()+6)%7);let J=new Date(q.getFullYear(),0,4),w=1+Math.round(((q-J)/D-3+(J.getDay()+6)%7)/7)
+o.textContent=wd(t);s.textContent=wd(t,{day:'numeric',month:'long',year:'numeric'})
+let r=[['From today',k?Math.abs(k).toLocaleString()+(k>0?' days ahead':' days ago'):'Today'],['Day of year',j+' of '+(y%4||!(y%100)&&y%400?365:366)],['ISO week',w]]
+for(let z=1;z<6;z++){let u=new Date(t);u.setFullYear(y+z);if(u.getDate()==t.getDate())r.push([y+z,wd(u)])}
+l.innerHTML=r.map(a=>`<dt>${a[0]}<dd>${a[1]}`).join('')}
+let M=d=>{let t=d&&i.value?g():new Date;t.setDate(t.getDate()+d);i.value=f(t);S()}
+i.oninput=S;M(0)</script>

@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Animal Sounds</title><meta name=icon content=🐮><meta name=theme-color content=#2e7d4f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:40px 16px max(20px,env(safe-area-inset-bottom));background:#2e7d4f;color:#fff;font:700 18px/1.3 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:34px;height:44px}p{margin:4px 0 14px;font-size:16px;opacity:.85;height:42px}button{font:inherit;color:inherit;border:0;border-radius:18px;background:#fff3;min-height:52px}#g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#g button{font-size:46px;height:96px;line-height:1}#g small{display:block;font-size:14px;margin-top:4px}#x{width:100%;background:0}#q{width:100%;margin-top:14px;min-height:60px;background:#fde047;color:#14532d}.y{background:#22c55e!important}.n{background:#ef4444!important}</style><h1 id=h>Tap an animal</h1><p id=m>Hear what it says, then try the guessing game</p><div id=g></div><button id=q>Guess who? 🎧</button><button id=x hidden>Back to free play</button><script>
+// emoji name word wave f0 f1 f2 secs reps gap filter vibrato noise
+let Z=`🐮 Cow Moo sawtooth 110 140 95 1.3 1 0 700 0 0
+🐱 Cat Meow sawtooth 480 820 430 .75 1 0 1600 0 0
+🐶 Dog Woof sawtooth 260 480 220 .16 2 .28 1300 0 .5
+🐑 Sheep Baa sawtooth 290 320 270 .9 1 0 1700 8 0
+🦆 Duck Quack square 380 420 300 .17 3 .24 1100 0 .2
+🐦 Bird Tweet sine 2500 4200 2800 .09 4 .15 9e3 0 0
+🦉 Owl Hoot sine 390 410 330 .42 2 .65 900 0 0
+🐸 Frog Ribbit square 140 190 110 .09 2 .14 700 30 0
+🐴 Horse Neigh sawtooth 900 1150 480 1.3 1 0 2600 14 .1
+🦁 Lion Roar sawtooth 85 120 65 1.6 1 0 520 6 .8
+🐷 Pig Oink square 190 260 170 .26 2 .36 900 0 .35
+🐭 Mouse Squeak sine 3000 3600 3100 .07 5 .12 9e3 0 0`.split('\n').map(l=>l.split(' ')),A,Q,s=0,b=0,lk
+try{b=+localStorage.as||0}catch(e){}
+let snd=r=>{A=A||new AudioContext;A.resume();let[,,,w,a,c,d,T,R,G,F,V,N]=r,t=A.currentTime+.05,o=A.createGain(),f=A.createBiquadFilter()
+f.type='lowpass';f.frequency.value=+F;f.Q.value=4;f.connect(o).connect(A.destination)
+for(let k=0;k<R;k++,t+=+T+ +G){let v=A.createOscillator(),e=A.createGain();v.type=w;v.frequency.setValueAtTime(a,t);v.frequency.linearRampToValueAtTime(c,t+T*.3);v.frequency.linearRampToValueAtTime(d,t+ +T)
+if(+V){let l=A.createOscillator(),m=A.createGain();l.frequency.value=V;m.gain.value=a*.06;l.connect(m).connect(v.frequency);l.start(t);l.stop(t+ +T)}
+e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.3,t+.03);e.gain.setValueAtTime(.3,t+T*.7);e.gain.linearRampToValueAtTime(0,t+ +T)
+v.connect(e).connect(f);v.start(t);v.stop(t+ +T+.05)
+if(+N){let n=A.createBufferSource(),B=A.createBuffer(1,A.sampleRate*T|0,A.sampleRate),u=B.getChannelData(0),j=A.createGain();for(let i=0;i<u.length;i++)u[i]=Math.random()*2-1
+n.buffer=B;j.gain.setValueAtTime(N*.4,t);j.gain.linearRampToValueAtTime(0,t+ +T);n.connect(j).connect(f);n.start(t)}}}
+let tag=()=>{h.textContent='Guess who? Score '+s;m.textContent='Best streak '+b+' · tap 🎧 to hear again'}
+let ask=()=>{lk=0;for(let e of g.children)e.className='';Q=Z[Math.random()*Z.length|0];tag();snd(Q)}
+Z.map(r=>{let e=document.createElement('button');e.innerHTML=r[0]+'<small>'+r[1]+'</small>';g.append(e)
+e.onclick=()=>{if(!Q){h.textContent=r[0]+' '+r[2]+'!';m.textContent='The '+r[1].toLowerCase()+' says “'+r[2].toLowerCase()+'”';return snd(r)}
+if(lk)return;lk=1;if(r==Q){s++;e.className='y';snd(r);if(s>b){b=s;try{localStorage.as=b}catch(e){}}tag();setTimeout(ask,1500)}
+else{e.className='n';[...g.children][Z.indexOf(Q)].className='y';h.textContent='It was the '+Q[1].toLowerCase()+'!';s=0;self.mini&&mini('buzz','error').catch(e=>0);setTimeout(ask,2200)}}})
+q.onclick=()=>{if(Q&&!lk)return snd(Q);if(!Q){Q=1;s=0;q.textContent='Hear again 🎧';x.hidden=0;ask()}}
+x.onclick=()=>{Q=lk=0;x.hidden=1;q.textContent='Guess who? 🎧';h.textContent='Tap an animal';for(let e of g.children)e.className=''}</script>

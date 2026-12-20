@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Nonogram</title><meta name=icon content=🖍️><meta name=theme-color content=#1d3b4a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#1d3b4a;color:#fff;font:600 16px system-ui;padding:52px 10px max(24px,env(safe-area-inset-bottom));text-align:center;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}p{margin:6px 0}table{border-collapse:collapse;margin:14px auto;touch-action:none}td{padding:0;text-align:center;font:700 13px/1.1 system-ui}td.c{width:var(--s);height:var(--s);background:#e9f1f4;border:1px solid #9ab}td.c:nth-child(5n+1){border-right:2px solid #234}tr:nth-child(5n+1) td.c{border-bottom:2px solid #234}td.f{background:#123}td.x{background:#e9f1f4 linear-gradient(45deg,transparent 45%,#c55 45% 55%,transparent 55%)}.k{opacity:.35}.h{vertical-align:bottom;padding-bottom:3px}.v{text-align:right;padding-right:5px;white-space:nowrap}.r{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}button{min-height:48px;padding:0 16px;border:0;border-radius:14px;background:#fff2;color:#fff;font:inherit}.on{background:#f5b942;color:#123}</style><h1>Nonogram</h1><p id=s></p><table id=g></table><div class=r><button id=bf class=on onclick=X(0)>■ Fill</button><button id=bx onclick=X(1)>✕ Mark</button></div><p></p><div class=r><button onclick=N(5)>5×5</button><button onclick=N(8)>8×8</button><button onclick=N(10)>10×10</button></div><script>
+let n,S,P,tool=0,pm,dn=0,W={},C
+try{W=JSON.parse(localStorage.ng)||{}}catch(e){}
+let X=t=>{tool=t;bf.className=t?'':'on';bx.className=t?'on':''}
+let run=a=>{let r=[],k=0;a.map(v=>{if(v==1)k++;else if(k){r.push(k);k=0}});if(k)r.push(k);return r.length?r:[0]}
+let row=(A,i)=>A.slice(i*n,i*n+n),col=(A,j)=>A.filter((_,i)=>i%n==j)
+let N=k=>{n=k;do S=[...Array(n*n)].map(()=>Math.random()<.58?1:0);while(S.every(v=>v)||!S.some(v=>v))
+P=Array(n*n).fill(0);C=[];g.style.setProperty('--s',Math.min(42,(innerWidth-20)*.74/n|0)+'px');g.innerHTML=''
+let a=g.insertRow(),i,j;a.insertCell()
+for(j=0;j<n;j++){let c=a.insertCell();c.className='h';c.innerHTML=run(col(S,j)).join('<br>')}
+for(i=0;i<n;i++){let r=g.insertRow(),h=r.insertCell();h.className='v';h.textContent=run(row(S,i)).join(' ')
+for(j=0;j<n;j++){let c=r.insertCell();c.className='c';c.dataset.i=i*n+j;C.push(c)}}
+dn=0;D()}
+let same=(a,b)=>a+''==b+'',ok=(A,i,f)=>same(run(f(A,i).map(v=>v==1)),run(f(S,i)))
+let D=()=>{C.map((c,i)=>c.className='c'+['',' f',' x'][P[i]])
+for(let i=0;i<n;i++){g.rows[i+1].cells[0].classList.toggle('k',ok(P,i,row));g.rows[0].cells[i+1].classList.toggle('k',ok(P,i,col))}
+let w=0;for(let i=0;i<n;i++)if(!ok(P,i,row)||!ok(P,i,col))w=1
+if(!w&&!dn){dn=1;W[n]=(W[n]||0)+1;try{localStorage.ng=JSON.stringify(W)}catch(e){}if(self.mini)mini('buzz','success').catch(()=>{})}
+s.textContent=dn?'Solved! Pick a size for a new picture.':'Fill cells so each row and column matches its numbers. Solved: '+[5,8,10].map(k=>k+'×'+k+' '+(W[k]||0)).join(', ')}
+let at=e=>{let t=document.elementFromPoint(e.clientX,e.clientY);return t&&t.dataset.i}
+g.onpointerdown=e=>{let i=at(e);if(i==null||dn)return;let v=tool?2:1;pm=P[i]==v?0:v;g.setPointerCapture(e.pointerId);P[i]=pm;D()}
+g.onpointermove=e=>{if(pm==null)return;let i=at(e);if(i!=null&&P[i]!=pm){P[i]=pm;D()}}
+onpointerup=onpointercancel=()=>pm=null
+N(5)</script>
