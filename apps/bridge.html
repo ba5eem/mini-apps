@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Plank Bridge</title><meta name=icon content=🫏><meta name=theme-color content=#0d1b2a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0d1b2a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,b=0,on=0,w=0,l=0,s,st,L,I,q,h,j,mx,A,M=Math,E=0,ph,msg=''
+try{b=+localStorage.pb||0}catch(e){}
+let S=(f,d,t)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=t||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}catch(e){}}
+let K=()=>{let g=M.min(W*.62,90+s*9);I={c:W*.28+g,w:M.max(34,90-s*3),a:M.min(W*.12,s*5),f:1+s*.06,t:M.random()*P};L=0;st=0;j=0;h=0}
+let N=()=>{s=0;on=1;msg='';K()}
+let T=(m,y,z,c)=>{x.fillStyle=c||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let R=(a,y,w,hh,c)=>{x.fillStyle=c;x.fillRect(a,y,w,hh)}
+onpointerdown=()=>{if(on){if(!st){st=1;q=S(220,.1)}}else if(performance.now()>w){N();S(500,.1)}}
+onpointerup=()=>{if(on&&st==1){st=2;let e=W*.28+L,a=ix(),z=a+I.w;if(e>=a&&e<=z){let p=M.abs(e-a-I.w/2)<I.w*.12;s+=p?2:1;msg=p?'Perfect +2':'';S(p?990:660,.2);mx=e}else{st=4;S(120,.5,'sawtooth')}}}
+let ix=()=>I.c+I.a*M.sin(I.t)-I.w/2
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0d1b2a';x.fillRect(0,0,W,H)
+let y0=H*.62,x0=W*.28
+for(let i=0;i<40;i++){x.fillStyle='#fff'+(i%3+3);x.fillRect((i*131)%W,(i*67)%(H*.5),2,2)}
+R(0,y0+40,W,H,'#0b3d5c');x.strokeStyle='#3aa0d0';x.lineWidth=2;x.beginPath();for(let i=0;i<=W;i+=10)x.lineTo(i,y0+40+M.sin(i/30+n/400)*4);x.stroke()
+R(0,y0,x0,H,'#5a4632');R(0,y0,x0,6,'#7ac46a')
+if(I||(s=0,K(),1)){if(st<2)I.t+=e*I.f;let a=ix();R(a,y0,I.w,H,'#6b5238');R(a,y0,I.w,6,'#7ac46a');R(a+I.w/2-2,y0-4,4,4,'#fd4')
+if(st==1)L+=e*(170+s*6)
+let ang=st==4?M.min(P/4,h+=e*3):0;x.save();x.translate(x0,y0);x.rotate(ang);x.shadowBlur=12;x.shadowColor='#fc6';R(0,-6,L,6,'#e0a860');x.restore();x.shadowBlur=0
+if(st==2){j+=e*220;if(x0-14+j>=mx-x0+x0+4){st=3;h=0}}
+if(st==3){h+=e;if(h>.25)K()}
+if(st==4&&h>=P/4)G(n)
+let px=x0-14+(st>=2&&st<4?j:0),py=y0-6-(st==2?M.abs(M.sin(j/8))*3:0);x.shadowBlur=16;x.shadowColor='#4ef';R(px-8,py-22,16,22,'#4ef');x.shadowBlur=0
+if(on){T(s,60,44);T(msg,96,18,'#fd4')}}
+if(!on){T('PLANK BRIDGE',H*.22,38);T(E?`Score ${s}   Best ${b}`:'Hold to grow a plank. Let go to lay it.',H*.22+36,E?22:16);if(!E)T('The island drifts. Hit the gold mark for +2.',H*.22+60,14,'#9ab');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H-60,20,'#fd4')}
+requestAnimationFrame(F)}
+let G=n=>{if(!on)return;on=0;E=1;b=M.max(b,s);w=n+600;try{localStorage.pb=b}catch(e){}}
+F(0)</script>

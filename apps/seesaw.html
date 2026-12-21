@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Seesaw</title><meta name=icon content=⚽><meta name=theme-color content=#1a1530><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1530;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E,M=Math,R=M.random
+try{b=+localStorage.ss||0}catch(e){}
+let S=(f,d=.1,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=()=>{on=0;b=M.max(b,s);w=performance.now()+700;try{localStorage.ss=b}catch(e){}S(90,.5,'sawtooth')}
+let Z=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#1a1530';x.fillRect(0,0,W,H);return e}
+let U=(t,h)=>{T(t,H/2-40,46);T(E?`Score ${s}   Best ${b}`:h,H/2,E?22:15,'#cde');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#cde')}
+let th,u,v,d,G,t
+let N=()=>{th=0;u=0;v=0;d=0;G=[];t=1;s=0;E=1;on=1;S(500)}
+onpointerdown=e=>{if(on)d=e.clientX<W/2?-1:1;else if(performance.now()>w)N()}
+onpointerup=onpointercancel=()=>d=0
+let F=n=>{let e=Z(n),L=M.min(W*.84,420),cx=W/2,cy=H*.62
+if(on){t-=e;let q=0
+G=G.filter(g=>{if(g[2]>0){g[2]-=e*(H*.7);if(g[2]<=0){g[2]=0;S(220,.08,'square');s++;if(M.abs(g[0]-u)<40)v+=(g[0]<u?1:-1)*260}}else{g[3]-=e;q+=g[0]*g[1]}return g[3]>0})
+if(t<0){t=M.max(.45,1.8-s*.04);G.push([(R()-.5)*L*.85,1+R()*(1+s*.06),H*.6,3.5+R()*2])}
+th+=e*(d*1.6+q/L*.9);th=M.max(-.6,M.min(.6,th))
+v+=e*520*M.sin(th);v*=1-e*.3;u+=v*e;if(M.abs(u)>L/2)O()}
+let C=M.cos(th||0),Sn=M.sin(th||0),p=z=>[cx+z*C,cy+z*Sn]
+x.shadowBlur=14;x.strokeStyle=x.shadowColor='#8af';x.lineWidth=8;x.lineCap='round';let[a1,a2]=p(-L/2),[b1,b2]=p(L/2);x.beginPath();x.moveTo(a1,a2);x.lineTo(b1,b2);x.stroke()
+x.fillStyle='#546';x.beginPath();x.moveTo(cx,cy+4);x.lineTo(cx-26,cy+60);x.lineTo(cx+26,cy+60);x.fill()
+if(E){(G||[]).forEach(g=>{let[X,Y]=p(g[0]);x.shadowBlur=10;x.fillStyle=x.shadowColor='#fa4';let z=10+g[1]*7;x.fillRect(X-z,Y-2*z-6-g[2],2*z,2*z)})
+let[X,Y]=p(u||0);D(X-Sn*19,Y-C*19-4,15,'#4fd')}
+x.shadowBlur=0;if(on){T(s,90,44);x.textAlign='left';x.fillStyle='#cde';x.font='16px system-ui';x.fillText('◀ hold',20,H-30);x.textAlign='right';x.fillText('hold ▶',W-20,H-30)}else U('SEESAW','Hold left or right to tilt. Keep the ball on.')
+requestAnimationFrame(F)}
+F(0)</script>

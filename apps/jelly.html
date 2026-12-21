@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Jellyfish</title><meta name=icon content=🏣><meta name=theme-color content=#04101f><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#04101f;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,b=0,on=0,w=0,l=0,X,Y,V,U,C,Q=[],B,s,p,A,M=Math
+try{b=+localStorage.jf||0}catch(e){}
+let S=(q,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type='sine';o.frequency.setValueAtTime(q,n);o.frequency.exponentialRampToValueAtTime(q*1.5,n+d);g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}catch(e){}}
+let N=()=>{X=W/2;Y=H*.6;V=-300;U=0;C=0;Q=[];B=0;s=0;p=1;on=1;for(let i=1;i<6;i++)Q.push(R(H*.6-i*240))}
+let R=y=>({y,g:W*(.15+M.random()*.7),h:M.max(110,170-s*1.2),v:(M.random()<.5?-1:1)*M.min(110,15+s*3),o:[M.random()*W,0]})
+let D=(X,Y,r,c,g)=>{x.shadowBlur=g||0;x.shadowColor=c;x.fillStyle=c;x.beginPath();x.arc(X,Y,r,0,P);x.fill();x.shadowBlur=0}
+let T=(q,y,z,c)=>{x.fillStyle=c||'#fff';x.font='bold '+z+'px system-ui';x.fillText(q,W/2,y)}
+onpointerdown=e=>{if(on){V=-330;U=(e.clientX<W/2?-1:1)*110;p=1;S(300,.18)}else if(performance.now()>w){N();S(400,.15)}}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04101f');g.addColorStop(1,'#0a2a4a');x.fillStyle=g;x.fillRect(0,0,W,H)
+if(on){V=M.min(V+520*e,90);U*=1-e*2.5;X=M.max(20,M.min(W-20,X+U*e));Y+=V*e;p=M.max(0,p-e*3)
+C=M.min(C,Y-H*.6);s=M.max(s,(H*.6-Y)/50|0)
+if(Q[0].y-C>H+40){Q.shift();Q.push(R(Q[Q.length-1].y-M.max(170,240-s)))}
+if(Y-C>H+30)G(n)}
+let o=C||0
+for(let i=0;i<30;i++)D((i*97)%W,((i*173-o*.3)%H+H)%H,1.5,'#3a6a9a')
+Q.map(q=>{q.g+=q.v*e;if(q.g<70||q.g>W-70)q.v=-q.v;let y=q.y-o,a=q.g-q.h/2,z=q.g+q.h/2
+x.strokeStyle='#e85a8a';x.lineWidth=3;x.shadowBlur=10;x.shadowColor='#f48';x.beginPath();x.moveTo(0,y);x.lineTo(a,y);x.moveTo(z,y);x.lineTo(W,y);x.stroke();x.shadowBlur=0
+x.lineWidth=1;for(let i=0;i<W;i+=14)if(i<a-6||i>z+6){x.beginPath();x.moveTo(i,y-7);x.lineTo(i+7,y+7);x.moveTo(i+7,y-7);x.lineTo(i,y+7);x.stroke()}
+if(!q.o[1]){D(q.o[0],y-110,6,'#9fe',16);if(on&&M.hypot(q.o[0]-X,y-110-Y+o)<26){q.o[1]=1;B++;S(900,.15)}}
+if(on&&M.abs(Y-q.y)<14&&(X<a+12||X>z-12)){S(110,.5);G(n)}})
+{X=X||W/2;let y=on||E?Y-o:H*.6,r=22+p*6,h=22-p*5;x.shadowBlur=24;x.shadowColor='#b8f';x.fillStyle='#d9b8ff';x.beginPath();x.ellipse(X,y,r,h,0,P/2,P);x.fill();x.shadowBlur=0
+x.strokeStyle='#cbe';x.lineWidth=2;for(let i=-2;i<3;i++){x.beginPath();x.moveTo(X+i*8,y);x.quadraticCurveTo(X+i*8+M.sin(n/150+i)*6,y+18,X+i*9,y+30+p*-8);x.stroke()}}
+if(on){T(s+B*5,60,44);T(`${s} m  +  ${B} glow`,92,16,'#9fe')}
+else{T('JELLYFISH',H*.25,42);T(E?`Score ${E}   Best ${b}`:'Tap left or right to pulse up that way.',H*.25+38,E?22:16);if(!E)T('Slip through gaps in the nets. Glow = +5.',H*.25+62,14,'#9ab');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H-60,20,'#d9b8ff')}
+requestAnimationFrame(F)}
+let E=0,G=n=>{if(!on)return;on=0;E=s+B*5;b=M.max(b,E);w=n+600;try{localStorage.jf=b}catch(e){}}
+F(0)</script>

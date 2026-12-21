@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Swing Beat</title><meta name=icon content=🕷️><meta name=theme-color content=#101820><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#101820;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,on=0,s=0,b=0,w=0,A,dn=0,t0=0,t=0,E,m=''
+try{b=+localStorage.sb||0}catch(e){}
+let S=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=y||'sine';o.frequency.value=f;g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let T=(q,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(q,W/2,y)}
+let O=(n,q)=>{on=0;m=q;b=Math.max(b,s);w=n+600;try{localStorage.sb=b}catch(e){}S(110,.5,'square')}
+let Ln=(a,b,c,d,f,z)=>{x.strokeStyle=f;x.lineWidth=z;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()}
+onpointerdown=e=>{let n=performance.now();if(!on){n>w&&N();return}dn=1;t0=n;P(e,n)}
+onpointerup=e=>{let n=performance.now();dn&&on&&U(n);dn=0}
+let ph,om,nx,fl,win,pf
+let N=()=>{on=1;s=0;m='';t=0;ph=0;om=2.4;nx=0;fl=0;pf=''}
+let P=n=>{let d=ph-(Math.PI/2+nx*Math.PI);if(Math.abs(d)<win){nx++;s++;fl=1;pf=Math.abs(d)<win/3?'Perfect':'Good';S(nx%2?1200:900,.08,'square')}else O(performance.now(),d<0?'Too early.':'Too late.')}
+let U=()=>{}
+let G=(n,e)=>{win=Math.max(.22,.5-s*.006);om=Math.min(7,3+s*.1);ph+=e*om;fl=Math.max(0,fl-e*3)
+if(ph>Math.PI/2+nx*Math.PI+win){O(n,'Missed a beat.');return}
+let px=W/2,py=150,L=Math.min(H*.5,W*.62),A=.7,a=A*Math.sin(ph),bx=px+L*Math.sin(a),by=py+L*Math.cos(a),side=nx%2?-1:1
+x.shadowBlur=16
+for(let j of[-1,1]){let q=j*A;x.shadowColor=x.strokeStyle=j==side?'#4f8':'#345';x.lineWidth=j==side?10:5;x.beginPath();x.arc(px,py,L,Math.PI/2-q-win*.3,Math.PI/2-q+win*.3);x.stroke()}
+x.shadowColor='#fd4';Ln(px,py,bx,by,'#fd4',4);D(bx,by,22,'#fd4');D(px,py,6,'#fff')
+x.shadowBlur=0;fl&&T(pf,H-80,26,'rgba(120,255,160,'+fl+')')
+s<3&&T('Tap as it reaches the green end',H-130,15,'#bcd')}
+let F=n=>{E=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#101820';x.fillRect(0,0,W,H);x.lineCap='round'
+if(on){t+=E;G(n,E);T(s,90,44)}else{x.shadowBlur=0;T('SWING BEAT',H/2-40,36);T(s||m?`Score ${s}   Best ${b}`:'Tap as the swing hits green.',H/2,s||m?22:15,s||m?'#fff':'#bcd');m&&T(m,H/2+30,16,'#f88');T(b&&!s&&!m?`Best ${b}. Tap to play`:'Tap to play',H/2+64,18)}
+requestAnimationFrame(F)}
+F(0)</script>

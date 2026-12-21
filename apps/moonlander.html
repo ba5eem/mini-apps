@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Moon Lander</title><meta name=icon content=🧑🏻‍🚀><meta name=theme-color content=#05060d><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#05060d;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,p=0,A,M=Math.random,m=Math.min,Q=Math.abs
+try{b=+localStorage.moonlander||0}catch(e){}
+let S=(f,d=.1,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(t,y,z,f='#fff')=>{x.fillStyle=x.shadowColor=f;x.font='bold '+z+'px system-ui';x.fillText(t,W/2,y)}
+let O=n=>{on=0;b=Math.max(b,s|0);w=n+700;S(110,.5,'sawtooth');try{localStorage.moonlander=b}catch(e){}}
+let X,Y,vx,vy,f,f0,g,px,pw,lv,h=0,ps=0,ms='',st
+let V=()=>{X=W*(.2+M()*.6);Y=150;vx=(M()<.5?-1:1)*m(150,60+lv*8);vy=20+lv*6;f=f0=Math.max(1.8,4.5-lv*.15);g=60+lv*5;px=W*(.15+M()*.7);pw=Math.max(46,120-lv*7);ms='Level '+(lv+1)}
+let N=()=>{lv=0;s=0;V();on=p=1;h=1;st=[...Array(40)].map(()=>[M(),M()])}
+onpointerdown=()=>{h=1;on||performance.now()>w&&N()}
+onpointerup=()=>h=0
+let z0,G=(e,n)=>{if(!z0){z0=1;N();on=p=0}let gy=H*.82,th=0
+if(st)for(let q of st)D(q[0]*W,q[1]*gy,1,'#889')
+if(on){if(ps>0){if((ps-=e)<=0)V()}else{if(h&&f>0){vy-=g*2.5*e;f-=e;th=1}vy+=g*e;Y+=vy*e;X=(X+vx*e+W)%W
+if(Y>=gy-14){Y=gy-14;if(Q(X-px)<pw/2-8&&vy<70){let q=10+Math.round(f*10);s+=q;ms='Landed +'+q;S(520,.2);S(780,.3);lv++;ps=1.2;vy=0;vx=0}else{ms=vy<70?'Missed the pad':'Too fast';O(n)}}}}
+x.fillStyle=x.shadowColor='#556';x.fillRect(0,gy,W,H);x.fillStyle=x.shadowColor='#4f8';px&&x.fillRect(px-pw/2,gy-4,pw,6)
+if(on||p){x.save();x.translate(X,Y);if(th){x.fillStyle=x.shadowColor='#f84';x.beginPath();x.moveTo(-6,10);x.lineTo(0,24+M()*10);x.lineTo(6,10);x.fill()}x.strokeStyle=x.shadowColor='#ddf';x.lineWidth=3;x.beginPath();x.moveTo(-12,14);x.lineTo(-7,4);x.moveTo(12,14);x.lineTo(7,4);x.stroke();x.restore();D(X,Y-2,10,'#ddf')
+T(s,60,40);x.fillStyle='#fff3';x.fillRect(W/2-60,84,120,8);x.fillStyle='#fd4';x.fillRect(W/2-60,84,120*f/f0,8);T('Speed '+Math.round(vy),118,16,vy<70?'#4f8':'#f46');T(ms,H/2+(on?-120:112),18,'#ff6')}}
+let F=n=>{let e=m(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#05060d';x.fillRect(0,0,W,H);x.shadowBlur=14
+G(e,n);if(!on){x.fillStyle='#000a';x.fillRect(0,H/2-90,W,170);T('MOON LANDER',H/2-30,42);T(p?`Score ${s|0}   Best ${b}`:'Hold for thrust. Land softly on the pad.',H/2+8,p?22:15);T(!p&&b?`Best ${b}. Tap to play`:'Tap to play',H/2+44,18,'#ff6')}
+requestAnimationFrame(F)}
+F(0)</script>

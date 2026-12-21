@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fruit Drop</title><meta name=icon content=🍏><meta name=theme-color content=#1a1410><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1410;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,k=devicePixelRatio,W,H,u,v,s=0,b=0,on=0,w=0,l=0,A,E,R=M.random,K='fruitdrop'
+try{b=+localStorage[K]||0}catch(e){}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;try{localStorage[K]=b}catch(e){}S(110,.5)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#1a1410';x.fillRect(0,0,W,H);u=W/2;v=H/2;x.shadowBlur=12
+if(on){G(e,n);x.shadowColor='#fff';T(s,90,44)}else{x.shadowBlur=0;T('🍏',v-130,80);x.shadowBlur=12;x.shadowColor='#fff';T('FRUIT DROP',v-60,44);T(E?`Score ${s}   Best ${b}`:'Tap to drop fruit into the moving basket.',v-20,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',v+16,18,'#8cf')}
+requestAnimationFrame(F)}
+onpointerdown=q=>{on?Q(q):performance.now()>w&&N()}
+let t,f,y,q,L,Z=[['🍒',500],['🍎',900],['🍉',1600]],N=()=>{t=0;f=Z[0];y=0;q=0;L=3;s=0;E=1;on=1}
+let Q=()=>{if(!y){y=150;q=0;S(300,.1)}}
+let G=(e,n)=>{t+=e*(1.2+s*.07);let B=H-130,m=M.max(30,55-s),X=u+(u-m-10)*M.sin(t)*M.cos(t*.37)
+x.shadowColor='#fa4';x.strokeStyle='#fa4';x.lineWidth=6;x.beginPath();x.moveTo(X-m,B);x.lineTo(X-m+8,B+40);x.lineTo(X+m-8,B+40);x.lineTo(X+m,B);x.stroke()
+x.font='40px system-ui';x.fillStyle='#fff';x.shadowBlur=0
+if(y){q+=f[1]*e;y+=q*e;if(y>B+10){if(M.abs(u-X)<m-6){s++;S(600+s*10,.12)}else{L--;S(150,.3)}y=0;f=Z[R()*3|0];if(!L)return O(n)}x.fillText(f[0],u,y)}else{x.fillText(f[0],u,165);x.fillStyle='#456';x.fillRect(u-1,120,2,12)}
+T('❤️'.repeat(L),B+90,20);T(['Light, falls slow','Medium','Heavy, falls fast'][Z.indexOf(f)],200,14,'#a98')}
+F(0)</script>

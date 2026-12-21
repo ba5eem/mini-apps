@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Shuttle Dock</title><meta name=icon content=🚁><meta name=theme-color content=#05081a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#05081a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,on=0,s=0,b=0,w=0,A,dn=0,t0=0,t=0,E,m=''
+try{b=+localStorage.sd||0}catch(e){}
+let S=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=y||'sine';o.frequency.value=f;g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let T=(q,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(q,W/2,y)}
+let O=(n,q)=>{on=0;m=q;b=Math.max(b,s);w=n+600;try{localStorage.sd=b}catch(e){}S(110,.5,'square')}
+let Ln=(a,b,c,d,f,z)=>{x.strokeStyle=f;x.lineWidth=z;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()}
+onpointerdown=e=>{let n=performance.now();if(!on){n>w&&N();return}dn=1;t0=n;P(e,n)}
+onpointerup=e=>{let n=performance.now();dn&&on&&U(n);dn=0}
+let px,py,vx,vy,an,sa,sw,R=44,cx,cy,th
+let Sp=()=>{let a=Math.random()*7,r=Math.min(W,H*.8)*.42;px=cx+Math.cos(a)*r;py=cy+Math.sin(a)*r;vx=vy=0;an=(Math.random()*8|0)*Math.PI/4}
+let N=()=>{on=1;s=0;m='';t=0;sa=0;sw=.45;cx=W/2;cy=H*.55;Sp()}
+let P=()=>{}
+let U=n=>{n-t0<170&&(an+=Math.PI/4,S(700,.05,'triangle'))}
+let G=(n,e)=>{cx=W/2;cy=H*.55;sa+=sw*e;th=dn&&n-t0>170
+if(th){vx+=Math.cos(an)*120*e;vy+=Math.sin(an)*120*e}vx*=1-.2*e;vy*=1-.2*e;px+=vx*e;py+=vy*e
+let sp=Math.hypot(vx,vy),d=Math.hypot(px-cx,py-cy)
+if(px<-20||px>W+20||py<-20||py>H+20){O(n,'Lost in space.');return}
+if(d<R+10){let q=Math.atan2(py-cy,px-cx)-sa;q=Math.atan2(Math.sin(q),Math.cos(q))
+if(Math.abs(q)<.42&&sp<55){s++;S(520,.1);S(780,.25);sw=(sw<0?1:-1)*Math.min(2.2,.45+s*.13);sa=Math.random()*7;Sp()}else{O(n,sp<55?'Missed the port.':'Too fast! '+(sp|0)+' m/s');return}}
+x.shadowBlur=14;x.shadowColor='#89f';x.strokeStyle='#89f';x.lineWidth=8;x.beginPath();x.arc(cx,cy,R,sa+.42,sa-.42+Math.PI*2);x.stroke()
+D(cx,cy,14,'#89f');x.shadowColor='#4f8';Ln(cx+Math.cos(sa)*(R-6),cy+Math.sin(sa)*(R-6),cx+Math.cos(sa)*(R+16),cy+Math.sin(sa)*(R+16),'#4f8',5)
+x.save();x.translate(px,py);x.rotate(an);if(th){x.shadowColor='#f84';x.fillStyle='#f84';x.beginPath();x.moveTo(-9,-5);x.lineTo(-22-Math.random()*8,0);x.lineTo(-9,5);x.fill()}
+x.shadowColor='#fff';x.fillStyle='#fff';x.beginPath();x.moveTo(14,0);x.lineTo(-10,-9);x.lineTo(-6,0);x.lineTo(-10,9);x.fill();x.restore();x.shadowBlur=0
+T((sp|0)+' m/s',H-50,18,sp<55?'#4f8':'#f66');s<1&&T('Tap: turn  Hold: thrust',H-90,15,'#bcd')}
+let F=n=>{E=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#05081a';x.fillRect(0,0,W,H);x.lineCap='round'
+if(on){t+=E;G(n,E);T(s,90,44)}else{x.shadowBlur=0;T('SHUTTLE DOCK',H/2-40,36);T(s||m?`Score ${s}   Best ${b}`:'Tap: turn. Hold: thrust. Dock slowly.',H/2,s||m?22:15,s||m?'#fff':'#bcd');m&&T(m,H/2+30,16,'#f88');T(b&&!s&&!m?`Best ${b}. Tap to play`:'Tap to play',H/2+64,18)}
+requestAnimationFrame(F)}
+F(0)</script>

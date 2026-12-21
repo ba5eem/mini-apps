@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><title>Archer</title><meta name=icon content=🧝><meta name=theme-color content=#0f1a14><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0f1a14;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,on=0,s=0,b=0,w=0,A,dn=0,t0=0,t=0,E,m=''
+try{b=+localStorage.ar||0}catch(e){}
+let S=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=y||'sine';o.frequency.value=f;g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let T=(q,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(q,W/2,y)}
+let O=(n,q)=>{on=0;m=q;b=Math.max(b,s);w=n+600;try{localStorage.ar=b}catch(e){}S(110,.5,'square')}
+let Ln=(a,b,c,d,f,z)=>{x.strokeStyle=f;x.lineWidth=z;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()}
+onpointerdown=e=>{let n=performance.now();if(!on){n>w&&N();return}dn=1;t0=n;P(e,n)}
+onpointerup=e=>{let n=performance.now();dn&&on&&U(n);dn=0}
+let p,ar,lv,wd,tx,ty0,tr,ts,ox,oy,tp
+let Nw=()=>{wd=(Math.random()*2-1)*Math.min(170,25+s*12);tx=W*(.62+Math.random()*.26);tr=Math.max(13,30-s*1.2);ts=.8+s*.1;tp=Math.random()*7;p=0;ar=0}
+let N=()=>{on=1;s=0;m='';t=0;lv=3;Nw()}
+let P=()=>{}
+let U=()=>{if(!ar&&p>.03){let v=250+680*p,a=-1;ar=[ox,oy,v*Math.cos(a),v*Math.sin(a)];S(220,.15,'sawtooth')}p=0}
+let G=(n,e)=>{ox=36;oy=H*.72;let ty=H*.5+Math.sin(t*ts+tp)*H*.14
+if(!ar&&dn)p=Math.min(1,p+e*.75)
+if(ar){ar[2]+=wd*e;ar[3]+=500*e;ar[0]+=ar[2]*e;ar[1]+=ar[3]*e;let d=Math.hypot(ar[0]-tx,ar[1]-ty)
+if(d<tr+3){let c=d<tr*.35;s+=c?3:1;S(c?1100:800,.2);m=c?'Bullseye +3':'';Nw()}
+else if(ar[0]>W+30||ar[1]>H+30||ar[0]<-30){lv--;S(150,.2);if(!lv){m='Out of arrows.';O(n,m);return}Nw()}}
+x.shadowBlur=14;for(let[r,f]of[[tr,'#f44'],[tr*.68,'#fff'],[tr*.35,'#f44']]){x.shadowColor=f;D(tx,ty,r,f)}
+x.shadowColor='#fd4';x.strokeStyle='#fd4';x.lineWidth=4;x.beginPath();x.arc(ox,oy,34,-2.6,.6);x.stroke()
+let sx=ox+34*Math.cos(-2.6),sy=oy+34*Math.sin(-2.6),ex=ox+34*Math.cos(.6),ey=oy+34*Math.sin(.6),kx=ox-p*26*Math.cos(-1),ky=oy-p*26*Math.sin(-1)
+Ln(sx,sy,kx,ky,'#ddd',1.5);Ln(kx,ky,ex,ey,'#ddd',1.5)
+let[a,b,u,v]=ar||[kx+19,ky-30,.54,-.84],h=Math.hypot(u,v);x.shadowColor='#4ef';Ln(a,b,a-u/h*36,b-v/h*36,'#4ef',3);x.shadowBlur=0
+T('Wind '+(wd>0?'→ ':'← ')+Math.abs(wd/10|0),150,16,'#bcd');T('♥'.repeat(lv),H-40,22,'#f66');m&&on&&T(m,180,18,'#4f8')
+s<1&&!ar&&T('Hold to draw, let go to shoot',H-80,15,'#bcd')}
+let F=n=>{E=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0f1a14';x.fillRect(0,0,W,H);x.lineCap='round'
+if(on){t+=E;G(n,E);T(s,90,44)}else{x.shadowBlur=0;T('ARCHER',H/2-40,36);T(s||m?`Score ${s}   Best ${b}`:'Hold to draw, let go to shoot.',H/2,s||m?22:15,s||m?'#fff':'#bcd');m&&T(m,H/2+30,16,'#f88');T(b&&!s&&!m?`Best ${b}. Tap to play`:'Tap to play',H/2+64,18)}
+requestAnimationFrame(F)}
+F(0)</script>

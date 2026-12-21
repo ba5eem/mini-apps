@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Step Dance</title><meta name=icon content=🥿><meta name=theme-color content=#1c0f24><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1c0f24;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,l=0,on=0,w=0,b=0,s=0,A,E,n0=0,bg='#1c0f24'
+try{b=+localStorage.tapdance||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,X,Y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,X,Y)}
+let Z=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let O=()=>{on=0;b=Math.max(b,s);w=n0+600;Z(110,.5,'sawtooth');try{localStorage.tapdance=b}catch(e){}}
+let M=(t,h)=>{T(t,W/2,H/2-30,44);T(E?'Score '+s+'   Best '+b:h,W/2,H/2+10,E?22:15);T(b&&!E?'Best '+b+'. Tap to play':'Tap to play',W/2,H/2+46,18)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n0=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=bg;x.fillRect(0,0,W,H);U(e,n);requestAnimationFrame(F)}
+let I,lv,tt,cb,t=0,fl=[0,0],ms='',mt=0,sc=[523,587,659,784,880,988]
+let N=()=>{I=[];lv=3;tt=1;cb=0;s=0;E=1;on=1}
+let Hit=(q,o)=>{o&&(I=I.filter(i=>i!=o));fl[q]=.25}
+let Miss=m=>{lv--;cb=0;ms=m;mt=.6;Z(140,.3,'square');if(!lv)O()}
+onpointerdown=v=>{if(v.clientY<120)return;if(!on){n0>w&&N();return}let q=v.clientX<W/2?0:1,Y0=H*.3,o=null,d=1e9
+for(let i of I)if(i[0]==q&&Math.abs(i[1]-Y0)<d){d=Math.abs(i[1]-Y0);o=i}
+if(o&&d<42){let g=d<14?2:1;cb++;s+=g+(cb/10|0);ms=g>1?'PERFECT':'GOOD';mt=.4;Z(sc[cb%6]*(q?1.5:1),.15);Hit(q,o)}else Miss('MISS')}
+let A2=(u,y,q,f,st)=>{x.beginPath();let d=q?1:-1;x.moveTo(u+d*30,y);x.lineTo(u-d*12,y-28);x.lineTo(u-d*12,y-11);x.lineTo(u-d*30,y-11);x.lineTo(u-d*30,y+11);x.lineTo(u-d*12,y+11);x.lineTo(u-d*12,y+28);x.closePath();if(st){x.strokeStyle=f;x.lineWidth=3;x.stroke()}else{x.fillStyle=f;x.fill()}}
+let U=e=>{t+=e;let Y0=H*.3,v=200+s*1.6
+for(let q=0;q<2;q++){x.fillStyle=q?'#2a1432':'#22102c';x.fillRect(q*W/2,130,W/2,H);if(fl[q]>0){fl[q]-=e;x.fillStyle=`rgba(255,120,220,${fl[q]})`;x.fillRect(q*W/2,130,W/2,H)}A2(W*(q?.75:.25),Y0,q,'#f7c',1)}
+if(on){tt-=e;if(tt<0){tt=Math.max(.3,.75-s*.004)*(Math.random()<.25?.5:1);I.push([Math.random()*2|0,H+30])}
+for(let i of I){i[1]-=v*e;if(i[1]<Y0-44){Hit(i[0],i);Miss('LATE')}}}
+if(I)for(let i of I){x.shadowColor=i[0]?'#4ef':'#fd4';x.shadowBlur=14;A2(W*(i[0]?.75:.25),i[1],i[0],i[0]?'#4ef':'#fd4');x.shadowBlur=0}
+if(mt>0){mt-=e;T(ms,W/2,Y0+70,22,ms=='PERFECT'?'#fd4':ms=='GOOD'?'#4ef':'#f46')}
+if(on){T(s,W/2,80,40);T('♥'.repeat(lv)+(cb>2?'  x'+cb:''),W/2,108,18,'#f7c')}else M('STEP DANCE','Tap left or right as each arrow hits its outline.')}
+F(0)</script>

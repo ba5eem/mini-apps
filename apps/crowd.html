@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Crowd Surf</title><meta name=icon content=🤙><meta name=theme-color content=#1a1424><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1424;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,k=devicePixelRatio,W,H,u,v,s=0,b=0,on=0,w=0,l=0,A,E,R=M.random,K='crowd'
+try{b=+localStorage[K]||0}catch(e){}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;try{localStorage[K]=b}catch(e){}S(110,.5)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#1a1424';x.fillRect(0,0,W,H);u=W/2;v=H/2;x.shadowBlur=12
+if(on){G(e,n);x.shadowColor='#fff';T(s,90,44)}else{x.shadowBlur=0;T('🤙',v-130,80);x.shadowBlur=12;x.shadowColor='#fff';T('CROWD SURF',v-60,44);T(E?`Score ${s}   Best ${b}`:'Tap to toss the surfer to the next hand.',v-20,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',v+16,18,'#8cf')}
+requestAnimationFrame(F)}
+onpointerdown=q=>{on?Q(q):performance.now()>w&&N()}
+let h,j,t,X,Y,J,V,Z=()=>(180+V)*.7,N=()=>{V=60;t=0;h=[];j=0;s=0;E=1;on=1;let z=160;for(let i=0;i<8;i++){h.push([z,R()*P]);z+=Z()+R()*50-25}X=hx(h[0])}
+let hx=o=>o[0]+40*M.sin(t*2+o[1]),hy=o=>H-170+8*M.sin(t*3+o[1])
+let Q=()=>{if(!j){j=.001;J=null;S(400,.1)}}
+let G=(e,n)=>{t+=e;V=60+s*3;h.forEach(o=>o[0]-=V*e);if(h[0][0]<-80){h.shift();let z=h[h.length-1][0];h.push([z+Z()+R()*60-30,R()*P])}
+if(j){j+=e;X+=180*e;Y=H-210-170*M.sin(M.PI*M.min(j,.7)/.7);if(j>.7){let f=h.find(o=>M.abs(hx(o)-X)<30);if(f){J=f;j=0;s++;S(600+s*10,.12)}else if(j>.95)return O(n)}}
+else{J=J||h.find(o=>M.abs(hx(o)-X)<30)||h[0];X=hx(J);Y=hy(J)-40;if(X<10)return O(n)}
+for(let i=0;i<W;i+=26)D(i,H-60+6*M.sin(i+t*4),15,'#324');x.shadowColor='#fc6'
+h.forEach(o=>{let a=hx(o),y=hy(o);x.strokeStyle='#a76';x.lineWidth=8;x.beginPath();x.moveTo(a,H-60);x.lineTo(a,y);x.stroke();D(a,y,13,'#fc8')})
+x.shadowColor='#6ef';x.strokeStyle='#6ef';x.lineWidth=10;x.beginPath();x.moveTo(X-26,Y+12);x.lineTo(X+18,Y+12);x.stroke();D(X+30,Y+8,11,'#6ef')}
+F(0)</script>

@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sine Rider</title><meta name=icon content=🧜‍♂️><meta name=theme-color content=#022><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#022;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,M=Math,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,K='b'
+try{b=+localStorage[K]||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+(d||.12));o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+(d||.12))}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(110,.4);try{localStorage[K]=b}catch(e){}}
+let Q=(n)=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#022';x.fillRect(0,0,W,H);let e=M.min(.03,(n-l)/1e3);l=n;return e}
+let Z=(t,h,u)=>{T(t,H/2-30,44);T(u?`Score ${s}   Best ${b}`:h,H/2+10,u?22:15);T(b&&!u?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+let y,vy,h,ds,sp,R,ox,lf
+let Y=X=>H/2+H*.2*M.sin((X+ox)/110)*M.cos((X+ox)/370)
+let N=()=>{s=0;ox=0;sp=170;y=H/2;vy=0;R=[];ds=0;lf=3;on=1;S(440)}
+onpointerdown=()=>{if(!on)return performance.now()>w&&N();h=1}
+onpointerup=onpointercancel=()=>h=0
+let F=n=>{let e=Q(n),px=W*.3
+if(on){ox+=sp*e;sp+=e*4;vy+=((h?-420:420)-vy)*M.min(1,e*6);y+=vy*e;if(y<130)y=130,vy=0;if(y>H-30)y=H-30,vy=0
+ds-=sp*e;if(ds<0){ds=60;R.push([W+20,0])}
+x.strokeStyle='#2a8';x.lineWidth=3;x.beginPath();for(let i=0;i<=W;i+=8)x.lineTo(i,Y(i));x.stroke()
+R=R.filter(o=>{o[0]-=sp*e;let oy=Y(o[0]);if(!o[1])D(o[0],oy,7,'#fd4');if(!o[1]&&M.hypot(o[0]-px,oy-y)<26){o[1]=1;s++;S(880+s%8*60,.08)}if(o[0]<px-24&&!o[1]){o[1]=2;lf--;S(160,.2);if(lf<1)O(n)}return o[0]>-20})
+D(px,y,12,'#4ef');for(let i=0;i<3;i++)D(W/2-20+i*20,H-40,6,i<lf?'#f6a':'#244');T(s,140,48)}else{Z('SINE RIDER','Hold to rise, let go to dive. Miss 3 orbs and it ends.',s)}
+requestAnimationFrame(F)}
+F(0)</script>

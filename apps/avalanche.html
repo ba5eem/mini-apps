@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Avalanche</title><meta name=icon content=🙀><meta name=theme-color content=#0d1626><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0d1626;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,on=0,s=0,b=0,w=0,l=0,A,E=0
+try{b=+localStorage.avalanche||0}catch(e){}
+let B=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),z=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.2,z);g.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(g).connect(A.destination);o.start();o.stop(z+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.textAlign='center';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=Math.max(b,s);w=n+500;E=1;B(110,.4);try{localStorage.avalanche=b}catch(e){}}
+let M=(t,h)=>{let v=H/2;x.globalAlpha=.8;x.fillStyle='#0d1626';x.fillRect(0,v-90,W,170);x.globalAlpha=1;T(t,v-30,44);T(E?'Score '+s+'   Best '+b:h,v+10,E?22:15);T(b&&!E?'Best '+b+'. Tap to play':'Tap to play',v+46,18,'#fd4')}
+let Z=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px'}x.setTransform(k,0,0,k,0,0);x.fillStyle='#0d1626';x.fillRect(0,0,W,H);return e}
+let px,tx,R,t
+let N=()=>{s=0;on=1;E=0;R=[];t=0;px=tx=W/2}
+onpointerdown=e=>{if(!on){performance.now()>w&&N()}tx=e.clientX}
+onpointermove=e=>{on&&e.buttons|e.pointerType=='touch'&&(tx=e.clientX)}
+let F=n=>{let e=Z(n),y=H*.78
+R||(N(),on=0,R=[[W*.3,H*.3,22,0,0],[W*.75,H*.6,15,0,1]])
+if(on){px+=(tx-px)*Math.min(1,e*16);px=Math.max(14,Math.min(W-14,px));t-=e
+if(t<0){t=Math.max(.16,.8-s*.012);R.push([Math.random()*W,-30,10+Math.random()*16,(Math.random()-.5)*60,0])}
+R=R.filter(o=>{o[1]+=e*(200+s*5)*(1+o[2]/40);o[0]+=o[3]*e;o[4]+=e*o[3]/9;o[0]<o[2]|o[0]>W-o[2]&&(o[3]=-o[3]);if(Math.hypot(o[0]-px,o[1]-y)<o[2]+10)O(n);if(o[1]>H+30){s++;s%10||B(700,.1);return 0}return 1})}
+x.strokeStyle='#235';x.lineWidth=2;for(let i=0;i<9;i++){let k=(n/4+i*120)%(H+120)-60;x.beginPath();x.moveTo(i*W/8,k);x.lineTo(i*W/8+30,k+40);x.stroke()}
+x.shadowBlur=14;R&&R.forEach(o=>{x.shadowColor='#f84';x.save();x.translate(o[0],o[1]);x.rotate(o[4]);x.fillStyle='#c75';x.beginPath();for(let i=0;i<6;i++)x.lineTo(o[2]*Math.cos(i)*(i%2?.8:1),o[2]*Math.sin(i)*(i%2?.8:1));x.fill();x.restore()})
+if(R){x.shadowColor='#4ef';x.fillStyle='#4ef';x.beginPath();x.moveTo(px,y-16);x.lineTo(px-11,y+12);x.lineTo(px+11,y+12);x.fill();x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.moveTo(px-14,y+15);x.lineTo(px-4,y+15);x.moveTo(px+4,y+15);x.lineTo(px+14,y+15);x.stroke()}x.shadowBlur=0
+if(on)T(s,90,44);else M('AVALANCHE','Drag to steer the skier past falling rocks.')
+requestAnimationFrame(F)}
+F(0)</script>

@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Coin Catch</title><meta name=icon content=🥍><meta name=theme-color content=#161226><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#161226;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,l=0,on=0,w=0,b=0,s=0,A,E,n0=0,bg='#161226'
+try{b=+localStorage.coinflip||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,X,Y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,X,Y)}
+let Z=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let O=()=>{on=0;b=Math.max(b,s);w=n0+600;Z(110,.5,'sawtooth');try{localStorage.coinflip=b}catch(e){}}
+let M=(t,h)=>{T(t,W/2,H/2-30,44);T(E?'Score '+s+'   Best '+b:h,W/2,H/2+10,E?22:15);T(b&&!E?'Best '+b+'. Tap to play':'Tap to play',W/2,H/2+46,18)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n0=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=bg;x.fillRect(0,0,W,H);U(e,n);requestAnimationFrame(F)}
+let px,tx,I,n,lv,tt,t=0,f=[]
+let N=()=>{px=tx=W/2;I=[];n=0;lv=3;tt=0;s=0;E=1;on=1}
+onpointerdown=v=>{if(v.clientY<120)return;if(on)tx=v.clientX;else if(n0>w)N()}
+onpointermove=v=>{if(on&&v.buttons|v.pointerType=='touch')tx=v.clientX}
+let U=e=>{t+=e;let Y=H-110
+x.fillStyle='#3a2f5c';x.fillRect(0,130,34,H);x.fillRect(W-34,130,34,H);x.fillStyle='#b9f';x.font='bold 13px system-ui';for(let u of[17,W-17])for(let i=0;i<4;i++)x.fillText('BANK'[i],u,H/2-30+i*18)
+if(on){px+=(tx-px)*Math.min(1,e*16/(1+n*.3));px=Math.max(30,Math.min(W-30,px))
+tt-=e;if(tt<0){tt=Math.max(.28,.85-s*.006);I.push([40+Math.random()*(W-80),120,150+Math.min(s*2,220)+Math.random()*60,Math.random()<.22+Math.min(.18,s*.003)])}
+I=I.filter(o=>{o[1]+=o[2]*e;if(o[1]>Y-14&&o[1]<Y+14&&Math.abs(o[0]-px)<40){if(o[3]){n=0;lv--;Z(90,.4,'sawtooth');f.push([px,Y,1]);if(!lv)O()}else{n++;Z(700+n*60,.1)}return 0}return o[1]<H})
+if(n&&(px<60||px>W-60)){s+=n*(n+1)/2;Z(990,.2);Z(1320,.3);f.push([px,Y,0]);n=0}}
+if(I)I.forEach(o=>{if(o[3]){D(o[0],o[1],13,'#222');x.strokeStyle='#f46';x.lineWidth=3;x.stroke();D(o[0]+6,o[1]-12,3,'#f80')}else{x.shadowColor='#fd4';x.shadowBlur=12;D(o[0],o[1],12,'#fd4');x.shadowBlur=0;D(o[0],o[1],6,'#e9b52a')}})
+f=f.filter(o=>{D(o[0],o[1],(o[3]=(o[3]||0)+e)*160,o[2]?'#f463':'#fd43');return o[3]<.3})
+if(px){let r=24+n*1.5;x.shadowColor='#b9f';x.shadowBlur=14;D(px,Y+6,r,'#7a4fc2');x.shadowBlur=0;x.fillStyle='#5a3592';x.fillRect(px-r*.7,Y-r*.6,r*1.4,8);T(n||'',px,Y+14,18,'#fd4')}
+if(on){T(s,W/2,80,40);T('♥'.repeat(lv),W/2,108,18,'#f46')}else M('COIN CATCH','Drag to catch gold, then bank it at the side. Bombs empty your purse.')}
+F(0)</script>

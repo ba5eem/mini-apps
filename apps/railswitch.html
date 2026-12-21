@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rail Switch</title><meta name=icon content=🚃><meta name=theme-color content=#10161c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#10161c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext(`2d`),P=Math.PI*2,k=devicePixelRatio,R=Math.random,W=innerWidth,H=innerHeight,l=0,on=0,s=0,b=0,w=0,A,E,h=0
+try{b=+localStorage.rs||0}catch(e){}
+let S=(f,d=.1,y=`sine`)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let T=(m,X,Y,z,f=`#fff`)=>{x.shadowBlur=0;x.fillStyle=f;x.font=`bold ${z}px system-ui`;x.fillText(m,X,Y)}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.shadowBlur=14;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let O=n=>{on=0;S(110,.4,`sawtooth`);if(s>b){b=s;try{localStorage.rs=b}catch(e){}}w=n+600}
+let M=(t,a)=>{T(t,W/2,H/2-50,44);(E?[`Score ${s}   Best ${b}`]:a.split`|`).map((m,i)=>T(m,W/2,H/2-8+i*22,E?22:16));T(E?`Tap to play again`:b?`Best ${b}. Tap to play`:`Tap to play`,W/2,H/2+56,18,`#ccd`)}
+onpointerdown=()=>{h=1;on?Q():performance.now()>w&&N()}
+onpointerup=onpointercancel=()=>h=0
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign=`center`;x.fillStyle=`#10161c`;x.fillRect(0,0,W,H);G(e,n);requestAnimationFrame(F)}
+let K=[`#f55`,`#5e8`,`#5af`],sw,Cs,t,L3,N=()=>{sw=1;Cs=[];t=0;s=0;L3=3;on=1;E=1},Q=()=>{sw=(sw+1)%3;S(400,.05,`square`)},G=(e,n)=>{let jx=W/2,jy=H*.48,sy=H-110,X=[W*.17,W/2,W*.83],L1=jy-100,sp=150+s*4,i
+x.lineCap=`round`;for(i=0;i<3;i++){x.strokeStyle=x.shadowColor=i==sw?`#fff`:`#345`;x.shadowBlur=i==sw?14:0;x.lineWidth=i==sw?8:5;x.beginPath();x.moveTo(jx,jy);x.lineTo(X[i],sy);x.stroke();x.shadowColor=x.fillStyle=K[i];x.shadowBlur=18;x.fillRect(X[i]-30,sy+8,60,26)}
+x.strokeStyle=`#567`;x.shadowBlur=0;x.lineWidth=6;x.beginPath();x.moveTo(jx,100);x.lineTo(jx,jy);x.stroke();D(jx,jy,10,`#fff`)
+if(on){t-=e;if(t<0){t=Math.max(.8,1.9-s*.04);Cs.push([0,R()*3|0,-1])}
+Cs=Cs.filter(o=>{o[0]+=sp*e;if(o[0]>L1&&o[2]<0)o[2]=sw;if(o[2]>=0&&o[0]-L1>Math.hypot(X[o[2]]-jx,sy-jy)){o[2]==o[1]?(s++,S(720+s*8,.08)):(L3--,S(140,.3,`sawtooth`),L3<1&&O(n));return 0}return 1})}
+if(Cs)for(let o of Cs){let px=jx,py=100+o[0];if(o[2]>=0){let f=(o[0]-L1)/Math.hypot(X[o[2]]-jx,sy-jy);px=jx+(X[o[2]]-jx)*f;py=jy+(sy-jy)*f}x.shadowColor=x.fillStyle=K[o[1]];x.shadowBlur=16;x.fillRect(px-15,py-11,30,22)}
+if(on){T(s,W/2,82,36);for(i=0;i<3;i++)D(W/2-24+i*24,106,6,i<L3?`#fd4`:`#433`)}else M(`RAIL SWITCH`,`Tap to turn the switch.|Send each cart home.`)}
+;N();on=E=0
+F(0)</script>

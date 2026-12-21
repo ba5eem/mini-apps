@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Popcorn</title><meta name=icon content=🥜><meta name=theme-color content=#24120c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#24120c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E,M=Math,R=M.random
+try{b=+localStorage.pc||0}catch(e){}
+let S=(f,d=.1,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=()=>{on=0;b=M.max(b,s);w=performance.now()+700;try{localStorage.pc=b}catch(e){}S(90,.5,'sawtooth')}
+let Z=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#24120c';x.fillRect(0,0,W,H);return e}
+let U=(t,h)=>{T(t,H/2-40,46);T(E?`Score ${s}   Best ${b}`:h,H/2,E?22:15,'#cde');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#cde')}
+let Tp,Q,ho,Kn=[],bt,gn,bw=0
+let G=()=>{bt++;gn=1+bt*.12;Kn=[];for(let i=0;i<M.min(24,5+bt*2);i++)Kn.push({x:(R()-.5)*.8,y:0,vy:0,p:0,th:.5+R()*(.4+M.min(.07,bt*.01))})}
+let N=()=>{Tp=0;Q=0;ho=0;bt=0;s=0;bw=0;G();E=1;on=1;S(400)}
+onpointerdown=()=>{if(on)ho=1;else if(performance.now()>w)N()}
+onpointerup=onpointercancel=()=>ho=0
+let F=n=>{let e=Z(n),u=W/2,py=H-150,pw=M.min(W*.7,300)
+if(on){Q+=e*(ho?1.1*gn:-1.4*gn);Q=M.max(-.25,M.min(.5*gn,Q));Tp=M.max(0,Tp+Q*e);if(Tp<=0)Q=M.max(0,Q)
+Kn.forEach(k=>{if(!k.p&&Tp>k.th){k.p=1;k.vy=-500-R()*300;k.vx=(R()-.5)*300;s++;S(900+R()*500,.05,'square')}if(k.p==1){k.vy+=1200*e;k.y+=k.vy*e/300;k.x+=k.vx*e/300;if(k.vy>0&&k.y>-.2){k.p=2;bw++}}})
+if(Tp>1){O();S(70,.8,'sawtooth')}if(Kn.every(k=>k.p==2)){Tp*=.4;Q=0;G();S(660,.15);S(990,.2)}}
+x.shadowBlur=20;x.fillStyle=x.shadowColor=`hsl(${30-(Tp||0)*30},100%,${20+(Tp||0)*40}%)`;x.fillRect(u-pw/2,py+16,pw,10)
+x.shadowBlur=0;x.fillStyle='#556';x.fillRect(u-pw/2,py,pw,16);x.fillRect(u+pw/2,py+4,70,8)
+Kn.forEach(k=>{let X=u+k.x*pw/2,Y=py-6+(k.p==1?k.y*300:k.p?-4:0);k.p?D(X,Y,10,'#fff6d8'):D(X,Y,5,Tp>k.th-.08?'#fb3':'#d93')})
+let mx=60,my=150,mh=py-190;x.fillStyle='#432';x.fillRect(20,my,22,mh);let tq=M.min(1,Tp||0);x.fillStyle=Tp>.9?'#f43':'#fa3';x.fillRect(20,my+mh*(1-tq),22,mh*tq);x.fillStyle='#f43';x.fillRect(14,my,34,3)
+x.textAlign='left';x.font='12px system-ui';x.fillStyle='#f99';x.fillText('BURN',14,my-6);x.textAlign='center'
+if(on){T(s,90,44);T('Batch '+bt,H-40,16,'#cba')}else U('POPCORN','Hold to heat. Pop every kernel. Never hit burn.')
+requestAnimationFrame(F)}
+F(0)</script>

@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Wrecker</title><meta name=icon content=🦺><meta name=theme-color content=#201410><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#201410;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E,M=Math,R=M.random
+try{b=+localStorage.wr||0}catch(e){}
+let S=(f,d=.1,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=()=>{on=0;b=M.max(b,s);w=performance.now()+700;try{localStorage.wr=b}catch(e){}S(90,.5,'sawtooth')}
+let Z=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#201410';x.fillRect(0,0,W,H);return e}
+let U=(t,h)=>{T(t,H/2-40,46);T(E?`Score ${s}   Best ${b}`:h,H/2,E?22:15,'#cde');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#cde')}
+let q,B,X0,Y0,ft,X,Y,vx,vy,f,K,Q,tm
+let G=()=>{let n=3+R()*4|0;Q={x:W*(.12+R()*.76),w:M.max(30,70-s*2),n};f=0;tm=0;K=[]}
+let N=()=>{s=0;E=1;on=1;G();S(500)}
+let L=()=>M.min(H*.38,(W/2-24)/M.sin(A0())),Pv=()=>[W/2,130]
+let A0=()=>.95+M.min(.25,s*.02),Om=()=>2.2+s*.12
+onpointerdown=()=>{if(on){if(!f){f=1;let a=A0(),o=Om(),r=L(),th=a*M.sin(o*tm),dt=a*o*M.cos(o*tm);vx=r*dt*M.cos(th);vy=-r*dt*M.sin(th);X0=X;Y0=Y;ft=0;S(300,.1,'triangle')}}else if(performance.now()>w)N()}
+let F=n=>{let e=Z(n),g=H-50,[px,py]=Pv(),r=L()
+x.fillStyle='#3a2a20';x.fillRect(0,g,W,H)
+if(on){if(!f){tm+=e;let th=A0()*M.sin(Om()*tm);X=px+r*M.sin(th);Y=py+r*M.cos(th);x.strokeStyle='#aaa';x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(X,Y);x.stroke()}
+else{ft+=e;X=X0+vx*ft;Y=Y0+vy*ft+700*ft*ft;let h=Q.n*24,top=g-h;if(Q.n&&X+18>Q.x-Q.w/2&&X-18<Q.x+Q.w/2&&Y+18>top){for(let i=0;i<Q.n;i++)K.push([Q.x,g-12-i*24,vx*.5+(R()-.5)*400,-200-R()*400]);Q.n=0;s++;S(140,.3,'square');S(660,.2)}
+if(Y>g-18||X<-40||X>W+40){if(Q.n)O();else G()}}
+D(px,py,5,'#888')}
+K=(K||[]).filter(k=>{k[3]+=1400*e;k[0]+=k[2]*e;k[1]+=k[3]*e;x.shadowBlur=8;x.fillStyle=x.shadowColor='#f84';x.fillRect(k[0]-12,k[1]-11,24,22);return k[1]<H})
+if(E&&Q.n){x.shadowBlur=12;x.fillStyle=x.shadowColor='#f84';for(let i=0;i<Q.n;i++)x.fillRect(Q.x-Q.w/2,g-24-i*24+1,Q.w,22)}
+if(on)D(X,Y,18,'#9cf')
+if(on)T(s,100,44);else U('WRECKER','Tap to let go. Smash each stack in one swing.')
+requestAnimationFrame(F)}
+F(0)</script>

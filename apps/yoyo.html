@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Yo-Yo</title><meta name=icon content=🫲><meta name=theme-color content=#101a1a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#101a1a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math,z,y,vy,hd=0,I,t,lv,m,X,B
+try{b=+localStorage.yoyo||0}catch(e){}
+let S=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y||'sine';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.shadowBlur=14;x.shadowColor=f;x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(t,y,z,f)=>{x.shadowBlur=0;x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(t,W/2,y)}
+let N=()=>{y=140;vy=0;I=[];t=.8;s=0;lv=3;on=1}
+let O=(n,q)=>{on=0;m=q;b=M.max(b,s);w=n+600;S(110,.5,'sawtooth');z=1;try{localStorage.yoyo=b}catch(e){}}
+onpointerdown=()=>{hd=1;!on&&performance.now()>w&&N()}
+onpointerup=onpointercancel=()=>{hd=0;on&&S(300,.05)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#101a1a';x.fillRect(0,0,W,H);X=W*.4;B=H-130
+if(on){let v=140+s*5;if(hd)vy=M.min(650,M.max(0,vy)+1100*e);else vy=-800;y=M.max(140,M.min(B,y+vy*e));if(y==B)vy=0
+t-=e;if(t<0){t=M.max(.45,1.1-s*.02);let st=M.random()<.45;I.push([W+20,st?B-M.random()*70:190+M.random()*(B-360),st])}
+I=I.filter(o=>{let p=o[0];o[0]-=v*e;if(o[2]){if(M.hypot(o[0]-X,o[1]-y)<32){s++;S(880+s%5*110,.15);return 0}if(o[0]<-20){S(200,.2,'square');--lv<1&&O(n,'Three stars got away');return 0}}else if(p>=X-6&&o[0]<X+6&&o[1]<y+24||M.hypot(o[0]-X,o[1]-y)<26)O(n,o[1]<y-20?'A spike cut the string':'Hit a spike');return o[0]>-30})}
+if(I){x.shadowBlur=8;x.shadowColor=x.strokeStyle='#dfe';x.lineWidth=2;x.beginPath();x.moveTo(X,122);x.lineTo(X,y);x.stroke();D(X,y,15,on||!z?'#4ef':'#f46');D(X,y,5,'#101a1a')
+for(let o of I)if(o[2]){x.save();x.translate(o[0],o[1]);x.rotate(l/400);D(0,0,10,'#fd4');x.restore()}else{x.shadowBlur=12;x.shadowColor=x.fillStyle='#f35';x.beginPath();for(let i=0;i<8;i++){let a=i*P/8,r=i%2?6:16;x.lineTo(o[0]+r*M.cos(a),o[1]+r*M.sin(a))}x.fill()}
+x.fillStyle='#244';x.shadowBlur=0;x.fillRect(0,B+18,W,3);for(let i=0;i<3;i++)D(W/2-24+i*24,108,6,i<lv?'#fd4':'#344')}
+if(on)T(s,80,44);else{T('YO-YO',H*.3,44);T(z?m:'Hold to drop, let go to snap up. Tag the stars.',H*.3+40,14,z?'#f9a':'#cdd');z&&T(`Score ${s}   Best ${b}`,H*.3+74,22);T(b?`Best ${b}. Tap to play`:'Tap to play',H*.78,18)}
+requestAnimationFrame(F)}
+W=innerWidth;H=innerHeight;N();on=0;F(0)</script>

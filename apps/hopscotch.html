@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Hop Lanes</title><meta name=icon content=🐁><meta name=theme-color content=#160f24><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#160f24;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext(`2d`),P=Math.PI*2,k=devicePixelRatio,R=Math.random,W=innerWidth,H=innerHeight,l=0,on=0,s=0,b=0,w=0,A,E,h=0
+try{b=+localStorage.hl||0}catch(e){}
+let S=(f,d=.1,y=`sine`)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let T=(m,X,Y,z,f=`#fff`)=>{x.shadowBlur=0;x.fillStyle=f;x.font=`bold ${z}px system-ui`;x.fillText(m,X,Y)}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.shadowBlur=14;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let O=n=>{on=0;S(110,.4,`sawtooth`);if(s>b){b=s;try{localStorage.hl=b}catch(e){}}w=n+600}
+let M=(t,a)=>{T(t,W/2,H/2-50,44);(E?[`Score ${s}   Best ${b}`]:a.split`|`).map((m,i)=>T(m,W/2,H/2-8+i*22,E?22:16));T(E?`Tap to play again`:b?`Best ${b}. Tap to play`:`Tap to play`,W/2,H/2+56,18,`#ccd`)}
+onpointerdown=()=>{h=1;on?Q():performance.now()>w&&N()}
+onpointerup=onpointercancel=()=>h=0
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign=`center`;x.fillStyle=`#160f24`;x.fillRect(0,0,W,H);G(e,n);requestAnimationFrame(F)}
+let p,hy,B,t,L=4,N=()=>{p=0;hy=0;B=[];t=.5;s=0;on=1;E=1},Q=()=>{p=(p+1)%L;hy=1;S(520,.06,`triangle`)},G=(e,n)=>{let lw=Math.min(W,480)/L,ox=(W-lw*L)/2,py=H-170,sp=250+s*5,i
+for(i=0;i<L;i++){x.fillStyle=i%2?`#1f1733`:`#241b3c`;x.fillRect(ox+i*lw,0,lw,H)}
+if(on){hy=Math.max(0,hy-e*7);t-=e;if(t<0){t=Math.max(.4,1.05-s*.012);let m=[1,1,1,1],o=R()*L|0;m[o]=0;if(R()<.5-s*.01)m[(o+1+(R()*3|0))%L]=0;B.push([0,m,0])}
+B=B.filter(o=>{o[0]+=sp*e;if(o[0]>py-24&&o[0]<py+24&&o[1][p])O(n);if(!o[2]&&o[0]>py+24){o[2]=1;s++;S(880,.05)}return o[0]<H})}
+if(B)for(let o of B)for(i=0;i<L;i++)if(o[1][i]){x.shadowColor=x.fillStyle=`#f5a`;x.shadowBlur=14;x.fillRect(ox+i*lw+6,o[0]-9,lw-12,18)}
+D(ox+(p+.5)*lw,py-Math.sin(hy*3.14)*18,16,`#5ef`)
+if(on)T(s,W/2,92,40);else M(`HOP LANES`,`Tap to hop one lane right.|Lanes wrap. Dodge the bars.`)}
+;N();on=E=0
+F(0)</script>

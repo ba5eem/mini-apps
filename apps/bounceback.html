@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Echo Wall</title><meta name=icon content=🏉><meta name=theme-color content=#0d0d1a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0d0d1a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,Q=M.random,k=devicePixelRatio,W=innerWidth,H=innerHeight,s=0,b=0,on=0,w=0,h=0,l=0,A,E=0,X0=0
+try{b=+localStorage.echob||0}catch(e){}
+let S=(f,d=.12,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=()=>{on=0;E=1;b=M.max(b,s);w=performance.now()+700;try{localStorage.echob=b}catch(e){}S(90,.5,'sawtooth')}
+onpointerdown=e=>{h=1;X0=e.clientX;on?U():performance.now()>w&&(N(),on=1,S(440))}
+onpointerup=onpointercancel=()=>h=0
+let y,v,u,R,ms,mt
+let N=()=>{y=H/2;v=420;u=0;R=[];ms='';mt=0;s=0}
+let Z=()=>M.max(45,100-s*1.5)
+let U=()=>{let a=150,c=H-110,d=v<0?y-a:c-y,z=Z();if(d<z&&u!=(v<0?1:2)){u=v<0?1:2;let p=1-d/z;v=M.sign(v)*M.min(650+s*12,M.abs(v)+120+140*p);s++;ms=p>.7?'Perfect':'';mt=.6;S(600+p*500,.15)}else{v*=.7;S(120,.15,'square')}}
+let G=(e,n)=>{let a=150,c=H-110,z=Z()
+if(on){y+=v*e;if(y<a||y>c){y=y<a?a:c;v=-v*M.max(.7,.86-s*.004);u=y<H/2?-1:-2;R.push([y,0]);S(220,.08,'triangle')}if(M.abs(v)<140)O()}
+mt=M.max(0,mt-e)
+x.fillStyle='#f4a2';x.fillRect(0,a,W,z);x.fillRect(0,c-z,W,z)
+x.fillStyle=x.shadowColor='#f4a';x.fillRect(0,a-4,W,4);x.fillRect(0,c,W,4)
+for(let r of R){r[1]+=e;x.strokeStyle='rgba(120,220,255,'+(1-r[1])+')';x.lineWidth=2;x.beginPath();x.arc(W/2,r[0],r[1]*160,0,P);x.stroke()}R=R.filter(r=>r[1]<1)
+let t=M.min(1,(M.abs(v)-140)/400);D(W/2,y,18,'hsl(190,90%,'+(30+t*40)+'%)')
+T(s,90,44);mt&&ms&&T(ms,H/2,24,'#fd4')}
+let F=n=>{let e=M.max(.001,M.min(.03,(n-l)/1e3));l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#0d0d1a';x.fillRect(0,0,W,H);x.shadowBlur=14
+G(e,n)
+if(!on){x.shadowBlur=0;x.fillStyle='#000b';x.fillRect(0,0,W,H);T('ECHO WALL',H/2-30,44);T(E?`Score ${s}   Best ${b}`:'Bounces fade. Tap near a wall to boost.',H/2+10,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+requestAnimationFrame(F)}
+N();F(0)</script>

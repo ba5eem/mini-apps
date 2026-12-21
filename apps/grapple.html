@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Grapple</title><meta name=icon content=🦍><meta name=theme-color content=#140f24><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#140f24;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E,M=Math,R=M.random
+try{b=+localStorage.gp||0}catch(e){}
+let S=(f,d=.1,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=()=>{on=0;b=M.max(b,s);w=performance.now()+700;try{localStorage.gp=b}catch(e){}S(90,.5,'sawtooth')}
+let Z=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#140f24';x.fillRect(0,0,W,H);return e}
+let U=(t,h)=>{T(t,H/2-40,46);T(E?`Score ${s}   Best ${b}`:h,H/2,E?22:15,'#cde');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#cde')}
+let px,py,vx,vy,hk,rl,cm=0,Sg=[[-200,900]],fl
+let cy=150
+let ok=X=>Sg.some(g=>X>g[0]&&X<g[1])
+let N=()=>{px=60;py=320;vx=200;vy=0;cm=0;fl=0;Sg=[[-200,700]];hk=[260,cy];rl=M.hypot(200,170);s=0;E=1;on=1;S(500)}
+onpointerdown=()=>{if(on){let hx=px+(py-cy)*.8;if(ok(hx)){hk=[hx,cy];rl=M.hypot(hx-px,py-cy);S(700,.06,'triangle')}else{fl=.25;S(160,.08,'square')}}else if(performance.now()>w)N()}
+onpointerup=onpointercancel=()=>{if(hk)S(400,.05);hk=0}
+let F=n=>{let e=Z(n),g=H-60
+if(on){let z=Sg[Sg.length-1];while(z[1]<px+W*2){let q=M.min(320,80+s*2.5);let a=z[1]+40+R()*q;Sg.push(z=[a,a+M.max(50,200-s*1.5)+R()*80])}
+vy+=900*e;if(hk)vx*=1-e*.05;px+=vx*e;py+=vy*e
+if(hk){let dx=px-hk[0],dy=py-hk[1],d=M.hypot(dx,dy);if(d>rl){dx/=d;dy/=d;px=hk[0]+dx*rl;py=hk[1]+dy*rl;let r=vx*dx+vy*dy;if(r>0)vx-=r*dx,vy-=r*dy}}
+if(py<cy+10){py=cy+10;vy=M.abs(vy)*.3}if(px<cm+10)px=cm+10,vx=M.abs(vx)
+cm+=(px-W*.35-cm)*M.min(1,e*5);s=M.max(s,(px-60)/50|0);if(py>g-12)O()}
+x.save();x.translate(-cm,0)
+x.shadowBlur=12;x.fillStyle=x.shadowColor='#7c5cff';Sg.forEach(z=>x.fillRect(z[0],cy-14,z[1]-z[0],14))
+x.shadowBlur=0;x.fillStyle='#2a2140';x.fillRect(cm,cy-30,W,16)
+x.fillStyle=x.shadowColor='#f45';x.shadowBlur=10;x.beginPath();for(let i=(cm/24|0)*24;i<cm+W+24;i+=24){x.moveTo(i,g);x.lineTo(i+12,g-16);x.lineTo(i+24,g)}x.fill();x.fillRect(cm,g,W,H)
+if(E){if(hk||fl>0){fl-=e;x.strokeStyle=hk?'#fff':'#f45';x.lineWidth=2;x.beginPath();x.moveTo(px,py);hk?x.lineTo(...hk):x.lineTo(px+(py-cy)*.8*.5,(py+cy)/2);x.stroke()}
+D(px,py,12,'#4fd')}
+x.restore();if(on)T(s+' m',100,40);else U('GRAPPLE','Hold to hook the purple ceiling, let go to fly.')
+requestAnimationFrame(F)}
+F(0)</script>

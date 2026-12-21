@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fish Leap</title><meta name=icon content=🏊‍♂️><meta name=theme-color content=#081424><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#081424;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,on=0,s=0,b=0,w=0,A,dn=0,t0=0,t=0,E,m=''
+try{b=+localStorage.fl||0}catch(e){}
+let S=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=y||'sine';o.frequency.value=f;g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let T=(q,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(q,W/2,y)}
+let O=(n,q)=>{on=0;m=q;b=Math.max(b,s);w=n+600;try{localStorage.fl=b}catch(e){}S(110,.5,'square')}
+let Ln=(a,b,c,d,f,z)=>{x.strokeStyle=f;x.lineWidth=z;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()}
+onpointerdown=e=>{let n=performance.now();if(!on){n>w&&N();return}dn=1;t0=n;P(e,n)}
+onpointerup=e=>{let n=performance.now();dn&&on&&U(n);dn=0}
+let f,jt,pw,cam,st,Z=96
+let Pw=i=>i<1||pw[i-1]||Math.random()>Math.min(.85,.45+s*.02)?0:[.55+Math.min(s,30)*.025+Math.random()*.25,Math.random()]
+let dw=i=>{let q=pw[i];return q&&(t*q[0]+q[1])%1<.3},wr=i=>{let q=pw[i];return q&&(t*q[0]+q[1])%1>.78}
+let N=()=>{on=1;s=0;m='';t=0;f=0;jt=0;cam=0;st=0;pw=[0];for(let i=1;i<9;i++)pw.push(Pw(i))}
+let P=()=>{if(!jt){jt=.001;S(400,.1,'triangle')}}
+let U=()=>{}
+let sx=i=>W/2+(i%2?-1:1)*W*.18
+let G=(n,e)=>{let Lm=Math.max(1.6,3-s*.03);st+=e;if(jt){jt+=e/.3;if(jt>=1){jt=0;f++;s=f;st=0;pw.push(Pw(f+8));S(600+f*8,.08)}}
+if(!jt&&dw(f)){O(n,'Caught by a bear!');return}
+if(st>Lm){O(n,'Swept away. Keep leaping!');return}
+let fy=f+(jt?jt:0);cam+=(fy*Z-cam)*Math.min(1,e*6);let Y=i=>H*.72-(i*Z-cam)
+x.fillStyle='#1a4a7a';x.fillRect(W*.2,0,W*.6,H);x.fillStyle='#8cf3';for(let i=0;i<14;i++)x.fillRect(W*.22+i*W*.04,(t*300+i*97)%H,2,40)
+for(let i=Math.max(0,f-3);i<f+9;i++){let y=Y(i);x.fillStyle='#456';x.fillRect(W*.2,y,W*.6,12)
+if(pw[i]){let d=dw(i),r=wr(i),px=i%2?W*.78:W*.22;x.shadowBlur=d?18:0;x.shadowColor='#f64';x.fillStyle=r?'#a64':'#753';x.globalAlpha=d||r?1:.35
+x.beginPath();x.ellipse(i%2?W*.62:W*.38,y-(d?14:44),W*.2,d?18:12,0,0,7);x.fill();x.globalAlpha=1;x.shadowBlur=0}}
+let a=jt?Math.sin(jt*Math.PI):0,fx=sx(f)+(jt?(sx(f+1)-sx(f))*jt:0),fy2=Y(fy)-10-a*60
+x.shadowBlur=16;x.shadowColor='#fa5';x.fillStyle='#fa5';x.beginPath();x.ellipse(fx,fy2,20,9,jt?-1.2:0,0,7);x.fill()
+x.beginPath();x.moveTo(fx-16,fy2);x.lineTo(fx-30,fy2-9);x.lineTo(fx-30,fy2+9);x.fill();x.shadowBlur=0
+x.fillStyle='#fff3';x.fillRect(20,H-40,W-40,6);x.fillStyle=st>Lm-1?'#f66':'#4ef';x.fillRect(20,H-40,(W-40)*(1-st/Lm),6)
+s<2&&T('Tap to leap. Dodge the paws.',H-70,15,'#bcd')}
+let F=n=>{E=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#081424';x.fillRect(0,0,W,H);x.lineCap='round'
+if(on){t+=E;G(n,E);T(s,90,44)}else{x.shadowBlur=0;T('FISH LEAP',H/2-40,36);T(s||m?`Score ${s}   Best ${b}`:'Tap to leap. Dodge the bear paws.',H/2,s||m?22:15,s||m?'#fff':'#bcd');m&&T(m,H/2+30,16,'#f88');T(b&&!s&&!m?`Best ${b}. Tap to play`:'Tap to play',H/2+64,18)}
+requestAnimationFrame(F)}
+F(0)</script>

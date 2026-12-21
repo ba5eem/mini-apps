@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Traffic Cop</title><meta name=icon content=👮><meta name=theme-color content=#0e1a14><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0e1a14;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0,M=Math,P2=M.PI*2,Z=M.abs
+try{b=+localStorage.cop||0}catch(e){}
+let S=(f,d,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let R=(X,Y,w,h,f)=>{x.shadowColor=x.fillStyle=f;x.fillRect(X,Y,w,h)}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowColor=x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;E=1;w=n+700;S(110,.5,'sawtooth');if(s>b){b=s;try{localStorage.cop=b}catch(e){}}}
+let C,t,why=''
+let N=()=>{s=0;C=[];t=1;why='';on=1}
+let Q=q=>q.h?[q.u-40,H*.58]:[W/2,H+40-q.u]
+onpointerdown=v=>{if(on){if(v.clientY<120)return;let bq,bd=48;for(let q of C){let[X,Y]=Q(q),d=M.hypot(X-v.clientX,Y-v.clientY);if(d<bd)bd=d,bq=q}if(bq){bq.s^=1;S(bq.s?330:550,.08,'square')}}else if(performance.now()>w)N()}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;R(0,0,W,H,'#0e1a14');x.shadowBlur=12
+if(on){let cy=H*.58,sp=90+s*3;t-=e
+if(t<0){t=M.max(.75,2.1-s*.05)*(.7+M.random()*.6);let h=M.random()<.5;if(!C.some(q=>q.h==h&&q.u<60))C.push({h,u:0,s:0,w:0,c:'#4ef#fd4#f8c#8f6#c9f'.substr(M.random()*5<<2,4)})}
+x.shadowBlur=0;R(0,cy-22,W,44,'#333');R(W/2-22,0,44,H,'#333');x.shadowBlur=12
+for(let q of C){let bl=q.s||C.some(o=>o!=q&&o.h==q.h&&o.u>q.u&&o.u-q.u<56);if(bl){q.w+=e;if(q.w>5){why='Too long a wait!';O(n)}}else q.w=0,q.u+=sp*e}
+C=C.filter(q=>{if(q.u>(q.h?W:H)+80){s++;S(880,.06);return 0}return 1})
+for(let q of C){let[X,Y]=Q(q),r=q.w/5;x.save();x.translate(X,Y);if(!q.h)x.rotate(-M.PI/2);R(-23,-13,46,26,r>.5?'#f64':q.c);R(17,-11,5,6,q.s?'#f00':'#ffd');R(17,5,5,6,q.s?'#f00':'#ffd');x.restore()
+if(q.h)for(let o of C)if(!o.h){let[I,J]=Q(o);if(Z(X-I)<36&&Z(Y-J)<36){why='Crash!';O(n)}}}
+T(s,70,40);T('Cars waiting turn red',104,14,'#9a9')}else{x.shadowBlur=16;T('TRAFFIC COP',H/2-40,44);T(E?`Score ${s}   Best ${b}`:'Tap a car to stop it or let it go. No crashes!',H/2,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#9cf')}
+requestAnimationFrame(F)}
+F(0)</script>

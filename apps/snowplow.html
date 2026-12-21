@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Snowplow</title><meta name=icon content=🚌><meta name=theme-color content=#101820><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#101820;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,p=0,A,M=Math.random,m=Math.min,Q=Math.abs
+try{b=+localStorage.snowplow||0}catch(e){}
+let S=(f,d=.1,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(t,y,z,f='#fff')=>{x.fillStyle=x.shadowColor=f;x.font='bold '+z+'px system-ui';x.fillText(t,W/2,y)}
+let O=n=>{on=0;b=Math.max(b,s|0);w=n+700;S(110,.5,'sawtooth');try{localStorage.snowplow=b}catch(e){}}
+let ln=1,lx,O2,tm,V,lf,sc=0,ms=''
+let N=()=>{ln=1;lx=null;O2=[];tm=0;V=230;lf=3;s=0;on=p=1;ms=''}
+onpointerdown=e=>{if(!on)return performance.now()>w&&N();ln=Math.max(0,m(2,ln+(e.clientX<W/2?-1:1)));S(330,.05)}
+let z0,G=(e,n)=>{if(!z0){z0=1;N();on=p=0}let rw=m(W*.9,420),L=rw/3,x0=(W-rw)/2,py=H*.76,cx=i=>x0+L*i+L/2
+if(lx==null)lx=cx(1);sc=(sc+V*e)%80
+x.fillStyle='#2a3440';x.fillRect(x0,0,rw,H);x.fillStyle='#fff6';for(let i=1;i<3;i++)for(let y=-80+sc;y<H;y+=80)x.fillRect(x0+L*i-2,y,4,40)
+if(on){V=m(560,230+s*5);lx+=(cx(ln)-lx)*m(1,e*14);if((tm-=e)<0){tm=m(1,190/V*1.6);let a=M()*3|0;O2.push([a,-60,0]);if(M()<.6+m(.3,s*.01)){let q=(a+1+(M()*2|0))%3;O2.push([q,-60-(M()*80|0),1])}}
+O2=O2.filter(o=>{o[1]+=V*e*(o[2]?1.35:1);if(Q(o[1]-py)<(o[2]?60:30)&&Q(cx(o[0])-lx)<L/2){if(o[2]){ms='Crashed into a bus';O(n)}else{s++;S(600+s%5*80);return 0}}if(o[1]>H+60){if(!o[2]&&--lf<1){ms='Road snowed in';O(n)}else if(!o[2])S(150,.2,'square');return 0}return 1})}
+if(O2)for(let o of O2){let X=cx(o[0]);if(o[2]){x.fillStyle=x.shadowColor='#fc3';x.fillRect(X-L*.3,o[1]-55,L*.6,110);x.fillStyle='#234';x.fillRect(X-L*.24,o[1]+30,L*.48,16)}else D(X,o[1],L*.32,'#eef')}
+if(on||p){x.fillStyle=x.shadowColor='#f73';x.fillRect(lx-L*.3,py-10,L*.6,46);x.fillStyle=x.shadowColor='#ccd';x.fillRect(lx-L*.4,py-24,L*.8,12)
+T(s,60,40);T('❄'.repeat(Math.max(0,lf))||'-',96,18,'#9cf');T(ms,H/2+112,18,'#ff6')}}
+let F=n=>{let e=m(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#101820';x.fillRect(0,0,W,H);x.shadowBlur=14
+G(e,n);if(!on){x.fillStyle='#000a';x.fillRect(0,H/2-90,W,170);T('SNOWPLOW',H/2-30,42);T(p?`Score ${s|0}   Best ${b}`:'Tap a side to switch lanes. Clear snow.',H/2+8,p?22:15);T(!p&&b?`Best ${b}. Tap to play`:'Tap to play',H/2+44,18,'#ff6')}
+requestAnimationFrame(F)}
+F(0)</script>

@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Shadow Catch</title><meta name=icon content=🐽><meta name=theme-color content=#123><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#123;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+const K='shadowcatch',BG='#123',NAME='SHADOW CATCH',HELP='Tap when the shadow covers the gold marker.'
+let x=c.getContext('2d'),M=Math,P=M.PI*2,R=M.random,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0
+try{b=+localStorage[K]||0}catch(e){}
+let S=(f,d=.1,y='square')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(1e-3,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f,g=0)=>{x.shadowBlur=g;x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill();x.shadowBlur=0}
+let T=(m,y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;E=1;b=M.max(b,s);w=n+600;try{localStorage[K]=b}catch(e){}S(110,.5,'sawtooth')}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=BG;x.fillRect(0,0,W,H)
+G(e,n);if(!on){x.fillStyle=BG+'c';x.fillRect(0,H/2-90,W,170);T(NAME,H/2-30,M.min(44,W/9));T(E?`Score ${s}   Best ${b}`:HELP,H/2+10,E?22:15,'#cde');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18,'#fd4')}
+requestAnimationFrame(F)}
+onpointerdown=v=>{on?U(v,performance.now()):performance.now()>w&&N()}
+let a=0,dr=1,ti=0,mA,mr,pd,L,RR,ht=0,sl,nd=d=>(d%P+P*1.5)%P-M.PI
+let nm=()=>{mA=R()*P;mr=RR*(.35+R()*.5);pd=9}
+let N=()=>{s=0;L=3;dr=1;nm();on=1;E=0}
+let ls=n=>{L--;ht=1;S(100,.3,'sawtooth');try{self.mini&&mini('buzz','error')?.catch?.(()=>0)}catch(e){}if(L<1)O(n)}
+let U=(v,n)=>{let d=nd(a+M.PI-mA);if(sl>=mr-8&&M.abs(d)*mr<24){s++;S(700+s*15,.1,'triangle');S(1050+s*15,.2,'sine');if(R()<.3)dr=-dr;nm()}else ls(n)}
+let G=e=>{RR=M.min(W,H-200)*.44;let u=W/2,v=H/2+40;ti+=e;sl=RR*(.8+.2*M.sin(ti*.8));ht=M.max(0,ht-e*2)
+if(on){a+=dr*e*(1.5+s*.05);let d=nd(a+M.PI-mA);if(pd!=9&&M.abs(d)<.5&&d*pd<0&&sl>=mr-8)ls(l),nm();else pd=d}
+x.strokeStyle='#245';x.lineWidth=2;for(let i=0;i<12;i++){let q=i*P/12;x.beginPath();x.moveTo(u+RR*.3*M.cos(q),v+RR*.3*M.sin(q));x.lineTo(u+RR*M.cos(q),v+RR*M.sin(q));x.stroke()}
+x.fillStyle='#1d3a55';x.beginPath();x.arc(u,v,RR,0,P);x.fill();x.stroke()
+if(on)D(u+mr*M.cos(mA),v+mr*M.sin(mA),14,'#fd4',20)
+let sx=u+(RR+28)*M.cos(a),sy=v+(RR+28)*M.sin(a);D(sx,sy,16,'#fb3',30)
+x.strokeStyle='#081420';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(u,v);x.lineTo(u-sl*M.cos(a),v-sl*M.sin(a));x.stroke();D(u,v,9,'#cde')
+if(ht){x.fillStyle=`rgba(255,40,40,${ht*.3})`;x.fillRect(0,0,W,H)}
+if(on){T(s,74,40);T('●'.repeat(L),108,16,'#f76')}}
+F(0)
+</script>
