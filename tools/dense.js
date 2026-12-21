@@ -6,8 +6,8 @@
 //   - soft decisions: every bit is handed on with how sure the reader is of it, to an LDPC code decoded by
 //     belief propagation, which mends far more damage per spare bit than the Reed-Solomon code in a QR code;
 //   - a CRC-32, so a wrong reading is refused, never accepted.
-// Research only. Nothing in the reader app reads these yet. The decoder below is plain arithmetic on arrays,
-// written to be ported to Swift. tools/dense-sim.js tests it on pretend photos.
+// Research only: no real camera has read one. Dense.swift in the reader is the decoder below, step for step, so
+// change both together. tools/dense-sim.js tests this one on pretend photos.
 //
 //   node tools/dense.js encode <file> <out.png> [--n 177] [--bits 2] [--rate 16] [--scale 4]
 //
@@ -34,7 +34,7 @@ const RINGS = 4, PILOT = 4, HEADER_BITS = 48;
 const SEED_PILOT = 0x9E3779B9, SEED_PERM = 0x85EBCA6B, SEED_SCRAMBLE = 0xC2B2AE35, SEED_LDPC = 0x27D4EB2F;
 const COLUMN_WEIGHT = 3;
 
-// xorshift32. below(k) is floor(x k / 2^32), exact in a double for k below 2^21 (in Swift: UInt64(x) * UInt64(k) >> 32).
+// xorshift32. below(k) is floor(x k / 2^32), exact in a double for k below 2^21 (in Swift: (UInt64(x) * UInt64(k)) >> 32).
 const rng = seed => { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s; }; };
 const below = (next, k) => Math.floor(next() / 4294967296 * k);
 const shuffled = (array, seed) => {
@@ -216,7 +216,10 @@ const homography = pts => {
 
 // ---------- finding the code in a photo ----------
 // img: w x h x 3 bytes. Returns the four corners of the frame's outer edge, clockwise, to a fraction of a pixel.
-const locate = (img, w, h) => {
+// A real photo has other dark things in it (the edge of the screen, a keyboard), so `rank` asks for the
+// frame made from the dark blob with the rank-th biggest bounding box: the reader tries the first few.
+const CANDIDATES = 6;
+const locate = (img, w, h, rank = 0) => {
   const top = new Uint8Array(w * h), grey = new Float32Array(w * h), hist = new Uint32Array(256);
   for (let i = 0; i < w * h; i++) {
     const r = img[i * 3], g = img[i * 3 + 1], b = img[i * 3 + 2];
@@ -225,7 +228,7 @@ const locate = (img, w, h) => {
   let bright = 255; for (let seen = 0; bright > 0 && (seen += hist[bright]) < w * h * .1; bright--);
   const dark = bright * .4, label = new Int32Array(w * h), stack = new Int32Array(w * h);
   // The frame is the dark blob with the biggest bounding box.
-  let best = null, id = 0;
+  let best = null, id = 0; const blobs = [];
   for (let s = 0; s < w * h; s++) {
     if (label[s] || top[s] >= dark) continue;
     id++; let sp = 0, x0 = w, x1 = 0, y0 = h, y1 = 0, count = 0; stack[sp++] = s; label[s] = id;
@@ -238,9 +241,10 @@ const locate = (img, w, h) => {
       if (y < h - 1 && !label[at + w] && top[at + w] < dark) { label[at + w] = id; stack[sp++] = at + w; }
     }
     const area = (x1 - x0) * (y1 - y0);
-    if (!best || area > best.area) best = { id, area, count };
+    if (area >= 400) blobs.push({ id, area, count });
   }
-  if (!best || best.area < 400) return null;
+  best = blobs.sort((p, q) => q.area - p.area || p.id - q.id)[rank];
+  if (!best) return null;
   // Its four corners: the point furthest from its middle, the point furthest from that, and the furthest either side of the line between.
   let cx = 0, cy = 0;
   for (let i = 0; i < w * h; i++) if (label[i] === best.id) { cx += i % w; cy += i / w | 0; }
@@ -433,11 +437,17 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
 
 // A photo (w x h x 3 bytes) -> bytes. Throws if no code is found or it cannot be read without doubt.
 const decodePhoto = (img, w, h, options = {}) => {
-  const corners = options.corners || locate(img, w, h);
-  if (!corners) throw new Error('No code found.');
-  const T = cellsAcross(img, w, h, corners);
-  const raw = sample(img, w, h, corners, T, options.sub, options.span), head = readHeader(raw, T);
-  if (!head) throw new Error('Found a frame but no header.');
+  let corners = options.corners, T, raw, head, framed = false;
+  for (let rank = 0; rank < CANDIDATES && !head; rank++) {
+    if (!options.corners) corners = locate(img, w, h, rank);
+    if (corners) {
+      framed = true;
+      T = cellsAcross(img, w, h, corners);
+      if (T) { raw = sample(img, w, h, corners, T, options.sub, options.span); head = readHeader(raw, T); }
+    }
+    if (options.corners) break;
+  }
+  if (!head) throw new Error(framed ? 'Found a frame but no header.' : 'No code found.');
   const S = new Float32Array(raw.length);
   for (let cell = 0; cell < T * T; cell++) { const from = turned(cell, T, head.turn) * 3; S[cell * 3] = raw[from]; S[cell * 3 + 1] = raw[from + 1]; S[cell * 3 + 2] = raw[from + 2]; }
   if (options.stats) Object.assign(options.stats, { T, head, corners });

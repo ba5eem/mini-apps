@@ -59,6 +59,21 @@
 <p>Each of the three colours in a frame carries a packet of its own, so a colour that doesn’t read costs a third of that frame and nothing else. The first {{B_BLOCKS}} packets are the blocks themselves. Every packet after that is a different mix of about half the blocks, and any set of packets a little bigger than {{B_BLOCKS}} can be untangled into the whole nano app. So the reader can start anywhere, miss frames and never has to wait for one particular frame to come round again. If every colour of every frame read, {{B_BEST}} frames would be enough.</p>
 <p>Mini Reader is set to take a nano app of up to {{B_LIMIT_KB}} KB this way. It only works from a screen.</p>
 
+<h2>A code with no QR code in it</h2>
+<p>Everything above is made of QR codes, and a QR code was designed in 1994 for scanners that could tell black from white and little else. This is the first code here that isn’t one. It is the newest experiment, and no real iPhone has read one yet.</p>
+<p>A dense code is a square of colour cells in a black frame. Each cell shows red, green and blue at 2, 4 or 8 strengths, so it carries 3, 6 or 9 bits where a square of a colour code carries 3. One cell in every {{D_SHARE}} is a colour the reader already knows; from those it works out what the camera did to the colours and the sharpness in that picture, and undoes it. The reader doesn’t decide each bit there and then. It passes on how sure it is of each one, and the error-correcting code (the kind phones and Wi-Fi use) mends the doubtful ones. A check at the end refuses anything that still came out wrong.</p>
+<p>To try one: nothing in it is a QR code, so Mini Reader’s camera won’t notice it by itself. Point the camera at the code so it fills most of the screen, then press the button with three circles at the top. Or take a screenshot of the code and open it with the photo button. The first is the most forgiving and the last the most packed. The second holds {{B_NAME}}, {{D_ARCADE_KB}} KB, in one still code; above, it needs a moving one.</p>
+<div class="plus dense">
+{{D_LIST}}
+</div>
+<p>In pretend photos, a dense code of the same {{T_FULL_N}} cells as the fullest colour code held up to {{D_BEST}} bytes, {{D_BEST_TIMES}} times as much, but only in the kindest pretend photos: a sharp still with every colour at full sharpness. With colour at half sharpness, which is how a phone keeps video and most photos, that setting read nothing, and {{D_MID}} bytes ({{D_MID_TIMES}} times) is what survived. These are counts of pretend photos read, at three levels of roughness.</p>
+<table>
+<thead><tr><th scope="col">Code, {{T_FULL_N}} cells across</th><th scope="col">Bytes</th><th scope="col">Sharp still</th><th scope="col">Video frame</th><th scope="col">Rough photo</th></tr></thead>
+<tbody>
+{{D_ROWS}}
+</tbody>
+</table>
+
 <h2>How it works</h2>
 <p>Cyan ink soaks up red light and lets the rest through. Magenta soaks up green. Yellow soaks up blue. A camera records red, green and blue separately, so each of the three shows it a different code.</p>
 <div class="layers">
@@ -100,6 +115,7 @@
 <ul>
 <li><b>How far away, and on paper.</b> Mini Reader on a real iPhone has read colour codes from a computer screen down to one screen pixel to a square, held close. From how far it reads one, and how small a printed one can be, hasn’t been measured.</li>
 <li><b>A moving code, on a real iPhone.</b> Mini Reader’s side is written, but it has never read one through a real camera. A test here photographs the frames off this page and joins them back into the nano app, which is not the same thing. How many frames a second a phone can keep up with is not known.</li>
+<li><b>A dense code, on a real iPhone.</b> Mini Reader’s side is written and reads the pretend photos, but it has never read one through a real camera. Which of the three above a phone can read, and from how far, is not known. A screen’s own dots, the camera’s sharpening and a dark screen edge in the picture are all things the pretend photos leave out.</li>
 <li><b>A real printer.</b> Nothing here has been printed. Screens are the easy case, because their red, green and blue are clean.</li>
 <li><b>Other scanners.</b> Only Mini Reader can read a colour code. The iPhone’s Camera sees one third of it.</li>
 <li><b>One-ink printing.</b> Stamps, engraving and black-and-white printers can’t make one, so the black-and-white code stays.</li>

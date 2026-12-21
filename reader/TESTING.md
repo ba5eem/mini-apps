@@ -113,6 +113,22 @@ If the new camera reads nothing for six seconds, Bitzy goes back to the ordinary
 
 If M1 never shows the card, the ordinary camera isn't reading a frame: try Slower, or make the page bigger. If the card shows but the bar never moves or crawls, say which, and how far it got.
 
+## Dense codes (an experiment, never yet run on a phone)
+
+A dense code has no QR code in it: it is a square of colour cells in a black frame. The camera does not notice one by itself, so every read starts with the button with three circles at the top of the camera. Open `site/color/index.html` on a computer and scroll to "A code with no QR code in it". Three codes are there, one open at a time. Keep the page at its normal zoom, so the cells are drawn sharp.
+
+| | Do this | Expect |
+|---|---|---|
+| D1 | Open the first code (Orbit Plus, 3 bits a cell). Fill most of the phone's screen with it and tap the three-circles button | The shutter sounds, and after a few seconds the found screen says Orbit Plus. A build run from Xcode is slower than a released one. |
+| D2 | The same with the second (Plus Arcade, 6 bits a cell) | The found screen says Plus Arcade. Note how many tries it took. |
+| D3 | The same with the third (Plus Arcade, 9 bits a cell) | The found screen says Plus Arcade, or the card "Couldn't read this dense code". Either is worth knowing: this is the most packed one. |
+| D4 | For any that did not read: tap "Try again" on the card, closer, further, and with the page zoomed in one step | Note what, if anything, makes it read. |
+| D5 | Take a screenshot of a code on the computer, send it to the phone, and open it with the photo button | The found screen names the nano app. This tests the reader without the camera. |
+| D6 | Tap the three-circles button while pointing at a desk | Nothing opens, and no dense-code card shows. The colour-code card may show, as before. |
+| D7 | Scan an ordinary code, a colour code and the moving code afterwards | All still open as before. |
+
+Write down for each of D1 to D3: read or not, how many tries, and how far the phone was from the screen.
+
 ## What did not change
 
 Pages can now show `alert()`, `confirm()` and `prompt()` (before, WebKit skipped them silently). The network block, per-app storage, the hardware bridge, the bundle identifier, the `miniapp:` address and the saved-data keys.
