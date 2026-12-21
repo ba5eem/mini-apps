@@ -1,0 +1,42 @@
+<!DOCTYPE html><meta charset=utf-8><title>Mines Plus</title><meta name=icon content=💣><meta name=theme-color content=#243><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;padding-top:120px;background:#243;color:#efe;font:700 17px system-ui;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}#h{height:30px;font-size:19px;white-space:pre}#g{display:grid;gap:2px;margin:6px 0 12px;position:relative}#g>b{border-radius:5px;background:#8c9;box-shadow:inset 0 -3px #0003;display:flex;align-items:center;justify-content:center;overflow:hidden}#g .o{background:#132;box-shadow:none}#g .z{background:#e44}#o{position:absolute;inset:-2px;background:#132f;border-radius:8px;padding:8px;font:600 14px/1.45 system-ui;display:flex;flex-direction:column;justify-content:center;gap:5px}#o b{font-size:24px}#o u{color:#fd5;text-decoration:none}nav{display:flex;gap:6px}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#465;height:48px;padding:0 13px}.y{background:#d72}[hidden]{display:none!important}</style><div id=h></div><div id=g></div><nav><button id=f></button><button id=d></button><button id=n>New</button><button id=q>?</button></nav><script>
+let M=Math,L=[[8,8,9,'Easy'],[8,10,14,'Medium'],[9,12,24,'Hard']],lv=0,C,R,K,mn,st,end,fm=0,t0,tm,A,bt=[0,0,0],hd,hl,nw,sec,ov=document.createElement('div')
+let col=',#6cf,#7e7,#f88,#c9f,#fb5,#5ee,#fff,#bbb'.split(',')
+ov.id='o'
+try{[lv,...bt]=JSON.parse(localStorage.minesplus)}catch(e){}
+L[lv]||(lv=0)
+let S=(f,z=.15,y='sine',o=.2)=>{try{A=A||new AudioContext;let O=A.createOscillator(),G=A.createGain(),T=A.currentTime;O.type=y;O.frequency.setValueAtTime(f,T);O.frequency.exponentialRampToValueAtTime(f*(y=='sawtooth'?.3:1.5),T+z);G.gain.setValueAtTime(o,T);G.gain.exponentialRampToValueAtTime(.001,T+z);O.connect(G).connect(A.destination);O.start();O.stop(T+z)}catch(e){}}
+let Z=h=>{try{self.mini&&mini('buzz',h)}catch(e){}}
+let nb=i=>{let r=[],x=i%C,y=i/C|0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){let X=x+a,Y=y+b;(a||b)&&X>=0&&X<C&&Y>=0&&Y<R&&r.push(Y*C+X)}return r}
+let cnt=(i,v)=>nb(i).filter(j=>v?st[j]==2:mn[j]).length
+let num=v=>st.filter(j=>j==v).length
+let fit=()=>{let z=M.min(46,(innerWidth-12)/C,(innerHeight-226)/R)|0;g.style.cssText=`width:${C*z}px;grid-template-columns:repeat(${C},1fr);font-size:${z*.58|0}px`;[...g.children].map(b=>b.id||(b.style.height=z-2+'px'))}
+let draw=()=>{st.map((v,i)=>{let b=g.children[i],k=v==1&&mn?cnt(i):0,x=mn&&mn[i];b.textContent=end&&x&&v<2?'💣':v==1?k||'':v?end==1&&!x?'❌':'🚩':'';b.style.color=col[k];b.className=v==1?x?'z':'o':end==1&&x?'o':''})
+h.textContent=end>1?`Cleared in ${sec}s!`+(nw?' New best!':''):end?'Boom! Try again.':`🚩 ${K-num(2)}    ⏱ ${sec}    🏆 ${bt[lv]||'–'}`
+h.style.color=end>1?'#fd5':end?'#f88':''
+f.textContent=fm?'🚩 Flag':'⛏️ Dig';f.className=fm?'y':'';d.textContent=L[lv][3];n.className=end?'y':''}
+let sv=()=>{try{localStorage.minesplus=JSON.stringify([lv,...bt])}catch(e){}}
+let dig=i=>{if(st[i])return;st[i]=1;if(mn[i])end=1;else cnt(i)||nb(i).map(dig)}
+let act=(i,a)=>{if(end)return
+let v=st[i],c=num(1)
+if(v==1){cnt(i,1)==cnt(i)&&nb(i).map(dig)}
+else if(fm^a){st[i]=2-v;S(v?300:500,.08,'square',.08);Z('light')}
+else if(!v){if(!mn){mn=st.map(()=>0);let s=nb(i).concat(i),k=K;while(k){let j=M.random()*C*R|0;if(!mn[j]&&!s.includes(j)){mn[j]=1;k--}}t0=Date.now();tm=setInterval(()=>{sec=(Date.now()-t0)/1e3|0;draw()},250)}
+dig(i)}
+if(end){S(90,.7,'sawtooth',.3);Z('heavy')}
+else if(num(1)==C*R-K){end=2;mn.map((x,j)=>x&&(st[j]=2));[523,659,784,1047].map((f,j)=>setTimeout(S,j*90,f,.25));Z('light')}
+else num(1)>c&&S(600+(num(1)-c)*20,.07,'triangle',.12)
+if(end){clearInterval(tm);sec=((Date.now()-t0)/100|0)/10;if(end>1&&(nw=!bt[lv]||sec<bt[lv])){bt[lv]=sec;sv()}}
+draw()}
+let N=()=>{[C,R,K]=L[lv];mn=end=sec=nw=0;clearInterval(tm);st=Array(C*R).fill(0);g.textContent='';st.map((v,i)=>{let b=document.createElement('b');b.i=i;g.append(b)});g.append(ov);fit();draw();sv()}
+let help=()=>{ov.innerHTML=`<b>MINES PLUS</b>Tap a square to dig. The first dig is always safe.<br>A number counts the mines touching it.<br><u>Hold a square to flag it, or switch ⛏️ to 🚩.</u>Tap a number to open around it once its flags are set.<br>Best: ${L.map((l,i)=>l[3]+' '+(bt[i]?bt[i]+'s':'–')).join(' · ')}<br><u>Tap to play</u>`;ov.hidden=0}
+ov.onclick=()=>ov.hidden=1
+g.onpointerdown=e=>{let i=e.target.i;clearTimeout(hd);hl=0;if(i!=null)hd=setTimeout(()=>{hl=1;act(i,1)},350)}
+g.onpointerup=e=>{clearTimeout(hd);let i=e.target.i;i==null||hl||act(i,0)}
+g.onpointerleave=g.onpointercancel=()=>{clearTimeout(hd);hl=1}
+oncontextmenu=()=>!1
+f.onclick=()=>{fm=!fm;draw()}
+d.onclick=()=>{lv=(lv+1)%3;N()}
+n.onclick=N
+q.onclick=help
+onresize=fit
+N();help()</script>

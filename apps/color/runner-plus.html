@@ -1,0 +1,56 @@
+<!DOCTYPE html><meta charset=utf-8><title>Runner Plus</title><meta name=icon content=🏃><meta name=theme-color content=#d73><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#d73;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,r=M.random,U=M.abs,W,H,A,G,l=0,w=0,on=0,over=0
+let y,v=0,j,I,CO,PU,B=[],d,ds=0,pt,s,m,L,hp,inv,sd,mg,n0,q=0,msg,mt,hi=[]
+let TH=[['#d73','#832','#b52','Desert'],['#a48','#425','#736','Dusk'],['#124','#012','#235','Night'],['#165','#132','#143','Jungle'],['#722','#200','#511','Lava']],OB=[[22,42],[22,74],[58,34],[34,22]]
+try{hi=JSON.parse(localStorage.runnerplus||'[]')}catch(e){}
+let S=(f,z=.15,y='sine',o=.2)=>{try{A=A||new AudioContext;let O=A.createOscillator(),G=A.createGain(),T=A.currentTime;O.type=y;O.frequency.setValueAtTime(f,T);O.frequency.exponentialRampToValueAtTime(f*(y=='sawtooth'?.3:1.5),T+z);G.gain.setValueAtTime(o,T);G.gain.exponentialRampToValueAtTime(.001,T+z);O.connect(G).connect(A.destination);O.start();O.stop(T+z)}catch(e){}}
+let Z=h=>{try{self.mini&&mini('buzz',h)}catch(e){}}
+let R=(X,Y,a,h,f)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let D=(X,Y,z,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,z,0,7);x.fill()}
+let T=(f,y,z,o='#fff',X=W/2)=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,y)}
+let K=(X,Y,f,N=12)=>{for(;N--;){let b=r()*7,z=40+r()*160;B.push([X,Y,M.cos(b)*z,M.sin(b)*z,.5+r()*.4,f])}}
+let say=(f,z=1.6)=>{msg=f;mt=z}
+let N=()=>{s=0;m=1;L=0;hp=3;y=G;v=j=inv=sd=mg=n0=PU=0;I=[];CO=[];d=300;pt=10;on=1;over=0;say(TH[0][3]);S(440,.3)}
+let hit=n=>{if(sd){sd=0;inv=1;S(300,.3,'square');say('Shield gone',1);return}
+hp--;inv=1.5;q=.4;m=1;S(110,.5,'sawtooth',.3);Z('heavy');K(80,y-20,'#f46',24)
+if(hp<1){on=0;over=1;w=n+700;hi.push(s);hi.sort((i,j)=>j-i);hi=hi.slice(0,5);try{localStorage.runnerplus=JSON.stringify(hi)}catch(e){}}}
+onpointerdown=()=>{if(on){if(j<2){v=j?-600:-680;j++;S(j>1?700:520,.08,'triangle',.1);K(80,y,'#fff',4)}}else performance.now()>w&&N()}
+onpointerup=()=>{if(v<-260)v=-260}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+let th=TH[(L||0)%5],u=H/2
+x.setTransform(k,0,0,k,q>0?(r()-.5)*24*q*k:0,0);x.textAlign='center';R(-20,0,W+40,H,th[0]);q-=e
+G=H-190;D(W-60,205,28,'rgba(255,255,255,.3)')
+for(let i=6;i--;)D(((i*160-ds*.3)%960+960)%960-150,G+70,120+i%3*20,th[2])
+R(-20,G,W+40,H,th[1])
+for(let i=8;i--;)R(((i*90-ds)%720+720)%720-40,G+16+i%3*22,24,4,th[2])
+if(on){let sp=290+M.min(L,8)*26,f=sp*e
+ds+=f;d-=f;inv-=e;mg-=e;mt-=e;pt-=e
+v+=1900*e;y+=v*e;if(y>G){v>400&&K(80,G,th[2],5);y=G;v=j=0}
+if(d<0){d=260+r()*240+sp*.3;let t=M.min(3,r()*(1+L)|0),X=W+40;I.push([X,t,0]);r()<.7&&CO.push([X,t>2?G-18:G-OB[t][1]-46]);r()<.5&&CO.push([X+d/2,G-18])
+if(pt<0){pt=12+r()*6;PU=[X+d/2,hp<3&&r()<.4?2:r()*2|0]}}
+I=I.filter(o=>{o[0]-=f;let[a,h]=OB[o[1]],X=o[0],t=o[1],b=t>2?G-58:G,g='#9e6'
+if(t<2){R(X-5,G-h,10,h,g);R(X-11,G-h*.6,22,6,g);R(X-11,G-h*.85,5,h*.25,g);R(X+6,G-h*.8,5,h*.2,g)}
+else if(t<3){R(X-29,G-22,58,22,'#aab');R(X-18,G-34,36,12,'#aab')}
+else{R(X-17,G-72,34,10,'#f66');R(X-5,G-72+(n%300<150?-10:8),12,10,'#f66')}
+if(U(X-80)<a/2+8&&y-2>b-h+4&&y-42<b){if(t>2&&v>0&&y<b-4){v=-560;j=1;s+=3;say('Stomp +3',.8);S(880,.1,'square',.1);K(X,b-h,'#f66');return 0}inv<0&&hit(n)}
+if(!o[2]&&X<50){o[2]=1;s++;n0++;if(n0%10<1){L++;say('Level '+(L+1)+': '+TH[L%5][3],2);S(520,.5,'triangle')}}
+return X>-40})
+CO=CO.filter(o=>{o[0]-=f;if(mg>0&&o[0]<300){o[0]+=(80-o[0])*e*6;o[1]+=(y-22-o[1])*e*8}
+D(o[0],o[1],8,'#fd4')
+if(M.hypot(o[0]-80,o[1]-y+22)<28){s+=m;m=M.min(5,m+1);S(700+m*90,.1);K(o[0],o[1],'#fd4',5);return 0}
+if(o[0]<30){m=1;return 0}return 1})
+if(PU){PU[0]-=f;let Y=G-110,g=['#4af','#fd4','#f8b'][PU[1]];R(PU[0]-13,Y-9,26,18,g);T('SM+'[PU[1]],Y+5,14,'#000',PU[0])
+if(M.hypot(PU[0]-80,Y-y+22)<34){S(660,.3,'triangle');Z('light');K(80,Y,g);PU[1]<1?(sd=1,say('Shield')):PU[1]<2?(mg=8,say('Magnet')):(hp++,say('Extra life'));PU=0}else if(PU[0]<-20)PU=0}
+sd&&D(80,y-23,34,'rgba(68,170,255,.4)')
+if(inv<0||n%160<80){let a=y<G?0:M.sin(ds/14)*6,h=y<G?8:14;R(72,y-46,16,12,'#fd4');R(70,y-34,20,20,'#fff');R(72+a,y-14,6,h,'#fff');R(82-a,y-14,6,h,'#fff');R(83,y-42,3,3,'#000')}
+x.textAlign='left';T('♥'.repeat(M.max(0,hp)),150,20,'#f46',16);x.textAlign='right';T('Level '+(L+1),150,16,'#fff',W-16);x.textAlign='center'
+T(s,152,26);m>1&&T('x'+m,G+60,22,'#fd4',80)
+mt>0&&T(msg,220,20,`rgba(255,255,255,${M.min(1,mt)})`)}
+else{T('RUNNER PLUS',u-150,36)
+if(over){T('Score '+s,u-96,30,'#fd4');hi.map((o,i)=>T(i+1+'.  '+o,u-50+i*24,18,o==s?'#4ef':'#fff'))}
+else{T('Tap to jump. Tap again in the air.',u-100,17);T('Hold for a higher jump.',u-72,15);T('Run under red birds, or stomp them.',u-48,15,'#fcc');T('Coins in a row pay up to x5.',u-24,15,'#fd4');T('S shield   M magnet   + life',u,15,'#aef');T('3 lives.',u+24,15)}
+T('Tap to play',u+70,18)}
+B=B.filter(o=>{o[0]+=o[2]*e;o[1]+=o[3]*e;o[4]-=e;R(o[0],o[1],o[4]*8,o[4]*8,o[5]);return o[4]>0})
+requestAnimationFrame(F)}
+F(0)</script>

@@ -8,6 +8,14 @@
 .pair.big .qr{padding:8px;margin:0;border-radius:10px}
 .pair.steps .qr{padding:6px;margin:0;border-radius:8px}
 .pair.steps .qr svg{width:calc(var(--n)*1px)}
+.color h3{font-size:24px;line-height:1.1;margin-top:36px}
+.plus{margin-top:20px;max-width:44em;border-bottom:1px solid var(--line)}
+.plus details{border-top:1px solid var(--line)}
+.plus summary{cursor:pointer;padding:12px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center;box-sizing:border-box}
+.plus summary .mono{font-weight:400}
+.plus figure{margin:4px 0 20px}
+.plus .qr{padding:8px;margin:0;border-radius:10px}
+.plus .qr img{width:calc(var(--n)*3px)}
 .scan{margin-top:20px}
 .scan .qr{padding:12px}
 .scan .qr img{width:calc(var(--n)*3px)}

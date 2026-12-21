@@ -1,0 +1,67 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sky Defense Plus</title><meta name=icon content=👾><meta name=theme-color content=#0b0b1e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b0b1e;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,r=M.random,U=M.abs,W,H,A,g,l=0,w=0,on=0,over=0
+let p=.5,E,Q,SH,PU,B=[],s,m,ct,V,hp,q=0,ox,oy,dx,ft,inv,tw,sd,ut,sau,n0,msg,mt,hi=[]
+let CL=['','#dde','#f55','#f4a'],ST=[...Array(50)].map(()=>[r(),r(),r()*2+1])
+try{hi=JSON.parse(localStorage.invadersplus||'[]')}catch(e){}
+let S=(f,z=.15,y='sine',o=.2)=>{try{A=A||new AudioContext;let O=A.createOscillator(),G=A.createGain(),T=A.currentTime;O.type=y;O.frequency.setValueAtTime(f,T);O.frequency.exponentialRampToValueAtTime(f*(y=='sawtooth'?.3:1.5),T+z);G.gain.setValueAtTime(o,T);G.gain.exponentialRampToValueAtTime(.001,T+z);O.connect(G).connect(A.destination);O.start();O.stop(T+z)}catch(e){}}
+let Z=h=>{try{self.mini&&mini('buzz',h)}catch(e){}}
+let R=(X,Y,a,h,f)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let T=(f,y,z,o='#fff',X=W/2)=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,y)}
+let K=(X,Y,f,N=12)=>{for(;N--;){let b=r()*7,z=40+r()*160;B.push([X,Y,M.cos(b)*z,M.sin(b)*z,.5+r()*.4,f])}}
+let say=(f,z=1.6)=>{msg=f;mt=z}
+let mk=()=>{E=[];if(V%4<1)E=[[2,0,12+V*3,3]];else for(let i=0;i<7*M.min(5,3+V/2|0);i++){let J=i/7|0,C=i%7,y=J<1&&V>1;E.push([C,J,y?2:1,y?1:(C+J*3+V)%6<1&&V>2?2:0])}
+ox=0;oy=186;dx=26+V*5;Q=[];n0=E.length}
+let N=()=>{s=0;m=1;V=1;hp=3;ct=inv=tw=sd=ft=sau=0;ut=9;SH=[];PU=[];mk();on=1;over=0;say('Wave 1');S(440,.3)}
+let hurt=n=>{if(sd){sd=0;inv=1;S(300,.3,'square');say('Shield gone',1);return}
+hp--;inv=1.5;q=.4;m=1;S(110,.5,'sawtooth',.3);Z('heavy');K(p*W,H-130,'#6f8',24)
+if(hp<1){on=0;over=1;w=n+700;hi.push(s);hi.sort((i,j)=>j-i);hi=hi.slice(0,5);try{localStorage.invadersplus=JSON.stringify(hi)}catch(e){}}}
+let dmg=e=>{let i=E.indexOf(e);if(i<0)return
+let z=e[3]>2?3:1,X=(W-7*g)/2+ox+e[0]*g+z*g/2,Y=oy+e[1]*g*.8+z*g*.3
+if(--e[2]>0)return
+E.splice(i,1);m=ct>0?M.min(5,m+.25):1;ct=1.5;s+=(e[3]*5+5)*(m|0);S(180+m*40,.1,'square',.1);K(X,Y,CL[e[3]]||'#4df',z*8)
+if(z>2){q=.5;Z('heavy');PU.push([X,Y,2])}else if(r()<.08)PU.push([X,Y,r()*4|0])}
+onpointerdown=onpointermove=e=>{p=e.clientX/W;if(e.type=='pointerdown'&&!on&&performance.now()>w)N()}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,q>0?(r()-.5)*24*q*k:0,0);x.textAlign='center';R(-20,0,W+40,H,`hsl(${240+(V||0)*50} 45% 8%)`);q-=e
+ST.map(o=>R(o[0]*W,(o[1]*H+n*o[2]/50)%H,o[2],o[2],'#556'))
+g=M.min(46,(W-40)/7);let Y0=H-130,X0=M.max(20,M.min(W-20,p*W)),x0=(W-7*g)/2+ox,v=H/2
+if(on){ft-=e;inv-=e;tw-=e;ct-=e;mt-=e;ut-=e
+let vy=M.min(320,190+V*12),mn=9,mx=0
+if(ft<0){ft=.3;tw>0?SH.push([X0-9,Y0-14],[X0+9,Y0-14]):SH.push([X0,Y0-14]);S(880,.04,'square',.04)}
+if(ct<0)m=1
+ox+=dx*e*(1.8-.8*E.length/n0)
+E.map(o=>{mn=M.min(mn,o[0]);mx=M.max(mx,o[0]+(o[3]>2?3:1))})
+if(x0+mn*g<6&&dx<0||x0+mx*g>W-6&&dx>0){dx=-dx;oy+=16}
+if(E.length&&r()<e*(.9+V*.3)){let o=E[r()*E.length|0],z=o[3]>2?3:1,X=x0+o[0]*g+z*g/2,Y=oy+o[1]*g*.8+z*g*.5
+z>2?Q.push([X,Y,-90],[X,Y,0],[X,Y,90]):Q.push([X,Y,M.max(-150,M.min(150,(X0-X)*vy/(Y0-Y)))*(o[3]==2||.3)])}
+if(ut<0&&V%4){sau=[-30];ut=12+r()*8}
+if(sau){sau[0]+=90*e;R(sau[0]-20,160,40,8,'#f8b');R(sau[0]-9,153,18,8,'#f8b');if(sau[0]>W+30)sau=0}
+SH=SH.filter(o=>{o[1]-=560*e;R(o[0]-1.5,o[1],3,10,'#fff')
+let h=E.find(q=>{let z=q[3]>2?3:1,a=x0+q[0]*g,b=oy+q[1]*g*.8;return o[0]>a+3&&o[0]<a+z*g-3&&o[1]>b&&o[1]<b+z*g*.6})
+if(h){dmg(h);return 0}
+if(sau&&U(o[0]-sau[0])<26&&o[1]<170){s+=50;PU.push([sau[0],165,r()*4|0]);K(sau[0],160,'#f8b');S(990,.3,'triangle');sau=0;return 0}
+return o[1]>150})
+Q=Q.filter(o=>{o[0]+=o[2]*e;o[1]+=vy*e;R(o[0]-2,o[1],4,10,'#f66');if(inv<0&&U(o[0]-X0)<20&&o[1]>Y0-12&&o[1]<Y0+12){hurt(n);return 0}return o[1]<H})
+if(inv>1.4)Q=[]
+if(E.some(o=>oy+o[1]*g*.8+(o[3]>2?3:1)*g*.6>Y0-16)){oy=186;sd=0;hurt(n)}
+PU=PU.filter(o=>{o[1]+=140*e;let f=['#fd4','#4af','#f8b','#f73'][o[2]];R(o[0]-13,o[1]-9,26,18,f);T('TS+B'[o[2]],o[1]+5,14,'#000',o[0])
+if(U(o[0]-X0)<32&&o[1]>Y0-16&&o[1]<Y0+22){S(660,.3,'triangle');Z('light');K(X0,Y0,f)
+o[2]<1?(tw=12,say('Twin shot')):o[2]<2?(sd=1,say('Shield')):o[2]<3?(hp<5&&hp++,say('Extra life')):(Q=[],E.slice().map(dmg),q=.3,say('Blast'));return 0}
+return o[1]<H})
+if(!E.length){s+=V*10;V++;mk();say('Wave '+V+(V%4?'':': Boss'),2);S(520,.5,'triangle')}
+E.map(o=>{let z=o[3]>2?3:1,G=g*z,a=x0+o[0]*g,b=oy+o[1]*g*.8,u=G*.12,f=o[3]==1&&o[2]<2?'#889':CL[o[3]]||`hsl(${o[1]*40+V*50} 90% 65%)`,j=(n/400|0)%2
+R(a+u*2,b,G-u*4,G*.4,f);R(a+u,b+G*.15,G-u*2,G*.2,f);R(a+u*(j?1:2),b+G*.4,u*1.5,G*.18,f);R(a+G-u*(j?2.5:3.5),b+G*.4,u*1.5,G*.18,f);R(a+u*3,b+G*.12,u,u,'#000');R(a+G-u*4,b+G*.12,u,u,'#000')
+z>2&&R(a,b-10,G*o[2]/(12+V*3),4,'#f66')})
+if(inv<0||n%160<80){let f=tw>0?'#fd4':'#6f8';R(X0-20,Y0,40,12,f);R(X0-4,Y0-10,8,10,f)}
+sd&&R(X0-26,Y0-18,52,3,'#4af')
+x.textAlign='left';T('♥'.repeat(M.max(0,hp)),148,20,'#f46',16);x.textAlign='right';T('Wave '+V,148,16,'#fff',W-16);x.textAlign='center'
+T(s,150,24);m>=2&&T('x'+(m|0),Y0+52,22,'#fd4',X0)
+mt>0&&T(msg,v+70,20,`rgba(255,255,255,${M.min(1,mt)})`)}
+else{T('SKY DEFENSE PLUS',v-120,30)
+if(over){T('Score '+s,v-66,30,'#fd4');hi.map((o,i)=>T(i+1+'.  '+o,v-20+i*24,18,o==s?'#4ef':'#99b'))}
+else{T('Drag the turret. It fires by itself.',v-70,17);T('Quick kills chain up to x5.',v-42,15,'#fd4');T('Silver takes two hits. Red aims at you.',v-18,15,'#f55');T('Shoot the saucer for a power-up.',v+6,15,'#f8b');T('T twin   S shield   + life   B blast',v+30,15,'#4af');T('A boss every fourth wave.',v+54,15,'#f4a')}
+T('Tap to play',v+130,18)}
+B=B.filter(o=>{o[0]+=o[2]*e;o[1]+=o[3]*e;o[4]-=e;R(o[0],o[1],o[4]*8,o[4]*8,o[5]);return o[4]>0})
+requestAnimationFrame(F)}
+F(0)</script>

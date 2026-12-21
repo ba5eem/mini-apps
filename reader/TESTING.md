@@ -84,6 +84,13 @@ With the fifth build the cards and the button work. Orbit as a colour code (65 s
 
 | C12 | Scan the Orbit Plus colour code on the colour codes page | The found screen says Orbit Plus. It plays with sound, three hearts at the top left under the Close button, and a top-five table after losing. |
 
+The Plus shelf on the colour codes page has ten games, each a bigger version of a library game. Orbit Plus opened and played on the phone. The other nine have only run in a phone-sized browser.
+
+| C13 | Open each game on the Plus shelf in turn and scan its code | The found screen names that game. It plays, with sound, and nothing to tap sits under the Close button. |
+| C14 | In Mines Plus, hold a square | A flag appears after about a third of a second. |
+| C15 | In Drop Blocks Plus and Doubles Plus, swipe on the board | Pieces and tiles follow the swipe; the page itself does not scroll or bounce. |
+| C16 | Keep a Plus game, close Bitzy, open it again and play | Its best scores are still there. |
+
 ## What did not change
 
 Pages can now show `alert()`, `confirm()` and `prompt()` (before, WebKit skipped them silently). The network block, per-app storage, the hardware bridge, the bundle identifier, the `miniapp:` address and the saved-data keys.

@@ -1,0 +1,63 @@
+<!DOCTYPE html><meta charset=utf-8><title>Snake Plus</title><meta name=icon content=🐍><meta name=theme-color content=#243><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#243;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,r=M.random,W,H,A,l=0,w=0,on=0,over=0,N=15,J,z,g
+let b,d,Q,f,it,itt,P=[],s,m,ct,hp,L=0,n0,sl,mv,ps,q=0,a0,o0,msg,mt,hi=[]
+let TH=[['#243','#132','#6a7','Meadow'],['#234','#123','#68b','Bridge'],['#432','#321','#b85','Columns'],['#324','#213','#97b','Gates'],['#422','#311','#b66','Stones']]
+try{hi=JSON.parse(localStorage.snakeplus||'[]')}catch(e){}
+let S=(f,z=.15,y='sine',o=.2)=>{try{A=A||new AudioContext;let O=A.createOscillator(),G=A.createGain(),T=A.currentTime;O.type=y;O.frequency.setValueAtTime(f,T);O.frequency.exponentialRampToValueAtTime(f*(y=='sawtooth'?.3:1.5),T+z);G.gain.setValueAtTime(o,T);G.gain.exponentialRampToValueAtTime(.001,T+z);O.connect(G).connect(A.destination);O.start();O.stop(T+z)}catch(e){}}
+let Z=f=>{try{self.mini&&mini('buzz',f)}catch(e){}}
+let R=(f,X,Y,a,h)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let D=(X,Y,z,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,z,0,7);x.fill()}
+let T=(f,y,z,o='#fff',X=W/2)=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,y)}
+let K=(i,j,f,N=12)=>{for(;N--;){let b=r()*7,a=40+r()*160;P.push([g+i*z+z/2,180+j*z+z/2,M.cos(b)*a,M.sin(b)*a,.5+r()*.4,f])}}
+let say=(f,z=1.6)=>{msg=f;mt=z}
+let wl=(i,j)=>{let t=L%5;return j>1&&j<J-4&&(t==1?j==(J>>1)&&i>3&&i<11:t==2?(i==4||i==10)&&j>5&&j<J-9&&j%4>0:t==3?(j==7||j==J-10)&&i>2&&i<12:t==4&&i%4==1&&j%5==3)}
+let bad=(i,j)=>i<0||j<0||i>=N||j>=J||wl(i,j)||b.some(o=>o[0]==i&&o[1]==j)
+let fr=()=>{let o;do o=[r()*N|0,r()*J|0];while(bad(o[0],o[1])||f&&o[0]==f[0]&&o[1]==f[1]);return o}
+let sp=()=>{b=[[4,J-2],[3,J-2],[2,J-2],[1,J-2]];d=[1,0];Q=[];ps=1.2;mv=0;it=0;itt=7;f=0;f=fr()}
+let go=()=>{s=0;m=0;ct=0;hp=3;L=0;n0=0;sl=0;P=[];sp();on=1;over=0;say(TH[0][3]);S(440,.3)}
+let step=n=>{d=Q.shift()||d;let i=b[0][0]+d[0],j=b[0][1]+d[1],e=i==f[0]&&j==f[1]
+e||b.pop()
+if(bad(i,j)){hp--;q=.4;m=0;S(110,.5,'sawtooth',.3);Z('heavy');K(b[0][0],b[0][1],'#f46',24)
+if(hp<1){on=0;over=1;w=n+700;hi.push(s);hi.sort((i,j)=>j-i);hi=hi.slice(0,5);try{localStorage.snakeplus=JSON.stringify(hi)}catch(e){}}else{sp();say('Ouch! '+hp+' left')}
+return}
+b.unshift([i,j])
+if(e){m=ct>0?M.min(5,m+1):1;ct=5;s+=m;n0++;S(600+m*90,.18);Z('light');K(i,j,'#f46');f=fr()
+if(n0%7<1){L++;s+=5;sp();say('Level '+(L+1)+': '+TH[L%5][3]+'  +5',2.2);S(520,.5,'triangle')}}
+if(it&&i==it[0]&&j==it[1]){let o=it[2];S(660,.3,'triangle');Z('light');K(i,j,'#fd4');if(o<1){s+=5;say('Star! +5')}else if(o<2){sl=7;say('Slow time')}else{hp++;say('Extra life')}it=0;itt=6+r()*5}}
+onpointerdown=e=>{a0=e.clientX;o0=e.clientY;on||performance.now()>w&&go()}
+onpointermove=e=>{if(!on||!e.buttons)return
+let X=e.clientX-a0,Y=e.clientY-o0,o=Q.at(-1)||d
+if(M.hypot(X,Y)<20)return
+a0=e.clientX;o0=e.clientY
+let n=M.abs(X)>M.abs(Y)?[M.sign(X),0]:[0,M.sign(Y)]
+if(n[0]*o[0]+n[1]*o[1]==0&&Q.length<3){Q.push(n);ps=M.min(ps,.1)}}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+z=M.min((W-24)/N,(H-250)/18)|0;J=(H-250)/z|0;g=(W-z*N)/2
+let th=TH[L%5],j=q>0?(r()-.5)*24*q:0,v=H/2,U=180,i,o
+q-=e;mt-=e
+x.setTransform(k,0,0,k,j*k,j*k);x.textAlign='center';R(th[0],-20,-20,W+40,H+40)
+if(on){ct-=e;itt-=e;if(sl>0)sl-=e;if(ct<0)m=0
+if(ps>0)ps-=e;else{mv+=e;if(mv>M.max(.085,.17-L*.01)*(sl>0?1.7:1)){mv=0;step(n)}}
+if(itt<0&&!it){o=fr();it=[o[0],o[1],hp<3&&r()<.3?2:r()*2|0,7]}
+if(it&&(it[3]-=e)<0){it=0;itt=6+r()*5}}
+if(on){R(th[1],g,U,z*N,z*J)
+for(i=N;i--;)for(j=J;j--;)wl(i,j)?(R(th[2],g+i*z+1,U+j*z+1,z-2,z-2),R('rgba(255,255,255,.2)',g+i*z+1,U+j*z+1,z-2,4)):(i+j)%2&&R('rgba(255,255,255,.03)',g+i*z,U+j*z,z,z)
+D(g+f[0]*z+z/2,U+f[1]*z+z/2+1,z*.4,'#f46');R('#7d5',g+f[0]*z+z/2-1,U+f[1]*z+1,5,5)
+if(it){o=['#fd4','#6e6','#f8b'][it[2]];x.globalAlpha=M.min(1,it[3]/2);D(g+it[0]*z+z/2,U+it[1]*z+z/2,z*.46,o);T('★Z+'[it[2]],U+it[1]*z+z*.72,z*.6,'#123',g+it[0]*z+z/2);x.globalAlpha=1}
+x.globalAlpha=ps>0&&n%240<120?.4:1
+b.map((o,i)=>{R(i?`hsl(${105+i*5} 55% ${M.max(35,58-i)}%)`:'#cf8',g+o[0]*z+1,U+o[1]*z+1,z-2,z-2)})
+o=b[0];i=g+o[0]*z+z/2;j=U+o[1]*z+z/2;D(i+d[0]*4-d[1]*5,j+d[1]*4-d[0]*5,2.5,'#132');D(i+d[0]*4+d[1]*5,j+d[1]*4+d[0]*5,2.5,'#132')
+x.globalAlpha=1
+x.textAlign='left';T('♥'.repeat(M.max(0,hp)),160,22,'#f46',20);x.textAlign='right';T('Level '+(L+1),160,16,'#fff',W-20);x.textAlign='center'
+T(s,164,32);j=U+z*J
+if(m>0){R('#fd4',g,j+6,z*N*M.max(0,ct)/5,4);m>1&&T('x'+m,j+34,20,'#fd4')}
+sl>0&&R('#6e6',g,j+12,z*N*sl/7,4)
+mt>0&&T(msg,U+z*2-4,20,`rgba(255,255,255,${M.min(1,mt)})`)}
+else{T('SNAKE PLUS',v-150,36)
+if(over){T('Score '+s,v-70,30,'#fd4');T(n0+' apples, level '+(L+1),v-40,15,'#bdc');hi.map((o,i)=>T(i+1+'.  '+o,v+i*24,18,o==s?'#4ef':'#bdc'))}
+else{T('Swipe to turn. Eat the apples.',v-80,17);T('Eat quickly to chain up to x5.',v-54,15,'#fd4');T('3 lives. A crash costs one.',v-30,15,'#f8a');T('7 apples: new level, new walls.',v-6,15,'#bdc');T('★ +5   Z slow   + life',v+18,15,'#8e8');T('They vanish, so be quick.',v+42,15,'#bdc')}
+T('Tap to play',v+170,18)}
+P=P.filter(o=>{o[0]+=o[2]*e;o[1]+=o[3]*e;o[4]-=e;R(o[5],o[0],o[1],o[4]*7,o[4]*7);return o[4]>0})
+requestAnimationFrame(F)}
+F(0)</script>

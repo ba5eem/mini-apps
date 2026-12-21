@@ -129,10 +129,18 @@ function colorPage(apps) {
   write('color/orbit.png', color.png(small, { margin }));
   says0(small.n < o.modules, 'the colour code for Orbit is smaller than its black-and-white one');
   // A bigger Orbit that uses the room: its colour code must be no wider than Orbit's black-and-white one.
-  const plusPage = read('apps/color', 'orbit-plus.html').trim(), plusLink = packColor(plusPage), plus = color.layers(plusLink);
-  const plusBW = QR.create(plusLink, { errorCorrectionLevel: 'L' }).modules.size;
-  write('color/orbit-plus.png', color.png(plus, { margin }));
-  says0(plus.n <= o.modules, "Orbit Plus's colour code is no wider than Orbit's black-and-white one");
+  // Every Plus game is apps/color/<id>-plus.html, a bigger version of apps/<id>.html, and gets a colour code of its own.
+  const pluses = fs.readdirSync(path.join(root, 'apps/color')).filter(f => f.endsWith('-plus.html')).sort().map(f => {
+    const id = f.replace('-plus.html', ''), from = apps.find(x => x.id === id), html = read('apps/color', f).trim(), link = packColor(html), code = color.layers(link);
+    if (!from) throw new Error(`apps/color/${f} has no apps/${id}.html to be a bigger version of`);
+    write(`color/${id}-plus.png`, color.png(code, { margin }));
+    return { id, from, link, code, title: esc(html.match(/<title>([^<]+)/)[1]), bytes: size(link), kb: (size(link) / 1000).toFixed(1) };
+  });
+  const plusOrbit = pluses.find(x => x.id === 'orbit'), plusLink = plusOrbit.link, plus = plusOrbit.code;
+  const plusBW = QR.create(plusLink, { errorCorrectionLevel: 'L' }).modules.size, widest = Math.max(...pluses.map(x => x.code.n));
+  says0(widest <= o.modules, "no Plus game's colour code is wider than Orbit's black-and-white one");
+  // One code shows at a time, so the camera has a single code in view.
+  const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary><figure><div class="qr"><img src="${x.id}-plus.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across. ${x.from.title} is ${x.from.kb} KB.</figcaption></figure></details>`).join('\n');
   const t = JSON.parse(read('tools/site/color-tests.json')), num = n => n.toLocaleString('en-US');
   const row = (name, middle, px) => `<tr><th scope="row">${name}</th><td>${middle}</td>${px ? `<td>${num(px)} pixels` : '<td class="no">Never read'}</td></tr>`;
   const says = (ok, what) => { if (!ok) throw new Error(`color.html says ${what}, and tools/site/color-tests.json no longer agrees. Change the page.`); };
@@ -146,6 +154,7 @@ function colorPage(apps) {
     // The same picture at fewer screen pixels to a square, to find where a phone stops reading it.
     O_STEPS: [2, 1.5, 1].map(px => `<figure><div class="qr"><img src="orbit.png" width="${small.n + margin * 2}" height="${small.n + margin * 2}" style="width:${(small.n + margin * 2) * px}px" alt="Colour code for ${o.title}, ${px} pixels to a square"></div><figcaption class="mono">${(small.n + margin * 2) * px} pixels wide</figcaption></figure>`).join(''),
     O_WIDE: (small.n + margin * 2) * 3, O_SMALL: small.n + margin * 2, O_BW_SMALL: o.modules + margin * 2,
+    P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: widest, P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...pluses.map(x => x.bytes)) / 1000).toFixed(1),
     P_KB: (size(plusLink) / 1000).toFixed(1), P_N: plus.n, P_SIDE: plus.n + margin * 2, P_TIMES: (size(plusLink) / o.bytes).toFixed(1), P_BW_N: plusBW,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),
     C_NARROWER: Math.round((1 - code.n / a.modules) * 100), COLOR_LIMIT: num(COLOR_LIMIT),

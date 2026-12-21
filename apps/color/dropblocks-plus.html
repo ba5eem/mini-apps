@@ -1,0 +1,56 @@
+<!DOCTYPE html><meta charset=utf-8><title>Drop Blocks Plus</title><meta name=icon content=🟦><meta name=theme-color content=#213><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;padding-top:120px;display:flex;flex-direction:column;background:#213;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}canvas{flex:1;min-height:0;width:100%;touch-action:none}nav{display:flex;gap:8px;padding:8px 10px calc(12px + env(safe-area-inset-bottom))}button{flex:1;height:min(62px,9vh);border:0;border-radius:14px;background:#436;color:#fff;font:700 24px system-ui;touch-action:none}button:active{background:#658}</style><canvas id=c></canvas><nav><button id=hb>⇄</button><button id=lb>◀</button><button id=ob>⟳</button><button id=rb>▶</button><button id=vb>▼</button></nav><script>
+let x=c.getContext('2d'),M=Math,dp=devicePixelRatio,C=10,Q=20,B,p,nx=[],hd,hu,sc=0,ln=0,lv=1,cb,on=0,ov=0,t,lk,rs,lt=0,cl,ct,A,bag=[],W,Hh,z,ox,oy=58,hi=[],msg,mt=0,sh=0,wt=0,gx,gy,sy,st,dr
+let SH=['0,1,2,3','1,2,5,6','0,1,5,6','1,2,4,5','0,4,5,6','2,4,5,6','1,4,5,6'].map(z=>z.split(',').map(i=>[i%4,i>>2]))
+let K=['#f6a','#fd5','#7df','#9e6','#b9f','#f85','#5cb']
+try{hi=JSON.parse(localStorage.dropplus||'[]')}catch(e){}
+let S=(f,z=.15,y='sine',o=.2)=>{try{A=A||new AudioContext;let O=A.createOscillator(),G=A.createGain(),T=A.currentTime;O.type=y;O.frequency.setValueAtTime(f,T);O.frequency.exponentialRampToValueAtTime(f*(y=='sawtooth'?.3:1.5),T+z);G.gain.setValueAtTime(o,T);G.gain.exponentialRampToValueAtTime(.001,T+z);O.connect(G).connect(A.destination);O.start();O.stop(T+z)}catch(e){}}
+let Z=h=>{try{self.mini&&mini('buzz',h)}catch(e){}}
+let say=f=>{msg=f;mt=1.3}
+let row=()=>Array(C).fill(0)
+let mk=i=>({s:SH[i],i,x:3,y:0})
+let P=()=>{if(!bag.length)bag=[0,1,2,3,4,5,6].sort(()=>M.random()-.5);return mk(bag.pop())}
+let nxt=()=>{nx.push(P());return nx.shift()}
+let F=(dx,dy,s=p.s)=>s.every(([a,e])=>{let X=p.x+a+dx,Y=p.y+e+dy;return X>=0&&X<C&&Y<Q&&!B[Y][X]})
+let E=()=>{on=0;ov=1;wt=lt+900;sc&&hi.push(sc);hi.sort((a,b)=>b-a);hi=hi.slice(0,5);try{localStorage.dropplus=JSON.stringify(hi)}catch(e){}S(110,.6,'sawtooth',.3);Z('heavy')}
+let sp=q=>{p=q;lk=t=rs=0;F(0,0)||E()}
+let N=()=>{B=[...Array(Q)].map(row);bag=[];nx=[P(),P()];hd=null;hu=sc=ln=cb=cl=ov=0;lv=on=1;sp(nxt())}
+let mv=d=>{if(on&&!cl&&F(d,0)){p.x+=d;rs++<15&&(lk=0)}}
+let ro=()=>{if(!on||cl||p.i==1)return;let r=p.s.map(([a,e])=>[(p.i?2:3)-e,a]);for(let k of[0,-1,1,-2,2])if(F(k,0,r)){p.s=r;p.x+=k;rs++<15&&(lk=0);return S(500,.05,'triangle',.08)}}
+let ho=()=>{if(!on||cl||hu)return;let i=p.i;sp(hd==null?nxt():mk(hd));hd=i;hu=1;S(350,.1,'triangle',.1)}
+let lock=()=>{p.s.map(([a,e])=>B[p.y+e][p.x+a]=p.i+1);hu=0;cl=[];B.map((r,i)=>r.every(v=>v)&&cl.push(i));S(150,.08,'square',.1)
+let n=cl.length;if(n){ct=.25;let g=[0,100,300,500,800][n]*lv+cb*50*lv;sc+=g;say(['','Single','Double','Triple','Four!'][n]+(cb?' x'+(cb+1):'')+' +'+g);cb++;S(400+n*120,.3,'triangle');Z(n>3?'heavy':'light');n>3&&(sh=.3)}else{cl=cb=0;sp(nxt())}}
+let drop=()=>{if(!on||cl)return;while(F(0,1)){p.y++;sc+=2}sh=.06;lock()}
+let T=(f,X,Y,s,o='#fff')=>{x.fillStyle=o;x.font='bold '+s+'px system-ui';x.fillText(f,X,Y)}
+let R=(X,Y,f,u=z,a=ox,b=oy)=>{x.fillStyle=f;x.fillRect(a+X*u+1,b+Y*u+1,u-2,u-2);x.fillStyle='#fff4';x.fillRect(a+X*u+1,b+Y*u+1,u-2,u/6)}
+let mp=(i,X)=>SH[i].map(([a,e])=>R(a,e,K[i],10,X+(i<2?4:9),i?23:28))
+let H=n=>{let e=M.min(.05,(n-lt)/1e3);lt=n
+W=c.clientWidth;Hh=c.clientHeight;if(c.width!=(W*dp|0)||c.height!=(Hh*dp|0)){c.width=W*dp;c.height=Hh*dp}
+z=M.min((W-12)/C,(Hh-62)/Q)|0;ox=(W-z*C)/2|0
+if(on)if(cl){if((ct-=e)<0){B=B.filter((r,i)=>!cl.includes(i));while(B.length<Q)B.unshift(row());ln+=cl.length;cl=0;if(ln/10>=lv){lv++;say('Level '+lv);S(660,.4,'triangle')}sp(nxt())}}
+else if(F(0,1)){if((t+=e)>.8*.85**(lv-1)){t=0;p.y++;lk=rs=0}}else if((lk+=e)>.5)lock()
+x.setTransform(dp,0,0,dp,0,sh>0?M.random()*40*sh*dp:0);sh-=e;mt-=e
+x.fillStyle='#213';x.fillRect(0,-20,W,Hh+40);x.textAlign='center'
+T('HOLD',32,11,10,'#a9c');T('NEXT',W-58,11,10,'#a9c');x.fillStyle='#324';x.fillRect(8,15,48,40);x.fillRect(W-108,15,100,40)
+hd!=null&&mp(hd,8);nx.map((q,i)=>mp(q.i,W-108+i*52))
+T(sc,W/2,36,26);T('Level '+lv+' · '+ln+' lines',W/2,52,11,'#a9c')
+x.fillStyle='#324';x.fillRect(ox,oy,z*C,z*Q)
+B&&B.map((r,Y)=>r.map((v,X)=>v?R(X,Y,K[v-1]):(x.fillStyle='#102',x.fillRect(ox+X*z+1,oy+Y*z+1,z-1,z-1))))
+if(on&&!cl){let g=0;while(F(0,g+1))g++;x.globalAlpha=.25;p.s.map(([a,e])=>R(p.x+a,p.y+e+g,K[p.i]));x.globalAlpha=1;p.s.map(([a,e])=>R(p.x+a,p.y+e,K[p.i]))}
+cl&&cl.map(Y=>{x.fillStyle=`rgba(255,255,255,${ct*4})`;x.fillRect(ox,oy+Y*z,z*C,z)})
+let m=oy+z*10
+if(on)mt>0&&T(msg,W/2,m-z*5+mt*20,22,`rgba(255,255,255,${M.min(1,mt)})`)
+else{x.fillStyle='#213d';x.fillRect(0,oy,W,Hh);T('DROP BLOCKS PLUS',W/2,m-110,24)
+if(ov){T('Game over',W/2,m-72,20,'#f6a');T('Score '+sc,W/2,m-40,24,'#fd5');hi.map((o,i)=>T(i+1+'.  '+o,W/2,m+i*24,17,o==sc?'#7df':'#a9c'))}
+else{T('Drag to move. Tap to turn.',W/2,m-60,15);T('Flick down to drop.',W/2,m-34,15,'#7df');T('Flick up or ⇄ to hold a piece.',W/2,m-8,15,'#fd5');T('Fill a row to clear it.',W/2,m+18,15);T('Clear rows in a run for more.',W/2,m+44,15,'#a9c')}
+T('Tap to play',W/2,m+140,18)}
+requestAnimationFrame(H)}
+c.onpointerdown=e=>{if(!on){if(lt>wt){N();say('Go!');S(440,.3)}return}
+if(e.clientY<180&&e.clientX<70)return ho()
+gx=e.clientX;gy=sy=e.clientY;st=lt;dr=0}
+c.onpointermove=e=>{if(gx==null||!on)return;let a
+while(M.abs(a=e.clientX-gx)>=z){mv(M.sign(a));gx+=M.sign(a)*z;dr=1}
+while(e.clientY-gy>=z){gy+=z;dr=1;if(!cl&&F(0,1)){p.y++;sc++;t=0}}}
+c.onpointerup=c.onpointercancel=e=>{if(gx==null)return;let b=e.clientY-sy,q=lt-st<250;gx=null;if(q&&b>50)drop();else if(q&&b<-40)ho();else if(!dr&&M.abs(b)<12)ro()}
+let rp=(b,f)=>{let i;b.onpointerdown=e=>{e.preventDefault();f();clearInterval(i);i=setTimeout(()=>i=setInterval(f,70),200)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearInterval(i)}
+rp(lb,()=>mv(-1));rp(rb,()=>mv(1));ob.onpointerdown=ro;vb.onpointerdown=drop;hb.onpointerdown=ho
+requestAnimationFrame(H)</script>
