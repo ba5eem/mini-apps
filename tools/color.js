@@ -41,10 +41,8 @@ const chunk = (type, data) => {
   out.writeUInt32BE(data.length); body.copy(out, 4); out.writeUInt32BE((c ^ 0xFFFFFFFF) >>> 0, body.length + 4);
   return out;
 };
-// The picture says its colours are the Display P3 ones, the purest most screens have. Left as ordinary sRGB, a
-// wide-colour screen mixes some red into every green and cyan square to tone them down, and that red is
-// exactly what hides the cyan code from a camera. A screen or program that doesn't know P3 shows it as before.
-const P3 = chunk('cICP', Buffer.from([12, 13, 0, 1]));
+// The picture is ordinary sRGB. Marking it as Display P3, so that a wide-colour screen shows purer colours,
+// was tried on 21 December 2026 and made it worse: an iPhone that read the sRGB picture could not read that one.
 exports.png = ({ n, codes }, { scale = 1, margin = 0, only } = {}) => {
   const side = (n + margin * 2) * scale, rows = Buffer.alloc(side * (side * 3 + 1), 255);
   for (let y = 0; y < side; y++) {
@@ -61,5 +59,5 @@ exports.png = ({ n, codes }, { scale = 1, margin = 0, only } = {}) => {
     }
   }
   const head = Buffer.alloc(13); head.writeUInt32BE(side); head.writeUInt32BE(side, 4); head.set([8, 2, 0, 0, 0], 8);
-  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), P3, chunk('IDAT', zlib.deflateSync(rows, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', zlib.deflateSync(rows, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 };
