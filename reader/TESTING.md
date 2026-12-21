@@ -82,6 +82,8 @@ With the fourth build: from a fresh start the camera noticed the colour code eve
 
 With the fifth build the cards and the button work. Orbit as a colour code (65 squares across, against 109 in black and white) opened from a computer screen at 3, 2 and 1 screen pixels to a square. It did not read at 1.5 pixels to a square, which a screen draws blurred.
 
+| C12 | Scan the Orbit Plus colour code on the colour codes page | The found screen says Orbit Plus. It plays with sound, three hearts at the top left under the Close button, and a top-five table after losing. |
+
 ## What did not change
 
 Pages can now show `alert()`, `confirm()` and `prompt()` (before, WebKit skipped them silently). The network block, per-app storage, the hardware bridge, the bundle identifier, the `miniapp:` address and the saved-data keys.

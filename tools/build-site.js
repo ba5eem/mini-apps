@@ -1,5 +1,5 @@
 // Builds the website in site/ from tools/site and apps/catalog.json. Run with: npm run build
-const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, size, LIMIT, COLOR_LIMIT } = require('./pack'), color = require('./color');
+const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, packColor, size, LIMIT, COLOR_LIMIT } = require('./pack'), color = require('./color');
 const CATEGORIES = require('./categories');
 const root = path.join(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
@@ -128,6 +128,11 @@ function colorPage(apps) {
   const o = apps.find(x => x.id === 'orbit'), small = color.layers(o.link);
   write('color/orbit.png', color.png(small, { margin }));
   says0(small.n < o.modules, 'the colour code for Orbit is smaller than its black-and-white one');
+  // A bigger Orbit that uses the room: its colour code must be no wider than Orbit's black-and-white one.
+  const plusPage = read('apps/color', 'orbit-plus.html').trim(), plusLink = packColor(plusPage), plus = color.layers(plusLink);
+  const plusBW = QR.create(plusLink, { errorCorrectionLevel: 'L' }).modules.size;
+  write('color/orbit-plus.png', color.png(plus, { margin }));
+  says0(plus.n <= o.modules, "Orbit Plus's colour code is no wider than Orbit's black-and-white one");
   const t = JSON.parse(read('tools/site/color-tests.json')), num = n => n.toLocaleString('en-US');
   const row = (name, middle, px) => `<tr><th scope="row">${name}</th><td>${middle}</td>${px ? `<td>${num(px)} pixels` : '<td class="no">Never read'}</td></tr>`;
   const says = (ok, what) => { if (!ok) throw new Error(`color.html says ${what}, and tools/site/color-tests.json no longer agrees. Change the page.`); };
@@ -140,7 +145,8 @@ function colorPage(apps) {
     O_NAME: o.title, O_KB: o.kb, O_BW: o.qr, O_BW_N: o.modules, O_N: small.n, O_SIDE: small.n + margin * 2,
     // The same picture at fewer screen pixels to a square, to find where a phone stops reading it.
     O_STEPS: [2, 1.5, 1].map(px => `<figure><div class="qr"><img src="orbit.png" width="${small.n + margin * 2}" height="${small.n + margin * 2}" style="width:${(small.n + margin * 2) * px}px" alt="Colour code for ${o.title}, ${px} pixels to a square"></div><figcaption class="mono">${(small.n + margin * 2) * px} pixels wide</figcaption></figure>`).join(''),
-    O_WIDE: (small.n + margin * 2) * 3, O_SMALL: small.n + margin * 2, O_BW_SMALL: o.modules,
+    O_WIDE: (small.n + margin * 2) * 3, O_SMALL: small.n + margin * 2, O_BW_SMALL: o.modules + margin * 2,
+    P_KB: (size(plusLink) / 1000).toFixed(1), P_N: plus.n, P_SIDE: plus.n + margin * 2, P_TIMES: (size(plusLink) / o.bytes).toFixed(1), P_BW_N: plusBW,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),
     C_NARROWER: Math.round((1 - code.n / a.modules) * 100), COLOR_LIMIT: num(COLOR_LIMIT),
     C_TIMES: (COLOR_LIMIT / LIMIT).toFixed(1).replace('.0', ''), C_ROOM: (COLOR_LIMIT / a.bytes).toFixed(1),

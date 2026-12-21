@@ -1,0 +1,54 @@
+<!DOCTYPE html><meta charset=utf-8><title>Orbit Plus</title><meta name=icon content=💫><meta name=theme-color content=#123><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#123;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,k=devicePixelRatio,r=M.random,W,H,R,u,v,A,l=0,w=0,on=0,over=0
+let a,d,g,s,m,ct,L,n0,hp,sh,sl,inv,q,t,pt,E,B,pu,msg,mt,tr,hi=[]
+let TH=[['#123','#357','Blue Moon'],['#213','#735','Rose Giant'],['#132','#375','Green Belt'],['#221','#864','Dust Ring'],['#112','#66c','Deep Field'],['#201','#a36','Red Dwarf']]
+let ST=[...Array(70)].map(()=>[r(),r(),r()*1.6+.4,r()*P])
+try{hi=JSON.parse(localStorage.orbitplus||'[]')}catch(e){}
+let S=(f,z=.15,y='sine',o=.2)=>{try{A=A||new AudioContext;let O=A.createOscillator(),G=A.createGain(),T=A.currentTime;O.type=y;O.frequency.setValueAtTime(f,T);O.frequency.exponentialRampToValueAtTime(f*(y=='sawtooth'?.3:1.5),T+z);G.gain.setValueAtTime(o,T);G.gain.exponentialRampToValueAtTime(.001,T+z);O.connect(G).connect(A.destination);O.start();O.stop(T+z)}catch(e){}}
+let Z=h=>{try{self.mini&&mini('buzz',h)}catch(e){}}
+let D=(X,Y,z,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,z,0,P);x.fill()}
+let C=(X,Y,z,f,y,b=0,e=P)=>{x.strokeStyle=f;x.lineWidth=y;x.beginPath();x.arc(X,Y,z,b,e);x.stroke()}
+let T=(f,y,z,o='#fff',X=W/2)=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,y)}
+let p=(b,z=R)=>[u+z*M.cos(b),v+z*M.sin(b)]
+let K=(X,Y,f,N=12)=>{for(;N--;){let b=r()*P,z=40+r()*160;B.push([X,Y,M.cos(b)*z,M.sin(b)*z,.5+r()*.4,f])}}
+let say=(f,z=1.6)=>{msg=f;mt=z}
+let N=()=>{a=0;d=1;g=2;s=0;m=1;ct=0;L=0;n0=0;hp=3;sh=0;sl=0;inv=0;q=0;t=1;pt=9;E=[];B=[];tr=[];pu=0;on=1;over=0;say(TH[0][2]);S(440,.3)}
+let hit=n=>{if(inv>0)return
+if(sh>0){sh=0;inv=.6;S(300,.3,'square');K(...p(a),'#4af');say('Shield gone',1);return}
+hp--;inv=1.5;q=.4;m=1;S(110,.5,'sawtooth',.3);Z('heavy');K(...p(a),'#f46',24);E=[]
+if(hp<1){on=0;over=1;w=n+700;hi.push(s);hi.sort((i,j)=>j-i);hi=hi.slice(0,5);try{localStorage.orbitplus=JSON.stringify(hi)}catch(e){}}}
+onpointerdown=()=>{if(on){d=-d;S(520,.06,'triangle',.1)}else performance.now()>w&&N()}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+let th=TH[(L||0)%6],sx=q>0?(r()-.5)*24*q:0,sy=q>0?(r()-.5)*24*q:0
+x.setTransform(k,0,0,k,sx*k,sy*k);x.textAlign='center';x.fillStyle=th[0];x.fillRect(-20,-20,W+40,H+40)
+R=M.min(W,H)*.36;u=W/2;v=H/2+30
+ST.map(o=>{o[3]+=e*o[2];D(o[0]*W,o[1]*H,o[2],`rgba(255,255,255,${.25+.2*M.sin(o[3])})`)})
+C(u,v,R,th[1],6)
+if(on){let f=e*(sl>0?.45:1)
+a+=d*f*(1.9+L*.12);t-=f;ct-=e;inv-=e;q-=e;mt-=e;pt-=e;if(sl>0)sl-=e;if(sh>0)sh-=e
+if(ct<0)m=1
+if(t<0){t=M.max(.4,1.25-L*.09);let y=r()*L|0,o=r()*P
+E.push(y>2?[o,0,2,0,15,'#c6f',.35]:y>0?[o,0,1,(r()<.5?-1:1)*.9,9,'#f93',.5]:[o,0,0,0,9,'#f46',.6])}
+if(pt<0&&!pu){pt=10+r()*6;let y=hp<3&&r()<.3?2:r()*2|0;pu=[a+P/2+r()*2-1,y,7]}
+let[X,Y]=p(a),[G,I]=p(g)
+tr.push([X,Y]);tr.length>14&&tr.shift();tr.map((o,i)=>D(o[0],o[1],i*.8,'rgba(68,238,255,.08)'))
+D(G,I,11+M.sin(n/150)*1.5,'#fd4')
+if(pu){let[i,j]=p(pu[0]),o=['#4af','#6e6','#f8b'][pu[1]];pu[2]-=e;C(i,j,12,o,3);T('SZ+'[pu[1]],j+5,14,o,i)
+if(M.hypot(X-i,Y-j)<26){S(660,.3,'triangle');Z('light');K(i,j,o);if(pu[1]<1){sh=8;say('Shield')}else if(pu[1]<2){sl=4;say('Slow time')}else{hp++;say('Extra life')}pu=0}else if(pu[2]<0)pu=0}
+if(inv<0||n%160<80)D(X,Y,14,'#4ef')
+if(sh>0)C(X,Y,20,'#4af',3)
+if(M.hypot(X-G,Y-I)<25){m=ct>0?M.min(5,m+1):1;ct=2.5;s+=m;n0++;g=a+1+r()*4;S(700+m*90,.18);Z('light');K(G,I,'#fd4')
+if(n0%8<1){L++;say('Level '+(L+1)+': '+TH[L%6][2],2);S(520,.5,'triangle');for(let i=0;i<5+M.min(L,4);i++)E.push([i*P/(5+M.min(L,4))+a+.5,-40,0,0,9,'#f46',.5])}}
+E=E.filter(o=>{o[1]+=f*R*(o[6]+L*.03);o[0]+=o[3]*f;let[i,j]=p(o[0],M.max(0,o[1]));if(o[1]>0){D(i,j,o[4],o[5]);let z=M.hypot(X-i,Y-j);if(z<o[4]+12)hit(n);else if(z<o[4]+30&&!o[7]&&inv<0){o[7]=1;s++;S(990,.08,'triangle',.1);say('Close! +1',.8)}}return o[1]<W+H})
+x.textAlign='left';T('♥'.repeat(M.max(0,hp)),150,22,'#f46',20);x.textAlign='right';T('Level '+(L+1),150,16,'#fff',W-20);x.textAlign='center'
+T(s,v+18,52);m>1&&T('x'+m,v+46,20,'#fd4')
+sl>0&&C(u,v,R+12,'#6e6',3,-P/4,-P/4+P*sl/4)
+mt>0&&T(msg,v-R-28,20,`rgba(255,255,255,${M.min(1,mt)})`)}
+else{T('ORBIT PLUS',v-R-34,36)
+if(over){T('Score '+s,v-40,30,'#fd4');hi.map((o,i)=>T(i+1+'.  '+o,v+i*24,18,o==s?'#4ef':'#9ab'))}
+else{T('Tap to turn.',v-30,17);T('Gold scores. Chain it for x5.',v-4,15,'#fd4');T('Dodge the comets. 3 lives.',v+20,15,'#f46');T('S shield   Z slow   + life',v+44,15,'#4af');T('A near miss scores too.',v+68,15,'#9ab')}
+T('Tap to play',v+R+50,18)}
+B=B&&B.filter(o=>{o[0]+=o[2]*e;o[1]+=o[3]*e;o[4]-=e;D(o[0],o[1],M.max(0,o[4]*5),o[5]);return o[4]>0})
+requestAnimationFrame(F)}
+F(0)</script>
