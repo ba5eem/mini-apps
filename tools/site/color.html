@@ -23,6 +23,25 @@
 <p>And here it is bigger, for scanning.</p>
 <figure class="scan"><div class="qr"><img src="code.png" width="{{C_SIDE}}" height="{{C_SIDE}}" style="--n:{{C_SIDE}}" alt="Colour code for {{C_NAME}}, larger"></div><figcaption class="mono">{{C_NAME}}, {{C_KB}} KB, all of it in the code</figcaption></figure>
 
+<h2>A smaller one to try</h2>
+<p>This is {{O_NAME}}, {{O_KB}} KB, both ways. The squares are the same size in each, so the colour code is {{O_NARROWER}}% narrower and covers {{O_AREA}}% less of the page. </p>
+<div class="pair big">
+<figure>{{O_BW}}<figcaption class="mono">Black and white, {{O_BW_N}} squares across</figcaption></figure>
+<figure><div class="qr"><img src="orbit.png" width="{{O_SIDE}}" height="{{O_SIDE}}" style="--n:{{O_SIDE}}" alt="Colour code for {{O_NAME}}"></div><figcaption class="mono">Colour, {{O_N}} squares across</figcaption></figure>
+</div>
+<p>A real iPhone opened {{O_NAME}} from the colour code above, which is {{O_WIDE}} pixels wide on the page. These are the same code drawn smaller. It opened from the smallest, {{O_SMALL}} pixels wide, which is one screen pixel to a square and as small as a screen can draw it. The middle one didn’t read: its squares are one and a half pixels, which a screen can only draw blurred.</p>
+<div class="pair steps">{{O_STEPS}}</div>
+<p>And the black-and-white code at one pixel to a square, {{O_BW_SMALL}} pixels wide, to compare.</p>
+<div class="pair steps">{{O_BW}}</div>
+
+<h2>Or a bigger game in the same space</h2>
+<p>The other way to spend the room is on the nano app. Orbit Plus is {{O_NAME}} with three lives, a score that multiplies when gold is chained, three kinds of comet, a shield, slow time, extra lives, six levels of sky, sound and a top-five table. It is {{P_KB}} KB, {{P_TIMES}} times the size of {{O_NAME}}, and its colour code is no wider than {{O_NAME}}’s black-and-white one. In black and white it would be {{P_BW_N}} squares across.</p>
+<div class="pair big">
+<figure>{{O_BW}}<figcaption class="mono">{{O_NAME}}, {{O_KB}} KB, {{O_BW_N}} squares across</figcaption></figure>
+<figure><div class="qr"><img src="orbit-plus.png" width="{{P_SIDE}}" height="{{P_SIDE}}" style="--n:{{P_SIDE}}" alt="Colour code for Orbit Plus"></div><figcaption class="mono">Orbit Plus, {{P_KB}} KB, {{P_N}} squares across</figcaption></figure>
+</div>
+<p>Only Mini Reader can open Orbit Plus, and it isn’t in the library.</p>
+
 <h2>How it works</h2>
 <p>Cyan ink soaks up red light and lets the rest through. Magenta soaks up green. Yellow soaks up blue. A camera records red, green and blue separately, so each of the three shows it a different code.</p>
 <div class="layers">
@@ -62,7 +81,7 @@
 
 <h2>Not known yet</h2>
 <ul>
-<li><b>A real iPhone.</b> Not working yet. On the first try, Mini Reader’s camera noticed the colour code on a screen but could not read all three layers from its picture. That is being worked on.</li>
+<li><b>How far away, and on paper.</b> Mini Reader on a real iPhone has read colour codes from a computer screen down to one screen pixel to a square, held close. From how far it reads one, and how small a printed one can be, hasn’t been measured.</li>
 <li><b>A real printer.</b> Nothing here has been printed. Screens are the easy case, because their red, green and blue are clean.</li>
 <li><b>Other scanners.</b> Only Mini Reader can read a colour code. The iPhone’s Camera sees one third of it.</li>
 <li><b>One-ink printing.</b> Stamps, engraving and black-and-white printers can’t make one, so the black-and-white code stays.</li>

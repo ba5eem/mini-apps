@@ -46,6 +46,8 @@ struct MiniAppTests {
     @Test func joinsColorLayersInAnyOrder() {
         #expect(ColorCode.join(["2/C", "miniapp:3/A", "1/B"]) == "miniapp:ABC")
         #expect(ColorCode.join(["miniapp:3/A", "1/B"]) == nil)
+        #expect(ColorCode.missing(from: ["miniapp:3/A", "1/B"]) == ["yellow"])
+        #expect(ColorCode.missing(from: []) == ["magenta", "cyan", "yellow"])
         // One layer alone, as the iPhone's Camera would hand it over, is explained and not run.
         #expect(throws: MiniAppError.colorLayer) { try MiniApp(qrText: "miniapp:3/A") }
         #expect(ScanResult(["miniapp:3/A"]) == .damaged)
