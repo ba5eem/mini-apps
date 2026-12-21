@@ -1,0 +1,56 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bricks Plus</title><meta name=icon content=🧱><meta name=theme-color content=#421><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#421;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,r=M.random,U=M.abs,W,H,A,a,by,bw=44,l=0,w=0,on=0,over=0
+let p=0,G,O,PU,B=[],s,m,L,hp,q=0,st,wd,fi,sl,ct,msg,mt,hi=[]
+let TH=[['#421',10],['#124',190],['#314',280],['#132',110],['#333',40]]
+try{hi=JSON.parse(localStorage.bricksplus||'[]')}catch(e){}
+let S=(f,z=.15,y='sine',o=.2)=>{try{A=A||new AudioContext;let O=A.createOscillator(),G=A.createGain(),T=A.currentTime;O.type=y;O.frequency.setValueAtTime(f,T);O.frequency.exponentialRampToValueAtTime(f*(y=='sawtooth'?.3:1.5),T+z);G.gain.setValueAtTime(o,T);G.gain.exponentialRampToValueAtTime(.001,T+z);O.connect(G).connect(A.destination);O.start();O.stop(T+z)}catch(e){}}
+let Z=h=>{try{self.mini&&mini('buzz',h)}catch(e){}}
+let R=(X,Y,a,h,f)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
+let T=(f,y,z,o='#fff',X=W/2)=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,y)}
+let K=(X,Y,f,N=12)=>{for(;N--;){let b=r()*7,z=40+r()*160;B.push([X,Y,M.cos(b)*z,M.sin(b)*z,.5+r()*.4,f])}}
+let say=(f,z=1.6)=>{msg=f;mt=z}
+let wall=()=>{G=[];for(let i=0;i<49;i++){let C=i%7,J=i/7|0,y=L%5;if(y<1?J<4:y<2?(C+J)%2:y<3?U(C-3)+U(J-3)<4:y<4?C%2<1:1)G.push([C,J,(C+J*2+L)%5<1&&L?2:1,(C*3+J*5+L)%11<1])}}
+let serve=()=>{O=[[p,0,r()<.5?.35:-.35,-.94]];st=1;PU=[];wd=fi=sl=ct=0;m=1}
+let N=()=>{s=0;L=0;hp=3;wall();serve();on=1;over=0;say('Level 1');S(440,.3)}
+let hit=g=>{if(!G.includes(g))return
+let X=g[0]*a+a/2,Y=192+g[1]*24
+if(--g[2]>0){S(260,.05,'square',.1);return}
+G.splice(G.indexOf(g),1);ct=0;s+=m;m=M.min(8,m+1);S(400+m*60,.1,'triangle');K(X,Y,`hsl(${TH[L%5][1]+g[1]*14} 90% 62%)`,6)
+if(r()<.14)PU.push([X,Y,r()*5|0])
+if(g[3]){q=.3;S(90,.4,'sawtooth',.3);Z('heavy');K(X,Y,'#fd4',20);G.filter(n=>U(n[0]-g[0])<2&&U(n[1]-g[1])<2).map(n=>{n[2]=1;hit(n)})}}
+onpointerdown=onpointermove=e=>{p=e.clientX;if(e.type=='pointerdown'&&!on&&performance.now()>w)N()}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+let th=TH[(L||0)%5],v=H/2
+x.setTransform(k,0,0,k,q>0?(r()-.5)*24*q*k:0,0);x.textAlign='center';R(-20,0,W+40,H,th[0])
+a=W/7;by=H-130;q-=e
+if(on){bw=wd>0?70:44;p=M.max(bw,M.min(W-bw,p));wd-=e;fi-=e;sl-=e;mt-=e;st-=e;ct+=e
+let V=(430+M.min(L,8)*22)/2*e*(sl>0?.6:1),f=fi>0?'#f73':'#fff'
+R(0,163,W,3,'rgba(255,255,255,.2)')
+G.map(g=>{let X=g[0]*a+2,Y=181+g[1]*24;R(X,Y,a-4,22,g[2]>1?'#dde':`hsl(${th[1]+g[1]*14} 90% 62%)`);g[3]&&R(X+a/2-7,Y+6,10,10,'#000')})
+if(st>0)O[0][0]=p,O[0][1]=by-9
+else O=O.filter(o=>{for(let i=2;i--;){o[0]+=o[2]*V;o[1]+=o[3]*V
+if(o[0]<8)o[2]=U(o[2]);if(o[0]>W-8)o[2]=-U(o[2]);if(o[1]<174)o[3]=U(o[3])
+if(o[3]>0&&o[1]>by-9&&o[1]<by+14&&U(o[0]-p)<bw+8){let d=(o[0]-p)/(bw+8)*1.1;o[2]=M.sin(d);o[3]=-M.cos(d);if(ct>9){let g=G[0],X=g[0]*a+a/2-o[0],Y=192+g[1]*24-o[1],z=M.hypot(X,Y);o[2]=X/z;o[3]=Y/z}m=1;S(300,.06,'triangle',.1)}
+let g=G.find(g=>U(o[0]-g[0]*a-a/2)<a/2+7&&U(o[1]-192-g[1]*24)<18)
+if(g){if(fi<0){let X=o[0]-g[0]*a-a/2,Y=o[1]-192-g[1]*24;U(X)-a/2>U(Y)-11?o[2]=U(o[2])*M.sign(X):o[3]=U(o[3])*M.sign(Y)}hit(g)}}
+return o[1]<H+20})
+O.map(o=>{x.fillStyle=f;x.beginPath();x.arc(o[0],o[1],7,0,7);x.fill();st<0&&B.push([o[0]-3,o[1]-3,0,0,.5,f])})
+R(p-bw,by,bw*2,14,f)
+PU=PU.filter(o=>{o[1]+=170*e;let f=['#4af','#fd4','#f73','#f8b','#6e6'][o[2]];R(o[0]-13,o[1]-9,26,18,f);T('WMF+S'[o[2]],o[1]+5,14,'#000',o[0])
+if(o[1]>by-12&&o[1]<by+18&&U(o[0]-p)<bw+13){S(660,.3,'triangle');Z('light');K(o[0],by,f)
+o[2]<1?(wd=12,say('Wide bat')):o[2]<2?(O.slice(0,3).map(b=>O.push([b[0],b[1],.5,-.87],[b[0],b[1],-.5,-.87])),say('More balls')):o[2]<3?(fi=7,say('Fireball')):o[2]<4?(hp<5&&hp++,say('Extra life')):(sl=8,say('Slow ball'));return 0}
+return o[1]<H})
+if(!O.length){hp--;q=.4;S(110,.5,'sawtooth',.3);Z('heavy')
+if(hp<1){on=0;over=1;w=n+700;hi.push(s);hi.sort((i,j)=>j-i);hi=hi.slice(0,5);try{localStorage.bricksplus=JSON.stringify(hi)}catch(e){}}else serve()}
+if(!G.length){L++;s+=20*L;wall();serve();say('Level '+(L+1)+'   +'+20*L,2);S(520,.5,'triangle')}
+x.textAlign='left';T('♥'.repeat(M.max(0,hp)),150,20,'#f46',16);x.textAlign='right';T('Level '+(L+1),150,16,'#fff',W-16);x.textAlign='center'
+T(s,152,26);m>1&&T('x'+m,by+50,22,'#fd4')
+mt>0&&T(msg,v+40,20,`rgba(255,255,255,${M.min(1,mt)})`)}
+else{T('BRICKS PLUS',v-120,36)
+if(over){T('Score '+s,v-66,30,'#fd4');hi.map((o,i)=>T(i+1+'.  '+o,v-20+i*24,18,o==s?'#4ef':'#cba'))}
+else{T('Drag to move the bat.',v-66,17);T('Chain bricks between bat hits for x8.',v-38,15,'#fd4');T('Pale bricks take two hits.',v-14,15,'#dde');T('Dotted bricks blow up.',v+10,15,'#f73');T('W wide  M balls  F fire  S slow  + life',v+34,15,'#4af')}
+T('Tap to play',v+130,18)}
+B=B.filter(o=>{o[0]+=o[2]*e;o[1]+=o[3]*e;o[4]-=e;R(o[0],o[1],o[4]*8,o[4]*8,o[5]);return o[4]>0})
+requestAnimationFrame(F)}
+F(0)</script>

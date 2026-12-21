@@ -1,0 +1,53 @@
+<!DOCTYPE html><meta charset=utf-8><title>Stack Plus</title><meta name=icon content=🥞><meta name=theme-color content=#523><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#523;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,r=M.random,W,H,A,l=0,w=0,on=0,over=0,bh=330,h=34
+let B,D,P=[],q,V,C,s,cb,hp,L,n0,sl,sk=0,msg,mt,hi=[]
+let ST=[...Array(50)].map(()=>[r(),r(),r()*2+.5])
+let kind=()=>n0%8==7?'#fd4':n0%8==3?'#4cf':0
+let TH=[[330,'Candy'],[200,'Ocean'],[130,'Forest'],[30,'Sunset'],[270,'Dusk'],[0,'Lava']]
+try{hi=JSON.parse(localStorage.stackplus||'[]')}catch(e){}
+let S=(f,z=.15,y='sine',o=.2)=>{try{A=A||new AudioContext;let O=A.createOscillator(),G=A.createGain(),T=A.currentTime;O.type=y;O.frequency.setValueAtTime(f,T);O.frequency.exponentialRampToValueAtTime(f*(y=='sawtooth'?.3:1.5),T+z);G.gain.setValueAtTime(o,T);G.gain.exponentialRampToValueAtTime(.001,T+z);O.connect(G).connect(A.destination);O.start();O.stop(T+z)}catch(e){}}
+let Z=f=>{try{self.mini&&mini('buzz',f)}catch(e){}}
+let R=(f,X,Y,a,b)=>{x.fillStyle=f;x.fillRect(X,Y,a,b)}
+let T=(f,y,z,o='#fff',X=W/2)=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,y)}
+let K=(X,Y,f,N=14)=>{for(;N--;){let b=r()*7,z=40+r()*160;P.push([X,Y,M.cos(b)*z,M.sin(b)*z,.5+r()*.4,f])}}
+let say=(f,z=1.6)=>{msg=f;mt=z}
+let Y=i=>H-100-i*h+C
+let N=()=>{B=[[W/2-80,160,'hsl(330 80% 65%)']];D=[];P=[];q=0;V=1;C=0;s=0;cb=0;hp=3;L=0;n0=0;sl=0;on=1;over=0;say(TH[0][1]);S(440,.3)}
+let drop=n=>{let p=B.at(-1),d=q-p[0],a=p[0],e=p[1],g=kind(),y=Y(B.length),f=g||`hsl(${TH[L%6][0]+n0*9} 80% 65%)`
+if(M.abs(d)<7){cb++;if(cb>2){e=M.min(160,e+14);a=M.max(0,M.min(W-e,a-7))}
+K(a+e/2,y+h/2,'#fff');S(400+M.min(cb,8)*70,.2);Z('light');say(cb>1?'Perfect x'+M.min(5,cb+1):'Perfect',.9)
+if(g>'#f')hp<3?(hp++,say('Gold! Extra life')):(s+=5,say('Gold! +5'))
+else if(g){sl=6;say('Ice! Slow for 5')}}
+else{cb=0;a=M.max(q,p[0]);e=M.min(q,p[0])+p[1]-a
+if(e<4){hp--;sk=.4;S(110,.5,'sawtooth',.3);Z('heavy');D.push([q,y,p[1],V*60,0,f]);q=V>0?0:W-p[1]
+if(hp<1){on=0;over=1;w=n+700;hi.push(s);hi.sort((i,j)=>j-i);hi=hi.slice(0,5);try{localStorage.stackplus=JSON.stringify(hi)}catch(e){}}else say('Missed!',1)
+return}
+D.push([d>0?a+e:q,y,M.abs(d),d>0?70:-70,0,f]);S(220,.1,'square',.1)}
+B.push([a,e,f,.3]);n0++;sl&&sl--;s+=M.min(5,cb+1);V=n0%2?-1:1;q=n0%2?W-e:0
+if(n0%10<1){L++;say('Level '+(L+1)+': '+TH[L%6][1],2);S(520,.5,'triangle')}}
+onpointerdown=()=>{on?drop(performance.now()):performance.now()>w&&N()}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+bh+=(TH[(L||0)%6][0]-bh)*.05;sk-=e;mt-=e;let v=H/2,j=sk>0?(r()-.5)*24*sk:0
+x.setTransform(k,0,0,k,j*k,j*k);x.textAlign='center';R(`hsl(${bh} 45% 17%)`,-20,-20,W+40,H+40)
+ST.map(o=>R('rgba(255,255,255,.3)',o[0]*W,(o[1]*H+(C||0)*o[2]*.15)%H,o[2],o[2]))
+if(on){let p=B.at(-1),y
+q+=V*e*(150+M.min(n0,40)*5+L*8)*(L%2?1+.45*M.sin(n/220):1)*(sl?.5:1)
+if(q<=0)q=0,V=1;if(q>=W-p[1])q=W-p[1],V=-1
+C+=(M.max(0,B.length*h-H+450)-C)*.15;y=Y(B.length)
+B.map((o,i)=>{let j=Y(i);if(j<H){R(o[2],o[0],j,o[1],h-2);R('rgba(255,255,255,.25)',o[0],j,o[1],4);if(o[3]>0){o[3]-=e;R(`rgba(255,255,255,${o[3]*2})`,o[0],j,o[1],h-2)}}})
+R('rgba(255,255,255,.08)',p[0],y,p[1],h-2)
+R(kind()||'#fff',q,y,p[1],h-2)
+sl&&T('Slow '+sl,y-8,13,'#4cf',q+p[1]/2)
+D=D.filter(o=>{o[0]+=o[3]*e;o[4]+=900*e;o[1]+=o[4]*e;x.globalAlpha=.6;R(o[5],o[0],o[1],o[2],h-2);x.globalAlpha=1;return o[1]<H})
+x.textAlign='left';T('♥'.repeat(M.max(0,hp)),150,22,'#f46',20);x.textAlign='right';T('Level '+(L+1),150,16,'#fff',W-20);x.textAlign='center'
+T(s,210,48);cb&&T('x'+M.min(5,cb+1),236,20,'#fd4')
+mt>0&&T(msg,268,20,`rgba(255,255,255,${M.min(1,mt)})`)}
+else{T('STACK PLUS',v-150,36)
+if(over){let z=M.min(1,(H-200)/B.length/h);x.globalAlpha=.3;B.map((o,i)=>R(o[2],W/2+(o[0]-W/2)*z,H-40-(i+1)*h*z,o[1]*z,h*z-1));x.globalAlpha=1
+T('Score '+s,v-70,30,'#fd4');T(n0+' blocks, level '+(L+1),v-40,15,'#cbd');hi.map((o,i)=>T(i+1+'.  '+o,v+i*24,18,o==s?'#4ef':'#cbd'))}
+else{T('Tap to drop the block.',v-80,17);T('Overhang is cut off.',v-54,15,'#cbd');T('Perfect drops chain up to x5',v-30,15,'#fd4');T('and grow the block back.',v-6,15,'#fd4');T('A total miss costs a life. 3 lives.',v+18,15,'#f8a');T('Perfect on gold: extra life.',v+42,15,'#fd4');T('Perfect on blue: slow motion.',v+66,15,'#4cf');T('Even levels pulse. Watch the speed.',v+90,15,'#cbd')}
+T('Tap to play',v+170,18)}
+P=P.filter(o=>{o[0]+=o[2]*e;o[1]+=o[3]*e;o[4]-=e;R(o[5],o[0],o[1],o[4]*8,o[4]*8);return o[4]>0})
+requestAnimationFrame(F)}
+F(0)</script>

@@ -1,0 +1,42 @@
+<!DOCTYPE html><meta charset=utf-8><title>Doubles Plus</title><meta name=icon content=🧮><meta name=theme-color content=#214><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;padding-top:120px;background:#214;color:#fff;font:700 17px system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}#h{display:flex;gap:8px}#h div{background:#437;border-radius:8px;padding:5px 0;width:92px;font-size:11px;text-align:center}#h b{display:block;font-size:19px}#g{margin:14px 0;background:#326;border-radius:12px;border:4px solid #326;position:relative}#g i{position:absolute;left:0;top:0;border:4px solid #0000;background:#437 padding-box;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;color:#214;transition:transform .1s}#g .p{animation:p .18s}@keyframes p{0%{scale:.5}60%{scale:1.12}}#o{position:absolute;inset:0;border-radius:8px;background:#214d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;z-index:9;font:600 15px/1.5 system-ui}#o b{font-size:26px}nav{display:flex;gap:8px}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#75b;height:48px;padding:0 16px}:disabled{opacity:.4}[hidden]{display:none!important}</style><div id=h><div>SCORE<b id=s></b></div><div>BEST<b id=e></b></div><div>TOP TILE<b id=k></b></div></div><div id=g></div><nav><button id=u></button><button id=y></button><button id=w>New</button></nav><script>
+let M=Math,n,G,sc,un,won,T=[],A,D={},z,X,Y,ov=document.createElement('div'),E=()=>document.createElement('i')
+ov.id='o'
+try{D=JSON.parse(localStorage.mergeplus)||{}}catch(e){}
+n=D.n==5?5:4
+let S=(f,z=.15,y='sine',o=.2)=>{try{A=A||new AudioContext;let O=A.createOscillator(),G=A.createGain(),T=A.currentTime;O.type=y;O.frequency.setValueAtTime(f,T);O.frequency.exponentialRampToValueAtTime(f*(y=='sawtooth'?.3:1.5),T+z);G.gain.setValueAtTime(o,T);G.gain.exponentialRampToValueAtTime(.001,T+z);O.connect(G).connect(A.destination);O.start();O.stop(T+z)}catch(e){}}
+let Z=h=>{try{self.mini&&mini('buzz',h)}catch(e){}}
+let vals=()=>G.map(t=>t?t.v:0)
+let pos=t=>t.el.style.transform=`translate(${t.p%n*z}px,${(t.p/n|0)*z}px)`
+let mk=(v,p)=>{let t={v,p,el:E()};g.append(t.el);pos(t);G[p]=t;T.push(t);return t}
+let paint=()=>{T=T.filter(t=>{let l=M.log2(t.v),q=t.el.style;if(t.x)return t.el.remove()
+t.el.textContent=t.v;q.width=q.height=z+'px';q.background=`hsl(${150+l*32},75%,${l>11?90:74-l*2}%) padding-box`;q.fontSize=z*(t.v>9999?.21:t.v>999?.27:t.v>99?.34:.42)+'px';if(t.m){t.m=0;t.el.className='';t.el.offsetWidth;t.el.className='p'}return 1})}
+let B=a=>{g.textContent='';T=[];G=Array(n*n).fill(0);z=(M.min(innerWidth-24,innerHeight-290,440)-8)/n|0;g.style.width=g.style.height=z*n+8+'px';G.map((v,i)=>{let q=E();g.append(q);pos({p:i,el:q});q.style.width=q.style.height=z+'px'});a.map((v,i)=>v&&mk(v,i));g.append(ov);paint()}
+let add=()=>{let f=[];G.map((t,i)=>t||f.push(i));f.length&&(mk(M.random()<.9?2:4,f[M.random()*f.length|0]).m=1)}
+let sv=()=>{let r=D[n]=D[n]||{b:0,t:0};r.b=M.max(r.b,sc);r.t=M.max(r.t,...vals());r.g=vals();r.s=sc;r.w=won;D.n=n;s.textContent=sc;e.textContent=r.b;k.textContent=r.t;u.textContent='Undo '+un.length;u.disabled=!un.length;y.textContent=n>4?'4×4':'5×5';try{localStorage.mergeplus=JSON.stringify(D)}catch(e){}}
+let O=()=>G.every((t,i)=>t&&(i%n==n-1||t.v!=G[i+1].v)&&(i>=n*n-n||t.v!=G[i+n].v))
+let say=(a,b,c,f)=>{ov.innerHTML=`<b>${a}</b>${b}<button>${c}</button>`;ov.hidden=0;ov.lastChild.onclick=f}
+let hide=()=>ov.hidden=1
+let over=()=>{say('No moves left',`Score ${sc}<br>Top tile ${D[n].t} · Best ${D[n].b}`,'Try again',N);S(110,.6,'sawtooth',.25);Z('heavy')}
+let V=d=>{if(!ov.hidden)return;let mv=0,big=0,snap=[vals(),sc,won]
+for(let a=0;a<n;a++){let ix=[...Array(n)].map((_,j)=>d<1?a*n+j:d<2?a*n+n-1-j:d<3?j*n+a:(n-1-j)*n+a),ts=ix.map(i=>G[i]).filter(t=>t),c=0,q=0
+ix.map(i=>G[i]=0)
+ts.map(t=>{if(q&&q.v==t.v){q.v*=2;q.m=1;sc+=q.v;big=M.max(big,q.v);t.p=q.p;t.x=1;mv=1;q=0}else{let p=ix[c++];p!=t.p&&(mv=1);t.p=p;G[p]=t;q=t}})}
+if(!mv)return
+un.push(snap);un.length>5&&un.shift()
+T.map(pos);add();setTimeout(paint,100)
+if(big){S(200+M.log2(big)*50,.16);Z('light')}else S(180,.05,'triangle',.06)
+if(!won&&big>2047){won=1;sv();say('You made 2048!','Score '+sc,'Keep going',hide);[523,659,784,1047].map((f,j)=>setTimeout(S,j*90,f,.25))}else{sv();O()&&over()}}
+let U=()=>{let p=un.pop();if(p){[,sc,won]=p;hide();B(p[0]);sv()}}
+let ld=()=>{let r=D[n];un=[];hide();if(r&&r.g&&r.g.length==n*n){sc=r.s;won=r.w;B(r.g)}else{sc=won=0;B([]);add();add();paint()}sv();O()&&over()}
+let N=()=>{D[n]&&(D[n].g=0);ld()}
+u.onclick=U
+y.onclick=()=>{n=9-n;ld()}
+w.onclick=N
+onresize=()=>B(vals())
+onpointerdown=e=>{X=e.target.tagName=='BUTTON'?null:e.clientX;Y=e.clientY}
+onpointermove=e=>{if(X==null)return;let a=e.clientX-X,b=e.clientY-Y;if(M.max(M.abs(a),M.abs(b))>26){X=null;V(M.abs(a)>M.abs(b)?a<0?0:1:b<0?2:3)}}
+onpointerup=()=>X=null
+onkeydown=e=>{let d={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3}[e.key];d!=null&&V(d)}
+let fresh=!D[n]
+ld()
+fresh&&say('Doubles Plus','Swipe to slide every tile.<br>Equal tiles merge and double.<br>Make 2048, then keep going.<br>Undo takes back up to 5 moves.','Play',hide)</script>
