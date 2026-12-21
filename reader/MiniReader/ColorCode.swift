@@ -86,6 +86,22 @@ nonisolated enum ColorCode {
         return (nil, found)
     }
 
+    /// Three grey pictures of one video frame, one for each colour of light, for reading a moving code
+    /// (see `Beam`). A video frame is gone too soon to try every way of pulling the colours apart, as
+    /// `read` does for a still. So `turn` picks one way, and the caller counts it up frame by frame:
+    /// each colour alone, each with the others taken away, then both again with dim parts cut to black.
+    static func greys(of image: CIImage, turn: Int) -> [CIImage] {
+        let alone: [(CGFloat, CGFloat, CGFloat)] = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+        let apart: [(CGFloat, CGFloat, CGFloat)] = [(2.5, -1.5, 0), (-0.6, 2, -0.6), (-0.6, -0.6, 2)]
+        return (turn % 2 == 0 ? alone : apart).map { mix in
+            let light = CIVector(x: mix.0, y: mix.1, z: mix.2, w: 0)
+            let grey = image.applyingFilter("CIColorMatrix", parameters: [
+                "inputRVector": light, "inputGVector": light, "inputBVector": light,
+            ])
+            return turn % 4 < 2 ? grey : hard(grey)
+        }
+    }
+
     /// A grey picture with its dim parts made black and its bright parts white. A colour that should be
     /// missing but shows faintly, up to about a third of full strength, goes to black.
     private static func hard(_ grey: CIImage) -> CIImage {

@@ -91,6 +91,28 @@ The Plus shelf on the colour codes page has ten games, each a bigger version of 
 | C15 | In Drop Blocks Plus and Doubles Plus, swipe on the board | Pieces and tiles follow the swipe; the page itself does not scroll or bounce. |
 | C16 | Keep a Plus game, close Bitzy, open it again and play | Its best scores are still there. |
 
+## Moving codes (an experiment, never yet run on a phone)
+
+A moving code is colour codes shown one after another, for a nano app too big for one code. The colour codes page plays one for Plus Arcade, which is all ten Plus games in one nano app. Everything below is untested: the Swift was written without a Mac. The packet sums in `Beam.swift` were compiled and run on Linux against packets from `tools/beam.js`; the camera in `BeamView.swift` was not.
+
+Open the colour codes page on a computer, find "A code that moves" and press Start.
+
+| # | Do this | It should |
+|---|---|---|
+| M1 | Point Bitzy at the moving code | Within a second or two the card "Reading a moving code" appears with a bar, and the camera picture carries on (it may blink once as the camera changes). |
+| M2 | Hold steady | The bar fills and the found screen says Plus Arcade. Note how long it took. |
+| M3 | Open it and play a game, then tap "All games" | The game fills the screen above a bar at the bottom. The menu comes back and says "Played 1 time". |
+| M4 | Close it without keeping it, with the code still playing in view | The card "You just closed Plus Arcade". "Open it again" opens it at once, without reading the code again. |
+| M5 | Start again, and half-way point the phone away for ten seconds, then back | The card goes and the ordinary camera returns. Pointing back carries on from where the bar was. |
+| M6 | Start again and tap Cancel | The card goes, and stays away while the code is in view. Point away for three seconds and back: it starts again from nothing. |
+| M7 | Press Faster on the page a few times, and Slower | Find the fastest speed that still fills the bar, and note it. |
+| M8 | Point the iPhone's own Camera at the moving code and open the link | Bitzy says it is one frame of a moving code. |
+| M9 | Scan an ordinary code and a colour code afterwards | Both still open as before. |
+
+If the new camera reads nothing for six seconds, Bitzy goes back to the ordinary camera and gathers the code with that alone. It still finishes, about a third as fast, and the picture no longer blinks. If that is what you see, say so: it means the new camera isn't working.
+
+If M1 never shows the card, the ordinary camera isn't reading a frame: try Slower, or make the page bigger. If the card shows but the bar never moves or crawls, say which, and how far it got.
+
 ## What did not change
 
 Pages can now show `alert()`, `confirm()` and `prompt()` (before, WebKit skipped them silently). The network block, per-app storage, the hardware bridge, the bundle identifier, the `miniapp:` address and the saved-data keys.

@@ -6,6 +6,8 @@ Tiny apps, under 2 KB each once packed, put whole into a QR code, plus the websi
 
 - `apps/` one HTML file per tiny app, `catalog.json` (the library list), `previews/` (phone screenshots)
 - `apps/color/` the Plus games: `<id>-plus.html` is a bigger version of `apps/<id>.html`, too big to want in a black-and-white code. The build gives each a colour code on the `/color/` page. They are not in the catalog, the library or Explore. Test one with `npm run smoke -- color/<id>-plus`.
+- `apps/beam/arcade.html` every Plus game behind one menu, as one nano app. `tools/arcade.js` makes it and the build runs that, so don't edit it by hand. It is too big for any one code and travels as a moving code.
+- `tools/beam.js` makes moving codes: colour codes shown one after another on a screen, each of the three codes in a frame carrying one packet, so a nano app of up to 100,000 bytes can be gathered in any order. An experiment. `Beam.swift` and `BeamView.swift` in the reader read them, so change both together. `tools/site/color-beam.js` plays one on the `/color/` page.
 - `tools/pack.js` packs an app into `miniapp:` text (Brotli, written in 41 characters a QR code stores tightly), 2,854 bytes at most. `MiniApp.swift` in the reader undoes it, so change both together.
 - `tools/make-qr.js` makes a code as PNG, or a printable SVG sheet. With `--color` it makes a colour code.
 - `tools/color.js` makes colour codes: three QR codes on top of each other in cyan, magenta and yellow, holding 8,578 bytes. An experiment. `ColorCode.swift` in the reader reads them, so change both together. `tools/color-sim.py` tests them on pretend photos and writes `tools/site/color-tests.json`, which the `/color/` page shows.

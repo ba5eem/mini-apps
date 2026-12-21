@@ -1,5 +1,5 @@
 // Builds the website in site/ from tools/site and apps/catalog.json. Run with: npm run build
-const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, packColor, size, LIMIT, COLOR_LIMIT } = require('./pack'), color = require('./color');
+const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, packColor, packBeam, size, LIMIT, COLOR_LIMIT, BEAM_LIMIT } = require('./pack'), color = require('./color'), beam = require('./beam'), { arcade } = require('./arcade');
 const CATEGORIES = require('./categories');
 const root = path.join(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
@@ -141,6 +141,13 @@ function colorPage(apps) {
   says0(widest <= o.modules, "no Plus game's colour code is wider than Orbit's black-and-white one");
   // One code shows at a time, so the camera has a single code in view.
   const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary><figure><div class="qr"><img src="${x.id}-plus.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across. ${x.from.title} is ${x.from.kb} KB.</figcaption></figure></details>`).join('\n');
+  // An animated code: every Plus game in one nano app, too big for any single code, as frames in one picture.
+  const arcadePage = arcade();
+  fs.mkdirSync(path.join(root, 'apps/beam'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'apps/beam/arcade.html'), arcadePage + '\n');
+  const moving = beam.stream(packBeam(arcadePage)), sheet = beam.sheet(Array.from({ length: moving.frames }, (_, f) => beam.frame(moving, f)), { margin });
+  write('color/arcade-frames.png', sheet.png);
+  says0(moving.bytes > COLOR_LIMIT, 'the arcade is too big for one colour code');
   const t = JSON.parse(read('tools/site/color-tests.json')), num = n => n.toLocaleString('en-US');
   const row = (name, middle, px) => `<tr><th scope="row">${name}</th><td>${middle}</td>${px ? `<td>${num(px)} pixels` : '<td class="no">Never read'}</td></tr>`;
   const says = (ok, what) => { if (!ok) throw new Error(`color.html says ${what}, and tools/site/color-tests.json no longer agrees. Change the page.`); };
@@ -154,6 +161,9 @@ function colorPage(apps) {
     // The same picture at fewer screen pixels to a square, to find where a phone stops reading it.
     O_STEPS: [2, 1.5, 1].map(px => `<figure><div class="qr"><img src="orbit.png" width="${small.n + margin * 2}" height="${small.n + margin * 2}" style="width:${(small.n + margin * 2) * px}px" alt="Colour code for ${o.title}, ${px} pixels to a square"></div><figcaption class="mono">${(small.n + margin * 2) * px} pixels wide</figcaption></figure>`).join(''),
     O_WIDE: (small.n + margin * 2) * 3, O_SMALL: small.n + margin * 2, O_BW_SMALL: o.modules + margin * 2,
+    B_NAME: esc(arcadePage.match(/<title>([^<]+)/)[1]), B_KB: (moving.bytes / 1000).toFixed(1), B_BLOCKS: moving.count, B_FRAMES: moving.frames,
+    B_N: beam.frame(moving, 0).n, B_SIDE: sheet.side, B_ACROSS: sheet.across, B_ROOM: beam.room, B_BEST: Math.ceil(moving.count / 3), B_SPEED: 6,
+    B_TIMES: (moving.bytes / COLOR_LIMIT).toFixed(1), B_LIMIT_KB: BEAM_LIMIT / 1000, B_SHEET_KB: Math.round(sheet.png.length / 1000),
     P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: widest, P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...pluses.map(x => x.bytes)) / 1000).toFixed(1),
     P_KB: (size(plusLink) / 1000).toFixed(1), P_N: plus.n, P_SIDE: plus.n + margin * 2, P_TIMES: (size(plusLink) / o.bytes).toFixed(1), P_BW_N: plusBW,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),

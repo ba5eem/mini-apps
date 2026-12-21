@@ -58,6 +58,11 @@ exports.png = ({ n, codes }, { scale = 1, margin = 0, only } = {}) => {
       if (dark[2]) rows[at + 2] = 0;
     }
   }
-  const head = Buffer.alloc(13); head.writeUInt32BE(side); head.writeUInt32BE(side, 4); head.set([8, 2, 0, 0, 0], 8);
+  return pngOf(side, side, rows);
+};
+// A PNG from rows of red, green and blue bytes, each row starting with a zero.
+const pngOf = (w, h, rows) => {
+  const head = Buffer.alloc(13); head.writeUInt32BE(w); head.writeUInt32BE(h, 4); head.set([8, 2, 0, 0, 0], 8);
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', zlib.deflateSync(rows, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 };
+exports.pngOf = pngOf;

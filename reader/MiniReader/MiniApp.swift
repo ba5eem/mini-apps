@@ -13,12 +13,15 @@ nonisolated enum MiniAppError: LocalizedError, Equatable {
     case damaged
     /// One of the three layers of a colour code, without the other two.
     case colorLayer
+    /// One frame of a moving code, without the rest.
+    case beamPart
 
     var errorDescription: String? {
         switch self {
         case .notAMiniApp: "That doesn’t contain a nano app."
         case .damaged: "That nano app looks damaged. Try scanning or copying it again."
         case .colorLayer: "That’s one part of a colour code. Scan the whole code with Bitzy’s camera."
+        case .beamPart: "That’s one frame of a moving code. Point Bitzy’s camera at the code while it plays."
         }
     }
 }
@@ -37,6 +40,8 @@ nonisolated extension MiniApp {
 
         if ColorCode.isFirstLayer(text) {
             throw MiniAppError.colorLayer
+        } else if Beam.isPacket(text) {
+            throw MiniAppError.beamPart
         } else if text.lowercased().hasPrefix("miniapp:") {
             payload = String(text.dropFirst("miniapp:".count))
             if let packed = Data(packed: payload) {
@@ -60,6 +65,12 @@ nonisolated extension MiniApp {
         guard var data = Data(anyBase64: payload), !data.isEmpty else { throw MiniAppError.damaged }
         if isCompressed { data = try data.inflatedZlib() }
         guard let html = String(data: data, encoding: .utf8) else { throw MiniAppError.damaged }
+        self.init(title: Self.title(in: html), html: html)
+    }
+
+    /// From the packed bytes themselves, which is how a moving code delivers a nano app (see `Beam`).
+    init(packed: Data) throws {
+        guard let html = String(data: try packed.unpacked(), encoding: .utf8) else { throw MiniAppError.damaged }
         self.init(title: Self.title(in: html), html: html)
     }
 
@@ -88,7 +99,7 @@ nonisolated enum ScanResult: Equatable {
             do {
                 self = .app(try MiniApp(qrText: text))
                 return
-            } catch MiniAppError.damaged, MiniAppError.colorLayer {
+            } catch MiniAppError.damaged, MiniAppError.colorLayer, MiniAppError.beamPart {
                 result = .damaged
             } catch {
                 if result == .other, let url = Self.webLink(text) { result = .link(url) }
@@ -114,6 +125,12 @@ nonisolated struct Found: Identifiable, Equatable, Sendable {
         app = try MiniApp(qrText: text)
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         size = Data(packed: String(text.dropFirst("miniapp:".count)))?.count ?? text.count
+    }
+
+    /// A nano app that arrived as packed bytes, from a moving code.
+    init(app: MiniApp, size: Int) {
+        self.app = app
+        self.size = size
     }
 
     /// The first nano app among the codes in view, the same one `ScanResult` picks.
@@ -161,7 +178,7 @@ nonisolated struct ScanPause: Sendable {
     }
 }
 
-private nonisolated extension Data {
+nonisolated extension Data {
     /// The bytes of a packed nano app, or nil if the text isn't written with the packing alphabet.
     /// Three characters make two bytes, lowest first. A last pair of characters makes one byte.
     init?(packed text: String) {

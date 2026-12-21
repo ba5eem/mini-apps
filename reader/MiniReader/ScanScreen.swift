@@ -36,6 +36,20 @@ struct ScanScreen: View {
     @State private var colorFresh = 0
     /// The just-closed nano app whose card the person dismissed, so the card doesn't come straight back.
     @State private var hushed: String?
+    /// A moving code being gathered, a few packets from each video frame (see `Beam`).
+    @State private var beam: BeamCollector?
+    /// True while the camera that reads moving codes is the one running.
+    @State private var isReceiving = false
+    @State private var lastPacket = Date.distantPast
+    /// How many frames the moving-code camera has read since it last started.
+    @State private var beamReads = 0
+    /// True once the moving-code camera has run and read nothing. The ordinary camera then gathers
+    /// the code by itself, a third as fast, because it sees one of each frame's three codes.
+    @State private var plainOnly = false
+    /// The last moving code that was gathered whole, so seeing it again opens it at once.
+    @State private var beamed: (stream: UInt16, found: Found)?
+    /// A moving code the person turned down, left alone until it has been out of view for a while.
+    @State private var refused: (stream: UInt16, seen: Date)?
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
@@ -47,7 +61,9 @@ struct ScanScreen: View {
             .overlay(alignment: .top) { topBar }
             .overlay(alignment: .bottom) {
                 VStack(spacing: 12) {
-                    if let notice {
+                    if isReceiving, let beam {
+                        receiving(beam).transition(.move(edge: .bottom).combined(with: .opacity))
+                    } else if let notice {
                         card(notice).transition(.move(edge: .bottom).combined(with: .opacity))
                     } else if cameraStatus == .authorized && DataScannerViewController.isSupported {
                         Text("Point at a Bitzy code")
@@ -60,6 +76,19 @@ struct ScanScreen: View {
                 .padding()
             }
             .animation(.snappy, value: notice)
+            .animation(.snappy, value: isReceiving)
+            // Back to the ordinary camera once the moving code has been out of view for a while.
+            // What was gathered is kept, so pointing at the code again carries on from there.
+            .task(id: isReceiving) {
+                beamReads = 0
+                while isReceiving, !Task.isCancelled {
+                    try? await Task.sleep(for: .seconds(1))
+                    if Date.now.timeIntervalSince(lastPacket) > 6 {
+                        if !plainOnly && beamReads == 0 { plainOnly = true }
+                        isReceiving = false
+                    }
+                }
+            }
             // Asked the first time the camera is opened, so the question has some context.
             .task(id: isActive) {
                 guard isActive else { return }
@@ -67,7 +96,7 @@ struct ScanScreen: View {
                 cameraStatus = AVCaptureDevice.authorizationStatus(for: .video)
             }
             .onChange(of: isActive) { _, active in
-                if active { pause.value.resume() }
+                if active { pause.value.resume() } else { isReceiving = false; plainOnly = false }
             }
             .onChange(of: photo) { _, item in
                 guard let item else { return }
@@ -96,6 +125,8 @@ struct ScanScreen: View {
                     .buttonStyle(.ink(fill: .white, text: Brand.ink))
             }
             .environment(\.colorScheme, .dark)
+        } else if cameraStatus == .authorized && isReceiving && !plainOnly {
+            BeamView(onTexts: { beamReads += 1; read($0, fromCamera: true) })
         } else if cameraStatus == .authorized {
             ScannerView(isActive: isActive && scenePhase == .active, colorRetry: colorRetry, colorFresh: colorFresh,
                         onScan: { read($0, fromCamera: !$1) },
@@ -212,8 +243,84 @@ struct ScanScreen: View {
         .background(Color(.systemBackground), in: .rect(cornerRadius: 24))
     }
 
+    /// What shows while a moving code is being gathered.
+    private func receiving(_ beam: BeamCollector) -> some View {
+        VStack(spacing: 8) {
+            Text("Reading a moving code").font(.headline)
+            ProgressView(value: beam.progress)
+            // The percent sign comes from the formatter: typed into this text it would be read as a placeholder.
+            Text("\(beam.progress.formatted(.percent.precision(.fractionLength(0)))). Keep the whole code in view.")
+                .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
+            Button("Cancel") {
+                refused = (beam.stream, Date.now)
+                self.beam = nil
+                isReceiving = false
+            }
+            .font(.subheadline.weight(.semibold))
+            .frame(minHeight: 44)
+        }
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 20)
+        .padding(.top, 20)
+        .padding(.bottom, 8)
+        .frame(maxWidth: .infinity)
+        .background(Color(.systemBackground), in: .rect(cornerRadius: 24))
+    }
+
+    /// Takes in packets of a moving code from either camera, and opens the nano app once it is whole.
+    private func receive(_ packets: [BeamPacket]) {
+        for packet in packets {
+            // One that was just turned down stays quiet while it is still in view.
+            if let turnedDown = refused, turnedDown.stream == packet.stream {
+                if Date.now.timeIntervalSince(turnedDown.seen) < 3 {
+                    refused?.seen = .now
+                    continue
+                }
+                refused = nil
+            }
+            // One already gathered opens from memory, unless it was only just closed.
+            if let done = beamed, done.stream == packet.stream {
+                if pause.value.shouldSkip(done.found.id) {
+                    if hushed != done.found.id { notice = .justClosed(done.found) }
+                } else {
+                    hushed = nil
+                    notice = nil
+                    isReceiving = false
+                    onFound(done.found)
+                }
+                return
+            }
+            if beam?.stream != packet.stream || beam?.length != packet.length { beam = BeamCollector(packet) }
+            beam?.add(packet)
+            if beam != nil {
+                lastPacket = .now
+                notice = nil
+                isReceiving = true
+            }
+        }
+        guard let whole = beam, whole.isComplete else { return }
+        beam = nil
+        isReceiving = false
+        guard let data = whole.data(), let app = try? MiniApp(packed: data) else {
+            notice = .damaged
+            return
+        }
+        let found = Found(app: app, size: data.count)
+        beamed = (whole.stream, found)
+        hushed = nil
+        onFound(found)
+    }
+
     private func read(_ texts: [String], fromCamera: Bool) {
         guard isActive else { return }
+        var texts = texts
+        // Packets of a moving code are gathered, not opened one by one.
+        if fromCamera {
+            let packets = texts.compactMap { BeamPacket(text: $0) }
+            if !packets.isEmpty { receive(packets) }
+            texts.removeAll { Beam.isPacket($0) }
+        }
+        guard !texts.isEmpty else { return }
         switch ScanResult(texts) {
         case .app(let app):
             // A code that was just closed stays quiet while it is still in view.

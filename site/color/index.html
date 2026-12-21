@@ -81,6 +81,19 @@
 <details name="plus"><summary>Stack Plus <span class="mono">2.4 KB</span></summary><figure><div class="qr"><img src="stack-plus.png" width="101" height="101" style="--n:101" alt="Colour code for Stack Plus" loading="lazy"></div><figcaption class="mono">97 squares across. Stack is 0.9 KB.</figcaption></figure></details>
 </div>
 
+<h2>A code that moves</h2>
+<p>One colour code stops at 8,578 bytes. A screen doesn’t have to stop there: it can show one colour code after another, and the reader can keep what it reads until it has the whole nano app. This is the newest experiment here, and no real iPhone has read one yet.</p>
+<p>This is Plus Arcade: all 10 Plus games behind one menu, as one nano app of 16.8 KB. That is 2.0 times what one colour code holds. It is cut into 50 blocks of 336 bytes and shown as 70 frames, each a colour code 65 squares across.</p>
+<div class="beam" hidden data-sheet="arcade-frames.png" data-side="69" data-across="10" data-frames="70" data-speed="6">
+<div class="qr"><canvas width="69" height="69" style="--n:69" role="img" aria-label="Animated colour code for Plus Arcade"></canvas></div>
+<p class="mono" data-status aria-live="off"></p>
+<p class="row"><button data-play aria-pressed="false">Start</button><button data-slower>Slower</button><button data-faster>Faster</button></p>
+<p class="mono">It flickers quickly once started. The frames are a 135 KB picture, fetched when you press Start.</p>
+</div>
+<noscript><p>The moving code needs JavaScript to play.</p></noscript>
+<p>Each of the three colours in a frame carries a packet of its own, so a colour that doesn’t read costs a third of that frame and nothing else. The first 50 packets are the blocks themselves. Every packet after that is a different mix of about half the blocks, and any set of packets a little bigger than 50 can be untangled into the whole nano app. So the reader can start anywhere, miss frames and never has to wait for one particular frame to come round again. If every colour of every frame read, 17 frames would be enough.</p>
+<p>Bitzy is set to take a nano app of up to 100 KB this way. It only works from a screen.</p>
+
 <h2>How it works</h2>
 <p>Cyan ink soaks up red light and lets the rest through. Magenta soaks up green. Yellow soaks up blue. A camera records red, green and blue separately, so each of the three shows it a different code.</p>
 <div class="layers">
@@ -121,12 +134,14 @@
 <h2>Not known yet</h2>
 <ul>
 <li><b>How far away, and on paper.</b> Bitzy on a real iPhone has read colour codes from a computer screen down to one screen pixel to a square, held close. From how far it reads one, and how small a printed one can be, hasn’t been measured.</li>
+<li><b>A moving code, on a real iPhone.</b> Bitzy’s side is written, but it has never read one through a real camera. A test here photographs the frames off this page and joins them back into the nano app, which is not the same thing. How many frames a second a phone can keep up with is not known.</li>
 <li><b>A real printer.</b> Nothing here has been printed. Screens are the easy case, because their red, green and blue are clean.</li>
 <li><b>Other scanners.</b> Only Bitzy can read a colour code. The iPhone’s Camera sees one third of it.</li>
 <li><b>One-ink printing.</b> Stamps, engraving and black-and-white printers can’t make one, so the black-and-white code stays.</li>
 </ul>
 </div>
 </main>
-<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer"><a href="../">Home</a><a href="../library/">Library</a><a href="../color/" aria-current="page">Colour codes</a><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../about/#support">Support</a><a href="../about/#hire">Hire me</a><a href="https://github.com/ba5eem/mini-apps">GitHub</a></nav><p class="mono">This page weighs 195 KB before pictures. All 1147 nano apps together weigh 1676 KB.</p></footer>
+<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer"><a href="../">Home</a><a href="../library/">Library</a><a href="../color/" aria-current="page">Colour codes</a><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../about/#support">Support</a><a href="../about/#hire">Hire me</a><a href="https://github.com/ba5eem/mini-apps">GitHub</a></nav><p class="mono">This page weighs 200 KB before pictures. All 1147 nano apps together weigh 1676 KB.</p></footer>
+<script src="../color-beam.js" defer></script>
 </body>
 </html>

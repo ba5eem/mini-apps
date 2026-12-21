@@ -1,6 +1,6 @@
 <!--title: Colour codes-->
 <!--description: An experiment: three QR codes printed on top of each other in cyan, magenta and yellow, so one square holds three times as much.-->
-<!--files: color.css-->
+<!--files: color.css color-beam.js-->
 <main id="main">
 <div class="page color">
 <p class="mono">Research. An experiment, not a product yet.</p>
@@ -46,6 +46,19 @@
 {{P_LIST}}
 </div>
 
+<h2>A code that moves</h2>
+<p>One colour code stops at {{COLOR_LIMIT}} bytes. A screen doesn’t have to stop there: it can show one colour code after another, and the reader can keep what it reads until it has the whole nano app. This is the newest experiment here, and no real iPhone has read one yet.</p>
+<p>This is {{B_NAME}}: all {{P_COUNT}} Plus games behind one menu, as one nano app of {{B_KB}} KB. That is {{B_TIMES}} times what one colour code holds. It is cut into {{B_BLOCKS}} blocks of {{B_ROOM}} bytes and shown as {{B_FRAMES}} frames, each a colour code {{B_N}} squares across.</p>
+<div class="beam" hidden data-sheet="arcade-frames.png" data-side="{{B_SIDE}}" data-across="{{B_ACROSS}}" data-frames="{{B_FRAMES}}" data-speed="{{B_SPEED}}">
+<div class="qr"><canvas width="{{B_SIDE}}" height="{{B_SIDE}}" style="--n:{{B_SIDE}}" role="img" aria-label="Animated colour code for {{B_NAME}}"></canvas></div>
+<p class="mono" data-status aria-live="off"></p>
+<p class="row"><button data-play aria-pressed="false">Start</button><button data-slower>Slower</button><button data-faster>Faster</button></p>
+<p class="mono">It flickers quickly once started. The frames are a {{B_SHEET_KB}} KB picture, fetched when you press Start.</p>
+</div>
+<noscript><p>The moving code needs JavaScript to play.</p></noscript>
+<p>Each of the three colours in a frame carries a packet of its own, so a colour that doesn’t read costs a third of that frame and nothing else. The first {{B_BLOCKS}} packets are the blocks themselves. Every packet after that is a different mix of about half the blocks, and any set of packets a little bigger than {{B_BLOCKS}} can be untangled into the whole nano app. So the reader can start anywhere, miss frames and never has to wait for one particular frame to come round again. If every colour of every frame read, {{B_BEST}} frames would be enough.</p>
+<p>Mini Reader is set to take a nano app of up to {{B_LIMIT_KB}} KB this way. It only works from a screen.</p>
+
 <h2>How it works</h2>
 <p>Cyan ink soaks up red light and lets the rest through. Magenta soaks up green. Yellow soaks up blue. A camera records red, green and blue separately, so each of the three shows it a different code.</p>
 <div class="layers">
@@ -86,6 +99,7 @@
 <h2>Not known yet</h2>
 <ul>
 <li><b>How far away, and on paper.</b> Mini Reader on a real iPhone has read colour codes from a computer screen down to one screen pixel to a square, held close. From how far it reads one, and how small a printed one can be, hasn’t been measured.</li>
+<li><b>A moving code, on a real iPhone.</b> Mini Reader’s side is written, but it has never read one through a real camera. A test here photographs the frames off this page and joins them back into the nano app, which is not the same thing. How many frames a second a phone can keep up with is not known.</li>
 <li><b>A real printer.</b> Nothing here has been printed. Screens are the easy case, because their red, green and blue are clean.</li>
 <li><b>Other scanners.</b> Only Mini Reader can read a colour code. The iPhone’s Camera sees one third of it.</li>
 <li><b>One-ink printing.</b> Stamps, engraving and black-and-white printers can’t make one, so the black-and-white code stays.</li>

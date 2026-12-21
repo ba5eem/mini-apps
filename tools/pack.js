@@ -41,13 +41,21 @@ const squeeze = (html, limit) => {
   const small = zlib.brotliCompressSync(page, { params: { [B.BROTLI_PARAM_QUALITY]: 11, [B.BROTLI_PARAM_SIZE_HINT]: page.length } });
   const bytes = Buffer.concat([small, check(page)]);
   if (bytes.length > limit) throw new Error(`Too big: ${bytes.length} bytes, the limit is ${limit}.`);
+  // The reader gives a page this much room to unpack into (see unpacked() in MiniApp.swift).
+  if (page.length >= 1 << 18) throw new Error(`Too big: the page is ${page.length} bytes before packing, and the reader stops at ${1 << 18}.`);
   return PREFIX + write(bytes);
 };
+exports.write = write; exports.read = read; exports.check = check;
 exports.pack = html => squeeze(html, LIMIT);
 // The same text for a colour code (tools/color.js), which holds three times as much.
 const COLOR_LIMIT = 8578;
 exports.COLOR_LIMIT = COLOR_LIMIT;
 exports.packColor = html => squeeze(html, COLOR_LIMIT);
+// And for an animated code (tools/beam.js), which is as many colour codes as it takes, shown one after another.
+// The limit is a choice, not a wall: at this size the animation is about a minute long.
+const BEAM_LIMIT = 100000;
+exports.BEAM_LIMIT = BEAM_LIMIT;
+exports.packBeam = html => squeeze(html, BEAM_LIMIT);
 // How many bytes a packed app takes up in its code.
 exports.size = text => { const n = text.length - PREFIX.length; return (n / 3 | 0) * 2 + (n % 3 ? 1 : 0); };
 exports.unpack = text => {
