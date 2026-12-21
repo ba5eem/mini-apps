@@ -120,9 +120,14 @@ function library(apps) {
 // The colour codes page: the biggest app as an ordinary code and as a colour code, and what the tests in
 // tools/color-sim.py found. The page's sentences are checked against the test results, so they can't drift apart.
 function colorPage(apps) {
+  const says0 = (ok, what) => { if (!ok) throw new Error(`color.html says ${what}, and it isn't. Change the page.`); };
   const a = apps.reduce((x, y) => y.bytes > x.bytes ? y : x), code = color.layers(a.link), margin = 2;
   write('color/code.png', color.png(code, { margin }));
   color.INKS.forEach((ink, i) => write(`color/${ink.name}.png`, color.png(code, { margin, only: i })));
+  // A second, smaller pair for trying on a phone: one well-known app both ways, at the same square size.
+  const o = apps.find(x => x.id === 'orbit'), small = color.layers(o.link);
+  write('color/orbit.png', color.png(small, { margin }));
+  says0(small.n < o.modules, 'the colour code for Orbit is smaller than its black-and-white one');
   const t = JSON.parse(read('tools/site/color-tests.json')), num = n => n.toLocaleString('en-US');
   const row = (name, middle, px) => `<tr><th scope="row">${name}</th><td>${middle}</td>${px ? `<td>${num(px)} pixels` : '<td class="no">Never read'}</td></tr>`;
   const says = (ok, what) => { if (!ok) throw new Error(`color.html says ${what}, and tools/site/color-tests.json no longer agrees. Change the page.`); };
@@ -132,6 +137,8 @@ function colorPage(apps) {
   says(t.six.perfect && !t.six.blurred, '64 colours read from a perfect picture and fail with a blur');
   return {
     C_NAME: a.title, C_KB: a.kb, C_BW: a.qr, C_BW_N: a.modules, C_N: code.n, C_SIDE: code.n + margin * 2,
+    O_NAME: o.title, O_KB: o.kb, O_BW: o.qr, O_BW_N: o.modules, O_N: small.n, O_SIDE: small.n + margin * 2,
+    O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),
     C_NARROWER: Math.round((1 - code.n / a.modules) * 100), COLOR_LIMIT: num(COLOR_LIMIT),
     C_TIMES: (COLOR_LIMIT / LIMIT).toFixed(1).replace('.0', ''), C_ROOM: (COLOR_LIMIT / a.bytes).toFixed(1),
     T_PHOTOS: t.photos, T_APP_KB: (t.app.bytes / 1000).toFixed(1), T_FULL_N: t.full.squares, T_SIX_KB: (t.six.bytes / 1000).toFixed(1),
