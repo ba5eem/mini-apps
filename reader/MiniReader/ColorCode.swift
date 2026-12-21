@@ -46,11 +46,14 @@ nonisolated enum ColorCode {
     static func read(_ image: CIImage, known: [String] = []) -> (whole: String?, layers: [String]) {
         var found = known.filter { text in starts.contains { text.hasPrefix($0) } }
         if let whole = join(found) { return (whole, found) }
-        // Red light shows the cyan layer, green the magenta one and blue the yellow one.
-        let lights: [(start: String, alone: CIVector, apart: CIVector)] = [
-            (starts[1], CIVector(x: 1, y: 0, z: 0, w: 0), CIVector(x: 2, y: -0.6, z: -0.6, w: 0)),
-            (starts[0], CIVector(x: 0, y: 1, z: 0, w: 0), CIVector(x: -0.6, y: 2, z: -0.6, w: 0)),
-            (starts[2], CIVector(x: 0, y: 0, z: 1, w: 0), CIVector(x: -0.6, y: -0.6, z: 2, w: 0)),
+        // Red light shows the cyan layer, green the magenta one and blue the yellow one. `apart` takes
+        // the other colours away from each, for a screen or camera whose colours bleed into each
+        // other. A wide-colour screen showing an ordinary picture adds red to every green and cyan
+        // square, so red has green taken away hardest.
+        let lights: [(start: String, alone: CIVector, apart: [CIVector])] = [
+            (starts[1], CIVector(x: 1, y: 0, z: 0, w: 0), [CIVector(x: 2, y: -0.6, z: -0.6, w: 0), CIVector(x: 2.5, y: -1.5, z: 0, w: 0)]),
+            (starts[0], CIVector(x: 0, y: 1, z: 0, w: 0), [CIVector(x: -0.6, y: 2, z: -0.6, w: 0)]),
+            (starts[2], CIVector(x: 0, y: 0, z: 1, w: 0), [CIVector(x: -0.6, y: -0.6, z: 2, w: 0), CIVector(x: 0, y: -1, z: 2, w: 0)]),
         ]
         for picture in views(of: image) {
             for light in lights where !found.contains(where: { $0.hasPrefix(light.start) }) {
@@ -58,18 +61,20 @@ nonisolated enum ColorCode {
                 let grey = picture.applyingFilter("CIColorMatrix", parameters: [
                     "inputRVector": light.alone, "inputGVector": light.alone, "inputBVector": light.alone,
                 ])
-                // The same with the other two colours taken away, for a camera or screen whose
-                // colours bleed into each other.
-                let apart = picture.applyingFilter("CIColorMatrix", parameters: [
-                    "inputRVector": light.apart, "inputGVector": light.apart, "inputBVector": light.apart,
-                ])
+                var attempts = [grey, hard(grey)]
+                for apart in light.apart {
+                    let cleaned = picture.applyingFilter("CIColorMatrix", parameters: [
+                        "inputRVector": apart, "inputGVector": apart, "inputBVector": apart,
+                    ])
+                    attempts += [cleaned, hard(cleaned)]
+                }
                 // And with every part pushed towards black or white, compared with what is around
                 // it, for uneven light.
                 let reach = max(picture.extent.width, picture.extent.height) / 30
-                let bold = grey.clampedToExtent()
+                attempts.append(grey.clampedToExtent()
                     .applyingFilter("CIUnsharpMask", parameters: [kCIInputRadiusKey: reach, kCIInputIntensityKey: 4.0])
-                    .cropped(to: picture.extent)
-                for attempt in [grey, apart, bold] {
+                    .cropped(to: picture.extent))
+                for attempt in attempts {
                     let texts = codes(in: attempt).compactMap(\.messageString)
                     guard let layer = texts.first(where: { $0.hasPrefix(light.start) }) else { continue }
                     found.append(layer)
@@ -79,6 +84,16 @@ nonisolated enum ColorCode {
             if let whole = join(found) { return (whole, found) }
         }
         return (nil, found)
+    }
+
+    /// A grey picture with its dim parts made black and its bright parts white. A colour that should be
+    /// missing but shows faintly, up to about a third of full strength, goes to black.
+    private static func hard(_ grey: CIImage) -> CIImage {
+        let gain = CIVector(x: 4, y: 0, z: 0, w: 0)
+        return grey.applyingFilter("CIColorMatrix", parameters: [
+            "inputRVector": gain, "inputGVector": gain, "inputBVector": gain,
+            "inputBiasVector": CIVector(x: -1.4, y: -1.4, z: -1.4, w: 0),
+        ])
     }
 
     /// The picture to try, closest first: the code alone at a size that is easy to read, then the
