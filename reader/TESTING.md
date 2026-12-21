@@ -80,6 +80,8 @@ With the fourth build: from a fresh start the camera noticed the colour code eve
 | C10 | On that card, tap Dismiss and keep the camera on the code | The card stays away. Point away for three seconds and back: the app opens. |
 | C11 | After closing a colour code's app, tap the three-circles button with the code in view | One shutter sound, then the found screen. |
 
+With the fifth build the cards and the button work. Orbit as a colour code (65 squares across, against 109 in black and white) opened from a computer screen at 3, 2 and 1 screen pixels to a square. It did not read at 1.5 pixels to a square, which a screen draws blurred.
+
 ## What did not change
 
 Pages can now show `alert()`, `confirm()` and `prompt()` (before, WebKit skipped them silently). The network block, per-app storage, the hardware bridge, the bundle identifier, the `miniapp:` address and the saved-data keys.
