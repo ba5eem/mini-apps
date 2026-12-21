@@ -85,6 +85,8 @@ struct Wordmark: View {
 struct Mosaic: View {
     private static let side = 11
     private static let corners = [(0, 0), (0, 8), (8, 0)]   // row and column of each 3 by 3 corner
+    /// The color of the three corners. On a background that turns dark, pass `.primary`.
+    var ink = Brand.ink
 
     var body: some View {
         GeometryReader { box in
@@ -104,11 +106,11 @@ struct Mosaic: View {
                 ForEach(0..<Self.corners.count, id: \.self) { i in
                     let big = cell * 3 + gap * 2
                     RoundedRectangle(cornerRadius: cell * 0.5, style: .continuous)
-                        .strokeBorder(Brand.ink, lineWidth: cell * 0.6)
+                        .strokeBorder(ink, lineWidth: cell * 0.6)
                         .frame(width: big, height: big)
                         .overlay {
                             RoundedRectangle(cornerRadius: cell * 0.12, style: .continuous)
-                                .fill(i == 0 ? Brand.hot : Brand.ink)
+                                .fill(i == 0 ? Brand.hot : ink)
                                 .frame(width: cell * 0.76, height: cell * 0.76)
                         }
                         .offset(x: CGFloat(Self.corners[i].1) * step, y: CGFloat(Self.corners[i].0) * step)

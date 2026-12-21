@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
 const dir = path.join(__dirname, 'site'), font = f => `data:font/woff2;base64,${fs.readFileSync(path.join(dir, f)).toString('base64')}`;
 (async () => {
   const apps = [];
-  for (const entry of JSON.parse(fs.readFileSync(path.join(__dirname, '../apps/catalog.json'), 'utf8'))) apps.push(await loadApp(entry));
+  for (const entry of JSON.parse(fs.readFileSync(path.join(__dirname, '../apps/catalog.json'), 'utf8'))) apps.push(await loadApp(entry, { files: false }));
   const browser = await chromium.launch(), shoot = async (html, width, height, file) => {
     const page = await browser.newPage({ viewport: { width, height } });
     await page.setContent(html); await page.evaluate(() => document.fonts.ready);

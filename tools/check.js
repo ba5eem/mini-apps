@@ -7,7 +7,9 @@ const catalog = JSON.parse(fs.readFileSync(path.join(apps, 'catalog.json'), 'utf
 const problems = [], seen = new Set();
 const fail = (file, why) => problems.push(`${file}: ${why}`);
 
-const icons = {};
+const icons = {}, titles = {};
+// The part of the phone each mini() call needs, as the catalog's "uses" names it.
+const HARDWARE = { location: 'GPS', torch: 'Camera flash', buzz: 'vibration', nfc: 'NFC', altitude: 'Barometer', steps: 'Step counter', face: 'Face ID' };
 for (const entry of catalog) {
   const { file, kind, category, about } = entry, id = path.basename(file || '', '.html');
   if (!file || !fs.existsSync(path.join(apps, file))) { fail(file, 'file not found'); continue; }
@@ -18,6 +20,16 @@ for (const entry of catalog) {
   if (!fs.existsSync(path.join(apps, 'previews', `${id}.jpg`))) fail(file, `no preview at apps/previews/${id}.jpg (run npm run previews)`);
   const html = fs.readFileSync(path.join(apps, file), 'utf8');
   if (!/<title>[^<]+<\/title>/.test(html)) fail(file, 'no <title>');
+  if (!html.startsWith('<!DOCTYPE html>')) fail(file, "doesn't start with <!DOCTYPE html>");
+  // Two apps with one name can't be told apart in the library or in Mini Reader.
+  const title = (html.match(/<title>([^<]+)<\/title>/) || [])[1];
+  if (title) { if (titles[title]) fail(file, `same title "${title}" as ${titles[title]}`); else titles[title] = file; }
+  // What an app asks the phone for has to be listed, so the library can say so. iPhones have no navigator.vibrate.
+  if (/navigator\.vibrate/.test(html)) fail(file, "uses navigator.vibrate, which does nothing on an iPhone: use mini('buzz', ...)");
+  for (const [, call] of html.matchAll(/mini\(\s*['"`](\w+)/g)) {
+    const part = HARDWARE[call];
+    if (part && !(entry.uses || '').toLowerCase().includes(part.toLowerCase())) fail(file, `calls mini('${call}') but "uses" in the catalog doesn't list ${part}`);
+  }
   if (!/name=icon content=[^ >"']+/.test(html)) fail(file, 'no icon meta, unquoted');
   // Each app gets its own icon, so people can tell them apart in the reader.
   const icon = (html.match(/name=icon content=([^ >"']+)/) || [])[1];

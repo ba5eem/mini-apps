@@ -124,7 +124,9 @@ export default function start({ apps, calm, fits, open, isOpen }) {
   composer.addPass(new OutputPass());
 
   /* ---------- sizes: how many tiles across, how far back the camera stands, how long the page is ---------- */
-  let cols, rows, fitD, visH, topM, overW = 0, overPx = 0, wallTop, yc0, sideways, vw = 1, vh = 1, dirty = true;
+  let cols, rows, fitD, visH, topM, overW = 0, overPx = 0, wallTop, yc0, sideways, vw = 1, vh = 1, dirty = true, started = false;
+  // The frames stop while the wall is at rest. Anything that changes the picture calls this to start them again.
+  function poke() { if (started && !running) { clock.getDelta(); frame(); } }
   function drawArt() {
     const cell = Math.min(64, Math.floor(4096 / Math.max(cols, rows)));
     art.width = cols * cell; art.height = rows * cell;
@@ -135,7 +137,7 @@ export default function start({ apps, calm, fits, open, isOpen }) {
       actx.globalAlpha = fits(a) ? 1 : .1;
       actx.fillText(a.i, (j % cols + .5) * cell, (((j / cols) | 0) + .54) * cell);
     });
-    artTex.needsUpdate = true; dirty = true;
+    artTex.needsUpdate = true; dirty = true; poke();
   }
   function layout() {
     vw = view.clientWidth; vh = view.clientHeight;
@@ -176,6 +178,7 @@ export default function start({ apps, calm, fits, open, isOpen }) {
     const s = -show.getBoundingClientRect().top;
     if (!calm) target = cl(s / (STORY * vh));
     qT = overPx ? cl((s - STORY * vh) / overPx) : 0;
+    poke();
   }
   addEventListener('scroll', readScroll, { passive: true });
   const STOPS = [0, .27, .52, .76, 1];
@@ -203,7 +206,7 @@ export default function start({ apps, calm, fits, open, isOpen }) {
 
   /* ---------- picking a tile ---------- */
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), look = { x: 0, y: 0 };
-  let hover = -1; const lift = new Float32Array(NA), shade = new Float32Array(NA).fill(1);
+  let hover = -1, hopping = 0; const lift = new Float32Array(NA), shade = new Float32Array(NA).fill(1);
   const label = j => `${apps[j].t}, ${apps[j].kb} KB, ${apps[j].g}`;
   function at(e) {
     if (!live()) return -1;
@@ -213,10 +216,10 @@ export default function start({ apps, calm, fits, open, isOpen }) {
     const hit = ray.intersectObject(mesh, false)[0], j = hit ? hit.instanceId >> 2 : -1;
     return j >= 0 && fits(apps[j]) ? j : -1;
   }
-  const setHover = j => { if (j !== hover) { hover = j; dirty = true; } };
+  const setHover = j => { if (j !== hover) { hover = j; dirty = true; poke(); } };
   canvas.addEventListener('pointermove', e => {
     const r = canvas.getBoundingClientRect();
-    look.x = (e.clientX - r.left) / r.width - .5; look.y = (e.clientY - r.top) / r.height - .5; dirty = true;
+    look.x = (e.clientX - r.left) / r.width - .5; look.y = (e.clientY - r.top) / r.height - .5; dirty = true; poke();
     if (e.pointerType === 'touch') return;
     setHover(at(e));
     canvas.style.cursor = hover >= 0 ? 'pointer' : '';
@@ -253,7 +256,6 @@ export default function start({ apps, calm, fits, open, isOpen }) {
   function frame() {
     running = false;
     if (!seen || document.hidden || isOpen()) return;       // started again when the view is back
-    running = true; requestAnimationFrame(frame);
     const dt = Math.min(clock.getDelta(), .05);
     const ease = r => 1 - Math.exp(-dt * r);
     let moving = dirty || p !== target || q !== qT || p < 1;
@@ -264,7 +266,8 @@ export default function start({ apps, calm, fits, open, isOpen }) {
       if (lift[j] !== l) { lift[j] += (l - lift[j]) * ease(14); if (Math.abs(l - lift[j]) < .003) lift[j] = l; moving = true; }
       if (shade[j] !== s) { shade[j] += (s - shade[j]) * ease(8); if (Math.abs(s - shade[j]) < .003) shade[j] = s; moving = true; }
     }
-    if (!moving) return;                                    // the wall is at rest: nothing to redraw
+    if (!moving) return;                                    // the wall is at rest: no more frames until something changes
+    running = true; requestAnimationFrame(frame);
     dirty = false;
     if (!calm) time += dt;
     chrome();
@@ -329,7 +332,7 @@ export default function start({ apps, calm, fits, open, isOpen }) {
   canvas.addEventListener('webglcontextrestored', wake);
   layout();
   if (location.hash === '#wall') { toWall(false); readScroll(); }
-  p = target; q = qT; chrome(); frame();
+  p = target; q = qT; chrome(); started = true; frame();
 
   return {
     // The search or a category button changed what is showing.
@@ -338,11 +341,14 @@ export default function start({ apps, calm, fits, open, isOpen }) {
     hop(ids, done) {
       let i = 0;
       const next = () => {
-        if (i === ids.length) { setHover(-1); return done(); }
+        if (i === ids.length) { hopping = 0; setHover(-1); return done(); }
         setHover(apps.findIndex(a => a.id === ids[i]));
-        setTimeout(next, 70 + i++ * 16);
+        hopping = setTimeout(next, 70 + i++ * 16);
       };
+      clearTimeout(hopping);   // a second press starts again instead of running beside the first
       next();
     },
+    // Stops a hop that is under way, when something else opens an app first.
+    stopHop() { clearTimeout(hopping); hopping = 0; },
   };
 }

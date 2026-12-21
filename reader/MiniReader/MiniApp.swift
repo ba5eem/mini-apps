@@ -113,7 +113,8 @@ nonisolated struct Found: Identifiable, Equatable, Sendable {
     init(text: String) throws {
         app = try MiniApp(qrText: text)
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        size = Data(packed: String(text.dropFirst("miniapp:".count)))?.count ?? text.count
+        let packed = text.lowercased().hasPrefix("miniapp:") ? Data(packed: String(text.dropFirst("miniapp:".count))) : nil
+        size = packed?.count ?? text.utf8.count
     }
 
     /// The first nano app among the codes in view, the same one `ScanResult` picks.

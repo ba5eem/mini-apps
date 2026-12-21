@@ -84,7 +84,8 @@ struct ExploreView: View {
         .task {
             guard !hasLoaded else { return }
             // A new order each time Bitzy starts, so there is always something unseen at the top.
-            all = ExploreApp.bundled().shuffled()
+            // The file is well over a megabyte, so it is read off the main thread.
+            all = await Task.detached { ExploreApp.bundled().shuffled() }.value
             hasLoaded = true
         }
     }

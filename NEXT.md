@@ -1,6 +1,6 @@
 # Next
 
-The website redesign is live, with all 540 nano apps in the mosaic and the library.
+The website redesign is live, with every nano app in the catalog in the mosaic and the library.
 
 Waiting on the owner for:
 

@@ -30,7 +30,8 @@ const hsl = hex => {
   return [h * 60, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l];
 };
 
-async function loadApp({ file, kind, category, about, uses }) {
+// `files: false` only reads the app, for tools/make-art.js, and writes nothing into site/.
+async function loadApp({ file, kind, category, about, uses }, { files = true } = {}) {
   const html = read('apps', file).trim(), link = pack(html), id = path.basename(file, '.html');
   const find = (re, what) => { const m = html.match(re); if (!m) throw new Error(`${file} has no ${what}`); return esc(m[1]); };
   const color = find(/name=theme-color content=(#(?:[0-9a-f]{3}){1,2})\b/i, 'theme-color');
@@ -38,10 +39,10 @@ async function loadApp({ file, kind, category, about, uses }) {
   // The code's squares, four to a letter, so the library can draw it only when someone asks for it.
   let bits = '';
   for (let i = 0; i < code.data.length; i += 4) bits += ((code.data[i] << 3) | (code.data[i + 1] << 2) | (code.data[i + 2] << 1) | code.data[i + 3]).toString(16);
-  write(`library/a/${id}.json`, JSON.stringify({ link, n: code.size, bits }));
+  if (files) write(`library/a/${id}.json`, JSON.stringify({ link, n: code.size, bits }));
   const svg = await QR.toString(link, { type: 'svg', errorCorrectionLevel: 'L', margin });
   const title = find(/<title>([^<]+)/, 'title');
-  copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
+  if (files) copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
   return {
     id, kind, category, about, uses, link, color, title, ink: ink(color), icon: find(/name=icon content=([^ >]+)/, 'icon'),
     modules: code.size, bytes: size(link), kb: (size(link) / 1000).toFixed(1),
@@ -169,7 +170,7 @@ function colorPage(apps) {
   };
 }
 
-const FOOT = [['', 'Home'], ['library/', 'Library'], ['color/', 'Colour codes'], ['about/', 'About'], ['privacy/', 'Privacy']];
+const FOOT = [['', 'Home'], ['library/', 'Library'], ['color/', 'Colour codes'], ['idea/', 'Suggest an app'], ['about/', 'About'], ['privacy/', 'Privacy']];
 const pages = [];
 function page(name, dir, values) {
   let body = read('tools/site', `${name}.html`);
@@ -216,7 +217,7 @@ ${extra.filter(f => f.endsWith('.js')).map(f => `<script src="${ROOT}${f}" defer
     return v;
   });
   // The pages are written with the name Mini Reader. To rename it everywhere, change readerName in package.json.
-  const named = html.replaceAll('Mini Reader', esc(readerName));
+  const named = html.replaceAll('Mini Reader', esc(readerName)).replaceAll('Mini%20Reader', encodeURIComponent(readerName));
   // What a first visit downloads: this page, its styles and scripts and the two fonts. Pictures come on top.
   const shared = ['style.css', ...extra, ...later.filter(f => !/LICENSE$/.test(f)), 'fraunces.woff2', 'fraunces-italic.woff2'].reduce((n, f) => n + fs.statSync(path.join(root, 'tools/site', f)).size, 0);
   const kb = Math.round((Buffer.byteLength(named) + shared) / 1000);
@@ -263,6 +264,8 @@ if (require.main === module) (async () => {
     // One filter button per category that has apps, in the categories' order.
     CATEGORY_BUTTONS: CATEGORIES.map(c => [c, apps.filter(a => a.category === c.id).length]).filter(([, n]) => n)
       .map(([c, n]) => `<button aria-pressed="false" data-show="${c.id}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)} ${n}</button>`).join(''),
+    // The idea page opens GitHub's own form (.github/ISSUE_TEMPLATE/app-idea.yml) with the answers filled in.
+    IDEA_LINK: `${REPO}/issues/new`, IDEA_CATEGORIES: CATEGORIES.map(c => `<option>${esc(c.name)}</option>`).join(''),
     ...library(apps),
     ...colorPage(apps),
   };
@@ -270,11 +273,17 @@ if (require.main === module) (async () => {
   // Two libraries are kept: 2 is the flat code, 3 is the cube that opens into a wall. libraryVersion in package.json picks one.
   page(`library${libraryVersion}`, 'library/', values);
   page('color', 'color/', values);
+  page('idea', 'idea/', values);
   page('about', 'about/', values);
   page('privacy', 'privacy/', values);
   page('get', 'get/', values);
   for (const f of STATIC) copy(`tools/site/${f}`, f);
   write('icon.svg', icon(apps));
+  // Codes and previews of apps that are no longer in the catalog are removed.
+  const ids = new Set(apps.map(x => x.id));
+  for (const [dir, ext] of [['library/a', '.json'], ['previews', '.jpg']]) {
+    for (const f of fs.readdirSync(path.join(root, 'site', dir))) if (f.endsWith(ext) && !ids.has(path.basename(f, ext))) fs.rmSync(path.join(root, 'site', dir, f));
+  }
   // The library as the iPhone app carries it, for its Explore screen: each app's name, emoji, color, line
   // of description, category and the same text its QR code holds. The app reads it from its own bundle.
   const plain = t => t.replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]);

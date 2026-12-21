@@ -69,13 +69,18 @@ struct ScanScreen: View {
             .onChange(of: isActive) { _, active in
                 if active { pause.value.resume() }
             }
+            // Coming back from Settings, where the camera may just have been allowed.
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { cameraStatus = AVCaptureDevice.authorizationStatus(for: .video) }
+            }
             .onChange(of: photo) { _, item in
                 guard let item else { return }
                 photo = nil
                 Task {
-                    guard let data = try? await item.loadTransferable(type: Data.self),
-                          case let texts = qrTexts(inImage: data), !texts.isEmpty
-                    else { notice = .noCodeInPhoto; return }
+                    guard let data = try? await item.loadTransferable(type: Data.self) else { notice = .noCodeInPhoto; return }
+                    // A colour code takes many looks at a full-size photo, so it is read off the main thread.
+                    let texts = await Task.detached { qrTexts(inImage: data) }.value
+                    guard !texts.isEmpty else { notice = .noCodeInPhoto; return }
                     read(texts, fromCamera: false)
                 }
             }

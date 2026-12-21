@@ -36,6 +36,7 @@ npm run deploy
 - The mosaic on the home page is drawn by `mosaic()` in `tools/build-site.js` from the catalog. After adding apps, run `node tools/make-art.js` to redraw the link preview picture (needs Playwright).
 - Every number on the site comes from the build. Don't type sizes or counts into templates.
 - Keep the `miniapp:` prefix and the `/get/` page address. Printed codes depend on both.
+- The `/idea/` page sends nothing itself. It opens GitHub's own form (`.github/ISSUE_TEMPLATE/app-idea.yml`, label `app idea`) with the answers filled in; keep the field names in the page and the form the same. Anything that posts for the visitor would need a server and a secret, so ask first.
 - Colour codes are research. Say so wherever they appear, and keep the `/color/` page's "Not known yet" list true.
 - Only claim what works today. See "What it must not claim yet" in `docs/research-and-positioning.md`.
 - No analytics, cookies, trackers or third-party scripts on the site.
