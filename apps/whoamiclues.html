@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Who Am I Clues</title><meta name=icon content=🎩><meta name=theme-color content=#4a3a8c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation;-webkit-user-select:none;user-select:none;background:#4a3a8c}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}::placeholder{color:#fffb}h1{position:absolute;top:62px;left:16px;margin:0;font-size:24px}.o{display:block;width:100%;margin:8px 0;min-height:56px}.on{background:#fff;color:#000}.c{background:#fff1;border-radius:20px;padding:22px;margin:12px 0;text-align:center}.c b{display:block;font-size:26px;line-height:1.25;margin:8px 0}small{opacity:.8}textarea{width:100%;height:120px;-webkit-user-select:text;user-select:text}ol{padding-left:22px;margin:8px 0}li{margin:8px 0;font-size:19px}.r{display:flex;gap:8px}.r>*{flex:1}</style><h1>🎩 Who Am I Clues</h1><div id=V></div><script>
+// ===== CONTENT =====
+let D=`Penguin|I live where it is cold, mostly in the south|I cannot fly|I am a very good swimmer|I am black and white|I am a bird that waddles
+Moon|People have walked on me|I have no air|I cause the tides|I go through phases|I light up the night sky
+Piano|I have pedals|I have 88 keys on a full size|I have strings inside|My keys are black and white|You play me with your fingers
+Volcano|I can be dormant for centuries|I am a kind of mountain|I have a crater|Ash can pour from me|Lava comes out of me
+Honeybee|I dance to give directions|I live with thousands of sisters|I visit flowers|I can sting|I make honey
+Rainbow|I need sun and rain together|I am an arc|You can never reach my end|I have seven named colors|I appear in the sky after rain
+Octopus|I have three hearts|I have blue blood|I can squirt ink|I live in the sea|I have eight arms
+Lighthouse|I stand by the sea|I am tall and often striped|Ships watch for me|I warn of rocks|I shine a turning light at night
+Giraffe|I sleep very little|My tongue is dark and long|I live in Africa|I eat leaves from treetops|I have the longest neck
+Pyramid|I am thousands of years old|I am in Egypt|A pharaoh was buried in me|I am made of huge stone blocks|I have four triangle sides
+Kangaroo|I carry my baby in a pouch|I live in Australia|I have a long strong tail|I cannot walk backward easily|I hop
+Elephant|I can hear through my feet|I have the biggest ears|I have tusks|I am the largest land animal|I have a trunk
+Spider|I am not an insect|I have eight legs|Some of me catch flies|I spin silk|I build webs
+Cactus|I can live years without rain|I store water|I grow in the desert|I am a plant|I have spines
+Owl|I can turn my head very far|I fly silently|I hunt at night|I hoot|I am a bird with big eyes
+Shark|I have no bones, only cartilage|I lose and regrow teeth|I live in the ocean|I have a fin on my back|I am a feared fish`.split('\n').map(l=>l.split('|'))
+// ===== CONTENT =====
+let K=[],c,s=0,t=0,b=0,r=0,d=0
+try{b=+localStorage.wb||0}catch(e){}
+let nx=()=>{if(!K.length)K=D.map((_,i)=>i).sort(()=>Math.random()-.5);c=D[K.pop()];s=1;d=0;r++;dr()},
+dn=w=>{d=1;if(w)t+=6-s;if(r>=10&&t>b){b=t;try{localStorage.wb=b}catch(e){}}dr()},
+dr=()=>{let h
+if(!r)h=`<p>Read the clues aloud one at a time. Guess with fewer clues for more points: 5 for the first, 1 for the last. Ten rounds a game.</p><div class=c>Best game<b>${b} points</b></div><button class="o on" onclick=nx()>Start</button>`
+else h=`<small>Round ${r} of 10 · ${t} points</small><div class=c><ol>${c.slice(1,s+1).map(x=>`<li>${x}</li>`).join('')}</ol>${d?`<b>${c[0]}</b>`:''}</div>`+(d?r<10?`<button class="o on" onclick=nx()>Next</button>`:`<div class=c>Game over<b>${t} points</b>${t>=b?'New best!':'Best: '+b}</div><button class="o on" onclick=r=t=0,nx()>Play again</button>`:`<div class=r><button class=on onclick=dn(1)>Guessed it! +${6-s}</button>${s<5?`<button onclick=s++,dr()>Next clue</button>`:`<button onclick=dn(0)>Give up</button>`}</div>`)
+V.innerHTML=h}
+dr()</script>

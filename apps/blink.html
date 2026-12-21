@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Blink</title><meta name=icon content=👁‍🗨><meta name=theme-color content=#111><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#111;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,R,u,v,s=0,b=0,on=0,w=0,l=0,A,E,f=0
+try{b=+localStorage['blink']||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let C=(r,f,z,a=0,e=P)=>{x.strokeStyle=f;x.lineWidth=z;x.beginPath();x.arc(u,v,r,a,e);x.stroke()}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let S=q=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=q;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(A.destination);o.start();o.stop(t+.2)}catch(e){}}
+let Z=()=>{S(880+s*20);f=1;try{self.mini&&mini('buzz','light')}catch(e){}}
+let O=n=>{on=0;S(120);b=Math.max(b,s);w=n+500;try{localStorage['blink']=b}catch(e){}}
+let Q=(a,c)=>{a=(a-c)%P;return Math.abs(a<-P/2?a+P:a>P/2?a-P:a)}
+let a,t,N=()=>{a=0;s=0;E=[];t=1;on=1}
+let H1=()=>{a+=Math.PI;S(660);f=.5}
+onpointerdown=n=>{n=performance.now();if(on)H1(n);else if(n>w)N()}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#111';x.fillRect(0,0,W,H);f=Math.max(0,f-e*4)
+R=Math.min(W,H)*.38;u=W/2;v=H/2+20
+let p=q=>[u+R*Math.cos(q),v+R*Math.sin(q)]
+C(R,'#333',4);D(u,v,18,'#fa0');if(on){var sp=1.2+Math.min(s,60)*.02;a+=e*sp;t-=e
+if(t<0){t=Math.max(.4,1.2-s*.02);let q=Math.random()<.5?a+sp*.9:a+Math.PI+sp*.9;E.push([q+(Math.random()-.5)*.4,-.5])}
+var[X,Y]=p(a)
+E=E.filter(o=>{o[1]+=e;if(o[1]<0){x.strokeStyle='#fa04';x.lineWidth=12;x.beginPath();x.moveTo(u,v);x.lineTo(...p(o[0]));x.stroke();return 1}
+let rr=o[1]*R*1.1,i=u+rr*Math.cos(o[0]),j=v+rr*Math.sin(o[0]);D(i,j,9,'#fa0');Math.hypot(X-i,Y-j)<22&&O(n);if(rr>R+30){s++;return 0}return 1})
+}D(...p(a||0),14+f*10,'#fff');D(...p((a||0)+Math.PI),5,'#666')
+if(on)T(s,90,48);else{x.fillStyle='#1119';x.fillRect(0,0,W,H);T('BLINK',v-40,48);T(E?`Score ${s}   Best ${b}`:'Tap to jump across. Dodge the shots.',v,E?22:15);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',v+36,18)}
+requestAnimationFrame(F)}
+F(0)</script>

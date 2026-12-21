@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Desert Facts</title><meta name=icon content=🦂><meta name=theme-color content=#a0522d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#a0522d;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:56px}h1{margin:0 0 16px;font-size:24px;line-height:1.2;min-height:4.8em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}#x{font:500 16px/1.4 system-ui;min-height:4.2em;opacity:1}.m{background:#fff;color:#a0522d}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><p id=x></p><script>
+// ===== CONTENT =====
+let N=10,KEY='df',CH=['Fact','Partly','Myth']
+let DATA=`Deserts are always hot.|2|Myth. A desert is defined by low rainfall. Antarctica is the largest desert of all, and the Gobi has freezing winters.
+Desert nights can be very cold.|0|Fact. Dry air and clear skies let heat escape fast, so temperatures can fall by 20 °C or more after sunset.
+Most deserts are covered in sand dunes.|2|Myth. Only about a fifth of the world's deserts are sandy. Most are rock, gravel or salt flats.
+Camels store water in their humps.|2|Myth. Humps store fat. Camels survive by losing very little water and drinking a lot at once.
+More people drown in some deserts than die of thirst.|1|Partly. Flash floods in dry riverbeds are a real killer, because rain far away can arrive with no warning.
+The Sahara was once green.|0|Fact. Around 6,000 to 11,000 years ago it had lakes, grass, hippos and people herding cattle.
+Cacti grow naturally in Africa's deserts.|2|Myth. Cacti are native to the Americas. Africa's lookalikes are mostly euphorbias, a different family.
+The Atacama has places where rain has not been recorded for years.|0|Fact. Some weather stations there have gone years with no measurable rain.
+Mirages are only in your mind.|2|Myth. A mirage is real light bent by hot air near the ground. It can even be photographed.
+Many desert animals come out mainly at night.|0|Fact. Foxes, rodents and snakes avoid the heat by being active after dark.
+Deserts cover about a third of Earth's land.|0|Fact. Counting cold deserts, dry lands cover roughly a third of the land surface.
+Sand dunes stay in one place.|2|Myth. Wind moves dunes, some by tens of meters a year.
+Desert soil holds no life.|2|Myth. Crusts of bacteria, lichens and mosses hold desert soil together and take decades to recover from footprints.
+It never snows in the Sahara.|2|Myth. Snow has fallen near Aïn Séfra in Algeria several times in recent decades.
+Death Valley holds the record for the hottest air temperature measured.|0|Fact. 134 °F (56.7 °C) was recorded there in 1913, still the official world record.
+Desert plants have deep roots.|1|Partly. Some, like mesquite, reach tens of meters down; many cacti instead spread shallow roots to catch brief rain.`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement("button");b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split("\n").map(q=>q.split("|")),b=+save(KEY)||0,i,s,L
+let next=()=>{x.textContent="";if(i==N){b=Math.max(b,s);save(KEY,b);t.textContent="Best "+b+" of "+N;m.textContent="You got "+s+" of "+N;return g.replaceChildren(btn("Play again",start,"m"))}
+let [q,r,w]=L[i++],done
+t.textContent=i+" of "+N+" · Score "+s+" · Best "+b;m.textContent=q
+g.replaceChildren(...CH.map((v,k)=>btn(v,e=>{if(done)return;done=1;if(k==r)s++;else e.target.className="z"
+g.children[r].className="y";x.textContent=w;g.append(btn("Next",next,"m"))})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

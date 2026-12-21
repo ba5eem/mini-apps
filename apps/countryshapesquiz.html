@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Country Shapes Quiz</title><meta name=icon content=🏴><meta name=theme-color content=#21506b><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#21506b;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 14px;font-size:24px;line-height:1.15}p{margin:0 0 12px;opacity:.85}canvas{width:min(100%,38dvh);aspect-ratio:1;display:block;margin:0 auto 14px}.m{background:#fff;color:#21506b}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><canvas id=c width=600 height=600></canvas><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='Which country has this shape?',N=10,ASK=q=>(draw(q),TITLE)
+let DATA=`Italy:AIJEdAkEkKdMdUlfwkvn9w8y2uy014w/rwmrenUcSWLSEW,Chile:HBCtAyD8H/L/J7F6DzJNLJIA,Australia:AUCpHqckjqmnmrvx0x5u/e+Z0OyHvGuArMjJlDeBaDZHVGIR,India:AcJmQ7T/Y6ZupgrgqVxYyd8R5PxSpSkVaRZNWLUBQAMDMHOIMOEVFX,France:O3RjLbAWASPROKYMfBkArI/P8Z0j4m5x8015u3m5m+,Spain:AEHAmC/J/MzStcwhkuZuTzPtKrJoMmKcMaOMCL,United States:ABhAtFuJ6G+D/G3M1R2TvaxfwhubnancibeeegZbWbUYPZIXAJ,Mexico:AATDWCdIhGqPpXvh4d4a/Z+g2j4m0pwlrnZdFCQVKS,Vietnam:AENATCYHSMPSSZZfexY2T3L/L3WvWlNUIRKMELAI,Madagascar:aAfPR8J/D8AwFgDZFTNRUM,Iceland:OiKVAOMBUHjFxA6B5P/T6dygmpLl,South Africa:AcHzN3X0j02l9c/V7O5ByApGkNZORUNLNbGdDb`
+let draw=q=>{let x=c.getContext('2d'),A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',p=SH[q],P=[],w=0,h=0
+for(let i=0;i<p.length;i+=2){let u=A.indexOf(p[i]),v=A.indexOf(p[i+1]);P.push([u,v]);w=Math.max(w,u);h=Math.max(h,v)}
+x.clearRect(0,0,600,600);x.beginPath();for(let[u,v]of P)x.lineTo(300+(u-w/2)*8.5,300+(v-h/2)*8.5)
+x.closePath();x.fillStyle='#f4e3b5';x.strokeStyle='#fff';x.lineWidth=6;x.lineJoin='round';x.fill();x.stroke()}
+let SH={};DATA=DATA.split(',').map(s=>{let[k,v]=s.split(':');SH[k]=v;return k+':'+k}).join(',')
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

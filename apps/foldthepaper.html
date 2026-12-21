@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fold and Punch</title><meta name=icon content=🧻><meta name=theme-color content=#21303d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(20px + env(safe-area-inset-bottom));background:#21303d;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:12px;min-height:52px}h1{margin:0 0 6px;font-size:30px;line-height:1.1}p{margin:0 0 12px;color:#cdd9e3}canvas{display:block;margin:0 auto 12px}#o{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:340px;margin:0 auto 12px}#o button{padding:8px;background:#ffffff18}#o .y{background:#3fb37f}#o .n{background:#d8574f}#nx{width:100%;max-width:340px;background:#f6c94c;color:#21303d}[hidden]{display:none!important}</style><h1 id=m></h1><p id=t></p><canvas id=c></canvas><div id=o></div><button id=nx hidden></button><script>
+let r=0,sc=0,B=0,F,H,R,A,rnd=n=>Math.random()*n|0,k=devicePixelRatio
+try{B=localStorage.fp|0}catch(e){}
+let cut=(g,[a,s])=>{g=[...g];let i=a?1:0;g[i+2]/=2;if(s)g[i]+=g[i+2];return g}
+let mir=(m,g,a)=>{let n=m;for(let i=0;i<16;i++)if(m>>i&1){let x=i%4,y=i>>2;a?y=2*g[1]+g[3]-1-y:x=2*g[0]+g[2]-1-x;n|=1<<y*4+x}return n}
+let rg=fs=>{let gs=[[0,0,4,4]];fs.map(f=>gs.push(cut(gs.at(-1),f)));return gs}
+let open=(fs,m)=>{let gs=rg(fs);for(let i=fs.length;i--;)m=mir(m,gs[i],fs[i][0]);return m}
+let pick=(g,n)=>{let m=0;while(n--)m|=1<<(g[1]+rnd(g[3]))*4+g[0]+rnd(g[2]);return m}
+let deal=()=>{let n=r<3?1:r<7?2:3,w=4,h=4;F=[];while(F.length<n){let a=rnd(2);if((a?h:w)<2)continue;a?h/=2:w/=2;F.push([a,rnd(2)])}
+R=rg(F);let G=R.at(-1),P=r<5?1:2;H=pick(G,P);let ok=open(F,H),s=new Set([ok]),q=0
+while(s.size<4&&q++<200){let v=q%3?open(q%2?F:F.map(([a,b])=>[a,1-b]),pick(G,P)):ok^1<<rnd(16);v&&s.add(v)}
+A=[...s].sort(()=>Math.random()-.5);r++;m.textContent=`Fold and Punch · ${r}/10`;t.textContent='Fold along each red line the way the arrow points, then punch. Which pattern shows when you unfold it?';nx.hidden=1
+draw();o.innerHTML='';A.map(v=>{let b=document.createElement('button'),e=document.createElement('canvas');sq(e,130,v);b.append(e);b.onclick=()=>ans(b,v==ok);o.append(b)});o.okv=ok}
+let dot=(x,X,Y,u,m)=>{x.fillStyle='#21303d';for(let i=0;i<16;i++)if(m>>i&1){x.beginPath();x.arc(X+u*(i%4+.5),Y+u*((i>>2)+.5),u*.22,0,7);x.fill()}}
+let sq=(e,z,m)=>{e.width=e.height=z*k;e.style.cssText=`width:${z}px;height:${z}px;margin:0`;let x=e.getContext('2d');x.scale(k,k);x.fillStyle='#f4efe4';x.fillRect(4,4,z-8,z-8);dot(x,4,4,(z-8)/4,m)}
+let draw=()=>{let n=R.length,W=Math.min(innerWidth-32,360),z=Math.min(110,(W-(n-1)*10)/n),x=c.getContext('2d'),u=(z-8)/4;c.width=W*k;c.height=(z+24)*k;c.style.width=W+'px';x.scale(k,k);x.textAlign='center'
+R.map(([p,q,w,h],j)=>{let X=(W-n*z-(n-1)*10)/2+j*(z+10)+4,f=F[j];x.strokeStyle='#fff4';x.strokeRect(X,4,z-8,z-8);x.fillStyle='#f4efe4';x.fillRect(X+p*u,4+q*u,w*u,h*u)
+if(f){let a=f[0],L=a?q+h/2:p+w/2;x.fillStyle='#d8574f';a?x.fillRect(X+p*u,3+L*u,w*u,3):x.fillRect(X+L*u-1,4+q*u,3,h*u);x.font='bold 22px system-ui';x.fillText('←↑→↓'[a+2*f[1]],X+(p+w/2)*u,12+(q+h/2)*u)}else dot(x,X,4,u,H)
+x.fillStyle='#cdd9e3';x.font='13px system-ui';x.fillText(f?'Fold '+(j+1):'Punch',X+z/2-4,z+16)})}
+let ans=(b,y)=>{if(!nx.hidden)return;[...o.children].map((e,i)=>A[i]==o.okv&&(e.className='y'));y?sc++:b.className='n';t.textContent=y?'Right!':'Not quite. Green is right.';nx.hidden=0;nx.textContent=r<10?'Next':'See score'}
+nx.onclick=()=>{if(r<10)return deal();if(sc>B){B=sc;try{localStorage.fp=B}catch(e){}}m.textContent=`You got ${sc} of 10`;t.textContent='Best: '+B+' of 10';o.innerHTML='';c.width=0;nx.textContent='Play again';r=sc=0}
+deal()</script>

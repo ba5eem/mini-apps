@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Weave</title><meta name=icon content=👘><meta name=theme-color content=#2a1530><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2a1530;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W=innerWidth,H=innerHeight,u,v,s=0,b=0,on=0,w=0,l=0,A,E,M=Math.random,Q=Math.hypot,X,d,R,t,Y,J
+try{b=+localStorage.weave||0}catch(e){}
+let S=(f,d=.1,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let Z=m=>{try{self.mini&&mini('buzz',m).catch(()=>{})}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let C=(X,Y,r,f,z)=>{x.strokeStyle=x.shadowColor=f;x.lineWidth=z;x.beginPath();x.arc(X,Y,Math.max(0,r),0,P);x.stroke()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y);x.shadowBlur=14}
+let O=n=>{if(!on)return;on=0;b=Math.max(b,s);w=performance.now()+600;try{localStorage.weave=b}catch(e){}S(90,.5,'square');Z('error')}
+let N=()=>{s=0;on=1;E=1;X=W/2;d=1;R=[];t=0;J=[]}
+onpointerdown=n=>{if(on){d=-d;S(500,.04)}else if(performance.now()>w)N()}
+
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;u=W/2;v=H/2;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#2a1530';x.fillRect(0,0,W,H);x.shadowBlur=14
+if(on){let V=Math.min(330,150+s*6),Y=H*.72,g=Math.max(56,120-s*2.5);X+=d*V*e;if(X<20){X=20;d=1}if(X>W-20){X=W-20;d=-1}
+J.push([X,Y]);J=J.map(p=>[p[0],p[1]+V*.7*e]).filter(p=>p[1]<H);t-=e
+if(t<0){t=Math.max(.55,1.2-s*.02);R.push([130,40+M()*(W-80-g)])}
+x.strokeStyle=x.shadowColor='#fc6';x.lineWidth=3;x.beginPath();J.map(p=>x.lineTo(p[0],p[1]));x.stroke()
+R=R.filter(o=>{let p=o[0];o[0]+=V*.7*e;x.fillStyle=x.shadowColor='#b6f';x.fillRect(0,o[0]-5,o[1],10);x.fillRect(o[1]+g,o[0]-5,W,10)
+if(p<Y&&o[0]>=Y){if(X<o[1]+8||X>o[1]+g-8)O(n);else{s++;S(600+s*10,.06)}}return o[0]<H+10})
+D(X,Y,7,'#fff');x.fillRect(X-1,Y-26,3,26);T(s,90,40)}else{C(u,v-150,46,'#b6f',4);T('👘',v-134,44);T('WEAVE',v-40,48);E?T(`Score ${s}   Best ${b}`,v,22):'Tap to turn the needle. Pass through the open stitches.'.split('. ').map((m,i)=>T(m,v+i*22,16,'#cde'));T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',v+70,20)}
+requestAnimationFrame(F)}
+F(0)</script>

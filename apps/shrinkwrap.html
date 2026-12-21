@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Shrink Wrap</title><meta name=icon content=🪹><meta name=theme-color content=#1e1433><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1e1433;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,b=0,s=0,on=0,w=0,l=0,A,u,v,r,E,f=0,Q,g=0,M=Math.random
+try{b=+localStorage.sw||0}catch(e){}
+let B=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.15);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.15)}catch(e){}}
+let D=(X,Y,q,c)=>{x.fillStyle=c;x.beginPath();x.arc(X,Y,q,0,P);x.fill()}
+let T=(m,y,z,c)=>{x.fillStyle=c||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let J=()=>{let m=Math.min(W,H-200)*.42,d=m*(.45+M()*.35),n=Math.max(24,64-s*2);u=W/2+(M()-.5)*W*.3;v=H/2+60+(M()-.5)*H*.15;r=m+40;g=0
+E=[[d,1]];let a=0;E.push([d-n-M()*20,0]);for(let i=0;i<3+M()*4;i++)E.push([M()*(d-10),0]);for(let i=0;i<4+s/3;i++)E.push([d+14+M()*m*.6,M()<.6]);E=E.map(e=>[u+e[0]*Math.cos(a+=2.4+M()),v+e[0]*Math.sin(a),e[1]])}
+let O=n=>{on=0;f=.4;b=Math.max(b,s);w=n+700;B(140);try{localStorage.sw=b;self.mini&&mini('buzz','heavy')}catch(e){}}
+let I=()=>E.filter(e=>Math.hypot(e[0]-u,e[1]-v)<r)
+onpointerdown=()=>{let n=performance.now();if(on){let i=I();if(!i.length||i.some(e=>e[2]))O(n);else{s+=i.length;B(500+i.length*60);J()}}else if(n>w){s=0;Q=1;on=1;J();B(440)}}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=f>0?'#4a1525':'#1e1433';x.fillRect(0,0,W,H);f-=e;if(!E)J()
+if(on){r-=e*(55+s*1.5);if(r<0)O(n)}
+if(E){for(let d of E)D(d[0],d[1],8,d[2]?'#ff4d6d':'#ffc93c');x.lineWidth=4;x.strokeStyle=on?'#5ff':'#5ff6';x.beginPath();x.arc(u,v,Math.max(0,r),0,P);x.stroke()}
+if(on)T(s,70,46);else{T('SHRINK WRAP',100,36);T(Q?`Score ${s}   Best ${b}`:'Tap when the ring holds only gold.',H-130,Q?22:15,'#dcf');T(b&&!Q?`Best ${b}. Tap to play`:'Tap to play',H-94,18,'#ffc93c')}
+requestAnimationFrame(F)}
+F(0)</script>

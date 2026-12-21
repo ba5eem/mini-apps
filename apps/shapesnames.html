@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Name the Shape</title><meta name=icon content=🔹><meta name=theme-color content=#b5482a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#b5482a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 auto 16px;width:min(70vw,250px);aspect-ratio:1;background:#fff;border-radius:24px;display:grid;place-content:center}svg{width:min(60vw,210px);height:min(60vw,210px)}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#b5482a}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT =====
+let N=10,C=['#e63946','#2a9d8f','#e9a400','#3a6ee8','#8e44ad','#f07a1a']
+let P=(n,r=40,a=-90)=>[...Array(n)].map((_,i)=>{let t=(a+i*360/n)*Math.PI/180;return[50+r*Math.cos(t),50+r*Math.sin(t)]})
+let poly=p=>`<polygon points="${p.map(q=>q.map(v=>v.toFixed(1))).join(' ')}"/>`
+let SH={circle:'<circle cx=50 cy=50 r=40 />',oval:'<ellipse cx=50 cy=50 rx=44 ry=28 />',triangle:poly(P(3,44,-90).map(([x,y])=>[x,y+8])),square:poly(P(4,48,45)),rectangle:'<rect x=6 y=26 width=88 height=48 />',rhombus:poly([[50,6],[80,50],[50,94],[20,50]]),trapezoid:poly([[28,26],[72,26],[94,74],[6,74]]),parallelogram:poly([[26,28],[94,28],[74,72],[6,72]]),pentagon:poly(P(5,44)),hexagon:poly(P(6,44,0)),heptagon:poly(P(7,44)),octagon:poly(P(8,44,22.5)),star:poly(P(10).map((q,i)=>i%2?P(10,18)[i]:P(10,44)[i])),semicircle:'<path d="M6 66A44 44 0 0 1 94 66Z"/>',heart:'<path d="M50 88C20 66 6 50 6 32A22 22 0 0 1 50 24A22 22 0 0 1 94 32C94 50 80 66 50 88Z"/>',crescent:'<path d="M60 8A42 42 0 1 0 60 92A34 34 0 1 1 60 8Z"/>'}
+let NO={square:'rectangle rhombus parallelogram',rectangle:'parallelogram square',rhombus:'parallelogram square',circle:'oval',oval:'circle'}
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let A=Object.keys(SH),b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.innerHTML='<b style="color:#b5482a;font-size:28px">'+s+' of '+N+'</b>';return g.replaceChildren(btn('Play again',start,'m'))}
+let r=L[i++],w=new Set([r]),x=(NO[r]||'').split(' '),done;while(w.size<4){let v=A[rnd(A.length)];if(!x.includes(v))w.add(v)}
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b
+m.innerHTML=`<svg viewBox="0 0 100 100" fill=${C[rnd(6)]}><g transform="rotate(${r=='rectangle'||r=='trapezoid'||r=='parallelogram'||r=='semicircle'||r=='heart'?0:rnd(4)*15-15} 50 50)">${SH[r]}</g></svg>`
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix([...A]).slice(0,N);next()}
+start()</script>

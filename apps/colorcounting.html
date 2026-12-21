@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Color Counting</title><meta name=icon content=🫟><meta name=theme-color content=#2a2340><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#2a2340;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:64px;font-size:26px}p{margin:0 0 8px;opacity:.9}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}#g.o{grid-template-columns:1fr}.y{background:#2b6!important}.z{background:#d33!important}.m{background:#fd3;color:#222}canvas{width:100%;max-width:380px;margin:0 auto;aspect-ratio:1;flex:none;background:#fff;border-radius:20px}#h{min-height:2.7em;margin-top:8px}</style><p id=t></p><canvas id=c width=600 height=600></canvas><p id=h></p><div id=g></div><script>
+let x=c.getContext('2d'),rnd=n=>Math.random()*n|0,save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let btn=(t,f,k)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(k)b.className=k;return b}
+let C=[['red','#e22'],['blue','#26e'],['green','#1a4'],['yellow','#eb0'],['purple','#93c']],K=[['#e22','#f63','#e2a'],['#26e','#3ad','#55a'],['#1a4','#8c2','#087'],['#eb0','#f90','#cc4'],['#93c','#c4c','#64b']],SH=['circle','square','triangle']
+let b=+save('b')||0,s,r=0,n,busy,t0
+let info=()=>t.textContent='Round '+Math.min(r+1,10)+'/10 · Score '+(s||0)+' · Best '+b
+let menu=m=>{g.className='o';h.textContent=m;g.replaceChildren(btn(s==null?'Start':'Play again',go,'m'))}
+let go=()=>{s=0;r=0;round()}
+let shape=(k,a,q,z,col)=>{x.fillStyle=col;x.beginPath();k==0?x.arc(a,q,z,0,7):k==1?x.rect(a-z,q-z,2*z,2*z):(x.moveTo(a,q-z*1.15),x.lineTo(a+z*1.1,q+z*.8),x.lineTo(a-z*1.1,q+z*.8));x.fill()}
+let round=()=>{if(r>9){if(s>b)b=s,save('b',b);info();return menu('Done! '+s+' points. Try to beat '+b+'.')}
+info();busy=0;g.className='';let ci=rnd(5),hard=r>3,sk=r>5?rnd(3):-1,tot=14+r*3+rnd(6),p=[],z=r>6?22:28;n=0
+while(p.length<tot){let a=40+Math.random()*520,q=40+Math.random()*520;if(p.every(([u,v])=>(u-a)**2+(v-q)**2>(2*z+6)**2))p.push([a,q])}
+x.clearRect(0,0,600,600);for(let [a,q] of p){let tc=Math.random()<.35,k=rnd(3),col;if(tc)col=K[ci][0];else{let o=hard&&Math.random()<.6?K[ci][1+rnd(2)]:K[(ci+1+rnd(4))%5][rnd(3)];col=o}
+if(tc&&(sk<0||k==sk))n++;shape(k,a,q,z,col)}
+h.innerHTML='Count the <b style=color:'+C[ci][1]+'>'+C[ci][0]+(sk<0?' shapes':' '+SH[sk]+'s')+'</b>';let o=[n];while(o.length<4){let v=n+rnd(7)-3;if(v>=0&&!o.includes(v))o.push(v)}o.sort((a,b)=>a-b)
+g.replaceChildren(...o.map(v=>btn(v,e=>pick(e.target,v))));t0=Date.now()}
+let pick=(e,v)=>{if(busy)return;busy=1;let ok=v==n;if(ok)s+=Math.max(10,100-((Date.now()-t0)/150|0));e.className=ok?'y':'z';[...g.children].map(q=>q.textContent==n&&(q.className='y'));h.textContent=ok?'Right!':'It was '+n;r++;info();setTimeout(round,ok?700:1500)}
+for(let i=0;i<40;i++)shape(rnd(3),30+rnd(540),30+rnd(540),26,K[rnd(5)][rnd(3)]);info();menu('Count only the shapes in the named color as fast as you can. Lookalike shades join in later.')
+</script>

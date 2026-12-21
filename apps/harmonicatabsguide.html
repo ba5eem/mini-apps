@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Harmonica Tabs</title><meta name=icon content=😗><meta name=theme-color content=#4a2c5e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 14px max(24px,env(safe-area-inset-bottom));background:#4a2c5e;color:#fff;font:16px/1.4 system-ui;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0}p{margin:6px 0 10px;opacity:.85}#H{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}#H div{display:grid;gap:3px;text-align:center;font-size:13px}button{font:inherit;color:inherit;border:0;border-radius:10px;background:#fff2;min-height:48px;padding:0}#H b{font-size:15px}.u{background:#f9a8d455}.d{background:#93c5fd44}.on{background:#fde047!important;color:#222}#S{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}#S button{padding:8px}#S .on{font-weight:700}#tb{font:600 19px/1.7 ui-monospace,monospace;word-spacing:4px;min-height:70px;background:#0003;border-radius:12px;padding:10px}#tb i{font-style:normal;border-radius:6px;padding:0 2px}</style><h1>Harmonica Tabs</h1><p>10-hole harmonica in C. A plain number means blow into that hole, a minus means draw (breathe in). Tap a hole to hear it.</p><div id=H></div><div id=S></div><div id=tb></div><script>
+let U=[60,64,67,72,76,79,84,88,91,96],W=[62,67,71,74,77,81,83,86,89,93],N='C C# D D# E F F# G G# A A# B'.split(' '),A,cur=0,tm=[]
+let S={'Mary Had a Little Lamb':'5 -4 4 -4 5 5 5 | -4 -4 -4 | 5 6 6 | 5 -4 4 -4 5 5 5 5 -4 -4 5 -4 4',
+'Twinkle, Twinkle':'4 4 6 6 -6 -6 6 | -5 -5 5 5 -4 -4 4 | 6 6 -5 -5 5 5 -4 | 6 6 -5 -5 5 5 -4',
+'Ode to Joy':'5 5 -5 6 6 -5 5 -4 4 4 -4 5 5 -4 -4 | 5 5 -5 6 6 -5 5 -4 4 4 -4 5 -4 4 4',
+'When the Saints':'4 5 -5 6 | 4 5 -5 6 | 4 5 -5 6 5 4 5 -4 | 5 5 -4 4 4 5 6 6 -5 | 5 -5 6 5 4 -4 4',
+'Row Your Boat':'4 4 4 -4 5 | 5 -4 5 -5 6 | 7 7 7 6 6 6 5 5 5 4 4 4 | 6 -5 5 -4 4',
+'Scale (C major)':'4 -4 5 -5 6 -6 -7 7 | 7 -7 -6 6 -5 5 -4 4'}
+let el=(t,p,c)=>{let e=document.createElement(t);e.textContent=p;e.className=c||'';return e}
+let K={},snd=m=>{A=A||new AudioContext;A.resume();let o=A.createOscillator(),q=A.createOscillator(),g=A.createGain(),n=A.currentTime,f=440*2**((m-69)/12)
+o.type='sawtooth';q.type='square';o.frequency.value=f;q.frequency.value=f*1.004;let l=A.createBiquadFilter();l.frequency.value=f*4
+g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.08,n+.04);g.gain.setValueAtTime(.08,n+.3);g.gain.linearRampToValueAtTime(0,n+.45)
+o.connect(l);q.connect(l);l.connect(g).connect(A.destination);o.start();q.start();o.stop(n+.5);q.stop(n+.5)}
+let lit=k=>{for(let b of H.querySelectorAll('button'))b.classList.toggle('on',b.k==k)}
+for(let i=0;i<10;i++){let d=el('div'),u=el('button',N[U[i]%12],'u'),w=el('button',N[W[i]%12],'d');u.k=i+1+'';w.k='-'+(i+1)
+u.onclick=w.onclick=e=>{let k=e.target.k;snd(k<0?W[-k-1]:U[k-1]);lit(k);setTimeout(()=>lit(),400)};d.append(u,el('b',i+1),w);H.append(d)}
+let show=t=>{cur=t;try{localStorage.ht=t}catch(e){};tm.map(clearTimeout);tm=[];tb.innerHTML='';let j=0
+S[t].split(' ').map(k=>{if(k=='|')return tb.append(el('br'));let i=el('i',k);tb.append(i,' ');let d=j++*450
+tm.push(setTimeout(()=>{snd(k<0?W[-k-1]:U[k-1]);lit(k);for(let z of tb.children)z.className='';i.className='on'},d+300))})
+tm.push(setTimeout(()=>{lit();for(let z of tb.children)z.className=''},j*450+700))
+for(let b of S_.children)b.classList.toggle('on',b.textContent==t)}
+let S_=document.getElementById('S');for(let t in S){let b=el("button",t);b.onclick=()=>show(t);S_.append(b)}
+try{cur=localStorage.ht}catch(e){};cur=S[cur]?cur:'Mary Had a Little Lamb'
+tb.textContent='Pick a song to hear it and follow the tab: '+S[cur];for(let b of S_.children)b.classList.toggle('on',b.textContent==cur)</script>

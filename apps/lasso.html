@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Lasso</title><meta name=icon content=🐎><meta name=theme-color content=#0b1020><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b1020;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,G='#0b1020',K='lasso'
+try{b=+localStorage[K]||0}catch(e){}
+let Z=(f,d=.1,y='sine')=>{try{A=A||new AudioContext();let o=A.createOscillator(),g=A.createGain(),q=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,q);g.gain.exponentialRampToValueAtTime(.001,q+d);o.connect(g).connect(A.destination);o.start();o.stop(q+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowColor=x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=Math.max(b,s|0);w=n+600;try{localStorage[K]=b}catch(e){}Z(110,.5,'sawtooth')}
+let M=(t,h,v)=>{T(t,v-60,46);T(on===0&&w?`Score ${s|0}   Best ${b}`:h,v-20,w?22:16);T(b?`Best ${b} · Tap to play`:'Tap to play',v+20,18,'#9ab')}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle=G;x.fillRect(0,0,W,H);x.shadowBlur=12;x.lineCap='round'
+U(n,e);requestAnimationFrame(F)}
+let a=0,q=-1,lv,S=[],t,L,th
+let N=()=>{s=0;lv=3;S=[];t=.4;q=-1;on=1}
+onpointerdown=()=>{on?q<0&&(q=0,Z(300,.08,'triangle')):performance.now()>w&&N()}
+let U=(n,e)=>{let u=W/2,v=H/2+50;L=Math.min(W,H-200)*.47
+x.strokeStyle='#1d2a44';x.lineWidth=2;x.beginPath();x.arc(u,v,L,0,P);x.stroke()
+if(!on)return D(u,v,10,'#4ef'),M('LASSO','Tap to throw. Catch the stars.',200)
+if(q<0)a+=e*(2.3+s*.05);else if((q+=e/.55)>=1)q=-1
+let d=q<0?24:24+(L-24)*Math.sin(Math.PI*q),X=u+d*Math.cos(a),Y=v+d*Math.sin(a)
+x.strokeStyle='#a86';x.lineWidth=2;x.beginPath();x.moveTo(u,v);x.lineTo(X,Y);x.stroke()
+x.shadowColor=x.strokeStyle='#fd6';x.lineWidth=3;x.beginPath();x.arc(X,Y,13,0,P);x.stroke();D(u,v,10,'#4ef')
+if((t-=e)<0){t=Math.max(.5,1.7-s*.04);let r=Math.random()<.5;S.push([r?-15:W+15,Math.max(150,Math.min(H-50,v+(Math.random()-.5)*L*1.6)),(r?1:-1)*(45+s*2+Math.random()*35)])}
+x.font='26px system-ui'
+S=S.filter(o=>{o[0]+=o[2]*e;x.shadowColor=x.fillStyle='#ff8';x.fillText('★',o[0],o[1]+9)
+if(q>=0&&Math.hypot(o[0]-X,o[1]-Y)<27)return s++,Z(520+s%8*70),0
+if(o[0]<-20||o[0]>W+20){lv--;Z(150,.25,'square');lv<1&&O(n);return 0}return 1})
+T(s,95,44);T('♥'.repeat(lv),135,20,'#f68')}
+F(0)</script>

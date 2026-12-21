@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><title>Area and Perimeter</title><meta name=icon content=⏹️><meta name=theme-color content=#14213d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;background:#14213d;color:#fff;font:17px system-ui;display:flex;flex-direction:column;padding:0 16px calc(16px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:none}h1{margin:56px 0 0;font-size:20px;height:64px}h1 small{display:block;font-weight:400;font-size:14px;color:#a9def9;margin-top:4px}canvas{width:100%;aspect-ratio:1}#o{flex:1;font-size:18px;line-height:1.45;padding:10px 0}b{color:#fca311}.y{color:#80ed99}#o~div{display:flex;gap:8px}button{flex:1;height:54px;border:0;border-radius:12px;background:#fca311;color:#14213d;font:700 18px system-ui}button:active{background:#fff}#z{background:#33415c;color:#fff}</style><h1>Area and Perimeter<small id=s></small></h1><canvas id=c></canvas><div id=o></div><div><button id=z>Clear</button><button id=n>New challenge</button></div><script>
+let G=10,g=Array(G*G).fill(0),T,ok,sol=0,pm,x=c.getContext('2d'),r=n=>Math.random()*n|0
+try{sol=+localStorage.arp||0}catch(e){}
+let ms=a=>{let A=0,P=0;a.forEach((v,i)=>{if(v){A++;let X=i%G,Y=i/G|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{let u=X+dx,w=Y+dy;if(u<0||w<0||u>=G||w>=G||!a[w*G+u])P++})}});return[A,P]}
+function nw(){let a=Array(G*G).fill(0),k=4+r(Math.min(14,4+sol)),i=44;a[i]=1;for(let n=1;n<k;){let f=a.map((v,j)=>v?j:-1).filter(j=>j>=0),b=f[r(f.length)],[dx,dy]=[[1,0],[-1,0],[0,1],[0,-1]][r(4)],X=b%G+dx,Y=(b/G|0)+dy,j=Y*G+X;if(X>=0&&Y>=0&&X<G&&Y<G&&!a[j]){a[j]=1;n++}}T=ms(a);ok=0;g.fill(0);draw()}
+function draw(){let W=c.clientWidth,d=devicePixelRatio,u=W/G;c.width=c.height=W*d;x.setTransform(d,0,0,d,0,0)
+g.forEach((v,i)=>{x.fillStyle=v?'#fca311':'#1f2f52';x.fillRect(i%G*u+1,(i/G|0)*u+1,u-2,u-2)});x.strokeStyle='#fff';x.lineWidth=3;x.beginPath()
+g.forEach((v,i)=>{if(!v)return;let X=i%G,Y=i/G|0,e=(u2,w)=>u2<0||w<0||u2>=G||w>=G||!g[w*G+u2];if(e(X,Y-1)){x.moveTo(X*u,Y*u);x.lineTo(X*u+u,Y*u)}if(e(X,Y+1)){x.moveTo(X*u,Y*u+u);x.lineTo(X*u+u,Y*u+u)}if(e(X-1,Y)){x.moveTo(X*u,Y*u);x.lineTo(X*u,Y*u+u)}if(e(X+1,Y)){x.moveTo(X*u+u,Y*u);x.lineTo(X*u+u,Y*u+u)}});x.stroke()
+let[A,P]=ms(g),hit=T&&A==T[0]&&P==T[1];if(hit&&!ok){ok=1;sol++;try{localStorage.arp=sol}catch(e){}}
+s.textContent=`Challenges solved: ${sol}`
+o.innerHTML=`Area <b>${A}</b> square units · Perimeter <b>${P}</b> units<br>`+(T?`Goal: area <b>${T[0]}</b> and perimeter <b>${T[1]}</b>`+(hit?'<br><span class=y>Solved! Try a different shape or a new challenge.</span>':''):'Tap or drag squares to build a shape.')}
+let at=e=>{let b=c.getBoundingClientRect(),X=(e.clientX-b.left)/b.width*G|0,Y=(e.clientY-b.top)/b.height*G|0;return X>=0&&Y>=0&&X<G&&Y<G?Y*G+X:-1}
+c.onpointerdown=e=>{let i=at(e);if(i<0)return;pm=g[i]?0:1;c.setPointerCapture(e.pointerId);g[i]=pm;draw()}
+c.onpointermove=e=>{if(pm==null)return;let i=at(e);if(i>=0&&g[i]!=pm){g[i]=pm;draw()}}
+c.onpointerup=()=>pm=null;z.onclick=()=>{g.fill(0);draw()};n.onclick=nw;onresize=draw;nw()</script>

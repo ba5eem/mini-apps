@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Spot the Change</title><meta name=icon content=🧑‍🔬><meta name=theme-color content=#2a1f3d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));color:#fff;font:600 18px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:#123;background:#fff;border:0;border-radius:14px;padding:14px 26px;min-height:56px}h1{margin:0;font-size:24px}p{margin:8px 0;opacity:.85;min-height:1.4em}body{background:#2a1f3d;padding-top:110px}.g{display:grid;gap:4px;margin:8px auto;width:min(80vw,28dvh)}.g b{aspect-ratio:1;border-radius:8px;background:#fff1;display:grid;place-items:center;line-height:1}#B b{background:#fff2}#B .z{outline:3px solid #e44}#B .y,#A .y{outline:3px solid #3c7}small{display:block;opacity:.6;font-size:13px}</style><h1 id=h></h1><p id=t></p><small>Before</small><div class=g id=A></div><small>After: tap what changed</small><div class=g id=B></div><button id=go>Start</button><script>
+let S=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Bs=+S('sb')||0,sc=0,tl=0,on=0,T,X,n,R=a=>Math.random()*a|0
+let sh='●▲■◆★♥',co=['#f55','#fc3','#4d8','#4af','#d7f']
+let z=m=>{if(self.mini)mini('buzz',m).catch(e=>0)}
+let hd=()=>h.textContent='Score '+sc+' · '+Math.max(0,Math.ceil(tl))+'s · Best '+Bs
+let cell=(c,v,s)=>{c.textContent=sh[v[0]];c.style.color=co[v[1]];c.style.fontSize=s+'px';c.className=''}
+let round=()=>{n=3+Math.min(4,sc/3|0);let m=n*n,s=Math.min(240,innerHeight*.28)/n*.55,V=[];for(let i=0;i<m;i++)V.push([R(6),R(5)]);X=R(m)
+let W=V.map(v=>v.slice()),q=R(2);W[X][q]=(W[X][q]+1+R(q?4:5))%(q?5:6)
+;[A,B].forEach((g,j)=>{g.innerHTML='';g.style.gridTemplateColumns='repeat('+n+',1fr)';(j?W:V).forEach((v,i)=>{let c=document.createElement('b');cell(c,v,s);if(j)c.onpointerdown=()=>tap(i,c);g.append(c)})})}
+let tap=(i,c)=>{if(!on)return;if(i==X){sc++;z('light');round()}else{c.className='z';tl-=3;z('error')}hd()}
+let end=()=>{on=0;clearInterval(T);B.children[X].className=A.children[X].className='y';if(sc>Bs){Bs=sc;S('sb',sc)}hd();t.textContent='Time! You found '+sc+'. The last change is outlined.';go.textContent='Play again';go.hidden=0}
+go.onclick=()=>{sc=0;tl=60;on=1;go.hidden=1;t.textContent='Wrong taps cost 3 seconds';round();hd();let s=Date.now();T=setInterval(()=>{tl-=(Date.now()-s)/1e3;s=Date.now();hd();if(tl<=0)end()},200)}
+tl=60;hd();t.textContent='One shape changed color or form. Find it in 60 seconds.';n=3;round()</script>

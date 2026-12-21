@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Torque Pattern</title><meta name=icon content=🚛><meta name=theme-color content=#2b2f36><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#2b2f36;color:#f1f3f5;font:600 17px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}#h{padding:52px 16px 0;min-height:120px}#h b{display:block;font-size:24px}#h span{opacity:.8}canvas{flex:1;min-height:0;width:100%}#f{padding:0 16px max(18px,env(safe-area-inset-bottom))}#n{display:flex;gap:6px;margin:0 0 8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:48px;flex:1}.on{background:#ffb400;color:#2b2f36}#go{width:100%;min-height:60px;background:#ffb400;color:#2b2f36;font-size:20px}#t{margin:0 0 8px;font-weight:400;font-size:15px;opacity:.85;min-height:40px}</style><div id=h><b id=s></b><span id=p></span></div><canvas id=c></canvas><div id=f><p id=t></p><div id=n></div><button id=go>Next nut</button></div><script>
+let O={4:[0,2,1,3],5:[0,2,4,1,3],6:[0,3,4,1,2,5],8:[0,4,2,6,1,5,3,7],10:[0,5,2,7,4,9,6,1,8,3]},N=5,i=0,P=0,x=c.getContext('2d')
+let PS=['Pass 1: snug each nut by hand','Pass 2: about half the torque','Pass 3: full torque from your manual']
+try{N=+localStorage.tqn||5}catch(e){}
+for(let k in O){let b=document.createElement('button');b.textContent=k+' nuts';b.onclick=()=>{N=+k;i=P=0;try{localStorage.tqn=N}catch(e){}draw()};n.append(b)}
+let draw=()=>{let o=O[N],D=devicePixelRatio,W=c.clientWidth,H=c.clientHeight,R=Math.min(W,H)/2-14,dn=P>2
+c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,W/2*D,H/2*D)
+x.fillStyle='#16181c';x.beginPath();x.arc(0,0,R,0,7);x.fill()
+x.fillStyle='#3a3f47';x.beginPath();x.arc(0,0,R*.82,0,7);x.fill()
+x.fillStyle='#16181c';x.beginPath();x.arc(0,0,R*.2,0,7);x.fill()
+x.textAlign='center';x.textBaseline='middle';x.font='700 '+R*.13+'px system-ui'
+o.map((s,j)=>{let a=s/N*2*Math.PI-Math.PI/2,X=Math.cos(a)*R*.55,Y=Math.sin(a)*R*.55,cur=!dn&&j==i,d=dn||j<i
+x.fillStyle=cur?'#ffb400':d?'#6fd08c':'#c9ced6';x.beginPath();x.arc(X,Y,R*(cur?.15:.12),0,7);x.fill()
+x.fillStyle='#16181c';x.fillText(j+1,X,Y)})
+s.textContent=dn?'All done':'Nut '+(i+1)+' of '+N
+p.textContent=dn?'Three passes finished':PS[P]
+t.textContent=dn?'Re-check the nuts after 30 to 60 miles of driving.':'Tighten the yellow nut, then tap Next. Always go in this star order.'
+go.textContent=dn?'Start again':i==N-1?(P<2?'Next pass':'Finish'):'Next nut'
+;[...n.children].map(b=>b.classList.toggle('on',parseInt(b.textContent)==N))}
+let nx=()=>{if(P>2){i=P=0}else if(++i>=N){i=0;P++}draw()}
+go.onclick=c.onclick=nx;onresize=draw;draw()</script>

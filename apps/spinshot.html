@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Spin Shot</title><meta name=icon content=🐲><meta name=theme-color content=#021><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#021;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,R,u,v,s=0,b=0,on=0,w=0,l=0,A,E,f=0
+try{b=+localStorage['spinshot']||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let C=(r,f,z,a=0,e=P)=>{x.strokeStyle=f;x.lineWidth=z;x.beginPath();x.arc(u,v,r,a,e);x.stroke()}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let S=q=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=q;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(A.destination);o.start();o.stop(t+.2)}catch(e){}}
+let Z=()=>{S(880+s*20);f=1;try{self.mini&&mini('buzz','light')}catch(e){}}
+let O=n=>{on=0;S(120);b=Math.max(b,s);w=n+500;try{localStorage['spinshot']=b}catch(e){}}
+let Q=(a,c)=>{a=(a-c)%P;return Math.abs(a<-P/2?a+P:a>P/2?a-P:a)}
+let a,g,z,K,dr,y,N=()=>{a=0;s=0;y=-1;L();on=1;E=1}
+let L=()=>{g=Math.random()*P;z=Math.max(.2,.5-s*.012);K=[];for(let i=0;i<Math.min(1+s/3,6);i++)K.push(g+P*(i+1)/(Math.min(1+s/3,6)+1))}
+L();let H1=()=>{if(y<0){y=0;dr=a;S(440)}}
+onpointerdown=n=>{n=performance.now();if(on)H1(n);else if(n>w)N()}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#021';x.fillRect(0,0,W,H);f=Math.max(0,f-e*4)
+R=Math.min(W,H)*.38;u=W/2;v=H/2+20
+let p=q=>[u+R*Math.cos(q),v+R*Math.sin(q)]
+if(on){a+=e*(1.6+Math.min(s,40)*.03);g+=e*(s%2?-.3:.3);K=K.map(q=>q+e*(s%2?-.3:.3))
+if(y>=0){y+=e*6;if(y>=1){y=-1;let A=Q(dr,g)<z/2;K.some(q=>Q(dr,q)<.12)&&(A=0);A?(s++,Z(),L()):O(n)}}}
+C(R,'#143',8);C(R,'#3f8',14,g-z/2,g+z/2);K.forEach(q=>C(R,'#f45',14,q-.12,q+.12))
+x.strokeStyle='#3f85';x.lineWidth=3;x.setLineDash([6,8]);x.beginPath();x.moveTo(u,v);x.lineTo(u+R*Math.cos(a),v+R*Math.sin(a));x.stroke();x.setLineDash([])
+D(u,v,20,'#3f8');y>=0&&D(u+y*R*Math.cos(dr),v+y*R*Math.sin(dr),8,'#fff')
+if(on)T(s,90,48);else{x.fillStyle='#0219';x.fillRect(0,0,W,H);T('SPIN SHOT',v-40,48);T(E?`Score ${s}   Best ${b}`:'Tap to fire. Hit green, never red.',v,E?22:15);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',v+36,18)}
+requestAnimationFrame(F)}
+F(0)</script>

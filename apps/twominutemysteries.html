@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Two-Minute Mysteries</title><meta name=icon content=📁><meta name=theme-color content=#3b2a4d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#3b2a4d;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font:500 18px/1.45 system-ui;text-align:left;min-height:9em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#3b2a4d}#n button{width:100%}#w{margin:14px 0;text-align:left;font-weight:400}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><p id=w></p><div id=n></div><script>
+// ===== CONTENT: case|culprit|other suspect|other suspect|why =====
+let N=6,DATA=`
+Mr. Gray's vase was smashed on a rainy afternoon. The gardener says he was mowing the lawn, the cook was baking bread, and the maid was dusting upstairs.|The gardener|The cook|The maid|Nobody mows a lawn in the pouring rain.
+Cash vanished from a desk on Sunday morning. The butler says he was out collecting the mail, the nephew was asleep, and the driver was washing the car.|The butler|The nephew|The driver|There is no mail delivery on Sunday.
+The lights went out at 9, and a necklace was gone when they came back. Ann says she was reading by the window, Ben was in the shower, and Cal was locking up.|Ann|Ben|Cal|At night, in a blackout, you can't read by a window.
+A shop was robbed an hour ago. Dev says he has just driven in after two hours on the road, Eli was at the gym, and Fay was at home. Dev's car hood is cold to the touch.|Dev|Eli|Fay|A car that just drove two hours would have a warm hood.
+A cake disappeared from the café fridge. "I never touched the lemon cake!" said the waiter. The chef and the cleaner just shrugged.|The waiter|The chef|The cleaner|Nobody had said which cake was missing.
+A painting was taken from the museum. The night guard says he slept through it all, "but the thief wore a red mask." The curator and the cleaner were home.|The guard|The curator|The cleaner|If he slept, how did he see the red mask?
+A bike was stolen on September 30. Gus shows a receipt from a cinema dated September 31. Hal was at work; Ivy was at her mother's.|Gus|Hal|Ivy|September only has 30 days, so the receipt is fake.
+A clock fell and stopped when the study was burgled. Before anyone told her, Jo said, "It must have happened at quarter past nine." Kim and Lee said nothing.|Jo|Kim|Lee|Only the burglar knew the clock had stopped at 9:15.
+`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.trim().split('\n').map(q=>q.split('|')),b=+save('mys')||0,i,s,L
+let next=()=>{w.textContent='';n.replaceChildren();scrollTo(0,0);if(i==N){b=Math.max(b,s);save('mys',b);t.textContent='Best '+b+' of '+N;m.textContent='You solved '+s+' of '+N+' cases.';return g.replaceChildren(btn('New cases',start,'m'))}
+let [q,r,...o]=L[i++],y=o.pop(),done
+t.textContent='Case '+i+' of '+N+' · Solved '+s+' · Best '+b;m.textContent=q+' Who did it?'
+g.replaceChildren(...mix([r,...o]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+w.textContent=(v==r?'Solved! ':'Not quite. ')+y;n.replaceChildren(btn(i==N?'See score':'Next case',next,'m'))})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

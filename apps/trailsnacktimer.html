@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Trail Snack Timer</title><meta name=icon content=🍌><meta name=theme-color content=#2f4a2a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:130px 18px max(24px,env(safe-area-inset-bottom));background:#2f4a2a;color:#f4f0dc;font:600 17px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none}h1{position:absolute;top:60px;left:0;right:0;margin:0;font-size:24px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#ffffff22;min-height:52px;min-width:52px;padding:0 14px}#r{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#r .on{background:#f4c84a;color:#2f4a2a}#t{font-size:68px;font-weight:800;margin:22px 0 2px;font-variant-numeric:tabular-nums}#t.due{color:#f4c84a}#a{width:100%;background:#f4c84a;color:#2f4a2a;font-size:20px;margin:18px 0 10px;min-height:64px}#b{width:100%}p{opacity:.85;font-weight:400}</style><h1>Trail Snack Timer</h1><div>Remind me every</div><div id=r></div><div id=t>--:--</div><div id=s></div><button id=a>Start the hike</button><button id=b>Ate a snack early</button><p id=l></p><p>A small snack every 45 to 60 minutes keeps your energy steady. Keep the screen on: phones may pause timers when locked, and the clock catches up when you come back.</p><script>
+let I=[30,45,60,90],S={m:45,e:0,n:0,h:0},A,last=0
+try{S=JSON.parse(localStorage.tst)||S}catch(e){}
+let sv=()=>{try{localStorage.tst=JSON.stringify(S)}catch(e){}}
+let f=n=>(n<10?'0':'')+n
+let beep=()=>{try{A=A||new AudioContext();[0,.25,.5].map(d=>{let o=A.createOscillator(),g=A.createGain(),t=A.currentTime+d;o.frequency.value=880;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(A.destination);o.start(t);o.stop(t+.2)})}catch(e){}
+if(self.mini)mini('buzz','success').catch(()=>{})}
+let ui=()=>{r.innerHTML='';I.map(m=>{let b=document.createElement('button');b.textContent=m+' min';b.className=m==S.m?'on':'';b.onclick=()=>{S.m=m;if(S.e)S.e=Date.now()+m*6e4;sv();ui()};r.append(b)})
+a.textContent=S.e?'Ate a snack · restart':'Start the hike';b.textContent=S.e?'End the hike':'Reset count';l.textContent=S.n+' snack'+(S.n==1?'':'s')+' this hike'+(S.h?' · hiking '+Math.floor((Date.now()-S.h)/6e4)+' min':'');tick()}
+let tick=()=>{if(!S.e){t.textContent=S.m+':00';t.className='';s.textContent='Not running';return}
+let d=Math.round((S.e-Date.now())/1e3),o=d<=0;t.className=o?'due':'';d=Math.abs(d);t.textContent=(o?'+':'')+f(Math.floor(d/60))+':'+f(d%60)
+s.textContent=o?'Snack time! Tap below once you eat.':'until your next snack'
+if(o&&Date.now()-last>6e4){last=Date.now();beep()}}
+a.onclick=()=>{try{A=A||new AudioContext();A.resume()}catch(e){}if(S.e)S.n++;else{S.h=Date.now();S.n=0}S.e=Date.now()+S.m*6e4;last=0;sv();ui()}
+b.onclick=()=>{if(S.e&&confirm('End the hike?'))S.e=S.h=0;else if(!S.e)S.n=0;sv();ui()}
+setInterval(()=>{tick();if(S.h&&new Date().getSeconds()==0)ui()},1e3);ui()</script>

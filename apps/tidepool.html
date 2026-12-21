@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tide Pool</title><meta name=icon content=🦞><meta name=theme-color content=#e8cf8c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#e8cf8c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext("2d"),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math.random
+try{b=+localStorage.tp||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||Fc;x.font="bold "+z+"px system-ui";x.fillText(m,W/2,y)}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(1e-3,t+(d||.12));o.connect(g).connect(A.destination);o.start();o.stop(t+.3)}catch(e){}}
+let O=n=>{on=0;b=Math.max(b,s);w=n+600;S(110,.4);try{localStorage.tp=b}catch(e){}}
+let Z=()=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}x.setTransform(k,0,0,k,0,0);x.textAlign="center";x.fillStyle=Bk||"#e8cf8c";x.fillRect(0,0,W,H)}
+let U=(t,h,v)=>{T(t,v-30,46);T(G?`Score ${s}   Best ${b}`:h,v+10,G?22:15);T(b&&!G?`Best ${b}. Tap to play`:"Tap to play",v+46,18)},G=0
+
+let Bk,Fc="#fff"
+Bk="#f3dfa8";Fc="#6b4420"
+let p,d,cc,ph,wt,K,sh,st=0
+let N=()=>{G=1;s=0;p=.5;d=1;ph=0;wt=1.5;cc=.5;K=.2;sh=[M()*.8+.1,6];on=1}
+onpointerdown=()=>{on?(d=-d,S(700,.05)):performance.now()>w&&N()}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;Z()
+let v=H*.55,Y=v,B=H-60,I=X=>{let z=(X/W-cc)/K;return z*z<1?(1-z*z)*Math.sin(Math.min(ph,Math.PI)):0}
+if(on){let sp=.3+Math.min(s,30)*.006;p+=d*e*sp;if(p<.04||p>.96)d=-d,p=Math.max(.04,Math.min(.96,p))
+if(ph>0){ph+=e*Math.min(2.4,1.2+s*.04);if(ph>Math.PI)ph=0}else if((wt-=e)<0){ph=.01;wt=Math.max(.4,1.4-s*.03);cc=.15+M()*.7;K=Math.min(.34,.16+s*.006)}}
+x.fillStyle="#2a7fb8";x.fillRect(0,B-20,W,H)
+x.fillStyle="rgba(70,170,230,.85)";x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=6)x.lineTo(i,B-20-(B-20-Y+60)*I(i)-4*Math.sin(i/20+n/300));x.lineTo(W,H);x.fill()
+if(ph==0&&wt<.9&&on){x.fillStyle="rgba(255,255,255,.35)";x.fillRect((cc-K)*W,B-26,2*K*W,6)}
+if(on){let X=p*W;if(I(X)>.83)O(n)
+let Q=sh[0]*W;if(I(Q)>.85||(sh[1]-=e)<0)sh=[M()*.84+.08,6]
+x.font="28px system-ui";x.textAlign="center";x.fillText("🐚",Q,Y+10);if(Math.abs(Q-X)<28){s++;S(880);sh=[M()*.84+.08,6]}
+D(X,Y,16,"#e43");D(X-6,Y-12,4,"#fff");D(X+6,Y-12,4,"#fff");x.fillStyle="#e43";x.fillRect(X-24,Y-2,48,5)
+T(s,80,40,"#5a3")}else U("TIDE POOL","Tap to turn the crab. Grab shells, dodge waves.",v-150)
+requestAnimationFrame(F)}
+F(0)</script>

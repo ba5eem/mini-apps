@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ember</title><meta name=icon content=❤️‍🔥><meta name=theme-color content=#160c08><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#160c08;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext("2d"),P=Math.PI*2,k=devicePixelRatio,W,H,on=0,w=0,l=0,s=0,b=0,A,M=Math
+try{b=+localStorage.em||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f="#fff")=>{x.fillStyle=f;x.font="bold "+z+"px system-ui";x.fillText(m,W/2,y)}
+let S=(f,d=.08,y="triangle")=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;try{localStorage.em=b}catch(e){}}
+let Z=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign="center";x.fillStyle="#160c08";x.fillRect(0,0,W,H);return e}
+let f=.5,g=.5,j=.5,L=1,t=0,d=.18,wi=0,pl=0,Q=[]
+let N=()=>{f=.5;g=j=.5;L=1;t=0;d=.18;wi=0;s=0;on=1;pl=1;Q=[]}
+onpointerdown=()=>{if(!on){performance.now()>w&&N();return}f+=.09;S(200+f*500,.06,"sine")}
+let F=n=>{let e=Z(n),u=W/2,v=H*.62,hw=.11-M.min(.05,t*.0006),Y=v-260
+if(on){t+=e;if(M.random()<e/3){j=.25+M.random()*.5;wi=(M.random()-.5)*3}g+=(j-g)*e*.8
+f-=e*(d+M.abs(wi)*.08+t*.002);let i=M.abs(f-g)<hw;i?(s+=e*10,L=M.min(1,L+e*.2)):L-=e*.45
+if(f<=0||f>=1||L<=0){s|=0;S(80,.5,"sawtooth");O(n)}}
+x.fillStyle="#3a2214";x.fillRect(u-90,Y,180,260);x.fillStyle="#7c4";x.globalAlpha=.25;x.fillRect(u-90,Y+260*(1-g-hw),180,520*hw);x.globalAlpha=1
+let z=f*260,q=n/90;for(let k=5;k--;){x.fillStyle=["#fff6","#ffd34e","#ffa31a","#ff5a1f","#b3200f"][k];x.beginPath();let r=z*(.25+k*.13)/2+4,hy=z*(.6+k*.12)+10,sw=wi*8*(k+1)+M.sin(q+k)*3;x.moveTo(u-r,v);x.quadraticCurveTo(u-r*1.2,v-hy*.5,u+sw,v-hy);x.quadraticCurveTo(u+r*1.2,v-hy*.5,u+r,v);x.fill()}
+x.fillStyle="#5a3a22";x.fillRect(u-70,v,140,16);x.fillStyle="#fff";x.fillRect(u+92,v-z-2,14,4)
+if(on){Q.push([M.random()*W,M.random()*H]);Q=Q.slice(-20);x.strokeStyle="#fff3";x.lineWidth=2;wi&&Q.forEach(p=>{x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]+wi*30,p[1]);x.stroke()})
+T(s|0,v+70,40);x.fillStyle="#333";x.fillRect(u-80,140,160,10);x.fillStyle=L>.35?"#7c4":"#f44";x.fillRect(u-80,140,160*L,10);T("Keep the flame in the green",v+100,15,"#c96")}
+else{T("EMBER",v+64,44);T(pl?`Score ${s}   Best ${b}`:"Tap to feed the fire. Not too much!",v+100,pl?22:15);T(b&&!pl?`Best ${b}. Tap to play`:"Tap to play",v+134,18)}
+requestAnimationFrame(F)}
+F(0)
+</script>

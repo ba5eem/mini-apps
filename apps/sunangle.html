@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sun Angle</title><meta name=icon content=🎥><meta name=theme-color content=#1d2540><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;min-height:100dvh;padding:56px 16px max(20px,env(safe-area-inset-bottom));color:#fff;background:#1d2540;font:600 16px system-ui;text-align:center;display:flex;flex-direction:column;gap:12px;touch-action:manipulation}h1{margin:0;font-size:20px}#e{font-size:68px;font-weight:800}#g{display:grid;grid-template-columns:1fr 1fr;gap:8px}#g div{background:#0004;border-radius:14px;padding:8px 4px;font-size:13px}#g b{display:block;font-size:16px}canvas{width:100%;height:120px;background:#0003;border-radius:14px}input{height:44px;accent-color:#fc6}button{font:inherit;border:0;border-radius:14px;min-height:48px;background:#fc6;color:#1d2540}</style><h1>Sun Angle</h1><small id=w></small><div id=e></div><div id=q></div><canvas id=c></canvas><input type=range id=s max=1439><div id=g></div><button id=f>Use my location</button><script>
+let R=Math.PI/180,sn=x=>Math.sin(x*R),cs=x=>Math.cos(x*R),P=[51.5,0],own,D,M,A,T,live=1,S=v=>{try{if(v)localStorage.sunang=v;return localStorage.sunang}catch(e){}}
+try{let v=S().split(',').map(Number);if(v[1]==v[1])P=v,own=1}catch(e){}
+let pos=t=>{let d=t/864e5-10957.5,g=357.529+.98560028*d,L=280.459+.98564736*d+1.915*sn(g)+.02*sn(2*g),o=23.439-3.6e-7*d,ra=Math.atan2(cs(o)*sn(L),cs(L))/R,dc=Math.asin(sn(o)*sn(L))/R,H=280.46061837+360.98564736629*d+P[1]-ra,la=P[0];return[Math.asin(sn(la)*sn(dc)+cs(la)*cs(dc)*cs(H))/R,(Math.atan2(-sn(H),sn(dc)/cs(dc)*cs(la)-sn(la)*cs(H))/R+360)%360]}
+let hm=m=>new Date(+D+m*6e4).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),box=(a,b)=>'<div>'+a+'<b>'+b+'</b></div>'
+let draw=()=>{if(live){let n=new Date;M=n.getHours()*60+n.getMinutes()}s.value=M
+let[el,az]=pos(+D+M*6e4),k=[-18,-6,-4,6,20,50,91].findIndex(v=>el<v)
+document.body.style.background=['#0b0d1c','#1d2540','#26407a','#9a5426','#3d6fa8','#2f7fc0','#3a8fd0'][k]
+e.textContent=el.toFixed(1)+'°';q.textContent=['Night','Twilight','Blue hour, soft light','Golden hour, warm light','Low sun, long shadows','Bright, firm shadows','High sun, harsh light'][k]
+w.textContent=(own?'Your spot ':'Sample place ')+P.map(v=>v.toFixed(2))+' · '+hm(M)+(live?' now':'')
+let E=[],f=(k,u)=>{let z=E.find(v=>v[1]==k&&v[2]==u);return z?hm(z[0]):'–'},x=c.getContext('2d'),W=c.width=780,H=c.height=240,y=e=>H/2-e*H/190,mx=Math.max(...A)
+for(let m=1;m<1440;m++)for(let k of[-4,6]){let a=A[m-1],b=A[m];if(a<k!=b<k)E.push([m,k,b>a])}
+g.innerHTML=box('Direction','N NE E SE S SW W NW'.split(' ')[Math.round(az/45)%8]+' '+az.toFixed(0)+'°')+box('Shadow',el>.5?(1/Math.tan(el*R)).toFixed(1)+'× your height':'none')+box('Morning gold',f(-4,1)+'–'+f(6,1))+box('Evening gold',f(6,0)+'–'+f(-4,0))
+x.fillStyle='#fff6';x.fillRect(0,y(0),W,2);x.strokeStyle='#fc6';x.lineWidth=5;x.beginPath();A.map((e,m)=>x.lineTo(m*W/1440,y(e)));x.stroke()
+x.fillStyle='#fff';x.beginPath();x.arc(M*W/1440,y(el),12,0,7);x.fill();x.font='24px system-ui';x.fillText('Highest '+mx.toFixed(0)+'° at '+hm(A.indexOf(mx)),12,32)}
+let today=()=>{D=new Date;D.setHours(0,0,0,0);A=[];for(let m=0;m<1440;m++)A.push(pos(+D+m*6e4)[0]);draw()}
+s.oninput=()=>{live=0;M=+s.value;draw();clearTimeout(T);T=setTimeout(()=>{live=1;draw()},6e4)}
+f.onclick=()=>{w.textContent='Finding you…';let no=x=>w.textContent='No location: '+(x&&x.message||'not available here'),ok=(a,b)=>{P=[a,b];own=1;S(a+','+b);today()}
+if(self.mini)mini('location').then(p=>ok(p.lat,p.lon),no);else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>ok(p.coords.latitude,p.coords.longitude),no);else no()}
+today();setInterval(()=>live&&(new Date().getDate()!=D.getDate()?today():draw()),3e4)</script>

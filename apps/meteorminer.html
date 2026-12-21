@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Meteor Miner</title><meta name=icon content=⚒️><meta name=theme-color content=#112><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#112;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{display:block}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,M=Math,on=0,b=0,s,hp,m=[],o=[],fx=[],t,cd,w8=0,A,st=[...Array(60)].map(()=>[M.random(),M.random()])
+try{b=+localStorage.mm||0}catch(e){}
+let B=(f,d)=>{try{A=A||new AudioContext;let q=A.createOscillator(),g=A.createGain(),n=A.currentTime;q.frequency.value=f;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);q.connect(g).connect(A.destination);q.start();q.stop(n+d)}catch(e){}}
+let Z=f=>{try{self.mini&&mini('buzz',f).catch(()=>0)}catch(e){}}
+let mk=(X,Y,z,vx,vy,au)=>({x:X,y:Y,z,vx,vy,au,a:0,r:[...Array(8)].map(()=>.75+M.random()*.3)})
+let N=()=>{s=0;hp=3;m=[];o=[];fx=[];t=0;cd=0;on=1}
+let T=(q,X,Y,z,f='#fff')=>{x.fillStyle=f;x.font='700 '+z+'px system-ui';x.textAlign='center';x.fillText(q,X,Y)}
+onpointerdown=e=>{let X=e.clientX,Y=e.clientY;if(!on){if(performance.now()>w8)N();return}if(Y<120)return
+for(let i=m.length;i--;){let q=m[i],R=q.z*14+8;if(M.hypot(q.x-X,q.y-Y)<R+12){m.splice(i,1);if(q.z>1){for(let d of[-1,1])m.push(mk(q.x,q.y,q.z-1,q.vx+d*(60+M.random()*50),q.vy*.6-30,q.au));B(200+q.z*-40+300,.08);Z('light')}else{let v=q.au?3:1;for(let j=0;j<3;j++)o.push({x:q.x,y:q.y,vx:(M.random()-.5)*300,vy:-100-M.random()*200,v,au:q.au});B(880,.12)}return}}}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;let G=H-80
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.fillStyle='#112';x.fillRect(0,0,W,H);x.fillStyle='#fff6';for(let q of st)x.fillRect(q[0]*W,q[1]*H,2,2)
+x.fillStyle='#534';x.fillRect(0,G,W,80);x.fillStyle='#6cf';for(let i=0;i<3;i++){x.globalAlpha=i<hp||!on?1:.15;x.beginPath();x.arc(W*(i+1)/4,G,26,M.PI,0);x.fill()}x.globalAlpha=1
+if(on){t+=e;cd-=e;if(cd<0){cd=M.max(.55,2-t/40);let z=M.random()<.25?3:2;m.push(mk(40+M.random()*(W-80),-40,z,(M.random()-.5)*60,50+t*1.6+M.random()*40,M.random()<.12))}}
+m=m.filter(q=>{q.x+=q.vx*e;q.y+=q.vy*e;q.vy+=e*8;q.a+=e*q.vx/40;if(q.x<20||q.x>W-20)q.vx*=-1;if(q.y>G-q.z*10){if(on){hp--;Z('heavy');B(70,.5);fx.push([q.x,G,0]);if(!hp){on=0;w8=n+800;if(s>b){b=s;try{localStorage.mm=b}catch(e){}}}}return 0}
+let R=q.z*14+8;x.save();x.translate(q.x,q.y);x.rotate(q.a);x.fillStyle=q.au?'#db4':'#975';x.beginPath();q.r.map((v,i)=>x.lineTo(M.cos(i*.785)*R*v,M.sin(i*.785)*R*v));x.fill();x.fillStyle='#0003';x.beginPath();x.arc(R*.25,-R*.2,R*.22,0,7);x.fill();x.restore();return 1})
+o=o.filter(q=>{q.vx+=(W/2-q.x)*e*6;q.vy+=(70-q.y)*e*6;q.vx*=.95;q.vy*=.95;q.x+=q.vx*e;q.y+=q.vy*e;x.fillStyle=q.au?'#fe6':'#7ef';x.fillRect(q.x-5,q.y-5,10,10);if(M.hypot(q.x-W/2,q.y-70)<20){s+=q.v;return 0}return 1})
+fx=fx.filter(f=>{f[2]+=e;x.fillStyle=`rgba(255,140,60,${1-f[2]*2})`;x.beginPath();x.arc(f[0],f[1],f[2]*120,0,7);x.fill();return f[2]<.5})
+if(on)T('⛏ '+s,W/2,84,30);else{T('METEOR MINER',W/2,H*.36,34);T('Tap meteors to split them. Tap the small',W/2,H*.36+34,15);T('ones to collect their ore. Gold pays triple.',W/2,H*.36+56,15);T('Three hits on your domes and it is over.',W/2,H*.36+78,15);T(s!=null?'Ore '+s+'   Best '+b:b?'Best '+b:'',W/2,H*.36+120,20);T('Tap to start',W/2,H*.36+160,22)}
+requestAnimationFrame(F)}
+F(0)</script>

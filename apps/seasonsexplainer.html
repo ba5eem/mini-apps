@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Why Seasons</title><meta name=icon content=🧑‍🌾><meta name=theme-color content=#14213d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 14px calc(16px + env(safe-area-inset-bottom));background:#14213d;color:#fff;font:600 16px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0 0 4px;font-size:22px}canvas{width:100%;display:block}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:8px;min-height:44px;flex:1}.r{display:flex;gap:8px;margin:8px 0}.on{background:#fca311;color:#14213d}input{width:100%;height:44px;accent-color:#fca311;margin:0}#I{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}#I div{background:#fff1;border-radius:12px;padding:6px;font-size:13px}#I b{display:block;font-size:19px}#N{font:500 15px/1.4 system-ui;margin:6px 0 0;min-height:3em;opacity:.9}</style><h1>Why seasons happen</h1><canvas id=C width=720 height=500></canvas><input type=range id=D min=0 max=364 aria-label="Day of year"><div class=r><button id=P>▶ Play year</button><button id=T class=on>Tilt 23.4°</button></div><div class=r id=Z></div><div id=I></div><p id=N></p><script>
+let X=C.getContext('2d'),d=172,tilt=23.44,lat=45,run,PI=Math.PI,rad=PI/180
+try{d=+localStorage.sd||172}catch(e){}
+let LA=[[66,'66°N'],[45,'45°N'],[0,'Equator'],[-35,'35°S']]
+Z.innerHTML=LA.map(a=>`<button data-l=${a[0]}>${a[1]}</button>`).join('')
+Z.onclick=e=>{let l=e.target.dataset.l;if(l!=null)lat=+l,draw()}
+D.oninput=()=>{d=+D.value;draw()}
+T.onclick=()=>{tilt=tilt?0:23.44;T.className=tilt?'on':'';T.textContent=tilt?'Tilt 23.4°':'No tilt';draw()}
+P.onclick=()=>{run=!run;P.textContent=run?'❚❚ Pause':'▶ Play year';run&&go()}
+let go=()=>{if(!run)return;d=(d+1)%365;draw();requestAnimationFrame(go)}
+let ball=(x,y,r,a,tl,sx)=>{X.save();X.translate(x,y);X.fillStyle='#123';X.beginPath();X.arc(0,0,r,0,7);X.fill()
+X.save();X.clip();X.fillStyle='#4aa3df';X.beginPath();X.arc(0,0,r,a-PI/2,a+PI/2);X.closePath();X.fill();X.restore()
+X.rotate(tl*rad);X.strokeStyle='#fff';X.lineWidth=3;X.beginPath();X.moveTo(0,-r*1.3);X.lineTo(0,r*1.3);X.stroke();X.fillStyle='#fff';X.fillText('N',0,-r*1.3-8)
+if(sx){let y=-r*Math.sin(lat*rad),w=r*Math.cos(lat*rad),u=Math.max(-w,Math.min(w,y*Math.tan(tl*rad)));X.lineWidth=5;X.strokeStyle='#fca311';X.beginPath();X.moveTo(u,y);X.lineTo(-w,y);X.stroke();X.strokeStyle='#5c6bc0';X.beginPath();X.moveTo(w,y);X.lineTo(u,y);X.stroke()}
+X.restore()}
+let draw=()=>{D.value=d;try{localStorage.sd=d}catch(e){}
+let th=2*PI*(d-172)/365,dec=tilt*Math.cos(th),cx=360,cy=150,ex=cx-260*Math.cos(th),ey=cy-90*Math.sin(th)
+X.clearRect(0,0,720,500);X.font='600 22px system-ui';X.textAlign='center'
+X.strokeStyle='#fff3';X.lineWidth=2;X.beginPath();X.ellipse(cx,cy,260,90,0,0,7);X.stroke()
+let s=()=>{X.fillStyle='#fca311';X.beginPath();X.arc(cx,cy,34,0,7);X.fill()}
+if(ey<cy)ball(ex,ey,22,Math.atan2(cy-ey,cx-ex),tilt),s();else s(),ball(ex,ey,22,Math.atan2(cy-ey,cx-ex),tilt)
+X.fillStyle='#fff9';X.fillText('Sun lights the side facing it. The axis always leans the same way.',cx,258)
+X.fillText('Sunlight →',90,400);ball(420,392,76,PI,-dec,1)
+let t=-Math.tan(lat*rad)*Math.tan(dec*rad),h=t<=-1?24:t>=1?0:24/PI*Math.acos(t),n=90-Math.abs(lat-dec),m=new Date(2025,0,d+1)
+let sn=lat==0?'No real seasons: about 12 h day all year':((lat>0)==(dec>0)?'Leaning toward the Sun: summer side':'Leaning away from the Sun: winter side')
+I.innerHTML=`<div>Date<b>${m.toLocaleDateString([],{month:'short',day:'numeric'})}</b></div><div>Daylight at ${LA.find(a=>a[0]==lat)[1]}<b>${(h=Math.round(h*60))/60|0}h ${h%60}m</b></div><div>Noon Sun height<b>${n>0?Math.round(n)+'°':'below horizon'}</b></div><div>Sun overhead at<b>${Math.abs(dec).toFixed(1)}°${dec<0?'S':'N'}</b></div>`
+for(let b of Z.children)b.className=b.dataset.l==lat?'on':''
+N.textContent=tilt?sn+'. Orange = daytime part of the latitude line, blue = night.':'Without tilt every day is like an equinox: no seasons anywhere.'}
+draw()</script>

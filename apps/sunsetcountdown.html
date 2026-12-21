@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sunset Countdown</title><meta name=icon content=🌖><meta name=theme-color content=#2b2350><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 18px max(24px,env(safe-area-inset-bottom));color:#fff;font:600 17px/1.35 system-ui;text-align:center;display:flex;flex-direction:column;gap:14px;touch-action:manipulation;transition:background 2s}h1{margin:0;font-size:22px}p{margin:0;opacity:.9;font-size:15px}#big{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}#bar{height:12px;border-radius:6px;background:#0004;overflow:hidden}#bar i{display:block;height:12px;background:#fd6;width:0}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px}#g div{background:#0003;border-radius:16px;padding:10px 6px;font-size:14px}#g b{display:block;font-size:22px}button{font:inherit;border:0;border-radius:16px;min-height:52px;background:#fff;color:#2b2350;margin-top:auto}</style><h1 id=k>Sunset Countdown</h1><div id=big>🌇</div><p id=t>Tap the button to find out how much daylight you have left.</p><div id=bar><i id=q></i></div><div id=g></div><button id=f>Use my location</button><script>
+let R=Math.PI/180,sn=x=>Math.sin(x*R),P,S=v=>{try{if(v!=null)localStorage.ssc=v;return localStorage.ssc}catch(e){}}
+let sun=(day,lat,lon)=>{let n=Math.round(day/864e5+2440587.5-2451545.0009+lon/360),J=2451545.0009-lon/360+n,M=(357.5291+.98560028*(J-2451545))%360,C=1.9148*sn(M)+.02*sn(2*M)+3e-4*sn(3*M),L=(M+C+282.9372)%360,T=J+.0053*sn(M)-.0069*sn(2*L),dl=Math.asin(sn(L)*sn(23.44)),
+at=h=>{let c=(sn(h)-sn(lat)*Math.sin(dl))/(Math.cos(lat*R)*Math.cos(dl));return c>1||c<-1?0:[T-Math.acos(c)/R/360,T+Math.acos(c)/R/360].map(j=>new Date((j-2440587.5)*864e5))};return[at(-.833),at(-6),at(6)]}
+let hm=d=>d?d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'–',cd=ms=>{let s=ms/1e3|0;return(s/3600|0)+':'+('0'+(s/60|0)%60).slice(-2)+':'+('0'+s%60).slice(-2)}
+let box=(a,b)=>'<div>'+a+'<b>'+b+'</b></div>'
+let sky=(a,b)=>document.body.style.background='linear-gradient('+a+','+b+')'
+let tick=()=>{if(!P)return;let N=Date.now(),D=new Date;D.setHours(12,0,0,0);let[r,c,y]=sun(+D,P[0],P[1])
+if(!r){big.textContent='–';k.textContent='No sunset today';t.textContent='Polar day or polar night at '+P.map(v=>v.toFixed(1))+'.';g.innerHTML='';return sky('#2b2350','#556')}
+g.innerHTML=box('🌅 Sunrise',hm(r[0]))+box('🌇 Sunset',hm(r[1]))+box('Golden hour',hm(y&&y[1]))+box('Last light',hm(c&&c[1]))
+let L=r[1]-N,E=c?c[1]-N:L
+if(L>0){let gl=y?y[1]-N:L;k.textContent=N<r[0]?'Until sunrise':'Daylight left';big.textContent=cd(N<r[0]?r[0]-N:L)
+t.textContent=N<r[0]?'The sun is still down.':gl>0?'Golden hour starts in '+cd(gl)+'.':'Golden hour now. Light the color of honey.';q.style.width=Math.max(0,Math.min(1,(N-r[0])/(r[1]-r[0])))*100+'%'
+sky(...(gl>0&&N>r[0]?['#3d8fd6','#a8d8f5']:['#5b3a8a','#f08a4b']))}
+else if(E>0){k.textContent='Twilight left';big.textContent=cd(E);t.textContent='The sun has set. Enough light to walk home by.';q.style.width='100%';sky('#2b2350','#c0566b')}
+else{let T=new Date(D);T.setDate(T.getDate()+1);let z=sun(+T,P[0],P[1])[0];k.textContent='Until sunrise';big.textContent=z?cd(z[0]-N):'–';t.textContent='Dark now. Come back tomorrow for the countdown.';q.style.width=0;sky('#0b0d24','#2b2350')}}
+let set=(a,b)=>{P=[a,b];S(a+','+b);tick()}
+f.onclick=()=>{t.textContent='Finding you…';let no=e=>t.textContent='No location: '+(e&&e.message||'not available here')+'.'
+if(self.mini)mini('location').then(p=>set(p.lat,p.lon),no);else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>set(p.coords.latitude,p.coords.longitude),no);else no()}
+try{let v=S().split(',').map(Number);if(v.length==2&&v[0]==v[0])P=v}catch(e){}
+sky('#2b2350','#c0566b');tick();setInterval(tick,1e3)</script>

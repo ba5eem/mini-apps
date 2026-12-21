@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cipher Wheel</title><meta name=icon content=🔓><meta name=theme-color content=#173a2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:56px 16px calc(20px + env(safe-area-inset-bottom));background:#173a2e;color:#fff;font:600 17px system-ui;text-align:center;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}#s{margin:6px 0 0;color:#bdc;height:50px}#q,#d{font:700 19px ui-monospace,monospace;letter-spacing:.08em;min-height:52px;margin:6px 0;overflow-wrap:anywhere}#d{color:#fd6}canvas{display:block;margin:0 auto;touch-action:none}.r{display:flex;gap:10px;max-width:380px;margin:8px auto}.r>*{flex:1}button,textarea{font:inherit;color:#fff;border:0;border-radius:14px;background:#0005;padding:13px 6px;min-height:50px}.m{background:#fd6;color:#173a2e}textarea{width:100%;max-width:380px;height:60px;font-size:16px;user-select:text;-webkit-user-select:text}[hidden]{display:none}</style><h1>Cipher Wheel</h1><p id=s></p><div id=q></div><canvas id=c></canvas><div id=d></div><div class=r><button id=l aria-label="Turn left">◀</button><button id=k class=m>Decode</button><button id=r aria-label="Turn right">▶</button></div><textarea id=e hidden placeholder="Type a message to encode"></textarea><div class=r><button id=h>Hint</button><button id=n>Next</button><button id=w>Write</button></div><script>
+// ===== CONTENT =====
+let P=['a stitch in time saves nine','actions speak louder than words','the early bird catches the worm','look before you leap','better late than never','rome was not built in a day','practice makes perfect','two heads are better than one','still waters run deep','fortune favors the bold','all that glitters is not gold','slow and steady wins the race','knowledge is power','a watched pot never boils','birds of a feather flock together']
+// =====
+let x=c.getContext('2d'),A='ABCDEFGHIJKLMNOPQRSTUVWXYZ',D=devicePixelRatio,S=300,R=n=>Math.random()*n|0,K,T,g=0,a=0,tr,ok,wr=0,sv=0,dr
+try{sv=+localStorage.cws||0}catch(e){}
+c.width=c.height=S*D;c.style.width=c.style.height=S+'px';x.scale(D,D)
+let sh=(t,k)=>t.toUpperCase().replace(/[A-Z]/g,m=>A[(A.indexOf(m)+k+26)%26])
+let hd=()=>s.textContent=wr?`Shift ${g}: share the code and shift`:`Solved ${sv} · tries ${tr}`
+let dw=()=>{x.clearRect(0,0,S,S);x.textAlign='center';x.textBaseline='middle';let o=S/2;x.fillStyle='#2c5a48';x.beginPath();x.arc(o,o,148,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(o,o,108,0,7);x.fill();
+for(let i=0;i<26;i++){let t=i/26*Math.PI*2-Math.PI/2,u=t+a/26*Math.PI*2;x.font='700 17px system-ui';x.fillStyle='#fff';x.fillText(A[i],o+128*Math.cos(t),o+128*Math.sin(t));x.fillStyle='#173a2e';x.save();x.translate(o+90*Math.cos(u),o+90*Math.sin(u));x.rotate(u+Math.PI/2);x.fillText(A[i],0,0);x.restore()}
+x.fillStyle='#173a2e';x.font='800 34px system-ui';x.fillText(g,o,o);if(wr)d.textContent=sh(e.value,g);hd()}
+let tn=v=>{g=(g+v+26)%26;a=g;dw()}
+let nx=()=>{T=P[R(P.length)];K=1+R(25);q.textContent=sh(T,K);d.textContent='Turn the wheel, then decode';tr=0;ok=0;dw()}
+k.onclick=()=>{if(wr||ok)return;tr++;let v=sh(q.textContent,-g);d.textContent=v;if(g==K){ok=1;sv++;try{localStorage.cws=sv}catch(e){}d.textContent=v+' ✓';s.textContent=`Cracked in ${tr} ${tr>1?'tries':'try'}! Shift was ${K}.`}else hd()}
+l.onclick=()=>tn(-1);r.onclick=()=>tn(1)
+h.onclick=()=>{if(wr)return;d.textContent=`First word: ${T.split(' ')[0].toUpperCase()}`;tr++;hd()}
+n.onclick=()=>{wr=0;e.hidden=1;q.hidden=0;w.textContent='Write';nx()}
+w.onclick=()=>{wr=!wr;e.hidden=!wr;q.hidden=wr;w.textContent=wr?'Solve':'Write';wr?dw():nx()}
+e.oninput=dw
+c.onpointerdown=e=>{dr=Math.atan2(e.offsetY-S/2,e.offsetX-S/2);c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(dr==null)return;let t=Math.atan2(e.offsetY-S/2,e.offsetX-S/2),v=t-dr;v=(v+9.42)%6.28-3.14;a-=v*26/6.28;dr=t;g=((Math.round(a)%26)+26)%26;dw()}
+c.onpointerup=()=>{dr=null;a=g;dw()}
+nx()</script>

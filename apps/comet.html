@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Comet</title><meta name=icon content=🧑‍🚀><meta name=theme-color content=#0b0820><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b0820;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,X,V,Y,s=0,b=0,on=0,h=0,w=0,E,Q,L,t,u,l=0,A,M=Math.random
+try{b=+localStorage.cb||0}catch(e){}
+let S=(f,d=.1)=>{try{A=A||new(self.AudioContext||webkitAudioContext);let o=A.createOscillator(),g=A.createGain(),z=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.12,z);g.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(g).connect(A.destination);o.start();o.stop(z+d)}catch(e){}}
+let N=()=>{X=W/2;V=0;s=0;E=[];Q=[];L=[];t=1;u=.3;on=1}
+let D=(i,j,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(i,j,r,0,P);x.fill()}
+let T=(m,y,z)=>{x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+onpointerdown=()=>{h=1;if(!on&&performance.now()>w){N();S(520)}}
+onpointerup=onpointercancel=()=>h=0
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0b0820';x.fillRect(0,0,W,H)
+x.fillStyle='#f46';x.fillRect(0,0,4,H);x.fillRect(W-4,0,4,H)
+Y=H*.75;let v=150+Math.min(s,60)*4
+if(on){V+=(h?-1:1)*700*e;V=Math.max(-300,Math.min(300,V));t-=e;u-=e
+if(t<0){t=Math.max(.6,1.5-s*.02);E.push([30+M()*(W-60),-40,16+M()*22,M()<.5?'#a6f':'#4bf'])}
+if(u<0){u=.45;Q.push([20+M()*(W-40),-10])}
+E.forEach(o=>{let i=o[0]-X,j=o[1]-Y,d=Math.hypot(i,j);V+=1e3*o[2]*o[2]*i/d**3*e;if(d<o[2]+8)end(n)})
+X+=V*e;if(X<12||X>W-12)end(n)
+L.push([X,Y]);L.length>28&&L.shift()}
+L&&L.forEach((p,i)=>{p[1]+=v*e;D(p[0],p[1],2+i/4,`rgba(110,255,255,${i/40})`)})
+E&&(E=E.filter(o=>{o[1]+=v*e;D(o[0],o[1],o[2]*2.2,'rgba(170,100,255,.08)');D(o[0],o[1],o[2],o[3]);return o[1]<H+60}))
+Q&&(Q=Q.filter(o=>{o[1]+=v*e;D(o[0],o[1],5,'#fe6');if(on&&Math.hypot(o[0]-X,o[1]-Y)<22){s++;S(880+s%5*110,.06);return 0}return o[1]<H+9}))
+if(on){D(X,Y,10,'#6ff');T(s,H*.2,48)}else{if(!E){D(W*.3,H*.28,32,'#a6f');D(W*.72,H*.2,20,'#4bf');D(W*.55,H*.34,5,'#fe6');D(W*.6,H*.4,10,'#6ff')}T('COMET',H/2-30,48);T(E?`Score ${s}   Best ${b}`:'Hold to curve left, let go to curve right.',H/2+10,E?22:15);T(E?'Tap to play':'Grab stardust, dodge planets.',H/2+40,E?18:15);if(!E)T(b?`Best ${b}. Tap to play`:'Tap to play',H/2+76,18)}
+requestAnimationFrame(F)}
+let end=n=>{on=0;h=0;b=Math.max(b,s);w=n+500;S(150,.4);try{localStorage.cb=b}catch(e){}}
+F(0)</script>

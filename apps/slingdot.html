@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sling Dot</title><meta name=icon content=🍭><meta name=theme-color content=#0d2a24><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0d2a24;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,B,dr,f,hp=0,hx,hy,lv,st,msg='',mt=0,g=1400
+try{b=+localStorage.sb||0}catch(e){}
+let S=(f,d=.08)=>{try{A=A||new(self.AudioContext||webkitAudioContext);let o=A.createOscillator(),q=A.createGain(),z=A.currentTime;o.frequency.value=f;q.gain.setValueAtTime(.12,z);q.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(q).connect(A.destination);o.start();o.stop(z+d)}catch(e){}}
+let R=()=>B={x:W/2,y:H*.82,vx:0,vy:0,f:0,t:0,ok:0}
+let N=()=>{s=0;lv=3;st=0;hp=0;R();on=1}
+let D=(i,j,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(i,j,r,0,P);x.fill()}
+let T=(m,y,z,c='#fff')=>{x.fillStyle=c;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let V=()=>{let i=dr[0]-dr[2],j=dr[1]-dr[3],d=Math.hypot(i,j),m=Math.min(d,150)/(d||1);return[i*m*9,j*m*9]}
+onpointerdown=p=>{if(!on){if(performance.now()>w)N();return}if(!B.f)dr=[p.x,p.y,p.x,p.y]}
+onpointermove=p=>{if(dr){dr[2]=p.x;dr[3]=p.y}}
+onpointerup=()=>{if(dr&&on&&!B.f){let[i,j]=V();if(Math.hypot(i,j)>150){B.vx=i;B.vy=j;B.f=1;S(300)}}dr=0}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0d2a24';x.fillRect(0,0,W,H)
+hp+=e*Math.min(s,40)*.05;hx=W/2+Math.sin(hp)*W*.3;hy=H*.36
+x.strokeStyle='#8fd';x.lineWidth=2;for(let i=-3;i<4;i++){x.beginPath();x.moveTo(hx+i*11,hy);x.lineTo(hx+i*7,hy+40);x.stroke()}
+x.strokeStyle='#f84';x.lineWidth=5;x.beginPath();x.moveTo(hx-36,hy);x.lineTo(hx+36,hy);x.stroke()
+if(on){if(B.f){let py=B.y;B.vy+=g*e;B.x+=B.vx*e;B.y+=B.vy*e;B.t+=e
+if(B.x<12||B.x>W-12){B.vx*=-.8;B.x=B.x<12?12:W-12}
+for(let q of[-36,36]){let i=B.x-hx-q,j=B.y-hy,d=Math.hypot(i,j);if(d<16){let a=(B.vx*i+B.vy*j)/d;if(a<0){B.vx-=1.7*a*i/d;B.vy-=1.7*a*j/d}B.x=hx+q+i/d*16;B.y=hy+j/d*16;if(!B.c)S(200,.05);B.c=1}}
+if(!B.ok&&B.vy>0&&py<hy&&B.y>=hy&&Math.abs(B.x-hx)<34){B.ok=1;let p=B.c?1:(st++,st>1?4:2);if(B.c)st=0;s+=p;msg=B.c?'+1':st>1?`SWISH x${st}  +4`:'SWISH  +2';mt=1;S(B.c?660:990,.15)}
+if(B.y>H+30||B.t>4){if(!B.ok){lv--;st=0;msg='Miss';mt=1;S(140,.3)}R();if(lv<1){on=0;b=Math.max(b,s);w=n+500;try{localStorage.sb=b}catch(e){}}}}
+else if(dr){let[i,j]=V(),a=B.x,o=B.y;for(let t=0;t<.35;t+=.035)D(a+i*t,o+j*t+g*t*t/2,3,'rgba(255,255,255,.5)')}
+let ox=!B.f&&dr?(dr[2]-dr[0])*.3:0,oy=!B.f&&dr?(dr[3]-dr[1])*.3:0;D(B.x+ox,B.y+oy,12,'#fe4')
+T(s,H*.2,48);for(let i=0;i<3;i++)D(W/2-20+i*20,H*.2+24,6,i<lv?'#fe4':'#264');mt-=e;if(mt>0)T(msg,H*.5,26,'#8fd')}
+else{T('SLING DOT',H*.6-30,44);T(lv<1?`Score ${s}   Best ${b}`:'Drag back, let go, shoot through the hoop.',H*.6+10,lv<1?22:15);T(lv<1?'Tap to play':'Clean swishes in a row score double.',H*.6+40,lv<1?18:15);if(lv==null)T(b?`Best ${b}. Tap to play`:'Tap to play',H*.6+76,18)}
+requestAnimationFrame(F)}
+F(0)</script>

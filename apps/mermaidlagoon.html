@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Mermaid Lagoon</title><meta name=icon content=🧜‍♀️><meta name=theme-color content=#0e3b4a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='ml',TITLE='Mermaid Lagoon',ITEM='',BG='#0e3b4a'
+let DATA=`
+1|You are Nerissa, youngest envoy of the lagoon folk. The crab clans and the dolphin pods are quarreling over the coral reef, and the queen sends you to keep the peace.|Visit the crab clans>2|Swim out to the dolphins>3
+2|King Pincer clicks his claws. "The dolphins chase fish through our reef and break our coral homes!" His people wave their claws in agreement.|Promise to help>4+crabs|Tell him to share>5
+3|The dolphins circle, chattering. "The reef is the best place to hunt. The crabs pinch our pups whenever they come close!"|Listen to their whole story>4+dolphins|Order them to stay away>5
+4|You drift above the reef and see the truth: the coral is fading, broken by both sides, and the fish are leaving. Without the reef, no one will eat.|Call a meeting of all sides>6|Ask the old sea turtle>7+turtle
+5|Your words land badly. Claws snap and tails slap the water. Now neither side trusts you.|Apologize and start again>4|Swim home to the queen>E2
+6|Crabs on one rock, dolphins on the other. Everyone talks at once. A storm of bubbles rises.|Share what you saw on the reef>8|Raise your voice to quiet them>5
+7|The turtle has seen two hundred summers. "Once the reef was split in two halves: one to hunt, one to rest. It healed in a year."|Return to the meeting>8
+8|You show them the fading coral. Slowly the arguing stops. Even King Pincer goes quiet. "Then what do we do?"|Suggest the turtle's halves?turtle>E1|Ask everyone to replant coral together?crabs>E3|Let them decide>E4
+E1|Two Halves|Dolphins hunt on the east reef, crabs rest on the west. A year later both halves bloom, and the queen makes you her first envoy.
+E2|The Long Swim Home|The queen listens kindly. "Peace takes patience, little one." Tomorrow you try again, wiser.
+E3|The Garden Below|Claws plant and noses push coral pieces into place. The new reef grows, and the crabs and dolphins tend it side by side.
+E4|Their Own Peace|Given the chance, the dolphins offer to herd fish away from crab homes. The crabs agree to stop pinching. You just listened.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

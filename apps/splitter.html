@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Splitter</title><meta name=icon content=☯️><meta name=theme-color content=#101820><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#101820;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext("2d"),P=Math.PI*2,k=devicePixelRatio,W,H,on=0,w=0,l=0,s=0,b=0,A,M=Math
+try{b=+localStorage.sp||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f="#fff")=>{x.fillStyle=f;x.font="bold "+z+"px system-ui";x.fillText(m,W/2,y)}
+let S=(f,d=.08,y="triangle")=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;try{localStorage.sp=b}catch(e){}}
+let Z=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign="center";x.fillStyle="#101820";x.fillRect(0,0,W,H);return e}
+let a=0,z=0,hd=0,o=[],na,t=0,pl=0
+let N=()=>{a=0;z=0;o=[];na=2;t=0;s=0;on=1;pl=1}
+onpointerdown=()=>{hd=1;on||performance.now()>w&&N()}
+onpointerup=onpointercancel=()=>hd=0
+let F=n=>{let e=Z(n),u=W/2,v=H*.52,R=M.min(W,H)*.3,G=R*.28,V=1.5+M.min(2,t*.03)
+if(on){t+=e;a+=e*V;z+=((on&&hd)-z)*M.min(1,e*14)
+while(na<a+4){o.push([na,M.random()<.5]);na+=M.max(.55,1.3-t*.012)+M.random()*.4}
+o=o.filter(q=>{if(!q[2]&&M.abs(a-q[0])<.13){let y=z*G;if(q[1]?y<19:M.abs(y-G)<19){S(90,.4,"sawtooth");O(n)}}if(!q[2]&&a>q[0]+.15){q[2]=1;s++;S(500+s%8*60,.05)}return a<q[0]+1})}
+x.lineWidth=2;[R-G,R,R+G].forEach(r=>{x.strokeStyle="#2a3b4c";x.beginPath();x.arc(u,v,r,0,P);x.stroke()})
+x.lineWidth=16;x.lineCap="round";o.forEach(q=>{x.globalAlpha=M.min(1,M.max(0,4-(q[0]-a))*.6);x.strokeStyle=q[2]?"#456":"#f45";let A=(q[0]-.1)-P/4,B=q[0]+.1-P/4;(q[1]?[R]:[R-G,R+G]).forEach(r=>{x.beginPath();x.arc(u,v,r,A,B);x.stroke()})});x.globalAlpha=1
+let C=M.cos(a-P/4),I=M.sin(a-P/4);[1,-1].forEach((g,i)=>D(u+(R+g*z*G)*C,v+(R+g*z*G)*I,10,i?"#fd3":"#3df"))
+if(on)T(s,v+16,48);else{T("SPLITTER",v-26,42);T(pl?`Score ${s}   Best ${b}`:"Hold to split, let go to join.",v+12,pl?22:15);T(b&&!pl?`Best ${b}. Tap to play`:"Tap to play",v+46,18)}
+requestAnimationFrame(F)}
+F(0)
+</script>

@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Robot Rally</title><meta name=icon content=🦿><meta name=theme-color content=#234><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;background:#234;color:#fff;font:600 18px system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}canvas{display:block;margin:auto}div{display:flex;gap:8px;justify-content:center;padding:6px 12px}button{flex:1;max-width:76px;height:54px;border:0;border-radius:12px;background:#3a5a7a;color:#fff;font:inherit;font-size:22px}button:disabled{opacity:.4}#q b{flex:1;max-width:60px;height:46px;border:2px dashed #579;border-radius:10px;line-height:42px;font-size:22px}#q b.f{border:2px solid #fc3;background:#345}#r{background:#fc3;color:#234;max-width:170px;font-size:18px}#u{max-width:170px;font-size:18px}p{margin:4px;font-size:15px;color:#bcd}</style><canvas id=c></canvas><div id=q></div><p id=p></p><div id=d></div><div style=padding-bottom:max(16px,env(safe-area-inset-bottom))><button id=u onclick=un()>Undo</button><button id=r onclick=go()>Run</button></div><script>
+let x=c.getContext('2d'),k=devicePixelRatio,M=Math,g,R,S,fx,fy,L=1,lv=3,b=0,pg=[],bz=0,o=0,cs,ic=['↑','⇈','↶','↷','⟲'],DX=[0,1,0,-1],DY=[-1,0,1,0]
+try{b=+localStorage.rr||0}catch(e){}
+let Z=f=>{try{self.mini&&mini('buzz',f).catch(()=>0)}catch(e){}}
+let st=(r,c)=>{let{x,y,d}=r;if(c<2){for(let i=0;i<=c;i++){let X=x+DX[d],Y=y+DY[d];if(X<0||Y<0||X>6||Y>6)return{x:X,y:Y,d,f:1};if(g[Y*7+X]==1)break;x=X;y=Y;if(g[Y*7+X]==2)return{x,y,d,f:1};if(x==fx&&y==fy)return{x,y,d,w:1}}}else d=(d+[3,1,2][c-2])%4;return{x,y,d}}
+let sv=(r,n)=>{if(n>4)return 9;let m=9;for(let c=0;c<5;c++){let q=st(r,c);if(q.w)return n+1;if(!q.f)m=M.min(m,sv(q,n+1))}return m}
+let fl=()=>{let i;do i=M.random()*49|0;while(g[i]);return i}
+let N=()=>{let m;bz=0;do{let p=M.min(.16,.05+L*.01);g=[...Array(49)].map(()=>{let r=M.random();return r<.13?1:r<.13+p?2:0});let i=fl();S={x:i%7,y:i/7|0,d:M.random()*4|0};g[i]=3;let j=fl();fx=j%7;fy=j/7|0;g[i]=0;m=sv(S,0)}while(m<3||m>5);R={...S};pg=[];P('Plan up to five moves to reach the flag')}
+let P=s=>{p.textContent=s;q.innerHTML=[0,1,2,3,4].map(i=>`<b class=${pg[i]!=null?'f':''}>${ic[pg[i]]||''}</b>`).join('');[...d.children].map(e=>e.disabled=bz||pg.length>4||!lv);u.disabled=bz||!pg.length||!lv;r.disabled=bz||(!pg.length&&lv);r.textContent=lv?'Run':'New game';D()}
+d.innerHTML=ic.map((s,i)=>`<button onclick=ad(${i})>${s}</button>`).join('')
+let ad=i=>{pg.push(i);P(p.textContent)}
+let un=()=>{pg.pop();P(p.textContent)}
+let go=()=>{if(!lv){lv=3;L=1;N();return}bz=1;R={...S};let i=0;P('Running…');let s=()=>{if(i>=pg.length)return E('Missed the flag');R=st(R,pg[i++]);D();if(R.w){L++;Z('success');P('Flag reached!');if(L-1>b){b=L-1;try{localStorage.rr=b}catch(e){}}setTimeout(N,900);return}if(R.f)return E('Your robot fell!');setTimeout(s,420)};setTimeout(s,300)}
+let E=s=>{bz=0;lv--;Z('error');if(lv){P(s+' Try again.');setTimeout(()=>{R={...S};D()},700)}else P(s+' Game over.')}
+let D=()=>{let W=innerWidth;cs=M.min((W-24)/7,(innerHeight-440)/7)|0;let w=cs*7,h=130+w+8;if(c.width!=w*k||c.height!=h*k){c.width=w*k;c.height=h*k;c.style.width=w+'px';c.style.height=h+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,w,h);x.textAlign='center';x.fillStyle='#fff';x.font='700 22px system-ui';x.fillText('Level '+L+'   '+'🔋'.repeat(lv)+'   Best '+b,w/2,100)
+for(let i=0;i<49;i++){let X=i%7*cs,Y=130+(i/7|0)*cs;x.fillStyle=g[i]==1?'#89a':'#456';x.fillRect(X+1,Y+1,cs-2,cs-2);if(g[i]==2){x.fillStyle='#000';x.beginPath();x.arc(X+cs/2,Y+cs/2,cs*.36,0,7);x.fill()}}
+x.font=cs*.6+'px system-ui';x.textBaseline='middle';x.fillText('🚩',fx*cs+cs/2,130+fy*cs+cs/2);x.textBaseline='alphabetic'
+if(R.x>=0&&R.x<7&&R.y>=0&&R.y<7){x.save();x.translate(R.x*cs+cs/2,130+R.y*cs+cs/2);x.rotate(R.d*M.PI/2);x.globalAlpha=R.f?.4:1;x.fillStyle='#fc3';x.fillRect(-cs*.32,-cs*.3,cs*.64,cs*.62);x.fillStyle='#234';x.beginPath();x.moveTo(0,-cs*.44);x.lineTo(cs*.18,-cs*.24);x.lineTo(-cs*.18,-cs*.24);x.fill();x.restore()}}
+onresize=D;N()</script>

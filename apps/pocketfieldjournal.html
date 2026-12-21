@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Field Journal</title><meta name=icon content=🦫><meta name=theme-color content=#4a5a3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#4a5a3a;color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation}button,textarea{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px}textarea{width:100%;height:96px;resize:none;font-weight:500;background:#0003}::placeholder{color:#fffa}.r{display:flex;gap:8px;margin:8px 0}.r>*{flex:1}.on{background:#f1d68a;color:#333}.a{background:#fff;color:#4a5a3a}#M{min-height:1.4em;margin:0 0 6px;opacity:.85;font-size:15px}h3{margin:14px 0 4px;font-size:14px;opacity:.75}#L div{display:flex;gap:8px;border-bottom:1px solid #fff2;padding:8px 0;align-items:start}#L span{flex:1;font-weight:500;white-space:pre-wrap;word-break:break-word}#L i{display:block;font:600 13px system-ui;opacity:.7}#L button{background:0;padding:0 10px;opacity:.7}h1{position:absolute;top:60px;left:16px;margin:0;font-size:22px}</style><h1>📓 Field Journal</h1><textarea id=T placeholder="What did you see?"></textarea><div class=r><button id=G></button><button class=a id=A>Add note</button></div><p id=M></p><div id=L></div><script>
+let E,g=1;try{E=JSON.parse(localStorage.fj)}catch(e){}E=E||[]
+try{g=localStorage.fjg!='0'}catch(e){}
+let sv=()=>{try{localStorage.fj=JSON.stringify(E);localStorage.fjg=g?1:0}catch(e){M.textContent='Could not save on this device.'}}
+let esc=s=>s.replace(/[&<>]/g,c=>'&#'+c.charCodeAt()+';')
+let gb=()=>{G.textContent=g?'📍 GPS on':'📍 GPS off';G.className=g?'on':''}
+G.onclick=()=>{g=!g;gb();sv()}
+let put=p=>{E.unshift({t:Date.now(),n:T.value.trim(),p});T.value='';sv();draw()}
+A.onclick=()=>{if(!T.value.trim())return M.textContent='Write something first.';if(!g)return put(),M.textContent='Saved.'
+if(!self.mini)return put(),M.textContent='Saved without position: GPS works in the Bitzy app.'
+A.disabled=1;M.textContent='Finding your position…'
+mini('location').then(l=>{put([+l.lat.toFixed(5),+l.lon.toFixed(5),Math.round(l.accuracy)]);M.textContent='Saved with position.'},e=>{put();M.textContent='Saved without position: '+(e&&e.message||e)}).finally(()=>A.disabled=0)}
+del=t=>{if(confirm('Delete this note?'))E=E.filter(e=>e.t!=t),sv(),draw()}
+let draw=()=>{let d,h=''
+for(let e of E){let D=new Date(e.t),k=D.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',year:'numeric'})
+if(k!=d)h+='<h3>'+(d=k)+'</h3>'
+h+=`<div><span><i>${D.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}${e.p?' · '+e.p[0]+', '+e.p[1]+' ±'+Math.round(e.p[2]*3.281)+' ft':''}</i>${esc(e.n)}</span><button onclick=del(${e.t}) aria-label=Delete>✕</button></div>`}
+L.innerHTML=h||'<p>No notes yet. Your notes stay on this phone, grouped by day.</p>';document.title='Field Journal'}
+gb();draw()</script>

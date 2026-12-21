@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset=utf-8><title>Comma Quiz</title><meta name=icon content=🖇️><meta name=theme-color content=#2f6b4f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#2f6b4f;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#2f6b4f}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let N=10,ASK=q=>'Which is punctuated correctly?'
+let DATA=`|I bought apples, pears, and plums.|I bought, apples pears and plums.|I bought apples pears, and, plums.#Commas separate items in a list.
+|After dinner, we went for a walk.|After, dinner we went for a walk.|After dinner we, went for a walk.#Use a comma after an introductory phrase.
+|My sister, who lives in Ohio, is a nurse.|My sister who lives, in Ohio is a nurse.|My sister, who lives in Ohio is a nurse.#Extra information is wrapped in a pair of commas.
+|It was late, so we took a cab.|It was late so, we took a cab.|It was, late so we took a cab.#Put a comma before and, but or so joining two full sentences.
+|Yes, I can help.|Yes I, can help.|Yes I can, help.#Put a comma after yes, no or well at the start.
+|Sam, please close the door.|Sam please, close the door.|Sam please close, the door.#Set off the name of the person you're talking to.
+|She was born on May 4, 1990, in Denver.|She was born on May, 4 1990 in Denver.|She was born, on May 4 1990, in Denver.#Commas go around the year in a full date.
+|We flew to Paris, France, last spring.|We flew to Paris France, last spring.|We flew, to Paris France last spring.#Commas go around the country after a city.
+|However, the plan worked.|However the plan, worked.|However the, plan worked.#Put a comma after however at the start.
+|"I'm tired," she said.|"I'm tired" she, said.|"I'm, tired" she said.#A comma separates a quote from she said.
+|It was a cold, dark night.|It was a, cold dark night.|It was a cold dark, night.#Commas separate adjectives that could swap places.
+|Wait, are you serious?|Wait are, you serious?|Wait are you, serious?#An interjection is followed by a comma.
+|If it rains, we will stay home.|If it rains we, will stay home.|If, it rains we will stay home.#A comma follows an if clause at the start.
+|The town has 12,500 people.|The town has 12500, people.|The town, has 12500 people.#Commas group big numbers in threes.
+|I like cooking, my family, and my dog.|I like cooking my family and my dog.|I like cooking my family, and, my dog.#A missing list comma can change the meaning.
+|Well, that was fun.|Well that, was fun.|Well that was, fun.#Put a comma after well at the start.`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.trim().split('\n').map(q=>q.split('#')),b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [o,tip]=L[i++],[q,...w]=o.split('|'),r=w[0],done
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+if(tip)m.textContent=tip
+setTimeout(next,v==r?(tip?1600:700):(tip?2800:1600))})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

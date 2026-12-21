@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Beat Ring</title><meta name=icon content=💽><meta name=theme-color content=#0d1530><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0d1530;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext("2d"),P=Math.PI*2,k=devicePixelRatio,W,H,on=0,w=0,l=0,s=0,b=0,A,M=Math
+try{b=+localStorage.br||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f="#fff")=>{x.fillStyle=f;x.font="bold "+z+"px system-ui";x.fillText(m,W/2,y)}
+let S=(f,d=.08,y="triangle")=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;try{localStorage.br=b}catch(e){}}
+let Z=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign="center";x.fillStyle="#0d1530";x.fillRect(0,0,W,H);return e}
+let C=[],t=0,B,nb,h=3,m=0,fx=0,ft="",bt=0,pl=0
+let N=()=>{C=[];t=0;B=.6;nb=.5;h=3;m=0;s=0;on=1;pl=1;bt=0}
+let K=()=>{m=0;h--;ft="MISS";fx=1;S(90,.25,"square");h<1&&O(performance.now())}
+onpointerdown=()=>{if(!on){performance.now()>w&&N();return}let c=C.find(o=>!o.d),q=c?M.abs(c.l-t):1
+if(q<.17){c.d=1;m++;let g=q<.07;s+=(g?2:1)*M.min(m,8);ft=g?"PERFECT":"GOOD";fx=1;S(g?880:660,.12)}else{m=0;ft="OFF";fx=1}}
+let F=n=>{let e=Z(n),u=W/2,v=H*.5,R=M.min(W,H)*.2
+if(on){t+=e;fx-=e*2.5;if(t>=nb){S(70,.15,"sine");bt=1;nb+=B;B=M.max(.32,.6-s*.0015)
+let i=M.round(nb/B)%4;(i!=3||s>60)&&C.push({l:nb+2*B,b:2*B,d:0});s>120&&i==1&&C.push({l:nb+2.5*B,b:2*B,d:0})}
+bt-=e*5;C=C.filter(o=>{if(!o.d&&t>o.l+.17){o.d=1;K()}return t<o.l+.3&&!(o.d&&t>o.l)})}
+x.strokeStyle="#fff";x.lineWidth=6+M.max(0,bt)*6;x.beginPath();x.arc(u,v,R,0,P);x.stroke()
+C.forEach(o=>{let r=R*(1+2*(o.l-t)/o.b);if(r>2){x.strokeStyle=o.d?"#5f9":"#f4c";x.lineWidth=5;x.beginPath();x.arc(u,v,r,0,P);x.stroke()}})
+if(on){T(s,v+16,46);fx>0&&T(ft,v+R+60,24,ft=="MISS"?"#f66":"#5f9");T("x"+m,v-R-40,22,"#9af");T("♥".repeat(h),150,26,"#f4c")}
+else{T("BEAT RING",v-24,42);T(pl?`Score ${s}   Best ${b}`:"Tap as each circle hits the ring.",v+14,pl?22:15);T(b&&!pl?`Best ${b}. Tap to play`:"Tap to play",v+50,18)}
+requestAnimationFrame(F)}
+F(0)
+</script>

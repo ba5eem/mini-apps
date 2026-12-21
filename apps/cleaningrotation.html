@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cleaning Rotation</title><meta name=icon content=🧽><meta name=theme-color content=#3b6e6a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 16px max(24px,env(safe-area-inset-bottom));background:#3b6e6a;color:#fff;font:600 17px/1.35 system-ui;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:24px}#p{margin:4px 0 14px;opacity:.85;font-size:15px}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;padding:8px 10px;min-width:0}option{color:#000}#w{display:flex;gap:4px;margin-bottom:14px}#w button{flex:1;padding:0;font-size:14px}#w .on{background:#fff;color:#3b6e6a}#w .td{outline:2px solid #fff}.k{display:flex;gap:8px;margin-bottom:8px}.k .c{flex:1;text-align:left;padding-left:44px;position:relative}.k .c:before{content:'○';position:absolute;left:14px;font-size:20px}.k .y{background:#fff5}.k .y:before{content:'✓'}.k .x{width:48px;opacity:.7}#f{display:flex;gap:6px;margin-top:18px}#f input{flex:1;user-select:text}::placeholder{color:#fffb}#e{font-size:14px;opacity:.8}</style><h1>Cleaning Rotation</h1><p id=p></p><div id=w></div><div id=L></div><div id=f><input id=n placeholder="New task" maxlength=40><button id=a>Add</button></div><p id=e>Tasks repeat every week on their day. Ticks clear each new week.</p><script>
+let W=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],today=(new Date().getDay()+6)%7,sel=today
+let wk=()=>{let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-today);return+d}
+let S;try{S=JSON.parse(localStorage.cr)}catch(e){}
+S=S||{t:[[0,'Kitchen counters & stove'],[0,'Take out trash & recycling'],[1,'Bathroom sink & mirror'],[1,'Toilet'],[2,'Vacuum living areas'],[3,'Dust shelves & surfaces'],[3,'Wipe fridge handles & switches'],[4,'Change bed sheets'],[5,'Mop floors'],[5,'Shower & tub'],[6,'Laundry & towels'],[6,'Water plants']],d:{},w:0}
+if(S.w!=wk())S.w=wk(),S.d={}
+let sv=()=>{try{localStorage.cr=JSON.stringify(S)}catch(e){}}
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let draw=()=>{w.innerHTML='';W.map((x,i)=>{let b=el('button',x,(i==sel?'on ':'')+(i==today?'td':''));let n=S.t.filter(t=>t[0]==i),dn=n.filter(t=>S.d[t[1]+i]).length;b.ariaLabel=x+', '+dn+' of '+n.length+' done';if(n.length&&dn==n.length)b.textContent+=' ✓';b.onclick=()=>{sel=i;draw()};w.append(b)})
+L.innerHTML='';let n=0,dn=0;S.t.map((t,j)=>{if(t[0]!=sel)return;n++;let k=t[1]+sel,r=el('div','','k'),c=el('button',t[1],'c'+(S.d[k]?' y':'')),x=el('button','✕','x');S.d[k]&&dn++
+c.onclick=()=>{S.d[k]?delete S.d[k]:S.d[k]=1;sv();draw()};x.ariaLabel='Remove '+t[1];x.onclick=()=>{if(confirm('Remove "'+t[1]+'"?')){S.t.splice(j,1);sv();draw()}};r.append(c,x);L.append(r)})
+if(!n)L.append(el('p','Nothing on '+W[sel]+'. A rest day, or add a task below.'))
+let all=S.t.length,ad=S.t.filter(t=>S.d[t[1]+t[0]]).length
+p.textContent=(sel==today?'Today':W[sel])+': '+dn+' of '+n+' done · this week '+ad+' of '+all;sv()}
+a.onclick=()=>{let v=n.value.trim();if(!v)return;S.t.push([sel,v]);n.value='';sv();draw()}
+n.onkeydown=e=>e.key=='Enter'&&a.onclick()
+draw()</script>

@@ -1,0 +1,52 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pond Dipping Key</title><meta name=icon content=🦐><meta name=theme-color content=#1d4d3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 18px max(24px,env(safe-area-inset-bottom));background:linear-gradient(#1d4d3a,#2e6f6a);color:#fff;font:17px/1.4 system-ui;display:flex;flex-direction:column;gap:12px;touch-action:manipulation}h1{margin:0;font-size:24px}p{margin:0}#c{background:#0003;border-radius:20px;padding:20px;min-height:170px}#q{font-size:22px;font-weight:700;margin-bottom:8px}.r{display:flex;gap:10px}.r>*{flex:1}button{font:inherit;font-weight:700;color:inherit;border:0;border-radius:16px;min-height:56px;padding:10px;background:#fff3}.y{background:#fff;color:#1d4d3a}#f,#s{font-size:15px;opacity:.8}</style><h1>Pond Dipping Key</h1><p id=s>Put your catch in a white tray of pond water, answer what you see, then put it all back.</p><div id=c><div id=q></div><div id=n></div></div><div class=r><button class=y id=Y>Yes</button><button id=N>No</button></div><div class=r><button id=B>◀ Back</button><button id=R>Start again</button></div><p id=f></p><script>
+// ===== CONTENT =====
+// k:question?yes,no or k=Name|note (★ needs clean water)
+let D=`a:Does it have a shell?b,e
+b:Is the shell in two halves?B1,c
+c:Is the shell coiled flat?B2,B3
+e:Can you see legs?f,p
+f:Count the legs. Are there six?g,m
+g:Does it have tails at the back end?h,j
+h:Three tails?i,I1
+i:Are the three tails flat, like little leaves?I2,I3
+j:Does it live in a tube of sticks or tiny stones?I4,k
+k:Does it walk on top of the water?I5,l
+l:Does it row with two long oar-like legs?I6,o
+o:Is it wide, with big eyes?I7,I8
+m:Does it have eight legs?C1,q
+q:Is it curled and lying on its side?C3,C4
+p:Round body with a long wiggly tail?W1,r
+r:Is its body made of rings?s,u
+s:Does it loop along with a sucker at each end?W2,t
+t:Is it bright red?W3,W4
+u:Is it flat with an arrow-shaped head?W5,W6
+B1=Pea mussel|A tiny clam that filters the water.
+B2=Ramshorn snail|Red blood helps it live in still water.
+B3=Pond snail|Comes up to the surface to breathe air.
+I1=Stonefly nymph|★ Two tails. Needs clean water.
+I2=Damselfly nymph|Its three tails are really gills.
+I3=Mayfly nymph|★ Feathery gills along its sides.
+I4=Caddisfly larva|★ Glues its case together with silk.
+I5=Pond skater|Water-repellent feet keep it on top.
+I6=Water boatman|Some can nip, so don't hold it.
+I7=Dragonfly nymph|A hunter that shoots out its jaw.
+I8=Water beetle|Carries an air bubble under its wings.
+C1=Water mite|A tiny spider relative, often red.
+C3=Freshwater shrimp|Swims on its side in quick bursts.
+C4=Water louse|A pill bug cousin that eats dead leaves.
+W1=Tadpole|A young frog or toad.
+W2=Leech|Most pond leeches eat snails, not people.
+W3=Bloodworm|A midge larva that lives in mud.
+W4=Mosquito or midge larva|Hangs under the surface to breathe.
+W5=Flatworm|Glides on a film of slime.
+W6=Worm|Or look with a lens and try again.`
+// ===== ENGINE =====
+let K={},F,H=[],L=[],sv=v=>{try{if(v!=null)localStorage.pdk=v;return localStorage.pdk}catch(e){}}
+D.split('\n').map(l=>{let m=l.match(/^(\w+)([:=])(.*)$/);if(m[2]=='='){let[a,b]=m[3].split('|');K[m[1]]={a,b};L.push(m[1])}else{let i=m[3].lastIndexOf('?');K[m[1]]={q:m[3].slice(0,i+1),y:m[3].slice(i+1).split(',')}}})
+F=new Set((sv()||'').split(',').filter(k=>K[k]))
+let cur='a',show=()=>{let k=K[cur];Y.hidden=N.hidden=!k.q;B.disabled=!H.length
+if(k.q){q.textContent=k.q;n.textContent='Question '+(H.length+1)}else{F.add(cur);sv([...F]+'');q.textContent=k.a;n.textContent=k.b}
+f.textContent='Found so far: '+F.size+' of '+L.length}
+let go=i=>{H.push(cur);cur=K[cur].y[i];show()}
+Y.onclick=()=>go(0);N.onclick=()=>go(1);B.onclick=()=>{if(H.length)cur=H.pop();show()};R.onclick=()=>{H=[];cur='a';show()}
+show()</script>

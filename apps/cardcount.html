@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><title>Card Count</title><meta name=icon content=🂡><meta name=theme-color content=#0d4a32><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));color:#fff;font:600 18px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:#123;background:#fff;border:0;border-radius:14px;padding:14px 26px;min-height:56px}h1{margin:0;font-size:24px}p{margin:8px 0;opacity:.85;min-height:1.4em}body{background:#0d4a32}#c{width:150px;height:210px;margin:24px auto;border-radius:14px;background:#fff;color:#111;font:800 64px system-ui;display:grid;place-items:center;box-shadow:0 6px 20px #0006}#c.r{color:#d22}#c.e{background:#fff2;box-shadow:none}#k{display:flex;gap:12px;justify-content:center;align-items:center;margin:12px 0}#k b{font-size:40px;min-width:90px}#k button{width:64px}small{display:block;opacity:.7;font-size:14px}[hidden]{display:none!important}</style><h1 id=h></h1><small>2–6 add 1 · 7–9 add 0 · 10, J, Q, K, A take 1</small><div id=c class=e></div><p id=t></p><div id=k hidden><button id=m>−</button><b id=v>0</b><button id=p>+</button></div><button id=go>Start</button><script>
+let S=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let B=+S('cb')||0,L=1,A,V,Q,R=a=>Math.random()*a|0,st=0
+let z=m=>{if(self.mini)mini('buzz',m).catch(e=>0)}
+let hd=()=>h.textContent='Level '+L+' · Best '+B
+let rk='2345678910JQKA'.match(/10|./g),su='♠♥♦♣'
+let sv=()=>v.textContent=(V>0?'+':'')+V
+m.onclick=()=>{V--;sv()};p.onclick=()=>{V++;sv()}
+let round=()=>{go.hidden=1;k.hidden=1;st=1;let n=4+L*2,d=Math.max(380,1100-L*70),i=0;A=0;hd();t.textContent='Keep the running count: '+n+' cards'
+let f=()=>{if(i++<n){let r=R(13),s=R(4);A+=r<5?1:r<8?0:-1;c.className=s%3?'r':'';c.textContent=rk[r]+su[s];setTimeout(()=>{c.className='e';c.textContent=''},d*.8);setTimeout(f,d)}else{st=2;V=0;sv();k.hidden=0;t.textContent='What is the count?';go.textContent='Check';go.hidden=0}};setTimeout(f,600)}
+go.onclick=()=>{if(st==2){st=0;k.hidden=1;if(V==A){z('light');t.textContent='Right, '+(A>0?'+':'')+A+'!';L++;go.textContent='Next level';hd()}else{z('error');if(L-1>B){B=L-1;S('cb',B)}t.textContent='It was '+(A>0?'+':'')+A+', not '+v.textContent+'. Reached level '+L+'.';L=1;hd();go.textContent='Try again'}}else round()}
+hd();t.textContent='Cards flash one at a time. Add and take away as they go.'</script>

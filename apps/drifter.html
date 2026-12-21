@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Drifter</title><meta name=icon content=🛺><meta name=theme-color content=#1c3a1c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1c3a1c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,b=0,s=0,on=0,w=0,l=0,A,p,j,h=0,E,nx,Q,sp
+try{b=+localStorage.dr||0}catch(e){}
+let B=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.15);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.15)}catch(e){}}
+let T=(m,y,z,c)=>{x.fillStyle=c||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let u,v,a,bb,K=(q,o)=>[u+(a+o)*Math.cos(q),v+(bb+o)*Math.sin(q)]
+onpointerdown=()=>{h=1;if(!on&&performance.now()>w){p=0;j=1;s=0;E=[];nx=1.2;sp=1.1;Q=1;on=1;B(440)}}
+onpointerup=onpointercancel=()=>h=0
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#1c3a1c';x.fillRect(0,0,W,H)
+u=W/2;v=H/2+50;a=Math.min(W*.36,150);bb=Math.min(H*.3,240)
+x.lineWidth=84;x.strokeStyle='#3a3f47';x.beginPath();x.ellipse(u,v,a,bb,0,0,P);x.stroke()
+x.lineWidth=3;x.strokeStyle='#fff6';x.setLineDash([14,14]);x.beginPath();x.ellipse(u,v,a,bb,0,0,P);x.stroke();x.setLineDash([])
+let C=K(p,j*20)
+if(on){p+=sp*e;sp=Math.min(2.6,1.1+s*.025);j+=((h?-1:1)-j)*Math.min(1,e*9);C=K(p,j*20)
+while(nx<p+P*.6){E.push([nx,Math.random()<.5?-1:1,Math.random()<.3]);nx+=Math.max(.5,1-s*.01)*(.7+Math.random()*.6)}
+E=E.filter(o=>{let[X,Y]=K(o[0],o[1]*20),r=Math.hypot(X-C[0],Y-C[1]);if(r<22){if(o[2]){s+=3;B(880);return 0}on=0;b=Math.max(b,s);w=n+700;B(130);try{localStorage.dr=b;self.mini&&mini('buzz','heavy')}catch(e){}}
+if(o[0]<p-.2){if(!o[2])s++;return 0}let q=Math.min(1,(p+P*.6-o[0])*3);x.globalAlpha=q
+x.fillStyle=o[2]?'#ffd23f':'#ff7a1a';x.beginPath();if(o[2])x.arc(X,Y,8,0,P);else{x.moveTo(X,Y-11);x.lineTo(X+9,Y+8);x.lineTo(X-9,Y+8)}x.fill();x.globalAlpha=1;return 1})}
+if(p!=null){x.save();x.translate(C[0],C[1]);x.rotate(p+Math.PI/2+(on?(h?-.3:.15)*Math.abs(j)*.8:0));x.fillStyle='#29d3ff';x.fillRect(-9,-15,18,30);x.fillStyle='#0b2a3a';x.fillRect(-7,-9,14,7);x.restore()}
+if(on)T(s,70,46);else{T('DRIFTER',v-40,40);T(Q?`Score ${s}   Best ${b}`:'Hold for the inside lane, let go for outside.',v,Q?22:14,'#cfc');T(b&&!Q?`Best ${b}. Tap to play`:'Tap to play',v+36,18,'#ffd23f')}
+requestAnimationFrame(F)}
+F(0)</script>

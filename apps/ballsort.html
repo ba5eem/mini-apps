@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ball Sort</title><meta name=icon content=🧫><meta name=theme-color content=#14283a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 12px max(24px,env(safe-area-inset-bottom));background:#14283a;color:#eef;font:600 18px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:30px}p{margin:6px 0 20px;min-height:22px;color:#b9cde0}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2}#g{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 10px;max-width:370px;margin:0 auto 24px}#g button{width:52px;height:184px;padding:4px;border-radius:6px 6px 26px 26px;background:#fff1;border:2px solid #fff4;border-top:0;display:flex;flex-direction:column-reverse;gap:2px;align-items:center;transition:transform .15s}#g .s{transform:translateY(-16px);border-color:#fff}#g i{width:40px;height:40px;border-radius:50%;flex:none;box-shadow:inset -4px -5px #0003}#c{display:flex;gap:10px;justify-content:center}#c button{flex:1;max-width:120px;padding:14px 0}#c .m{background:#f5c542;color:#14283a}@media(prefers-reduced-motion:reduce){#g button{transition:none}}</style><h1 id=h></h1><p id=t></p><div id=g></div><div id=c><button onclick=un()>Undo</button><button onclick=rs()>Restart</button><button id=nx class=m onclick=nl()>Next</button></div><script>
+let C=['#e33','#f90','#fd2','#3c5','#39f','#c6f','#f8b','#1dd','#a74'],lv=1,T,S,H,sel=-1,mvs
+try{lv=+localStorage.bsl||1}catch(e){}
+let cp=T=>T.map(t=>[...t])
+let mv=(T,i,j)=>{let a=T[i],b=T[j],x=a.at(-1),k=0;if(i==j||!a.length||b.length>3||b.length&&b.at(-1)!=x)return 0;while(a.length&&a.at(-1)==x&&b.length<4){b.push(a.pop());k++}return k}
+let done=T=>T.every(t=>!t.length||t.length==4&&t.every(v=>v==t[0]))
+let sol=T=>{let seen=new Set,n=0,f=T=>{if(done(T))return 1;let k=T.map(t=>t.join()).sort().join('|');if(seen.has(k)||++n>4e4)return 0;seen.add(k)
+for(let i in T)for(let j in T){let a=T[i];if(a.every(v=>v==a[0])&&!T[j].length)continue;let U=cp(T);if(mv(U,i,j)&&f(U))return 1}return 0};return f(T)}
+let nw=()=>{let c=Math.min(9,2+lv),b
+do{b=[];for(let i=0;i<c*4;i++)b.push(i%c);b.sort(_=>Math.random()-.5);S=[];for(let i=0;i<c+2;i++)S.push(i<c?b.slice(i*4,i*4+4):[])}while(done(S)||!sol(cp(S)))
+rs()}
+let rs=()=>{T=cp(S);H=[];mvs=0;sel=-1;draw()}
+let un=()=>{if(H.length){T=H.pop();mvs--;sel=-1;draw()}}
+let nl=()=>{if(done(T)){lv++;nw()}}
+let draw=()=>{let w=done(T);h.textContent='Level '+lv;g.innerHTML=''
+T.forEach((t,i)=>{let e=document.createElement('button');e.className=i==sel?'s':'';e.ariaLabel='Tube '+(i+1);e.innerHTML=t.map(v=>`<i style=background:${C[v]}></i>`).join('');e.onclick=()=>tap(i);g.append(e)})
+t.textContent=w?'Sorted in '+mvs+' moves!':'Tap a tube, then where its top ball goes · '+mvs+' moves';nx.style.visibility=w?'':'hidden'}
+let tap=i=>{if(done(T))return;if(sel<0){if(T[i].length)sel=i}else{let U=cp(T);if(mv(U,sel,i)){H.push(T);T=U;mvs++;if(done(T))try{localStorage.bsl=lv+1}catch(e){}sel=-1}else sel=i!=sel&&T[i].length?i:-1}draw()}
+nw()</script>

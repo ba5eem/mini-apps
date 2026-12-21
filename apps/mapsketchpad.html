@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Map Sketch Pad</title><meta name=icon content=🏳️><meta name=theme-color content=#f3ecd9><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#f3ecd9;color:#3a3326;font:600 15px system-ui;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}h1{margin:0;height:120px;padding:64px 16px 0;font-size:22px}canvas{flex:1;width:100%;min-height:0;display:block}#B{padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:#e6dcc3;display:flex;flex-direction:column;gap:6px}.r{display:flex;gap:6px}.r>*{flex:1}button,input{font:inherit;color:inherit;border:0;border-radius:10px;background:#fff8;min-height:44px;min-width:0;padding:4px}input{padding:0 10px;user-select:text;-webkit-user-select:text}.on{background:#3a3326;color:#fff}</style><h1>Map Sketch Pad</h1><canvas id=c></canvas><div id=B><div class=r id=T></div><div class=r><input id=N placeholder="Pin label, e.g. Hotel" aria-label="Pin label"><button onclick=un() style="flex:0 0 64px">Undo</button><button id=X onclick=cl() style="flex:0 0 64px">Clear</button></div></div><script>
+let K=[['road','🛣️ Road'],['path','👣 Path'],['water','💧 River'],['park','🌳 Park'],['pin','📍 Pin']],m='road',D=[],q=0,x=c.getContext('2d'),W,H
+try{D=JSON.parse(localStorage.msp)||[]}catch(e){}
+let sv=()=>{try{localStorage.msp=JSON.stringify(D)}catch(e){}}
+T.innerHTML=K.map(k=>`<button id=k${k[0]} onclick="st('${k[0]}')">${k[1]}</button>`).join('')
+st=k=>{m=k;K.map(a=>self['k'+a[0]].className=a[0]==m?'on':'')};st(m)
+un=()=>{D.pop();sv();dr()}
+cl=()=>{if(!q){q=1;X.textContent='Sure?';return setTimeout(()=>{q=0;X.textContent='Clear'},2500)}D=[];q=0;X.textContent='Clear';sv();dr()}
+let Z={road:['#fff',14,[]],path:['#a0522d',3,[6,6]],water:['#5aa9e6',10,[]],park:['#8fcf7a',26,[]]}
+let dr=()=>{let r=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);x.strokeStyle='#0000000d';x.lineWidth=1;x.setLineDash([]);for(let i=0;i<W;i+=24)x.beginPath(),x.moveTo(i,0),x.lineTo(i,H),x.stroke();for(let i=0;i<H;i+=24)x.beginPath(),x.moveTo(0,i),x.lineTo(W,i),x.stroke()
+x.lineCap=x.lineJoin='round';let n=0
+for(let s of D){if(s.k=='pin'){n++;let[a,b]=s.p[0];a*=W;b*=H;x.setLineDash([]);x.fillStyle='#d6453d';x.beginPath();x.arc(a,b-14,10,0,7);x.lineTo(a,b);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font='700 12px system-ui';x.fillText(n,a,b-10);if(s.t){x.font='600 14px system-ui';x.lineWidth=4;x.strokeStyle='#f3ecd9';x.strokeText(s.t,a,b+16);x.fillStyle='#3a3326';x.fillText(s.t,a,b+16)}continue}
+let z=Z[s.k],L=(w,col,d)=>{x.setLineDash(d);x.lineWidth=w;x.strokeStyle=col;x.beginPath();s.p.map(([a,b],i)=>x[i?'lineTo':'moveTo'](a*W,b*H));x.stroke()}
+if(s.k=='road')L(18,'#9b917c',[]),L(14,'#fff',[]),L(1.5,'#e0b040',[8,8]);else L(z[1],z[0],z[2])}}
+let cur,P=e=>{let b=c.getBoundingClientRect();return[(e.clientX-b.left)/W,(e.clientY-b.top)/H]}
+c.onpointerdown=e=>{if(m=='pin'){D.push({k:'pin',p:[P(e)],t:N.value.trim().slice(0,24)});N.value='';sv();return dr()}cur={k:m,p:[P(e)]};D.push(cur);c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(!cur)return;let p=P(e),l=cur.p[cur.p.length-1];if(Math.hypot((p[0]-l[0])*W,(p[1]-l[1])*H)>3)cur.p.push(p),dr()}
+c.onpointerup=c.onpointercancel=()=>{if(cur){cur.p=cur.p.map(p=>p.map(v=>Math.round(v*1e3)/1e3));if(cur.p.length<2)D.pop();cur=0;sv();dr()}}
+onresize=dr;dr()</script>

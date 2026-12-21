@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tile Counter</title><meta name=icon content=⬜><meta name=theme-color content=#2f5d73><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:#2f5d73;color:#fff;font:600 17px/1.35 system-ui;touch-action:manipulation}h1{margin:0 0 70px;font-size:22px;text-align:center}button,input{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;min-height:48px;min-width:0}label{display:block;font-size:13px;opacity:.8;text-transform:uppercase;margin:10px 0 4px}.r{display:flex;gap:8px}.r input{flex:1;text-align:center;font-size:22px;width:0}.r button{width:56px;font-size:26px}.g{display:flex;gap:6px;margin:8px 0}.g button{flex:1}.on{background:#fff;color:#2f5d73}#o{background:#0003;border-radius:16px;padding:14px;margin-top:14px}#o big{display:block;font-size:30px}#o p{margin:6px 0 0;font-weight:400}</style>
+<h1>Tile Counter</h1><div class=g><button id=u0 onclick=U(0)>Metric</button><button id=u1 onclick=U(1)>Feet &amp; inches</button></div><div id=f></div><div id=o></div><script>
+let S='tilec',V={u:1},BG='#2f5d73'
+U=n=>{V.u=n;r()}
+let fl=()=>{let m=!V.u,u=V.u;return[['W'+u,'Area width ('+(m?'m':'ft')+')',m?.1:.5,0,m?3:10],['L'+u,'Area length ('+(m?'m':'ft')+')',m?.1:.5,0,m?2.5:8],['A'+u,'Tile width ('+(m?'cm':'in')+')',m?1:.5,.5,m?30:12],['B'+u,'Tile length ('+(m?'cm':'in')+')',m?1:.5,.5,m?30:12],['G'+u,'Gap ('+(m?'mm':'in')+')',m?1:.0625,0,m?3:.125],['X'+u,'Extra for cuts (%)',5,0,10],['P'+u,'Tiles per box',1,1,10]]}
+let calc=()=>{let u=V.u,k=u?12:100,j=u?1:10,W=g('W'+u)*k,L=g('L'+u)*k,a=g('A'+u),c=g('B'+u),q=g('G'+u)/j
+if(!a||!c||!W||!L)return'<big>Enter the sizes</big>'
+let n=Math.ceil((W+q)/(a+q)-1e-9),m=Math.ceil((L+q)/(c+q)-1e-9),t=n*m,e=Math.ceil(t*(1+g("X"+u)/100)-1e-9),p=Math.max(1,Math.round(g('P'+u))),fw=((W+q)/(a+q))%1,fh=((L+q)/(c+q))%1,cut=(fw>1e-6?m:0)+(fh>1e-6?n:0)-(fw>1e-6&&fh>1e-6?1:0)
+return`<big>${e} tiles</big>${Math.ceil(e/p)} box${e>p?'es':''} of ${p} · ${fm(W*L/k/k,2)} ${u?'sq ft':'m²'}<p>${n} across × ${m} down = ${t} tiles laid, ${cut} of them cut. ${q?'Gaps included.':''} Last tile across is ${Math.round((fw||1)*100)}% wide, last down ${Math.round((fh||1)*100)}% long.</p>`}
+let $=id=>document.getElementById(id),sv=()=>{try{localStorage[S]=JSON.stringify(V)}catch(e){}}
+try{Object.assign(V,JSON.parse(localStorage[S]))}catch(e){}
+let r=()=>{let F=fl();[0,1].map(i=>{let e=$("u"+i);e&&e.classList.toggle("on",V.u==i)});f.innerHTML=F.map(([k,l,s,m,d])=>`<label for=${k}>${l}</label><div class=r><button onclick=b('${k}',-${s},${m}) aria-label=Less>−</button><input id=${k} type=number inputmode=decimal step=any min=${m} oninput=u()><button onclick=b('${k}',${s},${m}) aria-label=More>+</button></div>`).join('');F.map(([k,l,s,m,d])=>$(k).value=V[k]??d);u()}
+b=(k,s,m)=>{let e=$(k);e.value=+Math.max(m,(+e.value||0)+s).toFixed(3);u()}
+let g=k=>Math.max(0,+$(k).value||0),fm=(x,d=1)=>+x.toFixed(d)
+u=()=>{fl().map(([k])=>V[k]=$(k).value);sv();o.innerHTML=calc()}
+r()
+</script>

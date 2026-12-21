@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Space Trader Mini</title><meta name=icon content=👩‍💼><meta name=theme-color content=#0b1026><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;background:#0b1026;color:#e8ecff;font:16px system-ui;padding:16px 14px calc(16px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:manipulation}#h{height:104px;display:flex;flex-direction:column;justify-content:flex-end}#h b{font-size:26px}#s{color:#9ab;margin-top:4px;font-variant-numeric:tabular-nums}h2{margin:10px 0 6px;font-size:20px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{padding:3px 2px}td:nth-child(2),td:nth-child(3){text-align:right;padding-right:6px}button{font:600 15px system-ui;color:#fff;background:#24306a;border:0;border-radius:10px;min-height:44px;min-width:46px}button:disabled{opacity:.35}#p{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#p button{padding:6px;line-height:1.25}#p small{display:block;font-weight:400;color:#bcd;font-size:13px}#m{min-height:44px;margin:10px 0 4px;color:#fd7}.lo{color:#7e9}.hi{color:#f88}#o{position:fixed;inset:0;background:#0b1026f2;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}#o button{background:#4a5cd0;padding:0 28px;font-size:18px;margin-top:16px}</style><div id=h><b>Space Trader</b><div id=s></div></div><h2 id=n></h2><table id=t></table><div id=m></div><div id=p></div><div id=o><h1 id=oh></h1><p id=op></p><button onclick=G()>New voyage</button></div><script>
+let P=['Terra','Mars','Ceres','Io','Titan'],X=[0,1,2,4,6],N=['Food','Ore','Tech','Ice'],
+B=[[20,90,140,60],[45,40,220,50],[70,25,260,30],[90,60,300,15],[110,120,180,20]],
+c,d,a,h,q,pr,bs=0,cap=20,U=x=>Math.max(1,x|0)
+try{bs=+localStorage.stb||0}catch(e){}
+let R=()=>pr=B[a].map(b=>U(b*(.75+Math.random()*.5))),
+L=()=>h.reduce((s,x)=>s+x,0),
+D=()=>{s.textContent=`Day ${d}/30 · ${c} cr · Hold ${L()}/${cap} · Best ${bs}`;n.innerHTML=`${P[a]}`
+let r='<tr><td><td>Price<td>Have<td><td><td><td>';N.forEach((g,i)=>{let v=pr[i]/B[a][i]<.88?'lo':pr[i]/B[a][i]>1.12?'hi':'',m=Math.min(cap-L(),c/pr[i]|0)
+r+=`<tr><td>${g}<td class=${v}>${pr[i]}<td>${h[i]}<td><button onclick=T(${i},1) ${m?'':'disabled'}>+1</button><td><button onclick=T(${i},${m}) ${m?'':'disabled'}>Max</button><td><button onclick=T(${i},-1) ${h[i]?'':'disabled'}>−1</button><td><button onclick=T(${i},${-h[i]}) ${h[i]?'':'disabled'}>All</button>`});t.innerHTML=r
+p.innerHTML=P.map((x,i)=>{let k=E(i);return`<button onclick=F(${i}) ${i==a||d+k>30?'disabled':''}>${x}<small>${i==a?'You are here':k+' day'+(k>1?'s':'')+' · '+k*15+' cr fuel'}</small></button>`}).join('')
+if(d>=30||!L()&&c<15||P.every((x,i)=>i==a||d+E(i)>30))Z()},
+E=i=>Math.max(1,Math.round(Math.abs(X[i]-X[a])/2)),
+T=(i,k)=>{if(k<0&&!h[i])return;c-=k*pr[i];h[i]+=k;q='';m.textContent=k>0?`Bought ${k} ${N[i]}.`:`Sold ${-k} ${N[i]} for ${-k*pr[i]} cr.`;D()},
+F=i=>{let k=E(i);if(c<k*15){m.textContent='Not enough credits for fuel. Sell something first.';return}c-=k*15;d+=k;a=i;R();let e=Math.random(),g=Math.random()*4|0,t='Arrived at '+P[a]+'.'
+if(e<.12&&L()){let l=Math.ceil(h[g]/2);if(l){h[g]-=l;t=`Pirates took ${l} ${N[g]} on the way!`}}else if(e<.24){pr[g]=U(pr[g]*1.8);t=`${N[g]} shortage on ${P[a]}: prices soar!`}else if(e<.34){pr[g]=U(pr[g]*.45);t=`${N[g]} glut on ${P[a]}: cheap today!`}else if(e<.4&&cap<40){cap+=5;t='A trader sells you a spare cargo pod: +5 hold!'}
+m.textContent=t;D()},
+Z=()=>{let v=c+h.reduce((s,x,i)=>s+x*pr[i],0);v=U(v);let nb=v>bs;if(nb){bs=v;try{localStorage.stb=v}catch(e){}}oh.textContent='Voyage over';op.innerHTML=`Day ${d}. Your worth: <b>${v} cr</b> (cargo sold at today's prices).<br>${nb?'A new best!':'Best: '+bs+' cr'}`;o.style.display='flex'},
+G=()=>{c=500;d=1;a=0;h=[0,0,0,0];cap=20;o.style.display='none';R();m.textContent='Buy low (green), sell high (red). You have 30 days.';D()}
+G()</script>

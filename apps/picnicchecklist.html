@@ -1,0 +1,43 @@
+<!DOCTYPE html><meta charset=utf-8><title>Picnic Checklist</title><meta name=icon content=🍇><meta name=theme-color content=#3d6b2a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:64px 18px max(30px,env(safe-area-inset-bottom));color:#fff;font:16px/1.4 system-ui}h1{margin:0}#q{height:8px;border-radius:4px;background:#0003}#q i{display:block;height:8px;background:#fff}.r{display:flex;gap:8px;margin:0 0 8px}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:52px;padding:12px}.k{flex:1;text-align:left;padding-left:44px;position:relative}.k:before{content:'○';position:absolute;left:14px;font-size:20px}.on{background:#fff5}.on:before{content:'✓'}.k span{display:block;opacity:.85}small{display:block;margin:0 0 6px 9px}</style><h1 id=h></h1><p id=t></p><div id=q><i id=bar></i></div><p id=p></p><div id=g></div><script>
+// ===== CONTENT =====
+// #Section, or Name|Note|km from last stop
+let ID='pc',TITLE='Picnic Checklist',BG='#3d6b2a',DONE='packed',UNIT='',SAY=''
+let INTRO='Tick things off as they go in the bag. Your ticks stay until you clear them.'
+let DATA=`
+#To sit on
+Blanket|One with a waterproof back keeps you dry on damp grass.
+Cushions or folding chairs|For anyone who won't sit on the ground.
+#Food & drink
+Sandwiches or wraps|Wrap them tightly so they don't get soggy.
+Fruit|Grapes, apples and berries travel well.
+Snacks|Chips, crackers, nuts or cookies.
+Water|More than you think, about a liter each on a warm day.
+Other drinks|Juice, lemonade or iced tea in a sealed bottle.
+#Keep it cool
+Cooler bag|Pack cold things first and in the middle.
+Ice packs|Frozen water bottles work and melt into drinks.
+#Tools
+Plates, cups & cutlery|Reusable ones save trash.
+Napkins & wet wipes|For sticky hands.
+Knife & cutting board|For cheese, bread and melon.
+Bottle opener|Easy to forget.
+Trash bags|Leave the spot cleaner than you found it.
+#Comfort
+Sunscreen & hats|Shade moves during the afternoon.
+Bug spray|Especially near water or at dusk.
+Small first aid kit|Bandages and wipes.
+Ball, cards or a frisbee|Something to do after lunch.
+`
+// ===== ENGINE =====
+document.body.style.background=BG;h.textContent=TITLE
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},on=new Set((sv()||'').split(',')),L=[],km=0,sp=SAY&&self.speechSynthesis
+let el=(n,t,c)=>{let e=document.createElement(n);e.textContent=t;e.className=c||'';return e}
+let up=()=>{let n=0;L.map((k,i)=>k.classList.toggle('on',on.has(i+''))&&n++);p.textContent=n+' of '+L.length+' '+DONE;bar.style.width=n/L.length*100+'%';sv([...on]+'')}
+DATA.trim().split('\n').map(l=>{if(l[0]=='#')return g.append(el('h3',l.slice(1)))
+let[a,b,d]=l.split('|'),i=L.length+'',r=el('div','','r'),k=el('button','','k')
+if(d){km+=+d;g.append(el('small','↓ '+d+' '+UNIT))}
+k.append(el('b',a),el('span',b));k.onclick=()=>{on.delete(i)||on.add(i);up()};r.append(k)
+if(sp){let s=el('button','🔊');s.ariaLabel='Say it';s.onclick=()=>{let u=new SpeechSynthesisUtterance(a);u.lang=SAY;speechSynthesis.cancel();speechSynthesis.speak(u)};r.append(s)}
+g.append(r);L.push(k)})
+t.textContent=INTRO+(km?' Total '+km.toFixed(1)+' '+UNIT+'.':'')+(SAY&&!sp?' No speech on this device.':'')
+up()</script>

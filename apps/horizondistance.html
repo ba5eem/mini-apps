@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Horizon Distance</title><meta name=icon content=🛳️><meta name=theme-color content=#164a6e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 18px max(24px,env(safe-area-inset-bottom));background:linear-gradient(#164a6e,#3f8fb8);color:#fff;font:17px/1.35 system-ui;display:flex;flex-direction:column;gap:12px;touch-action:manipulation}h1{margin:0;font-size:24px}p{margin:0}#d{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums}#s{opacity:.9}canvas{width:100%;aspect-ratio:3;border-radius:16px;background:#0002}label{display:block;font-weight:600}input{width:100%;height:44px;accent-color:#fd6}.r{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:46px;padding:0 12px;background:#fff3;flex:1}#u{background:#fff;color:#164a6e;font-weight:700}</style><h1>Horizon Distance</h1><div><div id=d></div><p id=s></p></div><canvas id=c width=600 height=200></canvas><label>Your eye height: <span id=ev></span><input type=range id=e min=0 max=1000></label><div class=r id=pr></div><label>Something tall in the distance: <span id=ov></span><input type=range id=o min=0 max=1000 value=0></label><p id=w></p><button id=u></button><script>
+let M,sv=v=>{try{if(v!=null)localStorage.hzd=v;return localStorage.hzd}catch(e){}},x=c.getContext('2d')
+M=sv()!='km'
+// slider 0–1000 maps to 0.5 m … 12,000 m on a log scale
+let hv=v=>.5*Math.pow(24000,v/1000),vh=h=>Math.round(Math.log(h/.5)/Math.log(24000)*1000)
+let km=h=>3.57*Math.sqrt(h)  // with typical air bending, 3.86
+let L=v=>M?(v/1.609).toFixed(v<16?1:0)+' mi':v.toFixed(v<10?1:0)+' km',H=h=>M?Math.round(h*3.281).toLocaleString()+' ft':(h<10?h.toFixed(1):Math.round(h).toLocaleString())+' m'
+;[['Standing',1.7],['Beach dune',8],['Lighthouse',30],['Skyscraper',400],['Mountain',3000],['Airliner',11000]].map(([n,h])=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{e.value=vh(h);up()};pr.append(b)})
+let up=()=>{let h=hv(+e.value),t=+o.value?hv(+o.value):0,a=km(h),b=km(t)
+d.textContent=L(a);ev.textContent=H(h);ov.textContent=t?H(t):'none'
+s.textContent='to the horizon, over flat sea or plain. Air usually bends light a little, so you may see about 8% farther.'
+w.textContent=t?'You can just see its top from up to '+L(a+b)+' away. Closer than '+L(a)+', you see all of it.':'Add a tall object, like a tower or a far island\'s hill, to see how far off it can still peek over the horizon.'
+u.textContent=M?'Show km and meters':'Show miles and feet'
+let r=700,cy=770,A=-1.92,D=r+4+Math.log2(h/.5)*6,ex=300+D*Math.cos(A),ey=cy+D*Math.sin(A),T=A+Math.acos(r/D),tx=300+r*Math.cos(T),ty=cy+r*Math.sin(T)
+x.clearRect(0,0,600,200);x.fillStyle='#1d6b45';x.beginPath();x.arc(300,cy,r,0,7);x.fill()
+x.strokeStyle='#fff';x.setLineDash([6,6]);x.beginPath();x.moveTo(ex,ey);x.lineTo(tx,ty);x.stroke();x.setLineDash([])
+x.fillStyle='#fd6';x.beginPath();x.arc(ex,ey,8,0,7);x.arc(tx,ty,6,0,7);x.fill()}
+e.oninput=o.oninput=up;u.onclick=()=>{M=!M;sv(M?'mi':'km');up()}
+e.value=vh(1.7);up()</script>

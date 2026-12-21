@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Kite</title><meta name=icon content=🎌><meta name=theme-color content=#0b2238><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b2238;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W=innerWidth,H=innerHeight,u,v,s=0,b=0,on=0,w=0,l=0,A,E,M=Math.random,Q=Math.hypot,y,vy,h,B,G,t,q,z
+try{b=+localStorage.kite||0}catch(e){}
+let S=(f,d=.1,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let Z=m=>{try{self.mini&&mini('buzz',m).catch(()=>{})}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let C=(X,Y,r,f,z)=>{x.strokeStyle=x.shadowColor=f;x.lineWidth=z;x.beginPath();x.arc(X,Y,Math.max(0,r),0,P);x.stroke()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y);x.shadowBlur=14}
+let O=n=>{if(!on)return;on=0;b=Math.max(b,s);w=performance.now()+600;try{localStorage.kite=b}catch(e){}S(90,.5,'square');Z('error')}
+let N=()=>{s=0;on=1;E=1;y=v;vy=0;h=0;B=[];G=[];t=1;q=0;z=0}
+onpointerdown=n=>{if(on){h=1}else if(performance.now()>w)N()}
+onpointerup=onpointercancel=()=>h=0
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;u=W/2;v=H/2;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#0b2238';x.fillRect(0,0,W,H);x.shadowBlur=14
+if(on){vy+=(h?-700:420)*e;vy*=.97;y+=vy*e;if(y<130){y=130;vy=0}if(y>H-40)O(n)
+let V=150+s*5;t-=e;if(t<0){t=Math.max(.5,1.4-s*.03);B.push([W+20,140+M()*(H-220),M()*6]);M()<.3&&G.push([W+40,150+M()*(H-300),0])}
+x.fillStyle='#fff1';G=G.filter(o=>{o[0]-=V*.8*e;x.fillRect(o[0]-40,o[1],80,140);if(Math.abs(o[0]-W*.3)<40&&y>o[1]&&y<o[1]+140){vy-=900*e;o[2]||(o[2]=1,s++,S(700))}return o[0]>-50})
+x.strokeStyle='#cde';x.lineWidth=1;x.beginPath();x.moveTo(10,H);x.quadraticCurveTo(W*.2,H-20,W*.3,y+18);x.stroke()
+let X=W*.3;x.fillStyle=x.shadowColor='#f5a';x.beginPath();x.moveTo(X,y-20);x.lineTo(X+14,y);x.lineTo(X,y+18);x.lineTo(X-14,y);x.fill()
+B=B.filter(o=>{o[0]-=V*e;let Y=o[1]+Math.sin(n/300+o[2])*14;D(o[0],Y,10,'#fd4');x.fillRect(o[0]-16,Y-3,32,4);if(Q(o[0]-X,Y-y)<22)O(n);if(o[0]<X-30&&!o[3]){o[3]=1;s++;S(520,.05)}return o[0]>-30})
+T(s,90,40)}else{C(u,v-150,46,'#f5a',4);T('🎌',v-134,44);T('KITE',v-40,48);E?T(`Score ${s}   Best ${b}`,v,22):'Hold to climb, let go to sink. Ride gusts, miss birds.'.split('. ').map((m,i)=>T(m,v+i*22,16,'#cde'));T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',v+70,20)}
+requestAnimationFrame(F)}
+F(0)</script>

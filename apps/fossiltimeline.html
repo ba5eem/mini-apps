@@ -1,0 +1,42 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fossil Timeline</title><meta name=icon content=🪸><meta name=theme-color content=#2a2118><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2a2118;color:#fff;font:16px/1.35 system-ui}header{padding:64px 18px 20px}h1{margin:0}p{margin:6px 0 0;opacity:.85}#t{position:relative;margin:0 14px 0 0}.b{position:absolute;left:0;width:40px;border-bottom:2px solid #2a2118}.b span{position:absolute;left:52px;top:2px}.e{position:absolute;left:34px;font-size:14px;white-space:nowrap;transform:translateY(-50%)}.e:before{content:'';display:inline-block;width:12px;height:12px;border-radius:6px;background:#fc6;margin-right:6px;vertical-align:-1px}#r{position:fixed;left:0;right:0;bottom:0;padding:12px 18px max(14px,env(safe-area-inset-bottom));background:#000c;font-weight:700;display:flex;gap:10px;align-items:center}#r div{flex:1}#r small{display:block;font-weight:400;opacity:.85;font-size:14px}button{font:inherit;font-weight:700;color:#2a2118;background:#fc6;border:0;border-radius:14px;min-height:48px;padding:0 16px}#m{position:fixed;left:0;right:0;top:50%;border-top:2px dashed #fc68;pointer-events:none}</style><header><h1>Fossil Timeline</h1><p>4.5 billion years of Earth, drawn to scale: each pixel is about 110,000 years. Scroll down to go back in time.</p></header><div id=m></div><div id=t></div><div id=r><div id=o></div><button id=j>Skip ▼</button></div><script>
+// ===== CONTENT =====
+// start in millions of years ago|name|color|what lived
+let P=`2.58|Quaternary|#f2f28c|Ice ages come and go. Mammoths roam and humans spread.
+23|Neogene|#f6dd3c|Grasslands spread. Horses, apes and the first human relatives appear.
+66|Paleogene|#f9a66e|With the big dinosaurs gone, mammals grow large.
+145|Cretaceous|#8fd05f|Flowering plants, bees and T. rex. Ends when an asteroid hits Mexico.
+201|Jurassic|#34c5e8|Giant long-necked dinosaurs, and the first birds.
+252|Triassic|#9d55a6|The first dinosaurs, mammals and flying reptiles.
+299|Permian|#ef5a3a|Reptiles spread. Ends with the biggest mass extinction of all.
+359|Carboniferous|#67a5a0|Swamp forests that became coal. Giant dragonflies.
+419|Devonian|#cb8c37|The Age of Fishes. First trees, and the first animals with four legs.
+444|Silurian|#b3e1c2|Plants with veins on land. Fish with jaws.
+485|Ordovician|#2fa386|Sea life booms: corals, nautiloids, sea scorpions.
+539|Cambrian|#7fa056|A burst of animal life in the sea, including trilobites.
+635|Ediacaran|#fdc07a|The first large animals, soft and quilted, with no shells.
+2500|Proterozoic|#f73563|Oxygen fills the air. Complex cells, then many-celled life.
+4000|Archean|#f0a|Simple microbes build stone mats called stromatolites.
+4567|Hadean|#ae027e|Earth forms, molten and hot. A collision makes the Moon.`
+let E=`0.3|Modern humans
+66|Asteroid strike
+150|Earliest bird fossil
+230|First dinosaurs
+375|Fish with legs
+470|First land plants
+520|Trilobites
+1600|First seaweeds
+2400|Oxygen appears
+3500|Oldest fossils
+4404|Oldest mineral grains`
+// ===== ENGINE =====
+let K=9,T=110,Y=(m)=>T+m*K,pe=P.split('\n').map(l=>l.split('|')),a=0,h=''
+t.style.height=Y(4567)+80+'px'
+pe.map(([s,n,c,d])=>{h+=`<div class=b style="top:${Y(a)}px;height:${(s-a)*K}px;background:${c}"><span><b>${n}</b></span></div>`;a=+s})
+E.split('\n').map(l=>{let[m,n]=l.split('|');h+=`<div class=e style="top:${Y(m)}px;left:auto;right:0">${n}</div>`})
+t.innerHTML=h
+let f=v=>v<.005?'Today':v<1?Math.round(v*1e3).toLocaleString()+' thousand':v<1e3?Math.round(v).toLocaleString()+' million':(v/1e3).toFixed(1)+' billion'
+let up=()=>{let m=Math.max(0,(scrollY+innerHeight/2-t.offsetTop-T)/K),p=pe.find(x=>+x[0]>=m)||pe[15];o.innerHTML=f(m)+(m<.005?'':' years ago')+' · '+p[1]+'<small>'+p[3]+'</small>'}
+addEventListener('scroll',up,{passive:1});up()
+let J=[0,66,252,539,2500,4567],ji=0
+j.onclick=()=>{ji=(ji+1)%J.length;scrollTo({top:t.offsetTop+Y(J[ji])-innerHeight/2+2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+</script>

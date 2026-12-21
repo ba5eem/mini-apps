@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Eclipse Explainer</title><meta name=icon content=🖲️><meta name=theme-color content=#0b0d1a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 14px calc(16px + env(safe-area-inset-bottom));background:#0b0d1a;color:#fff;font:600 16px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0 0 4px;font-size:22px}canvas{width:100%;display:block}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:8px;min-height:48px;flex:1}.r{display:flex;gap:8px;margin:8px 0}.a{background:#ffb703;color:#0b0d1a}#S{font-size:20px;margin:6px 0 2px;min-height:1.4em}#N{font:500 15px/1.4 system-ui;margin:0;min-height:4.2em;opacity:.9}small{opacity:.6}</style><h1>How eclipses line up</h1><canvas id=C width=720 height=560></canvas><p id=S></p><p id=N></p><div class=r><button id=P class=a>▶ Play</button><button id=E>Next eclipse</button></div><div class=r><button id=F>Next new moon</button><button id=U>Next full moon</button></div><p id=K></p><script>
+let X=C.getContext('2d'),t=0,run,PI=Math.PI,M=29.53,Y=346.62,I=5.14,f=0,n=0
+let st=()=>{let a=2*PI*t/M,nd=1.9-2*PI*t/Y,b=I*Math.sin(a-nd),p=((t%M)+M)%M,nw=Math.min(p,M-p)<.6,fl=Math.abs(p-M/2)<.6;return{a,nd,b,nw,fl,e:nw&&Math.abs(b)<1.5?1:fl&&Math.abs(b)<1?2:0}}
+let O=(x,y,r,c)=>{X.fillStyle=c;X.beginPath();X.arc(x,y,r,0,7);X.fill()}
+let draw=()=>{let s=st(),ex=470,ey=150,R=130,mx=ex-R*Math.cos(s.a),my=ey-R*Math.sin(s.a)*.9,up=s.b>0
+X.clearRect(0,0,720,560);X.font='600 22px system-ui';X.textAlign='center'
+let g=X.createRadialGradient(0,150,10,0,150,120);g.addColorStop(0,'#ffd166');g.addColorStop(.5,'#ffb70388');g.addColorStop(1,'#0000');X.fillStyle=g;X.fillRect(0,0,240,300)
+X.fillStyle='#fff8';X.fillText('From above',ex,26);X.fillText('Sun',40,290)
+X.strokeStyle='#fff3';X.lineWidth=2;X.beginPath();X.ellipse(ex,ey,R,R*.9,0,0,7);X.stroke()
+X.setLineDash([8,8]);X.strokeStyle='#ff6b6b';X.beginPath();X.moveTo(ex+(R+20)*Math.cos(s.nd),ey+(R+20)*Math.sin(s.nd)*.9);X.lineTo(ex-(R+20)*Math.cos(s.nd),ey-(R+20)*Math.sin(s.nd)*.9);X.stroke();X.setLineDash([])
+O(ex,ey,26,'#3a86ff');O(mx,my,11,up?'#eee':'#999')
+X.fillStyle='#ff6b6b';X.fillText('nodes',ex+(R+46)*Math.cos(s.nd),ey+(R+40)*Math.sin(s.nd)*.9+8)
+let sy=440,sx=470,mz=sx-R*Math.cos(s.a),mzy=sy-s.b*14
+X.fillStyle='#fff8';X.fillText('From the side (tilt exaggerated)',360,330)
+O(-40,sy,90,'#ffb703');X.strokeStyle='#fff2';X.beginPath();X.moveTo(60,sy);X.lineTo(720,sy);X.stroke()
+X.fillStyle='#0008';X.beginPath();X.moveTo(sx,sy-26);X.lineTo(720,sy-8);X.lineTo(720,sy+8);X.lineTo(sx,sy+26);X.fill()
+O(sx,sy,26,'#3a86ff');O(mz,mzy,11,s.e==2?'#c1440e':'#eee')
+if(s.e==1){X.fillStyle='#0009';X.beginPath();X.moveTo(mz,mzy-11);X.lineTo(sx-24,sy);X.lineTo(mz,mzy+11);X.fill()}
+X.fillStyle='#fff8';X.fillText(up?'Moon above Earth–Sun plane':'Moon below Earth–Sun plane',360,530)
+let d=new Date(2026,0,1+t)
+S.textContent=['','🌑 Solar eclipse!','🌕 Lunar eclipse!'][s.e]||(s.nw?'New moon, no eclipse':s.fl?'Full moon, no eclipse':'Day '+(t|0))
+N.textContent=s.e==1?"The Moon is between the Sun and Earth, right on the plane, so its shadow falls on Earth.":s.e==2?"Earth is between the Sun and Moon, so the Moon passes through Earth's shadow and glows red.":s.nw||s.fl?"Lined up from above, but the Moon's orbit tilts 5°, so it passes "+(up?'above':'below')+" the shadow.":"Eclipses only happen when a new or full moon falls near a node, where the tilted orbit crosses the plane."
+K.innerHTML=`<small>Seen in this run: ${f} solar, ${n} lunar · eclipse seasons come about every 6 months</small>`}
+let cnt=()=>{let e=st().e;if(e==1)f++;if(e==2)n++}
+let go=()=>{if(!run)return;let w=st().e;t+=.08;if(!w&&st().e)cnt();draw();requestAnimationFrame(go)}
+P.onclick=()=>{run=!run;P.textContent=run?'❚❚ Pause':'▶ Play';run&&go()}
+let jump=h=>{run=0;P.textContent='▶ Play';let k=Math.floor((t-h)/M+1e-6)+1;t=k*M+h;draw()}
+F.onclick=()=>{jump(0);cnt()};U.onclick=()=>{jump(M/2);cnt()}
+E.onclick=()=>{let i=0,h=M/2;run=0;P.textContent='▶ Play';do t=(Math.floor(t/h+1e-6)+1)*h;while(!st().e&&++i<40);cnt();draw()}
+draw()</script>

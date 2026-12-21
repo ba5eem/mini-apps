@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Color Flood</title><meta name=icon content=💦><meta name=theme-color content=#1d1b2e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 15px max(24px,env(safe-area-inset-bottom));background:#1d1b2e;color:#eee;font:600 18px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:30px}p{margin:6px 0 12px;min-height:44px;color:#c8c4dd}canvas{width:100%;max-width:360px;aspect-ratio:1;border-radius:10px;display:block;margin:0 auto}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2}#k{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:360px;margin:16px auto 12px}#k button{width:100%;border-radius:50%;aspect-ratio:1;font-size:15px;color:#0009}#n{padding:13px 30px}</style><h1>Color Flood</h1><p id=t></p><canvas id=v width=360 height=360></canvas><div id=k></div><button id=n onclick=nw()>New board</button><script>
+let N=12,C=['#e8433a','#f6a623','#f4dc3a','#45c15a','#3a8ff0','#a35ce8'],B,m,lim,end,st={w:0,p:0},x=v.getContext('2d')
+try{st=JSON.parse(localStorage.cfl)||st}catch(e){}
+let fl=(b,c)=>{b=[...b];let o=b[0],q=[0],s=0;if(o==c)return[b,0];b[0]=c
+while(q.length){let i=q.pop();s++;for(let j of[i-N,i+N,i%N?i-1:-1,i%N<N-1?i+1:-1])if(j>=0&&j<N*N&&b[j]==o){b[j]=c;q.push(j)}}return[b,s]}
+let rg=b=>fl(b,b[0]==0?1:0)[1]
+let one=b=>b.every(v=>v==b[0])
+let nw=()=>{B=[...Array(N*N)].map(_=>Math.random()*6|0);let g=B;lim=0
+while(!one(g)){let bs=-1,bc;for(let c=0;c<6;c++){if(c==g[0])continue;let s=rg(fl(g,c)[0]);if(s>bs){bs=s;bc=c}}g=fl(g,bc)[0];lim++}
+m=0;end=0;draw()}
+let draw=()=>{let s=v.width/N;B.forEach((c,i)=>{x.fillStyle=C[c];x.fillRect(i%N*s,(i/N|0)*s,s+.5,s+.5)})
+x.strokeStyle='#fff';x.lineWidth=3;x.strokeRect(1.5,1.5,s-3,s-3)
+t.textContent=end?(end>0?`Flooded in ${m} of ${lim}! `:`Out of moves. `)+`Won ${st.w} of ${st.p}`:`Fill the board from the top left in ${lim} moves · ${m} used`}
+k.innerHTML=C.map((c,i)=>`<button style=background:${c} onclick=pk(${i}) aria-label="Color ${i+1}">${'●▲■◆★♥'[i]}</button>`).join('')
+let pk=c=>{if(end||c==B[0])return;B=fl(B,c)[0];m++
+if(one(B)||m>=lim){end=one(B)?1:-1;st.p++;if(end>0)st.w++;try{localStorage.cfl=JSON.stringify(st)}catch(e){}}draw()}
+nw()</script>

@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fold Doodle</title><meta name=icon content=🧟><meta name=theme-color content=#2b2340><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100dvh;background:#2b2340;color:#fff;font:600 17px system-ui;overflow:hidden;touch-action:none;-webkit-user-select:none;text-align:center}#h{position:fixed;top:62px;left:0;right:0;margin:0;font-size:19px}#h small{display:block;font-size:14px;opacity:.7;font-weight:500;margin-top:3px}canvas{position:fixed;left:10px;top:122px;background:#fffdf6;border-radius:10px}#b{position:fixed;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px}button{flex:1;font:inherit;color:#fff;border:0;border-radius:14px;background:#ffffff22;height:52px}.go{background:#ff6b8b}#s{position:fixed;inset:122px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:#2b2340}#s button{flex:none;width:250px}#s p{margin:0 0 10px;font-size:18px;line-height:1.4}img{max-width:94%;max-height:calc(100dvh - 230px);border-radius:10px}</style><p id=h></p><canvas id=c></canvas><div id=b><button id=pn></button><button id=un>Undo</button><button id=dn class=go>Fold & pass</button></div><div id=s></div><script>
+let x=c.getContext('2d'),F=document.createElement('canvas'),f=F.getContext('2d'),N=3,i=0,S,T,w,v,D,K=[],cur,pi=0,
+P=['Head','Body','Legs','Feet'],Q=[['#222',4],['#222',9],['#e33',5],['#27e',5]]
+let say=(a,b)=>h.innerHTML=a+'<small>'+b+'</small>',
+sc=(m,bs)=>{s.innerHTML='<p>'+m+'</p>';bs.forEach(([t,f2,g])=>{let e=document.createElement('button');e.textContent=t;e.className=g?'go':'';e.onclick=f2;s.append(e)});s.style.display='flex'},
+st=k=>{f.strokeStyle=k.c;f.lineWidth=k.w*D;f.lineCap=f.lineJoin='round';f.beginPath();k.p.forEach((p,j)=>f[j?'lineTo':'moveTo'](p[0]*D,p[1]*D+k.s*S));if(k.p.length==1)f.lineTo(k.p[0][0]*D+.1,k.p[0][1]*D+k.s*S);f.stroke()},
+all=()=>{f.fillStyle='#fffdf6';f.fillRect(0,0,F.width,F.height);K.forEach(st)},
+show=()=>{x.fillStyle='#fffdf6';x.fillRect(0,0,c.width,c.height);let y=i*S-T;if(i)x.drawImage(F,0,y,F.width,T,0,0,F.width,T);else{x.fillStyle='#eee8dc';x.fillRect(0,0,c.width,T)}x.drawImage(F,0,i*S,F.width,S,0,T,F.width,S);x.fillStyle='#2b234018';x.fillRect(0,0,c.width,T);x.setLineDash([8*D,6*D]);x.strokeStyle='#2b234088';x.lineWidth=2*D;x.beginPath();x.moveTo(0,T);x.lineTo(c.width,T);x.stroke();x.setLineDash([])},
+size=()=>{D=devicePixelRatio;w=innerWidth-20;v=innerHeight-122-92;c.style.width=w+'px';c.style.height=v+'px';c.width=w*D;c.height=v*D;T=40*D;S=v*D-T;F.width=w*D;F.height=S*N},
+start=n=>{N=n;i=0;K=[];size();all();s.style.display='none';turn()},
+turn=()=>{say('Player '+(i+1)+': draw '+P[i].toLowerCase(),i?'Join your lines to the marks above the fold':'Leave your lines crossing the bottom edge');show()},
+pass=()=>{if(K.every(k=>k.s<i))return say('Draw something first','Then fold & pass');i++;if(i<N){h.innerHTML='';sc('Folded! Hide the screen and pass to <b>player '+(i+1)+'</b>.<br>They draw the '+P[i].toLowerCase()+'.',[['I\'m ready',()=>{s.style.display='none';turn()},1]])}else reveal()},
+reveal=()=>{say('Unfolded!','Press and hold the picture to save it');sc('',[['Draw again',home,1]]);s.style.justifyContent='flex-start';s.firstChild.remove();let im=new Image;im.src=F.toDataURL();s.prepend(im)},
+home=()=>{s.style.justifyContent='center';say('Fold Doodle','A drawing game for 2 to 4 people');sc('Each player draws one part of a creature without seeing the rest. Only the edge of the last part peeks over the fold.',[['3 parts: head, body, legs',()=>start(3),1],['4 parts: add feet',()=>start(4)]])},
+pt=e=>{let r=c.getBoundingClientRect();return[Math.round(e.clientX-r.left),Math.round(e.clientY-r.top-T/D)]},
+ui=()=>pn.textContent=['Pen','Marker','Red','Blue'][pi]
+c.onpointerdown=e=>{let p=pt(e);if(p[1]<0)return;cur={c:Q[pi][0],w:Q[pi][1],s:i,p:[p]};K.push(cur);st(cur);show()}
+c.onpointermove=e=>{if(!cur)return;let p=pt(e);p[1]=Math.min(Math.max(0,p[1]),S/D);cur.p.push(p);st({...cur,p:cur.p.slice(-2)});show()}
+onpointerup=onpointercancel=()=>cur=0
+pn.onclick=()=>{pi=(pi+1)%4;ui()}
+un.onclick=()=>{let j=K.findLastIndex(k=>k.s==i);if(j>=0)K.splice(j,1);all();show()}
+dn.onclick=pass
+ui();home()
+</script>
