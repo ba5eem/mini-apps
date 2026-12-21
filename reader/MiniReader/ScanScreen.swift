@@ -14,6 +14,8 @@ struct ScanScreen: View {
     /// What the camera saw that wasn’t a nano app.
     enum Notice: Equatable {
         case link(URL), damaged, other, noCodeInPhoto
+        /// A colour code, of which a still picture gave only some of the three layers.
+        case colorMissed(Int)
     }
 
     /// False while something else is in front, so the camera rests.
@@ -28,6 +30,7 @@ struct ScanScreen: View {
     @State private var cameraStatus = AVCaptureDevice.authorizationStatus(for: .video)
     @State private var photo: PhotosPickerItem?
     @State private var notice: Notice?
+    @State private var colorRetry = 0
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
@@ -89,7 +92,9 @@ struct ScanScreen: View {
             }
             .environment(\.colorScheme, .dark)
         } else if cameraStatus == .authorized {
-            ScannerView(isActive: isActive && scenePhase == .active) { read($0, fromCamera: true) }
+            ScannerView(isActive: isActive && scenePhase == .active, colorRetry: colorRetry,
+                        onScan: { read($0, fromCamera: true) },
+                        onColorMiss: { if isActive { notice = .colorMissed($0) } })
         } else {
             Color.black   // not asked yet
         }
@@ -149,6 +154,18 @@ struct ScanScreen: View {
                     .font(.subheadline).foregroundStyle(.secondary)
             case .noCodeInPhoto:
                 Text("No QR code in that photo").font(.headline)
+            case .colorMissed(let layers):
+                Text("Couldn’t read this colour code").font(.headline)
+                Text("Bitzy read \(layers) of its 3 layers. Fill the screen with the code and hold still. If it’s on a screen, turn the brightness up.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                Button {
+                    self.notice = nil
+                    colorRetry += 1
+                } label: {
+                    Label("Try again", systemImage: "camera").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.ink)
+                .padding(.top, 6)
             }
             Button("Dismiss") { self.notice = nil }
                 .font(.subheadline.weight(.semibold))

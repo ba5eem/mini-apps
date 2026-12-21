@@ -5,9 +5,13 @@ import VisionKit
 /// Live camera that reports the text of the QR codes it sees.
 struct ScannerView: UIViewControllerRepresentable {
     let isActive: Bool
+    /// Changes when the person asks for another try at a colour code.
+    let colorRetry: Int
     let onScan: ([String]) -> Void
+    /// A colour code was seen, but a still picture gave only this many of its three layers.
+    let onColorMiss: (Int) -> Void
 
-    func makeCoordinator() -> Coordinator { Coordinator(onScan: onScan) }
+    func makeCoordinator() -> Coordinator { Coordinator(colorRetry: colorRetry, onScan: onScan, onColorMiss: onColorMiss) }
 
     func makeUIViewController(context: Context) -> DataScannerViewController {
         let scanner = DataScannerViewController(
@@ -20,8 +24,14 @@ struct ScannerView: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ scanner: DataScannerViewController, context: Context) {
-        context.coordinator.onScan = onScan
+        let coordinator = context.coordinator
+        coordinator.onScan = onScan
+        coordinator.onColorMiss = onColorMiss
         if isActive { try? scanner.startScanning() } else { scanner.stopScanning() }
+        if coordinator.colorRetry != colorRetry {
+            coordinator.colorRetry = colorRetry
+            if isActive { coordinator.readColor(from: scanner) }
+        }
     }
 
     static func dismantleUIViewController(_ scanner: DataScannerViewController, coordinator: Coordinator) {
@@ -29,11 +39,22 @@ struct ScannerView: UIViewControllerRepresentable {
     }
 
     final class Coordinator: NSObject, DataScannerViewControllerDelegate {
+        var colorRetry: Int
         var onScan: ([String]) -> Void
-        /// When a still picture was last taken to read a colour code.
+        var onColorMiss: (Int) -> Void
+        /// Colour codes already read, by the one layer the live camera sees, and the ones that didn't
+        /// read. Taking a still makes the shutter sound, so each code gets one try by itself.
+        private var solved: [String: String] = [:]
+        private var missed: Set<String> = []
+        private var lastLayer: String?
         private var lastColorTry = Date.distantPast
         private var isReadingColor = false
-        init(onScan: @escaping ([String]) -> Void) { self.onScan = onScan }
+
+        init(colorRetry: Int, onScan: @escaping ([String]) -> Void, onColorMiss: @escaping (Int) -> Void) {
+            self.colorRetry = colorRetry
+            self.onScan = onScan
+            self.onColorMiss = onColorMiss
+        }
 
         func dataScanner(_ scanner: DataScannerViewController, didAdd added: [RecognizedItem], allItems: [RecognizedItem]) {
             report(allItems, from: scanner)
@@ -43,28 +64,46 @@ struct ScannerView: UIViewControllerRepresentable {
             report(allItems, from: scanner)
         }
 
+        /// A code that didn't read gets another try once it has left the view and come back, though
+        /// not straight away: the camera often loses sight of a code for a moment.
+        func dataScanner(_ scanner: DataScannerViewController, didRemove removed: [RecognizedItem], allItems: [RecognizedItem]) {
+            if allItems.isEmpty, Date.now.timeIntervalSince(lastColorTry) > 6 { missed = [] }
+        }
+
         private func report(_ items: [RecognizedItem], from scanner: DataScannerViewController) {
             let texts = items.compactMap { item -> String? in
                 if case .barcode(let code) = item { code.payloadStringValue } else { nil }
             }
-            let plain = texts.filter { !ColorCode.isFirstLayer($0) }
+            // The live camera reads one layer of a colour code as if it were an ordinary code.
+            let layers = texts.filter { ColorCode.isFirstLayer($0) }
+            let plain = texts.filter { !ColorCode.isFirstLayer($0) } + layers.compactMap { solved[$0] }
             if !plain.isEmpty { onScan(plain) }
-            if plain.count < texts.count { readColor(from: scanner) }
+            if let new = layers.first(where: { solved[$0] == nil && !missed.contains($0) }) {
+                lastLayer = new
+                readColor(from: scanner)
+            }
         }
 
-        /// The live camera reads one layer of a colour code. The other two need a still picture, which
-        /// keeps its colours sharper than the moving one. It is tried again while the code stays in view.
-        private func readColor(from scanner: DataScannerViewController) {
-            guard !isReadingColor, Date.now.timeIntervalSince(lastColorTry) > 1.5 else { return }
+        /// Takes a still picture, which has all three layers, and reads the colour code from it.
+        func readColor(from scanner: DataScannerViewController) {
+            guard !isReadingColor else { return }
             isReadingColor = true
             lastColorTry = .now
+            let layer = lastLayer
             Task {
                 defer { isReadingColor = false }
-                guard let photo = try? await scanner.capturePhoto(), let image = CIImage(image: photo) else { return }
-                let picture = Picture(image: image)
-                let texts = await Task.detached { ColorCode.texts(in: picture.image) }.value
-                    .filter { !ColorCode.isFirstLayer($0) }
-                if !texts.isEmpty { onScan(texts) }
+                var result: (whole: String?, layers: Int) = (nil, 0)
+                if let photo = try? await scanner.capturePhoto(), let image = CIImage(image: photo) {
+                    let picture = Picture(image: image)
+                    result = await Task.detached { ColorCode.read(picture.image) }.value
+                }
+                if let whole = result.whole {
+                    if let layer { solved[layer] = whole }
+                    onScan([whole])
+                } else {
+                    if let layer { missed.insert(layer) }
+                    onColorMiss(result.layers)
+                }
             }
         }
     }
