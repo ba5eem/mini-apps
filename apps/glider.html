@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Glider</title><meta name=icon content=🍠><meta name=theme-color content=#0b1a2e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b1a2e;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext(`2d`),P=Math.PI*2,k=devicePixelRatio,R=Math.random,W=innerWidth,H=innerHeight,l=0,on=0,s=0,b=0,w=0,A,E,h=0
+try{b=+localStorage.gl||0}catch(e){}
+let S=(f,d=.1,y=`sine`)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let T=(m,X,Y,z,f=`#fff`)=>{x.shadowBlur=0;x.fillStyle=f;x.font=`bold ${z}px system-ui`;x.fillText(m,X,Y)}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.shadowBlur=14;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let O=n=>{on=0;S(110,.4,`sawtooth`);if(s>b){b=s;try{localStorage.gl=b}catch(e){}}w=n+600}
+let M=(t,a)=>{T(t,W/2,H/2-50,44);(E?[`Score ${s}   Best ${b}`]:a.split`|`).map((m,i)=>T(m,W/2,H/2-8+i*22,E?22:16));T(E?`Tap to play again`:b?`Best ${b}. Tap to play`:`Tap to play`,W/2,H/2+56,18,`#ccd`)}
+onpointerdown=()=>{h=1;on?Q():performance.now()>w&&N()}
+onpointerup=onpointercancel=()=>h=0
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign=`center`;x.fillStyle=`#0b1a2e`;x.fillRect(0,0,W,H);G(e,n);requestAnimationFrame(F)}
+let X,y,v,vy,th=q=>(q%900+900)%900<160,g=q=>H*.82-Math.min(H*.45,80+q*.01)*(.5+.5*Math.sin(q*.005))*(.7+.3*Math.sin(q*.0017)),N=()=>{X=0;y=H*.35;v=230;vy=0;s=0;on=1;E=1},Q=()=>S(330,.05),G=(e,n)=>{let px=W*.3,i,q
+if(on){vy+=(h?900:v>130?-900:0)*e+200*e;if(!h)v-=35*e;vy*=1-1.6*e;if(th(X+px)){vy-=900*e;v+=140*e}v+=vy*.5*e-v*.03*e;v=Math.max(90,Math.min(560,v));y+=vy*e;if(y<130){y=130;vy=Math.max(vy,0);v-=99*e}X+=v*e;s=X/100|0;if(y>g(X+px)-6)O(n)}
+for(i=0;i<W;i+=8)if(th(X+i)){x.fillStyle=`#fb41`;x.fillRect(i,0,8,H);q=(n/4+i*7)%H;D(i+4,H-q,2,`#fc6`)}
+x.beginPath();x.moveTo(0,H);for(i=0;i<=W+8;i+=8)x.lineTo(i,g(X+i));x.lineTo(W,H);x.fillStyle=`#163a2a`;x.shadowBlur=12;x.shadowColor=x.strokeStyle=`#4e9`;x.lineWidth=3;x.fill();x.stroke()
+{x.save();x.translate(px,y);x.rotate(Math.atan2(vy,v));x.beginPath();x.moveTo(18,0);x.lineTo(-14,-9);x.lineTo(-8,0);x.lineTo(-14,9);x.closePath();x.shadowColor=x.fillStyle=`#eff`;x.shadowBlur=16;x.fill();x.restore()}
+if(on){T(s+` m`,W/2,90,34);x.fillStyle=`#4ef`;x.fillRect(W/2-60,104,(v-90)/470*120,5)}else M(`GLIDER`,`Hold to dive, let go to climb.|Ride gold thermals.`)}
+;N();on=E=0
+F(0)</script>

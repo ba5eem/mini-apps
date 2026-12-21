@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Strength Test</title><meta name=icon content=🥊><meta name=theme-color content=#201><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#201;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,M=Math,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,K='b'
+try{b=+localStorage[K]||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+(d||.12));o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+(d||.12))}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(110,.4);try{localStorage[K]=b}catch(e){}}
+let Q=(n)=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#201';x.fillRect(0,0,W,H);let e=M.min(.03,(n-l)/1e3);l=n;return e}
+let Z=(t,h,u)=>{T(t,H/2-30,44);T(u?`Score ${s}   Best ${b}`:h,H/2+10,u?22:15);T(b&&!u?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+let p,v,z,h,y,st
+let N=()=>{s=0;p=0;v=1.2;st=0;z=.2;on=1;S(440)}
+onpointerdown=()=>{if(!on)return performance.now()>w&&N();if(!st){st=1;h=(1-M.cos(p))/2;y=0}}
+let F=n=>{let e=Q(n),u=W/2,B=H-120,L=B-200,G=L*.0+200,X=W*.25
+if(on){if(!st)p+=e*v*3;let f=(1-M.cos(p))/2
+x.fillStyle='#402';x.fillRect(X-14,200,28,B-200);x.fillStyle='#f6c';x.fillRect(X-14,200,28,(B-200)*z);x.fillStyle=f>1-z?'#ff4':'#f48';x.fillRect(X-14,B-(B-200)*f,28,(B-200)*f)
+x.strokeStyle='#868';x.lineWidth=3;x.beginPath();x.moveTo(u+40,B);x.lineTo(u+40,180);x.stroke();D(u+40,170,22,'#fc3')
+if(st){y+=e*2.2;let r=h*M.min(1,M.sin(M.min(y,1)*P/4)*1.05),Y=B-(B-200)*r;D(u+40,Y,12,'#4ef')
+if(y>=1&&st<2){st=2;if(h>1-z){s++;S(1320,.5);D(u+40,170,40,'#ff8')}else O(n)}
+if(y>1.6&&on){st=0;v+=.18;z=M.max(.05,z*.93);p=0}}
+T(s,140,48);T('Tap at the top',H-50,16,'#c9c')}else{Z('STRENGTH TEST','Tap when the bar hits the pink zone.',s)}
+requestAnimationFrame(F)}
+F(0)</script>

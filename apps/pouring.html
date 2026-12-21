@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pour</title><meta name=icon content=🐅><meta name=theme-color content=#101a20><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#101a20;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,on=0,s=0,b=0,w=0,l=0,A,E=0
+try{b=+localStorage.pouring||0}catch(e){}
+let B=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),z=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.2,z);g.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(g).connect(A.destination);o.start();o.stop(z+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.textAlign='center';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=Math.max(b,s);w=n+500;E=1;B(110,.4);try{localStorage.pouring=b}catch(e){}}
+let M=(t,h)=>{let v=H/2;x.globalAlpha=.8;x.fillStyle='#101a20';x.fillRect(0,v-90,W,170);x.globalAlpha=1;T(t,v-30,44);T(E?'Score '+s+'   Best '+b:h,v+10,E?22:15);T(b&&!E?'Best '+b+'. Tap to play':'Tap to play',v+46,18,'#fd4')}
+let Z=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px'}x.setTransform(k,0,0,k,0,0);x.fillStyle='#101a20';x.fillRect(0,0,W,H);return e}
+let G,v,lv,po,t,K,kt=0
+let N=()=>{s=0;lv=3;on=1;E=0;G=[];v=70;t=0}
+onpointerdown=()=>{on?po=1:performance.now()>w&&N()}
+onpointerup=onpointercancel=()=>po=0
+let F=n=>{let e=Z(n),u=W/2,y=H*.68,gw=90,gh=130
+G||(N(),on=0,G=[[u,.5,.7]])
+if(on){v+=e*1.6;t-=e;if(t<0){t=(gw+90+Math.random()*120)/v;G.push([W+60,0,.45+Math.random()*.4])}
+G=G.filter(g=>{g[0]-=v*e;if(po&&Math.abs(g[0]-u)<gw/2-10)g[1]+=e*v/55;if(g[1]>1.02&&!g[3]){g[3]=1;B(120,.3)}
+if(g[0]<u-gw/2-10&&!g[4]){g[4]=1;let d=Math.abs(g[1]-g[2]);if(d<.06&&!g[3]){s+=d<.02?2:1;K=d<.02?'Perfect!':'Good';B(d<.02?990:660,.15)}else{lv--;K=g[1]<g[2]?'Too little':'Too much';B(150,.3);lv<1&&O(n)}kt=.8}return g[0]>-80})}kt-=e
+x.fillStyle='#234';x.fillRect(0,y+gh/2,W,14)
+x.fillStyle='#678';x.fillRect(u-14,140,28,50);x.fillRect(u-40,140,40,18)
+if(on&&po){x.shadowBlur=12;x.shadowColor='#4ef';x.fillStyle='#4ef';x.fillRect(u-5,190,10,y-gh/2-190+gh);x.shadowBlur=0}
+G&&G.forEach(g=>{let l=g[0]-gw/2,tp=y-gh/2,f=Math.min(g[1],1.05);x.fillStyle='#4ef9';x.fillRect(l+4,tp+gh*(1-Math.min(f,1)),gw-8,gh*Math.min(f,1));x.strokeStyle='#cde';x.lineWidth=3;x.strokeRect(l,tp,gw,gh);x.strokeStyle='#fd4';x.setLineDash([6,4]);x.beginPath();x.moveTo(l-6,tp+gh*(1-g[2]));x.lineTo(l+gw+6,tp+gh*(1-g[2]));x.stroke();x.setLineDash([])})
+if(on){T(s,90,44);T('♥'.repeat(lv),130,20,'#f46');kt>0&&T(K,H*.88,22,'#fd4')}else M('POUR','Hold to pour. Stop right at the gold line.')
+requestAnimationFrame(F)}
+F(0)</script>

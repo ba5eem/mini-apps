@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset=utf-8><title>Snowball Roll</title><meta name=icon content=🐯><meta name=theme-color content=#0c1a2e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0c1a2e;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,on=0,s=0,b=0,w=0,st=0,A,m='',I=0,P=Math.PI*2,M=Math,R=M.random
+try{b=+localStorage.sr||0}catch(e){}
+let S=(f,d,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),z=A.currentTime;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.2,z);g.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(g).connect(A.destination);o.start();o.stop(z+d)}catch(e){}}
+let T=(t,X,Y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(t,X,Y)}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let L=(a,B,C,E,f,q)=>{x.strokeStyle=f;x.lineWidth=q;x.beginPath();x.moveTo(a,B);x.lineTo(C,E);x.stroke()}
+let G=(f,q)=>{x.shadowColor=f;x.shadowBlur=q}
+let O=t=>{on=0;m=t;b=M.max(b,s);w=performance.now()+600;S(110,.5,'sawtooth');try{localStorage.sr=b}catch(e){}}
+
+let p,bx,v,tx,n2,q,y0,hold,pt,fl=[]
+for(let i=0;i<60;i++)fl.push([R(),R()])
+let N=()=>{s=0;n2=0;Nx()}
+let Nx=()=>{p=0;bx=30;v=0;hold=0;tx=W*(.55+R()*.35);n2++}
+let Dn=()=>{if(p<1)p=1,hold=1}
+let Up=()=>{hold=0;if(p==1)p=2}
+let Z=(e,n)=>{y0=H*.68;let r=10+(bx-30)*.07,a=170+n2*14
+if(p==1){v+=a*e}
+if(p==2){v-=(260+n2*6)*e;if(v<=0){v=0;p=3;let g=tx-12-bx-r;pt=M.max(1,10-(g/9|0));s+=pt;q=1.2;S(400+pt*60,.3,'triangle')}}
+if(p==3&&(q-=e)<0)Nx()
+bx+=v*e;r=10+(bx-30)*.07
+if(bx+r>tx-12&&on){O('Smashed into the tree!');S(80,.6,'square')}
+for(let f of fl){f[1]=(f[1]+e*.05)%1;D(f[0]*W,f[1]*H,1.5,'#fff6')}
+x.fillStyle='#dfeaf5';x.fillRect(0,y0,W,H);G('#4f8',20);x.fillStyle='#2b6';x.beginPath();x.moveTo(tx-30,y0);x.lineTo(tx,y0-110);x.lineTo(tx+30,y0);x.fill();x.fillStyle='#7a4a2a';x.fillRect(tx-5,y0-10,10,10)
+G('#9df',25);D(bx,y0-r,r,'#fff');G(0,0);L(bx,y0-r,bx+r*M.cos(bx/r),y0-r+r*M.sin(bx/r),'#bcd',2)
+T('Round '+n2,W/2,140,16,'#9bd');if(p==3)T('+'+pt,bx,y0-2*r-14,28,'#fd6')}
+onpointerdown=v=>{if(v.clientY<120)return;on?Dn(v):performance.now()>w&&(st=1,N(),on=1)}
+onpointerup=onpointercancel=v=>{on&&Up(v)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0c1a2e';x.fillRect(0,0,W,H);G(0,0)
+I||(I=1,N());Z(on?e:0,n);G(0,0)
+if(!on){x.fillStyle='#000a';x.fillRect(0,0,W,H);T('SNOWBALL ROLL',W/2,H/2-40,40);T(st?m:'Hold to roll. Let go so it stops just short of the tree.',W/2,H/2,st?24:15,st?'#fd6':'#cde');T(st?`Score ${s}   Best ${b}`:b?'Best '+b:'',W/2,H/2+34,20);T('Tap to play',W/2,H/2+74,18,'#9ab')}else T(s,W/2,90,44)
+requestAnimationFrame(F)}
+F(0)</script>

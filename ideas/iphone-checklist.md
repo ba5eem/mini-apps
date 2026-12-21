@@ -112,3 +112,9 @@ W8: Hot Potato taps while wiggling; Night Driver hum; Snowball/Night Driver diff
 ## Wave 13 arcade games
 - Lasso difficulty for new players; Sonar hold-to-steer plus ping; Kite hold/release; Meteor may be too easy.
 - Spiral, Ferris, Fuse, Tightrope, Halo, Weave, Ripple: human difficulty untested. Check sound on the speaker.
+
+## 100 new arcade games
+- Difficulty by hand: bots rarely lose, so check that each gets hard. Most likely too hard: Domino Run (tiny tap window on turns), Duckling Line, Claw Crane, Leaf Fall, Ice Climber. Most likely too easy: Rocket Stage, Skydiver, Strength Test, Hop Lanes, Clock Hand.
+- Close to older games, with twists: Trapeze (Tether), Grapple (Rope Swing), Lighthouse Keeper (Beacon), Plank Bridge (Bridge Builder), Moon Swap (Eclipse), Gem Stack (Stack), Leaf Fall (Ripple). Drop any that still feel the same.
+- Touch: Marble Rail tilt permission, Shuttle Dock tap vs hold, Snowball Roll release, Ring Toss flick, Avalanche and Ring Break drag, Flock hold-and-drag, Pole Vault hold.
+- Some icons are loose fits because almost no emoji are left.

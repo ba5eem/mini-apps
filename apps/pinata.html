@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pinata</title><meta name=icon content=🏏><meta name=theme-color content=#201024><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#201024;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0,M=Math,P2=M.PI*2,Z=M.abs
+try{b=+localStorage.pin||0}catch(e){}
+let S=(f,d,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let R=(X,Y,w,h,f)=>{x.shadowColor=x.fillStyle=f;x.fillRect(X,Y,w,h)}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowColor=x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;E=1;w=n+700;S(110,.5,'sawtooth');if(s>b){b=s;try{localStorage.pin=b}catch(e){}}}
+let t,L,hp,lv,am,sw,C,X0,Y0,sh
+let V=()=>{hp=3;am=.45+M.random()*.3;t=M.random()*9}
+let N=()=>{s=0;L=3;lv=0;sw=0;sh=0;C=[];V();on=1}
+onpointerdown=()=>{if(on){if(sw>0)return;sw=.18;let zx=W*.68,zw=M.max(14,34-lv*2.5)
+if(Z(X0-zx)<zw){s++;hp--;sh=.2;S(300,.12,'square');for(let i=0;i<9;i++)C.push([X0,Y0,M.random()*300-150,-M.random()*300,'#f4c#fd4#4ef#8f6'.substr(M.random()*4<<2,4)])
+if(!hp){s+=3;lv++;V();S(990,.3);for(let i=0;i<30;i++)C.push([X0,Y0,M.random()*500-250,-M.random()*400,'#fd4'])}}else{L--;S(150,.25,'triangle');if(!L)O(performance.now())}}else if(performance.now()>w)N()}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;R(0,0,W,H,'#201024');x.shadowBlur=12
+if(on){let Lr=H*.33,ph=am*M.sin(t*(2.2+lv*.3)),zx=W*.68,zw=M.max(14,34-lv*2.5);t+=e;sw-=e;sh-=e
+X0=W/2+Lr*M.sin(ph);Y0=140+Lr*M.cos(ph)
+x.shadowBlur=0;R(zx-zw,140,zw*2,H-140,'#3a2a10');x.shadowBlur=12
+x.strokeStyle='#aaa';x.lineWidth=2;x.beginPath();x.moveTo(W/2,120);x.lineTo(X0,Y0);x.stroke()
+let q=sh>0?M.sin(t*90)*5:0
+for(let i=0;i<4;i++)R(X0-30+q,Y0+i*11,60,11,['#f4c','#fd4','#4ef','#8f6'][(i+lv)%4])
+D(X0+30+q,Y0+8,9,'#f4c')
+x.save();x.translate(zx+60,Y0+70);x.rotate(sw>0?-2.2+sw*8:-.6);R(-6,-80,12,80,'#c96');x.restore()
+C=C.filter(p=>{p[3]+=600*e;p[0]+=p[2]*e;p[1]+=p[3]*e;R(p[0],p[1],6,6,p[4]);return p[1]<H})
+T(s,70,40);T('❤'.repeat(L)+'  '+'●'.repeat(hp),104,16,'#f68')}else{x.shadowBlur=16;T('PINATA',H/2-40,44);T(E?`Score ${s}   Best ${b}`:'Tap to swing when the pinata is in the gold zone.',H/2,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#9cf')}
+requestAnimationFrame(F)}
+F(0)</script>

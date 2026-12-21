@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Thread the Needle</title><meta name=icon content=🐂><meta name=theme-color content=#14161f><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#14161f;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,l=0,on=0,w=0,b=0,s=0,A,E,n0=0,bg='#14161f'
+try{b=+localStorage.needle||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,X,Y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,X,Y)}
+let Z=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let O=()=>{on=0;b=Math.max(b,s);w=n0+600;Z(110,.5,'sawtooth');try{localStorage.needle=b}catch(e){}}
+let M=(t,h)=>{T(t,W/2,H/2-30,44);T(E?'Score '+s+'   Best '+b:h,W/2,H/2+10,E?22:15);T(b&&!E?'Best '+b+'. Tap to play':'Tap to play',W/2,H/2+46,18)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n0=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=bg;x.fillRect(0,0,W,H);U(e,n);requestAnimationFrame(F)}
+let sp,I,ty,cy,ds,fr,ph,t=0,Q=[]
+let NN=()=>{I.push({y:I.length?I[I.length-1].y-190:ty-140,ph:Math.random()*P,om:1.6+s*.12+Math.random()*.6,ew:Math.max(16,42-s*1.1)})}
+let N=()=>{ty=H-120;cy=0;I=[];Q=[];s=0;ds=0;fr=4;for(let i=0;i<4;i++)NN();E=1;on=1}
+onpointerdown=v=>{if(v.clientY<120)return;if(on){if(!ds){ds=1;Z(600,.08)}}else if(n0>w)N()}
+let U=e=>{t+=e;let C=W/2,am=W*.34
+if(on){for(let n of I)n.ph+=n.om*e;let n=I.find(q=>!q.ok)
+if(ds>1){ty-=900*e;if(ty<=sp){ty=sp;ds=0}}else if(ds){let o=ty;ty-=900*e;if(o>=n.y&&ty<n.y){let ex=C+am*Math.sin(n.ph);if(Math.abs(ex-C)<n.ew/2-4){n.ok=1;n.ex=ex;s++;fr=Math.max(2.2,4-s*.06);Z(700+s*20,.15);NN();ds=2;sp=n.y-60}else{ty=n.y+8;O()}}}
+else{fr-=e;if(fr<0)O()}
+cy+=(H-120-ty-cy)*Math.min(1,e*6)}
+x.save();x.translate(0,cy)
+if(I){x.strokeStyle='#f46';x.lineWidth=4;x.shadowColor='#f46';x.shadowBlur=10;x.beginPath();x.moveTo(C,H-cy+20);for(let y=H-cy;y>ty;y-=12)x.lineTo(C+Math.sin(y*.05+t*2)*2,y);x.lineTo(C,ty);x.stroke();x.shadowBlur=0
+for(let n of I){if(n.y+cy<100||n.y+cy>H+40)continue;let ex=n.ok?n.ex:C+am*Math.sin(n.ph),hw=n.ew/2
+x.fillStyle='#9ab';x.beginPath();x.moveTo(ex-hw-W*.55,n.y);x.lineTo(ex-hw-16,n.y-9);x.lineTo(ex+hw+16,n.y-9);x.lineTo(ex+hw+40,n.y);x.lineTo(ex+hw+16,n.y+9);x.lineTo(ex-hw-16,n.y+9);x.fill()
+x.fillStyle=bg;x.beginPath();x.ellipse(ex,n.y,hw,5,0,0,P);x.fill();if(n.ok){x.fillStyle='#f46';x.fillRect(C-2,n.y-5,4,10)}}}
+x.restore()
+if(on){T(s,W/2,80,40);x.fillStyle='#f46';x.fillRect(W/2-60,104,120*Math.max(0,fr)/4,6)}else M('THREAD THE NEEDLE','Tap to shoot the thread up when the eye lines up.')}
+F(0)</script>

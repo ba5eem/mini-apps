@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pole Vault</title><meta name=icon content=🦯><meta name=theme-color content=#112><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#112;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+const K='polevault',BG='#112',NAME='POLE VAULT',HELP='Hold to run. Let go right at the box to vault.'
+let x=c.getContext('2d'),M=Math,P=M.PI*2,R=M.random,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0
+try{b=+localStorage[K]||0}catch(e){}
+let S=(f,d=.1,y='square')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(1e-3,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f,g=0)=>{x.shadowBlur=g;x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill();x.shadowBlur=0}
+let T=(m,y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;E=1;b=M.max(b,s);w=n+600;try{localStorage[K]=b}catch(e){}S(110,.5,'sawtooth')}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=BG;x.fillRect(0,0,W,H)
+G(e,n);if(!on){x.fillStyle=BG+'c';x.fillRect(0,H/2-90,W,170);T(NAME,H/2-30,M.min(44,W/9));T(E?`Score ${s}   Best ${b}`:HELP,H/2+10,E?22:15,'#cde');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18,'#fd4')}
+requestAnimationFrame(F)}
+onpointerdown=v=>{on?U(v,performance.now()):performance.now()>w&&N()}
+let ph,px,v,h,t,bar,tr,ms='',bx,gy,m,VM=300
+let N=()=>{s=0;bar=4;tr=3;ph=0;px=30;v=0;ms='';on=1;E=0}
+let U=()=>{if(ph==0)ph=1,ms=''}
+onpointerup=()=>{if(on&&ph==1){let g=bx-px;h=g>140?0:2+4.4*(v/VM)*(1-g/140);ph=2;t=0;S(300,.15,'triangle')}}
+let G=e=>{bx=W*.62;gy=H*.68;m=H*.06;x.fillStyle='#235';x.fillRect(0,gy,W,H-gy);x.fillStyle='#fd4';x.fillRect(bx-6,gy,12,4)
+let ux=bx+70,by=gy-(on?bar:4)*m;x.fillStyle='#678';x.fillRect(ux-3,gy-7*m,6,7*m);x.shadowBlur=15;x.shadowColor=x.fillStyle='#f46';x.fillRect(ux-40,by-3,80,5);x.shadowBlur=0
+let rx=px,ry=gy-18
+if(on){if(ph==1){v=M.min(VM,v+e*(260+s*15));px+=v*e;if(px>bx+4){ms='Foul';tr--;ph=3;t=0;S(90,.3,'sawtooth')}}
+if(ph==2){t+=e;let q=M.min(1,t/1.1),pk=M.min(h,7);rx=bx+q*140;ry=gy-18-pk*m*M.sin(q*M.PI);x.strokeStyle='#ccd';x.lineWidth=3;x.beginPath();x.moveTo(bx,gy);x.lineTo(rx,ry);q<.5&&x.stroke()
+if(q>=1){ph=3;t=0;if(h>=bar){s++;ms='Cleared '+bar.toFixed(2)+' m';bar+=.1;tr=3;S(660,.1);S(990,.25,'triangle')}else{tr--;ms=h<.5?'Too early':'Knocked it off';S(120,.3,'sawtooth')}}}
+if(ph==3){rx=bx+140;t+=e;if(t>1){if(tr<1)O(l);else ph=0,px=30,v=0}}
+if(ph==0)rx=px}
+D(rx,ry-14,8,'#4ef',15);x.strokeStyle='#4ef';x.lineWidth=5;x.beginPath();x.moveTo(rx,ry-6);x.lineTo(rx,ry+8);x.stroke()
+if(on){T('Bar '+bar.toFixed(2)+' m',74,30);T('Tries '+'●'.repeat(tr),106,16,'#f76');T(ms||(ph==0?'Hold to run':''),gy+60,20,'#fd4');ph<2&&(x.fillStyle='#4ef',x.fillRect(20,gy+90,(W-40)*v/VM,6))}}
+F(0)
+</script>

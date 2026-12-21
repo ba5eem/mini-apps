@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Domino Run</title><meta name=icon content=🫸><meta name=theme-color content=#0d1424><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0d1424;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,Q,h,tr,sl,X0,Y0,p,L,Dm,fd,u,m,M=Math,z
+try{b=+localStorage.domino||0}catch(e){}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.shadowBlur=14;x.shadowColor=f;x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(t,y,z,f)=>{x.shadowBlur=0;x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(t,W/2,y)}
+let G=()=>{if(sl--<=0){if(tr||M.random()<.35){tr=0;sl=15+M.random()*25|0}else{let r=M.random()<.5?1:-1;if(h+r*P/4<-P/2-.01||h+r*P/4>.01)r=-r;tr=r*P/4/24;sl=24}}h+=tr;X0+=3*M.cos(h);Y0+=3*M.sin(h);Q.push([X0,Y0,tr!=0])}
+let Z=d=>{let i=M.max(0,d/3|0);while(Q.length<i+2)G();return Q[i]}
+let ok=d=>d-L>=14&&d-L<=(Z(d)[2]?27:40)
+let an=d=>{let a=Z(d),q=Z(d+3);return M.atan2(q[1]-a[1],q[0]-a[0])}
+let N=()=>{Q=[];X0=Y0=0;h=-P/4;tr=0;sl=40;p=34;L=30;Dm=[30];fd=0;s=0;u=75;on=1}
+let O=(n,t)=>{on=0;m=t;b=M.max(b,s);w=n+600;S(110,.5);z=1;try{localStorage.domino=b}catch(e){}}
+onpointerdown=()=>{if(!on){performance.now()>w&&N();return}if(p-L<14)return O(performance.now(),'Too close: they jammed');Dm.push(p);L=p;s++;u=M.min(165,75+s*2.2);S(520+s%8*40,.08)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0d1424';x.fillRect(0,0,W,H)
+if(Dm){if(on){p+=u*e;if(!ok(p)&&p-L>14)O(n,'Too far: the chain stopped')
+let f=fd;fd=M.min(fd+u*1.25*e,L);Dm.some(d=>d>f&&d<=fd)&&S(1400,.03)}
+let q=Z(p);x.save();x.translate(W/2-q[0],H*.62-q[1]);x.lineCap='round';x.lineJoin='round'
+let ln=(a,z,f,lw)=>{x.strokeStyle=f;x.lineWidth=lw;x.beginPath();for(let d=M.max(0,a);d<z;d+=3){let r=Z(d);x.lineTo(r[0],r[1])}x.stroke()}
+ln(p-H,p+H,'#1c2a48',28);let d=L+14;while(ok(d))d+=3;on&&ln(L+14,d,'#3f9',28)
+for(let d of Dm)if(M.abs(d-p)<H){let r=Z(d),a=an(d);x.save();x.translate(r[0],r[1]);x.rotate(a);x.shadowBlur=10;if(d<fd){x.fillStyle=x.shadowColor='#86f';x.fillRect(-2,-7,16,14)}else{x.fillStyle=x.shadowColor='#fd4';x.fillRect(-3,-10,6,20)}x.restore()}
+D(q[0],q[1],7,on||!z?'#4ef':'#f46');x.restore()}
+if(on)T(s,80,44);else{T('DOMINO RUN',H*.3,40);T(z?m:'Tap to stand a domino while the dot is on green.',H*.3+40,15,z?'#f9a':'#bcd');z&&T(`Score ${s}   Best ${b}`,H*.3+74,22);T(b?`Best ${b}. Tap to play`:'Tap to play',H*.82,18)}
+requestAnimationFrame(F)}
+W=innerWidth;H=innerHeight;N();on=0;F(0)</script>

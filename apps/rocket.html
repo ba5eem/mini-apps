@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rocket Stage</title><meta name=icon content=🔝><meta name=theme-color content=#013><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#013;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,M=Math,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,K='b'
+try{b=+localStorage[K]||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+(d||.12));o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+(d||.12))}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(110,.4);try{localStorage[K]=b}catch(e){}}
+let Q=(n)=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#013';x.fillRect(0,0,W,H);let e=M.min(.03,(n-l)/1e3);l=n;return e}
+let Z=(t,h,u)=>{T(t,H/2-30,44);T(u?`Score ${s}   Best ${b}`:h,H/2+10,u?22:15);T(b&&!u?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+let t,d,st,ht,fl
+let N=()=>{s=0;t=0;d=2.2;st=0;ht=0;fl=0;on=1;S(330)}
+let I=()=>M.sin(M.min(t/d,1)*M.PI)
+onpointerdown=()=>{if(!on)return performance.now()>w&&N();let q=I();if(q<.6){S(150,.3);O(performance.now());return}let g=q>.95?3:q>.85?2:1;s+=g;fl=q>.95?1:.5;S(500+g*300,.2);st++;t=0;d=M.max(.7,d*.92)}
+let F=n=>{let e=Q(n),u=W/2,v=H*.6
+if(on){t+=e;fl=M.max(0,fl-e*2);let q=I();if(t>=d){O(n)}
+for(let i=0;i<30;i++){let sy=(i*97+st*60+t*40*(1+st*.2))%H;x.fillStyle='#246';x.fillRect((i*137)%W,sy,2,6)}
+D(u,v+60+q*30,8+q*26,'#f80');D(u,v+60+q*20,5+q*16,'#ff6');x.fillStyle='#cde';x.fillRect(u-14,v-40,28,90);x.fillStyle='#e45';x.beginPath();x.moveTo(u-14,v-40);x.lineTo(u,v-75);x.lineTo(u+14,v-40);x.fill()
+x.fillStyle='#579';x.fillRect(u-14,v+10,28,4)
+let X=W-40,B=H-140;x.fillStyle='#124';x.fillRect(X-10,200,20,B-200);x.fillStyle='#3a6';x.fillRect(X-10,200+(B-200)*.05,20,(B-200)*.15);x.fillStyle=q>.85?'#6f8':q>.6?'#fd4':'#f46';x.fillRect(X-10,B-(B-200)*q,20,(B-200)*q)
+if(fl)T('PERFECT',v-110,20,'rgba(120,255,150,'+fl+')')
+T(s,140,48);T('Stage '+(st+1),H-50,16,'#8ac')}else{Z('ROCKET STAGE','Tap to drop each stage at peak burn.',s)}
+requestAnimationFrame(F)}
+F(0)</script>

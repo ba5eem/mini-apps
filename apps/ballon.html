@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Balloon Ride</title><meta name=icon content=🫎><meta name=theme-color content=#0b1d33><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b1d33;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,l=0,on=0,w=0,b=0,s=0,A,E,n0=0,bg='#0b1d33'
+try{b=+localStorage.ballon||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,X,Y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,X,Y)}
+let Z=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let O=()=>{on=0;b=Math.max(b,s);w=n0+600;Z(110,.5,'sawtooth');try{localStorage.ballon=b}catch(e){}}
+let M=(t,h)=>{T(t,W/2,H/2-30,44);T(E?'Score '+s+'   Best '+b:h,W/2,H/2+10,E?22:15);T(b&&!E?'Best '+b+'. Tap to play':'Tap to play',W/2,H/2+46,18)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n0=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=bg;x.fillRect(0,0,W,H);U(e,n);requestAnimationFrame(F)}
+let X,Y,V,L,G,tm,tq,h=0,t=0,q0,bh
+let NG=()=>{L=[];for(let i=0;i<6;i++)L.push((Math.random()<.5?-1:1)*(35+Math.random()*55)*(1+s*.04));let j=Math.random()*6|0;G=[40+Math.random()*(W-80),q0+bh*j+bh/2];tq=tm=Math.max(5,12-s*.4)}
+let N=()=>{X=W/2;Y=H-80;V=0;s=0;E=1;on=1;NG()}
+onpointerdown=v=>{if(v.clientY<120)return;if(on){h=1;Z(80,.2,'sawtooth')}else if(n0>w)N()}
+onpointerup=onpointercancel=()=>h=0
+let U=e=>{t+=e;q0=130;let q1=H-70;bh=(q1-q0)/6
+for(let i=0;i<6;i++){x.fillStyle=i%2?'#0e2440':'#0b1d33';x.fillRect(0,q0+i*bh,W,bh)
+if(L){x.strokeStyle='#2a5a80';x.lineWidth=2;for(let j=0;j<5;j++){let u=((t*L[i]*1.4+j*W/5)%W+W)%W,y=q0+i*bh+bh*(.3+.4*((j*7)%3)/2);x.beginPath();x.moveTo(u,y);x.lineTo(u-Math.sign(L[i])*26,y);x.stroke()}}}
+x.fillStyle='#173';x.fillRect(0,q1,W,H-q1)
+if(on){V+=(h?-300:160)*e;V=Math.max(-170,Math.min(170,V));Y+=V*e;if(Y>q1-14){Y=q1-14;V=0}if(Y<q0+20){Y=q0+20;V=Math.max(V,0)}
+let i=Math.max(0,Math.min(5,(Y-q0)/bh|0));X=(X+L[i]*e+W)%W
+if(Math.hypot(X-G[0],Y-14-G[1])<32){s++;Z(660,.15);Z(990,.25);NG()}
+tm-=e;if(tm<0)O()}
+if(G){x.strokeStyle='#fd4';x.lineWidth=4;x.shadowColor='#fd4';x.shadowBlur=14;x.beginPath();x.arc(G[0],G[1],18,0,P);x.stroke();D(G[0],G[1],6,'#fd4');x.shadowBlur=0
+x.fillStyle='#fd4';x.fillRect(0,112,W*Math.max(0,tm/tq),6)
+x.strokeStyle='#ccc';x.lineWidth=1.5;x.beginPath();x.moveTo(X-12,Y-14);x.lineTo(X-7,Y);x.moveTo(X+12,Y-14);x.lineTo(X+7,Y);x.stroke()
+x.shadowColor='#f64';x.shadowBlur=h&&on?24:8;D(X,Y-30,20,'#f64');x.shadowBlur=0;D(X-6,Y-36,6,'#f97')
+x.fillStyle='#a63';x.fillRect(X-8,Y,16,12);if(h&&on)D(X,Y-10,5+Math.random()*3,'#fd4')}
+if(on)T(s,W/2,90,44);else M('BALLOON RIDE','Hold to burn and rise. Winds blow you to the gold.')}
+F(0)</script>

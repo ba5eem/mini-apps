@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Zipline</title><meta name=icon content=🚞><meta name=theme-color content=#0b1622><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b1622;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,Q=M.random,k=devicePixelRatio,W=innerWidth,H=innerHeight,s=0,b=0,on=0,w=0,h=0,l=0,A,E=0,X0=0
+try{b=+localStorage.zipb||0}catch(e){}
+let S=(f,d=.12,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=()=>{on=0;E=1;b=M.max(b,s);w=performance.now()+700;try{localStorage.zipb=b}catch(e){}S(90,.5,'sawtooth')}
+onpointerdown=e=>{h=1;X0=e.clientX;on?U():performance.now()>w&&(N(),on=1,S(440))}
+onpointerup=onpointercancel=()=>h=0
+let lv,q,v,B,Bm,L,a,K,st,tm,ms
+let R=()=>{L=60+lv*12;a=3+lv*.25;K=6;let t=M.sqrt(2*a*K*L/(a+K))/K;B=Bm=t*M.max(1.15,1.7-lv*.05);q=v=st=0}
+let N=()=>{lv=1;s=0;ms='';R()}
+let U=()=>{}
+let G=(e,n)=>{let x1=30,y1=170,x2=W-70,y2=H-250
+if(on){if(!st){let r=h&&B>0;r&&(B-=e);v=M.max(0,v+(r?-K:a)*e);q+=v*e;r&&n%120<20&&S(1200,.03,'square')
+if(q>=L){q=L;if(v>4.5)ms='Too fast!',O();else{let p=v<1.5?3:v<3?2:1;s+=p;ms=['','Safe +1','Good +2','Perfect +3'][p];lv++;st=1;tm=1.2;S(500+p*200,.3)}}}else if((tm-=e)<0)R()}
+let t=q/L,X=x1+(x2-x1)*t,Y=y1+(y2-y1)*t
+x.strokeStyle=x.shadowColor='#8ac';x.lineWidth=2;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2+40,y2+16);x.stroke()
+x.fillStyle=x.shadowColor='#5c8';x.fillRect(x2-10,y2+36,80,10);x.fillRect(x2+40,y2+46,8,H)
+x.fillStyle='#666';x.fillRect(x1-10,y1-6,20,H)
+x.strokeStyle='#ccc';x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+26);x.stroke();D(X,Y+34,11,v>4.5?'#f55':'#fd4')
+T(v.toFixed(1)+' m/s',90,36,v>4.5?'#f77':'#9f9');T('Level '+lv+'   Score '+s+'   '+(L-q|0)+' m to go',124,15,'#9bc')
+x.fillStyle='#233';x.fillRect(30,H-100,W-60,14);x.fillStyle=x.shadowColor='#4ef';x.fillRect(30,H-100,(W-60)*B/Bm,14);T('Brake pads',H-110,13,'#9bc')
+ms&&T(ms,H/2-90,26,'#fd4')}
+let F=n=>{let e=M.max(.001,M.min(.03,(n-l)/1e3));l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#0b1622';x.fillRect(0,0,W,H);x.shadowBlur=14
+G(e,n)
+if(!on){x.shadowBlur=0;x.fillStyle='#000b';x.fillRect(0,0,W,H);T('ZIPLINE',H/2-30,44);T(E?`Score ${s}   Best ${b}`:'Hold to brake. Land under 4.5 m/s.',H/2+10,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+requestAnimationFrame(F)}
+N();F(0)</script>

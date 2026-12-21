@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Flip Flop</title><meta name=icon content=🩴><meta name=theme-color content=#0d1a14><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0d1a14;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,k=devicePixelRatio,W,H,u,v,s=0,b=0,on=0,w=0,l=0,A,E,R=M.random,K='flipflop'
+try{b=+localStorage[K]||0}catch(e){}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;try{localStorage[K]=b}catch(e){}S(110,.5)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0d1a14';x.fillRect(0,0,W,H);u=W/2;v=H/2;x.shadowBlur=12
+if(on){G(e,n);x.shadowColor='#fff';T(s,90,44)}else{x.shadowBlur=0;T('🩴',v-130,80);x.shadowBlur=12;x.shadowColor='#fff';T('FLIP FLOP',v-60,44);T(E?`Score ${s}   Best ${b}`:'Tap to flip gravity over the gaps.',v-20,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',v+16,18,'#8cf')}
+requestAnimationFrame(F)}
+onpointerdown=q=>{on?Q(q):performance.now()>w&&N()}
+let y,g,q,p,o,N=()=>{y=1;g=1;q=0;o=[];p=300;s=0;E=1;on=1}
+let Q=()=>{g=-g;S(g>0?300:450,.08)}
+let G=(e,n)=>{let V=230+s*5,f=v+110,C=v-110,X=W*.25;q+=g*2600*e;y+=q*e;if(y>f-12){y=f-12;q=0}if(y<C+12){y=C+12;q=0}
+p-=V*e;if(p<0){p=M.max(150,300-s*4)+R()*120;o.push([W+40,R()<.5?1:-1,60+R()*M.min(80,30+s*3),0])}
+x.shadowColor='#7f6';x.fillStyle='#7f6';x.fillRect(0,f,W,4);x.fillRect(0,C-4,W,4)
+o=o.filter(z=>{z[0]-=V*e;x.fillStyle='#123';x.fillRect(z[0],z[1]>0?f-2:C-10,z[2],12);x.fillStyle='#f55';x.fillRect(z[0],z[1]>0?f+4:C-14,z[2],5)
+if(X>z[0]&&X<z[0]+z[2]&&(z[1]>0?y>f-13:y<C+13)){x.shadowColor='#fff';return O(n)}if(!z[3]&&z[0]+z[2]<X){z[3]=1;s++;S(700,.05)}return z[0]>-160})
+x.shadowColor='#fd3';x.fillStyle='#fd3';x.save();x.translate(X,y);x.rotate(q/500);x.fillRect(-12,-12,24,24);x.restore()
+T('Tap to flip. Mind the gaps.',H-50,15,'#7a8')}
+F(0)</script>

@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tunnel</title><meta name=icon content=🚇><meta name=theme-color content=#071418><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#071418;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,k=devicePixelRatio,W,H,u,v,s=0,b=0,on=0,w=0,l=0,A,E,R=M.random,K='tunnel'
+try{b=+localStorage[K]||0}catch(e){}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;try{localStorage[K]=b}catch(e){}S(110,.5)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#071418';x.fillRect(0,0,W,H);u=W/2;v=H/2;x.shadowBlur=12
+if(on){G(e,n);x.shadowColor='#fff';T(s,90,44)}else{x.shadowBlur=0;T('🚇',v-130,80);x.shadowBlur=12;x.shadowColor='#fff';T('TUNNEL',v-60,44);T(E?`Score ${s}   Best ${b}`:'Drag around the ring to slip through gaps.',v-20,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',v+16,18,'#8cf')}
+requestAnimationFrame(F)}
+onpointerdown=q=>{on?Q(q):performance.now()>w&&N()}
+let a,g,q,d,r,N=()=>{a=-M.PI/2;g=a;q=0;r=[];d=0;s=0;E=1;on=1}
+let Q=z=>g=M.atan2(z.clientY-v,z.clientX-u)
+onpointermove=z=>on&&z.buttons|z.pointerType=='touch'&&Q(z)
+let G=(e,n)=>{let B=M.min(W,H)*.38,y=(g-a+M.PI*3)%P-M.PI;a+=M.max(-6*e,M.min(6*e,y));d-=e
+if(d<0){d=M.max(.45,1.1-s*.02);q+=(R()-.5)*4;r.push([7,q,M.max(1,2.4-s*.04),0])}
+x.strokeStyle='#244';x.lineWidth=1;for(let i=0;i<12;i++){let o=i*P/12;x.beginPath();x.moveTo(u,v);x.lineTo(u+B*2*M.cos(o),v+B*2*M.sin(o));x.stroke()}
+x.shadowColor='#f4a';r=r.filter(o=>{o[0]-=e*(2.2+s*.05);if(o[0]<1&&!o[3]){o[3]=1;let f=M.abs((a-o[1]+M.PI*3)%P-M.PI);if(f>o[2]/2)O(n);else{s++;S(500+s*9,.08)}}
+x.globalAlpha=M.min(1,2/o[0]);x.strokeStyle='#f4a';x.lineWidth=16/o[0];x.beginPath();x.arc(u,v,B/o[0],o[1]+o[2]/2,o[1]-o[2]/2+P);x.stroke();x.globalAlpha=1;return o[0]>.5})
+x.strokeStyle='#355';x.lineWidth=2;x.beginPath();x.arc(u,v,B,0,P);x.stroke();x.shadowColor='#5ff';D(u+B*M.cos(a),v+B*M.sin(a),12,'#5ff')
+T('Drag around the ring',H-40,15,'#899')}
+F(0)</script>

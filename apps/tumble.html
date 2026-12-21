@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tumble</title><meta name=icon content=◽><meta name=theme-color content=#111><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#111;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,Q=M.random,k=devicePixelRatio,W=innerWidth,H=innerHeight,s=0,b=0,on=0,w=0,h=0,l=0,A,E=0,X0=0
+try{b=+localStorage.tumb||0}catch(e){}
+let S=(f,d=.12,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=()=>{on=0;E=1;b=M.max(b,s);w=performance.now()+700;try{localStorage.tumb=b}catch(e){}S(90,.5,'sawtooth')}
+onpointerdown=e=>{h=1;X0=e.clientX;on?U():performance.now()>w&&(N(),on=1,S(440))}
+onpointerup=onpointercancel=()=>h=0
+let f,p,i,r,Z,fl
+let N=()=>{f=3;p=0;i=0;r=0;Z=[0,0,0,1];fl=0;s=0}
+let Y=j=>{while(Z.length<=j)Z.push(Z.length%1||Q()<.4?1:0);return Z[j]}
+let U=()=>{f=(f+3)%4;r+=P/4;S(520,.05,'triangle')}
+let G=(e,n)=>{let z=M.min(70,W/6),u=W*.35,g=H*.6
+if(on){p+=e/M.max(.3,.8-s*.015);if(p>=1){p=0;i++;f=(f+1)%4;let m=Y(i);if(m?f!=2:f==2)O();else if(m)s++,fl=1,S(600+s*8)}}
+r-=r*M.min(1,e*14);fl=M.max(0,fl-e*3)
+for(let j=i-4;j<i+9;j++){let m=Y(M.max(0,j)),X=u+(j-i-p)*z;x.fillStyle=x.shadowColor=m?'#f4a':'#333';x.fillRect(X-z/2+3,g+2,z-6,m?10:6)}
+x.save();x.translate(u,g-z/2-M.sin(p*M.PI)*z*.2);x.rotate((f+p)*P/4+r);x.fillStyle=x.shadowColor='#ddd';x.fillRect(-z/2+3,-z/2+3,z-6,z-6);x.fillStyle=x.shadowColor='#f4a';x.fillRect(-z/2+3,-z/2+3,z-6,9);x.restore()
+fl&&D(u,g+6,30*fl,'#f4a4')
+T(s,80,44)}
+let F=n=>{let e=M.max(.001,M.min(.03,(n-l)/1e3));l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#111';x.fillRect(0,0,W,H);x.shadowBlur=14
+G(e,n)
+if(!on){x.shadowBlur=0;x.fillStyle='#000b';x.fillRect(0,0,W,H);T('TUMBLE',H/2-30,44);T(E?`Score ${s}   Best ${b}`:'Tap to turn back. Pink side on pink only.',H/2+10,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+requestAnimationFrame(F)}
+N();F(0)</script>

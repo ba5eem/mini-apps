@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Top Spin</title><meta name=icon content=😵><meta name=theme-color content=#1a1030><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1030;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,k=devicePixelRatio,W,H,u,v,s=0,b=0,on=0,w=0,l=0,A,E,R=M.random,K='topspin'
+try{b=+localStorage[K]||0}catch(e){}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;try{localStorage[K]=b}catch(e){}S(110,.5)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#1a1030';x.fillRect(0,0,W,H);u=W/2;v=H/2;x.shadowBlur=12
+if(on){G(e,n);x.shadowColor='#fff';T(s,90,44)}else{x.shadowBlur=0;T('🎮',v-130,80);x.shadowBlur=12;x.shadowColor='#fff';T('TOP SPIN',v-60,44);T(E?`Score ${s}   Best ${b}`:'Tap on the green to keep it spinning.',v-20,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',v+16,18,'#8cf')}
+requestAnimationFrame(F)}
+onpointerdown=q=>{on?Q(q):performance.now()>w&&N()}
+let a,p,r,L,N=()=>{a=.3;p=0;r=0;s=0;E=1;on=1}
+let Q=()=>{if(M.abs(M.sin(p))<.35){a=M.max(.08,a*.45);s++;S(500+s*12,.12)}else{a+=.18;S(180,.2)}}
+let G=(e,n)=>{p+=e*(3+s*.07);a+=e*(.12+s*.008);r+=e*(25-a*15);L=a*M.sin(p);if(a>1)return O(n)
+let y=v+110,ok=M.abs(M.sin(p))<.35
+x.fillStyle='#235';x.fillRect(0,y,W,4);x.save();x.translate(u,y);x.rotate(L*.9);x.shadowColor='#f6c'
+x.fillStyle='#c3a';x.beginPath();x.moveTo(0,0);x.lineTo(-64,-80);x.lineTo(64,-80);x.fill()
+x.save();x.scale(1,.28);D(0,-286,64,'#f6c');x.restore()
+for(let i=0;i<3;i++){let q=r+i*P/3;if(M.sin(q)>0)D(M.cos(q)*48,-80+M.sin(q)*13,7,'#ff8')}
+x.fillStyle='#fdf';x.fillRect(-5,-130,10,50);x.restore()
+let m=W*.8;x.fillStyle='#234';x.fillRect(u-m/2,y+60,m,14);x.fillStyle='#3d8';x.fillRect(u-m*.175,y+60,m*.35,14)
+x.shadowColor='#fff';D(u+L*m/2,y+67,11,ok?'#5f9':'#fff');T('Tap when the dot is green',y+120,15,'#9ab')}
+F(0)</script>

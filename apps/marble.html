@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Marble Rail</title><meta name=icon content=⚾><meta name=theme-color content=#0b1020><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b1020;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font:16px system-ui}#t{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:48px;padding:0 22px;border:2px solid #6cf;border-radius:24px;background:#0b1020;color:#cef;font:bold 16px system-ui}</style><canvas id=c></canvas><button id=t>Use tilt</button><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,on=0,s=0,b=0,w=0,l=0,A,d,mx,vx,fx=null,tl=0,gm=0,m=''
+try{b=+localStorage.marb||0}catch(e){}
+let S=(q,D=.3,G=.2,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),n=A.createGain(),c=A.currentTime;o.type=y;o.frequency.setValueAtTime(q,c);o.frequency.exponentialRampToValueAtTime(q/3,c+D);n.gain.setValueAtTime(G,c);n.gain.exponentialRampToValueAtTime(.001,c+D);o.connect(n).connect(A.destination);o.start();o.stop(c+D)}catch(e){}}
+let T=(q,X,Y,z,c='#fff')=>{x.fillStyle=c;x.font='bold '+z+'px system-ui';x.fillText(q,X,Y)}
+let C=y=>W/2+Math.sin(y/260)*W*.2*Math.min(1,y/1500)+Math.sin(y/97+1)*W*.1*Math.min(1,y/4e3)
+let Wd=y=>Math.max(20,110-y/90)
+let N=()=>{d=0;mx=C(0);vx=0;s=0;on=1;t.style.display='none'}
+ondeviceorientation=e=>{if(e.gamma!=null){gm=e.gamma;tl=1}}
+t.onclick=async e=>{e.stopPropagation();try{if(self.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!='granted')throw 0;m='Tilt on. Tap to play.'}catch(e){m='Tilt not allowed. Drag instead.'}setTimeout(()=>tl||(m='No tilt sensor here. Drag instead.'),900)}
+t.onpointerdown=e=>e.stopPropagation()
+onpointerdown=e=>{fx=e.clientX;if(!on&&performance.now()>w)N()}
+onpointermove=e=>{if(fx!=null)fx=e.clientX}
+onpointerup=()=>fx=null
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0b1020';x.fillRect(0,0,W,H)
+let my=H*.72,D=d||0
+if(on){let sp=160+D/25;d+=e*Math.min(520,sp);if(tl)vx+=gm*e*40;else if(fx!=null)vx+=(fx-mx)*e*14;vx*=1-e*2.5;mx+=vx*e;s=d/10|0
+if(Math.abs(mx-C(d))>Wd(d)/2+2){on=0;b=Math.max(b,s);w=n+700;S(200,.7,.25);try{localStorage.marb=b}catch(e){}t.style.display=''}}
+for(let i=0;i<2;i++){let f=[1,.15][i],P=[];for(let y=-40;y<H+40;y+=10){let q=D+my-y;P.push([C(q),y,Wd(q)*f/2])}x.fillStyle=['#1f4a8a','#bdf'][i];x.shadowColor='#3af';x.shadowBlur=20-i*20;x.beginPath();P.forEach(p=>x.lineTo(p[0]-p[2],p[1]));P.reverse().forEach(p=>x.lineTo(p[0]+p[2],p[1]));x.fill()}x.shadowBlur=0
+let X=on||d?mx:C(0);let g=x.createRadialGradient(X-5,my-6,2,X,my,14);g.addColorStop(0,'#fff');g.addColorStop(1,'#f5a');x.fillStyle=g;x.shadowColor='#f5a';x.shadowBlur=20;x.beginPath();x.arc(X,my,13,0,7);x.fill();x.shadowBlur=0
+if(on)T(s+' m',W/2,170,40);else{T('MARBLE RAIL',W/2,H*.3,40);T(d?`${s} m   Best ${b} m`:'Drag or tilt to keep the marble on.',W/2,H*.3+36,18);T(m||'The rail gets narrower and twistier.',W/2,H*.3+62,15,'#9bd');T(b&&!d?`Best ${b} m. Tap to play`:'Tap to play',W/2,H*.3+96,20,'#fd5')}
+requestAnimationFrame(F)}
+F(0)</script>

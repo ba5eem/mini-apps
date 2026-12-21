@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Skate Park</title><meta name=icon content=🎿><meta name=theme-color content=#122><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#122;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+const K='skatepark',BG='#122',NAME='SKATE PARK',HELP='Tap to ollie. Hop cones, land on rails to grind.'
+let x=c.getContext('2d'),M=Math,P=M.PI*2,R=M.random,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0
+try{b=+localStorage[K]||0}catch(e){}
+let S=(f,d=.1,y='square')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(1e-3,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f,g=0)=>{x.shadowBlur=g;x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill();x.shadowBlur=0}
+let T=(m,y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;E=1;b=M.max(b,s);w=n+600;try{localStorage[K]=b}catch(e){}S(110,.5,'sawtooth')}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=BG;x.fillRect(0,0,W,H)
+G(e,n);if(!on){x.fillStyle=BG+'c';x.fillRect(0,H/2-90,W,170);T(NAME,H/2-30,M.min(44,W/9));T(E?`Score ${s}   Best ${b}`:HELP,H/2+10,E?22:15,'#cde');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18,'#fd4')}
+requestAnimationFrame(F)}
+onpointerdown=v=>{on?U(v,performance.now()):performance.now()>w&&N()}
+let y,vy,gr,cb,Z=[],sp,gy,sx,gt
+let N=()=>{s=0;y=0;vy=0;gr=0;cb=1;Z=[];sp=240;gt=0;on=1;E=0}
+let U=()=>{if(y>=0||gr)vy=-640,gr=0,y=M.min(y,-1),S(180,.08)}
+let G=e=>{gy=H*.7;sx=W*.25;x.fillStyle='#244';x.fillRect(0,gy,W,H-gy)
+if(on){sp=M.min(540,sp+e*7);let la=Z[Z.length-1];if(!la||la.x+la.w<W+40-(260+R()*220)*sp/300){let r=R()<.4;Z.push({x:W+20,w:r?150+R()*120:22,r,h:r?54:28})}
+let o=y;if(!gr){vy+=1900*e;y+=vy*e}
+gr=0;for(let q of Z){q.x-=sp*e;let ov=q.x<sx+10&&q.x+q.w>sx-10
+if(q.r&&ov&&vy>=0&&o<=-q.h+2&&y>=-q.h-2){y=-q.h;vy=0;gr=1;if(!q.g)q.g=1,cb++,S(520,.06)}
+if(on&&ov&&y>-q.h+4){O(l);try{self.mini&&mini('buzz','error')?.catch?.(()=>0)}catch(e){}}
+if(!q.r&&!q.c&&q.x+q.w<sx-10){q.c=1;s+=cb;cb++;S(700,.08,'triangle')}}
+if(gr){gt+=e;if(gt>.25){gt=0;s+=cb;S(1200,.03,'sine')}}
+if(y>=0){if(y>0||vy>0)cb=1;y=0;vy=0}
+Z=Z.filter(q=>q.x+q.w>-20)}
+for(let q of Z){x.shadowBlur=14;if(q.r){x.shadowColor=x.fillStyle='#9cf';x.fillRect(q.x,gy-q.h,q.w,5);x.fillRect(q.x+8,gy-q.h,4,q.h);x.fillRect(q.x+q.w-12,gy-q.h,4,q.h)}else{x.shadowColor=x.fillStyle='#f84';x.beginPath();x.moveTo(q.x,gy);x.lineTo(q.x+11,gy-q.h);x.lineTo(q.x+22,gy);x.fill()}x.shadowBlur=0}
+let Y=gy+(on?y:0);x.fillStyle='#fd4';x.fillRect(sx-18,Y-6,36,5);D(sx-12,Y,3,'#ddd');D(sx+12,Y,3,'#ddd');x.strokeStyle='#4ef';x.lineWidth=5;x.beginPath();x.moveTo(sx,Y-8);x.lineTo(sx,Y-30);x.stroke();D(sx,Y-38,8,'#4ef',15)
+if(on){T(s,80,44);cb>1&&T('Combo x'+cb,112,18,'#fd4');gr&&T('GRIND',Y-60,16,'#9cf')}}
+F(0)
+</script>

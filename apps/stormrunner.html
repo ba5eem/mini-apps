@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Lightning Dodge</title><meta name=icon content=🦬><meta name=theme-color content=#0b1020><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b1020;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,G,R=Math.random
+try{b=+localStorage.sd||0}catch(e){}
+let Z=(f,d=.1,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}catch(e){}}
+let O=n=>{on=0;b=Math.max(b,s);w=n+600;Z(110,.4,'sawtooth');try{localStorage.sd=b}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let Y=(t,h,n)=>{T(t,H/2-30,44);T(G?`Score ${s}   Best ${b}`:h,H/2+10,G?22:15);T(b&&!G?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0b1020';x.fillRect(0,0,W,H);x.shadowBlur=0
+L(n,e);requestAnimationFrame(F)}
+let p,K=[],t,f=[0,0,0]
+let N=()=>{p=1;K=[];t=1;f=[0,0,0];s=0;on=G=1}
+onpointerdown=n=>{if(on){p=Math.min(2,n.clientX/W*3|0);Z(500,.04)}else if(performance.now()>w)N()}
+let B=(X,a)=>{x.strokeStyle=`rgba(220,230,255,${a})`;x.shadowColor='#8af';x.shadowBlur=20;x.lineWidth=a*5+1;x.beginPath();x.moveTo(X,140);for(let y=140;y<H*.8;y+=40)x.lineTo(X+(R()-.5)*40,y);x.lineTo(X,H*.8);x.stroke()}
+let L=(n,e)=>{let g=H*.8,X=i=>W*(i+.5)/3
+x.fillStyle='#235';x.fillRect(0,g+20,W,H)
+for(let i=0;i<3;i++){let k=K.find(o=>o[0]==i),a=f[i]>0?1:k&&R()<.7-k[1]*.4?.9:0
+x.shadowBlur=a*30;x.shadowColor='#fff';D(X(i),130,34,a?'#ccd':'#445')
+f[i]>0?B(X(i),f[i]*4):k&&R()<.3&&B(X(i),.15);f[i]-=e}
+if(!on)return K=[],Y('LIGHTNING DODGE','Tap a spot. Dodge flickering clouds.')
+t-=e;let q=Math.max(.5,1.2-s*.012)
+if(t<0&&K.length<2){t=Math.max(.3,1-s*.012);let o=[0,1,2].filter(i=>!K.some(k=>k[0]==i));K.push([o[R()*o.length|0],q])}
+K=K.filter(k=>{if((k[1]-=e)>0)return 1;f[k[0]]=.25;Z(80,.3,'square');if(k[0]==p)O(n);else s++})
+x.shadowColor='#fd4';x.shadowBlur=on?20:0;D(X(p),g,18,on?'#fd4':'#f46')
+T(s,230,56)}
+
+F(0)</script>

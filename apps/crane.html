@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Claw Crane</title><meta name=icon content=🐼><meta name=theme-color content=#112><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#112;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,M=Math,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,K='b'
+try{b=+localStorage[K]||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+(d||.12));o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+(d||.12))}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(110,.4);try{localStorage[K]=b}catch(e){}}
+let Q=(n)=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#112';x.fillRect(0,0,W,H);let e=M.min(.03,(n-l)/1e3);l=n;return e}
+let Z=(t,h,u)=>{T(t,H/2-30,44);T(u?`Score ${s}   Best ${b}`:h,H/2+10,u?22:15);T(b&&!u?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+let cx,cv,px,pv,dy,st,tl,g,pw
+let N=()=>{s=0;cx=W/2;cv=160;px=W/3;pv=120;dy=0;st=0;tl=30;on=1;pw=24;S(440)}
+onpointerdown=()=>{if(!on)return performance.now()>w&&N();if(!st)st=1}
+let F=n=>{let e=Q(n),Y0=150,F0=H-140
+if(on){tl-=e;if(tl<=0)O(n)
+if(!st){cx+=cv*e;if(cx<30||cx>W-30)cv=-cv,cx=M.max(30,M.min(W-30,cx))}
+px+=pv*e;if(px<40||px>W-40)pv=-pv,px=M.max(40,M.min(W-40,px))
+if(st==1){dy+=e*900;if(dy>=F0-Y0-30){dy=F0-Y0-30;st=2;g=M.abs(cx-px)<pw;S(g?990:200)}}
+else if(st==2){dy-=e*900;if(g)px=cx;if(dy<=0){dy=0;st=0;if(g){s++;tl+=3;S(1480,.3);pv=(M.random()<.5?-1:1)*(120+s*22);cv=M.sign(cv)*(160+s*15);pw=M.max(12,24-s*.6);px=40+M.random()*(W-80)}}}
+x.fillStyle='#223';x.fillRect(0,F0,W,4);x.strokeStyle='#89a';x.lineWidth=2;x.beginPath();x.moveTo(cx,Y0-20);x.lineTo(cx,Y0+dy);x.stroke()
+let cy=Y0+dy;x.strokeStyle='#4ef';x.lineWidth=5;x.beginPath();x.moveTo(cx-18,cy+22);x.lineTo(cx-10,cy);x.lineTo(cx+10,cy);x.lineTo(cx+18,cy+22);x.stroke()
+D(px,st==2&&g?cy+30:F0-pw/2-2,pw/1.2,'#fd4');T(s,110,40);T(M.ceil(tl)+'s',H-60,24,tl<6?'#f66':'#9ab')}else{Z('CLAW CRANE','Tap to drop the claw on the gold prize.',s)}
+requestAnimationFrame(F)}
+F(0)</script>

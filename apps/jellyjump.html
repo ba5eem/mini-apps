@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset=utf-8><title>Jelly Jump</title><meta name=icon content=🍈><meta name=theme-color content=#1a1030><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1030;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,on=0,s=0,b=0,w=0,A,dn=0,t0=0,t=0,E,m=''
+try{b=+localStorage.jj||0}catch(e){}
+let S=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=y||'sine';o.frequency.value=f;g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let T=(q,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(q,W/2,y)}
+let O=(n,q)=>{on=0;m=q;b=Math.max(b,s);w=n+600;try{localStorage.jj=b}catch(e){}S(110,.5,'square')}
+let Ln=(a,b,c,d,f,z)=>{x.strokeStyle=f;x.lineWidth=z;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()}
+onpointerdown=e=>{let n=performance.now();if(!on){n>w&&N();return}dn=1;t0=n;P(e,n)}
+onpointerup=e=>{let n=performance.now();dn&&on&&U(n);dn=0}
+let q,y,v,air,C,Q,jx,cam,R=18,Gr=1400,M=360
+let mk=h=>({y:h+110+Math.random()*(70+Math.min(s,20)*4),w:Math.max(48,110-s*3),sp:1+s*.07+Math.random()*.6,ph:Math.random()*7,g:R*2+Math.max(40,130-s*4)})
+let N=()=>{on=1;s=0;m='';t=0;q=0;y=0;v=0;air=0;cam=0;jx=W/2;C={y:0,x:W/2,w:130};Q=mk(0)}
+let P=()=>{}
+let U=()=>{if(!air&&q>.04){v=Math.sqrt(2*Gr*q*M);air=1;C=0;S(300+q*500,.15,'triangle')}q=0}
+let G=(n,e)=>{let am=(W/2-Q.w/2-12)*Math.min(1,.35+s*.06),nx=W/2+Math.sin(t*Q.sp+Q.ph)*am,Y=h=>H*.74-(h-cam)
+if(!air){y=C.y;if(dn)q=Math.min(1,q+e*.85)}else{let o=y;v-=Gr*e;y+=v*e
+if(y+R*2>Q.y+Q.g){O(n,'Bonk! Too much spring.');return}
+if(v<0&&o>=Q.y&&y<=Q.y&&Math.abs(jx-nx)<Q.w/2+8){y=Q.y;air=0;C={y:Q.y,x:nx,w:Q.w};s++;S(500+s*10,.12);Q=mk(y)}
+if(y<(Q.y-400)){O(n,'Missed the platform.');return}}
+cam+=((air?cam:y)-cam)*Math.min(1,e*5)
+x.shadowBlur=14;x.shadowColor='#f4a'
+for(let i=0;i<W;i+=16){x.fillStyle='#f35';x.beginPath();x.moveTo(i,Y(Q.y+Q.g));x.lineTo(i+16,Y(Q.y+Q.g));x.lineTo(i+8,Y(Q.y+Q.g)+14);x.fill()}
+x.shadowColor='#4ef';x.fillStyle='#4ef';x.fillRect(nx-Q.w/2,Y(Q.y),Q.w,8)
+C&&x.fillRect(C.x-C.w/2,Y(C.y),C.w,8)
+x.shadowColor='#f6c';x.fillStyle='#f6c';let a=R*(1+q*.6),r=R*(1-q*.45);x.beginPath();x.ellipse(jx,Y(y)-r,a,r,0,0,7);x.fill()
+x.shadowBlur=0;D(jx-6,Y(y)-r-3,3,'#213');D(jx+6,Y(y)-r-3,3,'#213')
+x.fillStyle='#fff3';x.fillRect(W-26,H-260,10,200);x.fillStyle=q>.8?'#f6c':'#4ef';x.fillRect(W-26,H-60-200*q,10,200*q)}
+let F=n=>{E=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#1a1030';x.fillRect(0,0,W,H);x.lineCap='round'
+if(on){t+=E;G(n,E);T(s,90,44)}else{x.shadowBlur=0;T('JELLY JUMP',H/2-40,36);T(s||m?`Score ${s}   Best ${b}`:'Hold to squash, let go to jump.',H/2,s||m?22:15,s||m?'#fff':'#bcd');m&&T(m,H/2+30,16,'#f88');T(b&&!s&&!m?`Best ${b}. Tap to play`:'Tap to play',H/2+64,18)}
+requestAnimationFrame(F)}
+F(0)</script>

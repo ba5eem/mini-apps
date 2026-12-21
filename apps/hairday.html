@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Hair Day</title><meta name=icon content=💇><meta name=theme-color content=#2a1630><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2a1630;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,Q=M.random,k=devicePixelRatio,W=innerWidth,H=innerHeight,s=0,b=0,on=0,w=0,h=0,l=0,A,E=0,X0=0
+try{b=+localStorage.hairb||0}catch(e){}
+let S=(f,d=.12,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=()=>{on=0;E=1;b=M.max(b,s);w=performance.now()+700;try{localStorage.hairb=b}catch(e){}S(90,.5,'sawtooth')}
+onpointerdown=e=>{h=1;X0=e.clientX;on?U():performance.now()>w&&(N(),on=1,S(440))}
+onpointerup=onpointercancel=()=>h=0
+let n0,g,L,tl,ms,mt,ph
+let N=()=>{n0=10;g=60;L=3;tl=34;ms='';mt=0;ph=Q()*9;s=0}
+let K=m=>{ms=m;mt=1;n0=10;g=M.min(170,g+6);tl=M.max(18,tl-.8);ph=Q()*9}
+let U=()=>{let y=H*.55-98+n0,t=H*.55-38;S(1500,.06,'square');if(y>=t-tl&&y<=t){let p=t-y<tl/3?2:1;s+=p;K(p>1?'Perfect!':'Nice');S(800+s*8,.2)}else{L--;K('Too short!');S(150,.3,'sawtooth');L<1&&O()}}
+let G=(e,n)=>{let u=W/2,v=H*.55,t=v-38
+if(on){n0+=g*(1+.8*M.sin(n/400+ph))*e;if(v-98+n0>t+44){L--;K('In the eyes!');S(150,.3,'sawtooth');L<1&&O()}}
+mt=M.max(0,mt-e)
+D(u,v,110,'#f2c49b');x.shadowBlur=0
+x.fillStyle='#fd43';x.fillRect(u-130,t-tl,260,tl)
+x.fillStyle='#432';x.fillRect(u-40,t+6,30,5);x.fillRect(u+10,t+6,30,5);D(u-25,v-5,7,'#123');D(u+25,v-5,7,'#123')
+x.strokeStyle='#a33';x.lineWidth=4;x.beginPath();x.arc(u,v+30,30,.3,2.8);x.stroke()
+D(u,v-110,100,'#c84');x.strokeStyle='#c84';x.lineWidth=7;x.beginPath()
+for(let i=-90;i<=90;i+=12){x.moveTo(u+i,v-120);x.lineTo(u+i*1.05,v-98+n0+M.sin(i)*4)}x.stroke()
+for(let i=0;i<3;i++)D(W/2-24+i*24,110,6,i<L?'#fd4':'#534')
+T(s,76,44);mt&&T(ms,v+170,26,'#fd4')}
+let F=n=>{let e=M.max(.001,M.min(.03,(n-l)/1e3));l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#2a1630';x.fillRect(0,0,W,H);x.shadowBlur=14
+G(e,n)
+if(!on){x.shadowBlur=0;x.fillStyle='#000b';x.fillRect(0,0,W,H);T('HAIR DAY',H/2-30,44);T(E?`Score ${s}   Best ${b}`:'Tap to snip the bangs inside the gold band.',H/2+10,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+requestAnimationFrame(F)}
+N();F(0)</script>

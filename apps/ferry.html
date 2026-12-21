@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ferry</title><meta name=icon content=🚡><meta name=theme-color content=#0a1b2a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0a1b2a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math,z,fx,d,go,L,t,Y,m
+try{b=+localStorage.ferry||0}catch(e){}
+let S=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y||'sine';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let T=(t,y,z,f)=>{x.shadowBlur=0;x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(t,W/2,y)}
+let N=()=>{fx=40;d=1;go=0;L=[];t=0;s=0;on=1}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(110,.5,'sawtooth');z=1;try{localStorage.ferry=b}catch(e){}}
+onpointerdown=()=>{if(!on){performance.now()>w&&N();return}go=!go;S(go?520:330,.08)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0f3350';x.fillRect(0,0,W,H);x.fillStyle='#173';x.fillRect(0,0,26,H);x.fillRect(W-26,0,26,H);Y=H*.55
+if(on){let v=1+s*.05;if(go)fx+=d*130*e;if(fx>W-40||fx<40){fx=M.max(40,M.min(W-40,fx));d=-d;go=0;s++;S(780,.2);S(1040,.25)}
+t-=e;if(t<0){t=M.max(.28,.85-s*.025);let X=50+M.random()*(W-100),q=1-M.abs(X/W-.5)*1.4;L.push([X,-150,50+M.random()*90,(90+120*q)*v])}
+L=L.filter(o=>{o[1]+=o[3]*e;if(M.abs(o[0]-fx)<34&&o[1]+o[2]>Y-14&&o[1]<Y+14)O(n);return o[1]<H})}
+x.strokeStyle='#8ab';x.lineWidth=1;x.beginPath();x.moveTo(0,Y);x.lineTo(W,Y);x.stroke()
+if(L){for(let o of L){x.fillStyle='#7a4a26';x.shadowBlur=0;x.fillRect(o[0]-9,o[1],18,o[2]);x.fillStyle='#a66d3d';x.fillRect(o[0]-9,o[1],18,6)}
+x.shadowBlur=18;x.shadowColor=x.fillStyle=on||!z?go?'#4ef':'#fd4':'#f46';x.fillRect(fx-24,Y-13,48,26);x.fillStyle='#0a1b2a';x.fillRect(fx-8+d*6,Y-6,16,12)}
+if(on){T(s,80,44);T(go?'tap to stop':'tap to go',H-60,15,'#cde')}else{T('FERRY',H*.3,44);T(z?`Crossings ${s}   Best ${b}`:'Tap to start or stop. Dodge the drifting logs.',H*.3+40,z?22:15,z?'#fff':'#cde');T(b?`Best ${b}. Tap to play`:'Tap to play',H*.86,18)}
+requestAnimationFrame(F)}
+W=innerWidth;H=innerHeight;N();on=0;F(0)</script>

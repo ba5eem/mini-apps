@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Hive Builder</title><meta name=icon content=🍍><meta name=theme-color content=#1a1305><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1305;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,G,R=Math.random
+try{b=+localStorage.bh||0}catch(e){}
+let Z=(f,d=.1,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}catch(e){}}
+let O=n=>{on=0;b=Math.max(b,s);w=n+600;Z(110,.4,'sawtooth');try{localStorage.bh=b}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let Y=(t,h,n)=>{T(t,H/2-30,44);T(G?`Score ${s}   Best ${b}`:h,H/2+10,G?22:15);T(b&&!G?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#1a1305';x.fillRect(0,0,W,H);x.shadowBlur=0
+L(n,e);requestAnimationFrame(F)}
+let an=0,Q=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]],z=18,r3=Math.sqrt(3),M,la,om,fy,dn,zz,ft
+let pos=(q,r)=>[z*r3*(q+r/2),z*1.5*r],ky=(q,r)=>q+','+r
+let N=()=>{la=[0,0];M=new Map([[ky(0,0),la]]);an=0;om=.7;fy=0;dn=0;zz=1;s=0;ft=0;on=G=1}
+onpointerdown=n=>{if(on){if(!dn){dn=1;Z(400,.05)}}else if(performance.now()>w)N()}
+let hx=(X,Y,f,g)=>{x.beginPath();for(let i=0;i<6;i++){let a=i*P/6+P/12+an;x.lineTo(X+Math.cos(a)*z*zz*.95,Y+Math.sin(a)*z*zz*.95)}x.fillStyle=f;x.shadowColor=f;x.shadowBlur=g;x.fill()}
+let L=(n,e)=>{let u=W/2,v=H*.62,cs=Math.cos(an),sn=Math.sin(an),tw=(a,b)=>[u+(a*cs-b*sn)*zz,v+(a*sn+b*cs)*zz]
+if(!on){if(!G)hx(u,v,'#fb3',20);return Y('HIVE BUILDER','Tap to drop next to the glowing cell.')}
+an+=om*e;ft+=e;if(ft>4&&s>4&&!dn){ft=0;R()<.4&&(om=-om)}
+let mx=0;M.forEach(c=>{let p=pos(...c);mx=Math.max(mx,Math.hypot(...p))});zz=Math.min(1,(W*.4)/(mx+z*2))
+Q.map(d=>{let q=la[0]+d[0],r=la[1]+d[1];if(!M.has(ky(q,r))){let[X,Y]=tw(...pos(q,r));x.globalAlpha=.25;hx(X,Y,'#fd6',0);x.globalAlpha=1}})
+M.forEach(c=>{let[X,Y]=tw(...pos(...c));hx(X,Y,c==la?'#fe8':'#c80',c==la?25:6)})
+if(dn)fy+=e*(500+s*10)
+let wy=150+fy;hx(u,wy,'#fe8',15)
+let ly=(wy-v)/zz,lx=ly*sn,lY=ly*cs,hit=[...M.values()].find(c=>{let p=pos(...c);return Math.hypot(p[0]-lx,p[1]-lY)<z*r3*.92})
+if(hit){let b=1e9,t;Q.map(d=>{let q=hit[0]+d[0],r=hit[1]+d[1],p=pos(q,r),m=Math.hypot(p[0]-lx,p[1]-lY);if(!M.has(ky(q,r))&&Q.some(d=>q==la[0]+d[0]&&r==la[1]+d[1])&&m<b){b=m;t=[q,r]}})
+if(t&&b<z*r3*.9){M.set(ky(...t),t);la=t;let em=c=>Q.some(d=>!M.has(ky(c[0]+d[0],c[1]+d[1])));if(!em(la))la=[...M.values()].find(em);s++;om=Math.sign(om)*(.7+s*.05);Z(600+s*10,.1,'triangle')}else O(n);fy=dn=0}
+if(wy>H)O(n)
+T(s,190,56)}
+
+F(0)</script>

@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Space Golf</title><meta name=icon content=🥈><meta name=theme-color content=#070818><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#070818;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,on=0,s=0,b=0,w=0,l=0,A,E=0
+try{b=+localStorage.slingshotgolf||0}catch(e){}
+let B=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),z=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.2,z);g.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(g).connect(A.destination);o.start();o.stop(z+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.textAlign='center';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=Math.max(b,s);w=n+500;E=1;B(110,.4);try{localStorage.slingshotgolf=b}catch(e){}}
+let M=(t,h)=>{let v=H/2;x.globalAlpha=.8;x.fillStyle='#070818';x.fillRect(0,v-90,W,170);x.globalAlpha=1;T(t,v-30,44);T(E?'Score '+s+'   Best '+b:h,v+10,E?22:15);T(b&&!E?'Best '+b+'. Tap to play':'Tap to play',v+46,18,'#fd4')}
+let Z=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px'}x.setTransform(k,0,0,k,0,0);x.fillStyle='#070818';x.fillRect(0,0,W,H);return e}
+let Bl,V,Pl,Ho,sh,st,dr,fl
+let L0=()=>{let m=Math.min(4,1+s/2|0);Pl=[];Ho=[W/2+(Math.random()-.5)*(W-100),170];for(let i=0;i<m*9&&Pl.length<m;i++){let p=[40+Math.random()*(W-80),230+Math.random()*(H-500),18+Math.random()*22];Pl.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>p[2]+q[2]+40)&&Math.hypot(p[0]-Ho[0],p[1]-Ho[1])>p[2]+40&&Pl.push(p)}st=[W/2,H-150];Bl=[...st];V=0;sh=3}
+let N=()=>{s=0;on=1;E=0;L0()}
+onpointerdown=e=>{if(!on){performance.now()>w&&N();return}V||(dr=[e.clientX,e.clientY,e.clientX,e.clientY])}
+onpointermove=e=>{dr&&(dr[2]=e.clientX,dr[3]=e.clientY)}
+onpointerup=()=>{if(dr&&!V){let a=(dr[0]-dr[2])*3,b=(dr[1]-dr[3])*3,m=Math.hypot(a,b);m>40&&(m>700&&(a*=700/m,b*=700/m),V=[a,b],sh--,fl=0,B(300,.1))}dr=0}
+let S=(p,v,e)=>{for(let q of Pl){let dx=q[0]-p[0],dy=q[1]-p[1],r=Math.hypot(dx,dy),g=q[2]*q[2]*q[2]*45/r/r/r;v[0]+=dx*g*e;v[1]+=dy*g*e;if(r<q[2]+6)return 1}p[0]+=v[0]*e;p[1]+=v[1]*e}
+let F=n=>{let e=Z(n);Pl||(N(),on=0);x.fillStyle='#fff3';for(let i=0;i<40;i++)x.fillRect(i*97%W,i*173%H,2,2)
+if(Pl){if(V){for(let i=0;i<4;i++){let c=S(Bl,V,e/4);if(Math.hypot(Bl[0]-Ho[0],Bl[1]-Ho[1])<16){s++;B(660,.15);B(990,.3);L0();break}if(c||Bl[0]<-80||Bl[0]>W+80||Bl[1]<-80||Bl[1]>H+80){B(140,.3);if(sh<1){O(n);break}Bl=[...st];V=0;break}}}
+x.shadowBlur=20;Pl.forEach((q,i)=>{x.shadowColor=['#f84','#a6f','#4f8','#f46'][i];D(q[0],q[1],q[2],x.shadowColor)})
+x.shadowColor='#fd4';x.strokeStyle='#fd4';x.lineWidth=3;x.beginPath();x.arc(Ho[0],Ho[1],16,0,P);x.stroke();D(Ho[0],Ho[1],5,'#fd4')
+x.shadowColor='#4ef';D(Bl[0],Bl[1],7,'#fff');x.shadowBlur=0
+if(dr&&!V){let p=[...Bl],v=[(dr[0]-dr[2])*3,(dr[1]-dr[3])*3],m=Math.hypot(...v);m>700&&(v=v.map(z=>z*700/m));x.fillStyle='#4ef';for(let i=0;i<Math.max(8,30-s);i++){for(let j=0;j<3;j++)S(p,v,1/90);D(p[0],p[1],2,'#4ef')}}}
+if(on){T(s,90,44);T('Balls '+'●'.repeat(sh+(V?1:0)),H-40,16,'#4ef')}else M('SPACE GOLF','Drag back and let go. Planets bend your shot.')
+requestAnimationFrame(F)}
+F(0)</script>

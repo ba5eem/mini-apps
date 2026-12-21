@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sorter</title><meta name=icon content=🏭><meta name=theme-color content=#101820><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#101820;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0,M=Math,P2=M.PI*2,Z=M.abs
+try{b=+localStorage.sort||0}catch(e){}
+let S=(f,d,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let R=(X,Y,w,h,f)=>{x.shadowColor=x.fillStyle=f;x.fillRect(X,Y,w,h)}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowColor=x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;E=1;w=n+700;S(110,.5,'sawtooth');if(s>b){b=s;try{localStorage.sort=b}catch(e){}}}
+let I,g,t,L,sw,fl
+let N=()=>{s=0;I=[];g=0;t=0;L=3;sw=0;fl=0;on=1}
+onpointerdown=()=>{if(on){g^=1;S(g?500:400,.05,'square')}else if(performance.now()>w)N()}
+let K=(X,Y,q)=>q?D(X,Y,13,'#fb4'):R(X-12,Y-12,24,24,'#4ef')
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;R(0,0,W,H,'#101820');x.shadowBlur=12
+if(on){let gy=H*.55,by=H-80,sp=150+s*5;t-=e;fl-=e
+if(t<0){t=M.max(.5,1.4-s*.03);I.push([W/2,130,M.random()<.5,-1])}
+x.strokeStyle=x.shadowColor='#567';x.lineWidth=3;x.strokeRect(W/2-24,120,48,gy-120)
+for(let d of[0,1]){let X=d?W*.8:W*.2;R(X-50,by-10,100,70,fl>0?'#fff':'#223');K(X,by+20,(d^sw)?1:0)}
+x.strokeStyle=x.shadowColor='#fd4';x.lineWidth=8;x.beginPath();x.moveTo(W/2,gy);x.lineTo(W/2+(g?50:-50),gy+40);x.stroke()
+I=I.filter(q=>{if(q[3]<0){q[1]+=sp*e;if(q[1]>gy)q[3]=g,q[4]=sw}else{let X=q[3]?W*.8:W*.2,f=sp*e/M.hypot(X-q[0],by-q[1]);q[0]+=(X-q[0])*M.min(1,f);q[1]+=(by-q[1])*M.min(1,f)
+if(q[1]>=by-1){if((q[3]^q[4])==q[2]){s++;S(700+s*5,.08);if(s%12==0){sw^=1;fl=.6;S(1200,.2)}}else{L--;S(160,.3,'triangle');if(!L)O(n)}return 0}}K(q[0],q[1],q[2]);return 1})
+T(s,70,40);T('❤'.repeat(L),104,16,'#f68')}else{x.shadowBlur=16;T('SORTER',H/2-40,44);T(E?`Score ${s}   Best ${b}`:'Tap to flip the gate. Send each item to its bin.',H/2,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#9cf')}
+requestAnimationFrame(F)}
+F(0)</script>

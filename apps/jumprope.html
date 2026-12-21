@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Jump Rope</title><meta name=icon content=⛹️><meta name=theme-color content=#1a1030><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1030;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0,M=Math,P2=M.PI*2,Z=M.abs
+try{b=+localStorage.rope||0}catch(e){}
+let S=(f,d,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let R=(X,Y,w,h,f)=>{x.shadowColor=x.fillStyle=f;x.fillRect(X,Y,w,h)}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowColor=x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;E=1;w=n+700;S(110,.5,'sawtooth');if(s>b){b=s;try{localStorage.rope=b}catch(e){}}}
+let a,j,p,q=M.PI/2
+let N=()=>{s=0;a=-1;j=-1;p=1.3;on=1}
+onpointerdown=()=>{if(on){if(j<0){j=0;S(420,.08,'triangle')}}else if(performance.now()>w)N()}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;R(0,0,W,H,'#1a1030');x.shadowBlur=12
+if(on){let o=a,G=H*.72,y=G-70,u=W*.13,v=W*.87,h=0
+a+=e*P2/p;if(j>=0){j+=e;if(j>.5)j=-1;else h=360*(j/.5)*(1-j/.5)}
+if(M.floor((o-q)/P2)<M.floor((a-q)/P2)){if(h>18){s++;S(700+s*6,.07);p=1.3-s*.025;if(s>8)p*=.85+M.random()*.3;p=M.max(.56,p)}else{O(n);a=o}}
+R(0,G,W,H,'#2a1c4a')
+let r=()=>{x.strokeStyle=x.shadowColor='#f5c';x.lineWidth=4;x.beginPath();x.moveTo(u,y);x.quadraticCurveTo(W/2,y+140*M.sin(a),v,y);x.stroke()}
+for(let X of[u,v]){R(X-(X<W/2?18:-6),y-40,12,G-y+40,'#88a');D(X-(X<W/2?12:-12),y-52,11,'#88a')}
+if(M.cos(a)>0)r()
+R(W/2-9,G-h-58,18,58,'#4ef');D(W/2,G-h-72,13,'#4ef')
+if(M.cos(a)<=0)r()
+T(s,70,40);T(p<1?'Faster!':'',104,16,'#fd4')}else{x.shadowBlur=16;T('JUMP ROPE',H/2-40,44);T(E?`Score ${s}   Best ${b}`:'Tap to jump as the rope sweeps under you.',H/2,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#9cf')}
+requestAnimationFrame(F)}
+F(0)</script>

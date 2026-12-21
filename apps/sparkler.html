@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sparkler</title><meta name=icon content=🫢><meta name=theme-color content=#0c0a14><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0c0a14;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math,z,u,f,fu,tr=[],hd,on2=0,bz=0
+try{b=+localStorage.sparkler||0}catch(e){}
+let S=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y||'sine';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.shadowBlur=14;x.shadowColor=f;x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(t,y,z,f)=>{x.shadowBlur=0;x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(t,W/2,y)}
+let Q=a=>[W/2+(W/2-45)*(.6*M.sin(a*1.3)+.4*M.sin(a*2.1+1)),(H+60)/2+(H-300)/2*(.6*M.sin(a*.9+2)+.4*M.sin(a*1.7))]
+let N=()=>{u=0;f=0;fu=1;tr=[];s=0;on=1}
+let O=n=>{on=0;s|=0;b=M.max(b,s);w=n+600;S(110,.6,'sawtooth');z=1;try{localStorage.sparkler=b}catch(e){}}
+onpointerdown=e=>{hd=[e.clientX,e.clientY];!on&&performance.now()>w&&N()}
+onpointermove=e=>{if(hd)hd=[e.clientX,e.clientY]}
+onpointerup=onpointercancel=()=>hd=0
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0c0a14';x.fillRect(0,0,W,H)
+if(on){f+=e;u+=e*(.35+f*.02);let q=Q(u);on2=hd&&M.hypot(hd[0]-q[0],hd[1]-q[1])<40;if(on2){s+=e*10;fu=M.min(1,fu+e*.04);tr.push(q)}else fu-=e*.3;tr=tr.slice(-60);if(fu<=0)O(n)
+if(!on2&&n>bz){bz=n+250;S(160,.1,'square')}if(on2&&n>bz){bz=n+90;S(2e3+M.random()*2e3,.03,'triangle')}}
+if(1){x.lineCap='round';x.strokeStyle='rgba(255,220,120,.12)';x.lineWidth=30;x.beginPath();for(let a=u;a<u+.8;a+=.04)x.lineTo(...Q(a));x.stroke()
+x.shadowBlur=16;x.shadowColor='#fa3';x.strokeStyle='#fc6';x.lineWidth=4;x.beginPath();for(let p of tr)x.lineTo(...p);x.stroke()
+let q=Q(u);D(q[0],q[1],on2?10:8,on2?'#fff':'#f84');if(on)for(let i=0;i<6;i++){let a=M.random()*P,r=8+M.random()*16;D(q[0]+r*M.cos(a),q[1]+r*M.sin(a),1.5,'#fe8')}
+x.shadowBlur=0;x.fillStyle='#555';x.fillRect(W/2-90,H-60,180,5);x.shadowBlur=10;x.shadowColor=x.fillStyle=fu<.3?'#f44':'#fb4';x.fillRect(W/2-90,H-60,180*M.max(0,fu),5)}
+if(on)T(s|0,80,44);else{T('SPARKLER',H*.3,42);T(z?`Score ${s}   Best ${b}`:'Keep your finger on the spark as it draws.',H*.3+40,z?22:15,z?'#fff':'#dcd');T(b?`Best ${b}. Tap to play`:'Tap to play',H*.86,18)}
+requestAnimationFrame(F)}
+W=innerWidth;H=innerHeight;N();on=0;F(0)</script>

@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Trampoline</title><meta name=icon content=👊><meta name=theme-color content=#160b26><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#160b26;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,G,R=Math.random
+try{b=+localStorage.tp||0}catch(e){}
+let Z=(f,d=.1,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}catch(e){}}
+let O=n=>{on=0;b=Math.max(b,s);w=n+600;Z(110,.4,'sawtooth');try{localStorage.tp=b}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let Y=(t,h,n)=>{T(t,H/2-30,44);T(G?`Score ${s}   Best ${b}`:h,H/2+10,G?22:15);T(b&&!G?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#160b26';x.fillRect(0,0,W,H);x.shadowBlur=0
+L(n,e);requestAnimationFrame(F)}
+let h,v,a,g,S,c2,M,u
+let N=()=>{h=1;a=150;g=a*1.4;v=Math.sqrt(2*g*a);S=230;c2=0;s=0;M='';u=0;on=G=1}
+let z=()=>Math.max(90,170-s*5)
+onpointerdown=n=>{if(on){if(v<0&&h*u<z()&&!c2)c2=h*u<z()/2?2:1;else c2=-1}else if(performance.now()>w)N()}
+let L=(n,e)=>{let b0=H*.85,X=W/2
+x.strokeStyle='#4ef';x.shadowColor='#4ef';x.shadowBlur=15;x.lineWidth=5;x.beginPath();x.moveTo(X-70,b0);x.quadraticCurveTo(X,b0+(on&&h<9?20:0),X+70,b0);x.stroke()
+if(!on)return Y('TRAMPOLINE','Tap just before you land to go higher.')
+u=Math.min(1,(b0-170)/(Math.max(a,S)*1.05))
+x.shadowBlur=0;x.fillStyle='rgba(80,240,255,.08)';x.fillRect(X-70,b0-z(),140,z())
+v-=g*e;h+=v*e
+if(h<=0){h=0;a*=c2==2?1.25:c2==1?1.12:.75;M=['Miss','Good','Perfect'][c2<0?0:c2];Z([200,500,800][c2<0?0:c2],.12);if(a<70)return O(n);g=a*1.4*(1+s*.03);v=Math.sqrt(2*g*a);c2=0}
+if(h>=S){s++;S=Math.max(a,S)*1.2;Z(1200,.15,'triangle')}
+let sy=b0-S*u;x.shadowColor='#fd4';x.shadowBlur=20;x.fillStyle='#fd4';x.font='34px system-ui';x.fillText('★',X,sy+12)
+x.shadowColor='#f6c';D(X,b0-16-h*u,16,'#f6c')
+T(s,190,56);T(M,240,20,'#9ef')}
+
+F(0)</script>

@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Lantern Rise</title><meta name=icon content=🫷><meta name=theme-color content=#0b1020><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b1020;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math,z,lx,vx,R,t,g,gt,m,Y
+try{b=+localStorage.lantern||0}catch(e){}
+let S=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y||'sine';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.shadowBlur=14;x.shadowColor=f;x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(t,y,z,f)=>{x.shadowBlur=0;x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(t,W/2,y)}
+let N=()=>{lx=W/2;vx=0;R=[];t=0;g=0;gt=0;s=0;on=1}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(110,.5,'sawtooth');z=1;try{localStorage.lantern=b}catch(e){}}
+onpointerdown=e=>{if(!on){performance.now()>w&&N();return}vx+=e.clientX<W/2?-130:130;S(500,.06)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0b1020';x.fillRect(0,0,W,H);Y=H*.66
+if(on){let v=110+s*4;gt-=e;if(gt<0){gt=1.5+M.random()*2;g=(M.random()*2-1)*M.min(150,50+s*5)}
+vx+=g*e;vx*=1-1.6*e;lx+=vx*e;if(lx<18||lx>W-18){lx=M.max(18,M.min(W-18,lx));vx*=-.5}
+t-=e;if(t<0){t=M.max(1,1.9-s*.04);let gp=M.max(95,150-s*2);R.push([30+gp/2+M.random()*(W-60-gp),-30,gp,0])}
+R=R.filter(r=>{r[1]+=v*e;if(M.abs(r[1]-Y)<26&&M.abs(lx-r[0])>r[2]/2-15)O(n);if(!r[3]&&r[1]>Y+26){r[3]=1;s++;S(660+s%6*70,.15)}return r[1]<H+60})}
+if(R){x.strokeStyle='rgba(150,190,255,.25)';x.lineWidth=2;for(let i=0;i<8;i++){let yy=(i*131+l*.15)%H,xx=(i*97+l*g*.002)%W;x.beginPath();x.moveTo((xx+W)%W,yy);x.lineTo((xx+W)%W+g*.25,yy);x.stroke()}
+for(let r of R){x.shadowBlur=0;x.fillStyle='#3a2f3a';x.fillRect(0,r[1]-22,r[0]-r[2]/2,44);x.fillRect(r[0]+r[2]/2,r[1]-22,W,44);x.fillStyle='#e74';x.fillRect(r[0]-r[2]/2-8,r[1]-26,8,52);x.fillRect(r[0]+r[2]/2,r[1]-26,8,52)}
+x.shadowBlur=24;x.shadowColor='#fa4';x.fillStyle=on||!z?'#fb5':'#f55';x.beginPath();x.moveTo(lx-13,Y-16);x.lineTo(lx+13,Y-16);x.lineTo(lx+9,Y+16);x.lineTo(lx-9,Y+16);x.fill();D(lx,Y+10,4,'#fff8c0')
+x.fillStyle='#9bd';x.shadowBlur=0;x.font='14px system-ui';x.fillText(g<-5?'← wind':g>5?'wind →':'calm',W/2,108)}
+if(on)T(s,80,44);else{T('LANTERN RISE',H*.3,38);T(z?`Score ${s}   Best ${b}`:'Tap left or right to nudge. Ride the gusts.',H*.3+40,z?22:15,z?'#fff':'#cbd');T(b?`Best ${b}. Tap to play`:'Tap to play',H*.86,18)}
+requestAnimationFrame(F)}
+W=innerWidth;H=innerHeight;N();on=0;F(0)</script>
