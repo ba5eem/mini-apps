@@ -59,12 +59,13 @@ The colour code is on the website's `/color/` page. `ColorCode.swift` and the ch
 | # | Do this | Should see |
 |---|---|---|
 | C1 | Run the tests in Xcode | `readsAColorCode` and `joinsColorLayersInAnyOrder` pass. |
-| C2 | Open `/color/` on a computer screen and point Bitzy at the big colour code | After a moment, the found screen for the app the page names, with the size the page shows. |
-| C3 | If C2 shows nothing at all, take a screenshot of the code, send it to the phone and use the photo button | The found screen. This means reading works and only the live camera does not notice the code. |
-| C4 | Scan the colour code with the iPhone's own Camera app | Bitzy opens and says it is one part of a colour code. |
-| C5 | Scan an ordinary code straight after | Works as before. |
+| C2 | Open `/color/` on a computer screen and point Bitzy at the big colour code | One shutter sound, then the found screen for the app the page names. If it can't read the code, one card saying how many of the 3 layers it read, with Try again. It must not keep taking pictures by itself. |
+| C3 | Take a screenshot of the code on the computer, send it to the phone and use the photo button | The found screen. This shows whether reading works on a perfect picture. |
+| C4 | Photograph the code on the screen with the iPhone's Camera app, then pick that photo with the photo button | The found screen, or the damaged card. |
+| C5 | Scan the colour code with the iPhone's own Camera app | Bitzy opens and says it is one part of a colour code. |
+| C6 | Scan an ordinary code straight after | Works as before. |
 
-If C2 fails, the likely causes are, in order: the live camera does not read the magenta layer through the colours (C3 tells you), `capturePhoto` fails, or the three layers do not all read from the still picture (try closer, and a brighter screen).
+First try on a phone, 21 December 2026: the live camera did notice the code, but the still never gave all three layers, and it kept taking pictures. The repeat is fixed. Why the layers don't read is not known yet: the answers to C1, C3 and C4, the number on the card in C2, and the photo from C4 are what will tell.
 
 ## What did not change
 
