@@ -59,13 +59,15 @@ The colour code is on the website's `/color/` page. `ColorCode.swift` and the ch
 | # | Do this | Should see |
 |---|---|---|
 | C1 | Run the tests in Xcode | `readsAColorCode` and `joinsColorLayersInAnyOrder` pass. |
-| C2 | Open `/color/` on a computer screen and point Bitzy at the big colour code | One shutter sound, then the found screen for the app the page names. If it can't read the code, one card saying how many of the 3 layers it read, with Try again. It must not keep taking pictures by itself. |
+| C2 | Open `/color/` on a computer screen and point Bitzy at the big colour code | One shutter sound, then the found screen for the app the page names. If it can't read the code, one card saying how many of the 3 layers it has and which is missing, with Try again. A second picture should usually finish it. It must not keep taking pictures by itself. |
 | C3 | Take a screenshot of the code on the computer, send it to the phone and use the photo button | The found screen. This shows whether reading works on a perfect picture. |
 | C4 | Photograph the code on the screen with the iPhone's Camera app, then pick that photo with the photo button | The found screen, or the damaged card. |
 | C5 | Scan the colour code with the iPhone's own Camera app | Bitzy opens and says it is one part of a colour code. |
 | C6 | Scan an ordinary code straight after | Works as before. |
 
-First try on a phone, 21 December 2026: the live camera did notice the code, but the still never gave all three layers, and it kept taking pictures. The repeat is fixed. Why the layers don't read is not known yet: the answers to C1, C3 and C4, the number on the card in C2, and the photo from C4 are what will tell.
+On a phone, 21 December 2026: the first build kept taking pictures and never read the code. The second read it and opened the app on the first try, then on three more tries got 2 of 3 layers each time. The iPhone's Camera handed its one layer to Bitzy, as it should (C5).
+
+The third build keeps the layers it has between pictures, counts the layer the live camera already read, tries each colour again with the other two taken away, and names the missing layer on the card. If one ink is always the missing one, that is the thing to report.
 
 ## What did not change
 

@@ -35,31 +35,50 @@ nonisolated enum ColorCode {
         return plain.filter { !isFirstLayer($0) } + [whole]
     }
 
-    /// Reads a colour code from a picture. `layers` says how many of the three were read, which is
-    /// worth telling the person when it isn't all of them.
-    static func read(_ image: CIImage) -> (whole: String?, layers: Int) {
-        var found: [String] = []
-        let lights = [CIVector(x: 1, y: 0, z: 0, w: 0), CIVector(x: 0, y: 1, z: 0, w: 0), CIVector(x: 0, y: 0, z: 1, w: 0)]
+    /// The inks of the layers that are not among these texts, such as `["yellow"]`.
+    static func missing(from texts: [String]) -> [String] {
+        zip(starts, ["magenta", "cyan", "yellow"]).filter { start, _ in !texts.contains { $0.hasPrefix(start) } }.map(\.1)
+    }
+
+    /// Reads a colour code from a picture. `known` is any layers read already, by the live camera or
+    /// from an earlier picture, so only the rest are looked for. `layers` is every layer in hand
+    /// afterwards, which is worth keeping when it isn't all three.
+    static func read(_ image: CIImage, known: [String] = []) -> (whole: String?, layers: [String]) {
+        var found = known.filter { text in starts.contains { text.hasPrefix($0) } }
+        if let whole = join(found) { return (whole, found) }
+        // Red light shows the cyan layer, green the magenta one and blue the yellow one.
+        let lights: [(start: String, alone: CIVector, apart: CIVector)] = [
+            (starts[1], CIVector(x: 1, y: 0, z: 0, w: 0), CIVector(x: 2, y: -0.6, z: -0.6, w: 0)),
+            (starts[0], CIVector(x: 0, y: 1, z: 0, w: 0), CIVector(x: -0.6, y: 2, z: -0.6, w: 0)),
+            (starts[2], CIVector(x: 0, y: 0, z: 1, w: 0), CIVector(x: -0.6, y: -0.6, z: 2, w: 0)),
+        ]
         for picture in views(of: image) {
-            for light in lights {
+            for light in lights where !found.contains(where: { $0.hasPrefix(light.start) }) {
                 // A grey picture of one colour of light alone.
                 let grey = picture.applyingFilter("CIColorMatrix", parameters: [
-                    "inputRVector": light, "inputGVector": light, "inputBVector": light,
+                    "inputRVector": light.alone, "inputGVector": light.alone, "inputBVector": light.alone,
                 ])
-                found += codes(in: grey).compactMap(\.messageString)
-                if let whole = join(found) { return (whole, starts.count) }
-                // The same again with every part pushed towards black or white, compared with what is
-                // around it. It helps when the colours bleed into each other or the light is uneven.
+                // The same with the other two colours taken away, for a camera or screen whose
+                // colours bleed into each other.
+                let apart = picture.applyingFilter("CIColorMatrix", parameters: [
+                    "inputRVector": light.apart, "inputGVector": light.apart, "inputBVector": light.apart,
+                ])
+                // And with every part pushed towards black or white, compared with what is around
+                // it, for uneven light.
                 let reach = max(picture.extent.width, picture.extent.height) / 30
                 let bold = grey.clampedToExtent()
                     .applyingFilter("CIUnsharpMask", parameters: [kCIInputRadiusKey: reach, kCIInputIntensityKey: 4.0])
                     .cropped(to: picture.extent)
-                found += codes(in: bold).compactMap(\.messageString)
-                if let whole = join(found) { return (whole, starts.count) }
+                for attempt in [grey, apart, bold] {
+                    let texts = codes(in: attempt).compactMap(\.messageString)
+                    guard let layer = texts.first(where: { $0.hasPrefix(light.start) }) else { continue }
+                    found.append(layer)
+                    break
+                }
             }
+            if let whole = join(found) { return (whole, found) }
         }
-        let layers = starts.filter { start in found.contains { $0.hasPrefix(start) } }.count
-        return (nil, layers)
+        return (nil, found)
     }
 
     /// The picture to try, closest first: the code alone at a size that is easy to read, then the

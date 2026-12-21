@@ -14,8 +14,8 @@ struct ScanScreen: View {
     /// What the camera saw that wasn’t a nano app.
     enum Notice: Equatable {
         case link(URL), damaged, other, noCodeInPhoto
-        /// A colour code, of which a still picture gave only some of the three layers.
-        case colorMissed(Int)
+        /// A colour code that hasn't given all three layers yet. These are the inks of the missing ones.
+        case colorMissed([String])
     }
 
     /// False while something else is in front, so the camera rests.
@@ -154,9 +154,9 @@ struct ScanScreen: View {
                     .font(.subheadline).foregroundStyle(.secondary)
             case .noCodeInPhoto:
                 Text("No QR code in that photo").font(.headline)
-            case .colorMissed(let layers):
+            case .colorMissed(let missing):
                 Text("Couldn’t read this colour code").font(.headline)
-                Text("Bitzy read \(layers) of its 3 layers. Fill the screen with the code and hold still. If it’s on a screen, turn the brightness up.")
+                Text("Bitzy has \(3 - missing.count) of its 3 layers. Missing: \(missing.formatted(.list(type: .and))). Fill the screen with the code, hold still and try again. It keeps the layers it has.")
                     .font(.subheadline).foregroundStyle(.secondary)
                 Button {
                     self.notice = nil
