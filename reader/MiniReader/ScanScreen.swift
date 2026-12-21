@@ -31,6 +31,7 @@ struct ScanScreen: View {
     @State private var photo: PhotosPickerItem?
     @State private var notice: Notice?
     @State private var colorRetry = 0
+    @State private var colorFresh = 0
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
@@ -92,7 +93,7 @@ struct ScanScreen: View {
             }
             .environment(\.colorScheme, .dark)
         } else if cameraStatus == .authorized {
-            ScannerView(isActive: isActive && scenePhase == .active, colorRetry: colorRetry,
+            ScannerView(isActive: isActive && scenePhase == .active, colorRetry: colorRetry, colorFresh: colorFresh,
                         onScan: { read($0, fromCamera: true) },
                         onColorMiss: { if isActive { notice = .colorMissed($0) } })
         } else {
@@ -117,6 +118,20 @@ struct ScanScreen: View {
             .labelStyle(.iconOnly)
             .buttonBorderShape(.capsule)
             .tint(Brand.ink)
+            // Takes a picture and reads a colour code from it, for when the camera doesn't notice one by itself.
+            if cameraStatus == .authorized && DataScannerViewController.isSupported {
+                Button {
+                    notice = nil
+                    colorFresh += 1
+                } label: {
+                    Label("Read a colour code", systemImage: "camera.filters")
+                        .labelStyle(.iconOnly)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 44, height: 44)
+                        .background(Brand.ink, in: .circle)
+                }
+            }
             PhotosPicker(selection: $photo, matching: .images) {
                 Label("Choose a photo", systemImage: "photo")
                     .labelStyle(.iconOnly)

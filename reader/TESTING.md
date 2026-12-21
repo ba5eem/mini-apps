@@ -69,6 +69,10 @@ On a phone, 21 December 2026: the first build kept taking pictures and never rea
 
 The third build keeps the layers it has between pictures, counts the layer the live camera already read, tries each colour again with the other two taken away, and names the missing layer on the card. If one ink is always the missing one, that is the thing to report.
 
+Later the same day, with the third build: it opens the app, but the camera does not always notice a colour code by itself. Sometimes nothing happens until the phone is pointed away and back. Two possible causes, not yet told apart: the code was just closed and Bitzy stays quiet about it for three seconds (as it does for any code), or the live camera only sometimes reads the one layer it can see. The fourth build adds a button at the top of the scanning screen (three overlapping circles) that takes a picture and reads a colour code from it without waiting for the camera to notice.
+
+| C7 | When the camera does nothing with a colour code in view, tap the three-circles button | One shutter sound, then the found screen or the card. |
+
 ## What did not change
 
 Pages can now show `alert()`, `confirm()` and `prompt()` (before, WebKit skipped them silently). The network block, per-app storage, the hardware bridge, the bundle identifier, the `miniapp:` address and the saved-data keys.
