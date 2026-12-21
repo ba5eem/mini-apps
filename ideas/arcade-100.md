@@ -1,0 +1,104 @@
+# 100 one-touch arcade ideas (in the spirit of Orbit)
+
+Each is one simple input, instant restart, rising speed, best score saved.
+
+- glider | Glider | hold to dive, release to climb on thermals; keep a paper plane aloft over hills
+- hopscotch | Hop Lanes | tap to hop one lane right; lanes wrap; dodge falling bars
+- clockhand | Clock Hand | a hand sweeps a dial; tap when it crosses lit marks; miss three and lose
+- bubblerise | Bubble Rise | hold to puff a bubble upward between spikes; release to drift down
+- railswitch | Rail Switch | tap to flip the track switch so each cart reaches its colored station
+- dash | Dash Line | a dot runs a looping track; tap to dash forward through a gap in a closing gate
+- seesaw | Seesaw | tap left or right to tilt a plank and keep a rolling ball from falling off as weights drop
+- wrecker | Wrecker | a wrecking ball swings; tap to release it into stacked blocks; clear each stack in one swing
+- skimstone | Skim Stone | hold to set power, release to skip a stone; land exactly on lily pads for points
+- grapple | Grapple | tap to shoot a hook to the ceiling and swing; release to fly to the next anchor
+- keeperlight | Lighthouse Keeper | tap to flash the light toward each boat before it hits rocks; boats come from all sides
+- popcorn | Popcorn | hold to heat the pan; kernels pop and bounce; release before any burn
+- domino | Domino Run | tap to place a domino at the runner's spot so the chain keeps falling around turns
+- comb | Comb | drag sideways to slide a comb; catch only the gold strands falling between knots
+- lantern | Lantern Rise | tap to nudge a sky lantern left or right through gusty chimneys
+- yoyo | Yo-Yo | hold to let it drop, release to snap it back; tag stars at the bottom without touching spikes
+- ferry | Ferry | tap to start or stop a ferry crossing a river of moving logs
+- sparkler | Sparkler | trace a glowing path with your finger before the spark burns down to your hand
+- jellyjump | Jelly Jump | hold to squash, release to spring; higher squash means higher jump to platforms
+- pindrop | Pin Drop | tap to remove pins so a ball rolls down the right way into the cup
+- swingbeat | Metronome | a pendulum swings faster; tap at each end of the swing to keep the beat
+- shuttle | Shuttle Dock | rotate by tapping and thrust by holding to dock gently on a spinning station
+- archer | Archer | wind moves; hold to draw, release to shoot; hit moving targets
+- fishjump | Fish Leap | tap to leap a salmon up a waterfall step by step, avoiding bears' paws
+- rainbowrun | Color Run | tap to change your color to match the next ground strip
+- stormrunner | Lightning Dodge | strikes are telegraphed by flickers; tap to swap between three spots
+- trampoline | Trampoline | tap at the bottom of each bounce to go higher; touch the stars
+- ringtoss | Ring Toss | flick to toss rings onto pegs on a moving conveyor
+- beehive | Hive Builder | tap to drop a hex cell that must snap next to the last one as the hive turns
+- tornado | Twister | hold to spin up a tornado that sucks in debris; let go before it hits houses
+- bellringer | Bell Ringer | a rope swings; tap when it is lowest to ring; the pattern speeds up
+- mirrorrun | Mirror Run | two runners mirrored top and bottom; one tap makes both jump; obstacles differ
+- quickdraw | Quick Draw | wait for the signal, tap first; false starts cost lives; faster each round
+- lumberjack | Chop Chop | tap left or right to chop the trunk while dodging falling branches
+- marble | Marble Rail | tilt your phone or drag to keep a marble on a narrowing rail
+- climber | Ice Climber | tap alternately left and right picks to climb; wrong rhythm slips
+- skydiver | Skydiver | drag to steer through rings while falling; open the chute at the last moment
+- surfer | Wave Rider | hold to carve up the wave face, release to drop; ride the lip without falling
+- gemstack | Gem Stack | gems slide in from both sides; tap to stop them so they stack perfectly
+- moonlander | Moon Lander | hold to fire thrust; land softly on the pad before fuel runs out
+- cannonball | Human Cannon | tap to fire, tap again to fire from the next cannon that is spinning
+- snowplow | Snowplow | tap to switch lanes and clear snow before buses arrive
+- honeydrip | Honey Drip | tap to cut a drip so it lands in the moving jar
+- tiletap | Tile Tap | tap the dark key in each row as rows scroll faster
+- shrink | Pinhole | hold to shrink your circle through tiny gaps, release to grow and collect dots
+- pebble | Pebble Path | tap to place a stepping stone where a frog will jump next
+- flock | Flock | hold to pull a flock of birds toward your finger and away from hawks
+- laserdodge | Laser Grid | laser lines sweep; tap to phase-shift for one second, limited charge
+- cogs | Cogs | tap to engage the gear when its teeth line up with the turning wheel
+- bobber | Bobber | wait for the float to dip, tap to strike; false strikes scare the fish
+- avalanche | Avalanche | drag a skier left and right as rocks tumble downhill faster
+- slingshotgolf | Space Golf | pull back to launch a ball that curves around planets into the hole
+- pouring | Pour | hold to pour water into glasses on a conveyor, stop at the line
+- bounceball | Bounce Pad | tap to place a short-lived pad under the falling ball to bounce it to stars
+- topspin | Top Spin | tap to keep a spinning top spinning; let it wobble too far and it falls
+- crowd | Crowd Surf | tap to toss the surfer to the next hand in a moving crowd
+- tunnel | Tunnel | steer a dot in a 3D-looking tunnel by dragging around the ring
+- flipflop | Flip Flop | tap to flip gravity between floor and ceiling for a running square
+- fruitdrop | Fruit Drop | tap to drop fruit into a moving basket; heavier fruit falls faster
+- signal | Semaphore | flags show a pose; tap the matching pose before time runs out
+- hammer | Strength Test | tap when the power bar peaks to ring the bell; bar gets faster
+- crane | Claw Crane | tap to drop the claw on a moving prize; grab before time ends
+- rocket | Rocket Stage | tap to drop each stage at peak burn for maximum height
+- wavesurf | Sine Rider | hold to ride up the wave, release to dive; collect orbs along the curve
+- trapeze | Trapeze | tap to let go and catch the next swinging bar at the right moment
+- ringbreak | Ring Break | a ball circles inside a ring of bricks; rotate your paddle around the center
+- dropzone | Parcel Drop | a plane flies over; tap to drop parcels onto moving rooftops
+- jumprope | Jump Rope | tap to jump as the rope sweeps under you, faster and faster
+- pinata | Pinata | a pinata swings; tap to swing the bat when it's in reach
+- spotlight | Spotlight | drag a spotlight to follow a dancer who changes direction
+- traffic | Traffic Cop | tap each car to stop or go so no crash happens at the crossing
+- conveyor | Sorter | tap to flip a gate so items go to the right bin
+- ballon | Balloon Ride | tap to burn the gas and rise, drift into wind layers that blow you to goals
+- crossing | Duckling Line | tap to move a line of ducklings across a road between cars
+- coinflip | Coin Catch | coins shower; drag a purse to catch gold and avoid bombs
+- tapdance | Step Dance | arrows rise; tap the left or right half on time
+- jumpingjack | Pogo | hold to compress the pogo stick, release to bounce over gaps
+- needle | Thread the Needle | a thread moves up; tap to pass through each needle's eye
+- pancake | Pancake Flip | tap to flip the pancake when the bottom is golden; flip too soon or late loses
+- snowman | Snowball Roll | hold to roll and grow a snowball; release before it hits a tree
+- glowworm | Glow Worm | steer a worm by tapping turn left/right; eat light, avoid your own tail
+- ladder | Ladder | tap to grab the next rung as rungs slide side to side
+- minedash | Mine Dash | run forward; tap to sweep mines just before you step on them
+- prismbeam | Beam Bounce | tap mirrors to rotate them so the beam reaches the moving target
+- satellite | Satellite | adjust your orbit height by holding; catch signals from towers below
+- tumble | Tumble | a cube rolls; tap to rotate it so the colored face lands on matching tiles
+- zipline | Zipline | hold to brake on a zipline; reach the platform at a safe speed
+- hairday | Hair Day | tap to snip bangs at the right length as the hair grows
+- quake | Quake | hold the cup steady: drag to counter the shaking so water doesn't spill
+- bounceback | Echo Wall | the ball returns slower each bounce; tap to boost it at the wall
+- rollingdice | Dice Dash | tap to stop a rolling die on the number shown; streaks grow
+- fireflies | Firefly Ring | tap fireflies only when they blink in time with the ring
+- polevault | Pole Vault | hold to run, release to plant; higher speed and timing mean higher bar
+- skate | Skate Park | tap to ollie over cones and grind rails for combo points
+- leaffall | Leaf Fall | tap to blow a gust that steers a falling leaf into the basket
+- sundial | Shadow Catch | the sun moves; tap to turn a pole so its shadow hits each marker
+- orbitswap | Moon Swap | two moons orbit a planet; tap to swap their orbits to catch stars
+- jelly | Jellyfish | tap to pulse up through the dark sea, sink between taps, avoid nets
+- bridge | Plank Bridge | hold to grow a plank, release to lay it across the gap
+- cliffdive | Cliff Dive | tap to tuck and untuck so the diver enters the water straight
