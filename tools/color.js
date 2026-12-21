@@ -41,6 +41,8 @@ const chunk = (type, data) => {
   out.writeUInt32BE(data.length); body.copy(out, 4); out.writeUInt32BE((c ^ 0xFFFFFFFF) >>> 0, body.length + 4);
   return out;
 };
+// The picture is ordinary sRGB. Marking it as Display P3, so that a wide-colour screen shows purer colours,
+// was tried on 21 December 2026 and made it worse: an iPhone that read the sRGB picture could not read that one.
 exports.png = ({ n, codes }, { scale = 1, margin = 0, only } = {}) => {
   const side = (n + margin * 2) * scale, rows = Buffer.alloc(side * (side * 3 + 1), 255);
   for (let y = 0; y < side; y++) {

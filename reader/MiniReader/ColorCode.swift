@@ -28,26 +28,99 @@ nonisolated enum ColorCode {
 
     /// The text of every QR code in a picture. A colour code comes back as one text, already joined.
     static func texts(in image: CIImage) -> [String] {
-        let plain = codes(in: image)
+        let plain = codes(in: image).compactMap(\.messageString)
         // Only look closer when nothing was read, or when one layer of a colour code was.
         guard plain.isEmpty || plain.contains(where: isFirstLayer) else { return plain }
-
-        var layers = plain
-        let lights = [CIVector(x: 1, y: 0, z: 0, w: 0), CIVector(x: 0, y: 1, z: 0, w: 0), CIVector(x: 0, y: 0, z: 1, w: 0)]
-        for light in lights {
-            // A grey picture of one colour of light alone.
-            let grey = image.applyingFilter("CIColorMatrix", parameters: [
-                "inputRVector": light, "inputGVector": light, "inputBVector": light,
-            ])
-            layers += codes(in: grey)
-        }
-        guard let whole = join(layers) else { return plain }
+        guard let whole = read(image).whole else { return plain }
         return plain.filter { !isFirstLayer($0) } + [whole]
     }
 
-    private static func codes(in image: CIImage) -> [String] {
+    /// The inks of the layers that are not among these texts, such as `["yellow"]`.
+    static func missing(from texts: [String]) -> [String] {
+        zip(starts, ["magenta", "cyan", "yellow"]).filter { start, _ in !texts.contains { $0.hasPrefix(start) } }.map(\.1)
+    }
+
+    /// Reads a colour code from a picture. `known` is any layers read already, by the live camera or
+    /// from an earlier picture, so only the rest are looked for. `layers` is every layer in hand
+    /// afterwards, which is worth keeping when it isn't all three.
+    static func read(_ image: CIImage, known: [String] = []) -> (whole: String?, layers: [String]) {
+        var found = known.filter { text in starts.contains { text.hasPrefix($0) } }
+        if let whole = join(found) { return (whole, found) }
+        // Red light shows the cyan layer, green the magenta one and blue the yellow one. `apart` takes
+        // the other colours away from each, for a screen or camera whose colours bleed into each
+        // other. A wide-colour screen showing an ordinary picture adds red to every green and cyan
+        // square, so red has green taken away hardest.
+        let lights: [(start: String, alone: CIVector, apart: [CIVector])] = [
+            (starts[1], CIVector(x: 1, y: 0, z: 0, w: 0), [CIVector(x: 2, y: -0.6, z: -0.6, w: 0), CIVector(x: 2.5, y: -1.5, z: 0, w: 0)]),
+            (starts[0], CIVector(x: 0, y: 1, z: 0, w: 0), [CIVector(x: -0.6, y: 2, z: -0.6, w: 0)]),
+            (starts[2], CIVector(x: 0, y: 0, z: 1, w: 0), [CIVector(x: -0.6, y: -0.6, z: 2, w: 0), CIVector(x: 0, y: -1, z: 2, w: 0)]),
+        ]
+        for picture in views(of: image) {
+            for light in lights where !found.contains(where: { $0.hasPrefix(light.start) }) {
+                // A grey picture of one colour of light alone.
+                let grey = picture.applyingFilter("CIColorMatrix", parameters: [
+                    "inputRVector": light.alone, "inputGVector": light.alone, "inputBVector": light.alone,
+                ])
+                var attempts = [grey, hard(grey)]
+                for apart in light.apart {
+                    let cleaned = picture.applyingFilter("CIColorMatrix", parameters: [
+                        "inputRVector": apart, "inputGVector": apart, "inputBVector": apart,
+                    ])
+                    attempts += [cleaned, hard(cleaned)]
+                }
+                // And with every part pushed towards black or white, compared with what is around
+                // it, for uneven light.
+                let reach = max(picture.extent.width, picture.extent.height) / 30
+                attempts.append(grey.clampedToExtent()
+                    .applyingFilter("CIUnsharpMask", parameters: [kCIInputRadiusKey: reach, kCIInputIntensityKey: 4.0])
+                    .cropped(to: picture.extent))
+                for attempt in attempts {
+                    let texts = codes(in: attempt).compactMap(\.messageString)
+                    guard let layer = texts.first(where: { $0.hasPrefix(light.start) }) else { continue }
+                    found.append(layer)
+                    break
+                }
+            }
+            if let whole = join(found) { return (whole, found) }
+        }
+        return (nil, found)
+    }
+
+    /// A grey picture with its dim parts made black and its bright parts white. A colour that should be
+    /// missing but shows faintly, up to about a third of full strength, goes to black.
+    private static func hard(_ grey: CIImage) -> CIImage {
+        let gain = CIVector(x: 4, y: 0, z: 0, w: 0)
+        return grey.applyingFilter("CIColorMatrix", parameters: [
+            "inputRVector": gain, "inputGVector": gain, "inputBVector": gain,
+            "inputBiasVector": CIVector(x: -1.4, y: -1.4, z: -1.4, w: 0),
+        ])
+    }
+
+    /// The picture to try, closest first: the code alone at a size that is easy to read, then the
+    /// whole picture smaller, then the whole picture as it came. A phone's still of a screen is so
+    /// sharp that the screen's own dots get in the way, and making it smaller smooths them out.
+    private static func views(of image: CIImage) -> [CIImage] {
+        var views: [CIImage] = []
+        let first = codes(in: image).first { isFirstLayer($0.messageString ?? "") }
+        if let bounds = first?.bounds {
+            let around = bounds.insetBy(dx: -bounds.width * 0.15, dy: -bounds.height * 0.15).intersection(image.extent)
+            if !around.isEmpty { views.append(sized(image.cropped(to: around), to: 900)) }
+        }
+        if max(image.extent.width, image.extent.height) > 2000 { views.append(sized(image, to: 2000)) }
+        views.append(image)
+        return views
+    }
+
+    /// The picture made smaller, so its longer side is `side` points. Small pictures are left alone.
+    private static func sized(_ image: CIImage, to side: CGFloat) -> CIImage {
+        let scale = side / max(image.extent.width, image.extent.height)
+        guard scale < 1 else { return image }
+        return image.applyingFilter("CILanczosScaleTransform", parameters: [kCIInputScaleKey: scale, kCIInputAspectRatioKey: 1.0])
+    }
+
+    private static func codes(in image: CIImage) -> [CIQRCodeFeature] {
         let detector = CIDetector(ofType: CIDetectorTypeQRCode, context: nil,
                                   options: [CIDetectorAccuracy: CIDetectorAccuracyHigh])
-        return (detector?.features(in: image) ?? []).compactMap { ($0 as? CIQRCodeFeature)?.messageString }
+        return (detector?.features(in: image) ?? []).compactMap { $0 as? CIQRCodeFeature }
     }
 }
