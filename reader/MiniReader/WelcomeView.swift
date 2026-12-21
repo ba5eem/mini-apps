@@ -20,7 +20,7 @@ struct WelcomeView: View {
                 .font(.body)
                 .padding(.top, 14)
             Button(action: onStart) {
-                Text("Start scanning").frame(maxWidth: .infinity)
+                Text("Get started").frame(maxWidth: .infinity)
             }
             .buttonStyle(.ink(fill: Brand.ink, text: .white))
             .padding(.top, 28)

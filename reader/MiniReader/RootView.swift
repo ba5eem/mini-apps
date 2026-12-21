@@ -1,14 +1,17 @@
 import SwiftUI
 
-/// The whole app. The camera comes first; the collection, a nano app that was just found and the
-/// welcome are laid over it. This is the one place that decides what plays.
+/// The whole app. The home screen comes first, with Explore beside it; the camera, a nano app that was
+/// just found and the welcome are laid over them. This is the one place that decides what plays.
 struct RootView: View {
+    enum Screen: Hashable { case home, explore }
+
     @State private var editor: HomeEditor
+    @State private var screen = Screen.home
     @State private var playing: MiniApp?
     /// Plays once the sheet in front of it has closed.
     @State private var waiting: MiniApp?
     @State private var found: Found?
-    @State private var showsCollection = false
+    @State private var isScanning = false
     @State private var pause = ScanPauseBox()
     @State private var problem: String?
 
@@ -16,18 +19,25 @@ struct RootView: View {
     private var library: Library { editor.library }
 
     private var cameraIsFree: Bool {
-        !library.needsWelcome && found == nil && playing == nil && !showsCollection
+        isScanning && !library.needsWelcome && found == nil && playing == nil
     }
 
     var body: some View {
         ZStack {
-            ScanScreen(library: library, isActive: cameraIsFree, pause: pause, onFound: show, onPaste: open) {
-                withAnimation(.snappy) { showsCollection = true }
+            TabView(selection: $screen) {
+                Tab("Home", systemImage: "square.grid.2x2.fill", value: Screen.home) {
+                    HomeView(editor: editor, onPlay: { playing = $0 }, onPaste: open, onScan: scan,
+                             onExplore: { screen = .explore }, onSheetDismiss: playWaiting)
+                }
+                Tab("Explore", systemImage: "sparkles", value: Screen.explore) {
+                    ExploreView(library: library, onPlay: { playing = $0 }, onProblem: { problem = $0 })
+                }
             }
-            .accessibilityHidden(!cameraIsFree)
+            .accessibilityHidden(isScanning || found != nil)
 
-            if showsCollection {
-                HomeView(editor: editor, onPlay: { playing = $0 }, onPaste: open, onScan: closeCollection, onSheetDismiss: playWaiting)
+            // The camera is only on while this screen is up.
+            if isScanning {
+                ScanScreen(isActive: cameraIsFree, pause: pause, onFound: show, onPaste: open, onClose: closeCamera)
                     .transition(.move(edge: .bottom))
                     .zIndex(1)
                     .accessibilityHidden(found != nil)
@@ -63,6 +73,18 @@ struct RootView: View {
         }
     }
 
+    /// Opens the camera over the home screen.
+    private func scan() {
+        editor.done()
+        editor.closeFolder()
+        pause.value.resume()
+        withAnimation(.snappy) { isScanning = true }
+    }
+
+    private func closeCamera() {
+        withAnimation(.snappy) { isScanning = false }
+    }
+
     /// Shows what was found, over whatever is on screen. Nothing runs yet.
     private func show(_ new: Found) {
         playing = nil   // a link can arrive while something is playing
@@ -83,14 +105,15 @@ struct RootView: View {
     private func finish(_ found: Found, keep: Bool, play: Bool) {
         if keep { library.add(found.app) }
         pause.value.dismiss(found.id)
-        withAnimation(.snappy) { self.found = nil }
+        withAnimation(.snappy) {
+            self.found = nil
+            // Something kept goes to the home screen, so that is what shows next. Turned down, the camera stays.
+            if keep {
+                isScanning = false
+                screen = .home
+            }
+        }
         if play { playing = found.app }
-    }
-
-    private func closeCollection() {
-        editor.done()
-        editor.closeFolder()
-        withAnimation(.snappy) { showsCollection = false }
     }
 
     /// Plays an app asked for from Shortcuts or Siri, closing whatever is in the way first.

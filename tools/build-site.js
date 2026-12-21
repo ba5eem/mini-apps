@@ -81,11 +81,17 @@ function mosaic(apps, link) {
   }
   return `<svg class="mosaic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"${link ? '' : ' role="img" aria-label="The Bitzy symbol"'}>${out}</svg>`;
 }
-// The small icon, for the browser tab and beside the name: the same mosaic as the iPhone app's icon
-// (the first 76 apps, which fill an 11 by 11 square), on a white tile.
-const ICON_APPS = 76;
-const icon = apps => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" rx="96" fill="#fff"/><g transform="translate(60 60)">${mosaic(apps.slice(0, ICON_APPS)).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/ style="--i:\d+"/g, '')}</g></svg>`;
-exports.mosaic = mosaic; exports.loadApp = loadApp; exports.ICON_APPS = ICON_APPS;
+// The small icon, for the browser tab, beside the name and on the iPhone's home screen: the mosaic at
+// 11 by 11 with all 94 of its squares in color, once around the rainbow. The apps' own colors leave
+// gaps (few are green), so here the squares are a picture; in the big mosaic each one is a real app.
+const ICON_SQUARES = 11 * 11 - 27;
+const iconApps = () => Array.from({ length: ICON_SQUARES }, (_, i) => {
+  const h = i * 350 / ICON_SQUARES, s = [.78, .68, .84, .72][i % 4], l = [.54, .62, .48, .58, .52][i % 5];
+  const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); };
+  return { color: `#${f(0)}${f(8)}${f(4)}` };
+});
+const icon = apps => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" rx="96" fill="#fff"/><g transform="translate(60 60)">${mosaic(iconApps(apps)).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/ style="--i:\d+"/g, '')}</g></svg>`;
+exports.mosaic = mosaic; exports.loadApp = loadApp; exports.iconApps = iconApps;
 
 // The library is one big code. It is `wide` squares across, with three 3 by 3 corners taken, so it needs this many rows.
 const rowsFor = (count, wide) => Math.ceil((count + 27) / wide);
@@ -244,6 +250,14 @@ if (require.main === module) (async () => {
   page('get', 'get/', values);
   for (const f of STATIC) copy(`tools/site/${f}`, f);
   write('icon.svg', icon(apps));
+  // The library as the iPhone app carries it, for its Explore screen: each app's name, emoji, color, line
+  // of description, category and the same text its QR code holds. The app reads it from its own bundle.
+  const plain = t => t.replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]);
+  const cats = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+  fs.writeFileSync(path.join(root, 'reader/MiniReader/Explore.json'), JSON.stringify(apps.map(a => ({
+    t: plain(a.title), i: plain(a.icon), c: six(a.color), d: a.ink !== '#fff', a: a.about, kb: a.kb,
+    g: cats[a.category] ? `${cats[a.category].icon} ${cats[a.category].name}` : '', l: a.link,
+  }))) + '\n');
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 })().catch(e => { console.error(e.message); process.exit(1); });

@@ -8,7 +8,7 @@ Tiny apps, under 2 KB each once packed, put whole into a QR code, plus the websi
 - `tools/pack.js` packs an app into `miniapp:` text (Brotli, written in 41 characters a QR code stores tightly), 2,854 bytes at most. `MiniApp.swift` in the reader undoes it, so change both together.
 - `tools/make-qr.js` makes a code as PNG, or a printable SVG sheet. With `--color` it makes a colour code.
 - `tools/color.js` makes colour codes: three QR codes on top of each other in cyan, magenta and yellow, holding 8,578 bytes. An experiment. `ColorCode.swift` in the reader reads them, so change both together. `tools/color-sim.py` tests them on pretend photos and writes `tools/site/color-tests.json`, which the `/color/` page shows.
-- `tools/build-site.js` builds `site/` from `tools/site/*.html` and the catalog
+- `tools/build-site.js` builds `site/` from `tools/site/*.html` and the catalog. It also writes `reader/MiniReader/Explore.json`, the library the iPhone app carries for its Explore screen, so commit that too.
 - `site/` built output, committed, deployed to GitHub Pages
 - `reader/` the iPhone app (Xcode project, SwiftUI, iOS 18, no packages). Needs a Mac to build. `reader/TESTING.md` is the phone checklist.
 - `docs/` research, positioning and the design direction
@@ -38,7 +38,7 @@ npm run deploy
 - Colour codes are research. Say so wherever they appear, and keep the `/color/` page's "Not known yet" list true.
 - Only claim what works today. See "What it must not claim yet" in `docs/research-and-positioning.md`.
 - No analytics, cookies, trackers or third-party scripts on the site.
-- iPhone app: keep the bundle identifier, the `miniapp:` address and the saved-data keys. Don't weaken the network block in `PlayerView.swift`. No outside packages.
+- iPhone app: Explore reads only the bundled `Explore.json`; it must not fetch anything. Keep the bundle identifier, the `miniapp:` address and the saved-data keys. Don't weaken the network block in `PlayerView.swift`. No outside packages.
 - Tiny apps: no network, no outside files, top 120 px left clear, `localStorage` wrapped in `try`/`catch`.
 
 ## Where things stand
