@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Comb</title><meta name=icon content=🪮><meta name=theme-color content=#160f22><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#160f22;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math,z,cx=0,px,I,t,v,lv,m,Y
+try{b=+localStorage.comb||0}catch(e){}
+let S=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y||'sine';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.shadowBlur=14;x.shadowColor=f;x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(t,y,z,f)=>{x.shadowBlur=0;x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(t,W/2,y)}
+let N=()=>{I=[];t=.5;s=0;lv=3;cx=W/2;on=1}
+let O=(n,q)=>{on=0;m=q;b=M.max(b,s);w=n+600;S(110,.5,'sawtooth');z=1;try{localStorage.comb=b}catch(e){}}
+onpointerdown=e=>{px=e.clientX;!on&&performance.now()>w&&N()}
+onpointermove=e=>{if(px!=null&&on){cx=M.max(50,M.min(W-50,cx+e.clientX-px));px=e.clientX}}
+onpointerup=onpointercancel=()=>px=null
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#160f22';x.fillRect(0,0,W,H);Y=H-120
+if(on){v=150+s*5;t-=e;if(t<0){t=M.max(.32,.9-s*.012);let g=M.random()<.55,X=40+M.random()*(W-80);I.push([X,130,g]);if(g&&M.random()<.5)I.push([M.max(30,M.min(W-30,X+(M.random()<.5?-1:1)*(80+M.random()*30))),100,0])}
+I=I.filter(o=>{o[1]+=v*e;let hit=o[1]>Y-20&&o[1]<Y+14&&M.abs(o[0]-cx)<(o[2]?52:60);if(hit){if(o[2]){s++;S(700+s%5*90,.12)}else{lv=0;O(n,'Snagged a knot')}return 0}if(o[1]>H+30){if(o[2]&&--lv<1)O(n,'Three strands slipped past');o[2]&&S(200,.2,'square');return 0}return 1})}
+if(I){for(let o of I){if(o[2]){x.shadowBlur=12;x.shadowColor=x.strokeStyle='#fc4';x.lineWidth=4;x.beginPath();for(let j=0;j<40;j+=4)x.lineTo(o[0]+M.sin(j/6+o[1]/20)*5,o[1]-j);x.stroke()}else{D(o[0],o[1],13,'#f35');D(o[0],o[1],5,'#401')}}
+x.shadowBlur=16;x.shadowColor=x.fillStyle='#b9f';x.fillRect(cx-50,Y+6,100,12);for(let i=0;i<9;i++)x.fillRect(cx-48+i*12,Y-14,5,22)
+for(let i=0;i<3;i++)D(W/2-24+i*24,108,6,i<lv?'#fc4':'#334')}
+if(on)T(s,80,44);else{T('COMB',H*.3,44);T(z?m:'Drag sideways. Catch gold, dodge red knots.',H*.3+40,15,z?'#f9a':'#cbd');z&&T(`Score ${s}   Best ${b}`,H*.3+74,22);T(b?`Best ${b}. Tap to play`:'Tap to play',H*.82-60,18)}
+requestAnimationFrame(F)}
+W=innerWidth;H=innerHeight;N();on=0;F(0)</script>

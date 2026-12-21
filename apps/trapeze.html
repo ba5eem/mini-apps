@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Trapeze</title><meta name=icon content=🦧><meta name=theme-color content=#210><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#210;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,M=Math,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,K='b'
+try{b=+localStorage[K]||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+(d||.12));o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+(d||.12))}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(110,.4);try{localStorage[K]=b}catch(e){}}
+let Q=(n)=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#210';x.fillRect(0,0,W,H);let e=M.min(.03,(n-l)/1e3);l=n;return e}
+let Z=(t,h,u)=>{T(t,H/2-30,44);T(u?`Score ${s}   Best ${b}`:h,H/2+10,u?22:15);T(b&&!u?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+let B,cur,cam,fx,fy,vx,vy,fly,tt,L=150,G=1500
+let mk=i=>({x:i*200+i*i*.6,a:.9+M.min(.3,i*.02),w:M.sqrt(G/L)*(1+M.min(.5,i*.03)),f:M.random()*P})
+let E=(o)=>{let q=o.a*M.sin(o.w*tt+o.f);return[o.x+L*M.sin(q),180+L*M.cos(q),L*o.a*o.w*M.cos(o.w*tt+o.f)]}
+let N=()=>{s=0;tt=0;B=[mk(0),mk(1)];cur=0;cam=0;fly=0;on=1;S(440)}
+onpointerdown=()=>{if(!on)return performance.now()>w&&N();if(!fly){let o=B[cur],q=o.a*M.sin(o.w*tt+o.f),[X,Y,v]=E(o);fx=X;fy=Y;vx=v*M.cos(q);vy=-v*M.sin(q);fly=1;S(600)}}
+let F=n=>{let e=Q(n);if(on){tt+=e;let px,py
+if(fly){vy+=G*e;fx+=vx*e;fy+=vy*e;px=fx;py=fy;let nb=B[cur+1],[X,Y]=E(nb);if(M.hypot(X-fx,Y-fy)<48){cur++;fly=0;s++;S(990);B.push(mk(cur+1))}if(fy>H+40)O(n)}else[px,py]=E(B[cur])
+cam+=((B[cur].x+B[cur+1].x)/2-W/2-cam)*M.min(1,e*3)
+x.save();x.translate(-cam,0);x.strokeStyle='#a86';x.lineWidth=2
+for(let i=M.max(0,cur-1);i<B.length;i++){let o=B[i],[X,Y]=E(o);x.beginPath();x.moveTo(o.x,180);x.lineTo(X,Y);x.stroke();D(o.x,180,4,'#a86');x.fillStyle='#fc6';x.fillRect(X-16,Y-3,32,6)}
+D(px,py+14,12,'#4ef');x.restore();x.fillStyle='#322';x.fillRect(0,H-30,W,30);T(s,130,48)}else{Z('TRAPEZE','Tap to let go. Catch the next bar.',s)}
+requestAnimationFrame(F)}
+F(0)</script>

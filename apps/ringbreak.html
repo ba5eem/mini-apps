@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ring Break</title><meta name=icon content=🐔><meta name=theme-color content=#111><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#111;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,M=Math,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,K='b'
+try{b=+localStorage[K]||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+(d||.12));o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+(d||.12))}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(110,.4);try{localStorage[K]=b}catch(e){}}
+let Q=(n)=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#111';x.fillRect(0,0,W,H);let e=M.min(.03,(n-l)/1e3);l=n;return e}
+let Z=(t,h,u)=>{T(t,H/2-30,44);T(u?`Score ${s}   Best ${b}`:h,H/2+10,u?22:15);T(b&&!u?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+let bx,by,vx,vy,pa,ta,R,G,lv,hw=.4,n16=16
+let mk=()=>{G=[];for(let i=0;i<32;i++)G.push(1)}
+let N=()=>{s=0;lv=1;bx=W/2;by=H/2+120;vx=60;vy=200;pa=M.PI/2;ta=pa;mk();on=1;S(440)}
+let ang=a=>((a%P)+P)%P
+onpointerdown=onpointermove=ev=>{if(ev.type=='pointerdown'&&!on)return performance.now()>w&&N();if(on&&(ev.buttons||ev.type=='pointerdown'))ta=M.atan2(ev.clientY-H/2,ev.clientX-W/2)}
+let F=n=>{let e=Q(n),u=W/2,v=H/2;R=M.min(W,H-260)*.45
+if(on){let df=M.atan2(M.sin(ta-pa),M.cos(ta-pa));pa+=df*M.min(1,e*14)
+for(let k2=0;k2<3;k2++){let h=e/3;bx+=vx*h;by+=vy*h;let dx=bx-u,dy=by-v,d=M.hypot(dx,dy),a=M.atan2(dy,dx),nx=dx/d,ny=dy/d,rd=vx*nx+vy*ny,j=ang(a)/P*n16|0
+let hit=(r,i)=>{if(d<r&&rd<0){vx-=2*rd*nx;vy-=2*rd*ny;if(i>=0){G[i]=0;s++;S(700+(i%16)*30,.06)}return 1}}
+G[n16+j]&&hit(R*.42,n16+j)||G[j]&&hit(R*.3,j)||hit(R*.17,-1)
+if(d>R-10&&rd>0){let o=M.atan2(M.sin(a-pa),M.cos(a-pa));if(M.abs(o)<hw){let sp=M.hypot(vx,vy),na=a+M.PI+o*1.5+(M.random()-.5)*.6;vx=sp*M.cos(na);vy=sp*M.sin(na);S(330)}else if(d>R+30)O(n)}}
+if(!G.some(q=>q)){lv++;mk();let k3=1.12;vx*=k3;vy*=k3;hw=M.max(.22,hw-.03);S(1320,.4)}
+x.lineWidth=R*.1;for(let i=0;i<32;i++)if(G[i]){let r=i<16?R*.25:R*.37,a0=(i%16)/16*P;x.strokeStyle=i<16?'#f6a':'#fd4';x.beginPath();x.arc(u,v,r,a0+.03,a0+P/16-.03);x.stroke()}
+D(u,v,R*.17,'#556');x.strokeStyle='#333';x.lineWidth=2;x.beginPath();x.arc(u,v,R,0,P);x.stroke()
+x.strokeStyle='#4ef';x.lineWidth=10;x.beginPath();x.arc(u,v,R+2,pa-hw,pa+hw);x.stroke();D(bx,by,8,'#fff');T(s,120,44);T('Level '+lv,H-50,16,'#888')}else{Z('RING BREAK','Touch where the paddle should go. Break the core.',s)}
+requestAnimationFrame(F)}
+F(0)</script>

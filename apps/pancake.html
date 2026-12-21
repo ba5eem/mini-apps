@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pancake Flip</title><meta name=icon content=🥓><meta name=theme-color content=#1a1210><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1210;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,on=0,s=0,b=0,w=0,st=0,A,m='',I=0,P=Math.PI*2,M=Math,R=M.random
+try{b=+localStorage.pf||0}catch(e){}
+let S=(f,d,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),z=A.currentTime;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.2,z);g.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(g).connect(A.destination);o.start();o.stop(z+d)}catch(e){}}
+let T=(t,X,Y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(t,X,Y)}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let L=(a,B,C,E,f,q)=>{x.strokeStyle=f;x.lineWidth=q;x.beginPath();x.moveTo(a,B);x.lineTo(C,E);x.stroke()}
+let G=(f,q)=>{x.shadowColor=f;x.shadowBlur=q}
+let O=t=>{on=0;m=t;b=M.max(b,s);w=performance.now()+600;S(110,.5,'sawtooth');try{localStorage.pf=b}catch(e){}}
+
+let h,r,f,u,z
+let N=()=>{s=0;h=0;f=0;u='#f3e2b0';r=.3;z=.2}
+let C=v=>`hsl(${40-v*14},${75}%,${88-v*58}%)`
+let Dn=()=>{if(f>0)return;if(h<.6)return O('Too raw!');s++;S(500+s*15,.15,'triangle');f=.5;u=C(h);h=0;r=(.28+s*.02)*(.8+R()*.5);z=M.max(.07,.2-s*.007)}
+let Up=()=>{}
+let Z=(e,n)=>{let X=W/2,Y=H*.55,q=M.min(W*.3,130)
+if(f>0)f-=e;else h+=r*e
+if(h>.6+z)O('Burnt!')
+G('#f80',h>.4&&on?30*h:0);D(X,Y,q+16,'#2c2c30');x.fillStyle='#2c2c30';x.fillRect(X+q,Y-9,q*.9,18);G(0,0)
+let j=f>0?M.sin(f/.5*M.PI):0,y=Y-j*q*1.2,a=M.abs(M.cos(f/.5*M.PI))||.05
+x.save();x.translate(X,y);x.scale(1,a);G(C(h),24);D(0,0,q-4,C(h));G(0,0);D(0,0,q-14,f>0&&f<.25?C(.7):u);x.restore()
+for(let i=0;i<6;i++)D(X-q*.5+i*q*.2,Y-q*.2+M.sin(i*3)*q*.4,3,'#0002')
+let B=30,t=H*.3,g=H*.45
+x.fillStyle='#333';x.fillRect(B-8,t,16,g);x.fillStyle='#fc4';x.fillRect(B-12,t+g*(1-(.6+z)/1.1),24,g*z/1.1)
+x.fillStyle=C(h);x.fillRect(B-6,t+g*(1-h/1.1),12,g*h/1.1)
+T('bottom',B-4,t+g+22,12,'#cba')}
+onpointerdown=v=>{if(v.clientY<120)return;on?Dn(v):performance.now()>w&&(st=1,N(),on=1)}
+onpointerup=onpointercancel=v=>{on&&Up(v)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#1a1210';x.fillRect(0,0,W,H);G(0,0)
+I||(I=1,N());Z(on?e:0,n);G(0,0)
+if(!on){x.fillStyle='#000a';x.fillRect(0,0,W,H);T('PANCAKE FLIP',W/2,H/2-40,40);T(st?m:'Tap to flip when the bottom turns golden.',W/2,H/2,st?24:15,st?'#fd6':'#cde');T(st?`Score ${s}   Best ${b}`:b?'Best '+b:'',W/2,H/2+34,20);T('Tap to play',W/2,H/2+74,18,'#9ab')}else T(s,W/2,90,44)
+requestAnimationFrame(F)}
+F(0)</script>

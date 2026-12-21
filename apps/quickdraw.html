@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>High Noon</title><meta name=icon content=🔫><meta name=theme-color content=#2a160c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2a160c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,on=0,s=0,b=0,w=0,l=0,A,st,at,lim,v,m,r=0,fk,fs
+try{b=+localStorage.qdraw||0}catch(e){}
+let S=(q,D=.15,G=.2,t='square')=>{try{A=A||new AudioContext;let o=A.createOscillator(),n=A.createGain(),c=A.currentTime;o.type=t;o.frequency.setValueAtTime(q,c);o.frequency.exponentialRampToValueAtTime(q/4,c+D);n.gain.setValueAtTime(G,c);n.gain.exponentialRampToValueAtTime(.001,c+D);o.connect(n).connect(A.destination);o.start();o.stop(c+D)}catch(e){}}
+let T=(q,X,Y,z,c='#fff')=>{x.fillStyle=c;x.font='bold '+z+'px system-ui';x.fillText(q,X,Y)}
+let R=n=>{st=1;at=n+1200+Math.random()*2500;lim=Math.max(230,600-s*22);fk=s>3&&Math.random()<.5?n+500+Math.random()*(at-n-700):0;fs=0}
+let N=()=>{s=0;v=3;on=1;m='Wait for DRAW!';r=0;R(performance.now()+600)}
+let L=n=>{v--;S(80,.5,.25,'sawtooth');if(v<1){on=0;b=Math.max(b,s);w=n+800;try{localStorage.qdraw=b}catch(e){}}else{st=3;at=n+1100}}
+onpointerdown=()=>{let n=performance.now();if(!on){n>w&&N();return}
+if(st==1){m='Too soon! You drew first.';L(n)}else if(st==2){r=n-at|0;s++;m=r+' ms. Got him!';S(900,.25,.3);st=3;at=n+1100}}
+let F=t=>{l=t
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';let n=performance.now()
+if(on){if(st==1&&n>at){st=2;S(1400,.08,.2,'triangle')}else if(st==2&&n>at+lim){m='Too slow!';L(n)}else if(st==3&&n>at)R(n);if(st==1&&fk&&n>fk&&!fs){fs=1;S(500,.1,.1,'triangle')}}
+let D=on&&st==2,fake=on&&st==1&&fs&&n<fk+500
+x.fillStyle=D?'#c8361e':'#2a160c';x.fillRect(0,0,W,H);let g=x.createLinearGradient(0,H*.3,0,H*.62);g.addColorStop(0,'#f8a44a00');g.addColorStop(1,'#f8a44a55');x.fillStyle=g;x.fillRect(0,H*.3,W,H*.32)
+x.fillStyle='#ffc56a';x.shadowColor='#fa4';x.shadowBlur=40;x.beginPath();x.arc(W/2,H*.62,60,Math.PI,0);x.fill();x.shadowBlur=0;x.fillStyle='#120804';x.fillRect(0,H*.62,W,H)
+let C=(X,f)=>{x.fillStyle='#120804';x.beginPath();x.arc(X,H*.62-82,11,0,7);x.fill();x.fillRect(X-16,H*.62-96,32,6);x.fillRect(X-9,H*.62-72,18,40);x.fillRect(X-9,H*.62-32,6,32);x.fillRect(X+3,H*.62-32,6,32);x.fillRect(X+f*9,H*.62-(D||st==3&&on?70:50),f*(D?22:5),6)}
+C(W*.22,1);C(W*.78,-1)
+if(on){T(D?'DRAW!':fake?'DRAMA?':st==3?'':'...',W/2,H*.3,D?84:56,fake?'#fb6':'#fff');T(s,W/2,H*.18,34,'#fd8');T('♥'.repeat(v),W/2,H*.74,24,'#f66');T(m,W/2,H*.8,19,'#fec');T('Window '+lim+' ms',W/2,H*.85,15,'#a87')}
+else{T('HIGH NOON',W/2,H*.3,44);T(v===0?`Won ${s}   Best ${b}`:'Tap the moment it says DRAW!',W/2,H*.74,18);T('Early taps and slow taps cost a heart.',W/2,H*.78,15,'#dba');T(b&&v!==0?`Best ${b}. Tap to play`:'Tap to play',W/2,H*.84,20,'#fd5')}
+requestAnimationFrame(F)}
+F(0)</script>

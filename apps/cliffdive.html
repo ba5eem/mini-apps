@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cliff Dive</title><meta name=icon content=🤽><meta name=theme-color content=#0a1628><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0a1628;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,b=0,on=0,w=0,l=0,s=0,d,t,D,a,u,g,msg='',A,M=Math,E=0,sp=[]
+try{b=+localStorage.cd||0}catch(e){}
+let S=(f,q,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),v=A.createGain(),n=A.currentTime;o.type=y||'sine';o.frequency.value=f;v.gain.setValueAtTime(.18,n);v.gain.exponentialRampToValueAtTime(.001,n+q);o.connect(v).connect(A.destination);o.start();o.stop(n+q)}catch(e){}}
+let K=()=>{t=-.7;D=M.max(1,1.5+M.random()*1.1-s*.012);a=0;u=0;g=1+s*.04}
+let N=()=>{s=0;d=0;on=1;msg='';K()}
+let T=(m,y,z,c)=>{x.fillStyle=c||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+onpointerdown=()=>{if(on){if(t>=0){u=!u;S(u?440:330,.06)}}else if(performance.now()>w){N();S(520,.1)}}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';let G=x.createLinearGradient(0,0,0,H);G.addColorStop(0,'#0a1628');G.addColorStop(1,'#1d3a5f');x.fillStyle=G;x.fillRect(0,0,W,H)
+let top=H*.3,wy=H*.82,cx=W*.38
+x.fillStyle='#3b3040';x.beginPath();x.moveTo(0,top);x.lineTo(W*.3,top);x.lineTo(W*.22,wy);x.lineTo(0,wy);x.fill()
+x.fillStyle='#0e5a80';x.fillRect(0,wy,W,H);x.strokeStyle='#5cd0ff';x.lineWidth=2;x.beginPath();for(let i=0;i<=W;i+=10)x.lineTo(i,wy+M.sin(i/25+n/300)*3);x.stroke()
+sp=sp.filter(p=>{p[0]+=p[2]*e;p[1]+=p[3]*e;p[3]+=900*e;x.fillStyle='#bdf';x.fillRect(p[0],p[1],3,3);return p[1]<wy+5})
+if(on||!E){if(on)t+=e;let f=M.max(0,t)/D,y=top-30+(wy-top+30)*f*f,X=W*.3+(cx-W*.3)*M.min(1,f*1.5)+20
+if(t>0)a+=e*(u?9.5:2.2)*g
+x.save();x.translate(X,y);x.rotate(a);x.shadowBlur=18;x.shadowColor='#fc6';x.fillStyle='#ffd27a';if(u){x.beginPath();x.arc(0,0,13,0,P);x.fill()}else x.fillRect(-5,-8,10,34);x.fillStyle='#fff';x.beginPath();x.arc(0,u?-11:-16,7,0,P);x.fill();x.restore();x.shadowBlur=0
+x.strokeStyle='#fd4';x.lineWidth=2;x.setLineDash([4,6]);x.beginPath();x.moveTo(X,wy-4);x.lineTo(X,wy-40);x.stroke();x.setLineDash([])
+if(on&&f>=1){let r=((a-M.PI)%P+P)%P;r=M.min(r,P-r);for(let i=0;i<(r<.12?6:30);i++)sp.push([X,wy,(M.random()-.5)*300,-M.random()*500*(r<.12?.4:1)])
+if(r>.45||u){S(110,.5,'sawtooth');msg=u?'Still tucked!':'Belly flop!';G2(n)}else{let p=r<.12?3:r<.25?2:1;s+=p;d++;msg=['','OK +1','Clean +2','Rip! +3'][p];S([0,500,700,1000][p],.25);K()}}
+if(on)T(s,60,44),T(t<0?`Dive ${d+1}  ·  ${(D*D*4.9|0)} m`:msg,96,18,'#fd4')}
+if(!on){T('CLIFF DIVE',H*.1+10,36);T(E?`${msg}  Score ${s}   Best ${b}`:'Tap to tuck and spin fast. Tap to open up.',H*.1+44,E?20:15);if(!E)T('Enter the water head first and straight.',H*.1+66,14,'#9ab');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H-60,20,'#fd4')}
+requestAnimationFrame(F)}
+let G2=n=>{on=0;E=1;b=M.max(b,s);w=n+600;try{localStorage.cd=b}catch(e){}}
+K();F(0)</script>

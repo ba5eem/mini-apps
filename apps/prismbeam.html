@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><title>Beam Bounce</title><meta name=icon content=🛜><meta name=theme-color content=#0a0a1c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0a0a1c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,on=0,s=0,b=0,w=0,st=0,A,m='',I=0,P=Math.PI*2,M=Math,R=M.random
+try{b=+localStorage.bb||0}catch(e){}
+let S=(f,d,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),z=A.currentTime;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.2,z);g.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(g).connect(A.destination);o.start();o.stop(z+d)}catch(e){}}
+let T=(t,X,Y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(t,X,Y)}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let L=(a,B,C,E,f,q)=>{x.strokeStyle=f;x.lineWidth=q;x.beginPath();x.moveTo(a,B);x.lineTo(C,E);x.stroke()}
+let G=(f,q)=>{x.shadowColor=f;x.shadowBlur=q}
+let O=t=>{on=0;m=t;b=M.max(b,s);w=performance.now()+600;S(110,.5,'sawtooth');try{localStorage.bb=b}catch(e){}}
+
+let g,tg,t,q,mv,C,ox,oy,ex
+let Tr=()=>{let i=0,j=1,dx=1,dy=0,p=[[ox-C*.6,oy+1.5*C]];for(;;){if(i<0||j<0||i>2||j>2)return p.push([ox+(i+.5)*C,oy+(j+.5)*C]),ex=i+','+j,p;p.push([ox+(i+.5)*C,oy+(j+.5)*C]);let a=dx;g[j*3+i]?(dx=dy,dy=a):(dx=-dy,dy=-a);i+=dx;j+=dy}}
+let SL=['1,-1','-1,0','-1,2','3,0','1,3','3,2']
+let Nt=()=>{Tr();let o;do o=SL[R()*6|0];while(o==ex||o==tg);tg=o;q=0;mv=M.max(2.5,6-s*.2)}
+let N=()=>{s=0;t=12;g=[];for(let n=0;n<9;n++)g.push(R()*2|0);Lay();Nt()}
+let Lay=()=>{C=M.min((W-40)/4,90);ox=(W-3*C)/2;oy=H*.58-1.5*C}
+let Dn=v=>{let i=(v.clientX-ox)/C|0,j=(v.clientY-oy)/C|0;if(v.clientX>ox&&v.clientY>oy&&i<3&&j<3){g[j*3+i]^=1;S(1200,.05,'square')}}
+let Up=()=>{}
+let Z=(e,n)=>{Lay();let p=Tr();t-=e*(1+s*.06);if((mv-=e)<0)Nt()
+if(ex==tg){q+=e;if(q>.5){s++;t=M.min(15,t+2.5);S(880,.2);Nt()}}else q=0
+if(on&&t<0)O('Out of light!')
+x.fillStyle='#4ef';x.fillRect(20,130,(W-40)*t/15,6)
+for(let n=0;n<9;n++){let a=ox+(n%3+.5)*C,b=oy+(n/3|0)*C+C/2,r=C*.35;x.strokeStyle='#223';x.strokeRect(a-C/2+3,b-C/2+3,C-6,C-6);G('#aaf',8);L(a-r,b+(g[n]?-r:r),a+r,b+(g[n]?r:-r),'#ccf',6)}
+let [a,b]=tg.split(',');a=ox+(+a+.5)*C;b=oy+(+b+.5)*C;G('#f6c',20);x.strokeStyle=ex==tg?'#fff':'#f6c';x.lineWidth=5;x.beginPath();x.arc(a,b,C*.28,0,P);x.stroke()
+G('#f44',18);x.strokeStyle='#f66';x.lineWidth=4;x.beginPath();p.forEach(z=>x.lineTo(z[0],z[1]));x.stroke();D(p[0][0],p[0][1],8,'#f66')}
+onpointerdown=v=>{if(v.clientY<120)return;on?Dn(v):performance.now()>w&&(st=1,N(),on=1)}
+onpointerup=onpointercancel=v=>{on&&Up(v)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0a0a1c';x.fillRect(0,0,W,H);G(0,0)
+I||(I=1,N());Z(on?e:0,n);G(0,0)
+if(!on){x.fillStyle='#000a';x.fillRect(0,0,W,H);T('BEAM BOUNCE',W/2,H/2-40,40);T(st?m:'Tap mirrors to turn them. Hold the beam on the ring.',W/2,H/2,st?24:15,st?'#fd6':'#cde');T(st?`Score ${s}   Best ${b}`:b?'Best '+b:'',W/2,H/2+34,20);T('Tap to play',W/2,H/2+74,18,'#9ab')}else T(s,W/2,90,44)
+requestAnimationFrame(F)}
+F(0)</script>

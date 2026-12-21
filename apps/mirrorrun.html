@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Mirror Run</title><meta name=icon content=🏇><meta name=theme-color content=#0d1b2a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0d1b2a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,on=0,s=0,b=0,w=0,l=0,A,y=0,vy=0,O=[],g=0,sp,d
+try{b=+localStorage.mirr||0}catch(e){}
+let S=(q,D=.12,G=.15,t='square')=>{try{A=A||new AudioContext;let o=A.createOscillator(),n=A.createGain(),c=A.currentTime;o.type=t;o.frequency.setValueAtTime(q,c);o.frequency.exponentialRampToValueAtTime(q*1.6,c+D);n.gain.setValueAtTime(G,c);n.gain.exponentialRampToValueAtTime(.001,c+D);o.connect(n).connect(A.destination);o.start();o.stop(c+D)}catch(e){}}
+let T=(q,X,Y,z,c='#fff')=>{x.fillStyle=c;x.font='bold '+z+'px system-ui';x.fillText(q,X,Y)}
+let N=()=>{y=vy=0;O=[];g=1.2;s=0;sp=230;d=0;on=1}
+onpointerdown=()=>{if(on){if(y==0){vy=560;S(300,.1,.08)}}else performance.now()>w&&N()}
+let P=[[1,0],[0,1],[1,1],[2,0],[0,2],[2,2],[1,0],[0,1]]
+let F=t=>{let e=Math.min(.03,(t-l)/1e3);l=t
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0d1b2a';x.fillRect(0,0,W,H)
+let M=H*.56,G1=M-50,G2=M+50,R=W*.25
+x.fillStyle='#16283c';x.fillRect(0,G2,W,H-G2);x.fillStyle='#1c2236';x.fillRect(0,G1-190,W,190)
+x.strokeStyle='#4ef';x.shadowColor='#4ef';x.shadowBlur=10;x.lineWidth=3;x.beginPath();x.moveTo(0,G1);x.lineTo(W,G1);x.stroke();x.strokeStyle=x.shadowColor='#f6c';x.beginPath();x.moveTo(0,G2);x.lineTo(W,G2);x.stroke()
+if(on){sp=Math.min(520,sp+e*6);vy-=1900*e;y=Math.max(0,y+vy*e);if(y==0)vy=0
+g-=e*sp;if(g<0){let p=P[Math.random()*(s<6?2:s<15?6:8)|0];O.push([W+20,p[0],p[1],0]);g=sp*.72+Math.max(20,200-s*4)+Math.random()*150}
+d+=e*sp}
+for(let o of O){if(on)o[0]-=sp*e;for(let i=1;i<3;i++){let q=o[i],dir=i<2?-1:1,Y=i<2?G1:G2,col=i<2?'#4ef':'#f6c';if(!q)continue
+x.fillStyle=col;x.shadowColor=col;x.shadowBlur=14
+let[a,h]=q<2?[0,30]:[58,24];x.fillRect(o[0]-13,Y+dir*(a+h),26,-dir*h)
+if(on&&Math.abs(o[0]-R)<24&&(q<2?y<30:y+40>58)){on=0;b=Math.max(b,s);w=t+600;S(90,.5,.2,'sawtooth');try{localStorage.mirr=b}catch(e){}}}
+if(on&&!o[3]&&o[0]<R-24){o[3]=1;s++;S(700,.06,.06)}}
+O=O.filter(o=>o[0]>-30);x.shadowBlur=0
+let r=(Y,dir,col)=>{let f=Math.sin(d/14)*7*(y?0:1),yy=Y+dir*y;x.fillStyle=col;x.shadowColor=col;x.shadowBlur=18;x.fillRect(R-11,yy+dir*30,22,-dir*24);x.beginPath();x.arc(R,yy+dir*34,7,0,7);x.fill();x.fillRect(R-10+f,yy,5,dir*8);x.fillRect(R+5-f,yy,5,dir*8);x.shadowBlur=0}
+r(G1,-1,'#bff');r(G2,1,'#fce')
+if(on)T(s,W/2,G1-210,56);else{T('MIRROR RUN',W/2,G1-140,40);T(O.length||s?`Score ${s}   Best ${b}`:'One tap makes both runners jump.',W/2,G1-104,18);T('Jump blocks. Stay low under bars.',W/2,G2+80,16,'#bcd');T(b?`Best ${b}. Tap to play`:'Tap to play',W/2,G2+120,20,'#fd5')}
+requestAnimationFrame(F)}
+F(0)</script>

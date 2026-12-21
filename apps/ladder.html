@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ladder</title><meta name=icon content=🏥><meta name=theme-color content=#120d1e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#120d1e;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,on=0,s=0,b=0,w=0,st=0,A,m='',I=0,P=Math.PI*2,M=Math,R=M.random
+try{b=+localStorage.ld||0}catch(e){}
+let S=(f,d,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),z=A.currentTime;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.2,z);g.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(g).connect(A.destination);o.start();o.stop(z+d)}catch(e){}}
+let T=(t,X,Y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(t,X,Y)}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let L=(a,B,C,E,f,q)=>{x.strokeStyle=f;x.lineWidth=q;x.beginPath();x.moveTo(a,B);x.lineTo(C,E);x.stroke()}
+let G=(f,q)=>{x.shadowColor=f;x.shadowBlur=q}
+let O=t=>{on=0;m=t;b=M.max(b,s);w=performance.now()+600;S(110,.5,'sawtooth');try{localStorage.ld=b}catch(e){}}
+
+let g,i,ox,cm,tm,j
+let Mk=n=>{let w=M.max(46,150-n*3.5);return{x:w/2+R()*(W-w),w,v:(55+n*4)*(n%2?1:-2)}}
+let N=()=>{s=0;i=0;ox=0;cm=0;j=0;g=[{x:W/2,w:160,v:0}];for(let n=1;n<12;n++)g.push(Mk(n));tm=4.5}
+let Dn=()=>{let a=g[i],c=a.x+ox,u=g[i+1];if(M.abs(c-u.x)>u.w/2){O('Fell off!');return}ox=c-u.x;i++;s++;j=.15;g.push(Mk(g.length));tm=M.max(2,4.5-s*.06);S(330+s*12,.1,'square')}
+let Up=()=>{}
+let Z=(e,n)=>{cm+=(i-cm)*M.min(1,e*10);if(j>0)j-=e
+g.forEach(r=>{r.x+=r.v*e;if(r.x<r.w/2||r.x>W-r.w/2)r.v*=-1,r.x=M.max(r.w/2,M.min(W-r.w/2,r.x))})
+if(on&&(tm-=e)<0)O('The rung crumbled!')
+g.forEach((r,n)=>{let y=H*.75-(n-cm)*72;if(y<-20||y>H+20)return;let f=n==i?`hsl(${tm*28},90%,60%)`:'#c8f';G(f,16);L(r.x-r.w/2,y,r.x+r.w/2,y,f,8)})
+let y=H*.75-(i-cm)*72;G('#fd6',20);D(g[i].x+ox,y-16-j*60,11,'#fd6')}
+onpointerdown=v=>{if(v.clientY<120)return;on?Dn(v):performance.now()>w&&(st=1,N(),on=1)}
+onpointerup=onpointercancel=v=>{on&&Up(v)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#120d1e';x.fillRect(0,0,W,H);G(0,0)
+I||(I=1,N());Z(on?e:0,n);G(0,0)
+if(!on){x.fillStyle='#000a';x.fillRect(0,0,W,H);T('LADDER',W/2,H/2-40,40);T(st?m:'Tap to jump up to the next rung. Miss it and you fall.',W/2,H/2,st?24:15,st?'#fd6':'#cde');T(st?`Score ${s}   Best ${b}`:b?'Best '+b:'',W/2,H/2+34,20);T('Tap to play',W/2,H/2+74,18,'#9ab')}else T(s,W/2,90,44)
+requestAnimationFrame(F)}
+F(0)</script>

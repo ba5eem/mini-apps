@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Skim Stone</title><meta name=icon content=🐩><meta name=theme-color content=#0b2a33><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b2a33;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E,M=Math,R=M.random
+try{b=+localStorage.sk||0}catch(e){}
+let S=(f,d=.1,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=()=>{on=0;b=M.max(b,s);w=performance.now()+700;try{localStorage.sk=b}catch(e){}S(90,.5,'sawtooth')}
+let Z=n=>{let e=M.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#0b2a33';x.fillRect(0,0,W,H);return e}
+let U=(t,h)=>{T(t,H/2-40,46);T(E?`Score ${s}   Best ${b}`:h,H/2,E?22:15,'#cde');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#cde')}
+let p,h,ph,J,Pd,lv,ht,ti,sp,y0,Dd,rs=[]
+let J0=q=>{let a=[],d=0,j=q*Dd;while(j>14&&a.length<9){d+=j;a.push(d);j*=.55}return a}
+let G=()=>{let q=.35+R()*.6;Pd=J0(q).slice(0,3);ph=0;h=0;J=0;sp=1.1+M.min(1.6,s*.04)}
+let N=()=>{s=0;lv=3;E=1;on=1;G();S(500)}
+onpointerdown=()=>{if(on){if(!J)h=1,ph=0}else if(performance.now()>w)N()}
+onpointerup=onpointercancel=()=>{if(on&&h&&!J){h=0;J=J0(p);ti=0;ht=0;S(300,.08)}}
+let F=n=>{let e=Z(n),cx=W/2;y0=H-90;Dd=(y0-150)/2.25;let r=M.max(14,30-s*.4)
+if(on){if(h){ph+=e*sp;p=1-M.abs(1-ph%2)}
+Pd.forEach(d=>{D(cx,y0-d,r,'#3c7')});
+rs=rs.filter(q=>{q[2]+=e;x.strokeStyle='rgba(180,240,255,'+(1-q[2])+')';x.lineWidth=2;x.beginPath();x.ellipse(cx,q[1],q[2]*40,q[2]*18,0,0,P);x.stroke();return q[2]<1})
+let sy=y0,sz=0
+if(J){ti+=e*2.2;let i=ti|0,a=i?J[i-1]:0,bq=J[i];if(i>=J.length){let hit=J.slice(0,3).filter(d=>Pd.some(z=>M.abs(z-d)<r)).length;if(hit){s+=hit+(hit>2?2:0);S(880,.2)}else{lv--;S(150,.3,'square')}if(lv<1)O();else G()}else{if(i>ht){ht=i;rs.push([0,y0-a,0]);let ok=Pd.some(z=>M.abs(z-a)<r);ok&&S(520+i*90,.1)}let f=ti-i;sy=y0-a-(bq-a)*f;sz=M.sin(f*M.PI)*(bq-a)*.12}}
+D(cx,sy-sz,9+sz*.15,'#ddd')
+x.shadowBlur=0;x.fillStyle='#246';x.fillRect(30,H-44,W-60,14);x.fillStyle='#fd4';x.fillRect(30,H-44,(W-60)*(h||J?p:0),14)
+T(s,90,44);T('●'.repeat(lv),118,16,'#7df')}else U('SKIM STONE','Hold for power, let go. Skip onto the pads.')
+requestAnimationFrame(F)}
+F(0)</script>

@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cogs</title><meta name=icon content=🕚><meta name=theme-color content=#1a1410><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1410;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,on=0,s=0,b=0,w=0,l=0,A,E=0
+try{b=+localStorage.cogs||0}catch(e){}
+let B=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),z=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.2,z);g.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(g).connect(A.destination);o.start();o.stop(z+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.textAlign='center';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=Math.max(b,s);w=n+500;E=1;B(110,.4);try{localStorage.cogs=b}catch(e){}}
+let M=(t,h)=>{let v=H/2;x.globalAlpha=.8;x.fillStyle='#1a1410';x.fillRect(0,v-90,W,170);x.globalAlpha=1;T(t,v-30,44);T(E?'Score '+s+'   Best '+b:h,v+10,E?22:15);T(b&&!E?'Best '+b+'. Tap to play':'Tap to play',v+46,18,'#fd4')}
+let Z=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText='display:block;width:'+W+'px;height:'+H+'px'}x.setTransform(k,0,0,k,0,0);x.fillStyle='#1a1410';x.fillRect(0,0,W,H);return e}
+let a=0,g=2,d,p,n0,f=0
+let N=()=>{a=0;g=Math.PI;d=1;p=0;n0=0;s=0;on=1;E=0}
+let Q=()=>{let q=(a+g-Math.PI/2)%P;q<-Math.PI&&(q+=P);q>Math.PI&&(q-=P);q<-Math.PI&&(q+=P);return q}
+onpointerdown=e=>{if(!on){performance.now()>w&&N();return}let q=Q();if(Math.abs(q)<Math.max(.08,.28-s*.008)){s++;f=.25;B(660+s*10,.12);g=Math.random()*P;Math.random()<.4&&(d=-d);n0=0}else O(performance.now())}
+let F=n=>{let e=Z(n);let u=W/2,v=H*.42,R=Math.min(W*.36,150)
+if(on){a+=d*e*(1.4+s*.09);let q=Q();if(p*q<0&&Math.abs(q)<1){n0++;B(220,.05);n0>2&&O(n)}p=q}f=Math.max(0,f-e)
+x.save();x.translate(u,v);x.rotate(a);x.shadowBlur=14;x.shadowColor='#fa4'
+for(let i=0;i<24;i++){x.save();x.rotate(i*P/24);x.fillStyle='#a63';x.fillRect(-7,R-4,14,18);x.restore()}
+D(0,0,R,'#a63');D(0,0,R*.3,'#1a1410');x.save();x.rotate(g);x.fillStyle='#fd4';x.fillRect(-9,R-6,18,24);x.restore();x.restore()
+let r=R*.32,y=v+R+r+12;x.save();x.translate(u,y);x.rotate(-a*3);x.shadowBlur=14;x.shadowColor=f?'#fff':'#4ef'
+for(let i=0;i<8;i++){x.save();x.rotate(i*P/8);x.fillStyle='#4ef';x.fillRect(-6,r-3,12,14);x.restore()}D(0,0,r,f?'#fff':'#4ef');x.restore();x.shadowBlur=0
+if(on){T(s,90,44);T('Misses '+'●'.repeat(n0),H-60,16,'#a86')}else M('COGS','Tap when the gold tooth reaches the blue gear.')
+requestAnimationFrame(F)}
+F(0)</script>

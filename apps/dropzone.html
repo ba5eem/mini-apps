@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Parcel Drop</title><meta name=icon content=👩‍✈️><meta name=theme-color content=#0b1630><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b1630;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0,M=Math,P2=M.PI*2,Z=M.abs
+try{b=+localStorage.drop||0}catch(e){}
+let S=(f,d,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let R=(X,Y,w,h,f)=>{x.shadowColor=x.fillStyle=f;x.fillRect(X,Y,w,h)}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowColor=x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;E=1;w=n+700;S(110,.5,'sawtooth');if(s>b){b=s;try{localStorage.drop=b}catch(e){}}}
+let L,px,pd,p,rx,rd,f=0
+let N=()=>{s=0;L=3;px=-30;pd=1;p=0;rx=W/2;rd=1;on=1;f=0}
+onpointerdown=()=>{if(on){if(!p&&px>0&&px<W){p=[px,166,pd*(150+s*8),0];S(520,.1,'square')}}else if(performance.now()>w)N()}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;R(0,0,W,H,'#0b1630');x.shadowBlur=12
+if(on){let pv=150+s*8,G=H-130,rw=M.max(34,112-s*4),rv=40+s*7
+px+=pd*pv*e;if(px>W+40)pd=-1;if(px<-40)pd=1
+rx+=rd*rv*e;if(rx>W-rw/2)rd=-1,rx=W-rw/2;if(rx<rw/2)rd=1,rx=rw/2
+for(let i=0;i<9;i++)R(i*W/8-20,G+30+(i*37%50),W/8-6,H,'#16264a')
+R(rx-rw/2,G,rw,H-G,'#2d4a85');R(rx-rw/2,G-6,rw,6,f>0?'#fff':'#4f8');f-=e
+x.fillStyle='#ffd';for(let i=1;i<rw/14;i++)R(rx-rw/2+i*14-4,G+20,6,8,'#fd6')
+R(px-26,152,52,9,'#cdf');R(px-6,140,12,32,'#cdf');R(px-pd*24-3,140,6,14,'#cdf');D(px+pd*22,156,6,'#7cf')
+if(p){p[3]+=700*e;p[0]+=p[2]*e;p[1]+=p[3]*e;R(p[0]-9,p[1]-9,18,18,'#fb4')
+if(p[1]>G-9){if(Z(p[0]-rx)<rw/2+6){s++;f=.15;S(660+s*9,.15)}else{L--;S(180,.3,'triangle');if(!L)O(n)}p=0}}
+T(s,70,40);T('❤'.repeat(L),104,16,'#f68')}else{x.shadowBlur=16;T('PARCEL DROP',H/2-40,44);T(E?`Score ${s}   Best ${b}`:'Tap to drop a parcel on the green roof.',H/2,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#9cf')}
+requestAnimationFrame(F)}
+F(0)</script>

@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Clock Hand</title><meta name=icon content=🕕><meta name=theme-color content=#1a1410><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1410;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext(`2d`),P=Math.PI*2,k=devicePixelRatio,R=Math.random,W=innerWidth,H=innerHeight,l=0,on=0,s=0,b=0,w=0,A,E,h=0
+try{b=+localStorage.ch||0}catch(e){}
+let S=(f,d=.1,y=`sine`)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let T=(m,X,Y,z,f=`#fff`)=>{x.shadowBlur=0;x.fillStyle=f;x.font=`bold ${z}px system-ui`;x.fillText(m,X,Y)}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.shadowBlur=14;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let O=n=>{on=0;S(110,.4,`sawtooth`);if(s>b){b=s;try{localStorage.ch=b}catch(e){}}w=n+600}
+let M=(t,a)=>{T(t,W/2,H/2-50,44);(E?[`Score ${s}   Best ${b}`]:a.split`|`).map((m,i)=>T(m,W/2,H/2-8+i*22,E?22:16));T(E?`Tap to play again`:b?`Best ${b}. Tap to play`:`Tap to play`,W/2,H/2+56,18,`#ccd`)}
+onpointerdown=()=>{h=1;on?Q():performance.now()>w&&N()}
+onpointerup=onpointercancel=()=>h=0
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign=`center`;x.fillStyle=`#1a1410`;x.fillRect(0,0,W,H);G(e,n);requestAnimationFrame(F)}
+let a,d,v,g,r,f=0,L3,U=q=>Math.atan2(Math.sin(q),Math.cos(q)),K=i=>i*P/12-P/4,Z=()=>{do g=R()*12|0;while(U(K(g)-a)*d<1);r=s>7&&R()<.5?(g+(R()<.5?1:11))%12:-1},Y=n=>{L3--;f=-1;S(150,.25,`square`);if(L3<1)O(n);else Z()},N=()=>{a=-P/4;d=1;s=0;L3=3;on=1;E=1;Z()},Q=()=>{let n=performance.now();if(r>=0&&Math.abs(U(a-K(r)))<.2)return Y(n);if(Math.abs(U(a-K(g)))<.2){s++;f=1;S(600+s*12);if(s%5==0)d=-d;Z()}else Y(n)},G=(e,n)=>{let u=W/2,o=H*.55,R2=Math.min(W,H)*.38,i,q
+x.lineWidth=6;x.strokeStyle=f<0?`#f44`:`#543`;x.shadowBlur=0;x.beginPath();x.arc(u,o,R2,0,P);x.stroke();f*=.9;if(Math.abs(f)<.05)f=0
+if(on){a+=d*e*Math.min(6,2+s*.09);q=U(a-K(g))*d;if(q>.2&&q<.7)Y(n)}
+for(i=0;i<12;i++){q=K(i);D(u+R2*.86*Math.cos(q),o+R2*.86*Math.sin(q),on&&i==g?13:on&&i==r?12:5,on&&i==g?`#fd4`:on&&i==r?`#f46`:`#765`)}
+{x.strokeStyle=x.shadowColor=f>0?`#fff`:`#4ef`;x.shadowBlur=16;x.lineWidth=5;x.beginPath();x.moveTo(u,o);x.lineTo(u+R2*.95*Math.cos(a),o+R2*.95*Math.sin(a));x.stroke();D(u,o,9,`#4ef`)}
+if(on){T(s,W/2,92,40);for(i=0;i<3;i++)D(W/2-24+i*24,112,6,i<L3?`#fd4`:`#433`)}else M(`CLOCK HAND`,`Tap as the hand crosses gold.|Never red. Three misses.`)}
+;N();on=E=0
+F(0)</script>

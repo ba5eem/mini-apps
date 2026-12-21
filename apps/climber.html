@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ice Climber</title><meta name=icon content=🧗‍♂️><meta name=theme-color content=#0a1a2c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0a1a2c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,on=0,s=0,b=0,w=0,l=0,A,t0,P,h,sd,v,m,cy=0,fl=0,ht=0,end=0
+try{b=+localStorage.iceclimb||0}catch(e){}
+let S=(q,D=.1,G=.2,y='triangle')=>{try{A=A||new AudioContext;let o=A.createOscillator(),n=A.createGain(),c=A.currentTime;o.type=y;o.frequency.setValueAtTime(q,c);n.gain.setValueAtTime(G,c);n.gain.exponentialRampToValueAtTime(.001,c+D);o.connect(n).connect(A.destination);o.start();o.stop(c+D)}catch(e){}}
+let T=(q,X,Y,z,c='#fff')=>{x.fillStyle=c;x.font='bold '+z+'px system-ui';x.fillText(q,X,Y)}
+let Pd=()=>Math.max(.34,.75-s*.008)
+let N=()=>{t0=performance.now()/1e3+1.2;P=Pd();h=0;sd=-1;v=3;s=0;m='Left, right, on the beat';on=1;ht=0;end=0}
+let Sl=r=>{v--;m=r;fl=1;s=Math.max(0,s-3);S(120,.4,.25,'sawtooth');if(v<1){on=0;end=1;b=Math.max(b,ht);w=performance.now()+800;try{localStorage.iceclimb=b}catch(e){}}}
+onpointerdown=e=>{let n=performance.now()/1e3;if(!on){performance.now()>w&&N();return}
+let q=e.clientX<innerWidth/2?-1:1;if(h==1||Math.abs(n-t0)>P*.28){h=h||2;return Sl('Off the beat. Slip!')}
+h=1;if(q!=sd)return Sl('Wrong pick. Slip!')
+sd=-sd;s++;ht=Math.max(ht,s);m='';S(880+s*4,.08,.15);S(1760,.04,.05,'square')}
+let F=t=>{let e=Math.min(.03,(t-l)/1e3);l=t;let n=t/1e3
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0a1a2c';x.fillRect(0,0,W,H)
+let u=W/2,ph=0
+if(on){if(n>t0+P*.28){h||Sl('Missed a beat. Slip!');t0+=P=Pd();h=0}if(n>t0&&n-e<=t0)S(330,.05,.08,'sine');ph=1-Math.min(1,Math.max(0,(t0-n)/P))}
+cy+=((s*60)-cy)*Math.min(1,e*8);fl*=.9
+x.fillStyle='#14324e';x.fillRect(u-110,0,220,H);for(let i=-2;i<20;i++){let y=(i*90+cy)%(H+180)-90;x.strokeStyle='#5ad0ff33';x.lineWidth=2;x.beginPath();x.moveTo(u-110,y);x.lineTo(u-30,y+40);x.lineTo(u+60,y+10);x.lineTo(u+110,y+60);x.stroke()}
+let py=H*.62+fl*30,R=1-ph,rr=40+R*R*50
+x.strokeStyle=on?'#8ef':'#456';x.globalAlpha=.3+R*.7;x.lineWidth=4;x.shadowColor='#8ef';x.shadowBlur=20;x.beginPath();x.arc(u,py,rr,0,7);x.stroke();x.globalAlpha=1
+x.fillStyle=fl>.1?'#f66':'#ffcf4a';x.shadowColor=x.fillStyle;x.fillRect(u-13,py-20,26,44);x.beginPath();x.arc(u,py-32,12,0,7);x.fill();x.shadowBlur=0
+for(let j of[-1,1]){let up=on&&j==-sd;x.strokeStyle=up?'#fff':'#9ab';x.lineWidth=5;x.beginPath();x.moveTo(u+j*12,py-14);x.lineTo(u+j*34,py-(up?60:20));x.stroke();if(on)T(j<0?'◀':'▶',u+j*W*.34,py+10,40,up?'#8ef':'#345')}
+if(on){T(s+' m',u,170,48);T('♥'.repeat(v),u,205,22,'#f88');T(m,u,H*.82,17,'#cde')}
+else{T('ICE CLIMBER',u,H*.26,40);T(end?`Best this run ${ht} m   Best ${b} m`:'Tap left, right, left… on each beat.',u,H*.26+36,17);T('Miss the beat or the side and you slip.',u,H*.26+62,15,'#9bd');T(b&&!end?`Best ${b} m. Tap to play`:'Tap to play',u,H*.82,20,'#fd5')}
+requestAnimationFrame(F)}
+F(0)</script>

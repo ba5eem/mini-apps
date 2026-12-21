@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Spotlight</title><meta name=icon content=🤹‍♀️><meta name=theme-color content=#08080f><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#08080f;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0,M=Math,P2=M.PI*2,Z=M.abs
+try{b=+localStorage.spot||0}catch(e){}
+let S=(f,d,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let R=(X,Y,w,h,f)=>{x.shadowColor=x.fillStyle=f;x.fillRect(X,Y,w,h)}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowColor=x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;E=1;w=n+700;S(110,.5,'sawtooth');if(s>b){b=s;try{localStorage.spot=b}catch(e){}}}
+let dx,dy,vx,vy,ct,lx,ly,tx,ty,m,g,in1
+let N=()=>{s=0;g=0;dx=lx=tx=W/2;dy=ly=ty=H/2;vx=60;vy=40;ct=1;m=1;on=1}
+onpointerdown=v=>{if(on){tx=v.clientX;ty=v.clientY}else if(performance.now()>w)N()}
+onpointermove=v=>{if(on){tx=v.clientX;ty=v.clientY}}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;R(0,0,W,H,'#08080f');x.shadowBlur=12
+if(on){g+=e;ct-=e;let sp=80+g*5,r=M.max(38,85-g),T0=150,B=H-60
+if(ct<0){ct=.5+M.random()*1.2;let q=M.random()*P2;vx=M.cos(q);vy=M.sin(q);if(M.random()<.2)vx=vy=0}
+let n2=M.hypot(vx,vy)||1;dx+=vx/n2*sp*e*(vx||vy?1:0);dy+=vy/n2*sp*e*(vx||vy?1:0)
+if(dx<30)dx=30,vx=Z(vx);if(dx>W-30)dx=W-30,vx=-Z(vx);if(dy<T0)dy=T0,vy=Z(vy);if(dy>B)dy=B,vy=-Z(vy)
+let f=M.min(1,e*14);lx+=(tx-lx)*f;ly+=(ty-ly)*f
+in1=M.hypot(dx-lx,dy-ly)<r
+if(in1){s+=e*10;m=M.min(1,m+e*.25)}else{m-=e*(.45+g*.01);if(m<=0){s=s|0;O(n)}}
+x.shadowBlur=0;let G=x.createRadialGradient(lx,ly,0,lx,ly,r);G.addColorStop(0,'#fff6c8');G.addColorStop(1,'#fff6c800');x.fillStyle=G;x.fillRect(0,0,W,H);x.shadowBlur=14
+let cl=in1?'#f4c':'#535',k2=M.sin(g*12)*8
+D(dx,dy-30,9,cl);R(dx-7,dy-20,14,26,cl);R(dx-14+k2/2,dy+6,6,18,cl);R(dx+8-k2/2,dy+6,6,18,cl);R(dx-22,dy-18-k2,8,5,cl);R(dx+14,dy-18+k2,8,5,cl)
+R(0,T0-40,W,2,'#334');R(W/2-80,96,160*M.max(0,m),8,m<.3?'#f44':'#fd4')
+T(s|0,70,40)}else{x.shadowBlur=16;T('SPOTLIGHT',H/2-40,44);T(E?`Score ${s}   Best ${b}`:'Drag the light to keep the dancer in it.',H/2,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#9cf')}
+requestAnimationFrame(F)}
+F(0)</script>

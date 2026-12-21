@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset=utf-8><title>Quake</title><meta name=icon content=🍻><meta name=theme-color content=#10141c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#10141c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,Q=M.random,k=devicePixelRatio,W=innerWidth,H=innerHeight,s=0,b=0,on=0,w=0,h=0,l=0,A,E=0,X0=0
+try{b=+localStorage.quakb||0}catch(e){}
+let S=(f,d=.12,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowBlur=0;x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=()=>{on=0;E=1;b=M.max(b,s);w=performance.now()+700;try{localStorage.quakb=b}catch(e){}S(90,.5,'sawtooth')}
+onpointerdown=e=>{h=1;X0=e.clientX;on?U():performance.now()>w&&(N(),on=1,S(440))}
+onpointerup=onpointercancel=()=>h=0
+let fx,q,sl,sv,wt,tt,cv,pc,f1,f2,p1,p2,Z=[]
+let N=()=>{fx=sl=sv=tt=cv=s=0;wt=1;pc=W/2;f1=4+Q()*2;f2=6.5+Q()*2;p1=Q()*9;p2=Q()*9;Z=[]}
+let U=()=>{}
+onpointermove=e=>{h&&(fx+=e.clientX-X0,X0=e.clientX)}
+let G=(e,n)=>{let y=H*.6,a=M.min(130,20+tt*4),C
+q=a*(.6*M.sin(f1*tt+p1)+.4*M.sin(f2*tt+p2));C=W/2+q+fx
+if(on){tt+=e;s=+tt.toFixed(1);let nv=(C-pc)/e;sv-=(nv-cv)*.028;sv+=(-36*sl-3*sv)*e;sl+=sv*e;cv=nv
+if(M.abs(sl)>1){wt-=(M.abs(sl)-.9)*e*2.5;Q()<.5&&Z.push([C+(sl>0?-40:40),y-80,(sl>0?-1:1)*(60+Q()*80),-100]);n%200<20&&S(300,.05)}
+if(wt<=0)wt=0,O()}
+pc=C
+x.fillStyle='#345';for(let i=-1;i<W/40+1;i++)x.fillRect(i*40+q%40,y+64,20,4)
+x.fillStyle=x.shadowColor='#4ef3';x.fillRect(W/2-1,150,2,H)
+let o=sl*.45,lv=y+60-120*wt*.9
+x.save();x.beginPath();x.moveTo(C-50,y-60);x.lineTo(C+50,y-60);x.lineTo(C+38,y+60);x.lineTo(C-38,y+60);x.closePath();x.clip()
+x.fillStyle=x.shadowColor='#3af';x.beginPath();x.moveTo(C-60,lv+60*M.tan(o));x.lineTo(C+60,lv-60*M.tan(o));x.lineTo(C+60,y+70);x.lineTo(C-60,y+70);x.fill();x.restore()
+x.strokeStyle=x.shadowColor='#def';x.lineWidth=4;x.beginPath();x.moveTo(C-50,y-60);x.lineTo(C-38,y+60);x.lineTo(C+38,y+60);x.lineTo(C+50,y-60);x.stroke()
+for(let d of Z){d[3]+=600*e;d[0]+=d[2]*e;d[1]+=d[3]*e;D(d[0],d[1],4,'#3af')}Z=Z.filter(d=>d[1]<H)
+T(s.toFixed(1)+'s',80,40);x.fillStyle='#234';x.fillRect(W/2-60,104,120,8);x.fillStyle='#3af';x.fillRect(W/2-60,104,120*wt,8)}
+let F=n=>{let e=M.max(.001,M.min(.03,(n-l)/1e3));l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#10141c';x.fillRect(0,0,W,H);x.shadowBlur=14
+G(e,n)
+if(!on){x.shadowBlur=0;x.fillStyle='#000b';x.fillRect(0,0,W,H);T('QUAKE',H/2-30,44);T(E?`Score ${s}   Best ${b}`:'Drag to keep the cup on the line.',H/2+10,E?22:16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}
+requestAnimationFrame(F)}
+N();F(0)</script>

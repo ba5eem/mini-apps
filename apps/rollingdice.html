@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dice Dash</title><meta name=icon content=♣️><meta name=theme-color content=#213><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#213;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+const K='dicedash',BG='#213',NAME='DICE DASH',HELP='Tap when the die shows the gold number.'
+let x=c.getContext('2d'),M=Math,P=M.PI*2,R=M.random,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0
+try{b=+localStorage[K]||0}catch(e){}
+let S=(f,d=.1,y='square')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(1e-3,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f,g=0)=>{x.shadowBlur=g;x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill();x.shadowBlur=0}
+let T=(m,y,z,f='#fff')=>{x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;E=1;b=M.max(b,s);w=n+600;try{localStorage[K]=b}catch(e){}S(110,.5,'sawtooth')}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=BG;x.fillRect(0,0,W,H)
+G(e,n);if(!on){x.fillStyle=BG+'c';x.fillRect(0,H/2-90,W,170);T(NAME,H/2-30,M.min(44,W/9));T(E?`Score ${s}   Best ${b}`:HELP,H/2+10,E?22:15,'#cde');T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18,'#fd4')}
+requestAnimationFrame(F)}
+onpointerdown=v=>{on?U(v,performance.now()):performance.now()>w&&N()}
+let f=1,g=3,ft=0,iv,q,tl,fl=0,rt=0,Q=['4','08','048','0268','02468','023568']
+let N=()=>{s=0;iv=.6;q=0;tl=5;g=1+R()*6|0;on=1;E=0}
+let Y=(X,Y2,z,n,cl,r)=>{x.save();x.translate(X,Y2);x.rotate(r);x.shadowBlur=20;x.shadowColor=cl;x.fillStyle='#fff';x.beginPath();x.roundRect(-z/2,-z/2,z,z,z*.18);x.fill();x.shadowBlur=0;for(let p of Q[n-1])D((p%3-1)*z*.28,((p/3|0)-1)*z*.28,z*.09,cl);x.restore()}
+let U=(v,n)=>{if(f==g){s++;fl=1;S(500+s*20);S(750+s*20,.15,'triangle');iv=M.max(.17,.6*M.pow(.93,s));tl=M.max(2.2,5-s*.1);let o=g;while(g==o)g=1+R()*6|0;q=0;ft=iv}else{fl=0;O(n)}}
+let G=e=>{if(on){ft-=e;tl-=e;if(tl<0)O(l);if(ft<0){ft=iv;let o=f;if(++q>3)f=g;else while(f==o)f=1+R()*6|0;if(f==g)q=0;rt=(R()-.5)*.5;S(220,.03)}}
+let z=M.min(W*.5,220);fl=M.max(0,fl-e*3)
+x.fillStyle='#fd4';x.font='15px system-ui';x.fillText('STOP ON',W/2,H*.2-52);Y(W/2,H*.2,70,g,'#fd4',0)
+Y(W/2,H*.55,z,f,f==g&&!on?'#fd4':'#a6f',on?rt:0)
+if(fl)D(W/2,H*.55,z*(1+(1-fl)*.6),`rgba(255,220,80,${fl*.4})`)
+if(on){T(s,H*.55+z/2+70,48);x.fillStyle='#a6f';x.fillRect(W*.2,H*.55+z/2+20,W*.6*M.max(0,tl)/M.max(2.2,5-s*.1),6)}}
+F(0)
+</script>

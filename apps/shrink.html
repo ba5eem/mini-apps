@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pinhole</title><meta name=icon content=🐭><meta name=theme-color content=#102><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#102;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math.random,Q=Math.hypot
+try{b=+localStorage.shrink||0}catch(e){}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),n=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z)=>{x.shadowBlur=0;x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=()=>{on=0;b=Math.max(b,s);w=performance.now()+600;S(110,.5);try{localStorage.shrink=b}catch(e){}}
+let r,hd=0,L,Z,t,px,py
+let N=()=>{W=innerWidth;H=innerHeight;s=0;r=34;L=[];Z=[];t=1;on=1}
+onpointerdown=()=>{hd=1;if(!on&&performance.now()>w)N()}
+onpointerup=onpointercancel=()=>hd=0
+let G=e=>{px=W*.3;py=H/2+20;if(on){let v=150+s*5;r+=Math.sign((hd?9:34)-r)*Math.min(Math.abs((hd?9:34)-r),110*e);t-=e*v
+if(t<0){t=Math.max(170,300-s*4);let g=10+M()*16;L.push([W+20,g,0]);Z.push([W+20+t/2,(M()<.5?-1:1)*(18+M()*20)])}
+L.forEach(o=>{o[0]-=v*e;if(Math.abs(o[0]-px)<13+r&&r>o[1]-1)O();if(!o[2]&&o[0]<px-13-r){o[2]=1;s++;S(400,.06)}})
+Z=Z.filter(o=>{o[0]-=v*e;if(Q(o[0]-px,o[1])<r+6){s+=2;S(900,.1);return 0}return o[0]>-20})
+L=L.filter(o=>o[0]>-30)}
+L.forEach(o=>{x.fillStyle=x.shadowColor='#c4f';x.fillRect(o[0]-13,0,26,py-o[1]);x.fillRect(o[0]-13,py+o[1],26,H)})
+Z.forEach(o=>D(o[0],py+o[1],6,'#fd4'));D(px,py,r,'#4fe')}
+N();on=0
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#102';x.fillRect(0,0,W,H);x.shadowBlur=14
+G(e,n);if(!on){x.shadowBlur=0;x.fillStyle='#000a';x.fillRect(0,H/2-90,W,170);T('PINHOLE',H/2-30,44);T(w?`Score ${s}   Best ${b}`:'Hold to shrink through gaps. Let go to grow.',H/2+10,w?22:15);T(b&&!w?`Best ${b}. Tap to play`:'Tap to play',H/2+46,18)}else T(s,80,44)
+requestAnimationFrame(F)}
+F(0)</script>

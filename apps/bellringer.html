@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bell Ringer</title><meta name=icon content=🔕><meta name=theme-color content=#1a1226><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1226;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,on=0,s=0,b=0,w=0,l=0,A,p,h,v,L,K,f=0,m='',Q=Math.PI
+try{b=+localStorage.bell||0}catch(e){}
+let S=(q,d=.3,g=.2,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),G=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=q;G.gain.setValueAtTime(g,t);G.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(G).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let T=(q,X,Y,z,c='#fff')=>{x.fillStyle=c;x.font='bold '+z+'px system-ui';x.fillText(q,X,Y)}
+let N=()=>{p=-Q/2;h=-1;v=3;s=0;K={};on=1;m=''}
+let Z=n=>n<3?0:K[n]??(K[n]=Math.random()<Math.min(.35,s*.02))
+let X=r=>{v--;f=-.4;m=r;S(150,.4,.25,'sawtooth');if(navigator.vibrate)navigator.vibrate(80);if(v<1){on=0;b=Math.max(b,s);w=performance.now()+700;try{localStorage.bell=b}catch(e){}}}
+onpointerdown=()=>{if(!on){performance.now()>w&&N();return}
+let n=Math.round(p/Q),d=Math.abs(p-n*Q),z=Math.max(.14,.34-s*.005)
+if(d<z&&n>h){h=n;if(Z(n))X('That one was a rest!');else{s++;f=.5;m='';S(523*(1+n%3/4),1.2,.25);S(1046,.5,.06)}}else X('Too early')}
+let F=t=>{let e=Math.min(.03,(t-l)/1e3);l=t
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#1a1226';x.fillRect(0,0,W,H)
+L=H*.5;let u=W/2,y0=H*.2,z=Math.max(.14,.34-s*.005)
+if(on){p+=e*(2.4+s*.06);let n=Math.round(p/Q);if(p>n*Q+z&&n>h){h=n;Z(n)?s+=0:X('Missed the pull')}}
+let a=on?Math.sin(p)*(.7+.15*Math.sin(p*.13)):Math.sin(t/700)*.4,ex=u+Math.sin(a)*L,ey=y0+Math.cos(a)*L,nx=Math.round((p||0)/Q),R=on&&Z(nx+(p>nx*Q?1:0))
+x.strokeStyle=R?'#f4666a':'#fd5';x.globalAlpha=.25;x.lineWidth=30;x.beginPath();x.arc(u,y0,L,Q/2-z*.6,Q/2+z*.6);x.stroke();x.globalAlpha=1
+f*=.92;let j=Math.sin(t/40)*f*.3
+x.save();x.translate(u,y0);x.rotate(j);x.fillStyle='#d9a33a';x.shadowColor='#fd5';x.shadowBlur=f>0?30:8;x.beginPath();x.moveTo(-40,40);x.quadraticCurveTo(-34,-30,0,-34);x.quadraticCurveTo(34,-30,40,40);x.closePath();x.fill();x.fillStyle='#8a5e1c';x.beginPath();x.arc(0,44,9,0,7);x.fill();x.restore();x.shadowBlur=0
+x.strokeStyle='#cbb';x.lineWidth=4;x.beginPath();x.moveTo(u,y0);x.lineTo(ex,ey);x.stroke()
+x.fillStyle=R?'#f4666a':'#e44f8a';x.shadowColor=x.fillStyle;x.shadowBlur=16;x.fillRect(ex-9,ey-30,18,44);x.shadowBlur=0
+if(on){T(s,u,y0+L+90,48);T('♥'.repeat(v),u,y0+L+125,22,'#f68');T(R?'Rest: don’t pull':m,u,y0+L+155,17,R?'#f8a':'#bbc')}
+else{T('BELL RINGER',u,H*.79,38);T(K?`Rang ${s}   Best ${b}`:'Tap as the rope swings lowest.',u,H*.79+36,18);T(K?'':'Red mark: let it pass.',u,H*.79+62,16,'#f8a');T(b&&!K?`Best ${b}. Tap to play`:'Tap to play',u,H*.79+96,18,'#fd5')}
+requestAnimationFrame(F)}
+F(0)</script>

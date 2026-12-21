@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pogo</title><meta name=icon content=🤹‍♂️><meta name=theme-color content=#0f1a26><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0f1a26;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,l=0,on=0,w=0,b=0,s=0,A,E,n0=0,bg='#0f1a26'
+try{b=+localStorage.jumpingjack||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,X,Y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,X,Y)}
+let Z=(f,d,y)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let O=()=>{on=0;b=Math.max(b,s);w=n0+600;Z(110,.5,'sawtooth');try{localStorage.jumpingjack=b}catch(e){}}
+let M=(t,h)=>{T(t,W/2,H/2-30,44);T(E?'Score '+s+'   Best '+b:h,W/2,H/2+10,E?22:15);T(b&&!E?'Best '+b+'. Tap to play':'Tap to play',W/2,H/2+46,18)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n0=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=bg;x.fillRect(0,0,W,H);U(e,n);requestAnimationFrame(F)}
+let X,Yp,V,G,K,h=0,cp,cc,lst
+let NT=()=>{let a=K[K.length-1][1],d=Math.min(1,X/6e3+.15),g=50+Math.random()*(60+170*d);K.push([a+g,a+g+90+Math.random()*(220-110*d)])}
+let N=()=>{X=60;Yp=0;V=480;cp=0;cc=0;K=[[-200,320]];s=0;E=1;on=1;lst=0}
+let On=()=>K.some(q=>X>q[0]-6&&X<q[1]+6)
+onpointerdown=v=>{if(v.clientY<120)return;if(on)h=1;else if(n0>w)N()}
+onpointerup=onpointercancel=()=>{h=0;if(on&&cp){V=480+Math.min(cc,.6)*1250;cp=0;cc=0;Z(300,.25,'square')}}
+let U=e=>{G=H*.7;let vx=170+Math.min(X/40,160),cx=(X||0)-W*.3
+if(on){while(K[K.length-1][1]<X+W*1.5)NT();K=K.filter(q=>q[1]>cx-50)
+if(cp){cc+=e;X+=vx*.35*e;if(!On())cp=0}else{X+=vx*e;Yp+=V*e;V-=1400*e
+if(Yp<=0&&V<0){if(Yp>-20&&On()){Yp=0;if(h){cp=1;cc=0;Z(150,.1)}else{V=480;Z(440,.06)}}else if(Yp<-260)O()}}
+let m=X/100|0;if(m>s){s=m}}
+x.fillStyle='#4ef';x.shadowColor='#4ef';x.shadowBlur=12;if(K)for(let q of K){x.fillRect(q[0]-cx,G,q[1]-q[0],10)}x.shadowBlur=0;x.fillStyle='#14324a';if(K)for(let q of K)x.fillRect(q[0]-cx,G+10,q[1]-q[0],H-G)
+if(K){let u=X-cx,y=G-Yp,sq=cp?Math.min(cc,.6)*40:0;x.strokeStyle='#fd4';x.lineWidth=4;x.beginPath();x.moveTo(u,y);x.lineTo(u,y-46+sq);x.stroke();x.fillStyle='#fd4';x.fillRect(u-14,y-22+sq*.5,28,5)
+x.strokeStyle='#ccc';x.lineWidth=2;x.beginPath();for(let i=0;i<6;i++)x.lineTo(u+(i%2?6:-6),y-4-i*(18-sq*.4)/6);x.stroke()
+D(u,y-78+sq,12,'#f7a');x.fillStyle='#f46';x.fillRect(u-10,y-66+sq,20,22)
+if(cp){x.fillStyle='#f46';x.fillRect(u-30,y-110,60*Math.min(cc,.6)/.6,6)}}
+if(on)T(s+' m',W/2,90,40);else M('POGO','Hold on landing to squash the spring. Let go to leap gaps.')}
+F(0)</script>
