@@ -16,6 +16,8 @@ struct ScanScreen: View {
         case link(URL), damaged, other, noCodeInPhoto
         /// A colour code that hasn't given all three layers yet. These are the inks of the missing ones.
         case colorMissed([String])
+        /// The nano app that was just closed is still in view, so it stays shut until asked for.
+        case justClosed(Found)
     }
 
     /// False while something else is in front, so the camera rests.
@@ -32,6 +34,8 @@ struct ScanScreen: View {
     @State private var notice: Notice?
     @State private var colorRetry = 0
     @State private var colorFresh = 0
+    /// The just-closed nano app whose card the person dismissed, so the card doesn't come straight back.
+    @State private var hushed: String?
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
@@ -94,7 +98,7 @@ struct ScanScreen: View {
             .environment(\.colorScheme, .dark)
         } else if cameraStatus == .authorized {
             ScannerView(isActive: isActive && scenePhase == .active, colorRetry: colorRetry, colorFresh: colorFresh,
-                        onScan: { read($0, fromCamera: true) },
+                        onScan: { read($0, fromCamera: !$1) },
                         onColorMiss: { if isActive { notice = .colorMissed($0) } })
         } else {
             Color.black   // not asked yet
@@ -181,8 +185,22 @@ struct ScanScreen: View {
                 }
                 .buttonStyle(.ink)
                 .padding(.top, 6)
+            case .justClosed(let found):
+                Text("You just closed \(found.app.title)").font(.headline)
+                Text("Its code is still in view.").font(.subheadline).foregroundStyle(.secondary)
+                Button {
+                    self.notice = nil
+                    onFound(found)
+                } label: {
+                    Label("Open it again", systemImage: "arrow.counterclockwise").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.ink)
+                .padding(.top, 6)
             }
-            Button("Dismiss") { self.notice = nil }
+            Button("Dismiss") {
+                if case .justClosed(let found) = notice { hushed = found.id }
+                self.notice = nil
+            }
                 .font(.subheadline.weight(.semibold))
                 .frame(minHeight: 44)
         }
@@ -199,7 +217,12 @@ struct ScanScreen: View {
         switch ScanResult(texts) {
         case .app(let app):
             // A code that was just closed stays quiet while it is still in view.
-            if fromCamera && pause.value.shouldSkip(app.id) { return }
+            if fromCamera && pause.value.shouldSkip(app.id) {
+                // Say why nothing opens, with a way to open it anyway.
+                if hushed != app.id, let found = Found(in: texts) { notice = .justClosed(found) }
+                return
+            }
+            hushed = nil
             notice = nil
             if let found = Found(in: texts) { onFound(found) }
         case .link(let url): notice = .link(url)

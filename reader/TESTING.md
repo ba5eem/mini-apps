@@ -73,6 +73,13 @@ Later the same day, with the third build: it opens the app, but the camera does 
 
 | C7 | When the camera does nothing with a colour code in view, tap the three-circles button | One shutter sound, then the found screen or the card. |
 
+With the fourth build: from a fresh start the camera noticed the colour code every time. After closing the app with the code still in view, nothing happened, and the button didn't open it either. So the cause was the quiet rule, not the live camera: the button's picture was read, then thrown away as "just closed". The fifth build lets the button and "Try again" open the app whatever was just closed, and shows a card when a just-closed code is still in view (this is for ordinary codes too).
+
+| C8 | Open a code's app, close it without keeping it, and keep the camera on the code | A card: "You just closed …", with "Open it again". No shutter sound. |
+| C9 | On that card, tap "Open it again" | The found screen opens. |
+| C10 | On that card, tap Dismiss and keep the camera on the code | The card stays away. Point away for three seconds and back: the app opens. |
+| C11 | After closing a colour code's app, tap the three-circles button with the code in view | One shutter sound, then the found screen. |
+
 ## What did not change
 
 Pages can now show `alert()`, `confirm()` and `prompt()` (before, WebKit skipped them silently). The network block, per-app storage, the hardware bridge, the bundle identifier, the `miniapp:` address and the saved-data keys.
