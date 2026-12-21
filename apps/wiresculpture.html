@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Wire Sculpture</title><meta name=icon content=⚜️><meta name=theme-color content=#15171c><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100dvh;background:#15171c;color:#eee;font:600 15px system-ui;overflow:hidden;touch-action:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}p{position:fixed;top:68px;left:20px;right:20px;text-align:center;margin:0;opacity:.65;pointer-events:none}#b{position:fixed;left:8px;right:8px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:7px}button{font:inherit;color:#eee;border:0;border-radius:13px;background:#ffffff1c;height:48px;padding:0}</style><canvas id=c></canvas><p id=t>One unbroken wire. Draw to bend it, then turn it to draw in depth.</p><div id=b><button id=l>◀ Turn</button><button id=sp></button><button id=r>Turn ▶</button><button id=mt></button><button id=un>Undo</button><button id=cl></button><button id=nw>Example</button><button id=ti></button></div><script>
+let x=c.getContext('2d'),W,H,D,U,P=[],S=[],a=.4,va=0,spin=1,mi=0,cur,q=0,th=1,
+M=[['Copper',28,70],['Silver',210,8],['Gold',45,85]]
+try{let o=JSON.parse(localStorage.wire);P=o.P;S=o.S;mi=o.m}catch(e){}
+let sv=()=>{try{localStorage.wire=JSON.stringify({P,S,m:mi})}catch(e){}},
+ex=()=>{P=[];S=[0];for(let i=0;i<=90;i++){let u=i*.21,r=.45-i*.004;P.push([+(Math.cos(u)*r).toFixed(3),+(.75-i*.016).toFixed(3),+(Math.sin(u)*r).toFixed(3)])}},
+pr=([X,Y,Z])=>{let px=X*Math.cos(a)+Z*Math.sin(a),pz=-X*Math.sin(a)+Z*Math.cos(a),s=3/(3+pz);return[W/2+px*s*U,H*.46+Y*s*U,pz]},
+dr=()=>{x.fillStyle='#15171c';x.fillRect(0,0,W,H);let fy=H*.46+.95*U,[n,h,l]=M[mi];x.fillStyle='#ffffff08';x.beginPath();x.ellipse(W/2,fy,U*.8,U*.14,0,0,7);x.fill();x.strokeStyle='#0008';x.lineWidth=3*D;x.beginPath();P.forEach(p=>{let q2=pr(p);x.lineTo(q2[0],fy+(q2[2]*.14-(.95-p[1])*.02)*U)});x.stroke();
+let G=[];for(let i=1;i<P.length;i++){let A=pr(P[i-1]),B=pr(P[i]);G.push([A,B,(A[2]+B[2])/2])}G.sort((u,v)=>v[2]-u[2]);x.lineCap='round';for(let[A,B,z]of G){x.strokeStyle=`hsl(${h},${l}%,${46-z*28}%)`;x.lineWidth=(th?4:2.2)*D*(1-z*.3);x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke();x.strokeStyle=`hsla(${h},${l}%,92%,.5)`;x.lineWidth*=.3;x.beginPath();x.moveTo(A[0]-D,A[1]-D);x.lineTo(B[0]-D,B[1]-D);x.stroke()}},
+rs=()=>{D=devicePixelRatio;W=c.width=innerWidth*D;H=c.height=innerHeight*D;U=Math.min(W*.44,H*.3)},
+ui=()=>{sp.textContent=spin?'Stop':'Spin';mt.textContent=M[mi][0];cl.textContent=q?'Sure?':'Clear';ti.textContent=th?'Thick':'Thin'},
+tw=e=>{let u=(e.clientX*D-W/2)/U,v=(e.clientY*D-H*.46)/U;return[+(u*Math.cos(a)).toFixed(3),+v.toFixed(3),+(u*Math.sin(a)).toFixed(3)]},
+go=f=>()=>{f();q=f==K?q:0;ui();sv()},K=()=>{if(q)P=[],S=[];q=!q}
+c.onpointerdown=e=>{if(e.clientY<120)return;cur=1;spin=0;t.style.opacity=0;S.push(P.length);P.push(tw(e));ui()}
+c.onpointermove=e=>{if(!cur)return;let p=tw(e),o=pr(P[P.length-1]),s=pr(p);if(Math.hypot(s[0]-o[0],s[1]-o[1])>7*D)P.push(p)}
+onpointerup=onpointercancel=()=>{if(cur){cur=0;if(P.length>3e3)P=P.slice(-3e3);sv()}}
+l.onclick=go(()=>{va=-.5;spin=0});r.onclick=go(()=>{va=.5;spin=0})
+sp.onclick=go(()=>spin^=1);mt.onclick=go(()=>mi=(mi+1)%3);ti.onclick=go(()=>th^=1)
+un.onclick=go(()=>{let i=S.pop();if(i!=null)P=P.slice(0,i||0)})
+cl.onclick=go(K);nw.onclick=go(ex)
+let lt=0;(function f(T){let d=Math.min(.05,(T-lt)/1e3||0);lt=T;if(spin)a+=d*.5;if(va){let s=Math.sign(va)*Math.min(Math.abs(va),d*2.5);a+=s;va-=s}dr();requestAnimationFrame(f)})(0)
+if(!P.length)ex();onresize=rs;ui();rs()
+</script>

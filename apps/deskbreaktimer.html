@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Desk Break Timer</title><meta name=icon content=🧑‍💻><meta name=theme-color content=#1e3a8a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 18px max(24px,env(safe-area-inset-bottom));background:#1e3a8a;color:#fff;font:600 17px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:background .4s}body.b{background:#15803d}h1{margin:0;font-size:22px}#h{opacity:.9;margin:20px 0 0}#o{font:800 min(26vw,110px)/1.1 system-ui;font-variant-numeric:tabular-nums}#q{height:10px;border-radius:5px;background:#fff3;overflow:hidden}#q i{display:block;height:100%;width:0;background:#fff}.r{display:flex;gap:8px;margin:10px 0;align-items:center}.r span{width:66px;text-align:left;font-size:15px}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:50px}.on{background:#fff;color:#1e3a8a}#g{width:100%;min-height:80px;font-size:24px;background:#fff;color:#1e3a8a;margin-top:6px}p{opacity:.9}</style><h1>Desk Break Timer</h1><p id=h>Ready to focus</p><div id=o>50:00</div><div id=q><i id=bar></i></div><p id=t>Work, then stand up and move. The chime tells you when.</p><div class=r id=W><span>Work</span></div><div class=r id=K><span>Break</span></div><button id=g>Start</button><p id=c></p><script>
+let w=50,k=5,ph=0,end=0,tot,A,C={},d=new Date().toDateString(),bz=x=>self.mini&&mini('buzz',x).catch(_=>0)
+let I=['Stand up and stretch your arms overhead','Walk to refill your water','Roll your shoulders ten times','Look out of a window','Walk up and down some stairs','Do ten slow calf raises','Stretch your chest in a doorway','Take a lap of the room']
+try{C=JSON.parse(localStorage.dbt)||{}}catch(e){}if(C.d!=d)C={d,n:0}
+try{w=+localStorage.dbw||50;k=+localStorage.dbk||5}catch(e){}
+let sv=()=>{try{localStorage.dbt=JSON.stringify(C);localStorage.dbw=w;localStorage.dbk=k}catch(e){}}
+let ch=()=>{try{A=A||new AudioContext;A.resume();[660,880,990].map((f,i)=>{let o=A.createOscillator(),g=A.createGain(),z=A.currentTime+i*.25;g.gain.setValueAtTime(.3,z);g.gain.exponentialRampToValueAtTime(.001,z+.6);o.frequency.value=f;o.connect(g).connect(A.destination);o.start(z);o.stop(z+.6)})}catch(e){}}
+let fm=s=>(s/60|0)+':'+String(s%60|0).padStart(2,0)
+let opt=(el,L,get,set)=>L.map(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{if(ph)return;set(v);sv();dr()};el.append(b);b.v=v})
+opt(W,[30,45,50,60],()=>w,v=>w=v);opt(K,[3,5,10],()=>k,v=>k=v)
+let dr=()=>{W.querySelectorAll('button').forEach(b=>b.className=b.v==w?'on':'');K.querySelectorAll('button').forEach(b=>b.className=b.v==k?'on':'');c.textContent=C.n?C.n+' break'+(C.n>1?'s':'')+' taken today':'Breaks you finish today are counted here.';if(!ph)o.textContent=fm(w*60),bar.style.width=0}
+let go=p=>{ph=p;tot=(p==1?w:k)*60;end=Date.now()+tot*1e3;document.body.className=p==2?'b':'';g.textContent=p?'Stop':'Start'
+h.textContent=p==1?'Focus time':p==2?'Break: stand up!':'Ready to focus';if(p==2)t.textContent=I[Math.random()*I.length|0]+'.';else if(p==1)t.textContent='Next break at '+new Date(end).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.';dr()}
+setInterval(()=>{if(!ph)return;let r=(end-Date.now())/1e3
+if(r<=0){ch();if(ph==1){bz('heavy');go(2)}else{C.n++;sv();bz('success');go(1)}return}
+o.textContent=fm(Math.ceil(r));bar.style.width=(1-r/tot)*100+'%'},250)
+g.onclick=()=>{ch();ph?(go(0),t.textContent='Stopped. Tap Start when you sit back down.'):go(1)}
+dr()</script>

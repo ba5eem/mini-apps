@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Coin Pusher</title><meta name=icon content=💴><meta name=theme-color content=#2a1240><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2a1240;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,M=Math,W,H,b=0,on=0,l=0,w=0,cx,P,yt,ye,r,py,C=[],bk,won,t=0,cd=0,q=0,fx=[],dn
+try{b=+localStorage.pushB||0}catch(e){}
+let T=(s,X,Y,z,c)=>{x.fillStyle=c||'#fff';x.font='bold '+z+'px system-ui';x.fillText(s,X,Y)}
+let D=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let add=(X,Y)=>C.push({x:X,y:Y,g:M.random()<.1})
+let fill=()=>{C=[];py=yt+P*.4;for(let i=0;i<80;i++)add(cx+(M.random()-.5)*P*.9,yt+P*.4+M.random()*(ye-yt-P*.45));for(let i=0;i<40;i++)rel();C=C.filter(a=>a.y<ye-r)}
+let N=()=>{fill();bk=20;won=0;on=1;q=t;dn=0}
+let rel=()=>{for(let a of C){if(a.y<py+r)a.y=py+r;a.x=M.max(cx-P/2+r,M.min(cx+P/2-r,a.x))}
+for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){let a=C[i],e=C[j],X=e.x-a.x,Y=e.y-a.y,h=M.hypot(X,Y)||1,o=2*r-h;if(o>0){o/=2*h;a.x-=X*o;a.y-=Y*o;e.x+=X*o;e.y+=Y*o}}}
+onpointerdown=e=>{if(!on){l>w&&N();return}if(e.y<120||!bk||t<cd)return;bk--;cd=t+.2;q=t;add(M.max(cx-P/2+r,M.min(cx+P/2-r,e.x)),py+r+1);try{self.mini&&mini('buzz','light').catch(()=>0)}catch(e){}}
+let F=z=>{let e=M.min(.04,(z-l)/1e3);l=z;t+=e
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#2a1240';x.fillRect(0,0,W,H)
+cx=W/2;P=M.min(W*.9,380);yt=150;ye=M.min(H*.8,yt+P*1.15);r=P*.062;py=yt+P*.12+P*.14*(1-M.cos(t*2.2))
+x.fillStyle='#4b2378';x.fillRect(cx-P/2,yt,P,ye-yt);x.fillStyle='#e33';x.fillRect(cx-P/2,ye,P*.2,H);x.fillRect(cx+P*.3,ye,P*.2,H);x.fillStyle='#fd4';x.fillRect(cx-P*.3,ye,P*.6,H)
+x.fillStyle='#2a1240';x.fillRect(cx-P/2,ye+8,P,H);on||C.length||fill()
+if(on){rel();rel();rel();C=C.filter(a=>{if(a.y<ye)return 1;let v=M.abs(a.x-cx)<P*.3?a.g?5:1:0;won+=v;bk+=v;fx.push([a.x,ye+30,v?'+'+v:'×',1]);return 0})
+if(!bk&&t-q>4&&!dn){dn=1;on=0;b=M.max(b,won);w=l+800;try{localStorage.pushB=b}catch(e){}}}
+for(let a of C){D(a.x,a.y,r,a.g?'#c80':'#889');D(a.x,a.y,r*.8,a.g?'#fc3':'#ccd');D(a.x,a.y,r*.45,a.g?'#eb2':'#aab')}
+x.fillStyle='#1a0a2a';x.fillRect(cx-P/2,yt-20,P,py-yt+20);x.fillStyle='#b9c';x.fillRect(cx-P/2,py-5,P,5)
+fx=fx.filter(f=>{f[3]-=e;T(f[2],f[0],f[1]+30*(1-f[3]),22,f[2]=='×'?'#f77':'#fd4');return f[3]>0})
+T(`Coins ${bk??20}`,cx-P/4,78,22);T(`Won ${won??0}`,cx+P/4,78,22,'#fd4');T(`Best ${b}`,cx,108,14,'#b9c')
+if(on)T('Tap left or right to drop a coin there',cx,H-30,14,'#b9c');else{x.fillStyle='#000b';x.fillRect(0,H*.36,W,170);T('COIN PUSHER',cx,H*.36+56,34);T(won!=null?`You won ${won} coins`:'Drop coins to push others off the gold edge.',cx,H*.36+94,won!=null?22:15);T('Gold coins are worth 5. Tap to play',cx,H*.36+128,14,'#b9c')}
+requestAnimationFrame(F)}
+F(0)</script>

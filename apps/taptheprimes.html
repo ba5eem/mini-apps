@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tap the Primes</title><meta name=icon content=2️⃣><meta name=theme-color content=#123a4a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#123a4a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:64px;font-size:26px}p{margin:0 0 8px;opacity:.9}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}#g.o{grid-template-columns:1fr}.y{background:#2b6!important}.z{background:#d33!important}.m{background:#fd3;color:#222}#f{position:relative;flex:1;overflow:hidden;border-radius:20px;background:#0003;margin-bottom:10px}#f button{position:absolute;width:72px;height:72px;border-radius:50%;background:#2a7f9e;font-size:24px;min-height:0}#f .y{background:#2b6}#f .z{background:#d33}#h{min-height:2.7em}</style><p id=t></p><div id=f></div><p id=h></p><div id=g class=o></div><script>
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}},P=n=>{if(n<2)return 0;for(let i=2;i*i<=n;i++)if(n%i==0)return 0;return 1}
+let b=+save('b')||0,s,L=3,B=[],run,last,acc,sp,mx
+let info=()=>t.textContent='Score '+(s||0)+' · '+'♥'.repeat(Math.max(L,0)||0)+' · Best '+b
+let menu=m=>{h.textContent=m;let e=document.createElement('button');e.textContent=s==null?'Start':'Play again';e.className='m';e.onclick=go;g.replaceChildren(e)}
+let go=()=>{s=0;L=3;sp=60;mx=30;acc=0;f.replaceChildren();B=[];g.replaceChildren();h.textContent='Tap every prime. Leave the rest.';info();run=1;last=0;requestAnimationFrame(step)}
+let hurt=(e,m)=>{L--;h.textContent=m;info();if(L<1)end()}
+let add=()=>{let v,pr=Math.random()<.4;do v=2+Math.random()*mx|0;while(P(v)!=pr);let e=document.createElement('button');e.textContent=v;e.style.left=Math.random()*(f.clientWidth-72)+'px';let o={e,y:-72,v,d:0};e.onpointerdown=()=>{if(o.d||!run)return;o.d=1;if(P(v)){s++;e.className='y';info();sp+=2;if(s%5==0)mx=Math.min(mx+15,200)}else{e.className='z';hurt(e,v+' = '+fac(v))}setTimeout(()=>e.remove(),250)};f.append(e);B.push(o)}
+let fac=n=>{let r=[];for(let i=2;n>1;)n%i?i++:(r.push(i),n/=i);return r.join(' × ')}
+let step=t=>{if(!run)return;let dt=last?Math.min(t-last,50)/1e3:0;last=t;acc+=dt;if(acc>Math.max(.45,1.3-s/60)){acc=0;add()}
+let H=f.clientHeight;B=B.filter(o=>{if(o.d)return 0;o.y+=sp*dt;o.e.style.top=o.y+'px';if(o.y>H){o.e.remove();if(P(o.v))hurt(o.e,'Missed '+o.v+', it is prime');return 0}return 1});requestAnimationFrame(step)}
+let end=()=>{run=0;if(s>b)b=s,save('b',b);info();menu('Game over with '+s+'. Best '+b+'.')}
+info();menu('Numbers fall. Tap the primes, which divide only by 1 and themselves. A wrong tap or a missed prime costs a heart.')
+</script>

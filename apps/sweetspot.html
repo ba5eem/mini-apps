@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sweet Spot</title><meta name=icon content=⏺️><meta name=theme-color content=#2a0f1e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2a0f1e;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,m,d,z,zw,tl,tm,sp,msg='',mt=0,fl=0,M=Math.random
+try{b=+localStorage.wb||0}catch(e){}
+let S=(f,d=.08)=>{try{A=A||new(self.AudioContext||webkitAudioContext);let o=A.createOscillator(),q=A.createGain(),t=A.currentTime;o.frequency.value=f;q.gain.setValueAtTime(.12,t);q.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(q).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let Z=()=>{zw=Math.max(22,90-s*2.5);let L=W-60;do z=(zw/2+M()*(L-zw))/L;while(Math.abs(z-m)<.25);tl=tm=Math.max(1.5,3-s*.05)}
+let N=()=>{s=0;m=0;d=1;sp=.45;on=1;zw=90;Z()}
+let T=(t,y,n,c='#fff')=>{x.fillStyle=c;x.font='bold '+n+'px system-ui';x.fillText(t,W/2,y)}
+let O=n=>{on=0;fl=.4;b=Math.max(b,s);w=n+500;S(130,.4);try{localStorage.wb=b}catch(e){}}
+onpointerdown=()=>{let n=performance.now();if(!on){if(n>w)N();return}
+let L=W-60,i=Math.abs(m-z)*L;if(i<=zw/2){let p=i<4?2:1;s+=p;msg=p>1?'PERFECT +2':'+1';mt=.7;S(p>1?1170:780+s%4*65);d=-d;sp=Math.min(1.6,sp+.04);Z()}else O(n)}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle=fl>0?'#612':'#2a0f1e';fl-=e;x.fillRect(0,0,W,H)
+let L=W-60,y=H*.55
+x.fillStyle='#4a1e36';x.fillRect(30,y-24,L,48);if(m==null){x.fillStyle='#fc3';x.fillRect(W/2+20,y-24,70,48);x.fillStyle='#fff';x.fillRect(W/2-40,y-36,8,72)}
+if(m!=null){if(on){m+=d*sp*e;if(m>1){m=1;d=-1}if(m<0){m=0;d=1}tl-=e;if(tl<0)O(n)}
+x.fillStyle='#fc3';x.fillRect(30+(z*L)-zw/2,y-24,zw,48);x.fillStyle='#f96';x.fillRect(30+z*L-2,y-24,4,48)
+x.fillStyle='#fc3';x.fillRect(30,y+40,L*Math.max(0,tl/tm),6)
+x.fillStyle='#fff';x.fillRect(30+m*L-4,y-36,8,72)}
+if(on){T(s,H*.25,56);mt-=e;if(mt>0)T(msg,H*.4,24,'#fc3')}
+else{T('SWEET SPOT',H*.3,42);T(m!=null?`Score ${s}   Best ${b}`:'Tap when the line is inside the gold.',H*.72,m!=null?22:15);T(m!=null?'Tap to play':'Dead center scores double. Be quick.',H*.72+30,m!=null?18:15);if(m==null)T(b?`Best ${b}. Tap to play`:'Tap to play',H*.72+66,18)}
+requestAnimationFrame(F)}
+F(0)</script>

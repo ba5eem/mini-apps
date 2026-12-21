@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Gradient Stripes</title><meta name=icon content=💈><meta name=theme-color content=#2b1d16><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:56px 16px max(18px,env(safe-area-inset-bottom));background:#2b1d16;color:#fff4e6;font:15px/1.35 system-ui}h1{margin:0;font-size:22px}p{margin:2px 0 0;color:#dcb}#w{margin:22px 0 14px;border-radius:12px;overflow:hidden}canvas,img{display:block;width:100%}input,button{font:inherit;color:inherit}#t{width:100%;height:48px;border:0;border-radius:12px;background:#4a3326;padding:0 12px;margin-bottom:8px}.r{display:flex;gap:8px;margin-bottom:8px}button{flex:1;min-height:50px;border:0;border-radius:12px;background:#4a3326;padding:0 4px}button b{display:block;font-size:12px;opacity:.75;font-weight:400}#g{background:#f4a340;color:#2b1d16;font-weight:700}</style><h1>Gradient Stripes</h1><p>Build a retro stripe banner, then save it.</p><div id=w><canvas id=c width=1200 height=600></canvas></div><input id=t maxlength=24 aria-label="Banner words"><div class=r><button id=pa></button><button id=la></button></div><div class=r><button id=nu></button><button id=bl></button></div><div class=r><button id=g>Make picture</button></div><p id=m></p><script>
+let PA=[['Seventies','#3b1f12 #8c3b1a #d9661f #f4a340 #f6d07a'],['Sunset','#2d1b4e #7a2a6e #d23f5e #f57e45 #fcc46a'],['Ocean','#0b2a3c #125e72 #1d9a9a #7fd1b9 #e8f3d6'],['Candy','#ff5d8f #ff97b7 #ffd1dc #a0e7e5 #5ec7c1'],['Desert','#5b3a29 #a8643c #d99a5b #ecc58c #f7e6c4'],['Neon','#120024 #5d00ff #ff00c8 #ff8a00 #fff200']],
+LA=['Flat','Slant','Arcs','Sun','Wave'],o={p:0,l:0,n:5,b:0,t:'GOOD VIBES'},K=c,X=c.getContext('2d'),W=1200,H=600
+try{Object.assign(o,JSON.parse(localStorage.gs))}catch(e){}
+let col=i=>{let p=PA[o.p][1].split(' '),k=p.length;if(o.n<=k)return p[Math.round(i*(k-1)/Math.max(1,o.n-1))];return p[i%k]}
+let draw=()=>{if(!K.isConnected){w.innerHTML="";w.append(K);m.textContent=''}let N=o.n,bg=PA[o.p][1].split(' ')[0];X.fillStyle=o.l>1?'#f7ead2':bg;X.fillRect(0,0,W,H);X.save()
+let band=(i,f)=>{let a=col(i);if(o.b&&i<N-1){let g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,col(i+1));a=g}X.fillStyle=a;f()}
+for(let i=N-1;i>=0;i--){let s=H/N
+if(o.l==0)band(i,()=>X.fillRect(0,i*s,W,s+1))
+if(o.l==1)band(i,()=>{X.beginPath();X.moveTo(0,i*s+300);X.lineTo(W,i*s-300);X.lineTo(W,i*s-300+s+1);X.lineTo(0,i*s+300+s+1);X.fill()})
+if(o.l==2)band(i,()=>{X.beginPath();X.arc(W/2,H*1.05,(N-i)*H*.9/N+60,Math.PI,0);X.fill()})
+if(o.l==3){X.beginPath();X.arc(W/2,H*.78,H*.5,0,7);X.clip();band(i,()=>X.fillRect(0,H*.28+i*H*.5/N,W,H*.5/N-(i?10-i:0)))}
+if(o.l==4)band(i,()=>{X.beginPath();X.moveTo(0,H);for(let x=0;x<=W;x+=20)X.lineTo(x,i*s+Math.sin(x/130+i*.6)*40);X.lineTo(W,H);X.fill()})}
+X.restore();if(o.t){X.font='italic 900 '+Math.min(130,1900/o.t.length)+'px system-ui';X.textAlign='center';X.lineJoin='round';X.lineWidth=18;X.strokeStyle='#2b1d16';X.fillStyle='#fff4e6';let y=o.l>1?H*.22+40:H/2+40;X.strokeText(o.t,W/2,y);X.fillText(o.t,W/2,y)}
+pa.innerHTML='Palette<b>'+PA[o.p][0]+'</b>';la.innerHTML='Layout<b>'+LA[o.l]+'</b>';nu.innerHTML='Stripes<b>'+N+'</b>';bl.innerHTML='Edges<b>'+(o.b?'Soft':'Sharp')+'</b>';try{localStorage.gs=JSON.stringify(o)}catch(e){}}
+pa.onclick=()=>{o.p=(o.p+1)%PA.length;draw()};la.onclick=()=>{o.l=(o.l+1)%5;draw()};nu.onclick=()=>{o.n=o.n>11?3:o.n+1;draw()};bl.onclick=()=>{o.b^=1;draw()}
+t.value=o.t;t.oninput=()=>{o.t=t.value.toUpperCase();draw()}
+g.onclick=()=>{let im=new Image;im.src=K.toDataURL();im.alt='Your banner';w.innerHTML='';w.append(im);m.textContent='Touch and hold the picture to save or share it. Change anything to keep editing.'}
+draw()</script>

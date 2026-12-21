@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Emergency Card</title><meta name=icon content=🚑><meta name=theme-color content=#8c1c24><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#8c1c24;color:#fff;font:600 17px/1.3 system-ui;touch-action:manipulation}h1{position:absolute;top:56px;left:16px;margin:0;font-size:24px}label{display:block;font-size:14px;margin-bottom:10px}input,select{display:block;width:100%;font:600 19px system-ui;border:0;border-radius:12px;padding:0 12px;height:48px;margin-top:4px;background:#fff;color:#3a0a0e}p{font-weight:400;opacity:.85;margin:0 0 14px}button{font:inherit;border:0;border-radius:14px;min-height:56px;width:100%;background:#fff;color:#8c1c24;font-size:20px;margin-top:6px}#K{position:fixed;inset:0;overflow:auto;background:#fff;color:#111;display:none;padding:120px 20px max(24px,env(safe-area-inset-bottom))}#K h2{margin:0 0 6px;font-size:30px;line-height:1.2;color:#8c1c24}#K .e{opacity:.7;margin:0 0 18px}#K dt{font-size:14px;opacity:.6;margin-top:12px}#K dd{margin:0;font-size:24px;font-weight:700;overflow-wrap:anywhere}#K .ph{font-size:40px;letter-spacing:.03em}#K button{background:#8c1c24;color:#fff;margin-top:24px}</style><h1>Emergency Card</h1><p>Fill this in before you travel. Show the card to anyone who can help, in their language. It stays on this phone.</p><label>Your name<input id=a></label><label>Contact name<input id=b placeholder="e.g. Sam (partner)"></label><label>Contact phone, with country code<input id=c type=tel placeholder="+1 555 123 4567"></label><label>Where you're staying<input id=d></label><label>Allergies or conditions<input id=e></label><label>Language to show<select id=l></select></label><button id=s>Show card</button><div id=K><h2 id=h></h2><p class=e id=en></p><dl id=D></dl><button id=x>Done</button></div><script>
+let G=`English|Please help me. Call this number:
+Spanish|Por favor, ayúdeme. Llame a este número:
+French|Aidez-moi, s'il vous plaît. Appelez ce numéro :
+German|Bitte helfen Sie mir. Rufen Sie diese Nummer an:
+Italian|Mi aiuti, per favore. Chiami questo numero:
+Portuguese|Por favor, ajude-me. Ligue para este número:
+Dutch|Help me alstublieft. Bel dit nummer:
+Greek|Βοηθήστε με, παρακαλώ. Καλέστε αυτόν τον αριθμό:
+Turkish|Lütfen bana yardım edin. Bu numarayı arayın:
+Japanese|助けてください。この番号に電話してください。
+Chinese|请帮帮我。请拨打这个电话号码。
+Korean|도와주세요. 이 번호로 전화해 주세요.`.split('\n').map(s=>s.split('|')),F=[a,b,c,d,e,l],V={}
+l.innerHTML=G.map((g,i)=>`<option value=${i}>${g[0]}</option>`).join('')
+try{V=JSON.parse(localStorage.ec)||{}}catch(x){}
+F.forEach(f=>{if(V[f.id]!=null)f.value=V[f.id];f.oninput=f.onchange=()=>{V[f.id]=f.value;try{localStorage.ec=JSON.stringify(V)}catch(x){}}})
+s.onclick=()=>{if(!c.value.trim())return alert('Add a contact phone number first.'),c.focus();let g=G[l.value];h.textContent=g[1];en.hidden=l.value==0;en.textContent=G[0][1]
+D.innerHTML='';[['Phone',c.value,'ph'],['Contact',b.value],['Name',a.value],['Staying at',d.value],['Allergies or conditions',e.value]].forEach(([k,v,z])=>{if(v=v.trim()){let t=document.createElement('dt'),u=document.createElement('dd');t.textContent=k;u.textContent=v;u.className=z||'';D.append(t,u)}});K.style.display='block';K.scrollTop=0}
+x.onclick=()=>K.style.display=''</script>

@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ring Hop</title><meta name=icon content=🐢><meta name=theme-color content=#1a1035><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1035;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext("2d"),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math
+try{b=+localStorage.ringhop||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z)=>{x.fillStyle="#fff";x.font="bold "+z+"px system-ui";x.fillText(m,W/2,y)}
+let S=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g).connect(A.destination);o.start();o.stop(t+.15)}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(110);try{localStorage.ringhop=b}catch(e){}}
+let Z=(n,bg)=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign="center";x.fillStyle=bg;x.fillRect(0,0,W,H)}
+let Q=(t,h,v)=>{T(t,v-30,44);T(w?`Score ${s}   Best ${b}`:h,v+10,w?22:15);T("Tap to play",v+46,18)}
+
+let a,i,G,R=[],t=0,st=0
+let N=()=>{a=0;i=1;G=[];st=0;s=0;on=1;t=1;for(let j=1;j<4;j++)ad(j*1.6)}
+let ad=g=>{let r=M.random()*3|0,m=[r];if(M.random()<.5)m.push((r+1+(M.random()*2|0))%3);G.push([g,m])}
+onpointerdown=e=>{if(on){i=(i+1)%3;S(500+i*150)}else if(performance.now()>w)N(),S(440)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;Z(n,"#1a1035")
+let u=W/2,v=H/2+30,B=M.min(W,H)*.42;R=[B*.42,B*.7,B*.98]
+x.lineWidth=5;R.forEach((r,j)=>{x.strokeStyle=on&&j==i?"#6a4fb0":"#3a2a66";x.beginPath();x.arc(u,v,r,0,P);x.stroke()})
+D(u,v,R[0]*.5,"#2a1c50")
+if(on){let sp=1.5+M.min(s,60)*.03;a+=e*sp
+if(G.length<3)ad(G[G.length-1][0]+M.max(1.1,1.6-s*.015))
+x.lineCap="round";x.lineWidth=20;G.forEach(o=>o[1].forEach(j=>{x.strokeStyle="#ff4f7a";x.beginPath();x.arc(u,v,R[j],o[0]-.07,o[0]+.07);x.stroke()}))
+G=G.filter(o=>{if(M.abs(a-o[0])<.07+12/R[i]&&o[1].includes(i))O(n);if(a>o[0]+.2){s++;S(880);return 0}return 1})
+let X=u+R[i]*M.cos(a),Y=v+R[i]*M.sin(a);D(X,Y,11,"#5ff2d0")
+T(s,v+18,48)}else Q("RING HOP","Tap to hop out a ring. Dodge red.",v)
+requestAnimationFrame(F)}
+F(0)</script>

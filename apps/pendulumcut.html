@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pendulum Cut</title><meta name=icon content=🪓><meta name=theme-color content=#0f2a2a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0f2a2a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext("2d"),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math
+try{b=+localStorage.pendulumcut||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z)=>{x.fillStyle="#fff";x.font="bold "+z+"px system-ui";x.fillText(m,W/2,y)}
+let S=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g).connect(A.destination);o.start();o.stop(t+.15)}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(110);try{localStorage.pendulumcut=b}catch(e){}}
+let Z=(n,bg)=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign="center";x.fillStyle=bg;x.fillRect(0,0,W,H)}
+let Q=(t,h,v)=>{T(t,v-30,44);T(w?`Score ${s}   Best ${b}`:h,v+10,w?22:15);T("Tap to play",v+46,18)}
+
+let t,L,Am,f=0,X,Y,vx,vy,px,pw,ph,msg="",mt=0
+let rd=()=>{t=M.random()*6;L=150+M.random()*90;Am=.6+M.random()*.4;f=0;pw=M.max(44,110-s*5);ph=M.random()*6}
+let N=()=>{s=0;on=1;rd()}
+let bob=(u,v)=>{let w2=M.sqrt(1600/L),q=Am*M.sin(w2*t);return[u+L*M.sin(q),v+L*M.cos(q),L*Am*w2*M.cos(w2*t)*M.cos(q),-L*Am*w2*M.cos(w2*t)*M.sin(q)]}
+onpointerdown=()=>{if(on){if(!f){f=1;[X,Y,vx,vy]=bob(W/2,150);S(660)}}else if(performance.now()>w)N(),S(440)}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;Z(n,"#0f2a2a")
+let u=W/2,py=150,gy=H-110-(M.min(s,20)*4)
+if(on){t+=e;ph+=e*(.8+s*.08)
+px=u+M.sin(ph)*(W/2-pw/2-12)
+x.fillStyle="#ffb347";x.fillRect(px-pw/2,gy,pw,14);x.fillStyle="#fff6";x.fillRect(px-pw/6,gy,pw/3,4)
+D(u,py,6,"#9cc")
+if(!f){let[bx,by]=bob(u,py);x.strokeStyle="#9cc";x.lineWidth=2;x.beginPath();x.moveTo(u,py);x.lineTo(bx,by);x.stroke();D(bx,by,14,"#ff5d73")}
+else{let oy=Y;vy+=1600*e;X+=vx*e;Y+=vy*e;D(X,Y,14,"#ff5d73")
+if(oy+14<=gy&&Y+14>gy){let d=M.abs(X-px);if(d<pw/2+6){let p=d<pw/6;s+=p?2:1;msg=p?"PERFECT +2":"+1";mt=n+700;S(p?1050:880);rd()}else Y=gy+15}
+if(Y>H+20||X<-30||X>W+30)O(n)}
+if(n<mt)T(msg,gy-40,22)
+T(s,95,44)}else Q("PENDULUM CUT","Tap to cut the string. Land on the plank.",H/2)
+requestAnimationFrame(F)}
+F(0)</script>

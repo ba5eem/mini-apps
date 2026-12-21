@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ninja Village</title><meta name=icon content=🥷><meta name=theme-color content=#22202e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='nv',TITLE='Ninja Village',ITEM='',BG='#22202e'
+let DATA=`
+1|Night falls over the mountain village. Your teacher gives you a final test: slip into the old watchtower and bring back the silver bell from the top floor, unseen.|Cross the rooftops>2|Sneak through the rice fields>3
+2|The roof tiles are wet with dew. One wobbles under your foot. Below, a guard lifts his lantern toward the sound.|Freeze and wait>4+patient|Leap to the next roof>5
+3|Frogs croak in the rice fields, then fall silent as you pass. A dog by the gate starts to sniff the air.|Toss it your rice ball>4+kind|Circle downwind>4+patient
+4|You reach the base of the tower unseen. A guard snoozes at the door. A vine climbs the back wall.|Climb the vine>6|Sneak past the sleeping guard>7
+5|Your leap is perfect, but the landing cracks a tile. Shouts ring out. Lanterns swing your way.|Hide in the water barrel>4|Run for the forest>E2
+6|Halfway up the vine a branch creaks. Through the window you see the bell hanging from a single silk thread, a cat curled beneath it.|Lift the bell gently?patient>8|Snatch it fast>E2
+7|The guard opens one eye. It is your teacher, smiling. "Clever. But a ninja is never so sure." She points upward.|Climb to the top>6|Ask why she is here>8
+8|You hold the bell in your palm without a sound. The cat stretches and purrs. A voice from the shadows: "Well done. Now, how will you leave?"|Return the way you came>E1|Wake the guard so he isn't blamed?kind>E3|Ring the bell to announce yourself>E4
+E1|Shadow Graduate|You lay the bell at your teacher's feet before dawn. She bows. You are a ninja of the village now.
+E2|Caught by the Moon|The bell rings, lanterns blaze, and you are caught. Your teacher sighs: "Patience is the first lesson. Again next year."
+E3|The Kind Shadow|You warn the guard to keep watch. Your teacher says this is the rarest skill of all: to be unseen and still be kind.
+E4|The Bold One|The bell rings over the sleeping village. Everyone laughs at your nerve, and your teacher names you "Thunder" forever.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

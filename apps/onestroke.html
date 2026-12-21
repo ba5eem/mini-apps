@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>One Stroke</title><meta name=icon content=♾️><meta name=theme-color content=#14213d><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#14213d;color:#fff;font:600 18px system-ui;user-select:none;-webkit-user-select:none;overflow:hidden}canvas{position:fixed;inset:0;touch-action:none}#b{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;gap:12px}button{flex:1;font:inherit;border:0;border-radius:16px;min-height:60px;background:#fca311;color:#14213d}</style><canvas id=c></canvas><div id=b><button id=u>Undo</button><button id=r>Restart</button></div><script>
+let x=c.getContext('2d'),M=Math,D=devicePixelRatio,C=4,R=5,lv=1,E,P,W,H,S,ox,oy,dn,rn=n=>M.random()*n|0
+try{lv=+localStorage.osl||1}catch(e){}
+let key=(a,b)=>a<b?a+'-'+b:b+'-'+a,cx=i=>ox+i%C*S,cy=i=>oy+(i/C|0)*S
+let gen=()=>{let L=M.min(5+lv,24);for(;;){let p=rn(C*R),e=new Set,ok=1;for(let s=0;s<L&&ok;s++){let o=[];for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){let X=p%C+dx,Y=(p/C|0)+dy,q=Y*C+X;if((dx||dy)&&X>=0&&Y>=0&&X<C&&Y<R&&!e.has(key(p,q))&&!(dx&&dy&&e.has(key(p+dx,p+dy*C))))o.push(q)}o.length?(q=o[rn(o.length)],e.add(key(p,q)),p=q):ok=0}if(ok){E=[...e];P=[];return}}}
+let used=()=>{let u=new Set;for(let i=1;i<P.length;i++)u.add(key(P[i-1],P[i]));return u}
+let lay=()=>{W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';S=M.min((W-80)/(C-1),(H-330)/(R-1));ox=(W-S*(C-1))/2;oy=170+(H-330-S*(R-1))/2;dw()}
+let deg=i=>E.filter(k=>k.split('-').includes(''+i)).length
+let dw=()=>{x.setTransform(D,0,0,D,0,0);x.fillStyle='#14213d';x.fillRect(0,0,W,H);let u=used(),done=u.size==E.length;x.lineCap='round'
+for(let k of E){let[a,b]=k.split('-');x.strokeStyle=u.has(k)?'#fca311':'#3d4f73';x.lineWidth=u.has(k)?10:8;x.beginPath();x.moveTo(cx(a),cy(a));x.lineTo(cx(b),cy(b));x.stroke()}
+for(let i=0;i<C*R;i++)if(deg(i)){x.fillStyle=i==P[P.length-1]?'#fff':P.includes(i)?'#fca311':'#8fa3c7';x.beginPath();x.arc(cx(i),cy(i),i==P[P.length-1]?13:9,0,7);x.fill()}
+x.fillStyle='#fff';x.textAlign='center';x.font='700 24px system-ui';x.fillText(`Level ${lv}`,W/2,70);x.font='16px system-ui';x.fillStyle='#cdd6e8';x.fillText(done?'Solved! Tap anywhere for the next level.':P.length?`${u.size} of ${E.length} lines drawn`:'Draw every line once without lifting',W/2,104);if(!P.length&&lv<4)x.fillText('Tip: start at a dot with an odd number of lines',W/2,130)}
+let hit=e=>{let b=-1,d=S*.45;for(let i=0;i<C*R;i++){let h=M.hypot(e.clientX-cx(i),e.clientY-cy(i));if(h<d&&deg(i)){d=h;b=i}}return b}
+let go=i=>{if(i<0)return;let u=used(),l=P[P.length-1];if(!P.length)P=[i];else if(i!=l&&E.includes(key(l,i))&&!u.has(key(l,i))){P.push(i);self.mini&&mini('buzz','light').catch(()=>{});if(u.size+1==E.length){lv++;try{localStorage.osl=lv}catch(e){}self.mini&&mini('buzz','success').catch(()=>{})}}dw()}
+c.onpointerdown=e=>{if(E.length&&used().size==E.length){gen();dw();return}dn=1;go(hit(e))}
+c.onpointermove=e=>dn&&go(hit(e))
+onpointerup=()=>dn=0
+let ok=()=>used().size<E.length
+u.onclick=()=>{ok()&&P.pop();dw()};r.onclick=()=>{if(ok())P=[];dw()};onresize=lay
+gen();lay()</script>

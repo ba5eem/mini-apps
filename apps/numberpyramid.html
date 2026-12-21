@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Number Pyramid</title><meta name=icon content=⏫><meta name=theme-color content=#f6e7c8><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#f6e7c8;color:#3a2a12;font:600 18px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}h1{margin:0;font-size:30px}p{margin:6px 0 14px;min-height:22px}button{font:inherit;color:inherit;border:0;border-radius:12px;background:#0001}#g div{display:flex;justify-content:center;gap:4px;margin-bottom:4px}#g button{width:54px;height:46px;background:#fff;color:#1c58b8;font-size:20px;padding:0}#g .f{background:#d9b77c;color:#3a2a12;font-weight:900}#g .on{box-shadow:inset 0 0 0 3px #e2541b}#g .x{background:#f7c3b8}#g .ok{background:#9fd8a8}#l,#k{display:grid;gap:6px;max-width:360px;margin:14px auto 0}#l{grid-template-columns:repeat(3,1fr)}#l button{padding:12px 0}#l .s{background:#3a2a12;color:#f6e7c8}#k{grid-template-columns:repeat(6,1fr)}#k button{height:52px;font-size:22px}</style><h1>Number Pyramid</h1><p id=t></p><div id=g></div><div id=k></div><div id=l></div><script>
+let L=['Easy',4,'Medium',5,'Hard',6],n=5,V,F,A,T,sel,won,sv={}
+try{sv=JSON.parse(localStorage.npy)||{}}catch(e){}
+let id=(r,c)=>r*(r+1)/2+c,M
+let ok=k=>{k=[...k];for(let ch=1;ch;){ch=0;for(let[p,a,b]of T){let c=k[p]+k[a]+k[b];if(c==2){k[p]=k[a]=k[b]=1;ch=1}}}return!k.includes(0)}
+let nw=m=>{n=m||n;M=n*(n+1)/2;T=[];for(let r=0;r<n-1;r++)for(let c=0;c<=r;c++)T.push([id(r,c),id(r+1,c),id(r+1,c+1)])
+V=[];for(let c=0;c<n;c++)V[id(n-1,c)]=1+Math.random()*9|0;for(let r=n-2;r>=0;r--)for(let c=0;c<=r;c++)V[id(r,c)]=V[id(r+1,c)]+V[id(r+1,c+1)]
+F=V.map(_=>1);for(let i of[...V.keys()].sort(_=>Math.random()-.5)){F[i]=0;if(!ok(F))F[i]=1}
+A=V.map((v,i)=>F[i]?v:'');sel=F.indexOf(0);won=0;draw()}
+let draw=()=>{g.innerHTML='';let full=!A.includes(''),bad=new Set
+if(full)for(let[p,a,b]of T)if(A[p]!=A[a]+A[b])bad.add(p)
+if(full&&!bad.size&&!won){won=1;sv[n]=(sv[n]||0)+1;try{localStorage.npy=JSON.stringify(sv)}catch(e){}}
+for(let r=0;r<n;r++){let d=document.createElement('div');g.append(d)
+for(let c=0;c<=r;c++){let i=id(r,c),e=document.createElement('button');e.textContent=A[i];e.className=F[i]?'f':won?'ok':(bad.has(i)?'x ':'')+(i==sel?'on':'');e.onclick=()=>{if(!F[i]&&!won){sel=i;draw()}};d.append(e)}}
+t.textContent=won?'Solved! '+L[L.indexOf(n)-1]+' pyramids solved: '+sv[n]:full?'Something doesn’t add up':'Each brick is the sum of the two below it'
+l.innerHTML=[0,2,4].map(j=>`<button class=${L[j+1]==n?'s':''} onclick=nw(${L[j+1]})>${won&&L[j+1]==n?'New':L[j]}</button>`).join('')}
+k.innerHTML=[1,2,3,4,5,6,7,8,9,0,'⌫','✓'].map(v=>`<button onclick=ky('${v}')>${v}</button>`).join('')
+let ky=v=>{if(won||sel<0)return;let s=''+A[sel]
+if(v=='✓'){let j=[...A.keys()].find(i=>i>sel&&A[i]===''&&!F[i]);if(j==null)j=A.indexOf('');sel=j}else A[sel]=v=='⌫'?(s.slice(0,-1)?+s.slice(0,-1):''):s.length<3?+(s+v):A[sel];draw()}
+nw()</script>

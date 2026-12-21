@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cozy Wasteland Garden</title><meta name=icon content=🥀><meta name=theme-color content=#3d3328><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='wg',TITLE='The Dust Garden',ITEM='',BG='#3d3328'
+let DATA=`
+1|Years after the long drought, the town is dust and rust. You find a tin of old seeds in a ruined shed, and a rain barrel half full.|Plant by the shed>2|Look for better soil>3
+2|The ground is hard as brick. You scratch a row with a spoon, plant beans, and pour in a precious cup of water.|Make shade with scrap>4+shade|Save the water for yourself>5
+3|Behind the old school, weeds still grow. Where weeds grow, soil lives. A tired goat watches you dig.|Plant here>4|Shoo the goat away>6
+4|A week later, green shoots. A boy named Teo stops by with an empty bottle. "Is that... food?"|Show him the seedlings>7+friend|Tell him to move along>8
+5|Without shade, the seedlings wilt by noon. You sip your water and watch them curl.|Try again with shade>4+shade|Give up on beans>E4
+6|The goat bleats off. That night it rains for the first time in months, but your new rows wash away down the slope.|Start again by the shed>2
+7|Teo helps you build a rain catcher from old umbrellas. Word spreads. A woman brings tomato seeds; an old man brings a spade.|Make it a shared garden>9|Trade them food for tools>10
+8|Teo leaves. Each morning a few beans are missing, and one day you find small footprints in the rows.|Leave a bowl of beans out>7+friend|Build a fence>E2
+9|By autumn, the school yard is green. People who never spoke now argue happily over squash.|Hold a harvest supper>E1?friend|Save the seeds for spring>E3
+10|You eat well, and the town works for you. But your neighbors look at the garden the way you once looked at the seed tin.|Open the gate>9|Keep it yours>E2
+E1|The Long Table|Tables run the length of the school yard. Teo makes a speech with his mouth full. For the first time in years, the town feels like a town.
+E2|The Fenced Garden|Your beans grow fat behind a tall fence. You are never hungry, and never visited. The rest of the town plants nothing.
+E3|Seed Keeper|You fill jars with seeds and hand them out to every house. Next spring, green appears in a hundred cracked yards.
+E4|Dust|The seed tin goes back on the shelf. Perhaps someone braver will find it next year.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

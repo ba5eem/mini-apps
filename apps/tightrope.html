@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tightrope</title><meta name=icon content=🤸‍♀️><meta name=theme-color content=#0d1424><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0d1424;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,G='#0d1424',K='tightrope'
+try{b=+localStorage[K]||0}catch(e){}
+let Z=(f,d=.1,y='sine')=>{try{A=A||new AudioContext();let o=A.createOscillator(),g=A.createGain(),q=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,q);g.gain.exponentialRampToValueAtTime(.001,q+d);o.connect(g).connect(A.destination);o.start();o.stop(q+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowColor=x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=Math.max(b,s|0);w=n+600;try{localStorage[K]=b}catch(e){}Z(110,.5,'sawtooth')}
+let M=(t,h,v)=>{T(t,v-60,46);T(on===0&&w?`Score ${s|0}   Best ${b}`:h,v-20,w?22:16);T(b?`Best ${b} · Tap to play`:'Tap to play',v+20,18,'#9ab')}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle=G;x.fillRect(0,0,W,H);x.shadowBlur=12;x.lineCap='round'
+U(n,e);requestAnimationFrame(F)}
+let a,v,g,gt,Q=[]
+let N=()=>{s=0;a=.05;v=0;g=0;gt=2;on=1}
+onpointerdown=p=>{on?(v+=p.clientX<W/2?-1.1:1.1,Z(400,.05,'triangle')):performance.now()>w&&N()}
+let U=(n,e)=>{let y=H*.64,u=W/2
+x.shadowColor=x.strokeStyle='#cba';x.lineWidth=3;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()
+if(on){if((gt-=e)<0)gt=1.2+Math.random()*2,g=(Math.random()-.5)*2*(.5+s*.04)
+v+=(Math.sin(a)*(2.2+s*.02)+g)*e;a+=v*e;s+=e*1.5;Math.abs(a)>1.15&&O(n)}
+Math.random()<Math.abs(g)*.5&&Q.push([g>0?0:W,140+Math.random()*(H-300),g])
+x.strokeStyle='#8cf';x.lineWidth=1.5;Q=Q.filter(q=>{q[0]+=q[2]*500*e;x.globalAlpha=.5;x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(q[0]-q[2]*40,q[1]);x.stroke();x.globalAlpha=1;return q[0]>-50&&q[0]<W+50})
+x.save();x.translate(u,y);x.rotate(on?a:0);x.shadowColor=x.strokeStyle='#fff';x.lineWidth=5
+x.beginPath();x.moveTo(-8,0);x.lineTo(0,-45);x.lineTo(8,0);x.moveTo(0,-45);x.lineTo(0,-90);x.stroke()
+x.strokeStyle='#fd6';x.lineWidth=3;x.beginPath();x.moveTo(-75,-70);x.quadraticCurveTo(0,-80,75,-70);x.stroke();D(0,-104,12,'#fff');D(-75,-70,6,'#f84');D(75,-70,6,'#f84');x.restore()
+if(!on)return M('TIGHTROPE','Tap left or right to lean. Fight the wind.',H*.3)
+T((s|0)+' m',95,44);T(g>.15?'wind →':g<-.15?'← wind':'',135,18,'#8cf');T('◀ lean          lean ▶',H-40,16,'#567')}
+F(0)</script>

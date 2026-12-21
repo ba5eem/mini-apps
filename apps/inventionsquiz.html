@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Inventions Quiz</title><meta name=icon content=⚛️><meta name=theme-color content=#6b3fa0><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#6b3fa0;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#6b3fa0}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='Who is credited with',N=10,ASK=q=>TITLE+' '+q+'?'
+let DATA=`the telephone (1876):Alexander Graham Bell,the phonograph (1877):Thomas Edison,the printing press (c.1440):Johannes Gutenberg,the World Wide Web (1989):Tim Berners-Lee,dynamite (1867):Alfred Nobel,the steam engine's separate condenser (1765):James Watt,the cotton gin (1793):Eli Whitney,the first powered airplane (1903):the Wright brothers,early radio telegraphy (1895):Guglielmo Marconi,alternating current motors (1888):Nikola Tesla,the smallpox vaccine (1796):Edward Jenner,discovering penicillin (1928):Alexander Fleming,the mercury thermometer (1714):Daniel Fahrenheit,the first television demo (1926):John Logie Baird,the reaping machine (1831):Cyrus McCormick,the sewing machine patent (1846):Elias Howe,the electric battery (1800):Alessandro Volta,the lightning rod (1752):Benjamin Franklin,braille (1824):Louis Braille,the Morse telegraph code (1838):Samuel Morse,the jet engine patent (1930):Frank Whittle,the diesel engine (1893):Rudolf Diesel,the polio vaccine (1955):Jonas Salk,the pendulum clock (1656):Christiaan Huygens,the safety lamp for miners (1815):Humphry Davy,vulcanized rubber (1844):Charles Goodyear,the revolver (1836):Samuel Colt,the periodic table (1869):Dmitri Mendeleev,the motorcar (1886):Karl Benz,the mechanical calculator (1642):Blaise Pascal`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Order of Operations</title><meta name=icon content=🔬><meta name=theme-color content=#3a2a55><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#3a2a55;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:64px;font-size:26px}p{margin:0 0 8px;opacity:.9}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}#g.o{grid-template-columns:1fr}.y{background:#2b6!important}.z{background:#d33!important}.m{background:#fd3;color:#222}#q{font-size:40px;margin:auto 0 12px;font-variant-numeric:tabular-nums}#h{min-height:4em;font-size:17px}#k{height:6px;background:#fff3;border-radius:3px;margin-bottom:14px}#k i{display:block;height:100%;background:#fd3;border-radius:3px}</style><p id=t></p><div id=k><i id=w></i></div><p id=h></p><div id=q></div><div id=g></div><script>
+let rnd=n=>Math.random()*n|0,R=(a,b)=>a+rnd(b-a+1),save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let btn=(t,f,k)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(k)b.className=k;return b}
+let b=+save('b')||0,s,st,end,busy,A,tm
+let info=()=>t.textContent='Score '+(s||0)+' · Streak '+(st||0)+' · Best '+b
+let menu=m=>{g.className='o';q.textContent='';h.textContent=m;g.replaceChildren(btn(s==null?'Start':'Play again',go,'m'))}
+// make [text, answer, left-to-right answer, working]
+let mk=()=>{let a=R(2,9),c=R(2,9),d=R(2,6),k=rnd(s>8?6:4),e
+if(k==0){let m=R(2,9);return[a+' + '+c+' × '+m,a+c*m,(a+c)*m,c+' × '+m+' = '+c*m+' first']}
+if(k==1){let m=c*d;return[a+c*d+' − '+m+' ÷ '+d,a+c*d-c,(a+c*d-m)/d|0,m+' ÷ '+d+' = '+c+' first']}
+if(k==2){return['('+a+' + '+c+') × '+d,(a+c)*d,a+c*d,'Brackets first: '+a+' + '+c+' = '+(a+c)]}
+if(k==3){let m=R(2,5);return[a*m+' ÷ '+m+' + '+c+' × '+d,a+c*d,(a+c)*d,'Both products first: '+a+' and '+c*d]}
+if(k==4){e=R(2,5);return[a+' + '+e+'²',a+e*e,(a+e)**2,e+'² = '+e*e+' first']}
+e=R(2,4);return[d+' × ('+c+' + '+a+') − '+e+'²',d*(c+a)-e*e,(d*(c+a)-e)**2,'Brackets, then '+e+'² = '+e*e+', then ×']}
+let go=()=>{s=0;st=0;end=Date.now()+6e4;clearInterval(tm);tm=setInterval(tick,100);g.className='';h.textContent='Pick the value. Brackets, powers, × and ÷, then + and −.';next()}
+let tick=()=>{let l=end-Date.now();w.style.width=Math.max(0,l/600)+'%';if(l<=0){clearInterval(tm);if(s>b)b=s,save('b',b);info();menu('Time! '+s+' points. Best '+b+'.')}}
+let next=()=>{busy=0;A=mk();info();q.textContent=A[0]+' = ?';let o=[A[1]];A[2]!=A[1]&&o.push(A[2]);while(o.length<4){let v=A[1]+R(-6,6);if(v>=0&&!o.includes(v))o.push(v)}o.sort(()=>Math.random()-.5);g.replaceChildren(...o.map(v=>btn(v,e=>pick(e.target,v))))}
+let pick=(e,v)=>{if(busy||end<Date.now())return;busy=1;let ok=v==A[1];if(ok)st++,s+=1+(st>4)+(st>9);else st=0,end-=3e3;e.className=ok?'y':'z';[...g.children].map(c=>c.textContent==A[1]&&(c.className='y'));h.textContent=(ok?'Right. ':v==A[2]?'That is left to right. ':'Not quite. ')+A[3]+'.';setTimeout(next,ok?500:1600)}
+info();menu('Sixty seconds of mixed expressions. Streaks score extra; a wrong answer costs 3 seconds.')
+</script>

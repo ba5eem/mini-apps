@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ricochet</title><meta name=icon content=🏸><meta name=theme-color content=#071318><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#071318;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,P=M.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,E=0,R=M.random
+try{b=+localStorage.ricochet||0}catch(e){}
+let S=(f,d=.12,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(A.destination);o.start();o.stop(t+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.fillStyle=x.shadowColor=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z)=>{x.shadowBlur=0;x.fillStyle='#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(90,.5,'sawtooth');try{localStorage.ricochet=b}catch(e){}}
+let X,Y,U,V,q=-1.57,h,u,v,K,d
+let N=()=>{X=Y=s=0;let g=R()*P;U=200*M.cos(g);V=200*M.sin(g);h=.9;E=on=1}
+onpointermove=p=>{if(p.buttons||p.pointerType=='touch')q=M.atan2(p.clientY-v,p.clientX-u)}
+onpointerdown=p=>{onpointermove(p);if(!on)performance.now()>w&&N()}
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle='#071318';x.fillRect(0,0,W,H);x.shadowBlur=14
+if(X==null)N(),on=E=0
+u=W/2;v=H*.55;K=M.min(W,H)*.42
+x.lineWidth=3;x.strokeStyle=x.shadowColor='#245';x.beginPath();x.arc(u,v,K,0,P);x.stroke()
+if(on){X+=U*e;Y+=V*e;d=M.hypot(X,Y);let g=M.atan2(Y,X),o=M.atan2(M.sin(g-q),M.cos(g-q))
+if(d>K-15&&d<K&&X*U+Y*V>0&&M.abs(o)<h+.04){let i=X/d,j=Y/d,m=U*i+V*j,p=M.hypot(U,V)+12,c;U-=2*m*i;V-=2*m*j;c=M.atan2(V,U)-o*.6;U=p*M.cos(c);V=p*M.sin(c);if(U*i+V*j>-p*.3)U=-i*p,V=-j*p;s++;h=M.max(.3,h*.95);S(300+s*12,.07,'square')}
+if(d>K+30)O(n)}
+x.lineWidth=10;x.lineCap='round';x.strokeStyle=x.shadowColor='#3fc';x.beginPath();x.arc(u,v,K+3,q-(h||.9),q+(h||.9));x.stroke()
+D(u+X,v+Y,9,'#fd4')
+if(on)T(s,95,44);else{x.fillStyle='#0008';x.fillRect(0,0,W,H);T('RICOCHET',H/2-40,46);T(E?`Score ${s}   Best ${b}`:'Drag to turn the paddle.',H/2,E?22:16);E||T('Each hit makes it shorter.',H/2+22,16);T(b&&!E?`Best ${b}. Tap to play`:'Tap to play',H/2+56,18)}
+requestAnimationFrame(F)}
+F(0)</script>

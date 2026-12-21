@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sleep on the Plane</title><meta name=icon content=🥱><meta name=theme-color content=#2a2350><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px calc(24px + env(safe-area-inset-bottom));background:#2a2350;color:#fff;font:600 17px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;background:#fff2;padding:10px;min-height:44px;min-width:0}option{color:#000}h3{margin:12px 0 4px;font-size:14px;opacity:.8;text-align:left}.st{display:flex;align-items:center;gap:8px}.st b{flex:1;font-size:20px}.st button{width:56px;flex:0 0 56px}.r{display:flex;gap:8px}.r>*{flex:1}#P{margin-top:14px;background:#fff1;border-radius:14px;padding:12px;text-align:left}#P b{color:#ffd36b}#Bar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:10px 0 4px}#Bar i{display:block}#K{display:flex;justify-content:space-between;font-size:12px;opacity:.8}p{font-size:13px;opacity:.75;font-weight:500}</style><h3>Takeoff (home time)</h3><select id=D aria-label="Takeoff time"></select><h3>Flight length</h3><div class=st><button onclick=ch('f',-.5)>−</button><b id=F></b><button onclick=ch('f',.5)>+</button></div><h3>Destination clock vs. home</h3><div class=st><button onclick=ch('z',-1)>−</button><b id=Z></b><button onclick=ch('z',1)>+</button></div><h3>Your usual sleep</h3><div class=r><select id=B aria-label=Bedtime></select><select id=W aria-label="Wake time"></select></div><div id=Bar></div><div id=K></div><div id=P></div><p>The idea: sleep while it's night where you're landing, stay awake while it's day there. General tips, not medical advice.</p><script>
+let S={d:20,f:8,z:6,b:23,w:7};try{Object.assign(S,JSON.parse(localStorage.psp))}catch(e){}
+let sv=()=>{try{localStorage.psp=JSON.stringify(S)}catch(e){}}
+let md=h=>((h%24)+24)%24,hh=h=>{h=md(Math.round(h*4)/4);let m=Math.round(h%1*60);return((h|0)%12||12)+(m?':'+('0'+m).slice(-2):'')+(h<12?' am':' pm')},du=h=>(h|0)+' h'+(h%1?' '+Math.round(h%1*60)+' m':'')
+for(let i=0;i<48;i++)D.innerHTML+=`<option value=${i/2}>${hh(i/2)}</option>`
+for(let i=0;i<24;i++)B.innerHTML+=`<option value=${i}>Bed ${hh(i)}</option>`,W.innerHTML+=`<option value=${i}>Wake ${hh(i)}</option>`
+D.value=S.d;B.value=S.b;W.value=S.w
+D.onchange=B.onchange=W.onchange=()=>{S.d=+D.value;S.b=+B.value;S.w=+W.value;sv();dr()}
+ch=(k,v)=>{S[k]=k=='f'?Math.max(1,Math.min(20,S[k]+v)):Math.max(-12,Math.min(14,S[k]+v));sv();dr()}
+let dr=()=>{F.textContent=du(S.f);Z.textContent=(S.z>0?'+':'')+S.z+' h';let a=S.d+S.z,L=S.b<S.w?S.w-S.b:S.w+24-S.b,ni=h=>md(h-S.b)<L,q=[],st=.25
+for(let t=0;t<S.f;t+=st)q.push(t>=.75&&t<S.f-.75&&ni(a+t))
+let g=[],c=null;q.map((v,i)=>{if(!c||c.v!=v)g.push(c={v,s:i*st,e:0});c.e=(i+1)*st})
+Bar.innerHTML=g.map(x=>`<i style="flex:${x.e-x.s};background:${x.v?'#6d64d8':'#ffc94a'}"></i>`).join('');K.innerHTML=`<span>Takeoff ${hh(a)} there</span><span>Land ${hh(a+S.f)}</span>`
+let sl=g.filter(x=>x.v),tot=sl.reduce((n,x)=>n+x.e-x.s,0),ar=md(a+S.f),o=`<div>Set your watch to destination time now. You land at <b>${hh(ar)}</b> there.</div><br>`
+if(tot)o+=sl.map(x=>`<div>😴 Sleep <b>${hh(a+x.s)} – ${hh(a+x.e)}</b> (${du(x.e-x.s)}, from ${du(x.s)} into the flight)</div>`).join('')+'<br><div>☀️ Stay awake the rest: light on, walk the aisle, drink water.</div>'
+else o+='<div>☀️ It\'s daytime at your destination the whole flight. Stay awake, or nap 20–30 minutes at most.</div>'
+let gb=md(S.b-ar);o+=`<br><div>🛏️ ${ni(ar)?'You land in the night there: go straight to bed if you can.':'After landing, stay up until <b>'+hh(S.b)+'</b> local, '+du(gb)+' later. Get daylight outside.'}</div>`
+P.innerHTML=o}
+dr()</script>

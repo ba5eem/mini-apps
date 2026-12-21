@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sky Step</title><meta name=icon content=🏐><meta name=theme-color content=#2a1b4d><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#2a1b4d;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,W,H,b=0,s=0,on=0,w=0,l=0,A,X,Y,V,U,L,C,M,Z
+try{b=+localStorage.sk||0}catch(e){}
+let B=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.15);o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.15)}catch(e){}}
+let N=()=>{X=W/2;Y=H*.5;V=-560;U=90;L=0;C=0;M=0;s=0;Z=[];on=1}
+let T=(m,y,z,f)=>{x.fillStyle=f||'#fff';x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+onpointerdown=e=>{if(on){L=[e.clientX,e.clientY+C,Math.max(44,90-s*1.2)];B(330)}else if(performance.now()>w){B(440);N()}}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#2a1b4d';x.fillRect(0,0,W,H)
+x.fillStyle='#ffffff18';for(let i=0;i<30;i++)x.fillRect((i*97)%W,((i*61-C*.3)%H+H)%H,3,3)
+if(on){let y0=Y;V+=1100*e;X+=U*e;Y+=V*e;if(X<12||X>W-12){U=-U;X=Math.max(12,Math.min(W-12,X))}
+if(L&&V>0&&y0+12<=L[1]&&Y+12>=L[1]&&Math.abs(X-L[0])<L[2]/2+8){Y=L[1]-12;V=-560;s++;Z.push([X,L[1],0]);L=0;U=(U<0?-1:1)*Math.min(260,90+s*6);B(520+s*8);try{self.mini&&mini('buzz','light')}catch(e){}}
+C=Math.min(C,Y-H*.4);if(Y-C>H+20){on=0;b=Math.max(b,s);w=n+600;try{localStorage.sk=b}catch(e){}}
+Z=Z.filter(z=>(z[2]+=e)<.4);for(let z of Z){x.strokeStyle='rgba(255,210,90,'+(1-z[2]/.4)+')';x.lineWidth=3;x.beginPath();x.arc(z[0],z[1]-C,12+z[2]*90,0,7);x.stroke()}
+if(L){x.fillStyle='#4fe3c1';x.fillRect(L[0]-L[2]/2,L[1]-C,L[2],9)}
+x.fillStyle='#ffd25a';x.beginPath();x.arc(X,Y-C,12,0,7);x.fill()
+T(s,70,48)}else{x.fillStyle='#ffd25a';x.beginPath();x.arc(W/2,H/2+130,12,0,7);x.fill();x.fillStyle='#4fe3c1';x.fillRect(W/2-45,H/2+150,90,9);T('SKY STEP',H/2-40,44);T(Z?`Score ${s}   Best ${b}`:'Tap to put a step under the ball.',H/2,Z?22:16,'#cbe');T(b&&!Z?`Best ${b}. Tap to play`:'Tap to play',H/2+40,18,'#4fe3c1')}
+requestAnimationFrame(F)}
+F(0)</script>

@@ -77,3 +77,38 @@ W8: Hot Potato taps while wiggling; Night Driver hum; Snowball/Night Driver diff
 - Group Photo Timer torch; Air Guitar shake permission and strum; Compass Treasure Trail heading; Altitude Badges false climbs; Steps Around the World step distance.
 - Drag apps don't scroll: Shield Spin, Ant Path, Firefly Jar, Sheep Herd, Brush Strokes (speed-width), Matchstick Math tap targets.
 - Logic Grid Mini fits narrow screens; Date Adder picker; number keypads in Cake Pan and Yeast converters.
+
+## Wave 10
+- New icons render: ☔ 🧇 🤹 🕶️ 🪛 🫒 🫨 ⛲ 🔸 🚨 🪸 🆗 ♊ ☂️ 🌭 😮 ↩️ 🔩 🦿 ⛅ ⁉️ ⏫ 😗 🟤 🏤.
+- Pop-ups (needs reader fix): World Builder Prompt saved towns, Song Lyric Prompt clear, Stove Fuel Timer new canister, Superlatives names.
+- Vibration: all six Wave 10 games, NPS kiosk, Tip Jar.
+- Sensors: Jump Rope Counter thresholds, Balance Test scores, Kite Flyer drag, Rainbow Finder and Sunset Countdown location, Mustache Mirror front camera.
+- Timers while closed/locked: Stove Fuel Timer, Cookie Batch Timer, Desk Break, Hand Washing.
+- Pickers and keyboards: Hiking Turnaround, Trip Prep Countdown, Pop-up Shop, Room Booking Sign, Category Rush keyboard, decimal keypads in Wave 10 calculators.
+- Share/copy: Business Card share, Elevator Pitch copy, Logo Doodle press-and-hold save.
+- Looks: Font Pairing Preview pairs differ on iOS, Light Writing Guide red readable, Wandering Planchette letters fit, Fossil Timeline scroll, Song Idea Pad key latency, Arrow Path 6×6 build time.
+
+## Wave 11 and the arcade batch
+- New icons show correctly (Infinity, Wheel of Dharma, Projector and others).
+- Arcade hold controls feel right: Magnet Core, Drifter, Splitter, Beacon. Sounds play after the first tap.
+- Gravity Well is not too hard at the start. Beat Ring and Pulse Ring timing feel fair on the phone.
+- Loop Pedal and Bubble Blower use the microphone; check the permission prompt.
+- Rain Stick tilt, Bearing Keeper compass, Trip Walk steps, Navigation by Sun.
+- Thread Pitch and Footprint Ruler: on-screen inches match a real ruler after calibration.
+- Speech works in Sight Words, First Sounds and Sneeze Counter.
+- Confirm dialogs in Market Stall and Table Turnover; Tooth Brushing beeps.
+
+## Wave 12 (past 1,000)
+- New arcade games: Tether climb speed, Ricochet drag, Pair Spin two-sided hold, Vortex and Swarm session length.
+- Prompt/confirm/alert dialogs: Gift Card Balance, Raffle Ticket Seller, Petty Cash Log, Ticket Wallet.
+- Flashlight: Torch Tag, Lantern Signal. Microphone: Applause Meter. Motion: Shake Race, Sock Matcher.
+- Location: Sun Angle, Pocket Field Journal.
+- Date pickers: Time Capsule Note, Party Countdown, Ticket Wallet. Drawing: Flip Book, Shape Fill drag and turn.
+- Long Division columns line up; Spot the Change grids fit small phones; Key Signature Quiz clef glyph.
+- Top 120 px: Spa Day Menu tabs, car log Odometer row, Name Badge tap area.
+- Needs a fluent reader: Emergency Card phrases (Greek, Turkish, Japanese, Chinese, Korean); Sacred Sites Walk etiquette.
+- Country Shapes Quiz outlines are simplified (Mexico, Iceland rough).
+
+## Wave 13 arcade games
+- Lasso difficulty for new players; Sonar hold-to-steer plus ping; Kite hold/release; Meteor may be too easy.
+- Spiral, Ferris, Fuse, Tightrope, Halo, Weave, Ripple: human difficulty untested. Check sound on the speaker.

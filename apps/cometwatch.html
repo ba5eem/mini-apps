@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Comet Watch</title><meta name=icon content=🧑‍🔭><meta name=theme-color content=#141a3a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='cw',TITLE='Comet Watch',ITEM='',BG='#141a3a'
+let DATA=`
+1|Grandpa's telescope stands on the roof, and tonight a comet is meant to appear low in the west after sunset. Your little brother Theo tugs your sleeve. "Can we find it first?"|Check the star chart>2+chart|Just start looking>3
+2|The chart says to find the Big Dipper, then follow it down toward the horizon. It also says: let your eyes get used to the dark for twenty minutes.|Switch off every light>4+dark|Grab a flashlight and go>3
+3|The sky is a smudge of streetlight glow. Theo points at a bright dot. "Is that it?" It doesn't blink, and it doesn't move against the stars.|Look through the telescope>5|Keep scanning the west>4
+4|Slowly the sky fills with faint stars. Low in the west, near the treetops, is a fuzzy patch with a pale tail pointing away from where the Sun went down.|Aim the telescope>6|Sketch it in your notebook>7+sketch
+5|In the eyepiece the dot shows a tiny ring. "That's a planet," you laugh, "Saturn!" Theo is amazed, but the comet is still somewhere out there.|Use the star chart>2+chart|Call it a night>E2
+6|The comet fills the eyepiece: a glowing head of ice and dust, the tail stretched by sunlight. Clouds begin to roll in from the north.|Wake up Mom and Dad>E1|Take notes quickly>7+sketch
+7|You note the time and draw the comet beside two bright stars. Tomorrow night you could check whether it has moved.|Come back tomorrow?sketch>8|Go to bed happy>E1
+8|The next night you find the same two stars. The comet has shifted a little, just as your sketch can prove. Theo is bouncing. "We tracked it!"|Send your notes to the astronomy club?chart>E3|Show your class>E4
+E1|First Light|The whole family stands on the roof, whispering, as the comet slips behind the clouds. Nobody forgets that night.
+E2|The Wrong Star|You saw Saturn's rings instead, which is pretty amazing too. Next clear night, you'll start with the star chart.
+E3|Junior Astronomers|The club writes back thanking you for two careful nights of notes, and invites you and Theo to their next star party.
+E4|Show and Tell|Your two drawings side by side show the comet moving among the stars. The whole class wants to look next time.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

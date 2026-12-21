@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ink Blot</title><meta name=icon content=🪼><meta name=theme-color content=#f4efe4><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100dvh;background:#f4efe4;color:#222;font:600 16px system-ui;overflow:hidden;-webkit-user-select:none;text-align:center}#h{position:fixed;top:64px;left:0;right:0;margin:0;font-size:15px;opacity:.7}#w{position:fixed;left:0;right:0;top:120px;bottom:calc(140px + env(safe-area-inset-bottom));touch-action:none}canvas{width:100%;height:100%;filter:blur(5px) contrast(30)}#w:after{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #0002}#n{position:fixed;left:0;right:0;bottom:calc(150px + env(safe-area-inset-bottom));font-size:24px;pointer-events:none}#b{position:fixed;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:8px}input{grid-column:span 3;font:inherit;padding:0 12px;border:2px solid #0002;border-radius:14px;background:#fff;height:52px;min-width:0}button{font:inherit;color:#222;border:0;border-radius:14px;background:#0000000f;height:52px;padding:0}.go{background:#222;color:#fff}</style><p id=h>Tap or drag to drop ink, then press the page</p><div id=w><canvas id=c></canvas></div><div id=n></div><div id=b><input id=t placeholder="What do you see?" maxlength=40><button id=k class=go>Keep</button><button id=pr class=go>Press</button><button id=co>Ink</button><button id=r>Random</button><button id=g>Seen</button></div><script>
+let x=c.getContext('2d'),W,H,B=[],ci=0,G=[],gi=-1,cur,R=Math.random,
+C=['#111','#123a9c','#b3122e','#0f6b5c'],I=['Black','Blue','Red','Green']
+try{G=JSON.parse(localStorage.inkblots)||[]}catch(e){}
+let sv=()=>{try{localStorage.inkblots=JSON.stringify(G)}catch(e){}},
+dr=()=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle=C[ci];for(let[a,b,r]of B)for(let s of[1,-1]){x.beginPath();x.arc(W/2+s*a*W,b*H,r*W,0,7);x.fill()}},
+rs=()=>{W=c.width=w.clientWidth;H=c.height=w.clientHeight;dr()},
+add=(a,b,r)=>B.push([+Math.abs(a).toFixed(3),+b.toFixed(3),+r.toFixed(3)]),
+drop=e=>{let q=c.getBoundingClientRect();add((e.clientX-q.left)/W-.5,(e.clientY-q.top)/H,.015+R()*.03);dr();n.textContent='';gi=-1},
+press=()=>{let L=B.slice();for(let[a,b,r]of L){add(a*(.9+R()*.3),b+(R()-.5)*.05,r*1.1);for(let i=0;i<3;i++){let u=R()*7,d=r*(1+R()*1.5);add(Math.max(0,a+Math.cos(u)*d),b+Math.sin(u)*d,r*(.2+R()*.5))}}if(B.length>900)B=B.slice(-900);dr()},
+rnd=()=>{B=[];let a=.05,b=.25+R()*.1;for(let i=0;i<14;i++){add(a,b,.02+R()*.04);a=Math.max(0,Math.min(.4,a+(R()-.4)*.12));b=Math.min(.85,b+R()*.06)}for(let i=0;i<5;i++)add(.1+R()*.3,.2+R()*.6,.01+R()*.03);press();n.textContent='';gi=-1;t.value=''},
+msg=s=>{n.textContent=s;setTimeout(()=>n.textContent==s&&(n.textContent=''),1800)}
+w.onpointerdown=e=>{cur=1;drop(e);h.style.opacity=0}
+w.onpointermove=e=>{if(cur&&R()<.5)drop(e)}
+onpointerup=onpointercancel=()=>cur=0
+pr.onclick=press
+co.onclick=()=>{ci=(ci+1)%4;co.textContent=I[ci];dr()}
+r.onclick=rnd
+k.onclick=()=>{let s=t.value.trim();if(!B.length)return msg('Drop some ink first');if(!s)return t.focus();G.unshift({b:B,n:s,c:ci});G=G.slice(0,24);sv();t.value='';t.blur();msg('Kept: '+s)}
+g.onclick=()=>{if(!G.length)return msg('Nothing kept yet');gi=(gi+1)%G.length;let o=G[gi];B=o.b.slice();ci=o.c;co.textContent=I[ci];dr();n.textContent='“'+o.n+'” '+(gi+1)+'/'+G.length}
+onresize=rs;co.textContent=I[0];rs();rnd()
+</script>

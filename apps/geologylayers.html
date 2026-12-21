@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Geology Layers</title><meta name=icon content=🍔><meta name=theme-color content=#2c3e50><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:56px 16px max(24px,env(safe-area-inset-bottom));background:#2c3e50;color:#fff;font:16px/1.4 system-ui;-webkit-user-select:none}h1{margin:0;font-size:24px}#s{margin:4px 0 14px;opacity:.85}#c{position:relative;border-radius:12px;overflow:hidden}#c div{display:flex;align-items:center;padding-left:12px;font-weight:600;color:#fff;text-shadow:0 1px 2px #000a;border-bottom:1px solid #0003;cursor:pointer}#c .k{outline:3px solid #fff;outline-offset:-3px}#c .d{position:absolute;top:35px;bottom:0;left:62%;width:34px;padding:0;background:#222;transform:skew(-14deg);border:0}#c .d.k{background:#e74}#c .ok:after{content:' ✓';opacity:.8}#i{background:#0004;border-radius:12px;padding:12px;margin:12px 0;min-height:104px}#i b{display:block;font-size:18px}button{font:inherit;font-weight:600;color:#2c3e50;border:0;border-radius:14px;background:#fff;min-height:52px;width:100%}.q{display:flex;gap:10px;margin-top:10px}.q button{background:#fff3;color:#fff}</style><h1>Geology Layers</h1><p id=s></p><div id=c></div><div id=i></div><div id=z></div><script>
+let L=[['Soil',22,'#6b4a2b','Today','Broken-down rock and rotted plants. Still forming, so youngest.'],
+['Sandstone',46,'repeating-linear-gradient(160deg,#d9a55b 0 6px,#c8914a 6px 12px)','Desert dunes','Wind piled sand into dunes. Slanting lines are buried dune faces.'],
+['Shale',34,'repeating-linear-gradient(#6d7175 0 3px,#5d6064 3px 6px)','Calm, muddy water','Fine mud settled slowly, then was squeezed into thin flaky sheets.'],
+['Limestone',44,'radial-gradient(#d6d2c0 2px,#bfb9a3 3px) 0 0/14px 14px','Warm, shallow sea','Made of shells of sea creatures. Fossils are common.'],
+['Coal',18,'#1c1c1c','Swamp forest','Dead plants buried before they rotted, then pressed into coal.'],
+['Conglomerate',36,'radial-gradient(circle at 30% 40%,#a98 4px,transparent 5px) 0 0/16px 13px,#7b6a58','Fast river','Rounded pebbles cemented together. Only fast water moves stones that big.'],
+['Granite',54,'radial-gradient(#e9b 1px,transparent 2px) 0 0/7px 7px,#c99f95','Magma cooling deep down','Magma cooled slowly underground, so big crystals grew.'],
+['Basalt dike',0,'','Magma forced upward','Magma filled a crack and cooled fast. It cuts every layer but soil, so it is younger than them.']],
+A=[6,5,4,3,2,1,7,0],sv=v=>{try{if(v!=null)localStorage.gly=v;return localStorage.gly}catch(e){}},o=sv(),seen=new Set(o&&JSON.parse(o).s||[]),best=o&&JSON.parse(o).b||0,E=[],sel,q,sc=0,n=0
+let st=()=>{s.textContent=seen.size+' of 8 layers learned'+(best?' · Quiz best '+best+' of 8':'');sv(JSON.stringify({s:[...seen],b:best}))}
+L.map((l,j)=>{let e=document.createElement('div');if(l[1]){e.style.height=l[1]*1.6+'px';e.style.background=l[2]}else e.className='d';e.textContent=l[1]?l[0]:'';e.onclick=()=>pick(j);c.append(e);E[j]=e})
+let tell=j=>{let l=L[j];i.innerHTML='';let b=document.createElement('b');b.textContent=l[0]+' · '+l[3];i.append(b,l[4])}
+let mark=j=>{E.map((e,k)=>e.classList.toggle('k',k==j));E.map((e,k)=>e.classList.toggle('ok',seen.has(k)))}
+let pick=j=>{if(q)return;sel=j;seen.add(j);mark(j);tell(j);st()}
+let quiz=()=>{if(n==8){best=Math.max(best,sc);st();i.textContent='You got '+sc+' of 8. Lower layers are older; what cuts a layer is younger.';q=0;return menu()}
+let a=Math.random()*8|0,b;do b=Math.random()*8|0;while(b==a);q=[a,b];mark(-1);i.textContent='Question '+(n+1)+' of 8: which formed first?'
+z.innerHTML='<div class=q></div>';[a,b].map(j=>{let t=document.createElement('button');t.textContent=L[j][0];t.onclick=()=>{let r=A.indexOf(j)<A.indexOf(j==a?b:a);if(r)sc++;n++;i.textContent=(r?'Right! ':'Not quite. ')+L[A.indexOf(a)<A.indexOf(b)?a:b][0]+' is older.';z.innerHTML='';setTimeout(quiz,1500)};z.firstChild.append(t)})}
+let menu=()=>{z.innerHTML='<button>Quiz: which came first?</button>';z.firstChild.onclick=()=>{sc=n=0;quiz()}}
+i.textContent='Tap a layer, or the dark streak, to see how it formed.';menu();st()</script>

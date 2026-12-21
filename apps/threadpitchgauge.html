@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Thread Pitch Gauge</title><meta name=icon content=🗜️><meta name=theme-color content=#e8e4da><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#e8e4da;color:#1d1d1f;font:600 17px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}#h{padding:48px 16px 0;min-height:120px}#h b{display:block;font-size:30px;font-variant-numeric:tabular-nums}#h span{opacity:.75}canvas{flex:1;min-height:0;width:100%}#t{margin:4px 16px;font-weight:400;font-size:15px}.r{display:flex;gap:8px;padding:0 16px 8px}.r:last-child{padding-bottom:max(16px,env(safe-area-inset-bottom))}button{flex:1;font:inherit;color:#e8e4da;background:#1d1d1f;border:0;border-radius:14px;min-height:52px}</style><div id=h><b id=s></b><span id=d></span></div><canvas id=c></canvas><p id=t></p><div class=r><button id=a>−</button><button id=b>+</button></div><div class=r><button id=m></button><button id=k>Calibrate</button></div><script>
+let M=[[.5,'M3'],[.7,'M4'],[.8,'M5'],[1,'M6, M8 fine'],[1.25,'M8, M10 fine'],[1.5,'M10, M12 fine'],[1.75,'M12'],[2,'M14, M16'],[2.5,'M20'],[3,'M24']]
+let T=[[40,'#4 coarse'],[32,'#8 coarse, #10 fine'],[28,'1/4 fine'],[24,'#10 coarse, 5/16 & 3/8 fine'],[20,'1/4 coarse'],[18,'5/16 coarse'],[16,'3/8 coarse'],[14,'7/16 coarse'],[13,'1/2 coarse'],[11,'5/8 coarse'],[10,'3/4 coarse'],[9,'7/8 coarse'],[8,'1 inch coarse']]
+let U=0,i=4,K=6.4,cal=0,x=c.getContext('2d')
+try{K=+localStorage.tpk||K;U=+localStorage.tpu||0}catch(e){}
+let L=()=>U?T:M,sv=()=>{try{localStorage.tpk=K;localStorage.tpu=U}catch(e){}}
+let draw=()=>{let D=devicePixelRatio,W=c.clientWidth,H=c.clientHeight,[v,n]=L()[i],pm=U?25.4/v:v,p=pm*K
+c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);x.fillStyle=x.strokeStyle='#1d1d1f';x.lineWidth=1
+if(cal){let w=85.6*K,h=53.98*K;x.lineWidth=3;x.strokeRect((W-w)/2,(H-h)/2,w,h)
+s.textContent='Calibrate';d.textContent='Lay a bank card on the box';t.textContent='Use − and + until the box matches the card exactly.';a.textContent='−';b.textContent='+';k.textContent='Done';m.style.visibility='hidden';return}
+m.style.visibility='';k.textContent='Calibrate'
+let y=H*.42,A=p*.87
+x.beginPath();x.moveTo(0,y-A-30);for(let X=0;X<W+p;X+=p){x.lineTo(X,y-A);x.lineTo(X+p/2,y)}x.lineTo(W,y-A-30);x.fill()
+let mm=K*(U?25.4/16:1),z=y+30;for(let j=0;j*mm<W;j++){let l=j%(U?16:10)?j%(U?8:5)?8:14:22;x.fillRect(j*mm,z,1,l)
+if(!(j%(U?16:10)))x.font='12px system-ui',x.fillText(U?j/16+' in':j/10+' cm',j*mm+3,z+34)}
+s.textContent=U?v+' TPI':v+' mm';d.textContent=n;t.textContent='Hold the bolt on the teeth. When every thread sits in a notch, that is its pitch.'}
+a.onclick=()=>{cal?K-=.05:i=Math.max(0,i-1);sv();draw()}
+b.onclick=()=>{cal?K+=.05:i=Math.min(L().length-1,i+1);sv();draw()}
+m.onclick=()=>{U=1-U;i=4;m.textContent=U?'Show mm':'Show TPI';sv();draw()}
+k.onclick=()=>{cal=!cal;draw()}
+m.textContent=U?'Show mm':'Show TPI';onresize=draw;draw()</script>

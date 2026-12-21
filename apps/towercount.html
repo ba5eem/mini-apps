@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tower Count</title><meta name=icon content=🏤><meta name=theme-color content=#1e3a5f><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:70px 20px max(30px,env(safe-area-inset-bottom));background:#1e3a5f;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}p{margin:0 0 8px;opacity:.9}canvas{width:100%;max-width:350px;aspect-ratio:1;display:block;margin:0 auto 12px}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.m{background:#fff;color:#1e3a5f;grid-column:span 2}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t>How many cubes are in the pile? Every cube sits on the floor or on another cube, so some are hidden.</p><canvas id=c width=700 height=700></canvas><div id=g></div><script>
+let x=c.getContext('2d'),rnd=n=>Math.random()*n|0,mix=a=>a.sort(()=>Math.random()-.5),
+sv=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}},
+b=+sv('tc')||0,i,s,bt=(q,f,k)=>{let e=document.createElement('button');e.textContent=q;e.onclick=f;if(k)e.className=k;return e}
+let draw=(H,n,m)=>{x.clearRect(0,0,700,700);let a=Math.min(560/(2*n*.87),600/(n+m*1.15+1)),ox=350,oy=330-(n-m*1.15)*a/2,
+P=(X,Y,Z)=>[ox+(X-Y)*a*.87,oy+(X+Y)*a/2-Z*a*1.15],
+F=(pts,col)=>{x.beginPath();pts.forEach((p,j)=>x[j?'lineTo':'moveTo'](...P(...p)));x.closePath();x.fillStyle=col;x.fill();x.stroke()}
+x.lineWidth=3;x.strokeStyle='#0d2238';x.lineJoin='round'
+for(let X=0;X<n;X++)for(let Y=0;Y<n;Y++)F([[X,Y,0],[X+1,Y,0],[X+1,Y+1,0],[X,Y+1,0]],'#2c4f78')
+for(let d=0;d<2*n;d++)for(let X=0;X<n;X++){let Y=d-X;if(Y<0||Y>=n)continue;for(let Z=0;Z<H[X][Y];Z++){let u=X+1,v=Y+1,w=Z+1
+F([[X,v,Z],[u,v,Z],[u,v,w],[X,v,w]],'#e0a44a');F([[u,Y,Z],[u,v,Z],[u,v,w],[u,Y,w]],'#b9772a');F([[X,Y,w],[u,Y,w],[u,v,w],[X,v,w]],'#ffd88a')}}}
+let next=()=>{if(i==10){if(s>b)b=s,sv('tc',b);t.textContent='You got '+s+' of 10 · Best '+b;return g.replaceChildren(bt('Play again',start,'m'))}
+let n=i<4?3:4,m=i<3?3:i<7?4:5,H=[],r=0,done;i++
+for(let X=0;X<n;X++){H[X]=[];for(let Y=0;Y<n;Y++){let lim=Math.min(X?H[X-1][Y]:m,Y?H[X][Y-1]:m);H[X][Y]=X+Y?Math.max(0,lim-rnd(3)):m-rnd(2);r+=H[X][Y]}}
+draw(H,n,m);t.textContent='Pile '+i+' of 10 · Score '+s+' · Best '+b
+let o=new Set([r]);while(o.size<4){let v=r+rnd(9)-4;if(v>0)o.add(v)}
+g.replaceChildren(...mix([...o]).map(v=>bt(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z';for(let q of g.children)if(q.textContent==r)q.className='y';setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;next()}
+draw([[3,2,1],[2,1,0],[1,0,0]],3,3);g.replaceChildren(bt('Start',start,'m'))</script>

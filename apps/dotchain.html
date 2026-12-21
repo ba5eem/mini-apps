@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dot Chain</title><meta name=icon content=🍢><meta name=theme-color content=#0b2427><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b2427;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext("2d"),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math.random
+try{b=+localStorage.dc||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||Fc;x.font="bold "+z+"px system-ui";x.fillText(m,W/2,y)}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(1e-3,t+(d||.12));o.connect(g).connect(A.destination);o.start();o.stop(t+.3)}catch(e){}}
+let O=n=>{on=0;b=Math.max(b,s);w=n+600;S(110,.4);try{localStorage.dc=b}catch(e){}}
+let Z=()=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}x.setTransform(k,0,0,k,0,0);x.textAlign="center";x.fillStyle=Bk||"#0b2427";x.fillRect(0,0,W,H)}
+let U=(t,h,v)=>{T(t,v-30,46);T(G?`Score ${s}   Best ${b}`:h,v+10,G?22:15);T(b&&!G?`Best ${b}. Tap to play`:"Tap to play",v+46,18)},G=0
+
+let Bk,Fc="#fff"
+let R0,r,E=[],f,q,L,m,fl=0
+let V=()=>{E=[];f=-1;for(let i=0,p=Math.min(L+1,8);i<p;i++)E.push(i*P/p+M()*.3);q=Math.min(5+L,14);m=(M()<.5?-1:1)*Math.min(2.6,1.1+L*.15)}
+let N=()=>{G=1;s=0;r=0;L=1;on=1;V()}
+onpointerdown=()=>{on?f<0&&q&&(f=0):performance.now()>w&&N()}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;Z()
+let u=W/2,v=H*.45,R=R0=Math.min(W,H)*.3,Y=v+R+80
+if(on){r+=e*m*(L>3?Math.cos(n/(900-L*20)):1)
+if(f>=0&&(f+=e*7)>=1){f=-1;let a=P/2-r,k2=0;for(let o of E)Math.abs(((o-a)%P+P*1.5)%P-P/2)*R<21&&(k2=1);E.push(a);if(k2)O(n);else{s++;q--;S(400+(14-q)*40);if(!q)fl=1,setTimeout(()=>{if(on){L++;V()}fl=0},450)}}}
+x.strokeStyle=fl?"#fd4":"#2c4f52";x.lineWidth=4;x.beginPath();x.arc(u,v,R,0,P);x.stroke()
+for(let o of E){let X=u+R*Math.cos(o+r),Y2=v+R*Math.sin(o+r);x.strokeStyle="#9cc";x.lineWidth=2;x.beginPath();x.moveTo(u,v);x.lineTo(X,Y2);x.stroke();D(X,Y2,10,"#eef")}
+D(u,v,30,"#f6c");x.textBaseline="middle";T(on?L:"",v,24,"#123");x.textBaseline="alphabetic"
+if(on){if(f>=0)D(u,Y-(Y-v-R)*f,10,"#fd4");else if(q)D(u,Y,10,"#fd4")
+for(let i=1;i<Math.min(q,5);i++)D(u,Y+i*26,7,"#a92");T(s,80,40)}else U("DOT CHAIN","Tap to fire. Hit the ring, never another dot.",H*.86)
+requestAnimationFrame(F)}
+F(0)</script>

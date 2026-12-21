@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Magnet Core</title><meta name=icon content=💙><meta name=theme-color content=#0b1630><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b1630;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext("2d"),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math
+try{b=+localStorage.magnetcore||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z)=>{x.fillStyle="#fff";x.font="bold "+z+"px system-ui";x.fillText(m,W/2,y)}
+let S=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g).connect(A.destination);o.start();o.stop(t+.15)}catch(e){}}
+let O=n=>{on=0;b=M.max(b,s);w=n+600;S(110);try{localStorage.magnetcore=b}catch(e){}}
+let Z=(n,bg)=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign="center";x.fillStyle=bg;x.fillRect(0,0,W,H)}
+let Q=(t,h,v)=>{T(t,v-30,44);T(w?`Score ${s}   Best ${b}`:h,v+10,w?22:15);T("Tap to play",v+46,18)}
+
+let r,vr,a,h=0,sp,lt,LT
+let ns=Rm=>{sp=[M.random()*P,55+M.random()*(Rm-90)];LT=lt=M.max(2.6,6-s*.15)}
+let N=()=>{r=.6;vr=0;a=0;s=0;on=1;sp=0}
+onpointerdown=()=>{h=1;if(on)S(300);else if(performance.now()>w)N(),S(440)}
+onpointerup=onpointercancel=()=>h=0
+let F=n=>{let e=M.min(.03,(n-l)/1e3);l=n;Z(n,"#0b1630")
+let u=W/2,v=H/2+40,Rm=M.min(W/2-16,H/2-150),C=22
+x.strokeStyle="#2e4a8a";x.lineWidth=4;x.beginPath();x.arc(u,v,Rm,0,P);x.stroke()
+D(u,v,C+6*M.sin(n/150)**2,h&&on?"#ff3d6e":"#a8264a");D(u,v,C,"#ff3d6e")
+if(on){if(!sp)ns(Rm);let R=r*Rm;vr+=(h?-240:150)*e;vr*=1-e*1.2;R+=vr*e;r=R/Rm;a+=e*(1.6+s*.04)
+let X=u+R*M.cos(a),Y=v+R*M.sin(a),gx=u+sp[1]*M.cos(sp[0]),gy=v+sp[1]*M.sin(sp[0])
+lt-=e;x.strokeStyle="#ffe14d";x.lineWidth=3;x.beginPath();x.arc(gx,gy,15,-P/4,-P/4+P*lt/LT);x.stroke();D(gx,gy,8,"#ffe14d")
+if(M.hypot(X-gx,Y-gy)<22){s++;S(990);ns(Rm)}
+D(X,Y,11,"#5fe3ff")
+if(R<C+11||R>Rm-11||lt<0)O(n)
+T(s,140,48)}else Q("MAGNET CORE","Hold to pull in, let go to drift. Grab sparks in time.",H/2-60)
+requestAnimationFrame(F)}
+F(0)</script>

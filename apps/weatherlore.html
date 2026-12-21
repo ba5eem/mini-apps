@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Weather Lore</title><meta name=icon content=🤒><meta name=theme-color content=#35597a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#35597a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:56px}h1{margin:0 0 16px;font-size:24px;line-height:1.2;min-height:4.8em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}#x{font:500 16px/1.4 system-ui;min-height:4.2em;opacity:1}.m{background:#fff;color:#35597a}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><p id=x></p><script>
+// ===== CONTENT =====
+let N=10,KEY='wl',CH=['Holds up','Partly true','Myth']
+let DATA=`"Red sky at night, sailor's delight; red sky in morning, sailor's warning."|1|Partly. In mid-latitudes weather moves west to east, so a red evening sky can mean clear air coming. It fails where weather moves differently.
+"Lightning never strikes the same place twice."|2|Myth. Tall buildings and towers are struck many times a year.
+"A ring around the moon means rain soon."|1|Partly. The halo comes from high ice clouds that often run ahead of a warm front, but not always.
+"When dew is on the grass, rain will never come to pass."|1|Partly. Heavy dew needs clear, calm nights, which usually mean fair weather, at least for a while.
+"Cows lie down before it rains."|2|Myth. Cows lie down to rest and chew; studies find no reliable link to rain.
+"Count the seconds between flash and thunder, divide by 3 for kilometers."|0|Holds up. Sound travels about a mile in 5 seconds, so it is a fair estimate of distance.
+"Pine cones close up before rain."|0|Holds up. Scales close as they absorb moisture in damp air, which often comes before rain.
+"Mackerel sky and mares' tails make tall ships carry low sails."|1|Partly. These high clouds can come before a front and wind, but often they pass with no storm.
+"Heat lightning is a special kind of lightning on hot nights."|2|Myth. It is ordinary lightning from a storm too far away to hear the thunder.
+"Crickets chirp faster when it is warmer."|0|Holds up. Their chirp rate rises with temperature, closely enough to estimate it.
+"If the groundhog sees its shadow, six more weeks of winter."|2|Myth. Records show the forecast is right about as often as a coin toss.
+"Swallows fly low before a storm."|0|Holds up. Insects stay lower in humid, low-pressure air, and the birds follow their food.
+"It can be too cold to snow."|2|Myth. Very cold air holds little moisture, so snow is lighter, but it can still snow far below freezing.
+"A thick woolly bear caterpillar band means a mild winter."|2|Myth. Band width depends on the caterpillar's age and food, not the coming winter.
+"Clear moon, frost soon."|0|Holds up. Clear nights let heat escape to the sky, so temperatures drop and frost forms.
+"Open windows during a tornado to equalize the pressure."|2|Myth. It wastes time and does not help. Get to a low interior room instead.`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement("button");b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split("\n").map(q=>q.split("|")),b=+save(KEY)||0,i,s,L
+let next=()=>{x.textContent="";if(i==N){b=Math.max(b,s);save(KEY,b);t.textContent="Best "+b+" of "+N;m.textContent="You got "+s+" of "+N;return g.replaceChildren(btn("Play again",start,"m"))}
+let [q,r,w]=L[i++],done
+t.textContent=i+" of "+N+" · Score "+s+" · Best "+b;m.textContent=q
+g.replaceChildren(...CH.map((v,k)=>btn(v,e=>{if(done)return;done=1;if(k==r)s++;else e.target.className="z"
+g.children[r].className="y";x.textContent=w;g.append(btn("Next",next,"m"))})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ferris</title><meta name=icon content=🍘><meta name=theme-color content=#140a22><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#140a22;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,G='#140a22',K='ferris'
+try{b=+localStorage[K]||0}catch(e){}
+let Z=(f,d=.1,y='sine')=>{try{A=A||new AudioContext();let o=A.createOscillator(),g=A.createGain(),q=A.currentTime;o.type=y;o.frequency.value=f;g.gain.setValueAtTime(.2,q);g.gain.exponentialRampToValueAtTime(.001,q+d);o.connect(g).connect(A.destination);o.start();o.stop(q+d)}catch(e){}}
+let D=(X,Y,r,f)=>{x.shadowColor=x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f='#fff')=>{x.shadowColor=x.fillStyle=f;x.font='bold '+z+'px system-ui';x.fillText(m,W/2,y)}
+let O=n=>{on=0;b=Math.max(b,s|0);w=n+600;try{localStorage[K]=b}catch(e){}Z(110,.5,'sawtooth')}
+let M=(t,h,v)=>{T(t,v-60,46);T(on===0&&w?`Score ${s|0}   Best ${b}`:h,v-20,w?22:16);T(b?`Best ${b} · Tap to play`:'Tap to play',v+20,18,'#9ab')}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.shadowBlur=0;x.fillStyle=G;x.fillRect(0,0,W,H);x.shadowBlur=12;x.lineCap='round'
+U(n,e);requestAnimationFrame(F)}
+let V=[],i,j,cam,tm,J
+let mk=()=>{let p=V[V.length-1],r=55+Math.random()*20,g=p?28+Math.min(30,s*1.5)+Math.random()*12:0
+V.push({x:p?p.x+p.r+g+r:0,r,g,n:7,sp:(Math.random()<.5?1:-1)*(1.1+Math.random()*.6+s*.04),a:Math.random()*P})}
+let I=()=>{s=0;V=[];mk();mk();mk();i=0;j=0;cam=V[0].x-W*.28;tm=7;J=0},N=()=>{I();on=1}
+let C=(w,m)=>[w.x-cam+w.r*Math.cos(w.a+m*P/w.n),H/2+40+w.r*Math.sin(w.a+m*P/w.n)]
+let B=()=>{let w=V[i+1],p=C(V[i],j),bi=0,bd=1e9;for(let m=0;m<w.n;m++){let q=C(w,m),d=Math.hypot(q[0]-p[0],q[1]-p[1]);d<bd&&(bd=d,bi=m)}return[bi,bd<w.g+20]}
+onpointerdown=()=>{if(on){if(J)return;let[m,ok]=B();if(ok)J={m,t:0,p:C(V[i],j)},Z(500,.1,'triangle');else O(performance.now())}else performance.now()>w&&N()}
+let U=(n,e)=>{V.length||I()
+let y=H/2+40
+if(on){cam+=(V[i].x-W*.28-cam)*Math.min(1,e*4);(tm-=e)<0&&O(n)}
+for(let w of V){if(on)w.a+=w.sp*e;let cx=w.x-cam
+x.shadowColor=x.strokeStyle='#536';x.lineWidth=3;x.beginPath();x.arc(cx,y,w.r,0,P);x.stroke();x.lineWidth=1.5
+for(let m=0;m<w.n;m++){let q=C(w,m);x.beginPath();x.moveTo(cx,y);x.lineTo(q[0],q[1]);x.stroke()}}
+let[h,ok]=on?B():[0,0]
+V.forEach((w,wi)=>{for(let m=0;m<w.n;m++){let q=C(w,m);D(q[0],q[1],9,wi==i+1&&m==h&&ok?'#5f8':'#b9c')}})
+let p=C(V[i],j);if(J){let q=C(V[i+1],J.m),t=J.t+=e/.3;p=[J.p[0]+(q[0]-J.p[0])*t,J.p[1]+(q[1]-J.p[1])*t-Math.sin(Math.PI*Math.min(t,1))*40];if(t>=1)i++,j=J.m,J=0,s++,tm=Math.max(3.5,7-s*.15),Z(700+s%5*80),mk()}
+D(p[0],p[1],11,'#4ef')
+if(!on)return M('FERRIS','Tap to jump when cars line up.',H/2-140)
+x.fillStyle='#fd6';x.fillRect(W/2-60,H-60,120*tm/Math.max(3.5,7-s*.15),5);T(s,95,44)}
+F(0)</script>

@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ghost Chase</title><meta name=icon content=🎃><meta name=theme-color content=#0e0b1f><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0e0b1f;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,M=Math,W,H,b=0,on=0,l=0,w=0,s=0,P,G=[],Tr=[],dist=[],nd=3,sp,t=0,cs,ox,oy,
+m='############.........##.##.#.##.##....#....###.#...#.###..#.#.#..##.##.#.##.##.........##.#.###.#.##.#..#..#.##.##.#.##.##.........############',
+V=[[0,-1],[1,0],[0,1],[-1,0]]
+try{b=+localStorage.ghostB||0}catch(e){}
+let T=(q,X,Y,z,c)=>{x.fillStyle=c||'#fff';x.font='bold '+z+'px system-ui';x.fillText(q,X,Y)}
+let D=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let I=(c,r)=>r*11+c,op=(c,r)=>m[I(c,r)]=='.',E=(c,r)=>({c,r,tc:c,tr:r,f:0,d:-1})
+let bfs=()=>{dist=[];let q=[[P.tc,P.tr]];dist[I(P.tc,P.tr)]=0;while(q.length){let[c,r]=q.shift();for(let[a,e]of V)if(op(c+a,r+e)&&dist[I(c+a,r+e)]==null){dist[I(c+a,r+e)]=dist[I(c,r)]+1;q.push([c+a,r+e])}}}
+let free=()=>{let c,r;do{c=1+M.random()*9|0;r=1+M.random()*11|0}while(!op(c,r)||M.abs(c-P.c)+M.abs(r-P.r)<4||Tr.some(q=>q[0]==c&&q[1]==r));return[c,r]}
+let N=()=>{P=E(5,11);G=[];Tr=[];s=0;t=0;on=1;nd=3;bfs();for(let i=0;i<3;i++)Tr.push(free())}
+let go=(e,d)=>{let[a,q]=V[d];if(op(e.c+a,e.r+q)){e.d=d;e.tc=e.c+a;e.tr=e.r+q;return 1}}
+let mv=(e,v,f)=>{if(e.tc==e.c&&e.tr==e.r){f(e);return}e.f+=v;if(e.f>=1){e.f=0;e.c=e.tc;e.r=e.tr;f(e)}}
+let pp=e=>[ox+(e.c+(e.tc-e.c)*e.f+.5)*cs,oy+(e.r+(e.tr-e.r)*e.f+.5)*cs]
+let pf=e=>{bfs();go(e,nd)||go(e,e.d)||(e.tc=e.c,e.tr=e.r)}
+let gf=e=>{let i=Tr.findIndex(q=>q[0]==e.c&&q[1]==e.r);if(i>=0){e.x=1;s++;Tr.splice(i,1);Tr.push(free());return}
+let n=d=>I(e.c+V[d][0],e.r+V[d][1]),y=[0,1,2,3].filter(d=>m[n(d)]=='.'&&d!=(e.d+2)%4).sort((a,q)=>dist[n(a)]-dist[n(q)]);go(e,y[M.random()<.15?y.length-1:0])}
+let sx,sy;onpointerdown=e=>{if(!on){l>w&&N();return}sx=e.x;sy=e.y}
+onpointermove=e=>{if(sx==null)return;let a=e.x-sx,q=e.y-sy;if(M.hypot(a,q)>18){nd=M.abs(a)>M.abs(q)?a>0?1:3:q>0?2:0;if(P.d==(nd+2)%4&&(P.tc!=P.c||P.tr!=P.r)){[P.c,P.tc]=[P.tc,P.c];[P.r,P.tr]=[P.tr,P.r];P.f=1-P.f;P.d=nd}sx=e.x;sy=e.y}}
+onpointerup=()=>sx=null
+let F=z=>{let e=M.min(.05,(z-l)/1e3);l=z
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#0e0b1f';x.fillRect(0,0,W,H)
+cs=M.min(W/11.4,(H-190)/13)|0;ox=(W-11*cs)/2;oy=M.max(135,(H-13*cs)/2)
+for(let r=0;r<13;r++)for(let q=0;q<11;q++)if(!op(q,r)){x.fillStyle='#2e2a6b';x.fillRect(ox+q*cs+1,oy+r*cs+1,cs-2,cs-2)}
+for(let[q,r]of Tr){let X=ox+(q+.5)*cs,Y=oy+(r+.5)*cs;D(X,Y,cs*(.3+.04*M.sin(z/200)),'#7b2cbf');D(X,Y,cs*.18,'#e0aaff')}
+if(on){t+=e;let n=M.min(1+(s/3|0),5);if(G.length<n&&t>1.5&&dist[49]>3){G.push(E(5,4));t=0}
+mv(P,e*6,pf);sp=M.min(5.6,2.6+s*.12);G.forEach(g=>mv(g,e*sp,gf));G=G.filter(g=>!g.x)
+let[X,Y]=pp(P);if(G.some(g=>{let[a,q]=pp(g);return M.hypot(a-X,q-Y)<cs*.6})){on=0;b=M.max(b,s);w=l+800;try{localStorage.ghostB=b}catch(e){}}}
+if(P){let[X,Y]=pp(P);D(X,Y,cs*1.2,'#ffd16620');D(X,Y,cs*.32,'#ffd166');D(X,Y,cs*.14,'#fff6d0')
+for(let g of G){let[a,q]=pp(g),r=cs*.36;x.fillStyle='#dfe7ff';x.beginPath();x.arc(a,q-r*.2,r,M.PI,0);x.lineTo(a+r,q+r);for(let i=1;i<6;i++)x.lineTo(a+r-i*r*.4,q+r*(i%2?.6:1));x.fill()
+D(a-r*.35,q-r*.3,r*.16,'#1a1440');D(a+r*.35,q-r*.3,r*.16,'#1a1440')}}
+T(s,W/2,82,36);T(`Best ${b}`,W/2,110,14,'#a9a3d9')
+if(!on){x.fillStyle='#000c';x.fillRect(0,H*.35,W,170);T('GHOST CHASE',W/2,H*.35+58,34);T(P?`Trapped ${s}   Best ${b}`:'Swipe to move. Lure ghosts onto traps.',W/2,H*.35+96,P?22:15);T('Tap to play',W/2,H*.35+130,15,'#a9a3d9')}
+requestAnimationFrame(F)}
+F(0)</script>

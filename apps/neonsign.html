@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Neon Sign</title><meta name=icon content=💗><meta name=theme-color content=#1a1012><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100dvh;color:#eee;font:600 15px system-ui;overflow:hidden;-webkit-user-select:none;background:linear-gradient(#0000 92%,#0006 0) 0 0/100% 34px,linear-gradient(90deg,#0000 96%,#0006 0) 0 0/72px 68px,linear-gradient(90deg,#0000 96%,#0006 0) 36px 34px/72px 68px,radial-gradient(#4a2a26,#1a1012 75%) #1a1012}#s{position:fixed;top:120px;left:10px;right:10px;bottom:calc(200px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre;line-height:1.15;transition:color .1s,text-shadow .1s}#b{position:fixed;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:8px}textarea{grid-column:span 4;font:inherit;font-size:17px;padding:10px 12px;border:0;border-radius:14px;background:#ffffff1a;color:#fff;height:66px;resize:none}button{font:inherit;color:#eee;border:0;border-radius:14px;background:#ffffff1c;height:50px;padding:0}i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px}</style><div id=s></div><div id=b><textarea id=t maxlength=40 placeholder="Your words (two lines max)"></textarea><button id=co><i id=sw></i>Color</button><button id=fo></button><button id=fl></button><button id=hu></button><button id=on style="grid-column:span 4"></button></div><script>
+let C=['#ff2a6d','#05d9e8','#39ff14','#ffb000','#b967ff','#ff5e1a','#f4f4ff'],F=[['Script',"'Snell Roundhand','Savoye LET',cursive",'italic 400'],['Rounded',"ui-rounded,system-ui",'600'],['Tall',"'Avenir Next Condensed','Arial Narrow',sans-serif",'500'],['Typewriter',"'American Typewriter',Courier,monospace",'400']],
+o={t:'Open\nlate',c:0,f:0,l:1,on:1,h:0},A,g,fz,dim=0
+try{Object.assign(o,JSON.parse(localStorage.neonsign))}catch(e){}
+let sv=()=>{try{localStorage.neonsign=JSON.stringify(o)}catch(e){}},
+paint=()=>{let c=C[o.c],lit=o.on&&!dim;s.style.color=lit?'#fff':c+'40';s.style.textShadow=lit?`0 0 3px #fff,0 0 8px ${c},0 0 16px ${c},0 0 34px ${c},0 0 70px ${c},0 0 120px ${c}`:'none';s.style.webkitTextStroke=lit?'0':'1px '+c+'55'},
+fit=()=>{let f=F[o.f];s.style.fontFamily=f[1];s.style.font=f[2]+' 20px '+f[1];s.textContent=o.t||' ';let w=s.clientWidth*.9,h=s.clientHeight*.85,z=200;s.style.fontSize=z+'px';let r=document.createRange();r.selectNodeContents(s);let b=r.getBoundingClientRect();z=Math.min(z*w/b.width,z*h/b.height,160);s.style.fontSize=z+'px'},
+au=()=>{try{if(!A){A=new AudioContext;let os=A.createOscillator(),lp=A.createBiquadFilter();g=A.createGain();os.type='sawtooth';os.frequency.value=120;lp.frequency.value=400;g.gain.value=0;os.connect(lp).connect(g).connect(A.destination);os.start()}A.resume();g.gain.setTargetAtTime(o.h&&o.on?.05:0,A.currentTime,.05)}catch(e){}},
+ui=()=>{sw.style.background=C[o.c];fo.textContent=F[o.f][0];fl.textContent=o.l?'Flicker on':'Steady';hu.textContent=o.h?'Hum on':'Hum off';on.textContent=o.on?'Switch off':'Switch on';t.value!=o.t&&(t.value=o.t);fit();paint();sv()},
+boot=()=>{let n=0,k=setInterval(()=>{dim=n<6&&Math.random()<.6;paint();if(++n>7)clearInterval(k),dim=0,paint()},90)}
+t.oninput=()=>{o.t=t.value.split('\n').slice(0,2).join('\n');ui()}
+co.onclick=()=>{o.c=(o.c+1)%C.length;ui()}
+fo.onclick=()=>{o.f=(o.f+1)%F.length;ui()}
+fl.onclick=()=>{o.l^=1;ui()}
+hu.onclick=()=>{o.h^=1;ui();au()}
+on.onclick=()=>{o.on^=1;ui();if(o.on)boot();au()}
+setInterval(()=>{if(o.on&&o.l&&!dim&&Math.random()<.08){dim=1;paint();setTimeout(()=>{dim=0;paint()},60+Math.random()*120)}},400)
+onresize=fit;ui();if(o.on)boot()
+</script>

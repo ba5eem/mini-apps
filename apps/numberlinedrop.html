@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Number Line Drop</title><meta name=icon content=⬇️><meta name=theme-color content=#17423a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 16px max(24px,env(safe-area-inset-bottom));background:#17423a;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:64px;font-size:26px}p{margin:0 0 8px;opacity:.9}#g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}#g.o{grid-template-columns:1fr}.y{background:#2b6!important}.z{background:#d33!important}.m{background:#fd3;color:#222}#q{font-size:56px;margin:12px 0}canvas{width:100%;height:220px;flex:none;border-radius:20px;background:#0003}#h{min-height:3em;margin-top:10px}</style><p id=t></p><div id=q></div><canvas id=c></canvas><p id=h></p><div id=g class=o></div><script>
+let x=c.getContext('2d'),rnd=n=>Math.random()*n|0,save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let b=+save('b')||0,s,r=0,L,T,lab,wait,W,Hh,M=30
+let info=()=>t.textContent='Round '+Math.min(r+1,10)+'/10 · Score '+(s||0)+' · Best '+b
+let menu=m=>{h.textContent=m;let e=document.createElement('button');e.textContent=s==null?'Start':'Play again';e.className='m';e.onclick=go;g.replaceChildren(e)}
+let RG=[[0,10,1],[0,100,1],[-50,50,1],[0,1,.01],[0,1000,1],[-10,10,.5],[0,1,0],[100,200,1],[0,5,.25],[-1,1,.05]],FR=[[1,4],[2,3],[3,8],[5,6],[1,3],[7,10],[3,5],[1,8]]
+let px=v=>M+(v-L[0])/(L[1]-L[0])*(W-2*M)
+let draw=(p,a)=>{let d=devicePixelRatio;W=c.clientWidth;Hh=c.clientHeight;c.width=W*d;c.height=Hh*d;x.scale(d,d);let y=Hh/2;x.strokeStyle='#fff';x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);for(let q of[M,W-M])x.moveTo(q,y-16),x.lineTo(q,y+16);x.stroke();x.fillStyle='#fff';x.font='600 18px system-ui';x.textAlign='center';x.fillText(L[0],M,y+42);x.fillText(L[1],W-M,y+42)
+if(p!=null){x.fillStyle='#fd3';x.beginPath();x.arc(p,y,10,0,7);x.fill()}if(a!=null){x.fillStyle='#2e6';x.fillRect(a-3,y-34,6,68);x.fillText(lab,a,y-44)}}
+let go=()=>{s=0;r=0;round()}
+let round=()=>{if(r>9){if(s>b)b=s,save('b',b);info();return menu('Done! '+s+' of 1000. Best '+b+'.')}info();g.replaceChildren();wait=1;let o=[...RG[r]];L=o;if(!o[2]){let f=FR[rnd(8)];T=f[0]/f[1];lab=f[0]+'/'+f[1]}else{let n=Math.round((o[1]-o[0])/o[2]),k=1+rnd(n-1);T=+(o[0]+k*o[2]).toFixed(2);lab=T+''}
+q.textContent=lab;h.textContent='Tap the line where it belongs';draw()}
+c.onpointerdown=e=>{if(!wait)return;wait=0;let rc=c.getBoundingClientRect(),p=Math.max(M,Math.min(W-M,e.clientX-rc.left)),v=L[0]+(p-M)/(W-2*M)*(L[1]-L[0]),sp=L[1]-L[0],er=Math.abs(v-T)/sp,pt=Math.max(0,Math.round(100-er*500));s+=pt;r++;draw(p,px(T));
+h.textContent=(pt>94?'Bullseye! ':pt>79?'Close! ':'')+'You placed '+(+v.toFixed(sp<3?2:sp<30?1:0))+' · +'+pt;info();setTimeout(round,1600)}
+onresize=()=>L&&draw();L=[0,10];info();menu('Ten numbers, ten blank lines with only the ends marked. Tap where each number sits. 100 points for a perfect drop.');draw()
+</script>

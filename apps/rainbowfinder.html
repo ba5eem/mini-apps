@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rainbow Finder</title><meta name=icon content=⛅><meta name=theme-color content=#3a5f8a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 18px max(24px,env(safe-area-inset-bottom));background:linear-gradient(#3a5f8a,#6f8fb0);color:#fff;font:17px/1.4 system-ui;display:flex;flex-direction:column;gap:12px;touch-action:manipulation}h1{margin:0;font-size:24px}p{margin:0}canvas{width:100%;aspect-ratio:2;background:#0002;border-radius:18px}#a{font-size:21px;font-weight:700}label{display:flex;gap:10px;align-items:center}input{flex:1;accent-color:#fc3;height:44px}button{font:inherit;font-weight:700;border:0;border-radius:16px;min-height:52px;background:#fff;color:#3a5f8a}#n{font-size:15px;opacity:.85}</style><h1>Rainbow Finder</h1><p id=a></p><canvas id=c width=700 height=350></canvas><label>Sun height <input type=range id=h min=0 max=70 value=20><b id=v></b></label><button id=g>Use my location and the time</button><p id=n>A rainbow is always opposite the sun. Stand with the sun at your back: the shadow of your head points to the bow's center, and the bow sits 42° around it.</p><script>
+let R=Math.PI/180,x=c.getContext('2d'),Z,dir=['north','northeast','east','southeast','south','southwest','west','northwest']
+let sun=(t,la,lo)=>{let d=t/864e5-10957.5,g=(357.529+.98560028*d)*R,L=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-36e-8*d)*R,ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),de=Math.asin(Math.sin(e)*Math.sin(L)),H=((280.46061837+360.98564736629*d+lo)*R-ra),p=la*R
+return[Math.asin(Math.sin(p)*Math.sin(de)+Math.cos(p)*Math.cos(de)*Math.cos(H))/R,(Math.atan2(-Math.sin(H),Math.tan(de)*Math.cos(p)-Math.sin(p)*Math.cos(H))/R+360)%360]}
+let draw=()=>{let s=+h.value,W=700,cy=300,k=5.2;v.textContent=s+'°'
+x.clearRect(0,0,W,350);x.fillStyle='#2d5a3a';x.fillRect(0,cy,W,50)
+;['#e33','#f80','#fd2','#3b4','#29f','#63c'].map((col,i)=>{x.strokeStyle=col;x.lineWidth=7;x.beginPath();x.arc(W/2,cy+s*k,(42-i*1.2)*k,0,7);x.stroke()})
+x.globalAlpha=.4;['#63c','#29f','#3b4','#fd2','#f80','#e33'].map((col,i)=>{x.strokeStyle=col;x.lineWidth=5;x.beginPath();x.arc(W/2,cy+s*k,(50.5+i*1.1)*k,0,7);x.stroke()});x.globalAlpha=1
+x.fillStyle='#2d5a3a';x.fillRect(0,cy,W,50);x.fillStyle='#fff';x.font='22px system-ui';x.textAlign='center';x.fillText('horizon',W/2,cy+32)
+x.fillText('+',W/2,cy+s*k+8)
+let top=Math.round(42-s);a.textContent=s>=42?'The sun is too high for a rainbow. Try in the early morning or late afternoon.':'Look '+(Z!=null?dir[Math.round((Z+180)%360/45)%8]+', ':'away from the sun, ')+'about '+top+'° up for the top of the bow'+(s<9?' — a big, tall arch!':'.')}
+h.oninput=()=>{Z=null;draw()}
+let set=(la,lo)=>{let[al,az]=sun(Date.now(),la,lo);if(al<0){a.textContent='The sun is down where you are. Rainbows need sunshine behind you and rain in front.';return}
+Z=az;h.value=Math.round(al);draw();n.textContent='Sun now: '+Math.round(al)+'° up, in the '+dir[Math.round(az/45)%8]+'. Rain must be falling in front of you.'}
+g.onclick=()=>{a.textContent='Finding you…';let no=e=>a.textContent='No location: '+(e&&e.message||'not available here')+'. Use the slider instead.'
+if(self.mini)mini('location').then(p=>set(p.lat,p.lon),no);else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>set(p.coords.latitude,p.coords.longitude),no);else no()}
+draw()</script>

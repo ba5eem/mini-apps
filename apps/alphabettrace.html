@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Alphabet Trace</title><meta name=icon content=👈><meta name=theme-color content=#1f7a3d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100dvh;padding:70px 16px max(16px,env(safe-area-inset-bottom));background:#1f7a3d;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:56px;flex:1}p{margin:0;height:50px}#c{flex:1;width:100%;min-height:0;background:#fff;border-radius:22px;touch-action:none}#r{display:flex;gap:8px;margin-top:10px}#b{height:30px;font-size:15px;letter-spacing:1px;margin-top:8px;overflow:hidden;white-space:nowrap}</style><p id=t></p><canvas id=c></canvas><div id=b></div><div id=r><button id=pv>◀</button><button id=cl>Clear</button><button id=cs>Aa</button><button id=nx>▶</button></div><script>
+let X=c.getContext('2d'),T=document.createElement('canvas'),Y=T.getContext('2d'),D=devicePixelRatio||1,W,H,i=0,lo=0,pts,done,last,ac,Z
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+try{Z=JSON.parse(save('d'))}catch(e){}Z=Z||{};i=+save('i')||0;lo=+save('o')||0
+let ch=()=>{let a=String.fromCharCode(65+i);return lo?a.toLowerCase():a}
+let draw=()=>{X.clearRect(0,0,W,H);let L=ch(),fs=Math.min(W*1.05,H*.85);X.font=`700 ${fs}px system-ui`;X.textAlign='center';X.textBaseline='alphabetic';let y=H/2+fs*(lo&&'bdfhklt'.includes(L)?.36:lo?.18:.36)
+X.setLineDash([6*D,8*D]);X.strokeStyle='#bbb';X.lineWidth=2*D;[y,y-fs*.72,y-fs*.36].forEach((v,k)=>{if(k==2&&!lo)return;X.beginPath();X.moveTo(0,v);X.lineTo(W,v);X.stroke()});X.setLineDash([])
+X.fillStyle='#e4efe6';X.fillText(L,W/2,y);X.lineWidth=3*D;X.strokeStyle='#9cc3a6';X.strokeText(L,W/2,y)
+Y.clearRect(0,0,W,H);Y.font=X.font;Y.textAlign='center';Y.fillStyle='#000';Y.fillText(L,W/2,y);M=Y.getImageData(0,0,W,H).data
+pts=[];done=0;t.textContent=(done?'⭐ ':'')+'Trace the letter '+L+' · '+Object.keys(Z).length+' of 52 ⭐';
+b.textContent=[...Array(26)].map((_,k)=>Z[String.fromCharCode(65+k)+lo]?'★':'·').join('')}
+let M,sz=()=>{W=c.width=c.clientWidth*D;H=c.height=c.clientHeight*D;T.width=W;T.height=H;draw()}
+let ink=()=>{let lw=Math.min(W,H)*.09;X.lineCap=X.lineJoin='round';X.lineWidth=lw;X.strokeStyle='#ff7a1a';Y.lineCap='round';Y.lineWidth=lw}
+let P=e=>{let r=c.getBoundingClientRect();return[(e.clientX-r.left)*D,(e.clientY-r.top)*D]}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);last=P(e);pts.push(last);try{ac=ac||new AudioContext}catch(e){}}
+c.onpointermove=e=>{if(!last||done)return;let p=P(e);ink();X.beginPath();X.moveTo(...last);X.lineTo(...p);X.stroke();pts.push(p);last=p}
+c.onpointerup=()=>{last=0;check()}
+let check=()=>{if(done)return;let n=0,h=0,o=0,lw=Math.min(W,H)*.09,st=8*D
+for(let y=0;y<H;y+=st)for(let x=0;x<W;x+=st){let inL=M[(y*W+x)*4+3]>128,near=pts.some(p=>(p[0]-x)**2+(p[1]-y)**2<lw*lw*.64);if(inL){n++;if(near)h++}else if(near)o++}
+if(n&&h/n>.8&&o<h){done=1;Z[ch().toUpperCase()+lo]=1;save('d',JSON.stringify(Z));t.textContent='⭐ Great '+ch()+'! · '+Object.keys(Z).length+' of 52 ⭐';b.textContent=b.textContent.slice(0,i)+'★'+b.textContent.slice(i+1)
+try{[523,659,784].forEach((f,k)=>{let O=ac.createOscillator(),G=ac.createGain(),q=ac.currentTime+k*.12;O.frequency.value=f;G.gain.setValueAtTime(.2,q);G.gain.exponentialRampToValueAtTime(.001,q+.3);O.connect(G).connect(ac.destination);O.start(q);O.stop(q+.3)})}catch(e){}
+try{self.mini&&mini('buzz','success').catch(()=>{})}catch(e){}setTimeout(()=>go(1),1500)}}
+let go=d=>{i=(i+d+26)%26;save('i',i);draw()}
+pv.onclick=()=>go(-1);nx.onclick=()=>go(1);cl.onclick=draw;cs.onclick=()=>{lo^=1;save('o',lo);draw()}
+onresize=sz;sz()</script>

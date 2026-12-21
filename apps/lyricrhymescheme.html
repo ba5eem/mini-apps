@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rhyme Scheme</title><meta name=icon content=💞><meta name=theme-color content=#3b1f3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 14px max(24px,env(safe-area-inset-bottom));background:#3b1f3a;color:#fff;font:16px/1.4 system-ui}h1{margin:0}p{margin:4px 0 10px;opacity:.85}textarea{width:100%;height:190px;font:17px/1.4 system-ui;border-radius:12px;border:0;padding:10px}.l{display:flex;align-items:center;gap:10px;margin:4px 0}.l button{flex:0 0 46px;min-height:46px;border:0;border-radius:10px;font:700 20px system-ui;color:#222}.l span{flex:1}.l b{color:#fde68a}h3{margin:14px 0 4px}h3 small{font-weight:400;opacity:.8}</style><h1>Rhyme Scheme</h1><p>Type or paste lyrics. A blank line starts a new verse. Each line gets a letter for its end rhyme; tap a letter to fix a guess.</p><textarea id=T placeholder="Write your lyrics here"></textarea><div id=O></div><script>
+let C='#fca5a5 #fde68a #86efac #93c5fd #f0abfc #fdba74 #5eead4 #c4b5fd'.split(' '),X={}
+try{T.value=localStorage.lrs||"I walked along the empty street\nThe rain was falling on my feet\nThe city lights were burning low\nI had nowhere else to go\n\nYou said you'd call me back tonight\nI waited by the phone\nAnd every hour felt like a fight\nTo not be all alone";X=JSON.parse(localStorage.lrx||'{}')}catch(e){}
+let key=w=>{w=w.toLowerCase().replace(/[^a-z']/g,'').replace(/'/g,'');if(!w)return''
+w=w.replace(/ies$/,'y').replace(/([^s])s$/,'$1').replace(/ight$/,'ite').replace(/ph/g,'f').replace(/ck$/,'k').replace(/([^aeiou])y$/,'$1ee').replace(/ea/g,'ee').replace(/ou/g,'ow').replace(/ai/g,'ay')
+w=w.replace(/^([^aeiou]*)y/,'$1i').replace(/([aeiou][^aeiou]+)e$/,(m,a)=>a[0]+'_'+a.slice(1)).replace(/oa/g,'o_').replace(/([^o])o$/,'$1o_').replace(/ow$/,'o_')
+let m=w.match(/[aeiou_]+[^aeiou_]*$/);return m?m[0]:w}
+let nm={AABB:'couplets',ABAB:'alternate',ABBA:'enclosed',AAAA:'monorhyme',ABCB:'ballad',AABA:'rubai',ABAC:'loose alternate'}
+let go=()=>{O.innerHTML='';try{localStorage.lrs=T.value;localStorage.lrx=JSON.stringify(X)}catch(e){}let n=0
+T.value.split(/\n\s*\n/).map(v=>{let L=v.split('\n').filter(s=>s.trim());if(!L.length)return;n++
+let h=document.createElement('h3'),K={},Q=[],c=0;O.append(h)
+L.map(s=>{let ws=s.trim().split(/\s+/),w=ws[ws.length-1],k=key(w),id=s.trim(),g
+if(X[id]!=null)g=X[id];else if(k in K)g=K[k];else{g=null;for(let z in K)if(z.length>1&&k.length>1&&z.slice(-2)==k.slice(-2)&&z[0]==k[0]){g=K[z];break}if(g==null)g=c++;K[k]=g}
+c=Math.max(c,g+1);Q.push(g);let d=document.createElement('div'),b=document.createElement('button'),sp=document.createElement('span')
+d.className='l';b.textContent=String.fromCharCode(65+g);b.style.background=C[g%8];b.ariaLabel='Change rhyme letter'
+b.onclick=()=>{X[id]=(g+1)%Math.min(8,c+1);go()};sp.textContent=ws.slice(0,-1).join(' ')+' ';let e=document.createElement('b');e.textContent=w;sp.append(e);d.append(b,sp);O.append(d)})
+let M=[],s=Q.map(g=>{if(!(g in M))M[g]=String.fromCharCode(65+Object.keys(M).length);return M[g]}).join(''),f=nm[s]
+h.textContent='Verse '+n+': '+s+' ';let sm=document.createElement('small');sm.textContent=f?'· '+f:'';h.append(sm)})}
+T.oninput=go;go()</script>

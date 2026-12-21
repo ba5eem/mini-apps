@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Prime Factor Tree</title><meta name=icon content=🎍><meta name=theme-color content=#1b4332><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;height:100vh;background:#1b4332;color:#fff;font:17px system-ui;display:flex;flex-direction:column;padding:0 16px calc(16px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:56px 0 0;font-size:20px;height:64px}h1 small{display:block;font-weight:400;font-size:14px;color:#b7e4c7;margin-top:4px}canvas{flex:1;min-height:0;width:100%}#m{min-height:70px;font-size:18px;line-height:1.35;padding:6px 0}#k{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}button{height:56px;border:0;border-radius:12px;background:#40916c;color:#fff;font:700 22px system-ui}button:active{background:#d8f3dc;color:#1b4332}#k .w{grid-column:span 6;background:#f4a261;color:#1b4332;font-size:18px}</style><h1>Prime Factor Tree<small id=s></small></h1><canvas id=c></canvas><div id=m></div><div id=k></div><script>
+let rh=60,P=[2,3,5,7,11,13],T,sel,ok,str=0,best=0,sol=0,x=c.getContext('2d'),r=n=>Math.floor(Math.random()*n),pr=v=>P.includes(v)
+try{let o=JSON.parse(localStorage.pft);best=o.b;sol=o.s}catch(e){}
+let lv=n=>n.k?lv(n.k[0])+lv(n.k[1]):1,all=(n,a=[])=>(n.k?(all(n.k[0],a),all(n.k[1],a)):a.push(n),a)
+function nw(){let v=1,f=3+Math.min(3,sol/3|0)+r(2);for(let i=0;i<f;i++){let p=P[r(i<2?3:6)];if(v*p<=999)v*=p}if(pr(v))v*=2;T={v};ok=1;pick();draw()}
+let pick=()=>sel=all(T).find(n=>!pr(n.v))
+function lay(n,a,b,d){n.x=(a+b)/2;n.y=30+d*rh;if(n.k){let L=lv(n.k[0]),R=lv(n.k[1]),m=a+(b-a)*L/(L+R);lay(n.k[0],a,m,d+1);lay(n.k[1],m,b,d+1)}}
+function draw(){let W=c.clientWidth,H=c.clientHeight,dp=devicePixelRatio;c.width=W*dp;c.height=H*dp;x.setTransform(dp,0,0,dp,0,0);let dep=n=>n.k?1+Math.max(dep(n.k[0]),dep(n.k[1])):0;rh=Math.min(64,(H-60)/Math.max(1,dep(T)));lay(T,0,W,0);x.lineWidth=3;x.strokeStyle='#74c69d'
+let ed=n=>{if(n.k)n.k.forEach(k=>{x.beginPath();x.moveTo(n.x,n.y);x.lineTo(k.x,k.y);x.stroke();ed(k)})};ed(T)
+let nd=n=>{let p=pr(n.v);x.beginPath();x.arc(n.x,n.y,22,0,7);x.fillStyle=n==sel?'#f4a261':p?'#d8f3dc':'#2d6a4f';x.fill();if(n==sel||p){x.lineWidth=3;x.strokeStyle=p?'#52b788':'#fff';x.stroke()}
+x.fillStyle=p||n==sel?'#1b4332':'#fff';x.font=`700 ${n.v>99?17:21}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText(n.v,n.x,n.y);if(n.k)n.k.forEach(nd)};nd(T)
+s.textContent=`Trees ${sol} · streak ${str} · best ${best}`
+if(sel){m.innerHTML=`Split <b>${sel.v}</b>: tap a prime that divides it.`;k.innerHTML=P.map(p=>`<button>${p}</button>`).join('')}
+else{let f={};all(T).forEach(n=>f[n.v]=(f[n.v]||0)+1);m.innerHTML=`<b>${T.v} = ${Object.keys(f).map(p=>p+(f[p]>1?'<sup>'+f[p]+'</sup>':'')).join(' × ')}</b><br>${ok?'All primes, no slips!':'All primes.'}`;k.innerHTML='<button class=w>Next number</button>'}}
+k.onclick=e=>{let b=e.target.closest('button');if(!b)return;if(!sel)return nw();let p=+b.textContent
+if(sel.v%p){ok=0;str=0;m.innerHTML=`${sel.v} ÷ ${p} isn't a whole number. Try another prime.`;return}
+sel.k=[{v:p},{v:sel.v/p}];pick();if(!sel){sol++;if(ok)best=Math.max(best,++str);try{localStorage.pft=JSON.stringify({b:best,s:sol})}catch(e){}}draw()}
+c.onclick=e=>{let b=c.getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top,n=all(T).find(n=>!pr(n.v)&&Math.hypot(n.x-X,n.y-Y)<34);if(n){sel=n;draw()}}
+onresize=draw;nw()</script>

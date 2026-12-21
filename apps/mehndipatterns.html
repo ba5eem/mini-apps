@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Mehndi Patterns</title><meta name=icon content=🤚><meta name=theme-color content=#3b2418><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100dvh;background:#3b2418;color:#f6e3cc;font:600 16px system-ui;overflow:hidden;touch-action:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}p{position:fixed;top:70px;left:0;right:0;text-align:center;margin:0;opacity:.75;font-size:15px;pointer-events:none}#b{position:fixed;left:8px;right:8px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:7px}button{font:inherit;color:#f6e3cc;border:0;border-radius:13px;background:#ffffff1c;height:48px;padding:0}.on{background:#c8642a}</style><canvas id=c></canvas><p id=t>Tap to place a motif · drag to draw a vine</p><div id=b><button onclick=k(1)>Flower<button onclick=k(2)>Paisley<button onclick=k(3)>Lotus<button onclick=k(4)>Dots<button id=s5 onclick=k(5)><button id=s6 onclick=k(6)><button onclick=k(7)>Undo<button id=s8 onclick=k(8)></div><script>
+let x=c.getContext('2d'),W,H,D,U,ox,oy,L=[],m=1,sz=1,mi=1,cur,q=0,P=Math.PI,C=Math.cos,S=Math.sin,Z=[.09,.14,.2]
+try{let o=JSON.parse(localStorage.mehndi);L=o.L;mi=o.mi}catch(e){}
+let sv=_=>{try{localStorage.mehndi=JSON.stringify({L,mi})}catch(e){}},
+E=(a,b,r,w,h)=>{x.beginPath();x.ellipse(a,b,w,h,r,0,7);x.stroke()},
+dot=(a,b,r)=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()},
+ring=(n,r,d)=>{for(let i=0;i<n;i++){let a=i*6.28/n;dot(C(a)*r,S(a)*r,d)}},
+mot=(k,r)=>{x.lineWidth=r*.045+D*.8
+if(k==1){for(let i=0;i<8;i++){let a=i*P/4;E(C(a)*r*.55,S(a)*r*.55,a,r*.42,r*.18)}E(0,0,0,r*.16,r*.16);dot(0,0,r*.07);ring(16,r*1.05,r*.035)}
+if(k==2){let t=_=>{x.beginPath();x.moveTo(0,-r);x.bezierCurveTo(r*.9,-r*.6,r*.8,r*.7,0,r*.7);x.bezierCurveTo(-r*.7,r*.7,-r*.7,-r*.1,-r*.15,-r*.05);x.bezierCurveTo(r*.1,0,r*.2,-r*.4,0,-r);x.stroke()};t();x.scale(.6,.6);t();dot(r*.1,r*.4,r*.13)}
+if(k==3){x.rotate(-.84);for(let i=0;i<5;i++){x.beginPath();x.moveTo(0,r*.3);x.quadraticCurveTo(r*.32,-r*.35,0,-r*.95);x.quadraticCurveTo(-r*.32,-r*.35,0,r*.3);x.stroke();x.rotate(.42)}}
+if(k==4){dot(0,0,r*.12);ring(6,r*.3,r*.07);ring(12,r*.55,r*.05);ring(18,r*.8,r*.035)}},
+vine=(p,s)=>{x.lineWidth=D*2;x.beginPath();p.forEach((v,i)=>x[i?'lineTo':'moveTo'](...v));x.stroke();for(let i=4;i<p.length-1;i+=6){let[a,b]=p[i],[c2,d]=p[i+1],g=Math.atan2(d-b,c2-a)+(i%12?1:-1)*.9;x.save();x.translate(a,b);x.rotate(g);E(s,0,0,s,s*.4);x.restore()}},
+tp=(v,f)=>[ox+(f?-v[0]:v[0])*U,oy+v[1]*U],
+it=(o,f)=>{x.save();if(o[0]){x.translate(...tp([o[1],o[2]],f));if(f)x.scale(-1,1);mot(o[0],o[3]*U)}else vine(o[1].map(v=>tp(v,f)),o[2]*U);x.restore()},
+hand=()=>{x.strokeStyle=x.fillStyle='#e9bf96';x.lineCap=x.lineJoin='round';[[0,.4,0,1,.56],[-.25,-.2,-.31,-.72,.17],[-.05,-.2,-.06,-.92,.18],[.15,-.2,.17,-.84,.17],[.33,-.1,.4,-.55,.15],[-.33,.2,-.6,-.1,.18]].map(([a,b,c2,d,w])=>{x.lineWidth=w*U;x.beginPath();x.moveTo(ox+a*U,oy+b*U);x.lineTo(ox+c2*U,oy+d*U);x.stroke()});x.beginPath();x.ellipse(ox,oy+.12*U,.42*U,.45*U,0,0,7);x.fill()},
+dr=()=>{x.fillStyle='#3b2418';x.fillRect(0,0,W,H);hand();x.strokeStyle=x.fillStyle='#7a2a10';L.forEach(o=>{it(o);if(o[5])it(o,1)})},
+rs=()=>{D=devicePixelRatio;W=c.width=innerWidth*D;H=c.height=innerHeight*D;U=Math.min(W,(H-260*D))*.55;ox=W/2;oy=H*.5;dr()},
+pt=e=>[+((e.clientX*D-ox)/U).toFixed(3),+((e.clientY*D-oy)/U).toFixed(3)],
+ui=()=>{[...b.children].forEach((e,i)=>e.className=m==i+1?'on':'');s5.textContent=['Small','Medium','Large'][sz];s6.textContent='Mirror '+(mi?'on':'off');s8.textContent=q?'Sure?':'Clear'},
+k=i=>{if(i<5)m=i;if(i==5)sz=(sz+1)%3;if(i==6)mi^=1;if(i==7)L.pop();q=i==8&&!q;if(i==8&&!q)L=[];ui();dr();sv()}
+c.onpointerdown=e=>{t.style.opacity=0;let p=pt(e);cur={p,s:p,o:[m,p[0],p[1],Z[sz],0,mi],v:0};L.push(cur.o);dr()}
+c.onpointermove=e=>{if(!cur)return;let p=pt(e),o=cur.p;if(Math.hypot(p[0]-o[0],p[1]-o[1])<.03)return;if(!cur.v){cur.v=[0,[cur.s],Z[sz]*.5,0,0,mi];L[L.length-1]=cur.v}cur.v[1].push(p);cur.p=p;dr()}
+onpointerup=onpointercancel=()=>{if(cur){cur=0;dr();sv()}}
+onresize=rs;ui();rs()
+</script>

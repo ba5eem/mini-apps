@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Collage Shapes</title><meta name=icon content=🩹><meta name=theme-color content=#d9c3a0><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;height:100dvh;background:#d9c3a0;color:#2c2418;font:600 15px system-ui;overflow:hidden;touch-action:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%}p{position:fixed;top:70px;left:0;right:0;text-align:center;margin:0;opacity:.7;pointer-events:none}#b{position:fixed;left:8px;right:8px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:7px}button{font:inherit;color:#2c2418;border:0;border-radius:13px;background:#fffc;height:48px;padding:0;box-shadow:0 1px 3px #0003}i{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:-4px;margin-right:5px}</style><canvas id=c></canvas><p id=t>Tap to tear a shape · drag one to move it</p><div id=b><button id=sh></button><button id=co><i id=sw></i>Color</button><button id=sz></button><button id=tu>Turn</button><button id=bg>Paper</button><button id=ra>Scatter</button><button id=un>Undo</button><button id=cl>Clear</button></div><script>
+let x=c.getContext('2d'),W,H,D,U,L=[],k=0,ci=0,zi=1,bi=0,sel,dn,mv,q=0,R=Math.random,
+N=['Circle','Square','Triangle','Strip','Leaf'],Z=[.12,.2,.32],
+C=['#e4572e','#f3a712','#29335c','#669bbc','#a8c686','#f2e8cf','#c1121f','#1b4332','#ffafcc','#222'],BG=['#d9c3a0','#f4f1ea','#1d1d24','#8fb3a8'],
+P=[[],[[-1,-1],[1,-1],[1,1],[-1,1]],[[0,-1.1],[1.1,.9],[-1.1,.9]],[[-1.7,-.35],[1.7,-.35],[1.7,.35],[-1.7,.35]],[]]
+for(let i=0;i<20;i++){let a=i*.314;P[0].push([Math.cos(a),Math.sin(a)]);P[4].push([Math.cos(a)*1.3,Math.sin(a)*Math.sin(a/2)*.75])}
+try{let o=JSON.parse(localStorage.collage);L=o.L;bi=o.b}catch(e){}
+let sv=()=>{try{localStorage.collage=JSON.stringify({L,b:bi})}catch(e){}},
+rn=s=>()=>(s=s*16807%2147483647)/2147483647,
+pts=o=>{let r=rn(o[6]),b=P[o[0]],out=[];b.forEach((p,i)=>{let n=b[(i+1)%b.length],m=Math.max(2,Math.hypot(n[0]-p[0],n[1]-p[1])*7|0);for(let j=0;j<m;j++){let f=j/m;out.push([p[0]+(n[0]-p[0])*f+(r()-.5)*.09,p[1]+(n[1]-p[1])*f+(r()-.5)*.09])}});return out},
+sh1=(o,e,g)=>{let s=o[4]*U*g;x.beginPath();o.p.forEach(([a,b])=>x.lineTo(a*s,b*s));x.closePath();x.fillStyle=e;x.fill()},
+one=o=>{o.p=o.p||pts(o);x.save();x.translate(o[2]*W,o[3]*H);x.rotate(o[5]);x.shadowColor='#0004';x.shadowBlur=6*D;x.shadowOffsetY=2*D;sh1(o,'#fbf8f1',1.05);x.shadowColor='#0000';sh1(o,C[o[1]],1);x.restore()},
+dr=()=>{x.fillStyle=BG[bi];x.fillRect(0,0,W,H);L.forEach(one)},
+rs=()=>{D=devicePixelRatio;W=c.width=innerWidth*D;H=c.height=innerHeight*D;U=Math.min(W,H)*.5;dr()},
+ui=()=>{sh.textContent=N[k];sw.style.background=C[ci];sz.textContent=['Small','Medium','Big'][zi];cl.textContent=q?'Sure?':'Clear';t.style.opacity=L.length?0:.7},
+nw=(a,b)=>{L.push([k,ci,+a.toFixed(3),+b.toFixed(3),Z[zi]*(.85+R()*.3),+(R()*6.3).toFixed(2),1+R()*2e9|0]);sel=L[L.length-1]},
+hit=(a,b)=>{for(let i=L.length-1;i>=0;i--){let o=L[i],dx=(a-o[2])*W,dy=(b-o[3])*H;if(Math.hypot(dx,dy)<o[4]*U*.9)return i}return-1},
+act=f=>{f();q=0;ui();dr();sv()}
+c.onpointerdown=e=>{let a=e.clientX/innerWidth,b=e.clientY/innerHeight,i=hit(a,b);dn=[a,b,i];mv=0;if(i>=0){sel=L.splice(i,1)[0];L.push(sel)}}
+c.onpointermove=e=>{if(!dn)return;let a=e.clientX/innerWidth,b=e.clientY/innerHeight;if(!mv&&Math.hypot((a-dn[0])*innerWidth,(b-dn[1])*innerHeight)<8)return;mv=1;if(dn[2]>=0){sel[2]=+(sel[2]+a-dn[0]).toFixed(3);sel[3]=+(sel[3]+b-dn[1]).toFixed(3);dn[0]=a;dn[1]=b;dr()}}
+onpointerup=onpointercancel=e=>{if(!dn)return;if(!mv&&e.type=='pointerup')nw(dn[0],dn[1]);dn=0;act(()=>0)}
+sh.onclick=()=>act(()=>k=(k+1)%5)
+co.onclick=()=>act(()=>{ci=(ci+1)%10;if(sel)sel[1]=ci})
+sz.onclick=()=>act(()=>zi=(zi+1)%3)
+tu.onclick=()=>act(()=>sel&&(sel[5]=+(sel[5]+.52).toFixed(2)))
+bg.onclick=()=>act(()=>bi=(bi+1)%4)
+ra.onclick=()=>act(()=>{for(let i=0;i<6;i++){k=R()*5|0;ci=R()*10|0;nw(.15+R()*.7,.2+R()*.55)}})
+un.onclick=()=>act(()=>{L.pop();sel=L[L.length-1]})
+cl.onclick=()=>{let w=q;act(()=>{if(w)L=[],sel=0});q=!w;ui()}
+onresize=rs;ui();rs()
+</script>

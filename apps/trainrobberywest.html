@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Train Robbery West</title><meta name=icon content=🤠><meta name=theme-color content=#3a2416><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='tw',TITLE='Train Robbery West',ITEM='',BG='#3a2416'
+let DATA=`
+1|1885. You ride the noon train across the desert carrying the town's payroll in a locked strongbox. Out the window, three riders gallop alongside, bandanas over their faces.|Warn the conductor>2+warned|Hide the strongbox>3+hidden
+2|The conductor turns pale. "There's a water stop at Dry Creek in ten minutes. That's where they'll board."|Ask him not to stop>4|Set a trap at the stop>5
+3|You slide the strongbox under a sleeping preacher's bench and cover it with his coat. He snores on.|Go to the conductor>2+warned|Watch out the window>5
+4|"No stopping means no water for the engine," he says. "We'd stall in the desert, miles from help."|Stop then, but be ready>5|Uncouple the mail car as a decoy>6
+5|The train hisses to a halt at Dry Creek. The bandits climb aboard, pistols drawn. "Where's the payroll?" Their leader is barely older than you.|Point to the empty mail car>6|Talk to the young leader>7
+6|The bandits storm the mail car and find only sacks of letters. The leader spins around, furious.|Tell the engineer to go?warned>E1|Stay quiet and still>7
+7|"My family's farm failed," he says. "The bank took everything." The other bandits look away. Behind you the preacher has woken up.|Offer him honest work in town>8|Signal the sheriff's deputies on board?warned>E3
+8|The leader hesitates. "Who'd hire an outlaw?" The preacher stands. "I would. My church needs a new roof."|Shake his hand>E4|Grab his pistol while he thinks>E2
+E1|Full Steam|The train lurches forward, leaving the bandits in the dust beside a car full of letters. The payroll arrives safe and on time.
+E2|Shots in the Air|The grab goes wrong, shots fly into the roof, and the bandits ride off with the payroll. The town goes unpaid for a month.
+E3|Hats on the Platform|The deputies you warned the conductor to fetch step out with their badges. The bandits drop their guns without a shot fired.
+E4|A New Roof|The young bandit puts away his pistol. Next spring the church has a new roof, and he never rides masked again.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

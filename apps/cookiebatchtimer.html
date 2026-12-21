@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Cookie Batch Timer</title><meta name=icon content=🍫><meta name=theme-color content=#5b3420><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;padding:56px 16px calc(28px + env(safe-area-inset-bottom));background:#2e1a10;color:#fbe9d6;font:17px/1.3 system-ui;touch-action:manipulation;-webkit-user-select:none;user-select:none}h1{margin:0;font-size:26px}p{margin:4px 0 14px;opacity:.7}button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:50px;min-width:50px;background:#fbe9d622}.v{display:flex;align-items:center;gap:8px;margin:0 0 8px}.v span{flex:1}.v b{width:80px;text-align:center;font-variant-numeric:tabular-nums}#g{width:100%;background:#e8a25a;color:#2e1a10;font-weight:700;margin:6px 0 12px}.c{background:#fbe9d614;border-radius:16px;padding:12px;margin:0 0 10px;display:flex;align-items:center;gap:10px}.c div{flex:1}.c big{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}.c i{display:block;height:6px;border-radius:3px;background:#e8a25a;margin-top:6px}.c.r{background:#e8a25a55}.c.d{background:#7cc47f55;animation:p 1s infinite}@keyframes p{50%{opacity:.6}}small{display:block;opacity:.6;margin-top:10px}@media(prefers-reduced-motion:reduce){.c.d{animation:none}}</style><h1>Cookie Batches</h1><p>Start a timer for each tray as it goes in. It beeps to rotate and when done.</p><div id=s></div><button id=g>+ Tray in the oven</button><div id=L></div><small id=n></small><script>
+let V={b:11,r:1,o:'',T:[],n:0,d:''},A
+try{Object.assign(V,JSON.parse(localStorage.cbt))}catch(e){}
+let td=new Date().toDateString();if(V.d!=td)V.n=0,V.d=td
+let sv=()=>{try{localStorage.cbt=JSON.stringify(V)}catch(e){}}
+let bp=(f,k)=>{if(!A)return;for(let i=0;i<k;i++){let o=A.createOscillator(),g=A.createGain(),t=A.currentTime+i*.25;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(A.destination);o.start(t);o.stop(t+.2)}}
+let au=()=>{try{A=A||new AudioContext();A.resume()}catch(e){}}
+let row=(t,f)=>{let d=document.createElement('div');d.className='v';d.innerHTML='<span>'+t+'</span>';let m=document.createElement('button'),b=document.createElement('b'),p=document.createElement('button');m.textContent='−';p.textContent='+';m.ariaLabel='Less';p.ariaLabel='More';m.onclick=()=>{f(-1);U()};p.onclick=()=>{f(1);U()};d.append(m,b,p);s.append(d);return b}
+let bb=row('Bake time',x=>V.b=Math.min(30,Math.max(4,V.b+x*.5))),rb=row('Rotate halfway',x=>V.r=x>0?1:0)
+let U=()=>{bb.textContent=V.b+' min';rb.textContent=V.r?'Yes':'No';sv();D()}
+g.onclick=()=>{au();V.T.push({t:Date.now(),b:V.b*6e4,h:0,e:0,id:Date.now()%1e5});U()}
+L.onpointerdown=e=>{let id=e.target.dataset.o;if(id){au();V.T=V.T.filter(x=>x.id!=id);V.n++;U()}}
+let f=ms=>{let s=Math.ceil(Math.abs(ms)/1e3);return(ms<0?'+':'')+(s/60|0)+':'+('0'+s%60).slice(-2)}
+let D=()=>{let now=Date.now();L.innerHTML=V.T.map((x,i)=>{let left=x.t+x.b-now,q=Math.min(1,(now-x.t)/x.b),st=left<=0?'d':V.r&&q>=.5&&q<.6?'r':'';
+if(V.r&&q>=.5&&!x.h){x.h=1;bp(660,2);sv()}if(left<=0&&!x.e){x.e=1;bp(880,4);sv()}
+return'<div class="c '+st+'"><div>Tray '+(i+1)+' · '+(st=='d'?'Done! Take it out':st=='r'?'Rotate the tray':'Baking')+'<big>'+f(left)+'</big><i style=width:'+q*100+'%></i></div><button data-o='+x.id+'>Out</button></div>'}).join('');
+let nx=V.T.length?V.T[V.T.length-1]:0;n.textContent=(V.n?V.n+' tray'+(V.n>1?'s':'')+' baked today. ':'')+(nx?'Tip: load the next tray about '+Math.round(V.b/2)+' min after the last for a steady flow.':'Keep this screen open: the beeps only play while it is.')}
+U();setInterval(D,500)</script>

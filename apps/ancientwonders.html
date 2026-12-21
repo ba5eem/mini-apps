@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Ancient Wonders</title><meta name=icon content=🛕><meta name=theme-color content=#9a6a1c><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#9a6a1c;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#9a6a1c}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let TITLE='Which wonder',N=10,ASK=q=>TITLE+' '+q+'?'
+let DATA=`is the only one still standing:Great Pyramid of Giza,was built for Pharaoh Khufu:Great Pyramid of Giza,was the tallest building for nearly 4000 years:Great Pyramid of Giza,was said to be built by King Nebuchadnezzar II:Hanging Gardens of Babylon,may never have existed at all:Hanging Gardens of Babylon,was a terraced garden near the Euphrates:Hanging Gardens of Babylon,held a huge seated statue of a god at Olympia:Statue of Zeus,was carved by the sculptor Phidias:Statue of Zeus,was made of ivory and gold over wood:Statue of Zeus,was a temple to a goddess of the hunt:Temple of Artemis,stood at Ephesus in modern Turkey:Temple of Artemis,was burned by Herostratus in 356 BC:Temple of Artemis,gave its name to all grand tombs:Mausoleum at Halicarnassus,was the tomb of a ruler named Mausolus:Mausoleum at Halicarnassus,stood in modern Bodrum in Turkey:Mausoleum at Halicarnassus,was a giant bronze statue of the sun god Helios:Colossus of Rhodes,fell in an earthquake after only about 54 years:Colossus of Rhodes,stood beside a harbor on a Greek island:Colossus of Rhodes,guided ships with a fire at night:Lighthouse of Alexandria,stood on the island of Pharos in Egypt:Lighthouse of Alexandria,is the oldest of the seven:Great Pyramid of Giza`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.split(',').map(q=>q.split(':')),A=[...new Set(Q.map(q=>q[1]))],b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [q,r]=L[i++],w=new Set([r]),done;while(w.size<4)w.add(A[rnd(A.length)])
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+setTimeout(next,v==r?700:1600)})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

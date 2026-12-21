@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf-8><title>Balance Test</title><meta name=icon content=🩰><meta name=theme-color content=#166534><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 18px max(24px,env(safe-area-inset-bottom));background:#166534;color:#fff;font:600 17px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;font-size:22px}#v{width:200px;height:200px;border-radius:50%;margin:20px auto 10px;background:radial-gradient(#fff3 0 22%,#fff1 23% 60%,#fff2 61%);position:relative}#d{position:absolute;width:30px;height:30px;border-radius:50%;background:#fde047;left:85px;top:85px}#o{font:800 48px system-ui;font-variant-numeric:tabular-nums}.r{display:flex;gap:10px;margin:10px 0}button{flex:1;font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:56px}.on{background:#fff;color:#166534}#g{width:100%;min-height:84px;font-size:24px;background:#fde047;color:#14532d}p{opacity:.9;margin:8px 0}</style><h1>Balance Test</h1><div id=v><i id=d></i></div><div id=o>30</div><p id=t>Hold your iPhone flat against your chest, stand on one leg and stay as still as you can for 30 seconds.</p><div class=r><button id=L class=on>Left leg</button><button id=R>Right leg</button></div><button id=g>Start</button><p id=b></p><script>
+let s=0,leg='L',t0,W=0,K=0,mo=0,B={},A,T
+try{B=JSON.parse(localStorage.bal)||{}}catch(e){}
+let bp=f=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();g.gain.value=.25;o.frequency.value=f;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+.15)}catch(e){}}
+let sh=()=>b.textContent='Best · left '+(B.L||'–')+' · right '+(B.R||'–')+(mo?' (steadiness out of 100)':'')
+let pick=x=>{if(s)return;leg=x;L.className=x=='L'?'on':'';R.className=x=='R'?'on':''}
+L.onclick=()=>pick('L');R.onclick=()=>pick('R')
+addEventListener('devicemotion',e=>{let r=e.rotationRate,a=e.accelerationIncludingGravity;if(!r||r.alpha==null)return;mo=1
+if(a&&a.x!=null){d.style.left=85+Math.max(-85,Math.min(85,a.x*30))+'px';d.style.top=85+Math.max(-85,Math.min(85,-a.y*30))+'px'}
+if(s==2){W+=Math.hypot(r.alpha,r.beta,r.gamma);K++}})
+let fin=x=>{clearInterval(T);let h=Math.min(30,(Date.now()-t0)/1e3),sc=mo&&K?Math.max(0,Math.round(h/30*(100-W/K*3))):Math.round(h)
+s=0;g.textContent='Start';bp(440);o.textContent=sc
+t.textContent=(x?'Foot down at '+h.toFixed(1)+' s. ':'30 seconds! ')+(mo?'Steadiness '+sc+' of 100.':'No motion sensors, so this counts seconds held.')+(sc>(B[leg]||0)?' New best!':'')
+if(sc>(B[leg]||0)){B[leg]=sc;try{localStorage.bal=JSON.stringify(B)}catch(e){}self.mini&&mini('buzz','success').catch(_=>0)}sh()}
+g.onclick=async()=>{if(s==2)return fin(1);if(s==1){clearInterval(T);s=0;g.textContent='Start';o.textContent=30;return}
+let D=self.DeviceMotionEvent;if(D&&D.requestPermission)try{await D.requestPermission()}catch(e){}
+s=1;W=K=0;t0=Date.now()+3e3;g.textContent='Cancel';t.textContent='Lift your '+(leg=='L'?'right':'left')+' foot and get steady…';let c=4
+T=setInterval(()=>{let e=(Date.now()-t0)/1e3
+if(s==1){let n=Math.ceil(-e);if(n<c)c=n,bp(n?600:900);o.textContent=n||'Go';if(e>=0){s=2;g.textContent='My foot touched down';t.textContent='Stay still…'}}
+else{o.textContent=Math.max(0,30-e).toFixed(1);if(e>=30)fin(0)}},50)}
+sh()</script>

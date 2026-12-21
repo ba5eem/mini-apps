@@ -1,0 +1,54 @@
+<!DOCTYPE html><meta charset=utf-8><title>Homophones</title><meta name=icon content=👯><meta name=theme-color content=#b0405e><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));background:#b0405e;color:#fff;font:600 18px/1.35 system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;padding:16px;min-height:56px}h1{margin:0 0 20px;font-size:28px;line-height:1.15;min-height:4em;display:grid;place-content:center}p{margin:0 0 12px;opacity:.85}.m{background:#fff;color:#b0405e}#g{display:grid;gap:10px}.y{background:#2b6!important}.z{background:#d33!important}</style><p id=t></p><h1 id=m></h1><div id=g></div><script>
+// ===== CONTENT: swap this block to make a new quiz =====
+let N=10,ASK=q=>q.replace('_','____')
+let DATA=`_ going to be late.|They're|There|Their#They're = they are.
+The kids left _ bikes outside.|their|there|they're#Their shows ownership.
+Put the box over _.|there|their|they're#There is a place.
+_ raining again.|It's|Its#It's = it is.
+The dog wagged _ tail.|its|it's#Its, with no apostrophe, means belonging to it.
+_ phone is ringing.|Your|You're#Your shows ownership.
+_ my best friend.|You're|Your#You're = you are.
+_ coat is this?|Whose|Who's#Whose asks who owns it.
+_ coming to dinner?|Who's|Whose#Who's = who is.
+I want to come _.|too|to|two#Too means also.
+We walked _ the park.|to|too|two#To shows direction.
+I have _ brothers.|two|to|too#Two is the number 2.
+She is taller _ me.|than|then#Than compares.
+Finish your work, _ play.|then|than#Then is about time.
+Don't _ your keys.|lose|loose#Lose means to misplace.
+This knot is _.|loose|lose#Loose means not tight.
+Cold weather can _ crops.|affect|effect#Affect is usually the verb.
+The medicine had no _.|effect|affect#Effect is usually the noun.
+Can you _ me the salt?|pass|passed|past#Pass is the present verb.
+We drove _ the school.|past|passed#Past means beyond.
+I _ the test!|passed|past#Passed is the past tense verb.
+The _ was nice today.|weather|whether#Weather means rain or sun.
+I don't know _ to go.|whether|weather#Whether means if.
+Please be _ in the library.|quiet|quite|quit#Quiet means silent.
+That's _ a big dog.|quite|quiet|quit#Quite means very.
+I _ eight cookies.|ate|eight#Ate is the past of eat.
+I can _ the bell.|hear|here#Hear goes with ear.
+Come over _.|here|hear#Here is a place.
+She _ the ball.|threw|through#Threw is the past of throw.
+We drove _ the tunnel.|through|threw#Through means in one side and out.
+A _ of paper.|piece|peace#Piece means a part.
+They signed a _ treaty.|peace|piece#Peace means no war.
+Turn _ at the corner.|right|write|rite#Right is a direction.
+_ your name here.|Write|Right#Write is with a pen.
+I _ the answer.|knew|new#Knew is the past of know.
+I need _ shoes.|new|knew#New means not old.`
+// ===== ENGINE =====
+let rnd=n=>Math.random()*n|0
+let btn=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+let mix=a=>{for(let i=a.length;i;){let j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a}
+let save=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let Q=DATA.trim().split('\n').map(q=>q.split('#')),b=+save('b')||0,i,s,L
+let next=()=>{if(i==N){b=Math.max(b,s);save('b',b);t.textContent='Best '+b+' of '+N;m.textContent='You got '+s+' of '+N;return g.replaceChildren(btn('Play again',start,'m'))}
+let [o,tip]=L[i++],[q,...w]=o.split('|'),r=w[0],done
+t.textContent=i+' of '+N+' · Score '+s+' · Best '+b;m.textContent=ASK(q)
+g.replaceChildren(...mix([...w]).map(v=>btn(v,e=>{if(done)return;done=1;if(v==r)s++;else e.target.className='z'
+for(let c of g.children)if(c.textContent==r)c.className='y'
+if(tip)m.textContent=tip
+setTimeout(next,v==r?(tip?1600:700):(tip?2800:1600))})))}
+let start=()=>{i=s=0;L=mix(Q).slice(0,N);next()}
+start()</script>

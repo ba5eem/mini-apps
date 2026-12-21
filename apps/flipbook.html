@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Flip Book</title><meta name=icon content=🎦><meta name=theme-color content=#f4ecd8><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;background:#f4ecd8;color:#332;font:600 17px system-ui;display:flex;flex-direction:column;align-items:center;height:100vh;padding:0 16px calc(16px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;height:120px;display:flex;align-items:end;padding-bottom:12px;font-size:22px}canvas{width:min(100%,58vh);aspect-ratio:1;background:#fff;border-radius:12px;box-shadow:0 2px 8px #0003;touch-action:none}.r{display:flex;gap:8px;margin-top:12px;width:min(100%,420px)}button{flex:1;min-height:48px;border:0;border-radius:12px;background:#e3d6b8;color:#332;font:inherit}.on{background:#332;color:#fff}#p{background:#d64;color:#fff}p{margin:8px 0 0;font:400 14px system-ui;color:#665}</style><h1>Flip Book</h1><canvas id=c width=600 height=600></canvas><div class=r id=t></div><div class=r><button id=p>▶ Play</button><button id=s>Speed 4</button><button id=k>Clear</button></div><p id=m>Draw frame 1. Faint lines show the frame before.</p><script>
+let X=c.getContext('2d'),F=[],f=0,P=0,S=4,q=0,d,T,
+I=()=>{let a=document.createElement('canvas');a.width=a.height=600;return a}
+for(let i=0;i<4;i++){F[i]=I();let b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{st();f=i;R()};t.append(b)}
+try{JSON.parse(localStorage.fb||'[]').forEach((u,i)=>{let g=new Image;g.onload=()=>{F[i].getContext('2d').drawImage(g,0,0);R()};g.src=u})}catch(e){}
+let sv=()=>{try{localStorage.fb=JSON.stringify(F.map(a=>a.toDataURL()))}catch(e){m.textContent='Could not save, but you can still draw.'}}
+function R(o){X.fillStyle='#fff';X.fillRect(0,0,600,600);if(!P&&f){X.globalAlpha=.2;X.drawImage(F[f-1],0,0);X.globalAlpha=1}X.drawImage(F[o??f],0,0);[...t.children].forEach((b,i)=>b.className=i==(o??f)?'on':'')}
+let xy=e=>{let r=c.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]}
+c.onpointerdown=e=>{if(P)return;c.setPointerCapture(e.pointerId);d=xy(e);let g=F[f].getContext('2d');g.fillStyle='#222';g.beginPath();g.arc(d[0],d[1],4,0,7);g.fill();R()}
+c.onpointermove=e=>{if(!d)return;let n=xy(e),g=F[f].getContext('2d');g.strokeStyle='#222';g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(...d);g.lineTo(...n);g.stroke();d=n;R()}
+c.onpointerup=c.onpointercancel=()=>{if(d){d=0;sv()}}
+function st(){P=0;clearInterval(T);p.textContent='▶ Play';R()}
+p.onclick=()=>{if(P)return st();P=1;p.textContent='■ Stop';let i=0;R(0);T=setInterval(()=>R(i=++i%4),1e3/S)}
+s.onclick=()=>{S=S>8?2:S*2;s.textContent='Speed '+S;if(P){st();p.onclick()}}
+k.onclick=()=>{if(q){F[f].getContext('2d').clearRect(0,0,600,600);sv();q=0;k.textContent='Clear';R()}else{q=1;k.textContent='Sure?';setTimeout(()=>{q=0;k.textContent='Clear'},2e3)}}
+R()</script>

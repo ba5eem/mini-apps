@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Squat Challenge</title><meta name=icon content=🦵><meta name=theme-color content=#9d174d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:64px 16px max(24px,env(safe-area-inset-bottom));background:#9d174d;color:#fff;font:600 17px/1.35 system-ui;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}h1{margin:0;font-size:22px}#q{opacity:.9;margin:4px 0 14px}#c{background:#fff;color:#9d174d;border-radius:20px;padding:14px}#t{font-size:22px}#n{font:800 72px/1 system-ui;font-variant-numeric:tabular-nums;margin:8px 0}button{font:inherit;color:inherit;border:0;border-radius:14px;background:#fff2;min-height:50px}#c button{background:#9d174d;color:#fff;width:100%;min-height:64px;margin-top:8px;font-size:20px}#c #k{background:#fce7f3;color:#9d174d;min-height:84px}#g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0}#g button{padding:4px 0;font-size:13px;line-height:1.15}#g b{display:block;font-size:16px}#g .d{background:#fff;color:#9d174d}#g .x{outline:3px solid #fff}#z{background:none;opacity:.8;font-size:15px}</style><h1>Squat Challenge</h1><div id=q></div><div id=c><div id=t></div><div id=n>0</div><div id=s></div><button id=k>Tap after each squat</button><button id=f>Mark day done</button></div><div id=g></div><button id=z>Start over</button><script>
+let P=[],j=0,D=[],c=0
+for(let d=1;d<31;d++)P.push(d%4?Math.round(10+j++*90/22):0)
+try{D=JSON.parse(localStorage.sqc)||[]}catch(e){}
+let sv=()=>{try{localStorage.sqc=JSON.stringify(D)}catch(e){}},cur,bz=x=>self.mini&&mini('buzz',x).catch(_=>0)
+let dr=()=>{let x=P.findIndex((_,i)=>!D[i]);cur=x;let r=P[x],dn=D.filter(x=>x).length
+q.textContent=dn+' of 30 days done · '+P.reduce((a,r,i)=>a+(D[i]?r:0),0)+' squats so far'
+if(x<0){t.textContent='Challenge complete!';n.textContent='🏆';s.textContent='30 days, 1,000+ squats. Start over to go again.';k.hidden=f.hidden=1}else{k.hidden=f.hidden=!1
+t.textContent='Day '+(x+1)+(r?': '+r+' squats':': rest day');n.textContent=r?c+' / '+r:'😌';s.textContent=r?'Split into sets of up to 20 if you like. Feet shoulder-width, chest up, knees over toes.':'Rest helps your legs get stronger. Walk or stretch.';k.hidden=!r;f.textContent=r?'Mark day done':'Rest taken ✓'}
+g.innerHTML='';P.map((r,i)=>{let b=document.createElement('button');b.innerHTML='<b>'+(i+1)+'</b>'+(r||'rest');b.className=(D[i]?'d':'')+(i==x?' x':'');b.onclick=()=>{D[i]=!D[i];c=0;sv();dr()};g.append(b)})}
+k.onclick=()=>{let r=P[cur];if(c<r){c++;bz('light')}if(c>=r){f.onclick();return}dr()}
+f.onclick=()=>{D[cur]=1;c=0;sv();bz('success');dr()}
+z.onclick=()=>{if(confirm('Clear all 30 days?')){D=[];c=0;sv();dr()}}
+dr()</script>

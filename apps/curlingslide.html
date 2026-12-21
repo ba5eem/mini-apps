@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Curling Slide</title><meta name=icon content=🏒><meta name=theme-color content=#dfeaf2><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#dfeaf2;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),k=devicePixelRatio,M=Math,W,H,b=0,on=0,l=0,w=0,cx,hy,R,r,S=[],B,en,n,s=0,es,go=0,sw=[],ok,hd=0,ms='',cd=1
+try{b=+localStorage.curlB||0}catch(e){}
+let T=(q,X,Y,z,c)=>{x.fillStyle=c||'#123';x.font='bold '+z+'px system-ui';x.fillText(q,X,Y)}
+let D=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let C=(v,a,b)=>M.max(a,M.min(b,v)),rnd=(a,b)=>a+M.random()*(b-a)
+let end=()=>{S=[];for(let i=0;i<M.min(en,7);i++)S.push({x:cx+rnd(-R,R)*.8,y:hy+rnd(-R*.6,R*(i%2?.6:2.2)),vx:0,vy:0,red:1});n=4;nb()}
+let nb=()=>{B={x:cx,y:H-90,vx:0,vy:0};go=0;cd=-cd}
+let N=()=>{en=1;s=0;es=0;ms='End 1';end();on=1}
+let pts=()=>{let m=M.min(...S.filter(q=>q.red).map(q=>M.hypot(q.x-cx,q.y-hy)),R+r),t=0;for(let q of S)if(!q.red){let d=M.hypot(q.x-cx,q.y-hy);if(d<m&&d<R+r)t+=d<R*.12+r?4:d<R/3+r?3:d<R*.67+r?2:1}return t}
+onpointerdown=e=>{if(!on){l>w&&N();return}if(e.y<120)return;if(go){hd=1;return}sw=[[e.x,e.y,e.timeStamp]];ok=1;B.x=C(e.x,cx-R*1.4,cx+R*1.4)}
+onpointermove=e=>{if(ok&&!go){sw.push([e.x,e.y,e.timeStamp]);B.x=C(e.x,cx-R*1.4,cx+R*1.4)}}
+onpointerup=e=>{hd=0;if(!ok||go)return;ok=0;let z=sw[sw.length-1],a=sw.find(q=>z[2]-q[2]<130)||sw[0],t=(z[2]-a[2])/1e3||.01,vx=(z[0]-a[0])/t,vy=(z[1]-a[1])/t
+if(vy<-150){let v=C(250-vy*.2,250,800),q=C(vx/-vy,-.15,.15);B.vx=v*q;B.vy=-v;S.push(B);go=1;n--}}
+let step=d=>{for(let p of S){let v=M.hypot(p.vx,p.vy);if(v<4){p.vx=p.vy=0;continue}let f=(p==B&&hd?160:260)*d,u=M.max(0,v-f)/v;p.vx*=u;p.vy*=u;if(p==B)p.vx+=cd*(hd?14:30)*d;p.x+=p.vx*d;p.y+=p.vy*d}
+for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){let p=S[i],q=S[j],X=q.x-p.x,Y=q.y-p.y,h=M.hypot(X,Y),o=2*r-h;if(o>0){X/=h;Y/=h;let v=(q.vx-p.vx)*X+(q.vy-p.vy)*Y;p.x-=X*o/2;p.y-=Y*o/2;q.x+=X*o/2;q.y+=Y*o/2;if(v<0){v*=.92;p.vx+=v*X;p.vy+=v*Y;q.vx-=v*X;q.vy-=v*Y}}}
+S=S.filter(p=>M.abs(p.x-cx)<R*1.6&&p.y>hy-R*1.4)}
+let F=z=>{let e=M.min(.04,(z-l)/1e3);l=z
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center';x.fillStyle='#dfeaf2';x.fillRect(0,0,W,H);cx=W/2;R=M.min(W*.3,H*.15);r=R*.15;hy=120+R*1.6
+x.fillStyle='#f6fbff';x.fillRect(cx-R*1.6,hy-R*1.4,R*3.2,H);[[1,'#2b6cc4'],[.67,'#fff'],[.33,'#d33'],[.12,'#fff']].map(([a,c])=>D(cx,hy,R*a,c))
+x.fillStyle='#d33';x.fillRect(cx-R*1.6,hy+R*2.4,R*3.2,3);
+if(on&&go){for(let i=0;i<4;i++)step(e/4);if(S.every(p=>!p.vx&&!p.vy)){S=S.filter(p=>p.y<hy+R*2.4||p.red);if(n){nb()}else{let p=pts();s+=p;ms=p?`End ${en}: +${p}`:'No points. Game over';if(p){en++;end()}else{on=0;b=M.max(b,s);w=l+800;try{localStorage.curlB=b}catch(e){}}}}}
+for(let p of[...S,...on&&!go?[B]:[]]){D(p.x,p.y,r,'#777');D(p.x,p.y,r*.72,p.red?'#d33':'#fc2');x.fillStyle='#333';x.fillRect(p.x-r*.4,p.y-2,r*.8,4)}
+if(on&&go&&hd){x.strokeStyle='#5a3';x.lineWidth=4;let o=M.sin(z/40)*r;x.beginPath();x.moveTo(B.x-r+o,B.y-r*1.6);x.lineTo(B.x+r+o,B.y-r*1.6);x.stroke()}
+x.fillStyle='#fffc';x.fillRect(0,40,W,80);T(s,cx,82,36);T(`${ms}   ·   ${'● '.repeat(n)}`,cx,108,14,'#457')
+if(on&&!go)T(`Curls ${cd>0?'right →':'← left'}`,cx,H-30,15,'#457')
+if(!on){T('CURLING SLIDE',cx,H*.62,32);T(en?`Score ${s}   Best ${b}`:'Flick up to slide. Hold to sweep.',cx,H*.62+36,en?22:15);T('Score every end to go on. Tap to play',cx,H*.62+66,13,'#457')}
+requestAnimationFrame(F)}
+F(0)</script>

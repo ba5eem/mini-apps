@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Detective Rain</title><meta name=icon content=☔><meta name=theme-color content=#1c1f26><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;padding:120px 22px max(30px,env(safe-area-inset-bottom));color:#f4efe6;font:17px/1.5 system-ui;-webkit-user-select:none;user-select:none}button{display:block;width:100%;font:600 17px system-ui;color:inherit;border:0;border-radius:14px;background:#fff2;padding:14px;min-height:52px;margin:0 0 10px;text-align:left}#t{font-size:14px;opacity:.7}h2{margin:0;font-size:26px}.m{background:#f4efe6;color:#222;text-align:center}</style><p id=t></p><h2 id=h></h2><p id=x></p><div id=g></div><script>
+// ===== CONTENT =====
+// key|text|choice>key ...   Ekey|Ending name|text   >key+flag sets a flag, >key?flag needs it
+let ID='dr',TITLE='Detective Rain',ITEM='',BG='#1c1f26'
+let DATA=`
+1|It has rained on Harbor City for nine days. At midnight a woman in a green coat drips onto your office floor. "My brother Leo is missing," she says, and leaves a matchbook from the Blue Moth Club.|Go to the Blue Moth Club>2|Search Leo's apartment>3
+2|The club smells of smoke and wet wool. The piano player, Sal, goes pale at Leo's name. "He owed money to Mr. Kane," he whispers.|Pay Sal for more>4|Find Mr. Kane>5
+3|Leo's room has been searched before you. Under a loose board you find a pawn ticket and a photo of the woman in green, arm in arm with Mr. Kane.|Redeem the pawn ticket>6+photo|Go to the Blue Moth Club>2+photo
+4|Sal pockets your bills. "Leo saw something at the docks. Pier Nine. Kane's boys pulled him off the street."|Head to Pier Nine>7|Find Mr. Kane>5
+5|Kane smiles behind a cloud of cigar smoke. "Leo is a thief, detective. Walk away and there's a hundred in it for you."|Take the money>E2|Show him the photo>8?photo|Walk out and go to the docks>7
+6|The pawnshop hands over a key on a red cord, tagged "Warehouse 9." Leo pawned it two days ago.|Go to Pier Nine>7+key
+7|Warehouse 9 hulks over black water. Inside you hear a man calling for help, and footsteps coming your way.|Unlock the side door>E1?key|Kick in the front door>E3|Call the police and wait>E4
+8|Kane's smile slips. "She sent you? Then she's playing us both." He tells you Leo is at Warehouse 9 and his client set the whole thing up.|Go to the warehouse>7
+E1|Case Closed|The key turns, you slip in behind the guards and cut Leo loose. By dawn the rain stops, and the police are knocking on Kane's door.
+E2|Bought|You count the hundred in your car. Leo never turns up. Neither does the woman in green.
+E3|Lights Out|The door gives, and so does your luck. You wake in the harbor with a headache and no case.
+E4|By the Book|Sirens fill the street. The police find Leo, bruised but alive, and take all the credit.
+`
+// ===== ENGINE =====
+document.body.style.background=BG
+let sv=v=>{try{if(v)localStorage[ID]=v;return localStorage[ID]}catch(e){}},S={},F,E=[]
+DATA.trim().split('\n').map(l=>{let[k,a,...c]=l.split('|');k[0]=='E'?(E.push(k),S[k]={n:a,t:c[0],c:[]}):S[k]={t:a,c}})
+let got=new Set((sv()||'').split(','))
+let B=(t,f,c)=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=c||'';return b}
+let go=k=>{let s=S[k],n=s.n;scrollTo(0,0);if(n){got.add(k);sv([...got])}
+t.textContent=ITEM&&F.size&&!n?ITEM+' found: '+F.size:'Endings found: '+E.filter(e=>got.has(e)).length+' of '+E.length
+h.textContent=n||TITLE;x.textContent=s.t
+g.replaceChildren(...s.c.flatMap(c=>{let[l,r]=c.split('>'),[to,need]=r.split('?'),[k,a]=to.split('+')
+return!need||F.has(need)?[B(l,()=>{a&&F.add(a);go(k)})]:[]}),...n?[B('Read again',()=>{F=new Set;go('1')},'m')]:[])}
+F=new Set;go('1')</script>

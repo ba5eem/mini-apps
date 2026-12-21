@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Path Recall</title><meta name=icon content=🐀><meta name=theme-color content=#1d2b3a><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));color:#fff;font:600 18px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:#123;background:#fff;border:0;border-radius:14px;padding:14px 26px;min-height:56px}h1{margin:0;font-size:24px}p{margin:8px 0;opacity:.85;min-height:1.4em}body{background:#1d2b3a}#g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px auto;max-width:400px}#g b{aspect-ratio:1;border-radius:12px;background:#fff2;display:grid;place-items:center;font-size:20px;color:#1d2b3a}#g .l{background:#fc4}#g .y{background:#3c7}#g .z{background:#e44;color:#fff}#g .m{background:#fc46;color:#fff}</style><h1 id=h></h1><p id=t></p><div id=g></div><button id=go>Start</button><script>
+let S=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let B=+S('pb')||0,L=1,P,k,on,C=[],T
+let z=m=>{if(self.mini)mini('buzz',m).catch(e=>0)}
+for(let i=0;i<25;i++){let c=document.createElement('b');c.onpointerdown=()=>tap(i);g.append(c);C.push(c)}
+let hd=()=>h.textContent='Level '+L+' · Best '+B
+let set=(i,c,n)=>{C[i].className=c;C[i].textContent=n||''}
+let mk=n=>{for(;;){let p=[Math.random()*25|0];while(p.length<n){let c=p[p.length-1],x=c%5,y=c/5|0,o=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[x+a,y+b]).filter(([a,b])=>a>=0&&a<5&&b>=0&&b<5).map(([a,b])=>b*5+a).filter(q=>!p.includes(q));if(!o.length)break;p.push(o[Math.random()*o.length|0])}if(p.length==n)return p}}
+let round=()=>{on=0;go.hidden=1;let n=Math.min(L+2,18),s=Math.max(260,520-L*20),j=0;P=mk(n);k=0;hd();C.forEach((c,i)=>set(i,''));t.textContent='Watch the path of '+n
+clearInterval(T);T=setInterval(()=>{if(j)set(P[j-1],'m',j);if(j<n){set(P[j],'l',j+1);j++}else{clearInterval(T);setTimeout(()=>{C.forEach((c,i)=>set(i,''));t.textContent='Now trace it, in order';on=1},400)}},s)}
+let tap=i=>{if(!on)return
+if(P[k]==i){set(i,'y',++k);z('light');if(k==P.length){on=0;t.textContent='Correct!';L++;setTimeout(round,700)}}
+else if(P.indexOf(i)<k)return
+else{on=0;set(i,'z','✕');z('error');P.forEach((q,j)=>j>=k&&q!=i&&set(q,'m',j+1));if(L-1>B){B=L-1;S('pb',B)}hd();t.textContent='Reached level '+L+'. The rest of the path is shown.';go.textContent='Try again';L=1;go.hidden=0}}
+go.onclick=()=>{L=1;round()}
+hd();t.textContent='Watch a path cross the grid, then tap it back step by step'</script>

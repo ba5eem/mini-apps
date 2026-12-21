@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf-8><title>Attention Split</title><meta name=icon content=🅾️><meta name=theme-color content=#14213d><meta name=viewport content="width=device-width,user-scalable=no"><style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:120px 20px max(30px,env(safe-area-inset-bottom));color:#fff;font:600 18px system-ui;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}button{font:inherit;color:#123;background:#fff;border:0;border-radius:14px;padding:14px 26px;min-height:56px}h1{margin:0;font-size:24px}p{margin:8px 0;opacity:.85;min-height:1.4em}body{background:#14213d;padding:0;overflow:hidden}#hd{position:fixed;top:0;left:0;right:0;padding:56px 20px 0}canvas{position:fixed;left:0;top:120px;width:100%}#go{position:fixed;left:50%;bottom:max(30px,env(safe-area-inset-bottom));transform:translateX(-50%)}</style><div id=hd><h1 id=h></h1><p id=t></p></div><canvas id=c></canvas><button id=go>Start</button><script>
+let S=(k,v)=>{try{if(v!=null)localStorage[k]=v;return localStorage[k]}catch(e){}}
+let B=+S('ab')||0,L=1,D=[],ph=0,W,H,x=c.getContext('2d'),T0,pk,lv=3,R=Math.random
+let z=m=>{if(self.mini)mini('buzz',m).catch(e=>0)}
+let hd=()=>h.textContent='Level '+L+' · '+'♥'.repeat(lv)+' · Best '+B
+let sz=()=>{let r=devicePixelRatio||1;W=innerWidth;H=innerHeight-210;c.width=W*r;c.height=H*r;c.style.height=H+'px';x.setTransform(r,0,0,r,0,0)};sz();onresize=sz
+let mk=()=>{pk=[];let n=5+L,s=1.6+L*.25;D=[];for(let i=0;i<n;i++){let a=R()*6.3;D.push({x:30+R()*(W-60),y:30+R()*(H-60),u:Math.cos(a)*s,v:Math.sin(a)*s,g:i<2})}},round=()=>{go.hidden=1;mk();ph=1;T0=performance.now();t.textContent='Remember the two orange dots';hd()}
+let fr=now=>{requestAnimationFrame(fr);let e=now-T0;if(ph==1&&e>1800){ph=2;T0=now;t.textContent='Follow them...'}if(ph==2){if(e>4500+L*300){ph=3;t.textContent='Tap the two you followed'}else D.forEach(d=>{d.x+=d.u;d.y+=d.v;if(d.x<18||d.x>W-18)d.u*=-1;if(d.y<18||d.y>H-18)d.v*=-1})}
+x.clearRect(0,0,W,H);D.forEach(d=>{x.beginPath();x.arc(d.x,d.y,16,0,7);x.fillStyle=ph==1&&d.g||ph==4&&d.g?'#f93':d.p?(d.g?'#3c7':'#e44'):'#8ab4ff';x.fill();if(d.p||ph==4&&d.g){x.lineWidth=3;x.strokeStyle='#fff';x.stroke()}})}
+requestAnimationFrame(fr)
+c.onpointerdown=e=>{if(ph!=3)return;let r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,b,m=1e9;D.forEach(d=>{let q=Math.hypot(d.x-px,d.y-py);if(q<m&&!d.p){m=q;b=d}});if(!b||m>44)return;b.p=1;pk.push(b);z(b.g?'light':'error')
+if(pk.length==2){let ok=pk.every(d=>d.g);ph=4;if(ok){L++;t.textContent='Both right!';setTimeout(round,900)}else{lv--;if(lv<1){if(L-1>B){B=L-1;S('ab',B)}t.textContent='Out of hearts. Reached level '+L+'.';go.textContent='Play again';L=1;lv=3;go.hidden=0}else{t.textContent='Missed. Orange rings show where they went.';setTimeout(round,1600)}}hd()}}
+go.onclick=()=>{round()}
+mk();hd();t.textContent='Two dots glow orange, then blend in and move. Keep your eyes on both.'</script>

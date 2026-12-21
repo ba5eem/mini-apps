@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><title>Gravity Well</title><meta name=icon content=🖤><meta name=theme-color content=#07102a><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#07102a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext("2d"),P=Math.PI*2,k=devicePixelRatio,W,H,s=0,b=0,on=0,w=0,l=0,A,M=Math.random
+try{b=+localStorage.gw||0}catch(e){}
+let D=(X,Y,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,r,0,P);x.fill()}
+let T=(m,y,z,f)=>{x.fillStyle=f||Fc;x.font="bold "+z+"px system-ui";x.fillText(m,W/2,y)}
+let S=(f,d)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(1e-3,t+(d||.12));o.connect(g).connect(A.destination);o.start();o.stop(t+.3)}catch(e){}}
+let O=n=>{on=0;b=Math.max(b,s);w=n+600;S(110,.4);try{localStorage.gw=b}catch(e){}}
+let Z=()=>{W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.cssText=`display:block;width:${W}px;height:${H}px`}x.setTransform(k,0,0,k,0,0);x.textAlign="center";x.fillStyle=Bk||"#07102a";x.fillRect(0,0,W,H)}
+let U=(t,h,v)=>{T(t,v-30,46);T(G?`Score ${s}   Best ${b}`:h,v+10,G?22:15);T(b&&!G?`Best ${b}. Tap to play`:"Tap to play",v+46,18)},G=0
+
+let Bk,Fc="#fff"
+let a,y,vy,E=[],nx,gp,Rp,Ro
+let N=()=>{G=1;s=0;a=-P/4;y=110;vy=0;E=[];nx=a+1.6;gp=110;on=1}
+onpointerdown=()=>{on?(vy=165,S(520,.07)):performance.now()>w&&N()}
+let F=n=>{let e=Math.min(.03,(n-l)/1e3);l=n;Z()
+let u=W/2,v=H/2,p=(q,r)=>[u+r*Math.cos(q),v+r*Math.sin(q)];Rp=34;Ro=Math.min(W,H)*.48
+x.strokeStyle="#1c2f55";x.lineWidth=2;x.beginPath();x.arc(u,v,Ro,0,P);x.stroke()
+D(u,v,Rp,"#f93");D(u-10,v-8,9,"#fb6")
+if(on){let sp=Math.min(1.5,.85+s*.025),h=Math.max(62,100-s*1.5);a+=e*sp;vy-=240*e;y+=vy*e;if(y>Ro-10)y=Ro-10,vy=0;if(y<Rp+9)O(n)
+while(nx<a+2.4){gp=Math.max(Rp+h/2+12,Math.min(Ro-h/2-12,gp+(M()-.5)*120));E.push([nx,gp,h,M()<.5?-.12:.12]);nx+=Math.max(.8,1.1-s*.01)}
+E=E.filter(o=>{o[0]+=o[3]*e;for(let r=Rp+12;r<Ro;r+=15)if(Math.abs(r-o[1])>o[2]/2){let[X,Y]=p(o[0],r);D(X,Y,7,"#9ab");let[I,J]=p(a,y);if(on&&Math.hypot(X-I,Y-J)<15)O(n)}
+let d=a-o[0];if(d>0&&!o[4]){o[4]=1;s++;S(700+s*10)}return d<1})
+let[X,Y]=p(a,y);D(X,Y,10,"#eef");T(s,80,40)}else U("GRAVITY WELL","Tap to boost out. Thread the gaps in the rocks.",Math.max(v+Ro+70,H-130))
+requestAnimationFrame(F)}
+F(0)</script>
