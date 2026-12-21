@@ -6,6 +6,7 @@
 .pair,.layers{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:flex-end;margin-top:24px}
 .pair.big .qr svg,.pair.big .qr img{width:calc(var(--n)*3px)}
 .pair.big .qr{padding:8px;margin:0;border-radius:10px}
+.pair.steps .qr{padding:6px;margin:0;border-radius:8px}
 .scan{margin-top:20px}
 .scan .qr{padding:12px}
 .scan .qr img{width:calc(var(--n)*3px)}

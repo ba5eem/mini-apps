@@ -138,6 +138,9 @@ function colorPage(apps) {
   return {
     C_NAME: a.title, C_KB: a.kb, C_BW: a.qr, C_BW_N: a.modules, C_N: code.n, C_SIDE: code.n + margin * 2,
     O_NAME: o.title, O_KB: o.kb, O_BW: o.qr, O_BW_N: o.modules, O_N: small.n, O_SIDE: small.n + margin * 2,
+    // The same picture at fewer screen pixels to a square, to find where a phone stops reading it.
+    O_STEPS: [2, 1.5, 1].map(px => `<figure><div class="qr"><img src="orbit.png" width="${small.n + margin * 2}" height="${small.n + margin * 2}" style="width:${(small.n + margin * 2) * px}px" alt="Colour code for ${o.title}, ${px} pixels to a square"></div><figcaption class="mono">${(small.n + margin * 2) * px} pixels wide</figcaption></figure>`).join(''),
+    O_WIDE: (small.n + margin * 2) * 3,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),
     C_NARROWER: Math.round((1 - code.n / a.modules) * 100), COLOR_LIMIT: num(COLOR_LIMIT),
     C_TIMES: (COLOR_LIMIT / LIMIT).toFixed(1).replace('.0', ''), C_ROOM: (COLOR_LIMIT / a.bytes).toFixed(1),
