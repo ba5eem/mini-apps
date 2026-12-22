@@ -1,6 +1,6 @@
 # Design: a file by moving code, with no radio
 
-22 December 2026. **A design, waiting for the owner's yes. Nothing here is built.** It follows `docs/moving-code-file-transfer.md`, which has the research and the reasons.
+22 December 2026. The owner said yes the same day, and steps 1 to 4 of "The order of work" are written. **The reader's side has not been built on a Mac and no iPhone has received a file**, so this is still a design in the part that matters most. It follows `docs/moving-code-file-transfer.md`, which has the research and the reasons. Where what was built differs from what was planned, the text below says what was built.
 
 ## What it is for
 
@@ -127,7 +127,7 @@ Careful is the only one a real iPhone has read, so it is where the page starts u
 
 **The card:** "Receiving a file", the size, the bar, the bytes a second over the last three seconds, the time left, and Cancel. The screen stays awake while it shows. The bytes a second on this card is also how the settings above get measured on a real phone.
 
-**The file screen** (`FileFoundView.swift`): the name, with anything that could be a folder path taken out, the size, and the fingerprint in eight groups of eight. Two buttons: Look, which is Apple's own preview, and Save or share, which is Apple's share sheet and includes Files. The file sits in Bitzy's temporary folder and is removed when the screen is closed. It is never run, never added to the collection and never opened as a nano app, whatever its name ends in.
+**The file screen** (`FileFoundView.swift`): the name, with anything that could be a folder path taken out, the size, and the fingerprint in eight groups of eight. Two buttons: Look, which is Apple's own preview, and Save or share, which is Apple's share sheet and includes Files. Look isn't offered for a web page (HTML, XML, SVG, a web archive), because a preview draws it as a page and a page can ask a network for things; it can still be saved. The file sits in Bitzy's temporary folder and is removed when the screen is closed. It is never run, never added to the collection and never opened as a nano app, whatever its name ends in.
 
 Nothing here needs an outside package, and the network block in `PlayerView.swift` isn't touched.
 
@@ -145,10 +145,10 @@ Here, without a phone:
 - **The sums.** Files of 100 kB, 1 MB, 3 MB and 5 MB, in all three packet sizes, are sent through the collector in Node with three packets in ten thrown away, in a shuffled order, and must come back the same, fingerprint included. The time and the memory are printed.
 - **The edges.** A file of nothing, a file of one byte, a file exactly at the limit and one byte over, a name of 200 bytes, a name with a path in it, a header that lies about the length or the fingerprint.
 - **The QR maker** against the `qrcode` package, square for square, at every size used.
-- **The page**, in a test browser: every frame of a short run at each setting is photographed and read back by a separate QR reader, and the packets must be the ones `tools/beam.js` makes. The same way the speed-test page was checked.
+- **The page**, in a test browser: frames at each setting, at three screen densities, are photographed with the clock stopped, and every square of every code must be the square the `qrcode` package draws for the packet `tools/beam.js` makes. That is the check that stays, in `tools/send-test.js`. Once, by hand, the page was also played at all four settings and read back by a separate QR reader (ZXing): 916 codes photographed, all read, and the file came back whole each time.
 - **The page sends nothing.** The test browser records every request the page tries to make, and there must be none.
 
-On the Mac and the phone, by the owner, because the Swift can't be built or run here: new rows in `reader/TESTING.md` for each setting, for the fingerprint, for looking away and coming back, for Cancel, for a file that is too big, for aeroplane mode, and for the old moving code still opening. The Swift is written without a compiler, as the earlier reader changes were, so the first build may throw up errors to send back.
+On the Mac and the phone, by the owner, because the app can't be built or run here: rows S1 to S17 in `reader/TESTING.md` for each setting, for the fingerprint, for looking away and coming back, for Cancel, for a file that is too big, for aeroplane mode, and for the old moving code still opening. The reader's packets, sums and gatherer were compiled with Swift on Linux and run against packets from the Node tool, files of up to 5 MB included, with stand-ins for Apple's unsqueezing and SHA-256. The camera code was compiled against stand-ins for Apple's types. The two screens were not compiled at all, so the first build may throw up errors to send back.
 
 ## The order of work
 

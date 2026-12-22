@@ -245,6 +245,8 @@ function colorPage(apps, pluses) {
     B_NAME: esc(arcadePage.match(/<title>([^<]+)/)[1]), B_KB: (moving.bytes / 1000).toFixed(1), B_BLOCKS: moving.count, B_FRAMES: moving.frames,
     B_N: beam.frame(moving, 0).n, B_SIDE: sheet.side, B_ACROSS: sheet.across, B_ROOM: beam.room, B_BEST: Math.ceil(moving.count / 3), B_SPEED: 6,
     B_TIMES: (moving.bytes / COLOR_LIMIT).toFixed(1), B_LIMIT_KB: BEAM_LIMIT / 1000, B_SHEET_KB: Math.round(sheet.png.length / 1000),
+    // Sending a file by moving code: the page that does it, and the widest plain code it shows.
+    S_FILE_MB: require('./pack').FILE_LIMIT / 1e6, S_PAGE_KB: Math.round(Buffer.byteLength(sendPage()) / 1000), S_WIDEST: 17 + 4 * 40,
     D_LIST: denseList, D_BEST: num(dBest.bytes), D_BEST_TIMES: (dBest.bytes / COLOR_LIMIT).toFixed(1), D_MID: num(dMid.bytes), D_MID_TIMES: (dMid.bytes / COLOR_LIMIT).toFixed(1),
     D_ROWS: [drow('Colour code (three QR codes)', dt.baseline), drow('Dense, 3 bits a cell', dSafe), drow('Dense, 6 bits a cell', dMid), drow('Dense, 9 bits a cell', dBest)].join('\n'),
     D_SHARE: 16, D_LAST: denses.length, D_WIDE: denses[0].wide,

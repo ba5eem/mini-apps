@@ -97,8 +97,8 @@ struct FileFoundView: View {
         .quickLookPreview($preview)
         .task {
             // Written away from the main thread: it can be many megabytes.
-            let file = file
-            if let written = try? await Task.detached(operation: { try file.written() }).value { url = written } else { failed = true }
+            let arrived = file
+            if let written = try? await Task.detached(operation: { try arrived.written() }).value { url = written } else { failed = true }
         }
         .accessibilityAddTraits(.isModal)
         .accessibilityAction(.escape, close)
