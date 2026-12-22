@@ -1,0 +1,2055 @@
+[
+  {
+    "scenario": "1_raw_nominal",
+    "tier": "Tier-1 Simulated",
+    "sim_params": {
+      "mode": "bayer_raw",
+      "frame_size": 3000,
+      "code_cam_px": 2400,
+      "cam_px_per_mod": 4.839,
+      "tilt_deg": 8.0,
+      "rot_deg": 4.0,
+      "psf_sigma_mod": 0.35,
+      "motion_px": 0.0,
+      "ev_shift": 0.0,
+      "glare_strength": 0.06,
+      "noise_iso_scale": 1.0,
+      "obstruction_frac": 0.0
+    },
+    "metrics": {
+      "decode_ms": 1508.3,
+      "detected_code_px": 2366.8,
+      "mesh_stats": {
+        "pilots_locked": 361,
+        "pilots_total": 361,
+        "pre_mesh_rmse_mod": 2.024,
+        "post_poly_rmse_mod": 0.059,
+        "max_shift_mod": 2.6699
+      },
+      "estimated_H_c": [
+        [
+          0.321,
+          0.056,
+          0.009
+        ],
+        [
+          0.052,
+          0.342,
+          0.053
+        ],
+        [
+          0.008,
+          0.05,
+          0.281
+        ]
+      ],
+      "baseline_linear4": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.207,
+            0.1843,
+            0.237
+          ],
+          "snr_db_rgb": [
+            2.16,
+            3.17,
+            0.99
+          ],
+          "ber_rgb": [
+            0.01567,
+            0.00192,
+            0.05022
+          ],
+          "ber_total": 0.02261,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 63.1
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.2127,
+            0.1427,
+            0.2434
+          ],
+          "snr_db_rgb": [
+            1.93,
+            5.39,
+            0.76
+          ],
+          "ber_rgb": [
+            0.02326,
+            0.14231,
+            0.06056
+          ],
+          "ber_total": 0.09211,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.1656,
+            0.1495,
+            0.2508
+          ],
+          "snr_db_rgb": [
+            4.1,
+            4.99,
+            0.5
+          ],
+          "ber_rgb": [
+            0.18498,
+            0.15619,
+            0.07225
+          ],
+          "ber_total": 0.15092,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.1707,
+            0.152,
+            0.193
+          ],
+          "snr_db_rgb": [
+            3.84,
+            4.85,
+            2.77
+          ],
+          "ber_rgb": [
+            0.1883,
+            0.15731,
+            0.21898
+          ],
+          "ber_total": 0.1882,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      },
+      "proposed_mmse31": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.0773,
+            0.0628,
+            0.0993
+          ],
+          "snr_db_rgb": [
+            10.72,
+            12.53,
+            8.54
+          ],
+          "ber_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ber_total": 0.0,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 63.1
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.0785,
+            0.0485,
+            0.1022
+          ],
+          "snr_db_rgb": [
+            10.59,
+            14.77,
+            8.29
+          ],
+          "ber_rgb": [
+            0.0,
+            0.00059,
+            0.0
+          ],
+          "ber_total": 0.00029,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 84.2
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.0653,
+            0.0528,
+            0.1118
+          ],
+          "snr_db_rgb": [
+            12.19,
+            14.04,
+            7.52
+          ],
+          "ber_rgb": [
+            0.00829,
+            0.00127,
+            0.0
+          ],
+          "ber_total": 0.00382,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 105.2
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.0715,
+            0.0576,
+            0.092
+          ],
+          "snr_db_rgb": [
+            11.39,
+            13.28,
+            9.21
+          ],
+          "ber_rgb": [
+            0.01363,
+            0.00294,
+            0.04775
+          ],
+          "ber_total": 0.02144,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 126.2
+        }
+      }
+    }
+  },
+  {
+    "scenario": "2_isp_jpeg444_q95",
+    "tier": "Tier-1 Simulated",
+    "sim_params": {
+      "mode": "isp_jpeg444",
+      "frame_size": 3000,
+      "code_cam_px": 2400,
+      "cam_px_per_mod": 4.839,
+      "tilt_deg": 8.0,
+      "rot_deg": 4.0,
+      "psf_sigma_mod": 0.35,
+      "motion_px": 0.0,
+      "ev_shift": 0.0,
+      "glare_strength": 0.06,
+      "noise_iso_scale": 1.0,
+      "obstruction_frac": 0.0
+    },
+    "metrics": {
+      "decode_ms": 1110.3,
+      "detected_code_px": 2366.8,
+      "mesh_stats": {
+        "pilots_locked": 361,
+        "pilots_total": 361,
+        "pre_mesh_rmse_mod": 2.0263,
+        "post_poly_rmse_mod": 0.0536,
+        "max_shift_mod": 2.6541
+      },
+      "estimated_H_c": [
+        [
+          0.306,
+          0.071,
+          0.014
+        ],
+        [
+          0.059,
+          0.332,
+          0.055
+        ],
+        [
+          0.019,
+          0.067,
+          0.265
+        ]
+      ],
+      "baseline_linear4": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.2199,
+            0.1961,
+            0.25
+          ],
+          "snr_db_rgb": [
+            1.64,
+            2.63,
+            0.53
+          ],
+          "ber_rgb": [
+            0.02958,
+            0.00745,
+            0.06628
+          ],
+          "ber_total": 0.03444,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 63.1
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.2265,
+            0.1526,
+            0.2571
+          ],
+          "snr_db_rgb": [
+            1.38,
+            4.81,
+            0.28
+          ],
+          "ber_rgb": [
+            0.03858,
+            0.15839,
+            0.07742
+          ],
+          "ber_total": 0.10819,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.1762,
+            0.1595,
+            0.2641
+          ],
+          "snr_db_rgb": [
+            3.56,
+            4.43,
+            0.05
+          ],
+          "ber_rgb": [
+            0.20155,
+            0.17241,
+            0.08826
+          ],
+          "ber_total": 0.16723,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.1812,
+            0.1621,
+            0.2032
+          ],
+          "snr_db_rgb": [
+            3.32,
+            4.29,
+            2.33
+          ],
+          "ber_rgb": [
+            0.20383,
+            0.17355,
+            0.23466
+          ],
+          "ber_total": 0.20401,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      },
+      "proposed_mmse31": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.0875,
+            0.0709,
+            0.1128
+          ],
+          "snr_db_rgb": [
+            9.64,
+            11.48,
+            7.44
+          ],
+          "ber_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ber_total": 0.0,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 63.1
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.0903,
+            0.0568,
+            0.1175
+          ],
+          "snr_db_rgb": [
+            9.37,
+            13.4,
+            7.08
+          ],
+          "ber_rgb": [
+            0.0,
+            0.00281,
+            0.0
+          ],
+          "ber_total": 0.00141,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 84.2
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.0758,
+            0.062,
+            0.1281
+          ],
+          "snr_db_rgb": [
+            10.89,
+            12.63,
+            6.33
+          ],
+          "ber_rgb": [
+            0.02032,
+            0.00572,
+            0.0
+          ],
+          "ber_total": 0.01042,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 105.2
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.0825,
+            0.0666,
+            0.1052
+          ],
+          "snr_db_rgb": [
+            10.16,
+            12.02,
+            8.04
+          ],
+          "ber_rgb": [
+            0.02951,
+            0.00924,
+            0.07238
+          ],
+          "ber_total": 0.03704,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 126.2
+        }
+      }
+    }
+  },
+  {
+    "scenario": "3_isp_jpeg420_q85",
+    "tier": "Tier-1 Simulated",
+    "sim_params": {
+      "mode": "isp_jpeg420",
+      "frame_size": 3000,
+      "code_cam_px": 2400,
+      "cam_px_per_mod": 4.839,
+      "tilt_deg": 8.0,
+      "rot_deg": 4.0,
+      "psf_sigma_mod": 0.35,
+      "motion_px": 0.0,
+      "ev_shift": 0.0,
+      "glare_strength": 0.06,
+      "noise_iso_scale": 1.0,
+      "obstruction_frac": 0.0
+    },
+    "metrics": {
+      "decode_ms": 1154.8,
+      "detected_code_px": 2366.8,
+      "mesh_stats": {
+        "pilots_locked": 361,
+        "pilots_total": 361,
+        "pre_mesh_rmse_mod": 2.0265,
+        "post_poly_rmse_mod": 0.054,
+        "max_shift_mod": 2.6562
+      },
+      "estimated_H_c": [
+        [
+          0.28,
+          0.095,
+          0.021
+        ],
+        [
+          0.069,
+          0.314,
+          0.056
+        ],
+        [
+          0.036,
+          0.095,
+          0.239
+        ]
+      ],
+      "baseline_linear4": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.247,
+            0.2191,
+            0.2785
+          ],
+          "snr_db_rgb": [
+            0.63,
+            1.67,
+            -0.41
+          ],
+          "ber_rgb": [
+            0.06262,
+            0.03024,
+            0.10108
+          ],
+          "ber_total": 0.06465,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.2549,
+            0.1732,
+            0.2864
+          ],
+          "snr_db_rgb": [
+            0.36,
+            3.71,
+            -0.65
+          ],
+          "ber_rgb": [
+            0.07457,
+            0.18895,
+            0.11447
+          ],
+          "ber_total": 0.14173,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.2013,
+            0.1808,
+            0.2938
+          ],
+          "snr_db_rgb": [
+            2.41,
+            3.34,
+            -0.88
+          ],
+          "ber_rgb": [
+            0.23953,
+            0.20598,
+            0.12497
+          ],
+          "ber_total": 0.2032,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.2067,
+            0.1838,
+            0.2293
+          ],
+          "snr_db_rgb": [
+            2.18,
+            3.2,
+            1.28
+          ],
+          "ber_rgb": [
+            0.24322,
+            0.20656,
+            0.27488
+          ],
+          "ber_total": 0.24156,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      },
+      "proposed_mmse31": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.1472,
+            0.112,
+            0.1914
+          ],
+          "snr_db_rgb": [
+            5.13,
+            7.5,
+            2.85
+          ],
+          "ber_rgb": [
+            0.00122,
+            0.0,
+            0.01274
+          ],
+          "ber_total": 0.00465,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 63.1
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.1564,
+            0.102,
+            0.2019
+          ],
+          "snr_db_rgb": [
+            4.6,
+            8.31,
+            2.38
+          ],
+          "ber_rgb": [
+            0.0026,
+            0.05922,
+            0.01876
+          ],
+          "ber_total": 0.03495,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 84.2
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.1407,
+            0.1049,
+            0.2152
+          ],
+          "snr_db_rgb": [
+            5.51,
+            8.07,
+            1.83
+          ],
+          "ber_rgb": [
+            0.13214,
+            0.06923,
+            0.0267
+          ],
+          "ber_total": 0.08589,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.148,
+            0.108,
+            0.1807
+          ],
+          "snr_db_rgb": [
+            5.08,
+            7.81,
+            3.35
+          ],
+          "ber_rgb": [
+            0.14732,
+            0.0753,
+            0.20121
+          ],
+          "ber_total": 0.14128,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      }
+    }
+  },
+  {
+    "scenario": "4_raw_blur_055",
+    "tier": "Tier-1 Simulated",
+    "sim_params": {
+      "mode": "bayer_raw",
+      "frame_size": 3000,
+      "code_cam_px": 2400,
+      "cam_px_per_mod": 4.839,
+      "tilt_deg": 8.0,
+      "rot_deg": 4.0,
+      "psf_sigma_mod": 0.55,
+      "motion_px": 0.0,
+      "ev_shift": 0.0,
+      "glare_strength": 0.06,
+      "noise_iso_scale": 1.0,
+      "obstruction_frac": 0.0
+    },
+    "metrics": {
+      "decode_ms": 1281.5,
+      "detected_code_px": 2356.8,
+      "mesh_stats": {
+        "pilots_locked": 250,
+        "pilots_total": 361,
+        "pre_mesh_rmse_mod": 1.5289,
+        "post_poly_rmse_mod": 1.1702,
+        "max_shift_mod": 3.9246
+      },
+      "estimated_H_c": [
+        [
+          0.015,
+          -0.001,
+          0.001
+        ],
+        [
+          0.002,
+          0.015,
+          0.005
+        ],
+        [
+          -0.001,
+          0.004,
+          0.016
+        ]
+      ],
+      "baseline_linear4": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.4605,
+            0.4605,
+            0.4602
+          ],
+          "snr_db_rgb": [
+            -4.78,
+            -4.78,
+            -4.78
+          ],
+          "ber_rgb": [
+            0.49625,
+            0.49743,
+            0.48921
+          ],
+          "ber_total": 0.49429,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.4599,
+            0.3447,
+            0.4599
+          ],
+          "snr_db_rgb": [
+            -4.77,
+            -2.26,
+            -4.77
+          ],
+          "ber_rgb": [
+            0.4877,
+            0.49403,
+            0.48278
+          ],
+          "ber_total": 0.48964,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.3442,
+            0.3445,
+            0.4593
+          ],
+          "snr_db_rgb": [
+            -2.25,
+            -2.26,
+            -4.76
+          ],
+          "ber_rgb": [
+            0.49254,
+            0.4927,
+            0.47991
+          ],
+          "ber_total": 0.49008,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.343,
+            0.344,
+            0.3449
+          ],
+          "snr_db_rgb": [
+            -2.22,
+            -2.25,
+            -2.27
+          ],
+          "ber_rgb": [
+            0.48651,
+            0.49133,
+            0.48829
+          ],
+          "ber_total": 0.48871,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      },
+      "proposed_mmse31": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.4604,
+            0.4599,
+            0.459
+          ],
+          "snr_db_rgb": [
+            -4.78,
+            -4.77,
+            -4.75
+          ],
+          "ber_rgb": [
+            0.48358,
+            0.47703,
+            0.47274
+          ],
+          "ber_total": 0.47779,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.4592,
+            0.3444,
+            0.4587
+          ],
+          "snr_db_rgb": [
+            -4.76,
+            -2.26,
+            -4.75
+          ],
+          "ber_rgb": [
+            0.47179,
+            0.48913,
+            0.46564
+          ],
+          "ber_total": 0.47892,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.3431,
+            0.3436,
+            0.4576
+          ],
+          "snr_db_rgb": [
+            -2.23,
+            -2.24,
+            -4.73
+          ],
+          "ber_rgb": [
+            0.48334,
+            0.48586,
+            0.46108
+          ],
+          "ber_total": 0.4799,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.3431,
+            0.3441,
+            0.3449
+          ],
+          "snr_db_rgb": [
+            -2.22,
+            -2.25,
+            -2.27
+          ],
+          "ber_rgb": [
+            0.48435,
+            0.48891,
+            0.48753
+          ],
+          "ber_total": 0.48693,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      }
+    }
+  },
+  {
+    "scenario": "5_raw_blur_075",
+    "tier": "Tier-1 Simulated",
+    "sim_params": {
+      "mode": "bayer_raw",
+      "frame_size": 3000,
+      "code_cam_px": 2400,
+      "cam_px_per_mod": 4.839,
+      "tilt_deg": 8.0,
+      "rot_deg": 4.0,
+      "psf_sigma_mod": 0.75,
+      "motion_px": 0.0,
+      "ev_shift": 0.0,
+      "glare_strength": 0.06,
+      "noise_iso_scale": 1.0,
+      "obstruction_frac": 0.0
+    },
+    "metrics": {
+      "decode_ms": 1145.8,
+      "detected_code_px": 2351.7,
+      "mesh_stats": {
+        "pilots_locked": 180,
+        "pilots_total": 361,
+        "pre_mesh_rmse_mod": 1.7155,
+        "post_poly_rmse_mod": 1.1691,
+        "max_shift_mod": 3.0104
+      },
+      "estimated_H_c": [
+        [
+          0.005,
+          -0.001,
+          0.0
+        ],
+        [
+          -0.001,
+          0.006,
+          0.002
+        ],
+        [
+          -0.002,
+          0.002,
+          0.006
+        ]
+      ],
+      "baseline_linear4": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.4599,
+            0.4599,
+            0.4597
+          ],
+          "snr_db_rgb": [
+            -4.77,
+            -4.77,
+            -4.76
+          ],
+          "ber_rgb": [
+            0.49356,
+            0.49228,
+            0.48505
+          ],
+          "ber_total": 0.4903,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.4601,
+            0.3449,
+            0.4601
+          ],
+          "snr_db_rgb": [
+            -4.77,
+            -2.27,
+            -4.77
+          ],
+          "ber_rgb": [
+            0.50167,
+            0.49934,
+            0.49469
+          ],
+          "ber_total": 0.49876,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.3444,
+            0.3446,
+            0.4594
+          ],
+          "snr_db_rgb": [
+            -2.26,
+            -2.26,
+            -4.76
+          ],
+          "ber_rgb": [
+            0.49338,
+            0.49496,
+            0.47967
+          ],
+          "ber_total": 0.49127,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.3436,
+            0.3444,
+            0.3456
+          ],
+          "snr_db_rgb": [
+            -2.24,
+            -2.26,
+            -2.29
+          ],
+          "ber_rgb": [
+            0.49378,
+            0.49752,
+            0.49886
+          ],
+          "ber_total": 0.49672,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      },
+      "proposed_mmse31": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.4577,
+            0.4575,
+            0.4571
+          ],
+          "snr_db_rgb": [
+            -4.73,
+            -4.72,
+            -4.72
+          ],
+          "ber_rgb": [
+            0.45809,
+            0.45827,
+            0.45231
+          ],
+          "ber_total": 0.45622,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.4609,
+            0.3452,
+            0.4588
+          ],
+          "snr_db_rgb": [
+            -4.79,
+            -2.28,
+            -4.75
+          ],
+          "ber_rgb": [
+            0.49012,
+            0.49636,
+            0.4677
+          ],
+          "ber_total": 0.48764,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.3419,
+            0.3433,
+            0.4566
+          ],
+          "snr_db_rgb": [
+            -2.19,
+            -2.23,
+            -4.71
+          ],
+          "ber_rgb": [
+            0.47642,
+            0.48463,
+            0.45048
+          ],
+          "ber_total": 0.47452,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.3451,
+            0.3458,
+            0.3471
+          ],
+          "snr_db_rgb": [
+            -2.27,
+            -2.29,
+            -2.32
+          ],
+          "ber_rgb": [
+            0.49648,
+            0.50015,
+            0.50123
+          ],
+          "ber_total": 0.49929,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      }
+    }
+  },
+  {
+    "scenario": "6_raw_tilt20_rot97",
+    "tier": "Tier-1 Simulated",
+    "sim_params": {
+      "mode": "bayer_raw",
+      "frame_size": 3000,
+      "code_cam_px": 2400,
+      "cam_px_per_mod": 4.839,
+      "tilt_deg": 20.0,
+      "rot_deg": 97.0,
+      "psf_sigma_mod": 0.35,
+      "motion_px": 0.0,
+      "ev_shift": 0.0,
+      "glare_strength": 0.06,
+      "noise_iso_scale": 1.0,
+      "obstruction_frac": 0.0
+    },
+    "error": "Found only 3 bullseye candidates (need 4)."
+  },
+  {
+    "scenario": "7_raw_glare_ev",
+    "tier": "Tier-1 Simulated",
+    "sim_params": {
+      "mode": "bayer_raw",
+      "frame_size": 3000,
+      "code_cam_px": 2400,
+      "cam_px_per_mod": 4.839,
+      "tilt_deg": 10.0,
+      "rot_deg": -6.0,
+      "psf_sigma_mod": 0.35,
+      "motion_px": 0.0,
+      "ev_shift": -0.5,
+      "glare_strength": 0.2,
+      "noise_iso_scale": 1.0,
+      "obstruction_frac": 0.0
+    },
+    "metrics": {
+      "decode_ms": 1245.5,
+      "detected_code_px": 2351.1,
+      "mesh_stats": {
+        "pilots_locked": 361,
+        "pilots_total": 361,
+        "pre_mesh_rmse_mod": 2.0155,
+        "post_poly_rmse_mod": 0.0597,
+        "max_shift_mod": 2.6207
+      },
+      "estimated_H_c": [
+        [
+          0.228,
+          0.039,
+          0.007
+        ],
+        [
+          0.037,
+          0.243,
+          0.038
+        ],
+        [
+          0.005,
+          0.036,
+          0.199
+        ]
+      ],
+      "baseline_linear4": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.2223,
+            0.1967,
+            0.2524
+          ],
+          "snr_db_rgb": [
+            1.55,
+            2.61,
+            0.44
+          ],
+          "ber_rgb": [
+            0.03685,
+            0.01244,
+            0.0731
+          ],
+          "ber_total": 0.0408,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.2378,
+            0.1629,
+            0.269
+          ],
+          "snr_db_rgb": [
+            0.96,
+            4.25,
+            -0.11
+          ],
+          "ber_rgb": [
+            0.06849,
+            0.18579,
+            0.10301
+          ],
+          "ber_total": 0.13577,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.1631,
+            0.1468,
+            0.2412
+          ],
+          "snr_db_rgb": [
+            4.24,
+            5.15,
+            0.83
+          ],
+          "ber_rgb": [
+            0.18636,
+            0.15641,
+            0.05905
+          ],
+          "ber_total": 0.14892,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.1745,
+            0.1548,
+            0.1968
+          ],
+          "snr_db_rgb": [
+            3.65,
+            4.69,
+            2.6
+          ],
+          "ber_rgb": [
+            0.21358,
+            0.17659,
+            0.24607
+          ],
+          "ber_total": 0.21208,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      },
+      "proposed_mmse31": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.0888,
+            0.0737,
+            0.1123
+          ],
+          "snr_db_rgb": [
+            9.52,
+            11.13,
+            7.48
+          ],
+          "ber_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ber_total": 0.0,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 63.1
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.1046,
+            0.0701,
+            0.1333
+          ],
+          "snr_db_rgb": [
+            8.09,
+            11.57,
+            5.99
+          ],
+          "ber_rgb": [
+            0.0,
+            0.01643,
+            5e-05
+          ],
+          "ber_total": 0.00823,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 84.2
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.0649,
+            0.0553,
+            0.0996
+          ],
+          "snr_db_rgb": [
+            12.24,
+            13.63,
+            8.52
+          ],
+          "ber_rgb": [
+            0.00751,
+            0.00257,
+            0.0
+          ],
+          "ber_total": 0.00403,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 105.2
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.0726,
+            0.0598,
+            0.0906
+          ],
+          "snr_db_rgb": [
+            11.27,
+            12.95,
+            9.34
+          ],
+          "ber_rgb": [
+            0.01903,
+            0.00757,
+            0.04761
+          ],
+          "ber_total": 0.02474,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 126.2
+        }
+      }
+    }
+  },
+  {
+    "scenario": "8_raw_iso400",
+    "tier": "Tier-1 Simulated",
+    "sim_params": {
+      "mode": "bayer_raw",
+      "frame_size": 3000,
+      "code_cam_px": 2400,
+      "cam_px_per_mod": 4.839,
+      "tilt_deg": 8.0,
+      "rot_deg": 4.0,
+      "psf_sigma_mod": 0.35,
+      "motion_px": 0.0,
+      "ev_shift": 0.0,
+      "glare_strength": 0.06,
+      "noise_iso_scale": 4.0,
+      "obstruction_frac": 0.0
+    },
+    "metrics": {
+      "decode_ms": 4310.2,
+      "detected_code_px": 2369.5,
+      "mesh_stats": {
+        "pilots_locked": 361,
+        "pilots_total": 361,
+        "pre_mesh_rmse_mod": 2.0207,
+        "post_poly_rmse_mod": 0.0592,
+        "max_shift_mod": 2.6655
+      },
+      "estimated_H_c": [
+        [
+          0.321,
+          0.056,
+          0.009
+        ],
+        [
+          0.052,
+          0.342,
+          0.053
+        ],
+        [
+          0.007,
+          0.05,
+          0.281
+        ]
+      ],
+      "baseline_linear4": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.2089,
+            0.1861,
+            0.2393
+          ],
+          "snr_db_rgb": [
+            2.08,
+            3.09,
+            0.9
+          ],
+          "ber_rgb": [
+            0.01877,
+            0.00266,
+            0.05512
+          ],
+          "ber_total": 0.02552,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 63.1
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.2098,
+            0.141,
+            0.2406
+          ],
+          "snr_db_rgb": [
+            2.05,
+            5.5,
+            0.86
+          ],
+          "ber_rgb": [
+            0.02342,
+            0.13988,
+            0.05687
+          ],
+          "ber_total": 0.09001,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.1685,
+            0.1523,
+            0.2543
+          ],
+          "snr_db_rgb": [
+            3.95,
+            4.83,
+            0.38
+          ],
+          "ber_rgb": [
+            0.18263,
+            0.15629,
+            0.07401
+          ],
+          "ber_total": 0.15037,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.1697,
+            0.1513,
+            0.1919
+          ],
+          "snr_db_rgb": [
+            3.89,
+            4.89,
+            2.82
+          ],
+          "ber_rgb": [
+            0.18999,
+            0.15892,
+            0.22177
+          ],
+          "ber_total": 0.19023,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      },
+      "proposed_mmse31": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.0802,
+            0.0649,
+            0.1036
+          ],
+          "snr_db_rgb": [
+            10.4,
+            12.24,
+            8.17
+          ],
+          "ber_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ber_total": 0.0,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 63.1
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.0796,
+            0.0504,
+            0.1032
+          ],
+          "snr_db_rgb": [
+            10.46,
+            14.43,
+            8.21
+          ],
+          "ber_rgb": [
+            0.0,
+            0.00062,
+            0.0
+          ],
+          "ber_total": 0.00031,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 84.2
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.0732,
+            0.0593,
+            0.1213
+          ],
+          "snr_db_rgb": [
+            11.2,
+            13.02,
+            6.81
+          ],
+          "ber_rgb": [
+            0.01671,
+            0.00392,
+            0.0
+          ],
+          "ber_total": 0.00825,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 105.2
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.0749,
+            0.0598,
+            0.0955
+          ],
+          "snr_db_rgb": [
+            10.99,
+            12.96,
+            8.88
+          ],
+          "ber_rgb": [
+            0.02016,
+            0.0057,
+            0.0551
+          ],
+          "ber_total": 0.02699,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 126.2
+        }
+      }
+    }
+  },
+  {
+    "scenario": "9_raw_far_1600px",
+    "tier": "Tier-1 Simulated",
+    "sim_params": {
+      "mode": "bayer_raw",
+      "frame_size": 2000,
+      "code_cam_px": 1600,
+      "cam_px_per_mod": 3.226,
+      "tilt_deg": 8.0,
+      "rot_deg": 4.0,
+      "psf_sigma_mod": 0.35,
+      "motion_px": 0.0,
+      "ev_shift": 0.0,
+      "glare_strength": 0.06,
+      "noise_iso_scale": 1.0,
+      "obstruction_frac": 0.0
+    },
+    "metrics": {
+      "decode_ms": 615.1,
+      "detected_code_px": 1572.1,
+      "mesh_stats": {
+        "pilots_locked": 361,
+        "pilots_total": 361,
+        "pre_mesh_rmse_mod": 2.0105,
+        "post_poly_rmse_mod": 0.0645,
+        "max_shift_mod": 2.5821
+      },
+      "estimated_H_c": [
+        [
+          0.286,
+          0.05,
+          0.008
+        ],
+        [
+          0.048,
+          0.314,
+          0.049
+        ],
+        [
+          0.007,
+          0.046,
+          0.253
+        ]
+      ],
+      "baseline_linear4": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.2422,
+            0.2126,
+            0.2676
+          ],
+          "snr_db_rgb": [
+            0.8,
+            1.93,
+            -0.07
+          ],
+          "ber_rgb": [
+            0.06,
+            0.02251,
+            0.09004
+          ],
+          "ber_total": 0.05752,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.2552,
+            0.1696,
+            0.2812
+          ],
+          "snr_db_rgb": [
+            0.35,
+            3.9,
+            -0.5
+          ],
+          "ber_rgb": [
+            0.07392,
+            0.18542,
+            0.1061
+          ],
+          "ber_total": 0.13771,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.1758,
+            0.1559,
+            0.259
+          ],
+          "snr_db_rgb": [
+            3.59,
+            4.63,
+            0.22
+          ],
+          "ber_rgb": [
+            0.19837,
+            0.1638,
+            0.08104
+          ],
+          "ber_total": 0.16108,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.1863,
+            0.1635,
+            0.2046
+          ],
+          "snr_db_rgb": [
+            3.08,
+            4.21,
+            2.27
+          ],
+          "ber_rgb": [
+            0.20995,
+            0.17356,
+            0.23526
+          ],
+          "ber_total": 0.20626,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      },
+      "proposed_mmse31": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.1047,
+            0.0804,
+            0.1297
+          ],
+          "snr_db_rgb": [
+            8.08,
+            10.38,
+            6.22
+          ],
+          "ber_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ber_total": 0.0,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 63.1
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.123,
+            0.0735,
+            0.1508
+          ],
+          "snr_db_rgb": [
+            6.69,
+            11.15,
+            4.92
+          ],
+          "ber_rgb": [
+            0.0,
+            0.01943,
+            0.00025
+          ],
+          "ber_total": 0.00978,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 84.2
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.0744,
+            0.0574,
+            0.1193
+          ],
+          "snr_db_rgb": [
+            11.06,
+            13.3,
+            6.95
+          ],
+          "ber_rgb": [
+            0.0138,
+            0.0014,
+            0.0
+          ],
+          "ber_total": 0.00608,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 105.2
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.0839,
+            0.0643,
+            0.1028
+          ],
+          "snr_db_rgb": [
+            10.01,
+            12.32,
+            8.24
+          ],
+          "ber_rgb": [
+            0.03218,
+            0.00734,
+            0.06688
+          ],
+          "ber_total": 0.03547,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 126.2
+        }
+      }
+    }
+  },
+  {
+    "scenario": "10_raw_occl_4pct",
+    "tier": "Tier-1 Simulated",
+    "sim_params": {
+      "mode": "bayer_raw",
+      "frame_size": 3000,
+      "code_cam_px": 2400,
+      "cam_px_per_mod": 4.839,
+      "tilt_deg": 8.0,
+      "rot_deg": 4.0,
+      "psf_sigma_mod": 0.35,
+      "motion_px": 0.0,
+      "ev_shift": 0.0,
+      "glare_strength": 0.06,
+      "noise_iso_scale": 1.0,
+      "obstruction_frac": 0.04
+    },
+    "metrics": {
+      "decode_ms": 1228.3,
+      "detected_code_px": 2356.3,
+      "mesh_stats": {
+        "pilots_locked": 347,
+        "pilots_total": 361,
+        "pre_mesh_rmse_mod": 2.0189,
+        "post_poly_rmse_mod": 0.0716,
+        "max_shift_mod": 2.6628
+      },
+      "estimated_H_c": [
+        [
+          0.321,
+          0.056,
+          0.01
+        ],
+        [
+          0.052,
+          0.342,
+          0.053
+        ],
+        [
+          0.008,
+          0.05,
+          0.281
+        ]
+      ],
+      "baseline_linear4": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.4809,
+            0.3971,
+            0.5121
+          ],
+          "snr_db_rgb": [
+            -5.16,
+            -3.49,
+            -5.7
+          ],
+          "ber_rgb": [
+            0.11488,
+            0.10248,
+            0.13979
+          ],
+          "ber_total": 0.11905,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.219,
+            0.1471,
+            0.2501
+          ],
+          "snr_db_rgb": [
+            1.68,
+            5.13,
+            0.52
+          ],
+          "ber_rgb": [
+            0.02932,
+            0.1481,
+            0.06691
+          ],
+          "ber_total": 0.09811,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.1614,
+            0.1458,
+            0.2446
+          ],
+          "snr_db_rgb": [
+            4.33,
+            5.21,
+            0.72
+          ],
+          "ber_rgb": [
+            0.17143,
+            0.14546,
+            0.06004
+          ],
+          "ber_total": 0.13876,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.1713,
+            0.1527,
+            0.1937
+          ],
+          "snr_db_rgb": [
+            3.81,
+            4.8,
+            2.74
+          ],
+          "ber_rgb": [
+            0.18927,
+            0.15851,
+            0.22087
+          ],
+          "ber_total": 0.18955,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        }
+      },
+      "proposed_mmse31": {
+        "8ary": {
+          "constellation": "8-ary (2R x 2G x 2B)",
+          "bits_per_mod": 3,
+          "sigma_rgb": [
+            0.2993,
+            0.2702,
+            0.3105
+          ],
+          "snr_db_rgb": [
+            -1.04,
+            -0.15,
+            -1.36
+          ],
+          "ber_rgb": [
+            0.09997,
+            0.10004,
+            0.09875
+          ],
+          "ber_total": 0.09959,
+          "ldpc_r075_feasible": false,
+          "implied_net_kb_at_r075": 0.0
+        },
+        "16ary": {
+          "constellation": "16-ary (2R x 4G x 2B)",
+          "bits_per_mod": 4,
+          "sigma_rgb": [
+            0.0834,
+            0.0514,
+            0.1094
+          ],
+          "snr_db_rgb": [
+            10.06,
+            14.26,
+            7.71
+          ],
+          "ber_rgb": [
+            0.0,
+            0.00122,
+            0.0
+          ],
+          "ber_total": 0.00061,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 84.2
+        },
+        "32ary": {
+          "constellation": "32-ary (4R x 4G x 2B)",
+          "bits_per_mod": 5,
+          "sigma_rgb": [
+            0.0603,
+            0.0484,
+            0.1029
+          ],
+          "snr_db_rgb": [
+            12.88,
+            14.79,
+            8.23
+          ],
+          "ber_rgb": [
+            0.0032,
+            0.00021,
+            0.0
+          ],
+          "ber_total": 0.00137,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 105.2
+        },
+        "64ary": {
+          "constellation": "64-ary (4R x 4G x 4B)",
+          "bits_per_mod": 6,
+          "sigma_rgb": [
+            0.0723,
+            0.0583,
+            0.0931
+          ],
+          "snr_db_rgb": [
+            11.3,
+            13.17,
+            9.1
+          ],
+          "ber_rgb": [
+            0.01671,
+            0.00437,
+            0.05037
+          ],
+          "ber_total": 0.02382,
+          "ldpc_r075_feasible": true,
+          "implied_net_kb_at_r075": 126.2
+        }
+      }
+    }
+  }
+]

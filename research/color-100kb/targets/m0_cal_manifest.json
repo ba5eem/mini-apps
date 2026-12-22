@@ -1,0 +1,16 @@
+{
+  "grid_n": 480,
+  "px_per_mod": 2,
+  "quiet_mods": 8,
+  "image_px": 992,
+  "finder_size": 14,
+  "pilot_stride": 24,
+  "num_pilots": 361,
+  "zone_counts": {
+    "cal_A": 25384,
+    "8ary_B": 44282,
+    "16ary_C": 44240,
+    "32ary_D": 44235,
+    "64ary_E": 44192
+  }
+}
