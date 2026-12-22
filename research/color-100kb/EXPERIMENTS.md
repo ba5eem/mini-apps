@@ -230,11 +230,17 @@
 2. **Encoder 2D Pre-Emphasis (`α = 0.25`) Delivers Free `+0.41 to +0.55 dB` SNR Margin:** Boosts all 3 RGB channels at zero decoder cost.
 3. **Machine Learning Does Not Create Extra Shannon Capacity (`Bitzy-NeuroPHY`):** A per-capture 2,691-parameter residual MLP matched linear Quadrant-MMSE31 (`4/5 PASS`) with only `+0.000 to +0.070 dB` held-out validation gain at `+700–920 ms` overhead — proving that closed-form Quadrant-Blended 31-feature 2D MMSE is already near-optimal on the linear Bayer RAW channel and is the clear winner for **Milestone M5 (Offline Swift/Accelerate iPhone Prototype)**.
 
-### Tier-2 Real iPhone Camera Results (M4 `100,000 B` — Pending User Capture)
+### Tier-2 Real iPhone Camera Results (`2026-12-21`, Standalone Xcode App `Bitzy100KBScanner`)
 
-| Capture ID | Screen & Physical Size | iPhone & Capture Mode | Distance / Angle | Pilots Locked | Exact Bytes | SHA-256 Match | Decode Time |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| *Awaiting real photo* | — | — | — | — | — | — | — |
+| Capture ID | Profile & Target | iPhone Capture App | Result | Notes |
+| :--- | :--- | :--- | :---: | :--- |
+| `T2-01` | `M1_25KB_8ARY` (`25,000 B`, `704×704 px`) | `Bitzy100KBScanner` (physical iPhone) | **FAIL** (`DECODE FAILED`) | First real hardware attempt on `scan-gallery.html`; exact stage failure (corner lock vs. pilot lock vs. SNR/FEC) not yet captured via raw DNG dump. |
+| `T2-02` | `M2_50KB_32ARY` (`50,000 B`, `800×800 px`) | `Bitzy100KBScanner` (physical iPhone) | **FAIL** (`DECODE FAILED`) | Same real hardware session. |
+| `T2-03` | `M3_75KB_32ARY` (`75,000 B`, `944×944 px`) | `Bitzy100KBScanner` (physical iPhone) | **FAIL** (`DECODE FAILED`) | Same real hardware session. |
+| `T2-04` | `M4_100KB_32ARY` (`100,000 B`, `1072×1072 px`) | `Bitzy100KBScanner` (physical iPhone) | **FAIL** (`DECODE FAILED`) | Same real hardware session. |
+
+**Honest Tier-2 Verdict:** **`0 / 4` passed on real iPhone hardware.** Despite `9/11`–`10/11` simulated Tier-1 pass rates, real-world single-shot iPhone decoding has **not** been achieved yet. See `COMPLETE-RESEARCH-REPORT.md` Section 7 for the full root-cause post-mortem and non-QR future directions.
+
 
 
 
