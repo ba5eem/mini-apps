@@ -61,7 +61,7 @@ open reader/MiniReader.xcodeproj
 | E15 | Open one app three times and another once, then Edit, Most Used First | No folders. Favorites, then the first, then the second, then the others. Opens are counted from this build on. |
 | E16 | Edit, Move or Delete Apps | The icons wiggle and everything from H4 works. |
 | E17 | Top right menu in Explore | Plus is the first category under Everything, then the others by name. |
-| E18 | Pick Plus, swipe through all ten, Install and Open each | Each one installs and plays with sound. The size on the page is between 2 and 3 KB. |
+| E18 | Pick Plus, swipe through all of them, Install and Open each | Each one installs and plays with sound. The size on the page is between 2 and 3 KB. |
 | E19 | On the website's library, on the phone, open a Plus game and tap Add | Bitzy opens with that game. If not, Copy and then Paste in Bitzy works. |
 
 ## Colour codes (an experiment)
@@ -96,18 +96,20 @@ With the fifth build the cards and the button work. Orbit as a colour code (65 s
 
 | C12 | Scan the Orbit Plus colour code on the colour codes page | The found screen says Orbit Plus. It plays with sound, three hearts at the top left under the Close button, and a top-five table after losing. |
 
-The Plus shelf on the colour codes page has ten games, each a bigger version of a library game. Orbit Plus opened and played on the phone. The other nine have only run in a phone-sized browser.
+The Plus shelf on the colour codes page has twenty games: ten are bigger versions of library games, and ten only come as Plus games. Orbit Plus opened and played on the phone. The others have only run in a phone-sized browser.
 
 | C13 | Open each game on the Plus shelf in turn and scan its code | The found screen names that game. It plays, with sound, and nothing to tap sits under the Close button. |
 | C14 | In Mines Plus, hold a square | A flag appears after about a third of a second. |
 | C15 | In Drop Blocks Plus and Doubles Plus, swipe on the board | Pieces and tiles follow the swipe; the page itself does not scroll or bounce. |
+| C15a | In Hill Rider, hold the gas with one thumb and tap the brake with the other | Both work at once. In Rock Splitter, the bomb button works while the other thumb steers. |
+| C15b | In Klondike and Sungka, use the buttons along the bottom | They sit above the home bar and are easy to hit. New asks "Sure?" first. |
 | C16 | Keep a Plus game, close Bitzy, open it again and play | Its best scores are still there. |
 
 ## Moving codes (an experiment)
 
 On 22 December 2026 the app built with the moving-code reader and a phone read the Plus Arcade's moving code on the first attempt (M1 and M2). M3 to M9 are still to do, and the time it took was not noted.
 
-A moving code is colour codes shown one after another, for a nano app too big for one code. The colour codes page plays one for Plus Arcade, which is all ten Plus games in one nano app. Everything below is untested: the Swift was written without a Mac. The packet sums in `Beam.swift` were compiled and run on Linux against packets from `tools/beam.js`; the camera in `BeamView.swift` was not.
+A moving code is colour codes shown one after another, for a nano app too big for one code. The colour codes page plays one for Plus Arcade, which is the ten rebuilt library games in one nano app. Everything below is untested: the Swift was written without a Mac. The packet sums in `Beam.swift` were compiled and run on Linux against packets from `tools/beam.js`; the camera in `BeamView.swift` was not.
 
 Open the colour codes page on a computer, find "A code that moves" and press Start.
 

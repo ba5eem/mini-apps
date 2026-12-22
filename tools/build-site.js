@@ -51,15 +51,17 @@ async function loadApp({ file, kind, category, about, uses }, { files = true } =
   };
 }
 
-// The Plus games: apps/color/<id>-plus.html, bigger versions of apps/<id>.html, listed in apps/plus.json. They are too big
+// The Plus games, in apps/color/ and listed in apps/plus.json: <id>-plus.html is a bigger version of apps/<id>.html, and any
+// other name is a game that only comes as a Plus game. They are too big
 // for the promises made about nano apps (under 2 KB, an ordinary QR code), so they are kept out of the catalog and its
-// counts, and each gets a colour code: site/color/<id>-plus.png, one pixel to a square with `margin` around it.
+// counts, and each gets a colour code: site/color/<its name>.png, one pixel to a square with `margin` around it.
 // The widest a Plus game's colour code may be: a real iPhone didn't read one of 177 squares. It leaves room for about 2.9 KB.
 const WIDEST = 105;
 function loadPluses(apps, margin = 2) {
   return JSON.parse(read('apps/plus.json')).map(({ file, about, uses }) => {
     const id = path.basename(file, '.html'), from = apps.find(x => `${x.id}-plus` === id), html = read('apps/color', file).trim();
-    if (!from) throw new Error(`apps/color/${file} has no smaller version in the catalog`);
+    if (id.endsWith('-plus') && !from) throw new Error(`apps/color/${file} has no smaller version in the catalog. A new game's name doesn't end in -plus.`);
+    if (apps.some(x => x.id === id)) throw new Error(`apps/color/${file} has the same name as an app in the catalog`);
     const link = packColor(html), code = color.layers(link), find = re => esc(html.match(re)[1]), theme = find(/name=theme-color content=(#[0-9a-f]+)/i);
     write(`color/${id}.png`, color.png(code, { margin }));
     write(`library/a/${id}.json`, JSON.stringify({ link, n: code.n, png: `../color/${id}.png` }));
@@ -143,7 +145,7 @@ function library(apps, pluses) {
   const names = CATEGORIES.map(c => [c, all.filter(a => a.category === c.id).sort((a, b) => a.title.localeCompare(b.title))]).filter(([, list]) => list.length)
     .map(([c, list]) => `<div class="group" data-group="${c.id}"><h3><span aria-hidden="true">${c.icon}</span> ${esc(c.name)}</h3><ul>${list.map(a => `<li><a href="#${a.id}">${a.title}</a></li>`).join('')}</ul></div>`).join('\n');
   // What the page needs to know about each app. The code itself is fetched when the app is opened.
-  const data = all.map(a => ({ id: a.id, t: a.title, i: a.icon, c: six(a.color), ink: a.ink, a: a.about, kb: a.kb, g: cat[a.category] ? cat[a.category].name : '', k: [a.category, ...(a.uses ? ['hardware'] : [])], u: uses(a), ...(a.plus ? { plus: 1 } : {}) }));
+  const data = all.map(a => ({ id: a.id, t: a.title, i: a.icon, c: six(a.color), ink: a.ink, a: a.about, kb: a.kb, g: cat[a.category] ? cat[a.category].name : '', k: [a.category, ...(a.uses ? ['hardware'] : [])], u: uses(a), ...(a.plus ? { plus: a.from ? 1 : 2 } : {}) }));
   return {
     ROWS: rows, ROWS_M: rowsM, WIDE, NARROW, SQUARES: eyes + squares + fillers, NAMES: names,
     APP_DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
@@ -166,8 +168,8 @@ function colorPage(apps, pluses) {
   const plusBW = QR.create(plusLink, { errorCorrectionLevel: 'L' }).modules.size, widest = Math.max(...pluses.map(x => x.code.n));
   says0(widest <= WIDEST && WIDEST <= o.modules, `no Plus game's colour code is wider than ${WIDEST} squares, or than Orbit's black-and-white one`);
   // One code shows at a time, so the camera has a single code in view.
-  const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary><figure><div class="qr"><img src="${x.id}.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across. The original ${x.from.title} is ${x.from.kb} KB.</figcaption></figure></details>`).join('\n');
-  // An animated code: every Plus game in one nano app, too big for any single code, as frames in one picture.
+  const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary><figure><div class="qr"><img src="${x.id}.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across.${x.from ? ` The original ${x.from.title} is ${x.from.kb} KB.` : ''}</figcaption></figure></details>`).join('\n');
+  // An animated code: every bigger version of a library game in one nano app, too big for any single code, as frames in one picture.
   const arcadePage = arcade();
   fs.mkdirSync(path.join(root, 'apps/beam'), { recursive: true });
   fs.writeFileSync(path.join(root, 'apps/beam/arcade.html'), arcadePage + '\n');
@@ -226,7 +228,7 @@ function colorPage(apps, pluses) {
     D_SHARE: 16, D_LAST: denses.length, D_WIDE: denses[0].wide,
     D_ORBIT: plusOrbit.title, D_ORBIT_KB: (orbitBytes.length / 1000).toFixed(1), D_T1: denses[0].code.T, D_T2: denses[1].code.T, D_T3: denses[2].code.T,
     D_PAIR: pair.title, D_PAIR_KB: (pair.bytes.length / 1000).toFixed(1), D_TRIO: trio.title, D_TRIO_KB: (trio.bytes.length / 1000).toFixed(1), D_TRIO_COLOR: trioColor,
-    P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: widest, P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...pluses.map(x => x.bytes)) / 1000).toFixed(1),
+    P_LIST: plusList, P_COUNT: pluses.length, P_BIGGER: pluses.filter(x => x.from).length, P_NEW: pluses.filter(x => !x.from).length, P_WIDEST: widest, P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...pluses.map(x => x.bytes)) / 1000).toFixed(1),
     P_KB: (size(plusLink) / 1000).toFixed(1), P_N: plus.n, P_SIDE: plus.n + margin * 2, P_TIMES: (size(plusLink) / o.bytes).toFixed(1), P_BW_N: plusBW,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),
     C_NARROWER: Math.round((1 - code.n / a.modules) * 100), COLOR_LIMIT: num(COLOR_LIMIT),
