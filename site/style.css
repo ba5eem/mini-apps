@@ -31,6 +31,8 @@ ul{list-style:none}
 .bar nav a{display:grid;align-items:center;min-height:44px;font-weight:500;font-size:16px;text-decoration:none}
 .bar nav a:hover,.bar nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 .bar nav .get-it{background:var(--ink);color:var(--c);padding:0 20px;border-radius:99px}
+/* On a phone the button sits beside the logo, so the header is two lines and not three. */
+@media(max-width:619px){.bar{position:relative}.bar nav .get-it{position:absolute;right:var(--pad);top:14px}}
 footer{--c:#0b0c0e;--ink:#fff;background:var(--c);color:#c9cdd6;padding:40px var(--pad);display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;font-size:16px}
 footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
 footer a{display:inline-grid;align-items:center;min-height:44px}

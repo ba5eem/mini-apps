@@ -98,7 +98,17 @@ body:has(.three) .bar{position:relative;z-index:5;background:none}
 @media(max-width:699px){
   .three .cap{bottom:76px}
   .three .hint{display:none}
-  .three .pick{background:linear-gradient(#0b0c0e 92%,#0b0c0e00)}
-  .three #lucky{padding:0 14px}
+}
+/* A phone, either way up: nothing may sit on top of the tiles or of another button. */
+@media(max-width:899px),(max-height:499px){
+  .three .rail{display:none}
+  .three .skip-story{right:var(--pad)}
+  /* The number found has its own line, kept free, so the bar never grows over the wall. */
+  .three .pick{padding-bottom:30px;background:linear-gradient(#0b0c0e 92%,#0b0c0e00)}
+  .three #count{position:absolute;left:var(--pad);bottom:8px}
+  .three .tools{flex-wrap:nowrap}
+  .three .find{flex:1 1 0}
+  .three .find input{font-size:16px;padding:0 16px;text-overflow:ellipsis}
+  .three #lucky{flex:none;padding:0 14px}
 }
 @media(prefers-reduced-motion:reduce){.three .cap,.three .pick,.tip,#sheet[open]{transition:none;animation:none}}

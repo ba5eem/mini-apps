@@ -55,6 +55,9 @@ struct ScanScreen: View {
     @State private var beamed: (stream: UInt16, found: Found)?
     /// A moving code the person turned down, left alone until it has been out of view for a while.
     @State private var refused: (stream: UInt16, seen: Date)?
+    /// The last dense code that was read, unpacked. The camera reports a code in view many times a
+    /// second, and the same bytes need not be unpacked each time.
+    @State private var densed: (data: Data, found: Found)?
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
@@ -119,11 +122,13 @@ struct ScanScreen: View {
                 Task {
                     guard let data = try? await item.loadTransferable(type: Data.self) else { notice = .noCodeInPhoto; return }
                     // A colour code takes many looks at a full-size photo, so it is read off the main thread.
-                    let texts = await Task.detached { qrTexts(inImage: data) }.value
+                    // The small QR code in the middle of a dense code doesn't count: it holds no nano app.
+                    let texts = await Task.detached { qrTexts(inImage: data) }.value.filter { !Dense.isMarker($0) }
                     if !texts.isEmpty {
                         read(texts, fromCamera: false)
                     } else {
-                        // No QR code: it may be a dense code, which has none in it.
+                        // No QR code with something in it: it may be a dense code.
+                        notice = .working
                         let dense = await Task.detached { denseCode(inImage: data) }.value
                         if case .failure(let miss) = dense, miss.stage == .noCode { notice = .noCodeInPhoto } else { open(dense) }
                     }
@@ -152,7 +157,8 @@ struct ScanScreen: View {
             ScannerView(isActive: isActive && scenePhase == .active, colorRetry: colorRetry, colorFresh: colorFresh,
                         onScan: { read($0, fromCamera: !$1) },
                         onColorMiss: { if isActive { notice = .colorMissed($0) } },
-                        onDense: { if isActive { open($0, picture: $1) } })
+                        onDense: { if isActive { open($0, picture: $1, asked: $2) } },
+                        onDenseSeen: { if isActive { notice = .working } })
         } else {
             Color.black   // not asked yet
         }
@@ -390,7 +396,9 @@ struct ScanScreen: View {
     }
 
     /// Opens the nano app a dense code held, or says that the code didn't read.
-    private func open(_ dense: Result<Data, Dense.Miss>, picture: URL? = nil) {
+    /// `asked` is false when the live camera saw the code by itself, and then a code that was just
+    /// closed stays shut, as any other does.
+    private func open(_ dense: Result<Data, Dense.Miss>, picture: URL? = nil, asked: Bool = true) {
         let data: Data
         switch dense {
         case .success(let bytes): data = bytes
@@ -398,13 +406,24 @@ struct ScanScreen: View {
             notice = .denseMissed(miss, picture: picture)
             return
         }
-        guard let app = try? MiniApp(packed: data) else {
-            notice = .damaged
+        let found: Found
+        if let last = densed, last.data == data {
+            found = last.found
+        } else {
+            guard let app = try? MiniApp(packed: data) else {
+                notice = .damaged
+                return
+            }
+            found = Found(app: app, size: data.count)
+            densed = (data, found)
+        }
+        if !asked && pause.value.shouldSkip(found.id) {
+            if hushed != found.id { notice = .justClosed(found) }
             return
         }
         hushed = nil
         notice = nil
-        onFound(Found(app: app, size: data.count))
+        onFound(found)
     }
 
     private func read(_ texts: [String], fromCamera: Bool) {

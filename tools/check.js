@@ -99,6 +99,12 @@ for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) f
   for (let y = 0; y < code.T * scale; y++) for (let x = 0; x < code.T * scale; x++) Buffer.from(code.rgb.buffer).copy(picture, ((y + 4 * scale) * side + x + 4 * scale) * 3, ((y / scale | 0) * code.T + (x / scale | 0)) * 3, ((y / scale | 0) * code.T + (x / scale | 0)) * 3 + 3);
   let back; try { back = dense.decodePhoto(picture, side, side); } catch (e) { back = null; }
   if (!back || !back.equals(bytes)) fail('beam/arcade.html', "doesn't come back whole from its dense code");
+  // The same with a marker in its middle, the small QR code the reader's camera notices a dense code by.
+  const marked = dense.encode(bytes, { n: 221, bits: 2, marker: true }), across = marked.T + 8, drawn = Buffer.alloc(across * 3 * across * 3 * 3, 255);
+  for (let y = 0; y < marked.T * 3; y++) for (let x = 0; x < marked.T * 3; x++) Buffer.from(marked.rgb.buffer).copy(drawn, ((y + 12) * across * 3 + x + 12) * 3, (((y / 3) | 0) * marked.T + ((x / 3) | 0)) * 3, (((y / 3) | 0) * marked.T + ((x / 3) | 0)) * 3 + 3);
+  let again; try { again = dense.decodePhoto(drawn, across * 3, across * 3); } catch (e) { again = null; }
+  if (!again || !again.equals(bytes)) fail('beam/arcade.html', "doesn't come back whole from its dense code with a marker");
+  if (!/^miniapp:\*[0-9A-F]{4}$/.test(dense.markerText(bytes))) fail('beam/arcade.html', 'has a marker the reader would not know');
 }
 
 const sized = catalog.filter(a => a.size).sort((a, b) => b.size - a.size);

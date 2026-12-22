@@ -49,6 +49,28 @@ nonisolated enum Dense {
     }
 
     private static let rings = 4, pilotEvery = 4, headerBits = 48, columnWeight = 3
+    /// A dense code can carry a very small QR code in its middle, for the live camera to notice it by:
+    /// a white square this many cells a side. Only a data square this big or bigger can carry one.
+    private static let mark = 27, markMinimum = 60
+    private static let markStart = "miniapp:*"
+
+    /// True for the text of the small QR code in the middle of a dense code. The dense code round it
+    /// is what holds the nano app; this only says that one is there, and which.
+    static func isMarker(_ text: String) -> Bool {
+        text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().hasPrefix(markStart)
+    }
+
+    /// The marker a dense code holding these bytes carries.
+    static func marker(for bytes: Data) -> String {
+        let check = String(crc16(bytes), radix: 16, uppercase: true)
+        return markStart + String(repeating: "0", count: 4 - check.count) + check
+    }
+
+    /// Is cell (x, y) of an `n`-cell data square under the marker?
+    private static func underMark(_ n: Int, _ x: Int, _ y: Int) -> Bool {
+        let a = (n - mark) >> 1
+        return x >= a && x < a + mark && y >= a && y < a + mark
+    }
     private static let seedPilot: UInt32 = 0x9E37_79B9, seedPerm: UInt32 = 0x85EB_CA6B
     private static let seedScramble: UInt32 = 0xC2B2_AE35, seedLDPC: UInt32 = 0x27D4_EB2F
     /// How many dark shapes to try as the frame. A photo has other dark things in it.
@@ -58,10 +80,10 @@ nonisolated enum Dense {
     /// each, red, green and blue first.
     static func read(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) throws(Miss) -> Data {
         guard width > 8, height > 8, step >= 3, pixels.count >= width * height * step else { throw .noCode }
-        let picture = Picture(pixels: pixels, w: width, h: height, step: step)
+        let picture = Picture(pixels: pixels, w: width, h: height, step: step), shapes = shapes(picture)
         var miss = Miss.noCode
-        for rank in 0..<candidates {
-            guard let corners = locate(picture, rank: rank) else { continue }
+        for rank in 0..<min(candidates, shapes.blobs.count) {
+            guard let corners = locate(picture, shapes, rank: rank) else { continue }
             let across = cellsAcross(picture, corners)
             // The first frame found is the likeliest, so it is the one a miss reports.
             if miss.stage == .noCode {
@@ -82,6 +104,68 @@ nonisolated enum Dense {
             if let data = found.data { return data }
             miss.scatter = found.scatter
             throw miss
+        }
+        throw miss
+    }
+
+    /// A place in a picture, in pixels from its top left corner.
+    struct Box: Equatable {
+        var x: Double, y: Double, width: Double, height: Double
+        var longer: Double { max(width, height) }
+    }
+
+    /// Pixels, `step` bytes each, of which the first three are red, green and blue.
+    typealias Pixels = (bytes: [UInt8], width: Int, height: Int)
+
+    /// Where the dark shapes that might be dense codes are in a picture, the ones shaped like a code
+    /// first. A small copy of a photograph is enough to find them in.
+    static func frames(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) -> [Box] {
+        guard width > 8, height > 8, step >= 3, pixels.count >= width * height * step else { return [] }
+        let blobs = shapes(Picture(pixels: pixels, w: width, h: height, step: step)).blobs.prefix(candidates)
+        // A code is about square and whole. The dark edge of a laptop's screen, or a dark table, is
+        // often the biggest shape in a photograph, and is neither.
+        func likely(_ b: Blob) -> Bool {
+            let shape = Double(b.width) / Double(max(1, b.height))
+            return shape > 0.75 && shape < 1.34 && b.x > 0 && b.y > 0 && b.x + b.width < width - 1 && b.y + b.height < height - 1
+        }
+        // Of the likely ones the smallest goes first: a code sits inside a screen, never round one.
+        return (blobs.filter(likely).reversed() + blobs.filter { !likely($0) }).map {
+            Box(x: Double($0.x), y: Double($0.y), width: Double($0.width), height: Double($0.height))
+        }
+    }
+
+    /// Reads the dense code in a photograph `width` by `height` pixels, a part at a time. `cut` gives the
+    /// pixels of one part of it, made smaller if need be so that the longer side is `side` pixels at most.
+    ///
+    /// A small copy of the whole photograph is enough to find where a code might be. Each such part is
+    /// then read alone, which is quicker than reading everything and keeps every pixel the camera
+    /// gave the code. A phone's still of a screen is so sharp that the screen's own dots can get in the
+    /// way, so each part is read at a middling size first and at its full size if nothing read.
+    static func read(width: Double, height: Double, step: Int = 3, cut: (_ part: Box, _ side: Double) -> Pixels?) throws(Miss) -> Data {
+        guard width > 8, height > 8, let small = cut(Box(x: 0, y: 0, width: width, height: height), 1000) else { throw .noCode }
+        // How many pixels of the photograph one pixel of the small copy stands for.
+        let scale = max(width, height) / Double(max(small.width, small.height))
+        let parts = frames(small.bytes, width: small.width, height: small.height, step: step).map { box in
+            // Some of what is round the frame comes too, so that its edge is still an edge.
+            let more = 0.15 * box.longer
+            let x = max(0, (box.x - more) * scale), y = max(0, (box.y - more) * scale)
+            return Box(x: x, y: y, width: min(width, (box.x + box.width + more) * scale) - x, height: min(height, (box.y + box.height + more) * scale) - y)
+        }
+        var miss = Miss.noCode
+        for side in [1200.0, 2400.0] {
+            // The second time round, only the parts that were made smaller the first time.
+            for part in parts where part.width > 8 && part.height > 8 && (side == 1200 || part.longer > 1200) {
+                guard let pixels = cut(part, side) else { continue }
+                do {
+                    return try read(pixels.bytes, width: pixels.width, height: pixels.height, step: step)
+                } catch {
+                    if error.tellsMore(than: miss) { miss = error }
+                    // A code that fills its part, read at every pixel the camera gave it, and still
+                    // not readable: no other part or size will do better.
+                    let fills = Double(error.across * error.pixels) > 0.5 * Double(max(pixels.width, pixels.height))
+                    if error.stage == .unreadable && fills && part.longer <= side { throw miss }
+                }
+            }
         }
         throw miss
     }
@@ -138,12 +222,12 @@ nonisolated enum Dense {
         /// The most bytes it holds.
         var capacity: Int { message / 8 - 4 }
 
-        init(n: Int, m: Int, r: Int) {
+        init(n: Int, m: Int, r: Int, marker: Bool = false) {
             self.n = n; self.m = m; self.r = r
             across = n + 2 * rings
             var pilots: [Int] = [], cells: [Int] = []
             for y in 0..<n {
-                for x in 0..<n {
+                for x in 0..<n where !(marker && Dense.underMark(n, x, y)) {
                     let cell = (y + rings) * across + x + rings
                     if y % pilotEvery == 0 && x % pilotEvery == 0 { pilots.append(cell) } else { cells.append(cell) }
                 }
@@ -331,7 +415,33 @@ nonisolated enum Dense {
 
     /// The four corners of the frame's outer edge, clockwise, to a fraction of a pixel. `rank` picks
     /// which dark shape to take as the frame: 0 is the one with the biggest box round it.
-    private static func locate(_ picture: Picture, rank: Int) -> [Point]? {
+    private static func locate(_ picture: Picture, _ shapes: Shapes, rank: Int) -> [Point]? {
+        let w = picture.w, h = picture.h, count = w * h
+        guard rank < shapes.blobs.count else { return nil }
+        let best = shapes.blobs[rank]
+        return shapes.label.withUnsafeBufferPointer { label in
+            shapes.grey.withUnsafeBufferPointer { grey in
+                corners(of: best, label: label, grey: grey, w: w, h: h, count: count)
+            }
+        }
+    }
+
+    /// The dark shapes in a picture, the one with the biggest box round it first.
+    private struct Shapes {
+        /// For each pixel, the shape it belongs to, or 0.
+        var label: [Int32]
+        /// For each pixel, how light it is.
+        var grey: [Float]
+        var blobs: [Blob]
+    }
+
+    private struct Blob {
+        var id: Int32, area: Int, count: Int
+        /// The box round it, in pixels.
+        var x: Int, y: Int, width: Int, height: Int
+    }
+
+    private static func shapes(_ picture: Picture) -> Shapes {
         let w = picture.w, h = picture.h, step = picture.step, count = w * h
         var top = [UInt8](repeating: 0, count: count), grey = [Float](repeating: 0, count: count), histogram = [Int](repeating: 0, count: 256)
         picture.pixels.withUnsafeBufferPointer { p in
@@ -348,7 +458,7 @@ nonisolated enum Dense {
         }
         let dark = Double(bright) * 0.4
         var label = [Int32](repeating: 0, count: count), stack = [Int32](repeating: 0, count: count)
-        var blobs: [(id: Int32, area: Int, count: Int)] = []
+        var blobs: [Blob] = []
         var id: Int32 = 0
         top.withUnsafeBufferPointer { top in
             label.withUnsafeMutableBufferPointer { label in
@@ -368,27 +478,33 @@ nonisolated enum Dense {
                             if y < h - 1 && label[at + w] == 0 && Double(top[at + w]) < dark { label[at + w] = id; stack[sp] = Int32(at + w); sp += 1 }
                         }
                         let area = (x1 - x0) * (y1 - y0)
-                        if area >= 400 { blobs.append((id, area, size)) }
+                        if area >= 400 { blobs.append(Blob(id: id, area: area, count: size, x: x0, y: y0, width: x1 - x0, height: y1 - y0)) }
                     }
                 }
             }
         }
         blobs.sort { $0.area != $1.area ? $0.area > $1.area : $0.id < $1.id }
-        guard rank < blobs.count else { return nil }
-        let best = blobs[rank]
+        return Shapes(label: label, grey: grey, blobs: blobs)
+    }
 
+    private static func corners(of best: Blob, label: UnsafeBufferPointer<Int32>, grey: UnsafeBufferPointer<Float>, w: Int, h: Int, count: Int) -> [Point]? {
         // Its corners: the point furthest from its middle, the point furthest from that, and the
         // furthest either side of the line between them.
+        // Only the box round the shape needs looking through, a row at a time.
         var cx = 0.0, cy = 0.0
-        for i in 0..<count where label[i] == best.id { cx += Double(i % w); cy += Double(i / w) }
+        for y in best.y...best.y + best.height {
+            for x in best.x...best.x + best.width where label[y * w + x] == best.id { cx += Double(x); cy += Double(y) }
+        }
         cx /= Double(best.count); cy /= Double(best.count)
         func furthest(_ score: (Double, Double) -> Double) -> Point {
-            var most = -Double.infinity, at = 0
-            for i in 0..<count where label[i] == best.id {
-                let s = score(Double(i % w), Double(i / w))
-                if s > most { most = s; at = i }
+            var most = -Double.infinity, at = (best.x, best.y)
+            for y in best.y...best.y + best.height {
+                for x in best.x...best.x + best.width where label[y * w + x] == best.id {
+                    let s = score(Double(x), Double(y))
+                    if s > most { most = s; at = (x, y) }
+                }
             }
-            return (Double(at % w), Double(at / w))
+            return (Double(at.0), Double(at.1))
         }
         let a = furthest { x, y in (x - cx) * (x - cx) + (y - cy) * (y - cy) }
         let c = furthest { x, y in (x - a.x) * (x - a.x) + (y - a.y) * (y - a.y) }
@@ -529,6 +645,8 @@ nonisolated enum Dense {
         var turn: Int
         /// Bits a channel, the rate in 32nds, and the bytes carried.
         var m: Int, r: Int, length: Int
+        /// True when the middle of the code is a marker and not data.
+        var marker = false
     }
 
     /// Where cell `cell` is in the samples when the picture is `turn` quarter turns round.
@@ -554,8 +672,8 @@ nonisolated enum Dense {
             guard crc16(bytes[0..<4]) == UInt16(bytes[4]) << 8 | UInt16(bytes[5]) else { continue }
             let m = Int(bytes[0] >> 4), r = Int(bytes[0] & 15) << 1 | Int(bytes[1] >> 7)
             let length = Int(bytes[1] & 15) << 16 | Int(bytes[2]) << 8 | Int(bytes[3])
-            if m < 1 || m > 4 || r < 1 || bytes[1] & 0x70 != 0 { continue }
-            return Header(turn: turn, m: m, r: r, length: length)
+            if m < 1 || m > 4 || r < 1 || bytes[1] & 0x30 != 0 { continue }
+            return Header(turn: turn, m: m, r: r, length: length, marker: bytes[1] & 0x40 != 0)
         }
         return nil
     }
@@ -564,8 +682,8 @@ nonisolated enum Dense {
     /// `scatter` is what `Miss.scatter` describes, measured before any mending.
     static func decode(_ S: [Float], _ across: Int, _ head: Header, taps: Int = 5, passes: Int = 2) -> (data: Data?, scatter: [Int]) {
         let n = across - 2 * rings
-        guard n >= 8, S.count == across * across * 3 else { return (nil, []) }
-        let plan = Plan(n: n, m: head.m, r: head.r), levels = plan.levels, m = plan.m, N = plan.bits, K = plan.message
+        guard n >= 8, S.count == across * across * 3, !head.marker || n >= markMinimum else { return (nil, []) }
+        let plan = Plan(n: n, m: head.m, r: head.r, marker: head.marker), levels = plan.levels, m = plan.m, N = plan.bits, K = plan.message
         guard head.length <= plan.capacity, K > 0, N > K else { return (nil, []) }
         var scatter: [Int] = []
 
@@ -580,7 +698,8 @@ nonisolated enum Dense {
             func fit(_ value: (Int, Int) -> Double) -> [Double] {
                 var A = [Double](repeating: 0, count: 36), b = [Double](repeating: 0, count: 6)
                 for y in rings..<across - rings {
-                    for x in rings..<across - rings {
+                    // The marker is black and white, not data: it would skew the fit.
+                    for x in rings..<across - rings where !(head.marker && underMark(n, x - rings, y - rings)) {
                         let f = basis(x, y), v = value(x, y)
                         for i in 0..<6 { b[i] += f[i] * v; for j in 0..<6 { A[i * 6 + j] += f[i] * f[j] } }
                     }
