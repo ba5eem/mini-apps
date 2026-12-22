@@ -137,6 +137,8 @@ export default function start({ apps, calm, fits, open, isOpen }) {
   }
   function drawArt() {
     const cell = Math.min(64, Math.floor(4096 / Math.max(cols, rows)));
+    // The graphics card keeps a texture at the size it was first given, so a wall of another shape needs a new one.
+    if (art.width !== cols * cell || art.height !== rows * cell) artTex.dispose();
     art.width = cols * cell; art.height = rows * cell;
     actx.clearRect(0, 0, art.width, art.height);
     actx.textAlign = 'center'; actx.textBaseline = 'middle';

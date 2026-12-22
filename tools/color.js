@@ -12,11 +12,13 @@ const PREFIX = 'miniapp:', STARTS = [PREFIX + '3/', '1/', '2/'];
 exports.INKS = [{ name: 'magenta', light: 'green', rgb: [255, 0, 255] }, { name: 'cyan', light: 'red', rgb: [0, 255, 255] }, { name: 'yellow', light: 'blue', rgb: [255, 255, 0] }];
 
 // The three codes for a packed app, all the same size: the smallest that holds its biggest third.
-exports.layers = text => {
+// `move` takes that many characters from the first code and shares them between the other two. The reader joins
+// the three whatever the split, but an iPhone could not read some codes until they were split another way.
+exports.layers = (text, move = 0) => {
   if (!text.startsWith(PREFIX)) throw new Error('Not a packed app.');
   const body = text.slice(PREFIX.length);
   // The first code's longer start costs it about ten characters of room.
-  const first = Math.max(0, Math.ceil(body.length / 3) - 10), second = first + Math.ceil((body.length - first) / 2);
+  const first = Math.max(0, Math.ceil(body.length / 3) - 10 - move), second = first + Math.ceil((body.length - first) / 2);
   const texts = [body.slice(0, first), body.slice(first, second), body.slice(second)].map((part, i) => STARTS[i] + part);
   for (let version = 1; version <= 40; version++) {
     try {

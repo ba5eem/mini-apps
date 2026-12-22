@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Portal Rooms</title><meta name=icon content=😲><meta name=theme-color content=#223><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#223;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#g{display:grid;grid-template-columns:repeat(9,1fr);max-width:369px;margin:8px auto}#g div{aspect-ratio:1;font-size:26px;line-height:41px;background:#ccd;box-sizing:border-box}#g .w{background:#667}#g .k{background:#112}#g .v{background:#000}#g .p{background:#e88}#g .d{background:#a52}#a button{margin:3px}p{margin:6px;font-size:14px}</style><b id=t></b><div id=g></div><div id=a></div><p id=m></p><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let L=`####%#####    ~ !##    ~  ##%@  #  ##    #  ##    ~  ##    # ### ~  #  %####%##%#
+#%%##%##%#    ~  #%  ~ #! ##   ~~  ##    ~  %%@   #  #%    ~  %#    ~ ####%#####%
+#######%%% @#   %%#  ~    ##  ~    #%~#~~~~~#%  ~   ###  ~!   ##  ~    ####%%%%%#
+%%%#######    ~  #%  @_~  ##    #  ##~~~###~## x!D#  ##  % ~  ##    #  ###%###%##
+#%###%%%##       ##~  %   %%  x!D  ##   %   #%~~#~~~~%#   @  _##       %%#%##%%##
+%#########    ~  ##   %#  #%    ~  %%  x #  #% %!D~ @%#  % ~  %#_   ~  #%%#######
+#%########  ~    %#  ~    ##  ~  % ##  ~ x!D##~#~#~~~##  ~   _## @#    #%#%##%%##
+%#%####%#%    ~  %%  _ ~ @#% %!D~  %#  % ~  %# #x ~  ##    #  %#    ~  %#%#%###%%
+#########%  ~@#  %#    ~  ###~~%~~~##    ~  ##    #  ## %_ ~  ##x!D ~  ##%#%#%##%`.split('\n'),n=sv('portalrooms')||0,b,s,U,f,won
+let D=[1,-1,9,-9],wl=c=>c=='#'||c=='%'
+let open=(i,s)=>b[i]!='D'||s.p==P0||s.x==P0
+let P0,free=(i,s)=>!wl(b[i])&&open(i,s)
+let thru=(i,d,s)=>{let j=i+d,k=wl(b[j])?s.o.findIndex(q=>q&&q[0]==j&&q[1]==-d):-1;if(k<0||!s.o[1-k])return[j,d];let q=s.o[1-k];return[q[0]+q[1],q[1]]}
+let step=(s,d)=>{let[j,e]=thru(s.p,d,s),t={p:j,x:s.x,o:s.o};if(!free(j,s)||b[j]=='~')return;if(s.x==j){let[k]=thru(j,e,s);if(!free(k,s)||k==s.p)return;t.x=b[k]=='~'?X0:k}return t}
+let shot=(s,d,k)=>{let i=s.p;while(free(i+d,s)&&i+d!=s.x)i+=d;if(b[i+d]!='#'||s.o[1-k]&&s.o[1-k][0]==i+d&&s.o[1-k][1]==-d)return;let o=[...s.o];o[k]=[i+d,-d];return{...s,o}}
+let X0,load=()=>{b=[...L[n%L.length]];let at=c=>{let i=b.indexOf(c);if(i>=0)b[i]=' ';return i};s={p:at('@'),x:at('x'),o:[0,0]};X0=s.x;P0=b.indexOf('_');U=[];f=1;won=0;dr()}
+let go=d=>{if(won)return;f=d;let q=step(s,d);if(q){U.push(s);s=q;S(300,.03);if(b[s.p]=='!'){won=1;sv('portalrooms',++n);S(700,.4)}}dr()}
+let fire=k=>{let q=shot(s,f,k);if(q){U.push(s);s=q;S(k?500:700,.1)}else S(120,.1);dr()}
+let dr=()=>{t.textContent=won?'Out!':'Room '+(n%L.length+1)+' of '+L.length;g.replaceChildren();b.map((c,i)=>{let e=$(g,i==s.p?'🧑‍🚀':i==s.x?'📦':c=='!'?'🚪':'',0,{'#':'w','%':'k','~':'v',_:'p'}[c]||(c=='D'&&!open(i,s)?'d':''));s.o.map((q,k)=>{if(q&&q[0]==i)e.style['border'+{1:'Right','-1':'Left',9:'Bottom','-9':'Top'}[q[1]]]='9px solid '+['#4af','#fa2'][k]})
+if(i==s.p+f&&i!=s.x&&!won)e.textContent=e.textContent||'·'})
+a.replaceChildren();if(won){$(a,'Next room',load);return}$(a,'🔵 Fire',()=>fire(0));$(a,'🟠 Fire',()=>fire(1));$(a,'Undo',()=>{if(U[0]){s=U.pop();dr()}});$(a,'Reset',load)
+m.textContent='Swipe to walk and face. Portals stick to grey walls. The box or you on the pink plate opens the brown door.'}
+let Q;onpointerdown=e=>Q=[e.clientX,e.clientY]
+onpointermove=e=>{if(!Q)return;let X=e.clientX-Q[0],Y=e.clientY-Q[1];if(M.hypot(X,Y)>(Q[2]||24)){Q=[e.clientX,e.clientY,60];go(M.abs(X)>M.abs(Y)?M.sign(X):M.sign(Y)*9)}}
+onpointerup=()=>Q=0
+load()</script>

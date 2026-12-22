@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Deck Climber</title><meta name=icon content=😤><meta name=theme-color content=#324><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#324;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#h{display:flex;gap:5px;justify-content:center;margin:12px 0;min-height:112px}#h button{width:19%;padding:4px 1px;font-size:14px;background:#fff;color:#213}#h button b{display:block;font-size:26px}</style><b id=t></b><div id=f style="font-size:60px"></div><p id=m></p><div id=h></div><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let C=[['Strike','🗡️',1,6,0],['Guard','🛡️',1,0,6],['Bash','🔨',2,14,0],['Poison','☠️',1,0,0,4],['Dodge','💨',0,0,4],['Twin cut','⚔️',1,9,0],['Insight','📖',0,0,0,0,2],['Fortress','🏰',2,0,16],['Drain','🧛',2,8,0,0,0,6],['Slash','🪓',1,5,5],['Venom','🐍',2,3,0,8]]
+let info=c=>[c[3]&&'Hit '+c[3],c[4]&&'Block '+c[4],c[5]&&'Poison '+c[5],c[6]&&'Draw '+c[6],c[7]&&'Heal '+c[7]].filter(x=>x).join('<br>')
+let hp,bl,en,fl,dk,dr1,ds,H,E,st,hi=sv('deckclimber')||0
+let sh=a=>{for(let i=a.length;i--;)a.push(a.splice(R(i+1),1)[0]);return a}
+let draw=n=>{while(n--&&H.length<8){if(!dr1.length){dr1=sh(ds);ds=[]}if(dr1.length)H.push(dr1.pop())}}
+let turn=()=>{en=3;bl=0;H=[];draw(5);E.k=R(3);E.a=E.k?4+fl*2+R(4):2+fl}
+let foe=()=>{fl++;let z=fl>7?90:14+fl*7;E={e:'🐀🦇🐗🧟🦂👹🧌🐉'.match(/./gu)[fl-1],h:z,m:z,b:0,p:0,u:0};dr1=sh([...dk]);ds=[];turn();st=0}
+let play=i=>{let c=C[H[i]];if(c[2]>en){m.textContent='Not enough energy';return}en-=c[2];ds.push(...H.splice(i,1));let d=c[3];if(d){let q=M.min(E.b,d);E.b-=q;E.h-=d-q}bl+=c[4];E.p+=c[5]||0;draw(c[6]||0);hp=M.min(50,hp+(c[7]||0));S(d?200:500);m.textContent=c[0];chk();show()}
+let chk=()=>{if(E.h<=0&&!st){hi=M.max(hi,fl);sv('deckclimber',hi);S(800,.3);if(fl>7){st=2;m.textContent='The dragon is down. You reached the top!'}else{st=1;hp=M.min(50,hp+6);m.textContent='Won. Add a card to your deck.'}}}
+let end=()=>{ds.push(...H);E.b=0;E.h-=E.p;if(E.p)E.p--;chk();if(!st){if(E.k){let x=M.max(0,E.a+E.u-bl);hp-=x;m.textContent=x?'It hit you for '+x:'Blocked!';S(120,.2)}else{E.b=E.a*2;E.u+=2;m.textContent='It braces and gets angrier'}if(hp<=0){st=2;m.textContent='You fell on floor '+fl}else turn()}show()}
+let show=()=>{t.textContent='❤️ '+M.max(0,hp)+' / 50   🛡️ '+bl+'   ⚡ '+en+'   Floor '+fl+' / 8';f.innerHTML=E.e+'<div style="font-size:16px">Health '+M.max(0,E.h)+' / '+E.m+(E.b?' 🛡️'+E.b:'')+(E.p?' ☠️'+E.p:'')+(st?'':'<br>Next: '+(E.k?'hits for '+(E.a+E.u):'braces'))+'</div>'
+h.replaceChildren();a.replaceChildren();let cd=(k,f)=>$(h,'<b>'+C[k][1]+'</b>'+C[k][0]+' ⚡'+C[k][2]+'<br>'+info(C[k]),f)
+if(st>1)return $(a,'New climb. Best floor '+hi,N)
+if(st){sh([...Array(9)].map((_,i)=>i+2)).slice(0,3).map(k=>cd(k,()=>{dk.push(k);foe();show()}));return $(a,'Skip',()=>{foe();show()})}
+H.map((k,i)=>cd(k,()=>play(i)));$(a,'End turn',end)}
+let N=()=>{hp=50;fl=0;dk=[0,0,0,0,1,1,1,1,2,4];foe();m.textContent='Three energy a turn. Win fights, add cards, beat the dragon.';show()}
+N()</script>

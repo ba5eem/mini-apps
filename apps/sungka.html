@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sungka</title><meta name=icon content=🇵🇭><meta name=theme-color content=#531><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#531;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,W,H,A,b,p,g,nt=0,l=0,w=1,msg,cu,z,oy=130,wins=[0,0]
+try{wins=JSON.parse(localStorage.shells)}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let N=()=>{b=[...Array(16)].map((_,i)=>i%8>6?0:7);p=w=g=0;msg='Your turn. Tap one of your holes.'}
+let go=function*(b,p,i){let h=p?15:7,n=b[i],t=99;b[i]=0
+while(t--){while(n){i=(i+1)%16;if(i==22-h)continue;b[i]++;n--;yield[i,n]}
+if(i==h)return 1
+if(b[i]>1){n=b[i];b[i]=0;yield[i,n];continue}
+if(i>7==p&&b[14-i]){b[h]+=b[14-i]+1;b[i]=b[14-i]=0;yield[h,0,1]}
+return 0}}
+let mvs=(b,p)=>[0,1,2,3,4,5,6].map(i=>i+p*8).filter(i=>b[i])
+let run=(b,p,i)=>{let g=go(b,p,i),r;do r=g.next();while(!r.done);return r.value}
+let think=()=>{let m=-1e9,r;mvs(b,1).map(i=>{let c=[...b],a=run(c,1,i),s=c[15]-b[15]+a*4+M.random()*14;if(s>m){m=s;r=i}});return r}
+let turn=()=>{if(!mvs(b,p).length){p=1-p;msg=p?'You have no shells to move':'The phone has none. Your turn'
+if(!mvs(b,p).length){w=1;let d=b[7]-b[15];msg=d>0?'You win!':d?'The phone wins':'A draw';if(d)wins[d>0?0:1]++;S(d>0?880:110,.6);try{localStorage.shells=JSON.stringify(wins)}catch(e){}}}
+nt=l+700}
+let at=i=>i%8>6?[W/2,oy+(i>7?.62:7.98)*z]:[W/2+(i<7?1:-1)*z*.95,oy+((i<7?i:14-i)*.93+1.51)*z]
+let F=n=>{l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+z=M.max(1,M.min((H-200)/8.6,W/5.2));if(!b)N(w=1),w=1
+if(g&&n>nt){nt=n+130;let r=g.next();if(r.done){g=cu=0;if(r.value)msg=p?'The phone goes again':'Go again!';else{p=1-p;msg=p?'':'Your turn'}turn()}else{cu=r.value;S(cu[2]?700:320+cu[0]%8*30,.05);if(cu[2])msg=p?'The phone captured!':'Captured!'}}
+else if(!g&&p&&!w&&n>nt){g=go(b,1,think());msg='The phone is sowing'}
+x.fillStyle='#a63';x.beginPath();x.roundRect(W/2-z*2,oy,z*4,z*8.6,z);x.fill()
+b.map((v,i)=>{let[X,Y]=at(i),h=i%8>6;x.fillStyle='#742';x.strokeStyle=cu&&cu[0]==i?'#fd5':!p&&!g&&!w&&i<7&&v?'#fc8':'#0003';x.lineWidth=3;x.beginPath();x.roundRect(X-z*(h?1.5:.42),Y-z*.42,z*(h?3:.84),z*.84,z*.42);x.fill();x.stroke()
+for(let j=0;j<v;j++){let a=j*2.4,q=M.sqrt(j+.5)*z*.052;x.fillStyle=j%2?'#fff':'#fdb';x.beginPath();x.arc(X+(h?z*.55+M.cos(a)*q*2:M.cos(a)*q),Y+M.sin(a)*q*(h?.7:1),z*.06,0,7);x.fill()}
+h?T((i>7?'Phone ':'You ')+v,X-z*.8,Y+6,16,'#fff'):T(v,X+(i<7?1:-1)*z*.78,Y+6,17)})
+T(msg+(cu&&cu[1]?'  ('+cu[1]+' in hand)':''),W/2,oy+z*8.6+30,16,'#fd5')
+if(w){x.fillStyle='#531e';x.fillRect(0,0,W,H);let y=H/2-130;T(nt?msg:'Sungka',W/2,y,32);['Games: you '+wins[0]+', phone '+wins[1],'Your holes are on the right.','Tap one to sow its shells round the board.','Last shell in your house: go again.','In a hole with shells: carry on with them.','In your own empty hole: take it','and the shells across from it.'].map((f,i)=>T(f,W/2,y+40+i*27,16,i?'#fff':'#fd5'));T('Tap to play',W/2,y+270,20)}}
+onpointerdown=e=>{if(w)return l>nt&&N();if(!g&&!p)for(let i=7;i--;)if(b[i]&&M.abs(at(i)[1]-e.clientY)<z*.46&&e.clientX>W/2)g=go(b,0,i)}
+F(0)</script>

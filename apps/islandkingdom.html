@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Island Kingdom</title><meta name=icon content=👳><meta name=theme-color content=#157><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#157;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#g{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:min(360px,46vh);margin:10px auto}#g button{aspect-ratio:1;padding:0;font-size:28px;min-height:0;background:#6a4}#g .w{background:#28c}#a button{width:23.5%;margin:.5%;font-size:13px;padding:6px 0}#a .s{background:#fd4;color:#124}p{min-height:44px;margin:8px 0}</style><b id=t></b><div id=g></div><p id=m></p><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let B={farm:['🌾',4,'Farm','2 food, 3 by a farm'],boat:['⛵',3,'Boat','2 food, on water'],hut:['🛖',5,'Hut','Room for 3'],mill:['🪚',4,'Mill','2 wood, by trees'],tower:['🗼',6,'Tower','Defends 3'],shrine:['⛩️',9,'Shrine','8 points']}
+let b,y,f,w,p,k,ov,ac,hi=sv('islandkingdom')||0
+let nb=i=>[[i-6,i>5],[i+6,i<30],[i-1,i%6],[i+1,i%6<5]].filter(q=>q[1]).map(q=>q[0])
+let n=t=>b.filter(q=>q==t).length,room=()=>3+n('hut')*3,raid=()=>1+M.ceil(y/5)*2
+let sc=()=>p*2+n('shrine')*8+f+w>>0
+let put=i=>{if(ov)return;let q=b[i],c=B[k];if(q=='tree'){b[i]='';w+=4;S(200);m.textContent='Felled the trees: 4 wood';return used()}if(q&&q!='sea')return m.textContent=B[q]?B[q][2]+': '+B[q][3]:'';if((q=='sea')!=(k=='boat'))return m.textContent=k=='boat'?'Boats go on water':'Build that on land';if(k=='mill'&&!nb(i).some(j=>b[j]=='tree'))return m.textContent='A mill needs trees beside it';if(w<c[1])return m.textContent='Not enough wood. Fell some trees.';w-=c[1];b[i]=k;S(500);m.textContent=c[2]+' built';used()}
+let used=()=>{if(++ac>1)next();dr()}
+let next=()=>{ac=0;b.map((q,i)=>{if(q=='farm')f+=nb(i).some(j=>b[j]=='farm')?3:2;if(q=='boat')f+=2;if(q=='mill')w+=nb(i).some(j=>b[j]=='tree')?2:1});w++;f-=p;let s=[];if(f<0){p=M.max(1,p-1);f=0;s.push('Someone starved.')}else if(f>=2&&p<room()){p++;s.push('A newcomer arrived.')}
+if(y%5==0){let d=n('tower')*3,r=raid();if(d<r){let L=b.map((q,i)=>B[q]&&i).filter(i=>i||i===0);for(let j=r-d;j-->0&&L.length;){b[L.splice(R(L.length),1)[0]]=''}p=M.max(1,p-1);s.push('Raiders burned what you could not defend.');S(100,.5)}else s.push('Your towers beat the raiders!')}
+if(y++>19){ov=1;y=20;let q=sc();hi=M.max(hi,q);sv('islandkingdom',hi);s=['Twenty years done. Your kingdom scores '+q+'.'];S(700,.4)}m.textContent=s.join(' ')||'Year '+y}
+let dr=()=>{t.textContent='Year '+y+'/20   👪 '+p+'/'+room()+'   🍎 '+f+'   🪵 '+w+'   ⭐ '+sc();g.replaceChildren();b.map((q,i)=>$(g,q=='tree'?'🌳':B[q]?B[q][0]:'',()=>put(i),q=='sea'||q=='boat'?'w':''));a.replaceChildren()
+for(let q in B)$(a,B[q][0]+' '+B[q][2]+'<br>🪵 '+B[q][1],()=>{k=q;m.textContent=B[q][2]+': '+B[q][3];dr()},q==k?'s':'');$(a,'Skip',()=>{if(!ov){next();dr()}});$(a,ov?'Again':'Restart',N)
+if(!ov)$(a,'Raid in '+(5-y%5)%5+' years. Defense '+n('tower')*3+' of '+raid()).style.fontSize='14px'}
+let N=()=>{b=[...Array(36)].map((_,i)=>{let X=i%6-2.5,Y=(i/6|0)-2.5;return X*X+Y*Y>8.6?'sea':R(10)<3?'tree':''});b[14]='farm';b[15]='tree';y=1;f=4;w=9;p=2;k='farm';ov=ac=0;m.textContent='Two builds a year. Feed people, give them huts, and be ready every fifth year. Best '+hi;dr()}
+N()</script>
