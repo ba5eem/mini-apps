@@ -68,7 +68,7 @@ function storyCheck(file, html) {
 
 for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) fail(f, 'not in apps/catalog.json');
 
-// The Plus games each fit a colour code, and the arcade made from them survives a moving code read badly:
+// The Plus games each fit a colour code, and the arcade made from ten of them survives a moving code read badly:
 // only one of the three colours, starting part-way through, with frames lost.
 {
   const { packColor, packBeam } = require('./pack'), beam = require('./beam'), { arcade } = require('./arcade');

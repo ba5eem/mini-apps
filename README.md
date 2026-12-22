@@ -16,7 +16,35 @@ Every picture opens the library, where you can scan the app's code.
 
 **Plus**
 
-Ten of the games also come in a bigger version, with lives, levels, power-ups and sound. They are 2 to 3 KB, so their codes are in colour, which is still an experiment: only Bitzy can read them. [See them in the library](https://ba5eem.github.io/mini-apps/library/#orbit-plus).
+Bigger games, with levels, power-ups, saved scores and sound. Some are library games rebuilt, and the rest only come this way. They are 2 to 3 KB, so their codes are in colour, which is still an experiment: only Bitzy can read them.
+
+<!--plus-->
+<table><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#orbit-plus"><img src="apps/previews/orbit-plus.jpg" width="110" alt="Orbit Plus"></a><br><b>Orbit Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#stack-plus"><img src="apps/previews/stack-plus.jpg" width="110" alt="Stack Plus"></a><br><b>Stack Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#flap-plus"><img src="apps/previews/flap-plus.jpg" width="110" alt="Flap Plus"></a><br><b>Flap Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#snake-plus"><img src="apps/previews/snake-plus.jpg" width="110" alt="Snake Plus"></a><br><b>Snake Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#bricks-plus"><img src="apps/previews/bricks-plus.jpg" width="110" alt="Bricks Plus"></a><br><b>Bricks Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#invaders-plus"><img src="apps/previews/invaders-plus.jpg" width="110" alt="Sky Defense Plus"></a><br><b>Sky Defense Plus</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dropblocks-plus"><img src="apps/previews/dropblocks-plus.jpg" width="110" alt="Drop Blocks Plus"></a><br><b>Drop Blocks Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#runner-plus"><img src="apps/previews/runner-plus.jpg" width="110" alt="Runner Plus"></a><br><b>Runner Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#merge-plus"><img src="apps/previews/merge-plus.jpg" width="110" alt="Doubles Plus"></a><br><b>Doubles Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#mines-plus"><img src="apps/previews/mines-plus.jpg" width="110" alt="Mines Plus"></a><br><b>Mines Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fruitmerge"><img src="apps/previews/fruitmerge.jpg" width="110" alt="Fruit Merge"></a><br><b>Fruit Merge</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#blockfit"><img src="apps/previews/blockfit.jpg" width="110" alt="Block Fit"></a><br><b>Block Fit</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#gemswap"><img src="apps/previews/gemswap.jpg" width="110" alt="Gem Swap"></a><br><b>Gem Swap</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#klondike"><img src="apps/previews/klondike.jpg" width="110" alt="Klondike"></a><br><b>Klondike</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#hillrider"><img src="apps/previews/hillrider.jpg" width="110" alt="Hill Rider"></a><br><b>Hill Rider</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#rocksplitter"><img src="apps/previews/rocksplitter.jpg" width="110" alt="Rock Splitter"></a><br><b>Rock Splitter</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pocketdungeon"><img src="apps/previews/pocketdungeon.jpg" width="110" alt="Pocket Dungeon"></a><br><b>Pocket Dungeon</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pegshot"><img src="apps/previews/pegshot.jpg" width="110" alt="Peg Shot"></a><br><b>Peg Shot</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fivedice"><img src="apps/previews/fivedice.jpg" width="110" alt="Five Dice"></a><br><b>Five Dice</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#sungka"><img src="apps/previews/sungka.jpg" width="110" alt="Sungka"></a><br><b>Sungka</b></td>
+</tr></table>
+<!--/plus-->
 
 **Games**
 
@@ -1422,7 +1450,9 @@ npm run qr -- apps/orbit.html orbit.png
 
 To print one, save it as `orbit.svg` instead. That adds a small "Get Bitzy" code beside it, for people who don't have the app yet.
 
-To put it in the library:
+A Plus game goes in `apps/color/` and [`apps/plus.json`](apps/plus.json) instead, and may be up to about 2.9 KB packed. Run `node tools/readme-plus.js` to add it to the table above. There are [500 ideas for more](docs/plus-game-ideas.md).
+
+To put a nano app in the library:
 
 1. Add it to [`apps/catalog.json`](apps/catalog.json) with a `category` from [`tools/categories.js`](tools/categories.js).
 2. Run `npm run previews` to save its phone screenshot as `apps/previews/<name>.jpg`, or save your own.

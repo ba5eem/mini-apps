@@ -1,20 +1,20 @@
 # 500 ideas for new Plus games
 
-Ideas only: none of these is built. They were checked by hand against the names and descriptions of the games in `apps/catalog.json` in December 2026. Some share a theme with an existing game, but each plays differently.
+The ten marked ✅ are built and in the library, under Plus. The rest are ideas only. They were checked by hand against the names and descriptions of the games in `apps/catalog.json` in December 2026. Some share a theme with an existing game, but each plays differently.
 
 - ★ marks the 61 to build first: rules people already know, and enough depth to come back to.
 - † marks the 43 most likely to go over the size limit, because of word lists, a computer opponent, real physics or many parts. A smaller version may still fit.
 
 ## What a Plus game has to fit
 
-- About 2.9 KB packed, so its colour code stays within 105 squares (`WIDEST` in `tools/build-site.js`). The first ten pack to between 2.3 and 2.9 KB, from 4.8 to 6.1 KB of HTML.
-- The build only accepts `<id>-plus.html` when a small `apps/<id>.html` exists. A new game needs a small version first, or a change to `loadPluses()`.
+- About 2.9 KB packed, so its colour code stays within 105 squares (`WIDEST` in `tools/build-site.js`). The first twenty pack to between 2.3 and 2.9 KB, from 4.8 to 6.2 KB of HTML.
+- A new game goes in `apps/color/<id>.html` and doesn't need a small version. Only a bigger version of a library game is called `<id>-plus.html`.
 - The marks and the fit are judgements. The only real test is to build one and pack it.
 
 ## Arcade action
 
 1. ★ **Tomb Lizard**: Eat every dot in a tomb maze while the flood rises behind you.
-2. ★ **Rock Splitter**: Spin and thrust among drifting rocks that break into smaller, faster ones.
+2. ★ **Rock Splitter** ✅: Spin and thrust among drifting rocks that break into smaller, faster ones.
 3. ★ **Bug Column**: A long bug winds down through the mushrooms. Each hit splits it in two.
 4. **Beam Fence**: Draw lines to cut off the field without touching the bouncing sparks.
 5. **Tunnel Digger**: Dig through soil, drop boulders on the moles chasing you.
@@ -69,10 +69,10 @@ Ideas only: none of these is built. They were checked by hand against the names 
 
 ## Falling, stacking and matching
 
-51. ★ **Gem Swap**: Swap neighbors to match three, with chains and four-in-a-row bombs.
+51. ★ **Gem Swap** ✅: Swap neighbors to match three, with chains and four-in-a-row bombs.
 52. ★ **Pair Drop**: Colored pairs fall into a well. Match four and set off chains.
-53. ★ **Fruit Merge**: Drop fruit into a jar. Two the same become the next size up.
-54. ★ **Block Fit**: Place three shapes at a time on an 8 by 8 board and clear lines.
+53. ★ **Fruit Merge** ✅: Drop fruit into a jar. Two the same become the next size up.
+54. ★ **Block Fit** ✅: Place three shapes at a time on an 8 by 8 board and clear lines.
 55. **Germ Well**: Drop two-color pills to line up with the germs and clear them.
 56. **Color Columns**: Three-gem columns fall. Reorder them on the way down.
 57. **Sand Blocks**: Blocks land and crumble into sand. Join one color wall to wall.
@@ -100,7 +100,7 @@ Ideas only: none of these is built. They were checked by hand against the names 
 76. ★ **Top-Down Grand Prix**: Three laps, skid marks, and a ghost of your best lap.
 77. ★ **Drift Circuit**: One button: hold to drift, let go to boost out of it.
 78. **Micro Racers**: Tiny cars on a breakfast table, with crumbs and spilled milk.
-79. ★ **Hill Rider**: Gas and brake over hills without flipping, before the fuel runs out.
+79. ★ **Hill Rider** ✅: Gas and brake over hills without flipping, before the fuel runs out.
 80. **Moto Trials**: Balance a bike over logs, ramps and tires.
 81. **Drag Strip**: Launch on green and shift in the narrow band.
 82. **Parking Jam**: Slide cars out in the right order, with nobody scratched.
@@ -181,7 +181,7 @@ Ideas only: none of these is built. They were checked by hand against the names 
 
 ## Roguelike and adventure
 
-151. ★ **Pocket Dungeon**: New floors every time, swords, potions, and one life.
+151. ★ **Pocket Dungeon** ✅: New floors every time, swords, potions, and one life.
 152. ★ **Dungeon Cards**: Move a hero card on a 3 by 3 grid. Everything you touch, you fight or keep.
 153. ★ **Dice Knight**: Roll five dice, assign them to attack, block or heal.
 154. ★ **Deck Climber** †: Build a small deck fight by fight and climb to the boss.
@@ -212,7 +212,7 @@ Ideas only: none of these is built. They were checked by hand against the names 
 176. ★ **Falling Forts** †: Fling stones at forts that really fall down.
 177. **Worm Squad** †: Teams of four take turns with wind, craters and odd weapons.
 178. **Sniper's Breath**: Hold your breath, allow for wind, one shot.
-179. ★ **Peg Shot**: Fire a ball through pegs and clear all the orange ones.
+179. ★ **Peg Shot** ✅: Fire a ball through pegs and clear all the orange ones.
 180. **Crossbow Keep**: Load, turn and loose at climbers on a castle wall.
 181. **Axe Throw**: Judge the spins so the blade lands first.
 182. **Clay Pigeons**: Two clays, two shells, new angles each round.
@@ -321,7 +321,7 @@ Ideas only: none of these is built. They were checked by hand against the names 
 
 ## Cards, dice and casino-style
 
-276. ★ **Klondike**: The solitaire everyone knows, with undo and draw one or three.
+276. ★ **Klondike** ✅: The solitaire everyone knows, with undo and draw one or three.
 277. ★ **FreeCell** †: Every card face up. Nearly every deal can be won.
 278. ★ **Spider** †: One or two suits, eight runs to clear.
 279. **Pyramid**: Pair cards that add to thirteen and clear the pyramid.
@@ -335,7 +335,7 @@ Ideas only: none of these is built. They were checked by hand against the names 
 287. **Hearts** †: Dodge the hearts and the queen, or take them all.
 288. **Old Maid**: Bluff the phone into taking the odd card.
 289. **Power War**: War with three power cards you save for the right moment.
-290. ★ **Five Dice**: Three rolls, thirteen boxes, one bonus.
+290. ★ **Five Dice** ✅: Three rolls, thirteen boxes, one bonus.
 291. **Farkle Run**: Keep rolling for more, or bank before you lose it.
 292. **Liar's Dice**: Bid on hidden dice and call the bluff.
 293. **Dice Golf**: Nine holes played with dice. Stop when you like your lie.
@@ -352,7 +352,7 @@ Ideas only: none of these is built. They were checked by hand against the names 
 301. ★ **Chess** †: A full game with three levels, legal move hints and undo.
 302. ★ **Checkers**: Forced jumps, kings, and three levels of rival.
 303. ★ **Backgammon** †: The oldest race, with the doubling cube.
-304. ★ **Sungka**: The Filipino shell game: sow round the board and take big houses.
+304. ★ **Sungka** ✅: The Filipino shell game: sow round the board and take big houses.
 305. **Go Nine** †: Go on a small 9 by 9 board against a gentle rival.
 306. **Gomoku**: Five in a row on a big board. The phone sees threats.
 307. **Nine Men's Morris**: Make a mill, take a piece, then fly.

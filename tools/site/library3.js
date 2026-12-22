@@ -51,7 +51,7 @@ function fill(a) {
   $('#sheet-size').textContent = `${a.kb} KB, all of it in the code`;
   $('#sheet-uses').innerHTML = a.u ? `Uses: ${a.u}` : '';
   $('#pos').textContent = `${list.indexOf(a.id) + 1} of ${list.length}`;
-  $('#sheet-plus').hidden = !a.plus;
+  $('#sheet-plus').hidden = !a.plus; $('#sheet-from').hidden = a.plus !== 1;   // 1 is a bigger version of a library game, 2 a game of its own
   const shot = $('#sheet-shot'); shot.src = `../previews/${a.id}.jpg`; shot.alt = `${$('#sheet-title').textContent} on a phone`;
   const canvas = $('#qr'); canvas.width = canvas.height = 0; canvas.ariaLabel = `${a.plus ? 'Colour' : 'QR'} code for ${$('#sheet-title').textContent}`;
   add.removeAttribute('href'); copy.disabled = true; copy.textContent = 'Copy';
