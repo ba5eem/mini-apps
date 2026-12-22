@@ -277,7 +277,7 @@ function page(name, dir, values) {
 <link rel="stylesheet" href="${ROOT}style.css">${extra.filter(f => f.endsWith('.css')).map(f => `\n<link rel="stylesheet" href="${ROOT}${f}">`).join('')}
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="logo" href="${ROOT}"><img src="${ROOT}icon.svg" alt="">bitzy</a><nav aria-label="Main">${a('library/', `All ${values.WALL} nano apps`)}<a href="${ROOT}#places">For your place</a>${a('get/', 'Get Mini Reader', 'get-it')}</nav></header>
+<header class="bar"><a class="logo" href="${ROOT}"><img src="${ROOT}icon.svg" alt="">bitzy</a><nav aria-label="Main">${a('library/', `All ${values.WALL} nano apps`)}<a href="${ROOT}#places">For your business</a>${a('get/', 'Get Mini Reader', 'get-it')}</nav></header>
 ${body}<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer">${FOOT.map(([to, label]) => a(to, label)).join('')}<a href="${ROOT}about/#support">Support</a><a href="${ROOT}about/#hire">Hire me</a><a href="${REPO}">GitHub</a></nav><p class="mono">{{WEIGHT}}</p></footer>
 ${extra.filter(f => f.endsWith('.js')).map(f => `<script src="${ROOT}${f}" defer></script>\n`).join('')}</body>
 </html>
