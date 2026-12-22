@@ -31,7 +31,7 @@ PROFILES = {
     "M1_25KB_8ARY":   dict(profile_id=1, grid_n=336, px_per_mod=2, quiet_mods=8, cal_ring=10, constellation="8ary",  target_bytes=25000),
     "M2_50KB_32ARY":  dict(profile_id=2, grid_n=384, px_per_mod=2, quiet_mods=8, cal_ring=12, constellation="32ary", target_bytes=50000),
     "M3_75KB_32ARY":  dict(profile_id=3, grid_n=456, px_per_mod=2, quiet_mods=8, cal_ring=12, constellation="32ary", target_bytes=75000),
-    "M4_100KB_32ARY": dict(profile_id=4, grid_n=504, px_per_mod=2, quiet_mods=8, cal_ring=12, constellation="32ary", target_bytes=100000),
+    "M4_100KB_32ARY": dict(profile_id=4, grid_n=520, px_per_mod=2, quiet_mods=8, cal_ring=8,  constellation="32ary", target_bytes=100000),
 }
 
 
@@ -179,8 +179,16 @@ def _linear_rgb_to_llrs(est_rgb: np.ndarray, raw_obs: np.ndarray, sigma_rgb: np.
     return np.clip(llrs.ravel(), -20.0, 20.0)
 
 
-def encode_image(payload: bytes, profile_name: str = "M1_25KB_8ARY") -> tuple[np.ndarray, dict]:
-    """Encode arbitrary binary payload into a static sRGB uint8 PNG-ready image."""
+def encode_image(
+    payload: bytes,
+    profile_name: str = "M1_25KB_8ARY",
+    pre_emphasis: float = 0.0,
+) -> tuple[np.ndarray, dict]:
+    """Encode arbitrary binary payload into a static sRGB uint8 PNG-ready image.
+
+    When pre_emphasis > 0 (e.g., 0.15-0.25), applies 2D high-frequency Laplacian pre-emphasis
+    to the linear radiance calibration+data grid to pre-compensate optical PSF rolloff.
+    """
     t0 = time.perf_counter()
     p = PROFILES[profile_name]
     spec = CONSTELLATIONS[p["constellation"]]
@@ -190,11 +198,23 @@ def encode_image(payload: bytes, profile_name: str = "M1_25KB_8ARY") -> tuple[np
     n_data_mods = int(data_mask.sum())
     max_coded_bits = n_data_mods * spec["bits"]
 
-    coded_bits, fec_meta = encode_payload_to_bits(payload, profile_id=p["profile_id"])
+    coded_bits, fec_meta = encode_payload_to_bits(
+        payload, profile_id=p["profile_id"], fixed_payload_bytes=p["target_bytes"]
+    )
     if len(coded_bits) > max_coded_bits:
         raise ValueError(f"Payload needs {len(coded_bits)} coded bits, but profile {profile_name} has {max_coded_bits}.")
 
     grid[data_mask] = _bits_to_linear_rgb(coded_bits, n_data_mods, spec)
+
+    if pre_emphasis > 0.0:
+        # Apply 2D unsharp pre-emphasis strictly to non-structural modules (zones >= 1)
+        active = (zones >= 1)
+        # Slightly contract base signal toward 0.50 so Laplacian overshoot avoids hard [0, 1] clipping
+        scale = 1.0 / (1.0 + 0.5 * pre_emphasis)
+        g_scaled = np.where(active[:, :, None], 0.5 + (grid - 0.5) * scale, grid).astype(np.float32)
+        nbr_avg = cv2.GaussianBlur(g_scaled, (3, 3), 0.85, borderType=cv2.BORDER_REPLICATE)
+        g_pre = np.clip(g_scaled + pre_emphasis * (g_scaled - nbr_avg), 0.0, 1.0)
+        grid = np.where(active[:, :, None], g_pre, grid).astype(np.float32)
 
     srgb = linear_to_srgb_u8(grid)
     q = p["quiet_mods"]
@@ -204,6 +224,7 @@ def encode_image(payload: bytes, profile_name: str = "M1_25KB_8ARY") -> tuple[np
 
     meta = {
         "profile": profile_name,
+        "pre_emphasis": pre_emphasis,
         "grid_n": p["grid_n"],
         "image_px": int(img_u8.shape[0]),
         "total_mods_with_quiet": p["grid_n"] + 2 * q,
@@ -219,7 +240,9 @@ def _detect_corners(img_gray_u8: np.ndarray, grid_n: int) -> np.ndarray:
     """Detect 4 corner bullseyes and orient [TL, TR, BR, BL] using the 6x6 orientation beacons."""
     h, w = img_gray_u8.shape
     block = max(31, (min(h, w) // 20) | 1)
-    bw = cv2.adaptiveThreshold(img_gray_u8, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, block, 5)
+    # Mild 3x3 blur prevents high-ISO sensor shot noise from spawning 100k+ spurious micro-contours
+    smooth = cv2.GaussianBlur(img_gray_u8, (3, 3), 0.8)
+    bw = cv2.adaptiveThreshold(smooth, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, block, 5)
     contours, hierarchy = cv2.findContours(bw, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
     if hierarchy is None or len(contours) == 0:
         raise RuntimeError("No contours found.")

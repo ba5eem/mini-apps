@@ -327,9 +327,19 @@ def _interleave_perm(n_bits: int, seed: int = 9001) -> np.ndarray:
     return np.random.default_rng(seed).permutation(n_bits)
 
 
-def encode_payload_to_bits(payload: bytes, profile_id: int = 1) -> tuple[np.ndarray, dict]:
+def encode_payload_to_bits(
+    payload: bytes,
+    profile_id: int = 1,
+    fixed_payload_bytes: int | None = None,
+) -> tuple[np.ndarray, dict]:
     """Full TX FEC stack: payload -> container(SHA256+whiten) -> RS(255,239) -> QC-LDPC -> interleaved bits."""
     container = pack_container(payload, profile_id=profile_id, flags=0)
+    if fixed_payload_bytes is not None:
+        target_clen = HEADER_SIZE + fixed_payload_bytes + SHA256_SIZE
+        if len(container) > target_clen:
+            raise ValueError(f"Payload {len(payload)} B exceeds profile max {fixed_payload_bytes} B.")
+        if len(container) < target_clen:
+            container = container + b"\x00" * (target_clen - len(container))
     rs_bytes = rs_encode_interleaved(container)
     rs_bits = np.unpackbits(np.frombuffer(rs_bytes, dtype=np.uint8))
 

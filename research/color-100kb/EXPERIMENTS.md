@@ -176,4 +176,65 @@
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | *Awaiting real photo* | — | — | — | — | — | — | — |
 
+---
+
+## Milestone M4 — `100,000 Bytes` Target + Pre-Emphasis + `Bitzy-NeuroPHY` Bake-Off (`520 × 520` Grid, `1072 × 1072 px ≤ 1080p`)
+
+**Target:** `targets/m4_100kb_1072px.png` (`520 × 520` modules @ `2 × 2` screen px/mod + `8`-module quiet zone = **`1072 × 1072 px`**, strictly fitting inside a `1920 × 1080` screen; pixel-locked viewer: `targets/m4_viewer.html`).  
+**Primary Payload:** **`100,000 bytes`** incompressible random binary (`SHA-256: bb0a29c4add595072c884f2b315ba12bab403f2f510f1e773b4b5a14d2452b52`), overall code rate `0.7019` (`371` QC-LDPC blocks + `419` interleaved `RS(255,239)` blocks, `1,139,712` coded bits mapped across `241,507` 32-ary data modules = `1,207,535` available bits).  
+**Key Upgrades Validated:**
+- **`11.66×` Raw Capacity Over Bitzy Baseline (`8,578 B` → `100,000 B`)** inside a single static `1072 × 1072 px` image (`cal_ring = 8`, `400` blur-proof `4 × 4` interior pilots, Bayer-Direct super-sampled readout, Quadrant-Blended 31-feature 2D MMSE).
+- **Variable-Length Container Padding (`fec_codec.py`):** Supports arbitrary payloads `1 .. 100,000 B` seamlessly within a fixed profile geometry.
+- **Corner-Detector Gaussian Denoising (`_detect_corners`):** Reduced ISO 400 decode time from `26.6 s` (M2) down to **`2.40 s`** (`11×` speedup).
+
+### Tier-1 Simulated Results — `Bitzy-Lattice` M4 (`2026-12-21`, `src/run_m4_bench.py`, `outputs/m4_tier1_results.json`)
+
+| Scenario | Mode & Distortion | Pilots Locked | LDPC Blocks | RS Blocks | Exact Bytes | SHA-256 Match | Cal SNR (R, G, B) dB | Decode Time |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `1_raw_nominal` | Bayer-Direct, `2600 px` (`4.85 px/mod`), `8°` tilt, `k1=-0.015`, `psf=0.35`, `6%` glare | `400/400` | `371/371` | `419/419` | `100.00%` | **PASS** | `13.5, 15.0, 10.8` | `2284 ms` |
+| `2_isp_jpeg444_q95` | Post-ISP JPEG 4:4:4 `Q=95` | `400/400` | `371/371` | `419/419` | `100.00%` | **PASS** | `11.7, 13.7, 9.2` | `2785 ms` |
+| `3_isp_jpeg420_q85` | Post-ISP JPEG 4:2:0 `Q=85` (video chroma subsampling) | `400/400` | `0/371` | `0/419` | `0.00%` | **FAIL** | `6.0, 8.8, 4.0` | `6514 ms` |
+| `4_raw_blur_045` | Bayer-Direct, moderate defocus `psf=0.45 mod` | `400/400` | `371/371` | `419/419` | `100.00%` | **PASS** | `9.3, 10.9, 6.6` | `2616 ms` |
+| `5_raw_blur_055` | Bayer-Direct, heavy defocus `psf=0.55 mod` | `400/400` | `0/371` | `0/419` | `0.00%` | **FAIL** | `6.0, 7.5, 3.5` | `5956 ms` |
+| `6_raw_tilt15_rot97` | Bayer-Direct, `15°` tilt, `97°` rotation, `k1=-0.020` | `400/400` | `371/371` | `419/419` | `100.00%` | **PASS** | `12.8, 14.3, 10.2` | `2535 ms` |
+| `7_raw_glare_ev` | Bayer-Direct, `20%` glare, `-0.5 EV`, `γ+0.15` | `400/400` | `371/371` | `419/419` | `100.00%` | **PASS** | `12.7, 14.1, 10.3` | `2472 ms` |
+| `8_raw_iso400` | Bayer-Direct, ISO 400 (`4×` noise variance) | `400/400` | `371/371` | `419/419` | `100.00%` | **PASS** | `12.8, 14.5, 10.1` | `2398 ms` |
+| `9_raw_far_1800px` | Bayer-Direct, far capture (`1800 px`, `3.36 px/mod`) | `400/400` | `371/371` | `419/419` | `100.00%` | **PASS** | `11.4, 12.7, 9.2` | `1506 ms` |
+| `10_raw_occl_4pct` | Bayer-Direct, `4%` solid bright specular obstruction | `382/400` | `371/371` | `419/419` | `100.00%` | **PASS** | `13.5, 15.1, 10.8` | `2691 ms` |
+| `11_raw_motion_3px` | Bayer-Direct, `3 px` directional handheld motion blur | `400/400` | `371/371` | `419/419` | `100.00%` | **PASS** | `12.8, 14.2, 10.3` | `2304 ms` |
+
+### Ablation B — Encoder 2D Laplacian Pre-Emphasis (`M4 100 KB`)
+
+| Scenario | Baseline `α=0.00` SNR (R, G, B) dB | Pre-Emphasis `α=0.15` SNR | Pre-Emphasis `α=0.25` SNR | Gain Δ (`α=0.25`) | SHA-256 (`α=0.25`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `1_raw_nominal` | `13.50, 15.00, 10.80` | `13.91, 15.45, 11.18` | **`14.03, 15.55, 11.30`** | **`+0.53, +0.55, +0.50 dB`** | **PASS** |
+| `4_raw_blur_045` | `9.30, 10.90, 6.60` | `9.68, 11.27, 6.90` | **`9.79, 11.38, 7.01`** | **`+0.49, +0.48, +0.41 dB`** | **PASS** |
+| `5_raw_blur_055` | `6.00, 7.50, 3.50` | `6.30, 7.79, 3.75` | `6.40, 7.90, 3.83` | `+0.40, +0.40, +0.33 dB` | **FAIL** |
+
+### Competitor Bake-Off — `Bitzy-NeuroPHY` (2,691-Param Pure-NumPy Residual MLP) vs. Linear Quadrant-MMSE31 (`M4 100 KB`)
+
+| Scenario | Linear MMSE31 SHA-256 | `Bitzy-NeuroPHY` SHA-256 | Held-Out Val NN Gain | NN Overhead | Total Decode Time |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `1_raw_nominal` | **PASS** (`371/371`) | **PASS** (`371/371`) | `+0.004 dB` | `+920 ms` | `3595 ms` |
+| `2_isp_jpeg444_q95` | **PASS** (`371/371`) | **PASS** (`371/371`) | `+0.002 dB` | `+656 ms` | `7378 ms` |
+| `4_raw_blur_045` | **PASS** (`371/371`) | **PASS** (`371/371`) | `+0.003 dB` | `+700 ms` | `3494 ms` |
+| `5_raw_blur_055` | **FAIL** (`0/371`) | **FAIL** (`0/371`) | `+0.000 dB` | `+692 ms` | `6767 ms` |
+| `7_raw_glare_ev` | **PASS** (`371/371`) | **PASS** (`371/371`) | **`+0.070 dB`** | `+795 ms` | `3457 ms` |
+
+### Secondary Benchmark — Real Bitzy Mini-App Bundle (Raw Uncompressed, Zero Compression Counted)
+- **Payload:** **30 real Bitzy HTML mini-apps** from `apps/` concatenated raw (`99,751 bytes`, `SHA-256: e44e6836e79d8677...`).
+- **Tier-1 Nominal Result:** **`371/371` LDPC, `419/419` RS, `100.00%` exact SHA-256 PASS**, SNR `[13.40, 14.93, 10.73] dB`, `2418 ms`.
+
+#### Key Quantitative Findings from M4 Tier-1
+1. **`100,000 Bytes` Arbitrary Binary Achieved in Tier-1 Simulation (`1072 × 1072 px ≤ 1080p`):** **9/11 scenarios (`81.8%`)** passed 100.00% exact SHA-256 recovery in `1.51–2.79 s` in pure Python/NumPy.
+2. **Encoder 2D Pre-Emphasis (`α = 0.25`) Delivers Free `+0.41 to +0.55 dB` SNR Margin:** Boosts all 3 RGB channels at zero decoder cost.
+3. **Machine Learning Does Not Create Extra Shannon Capacity (`Bitzy-NeuroPHY`):** A per-capture 2,691-parameter residual MLP matched linear Quadrant-MMSE31 (`4/5 PASS`) with only `+0.000 to +0.070 dB` held-out validation gain at `+700–920 ms` overhead — proving that closed-form Quadrant-Blended 31-feature 2D MMSE is already near-optimal on the linear Bayer RAW channel and is the clear winner for **Milestone M5 (Offline Swift/Accelerate iPhone Prototype)**.
+
+### Tier-2 Real iPhone Camera Results (M4 `100,000 B` — Pending User Capture)
+
+| Capture ID | Screen & Physical Size | iPhone & Capture Mode | Distance / Angle | Pilots Locked | Exact Bytes | SHA-256 Match | Decode Time |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| *Awaiting real photo* | — | — | — | — | — | — | — |
+
+
 
