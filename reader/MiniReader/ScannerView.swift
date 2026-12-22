@@ -125,7 +125,7 @@ struct ScannerView: UIViewControllerRepresentable {
                 defer { isReadingColor = false }
                 var result: (whole: String?, layers: [String]) = (nil, known)
                 var dense: Result<Data, Dense.Miss>?
-                var missed: URL?
+                var kept: URL?
                 if let photo = try? await scanner.capturePhoto(), let image = CIImage(image: photo) {
                     let picture = Picture(image: image)
                     result = await Task.detached { ColorCode.read(picture.image, known: known) }.value
@@ -146,12 +146,12 @@ struct ScannerView: UIViewControllerRepresentable {
                             }
                         }
                         // Kept for the card's share button, so that a picture that didn't read can be looked into.
-                        if case .failure? = dense { missed = await Task.detached { Dense.save(missed: picture.image) }.value }
+                        if case .failure? = dense { kept = await Task.detached { Dense.save(missed: picture.image) }.value }
                     }
                 }
                 // Asked for, and no colour code in it: say what the dense reader made of the picture.
                 if let dense {
-                    onDense(dense, missed)
+                    onDense(dense, kept)
                     return
                 }
                 // The layer the live camera can see, so the same code isn't photographed again.
