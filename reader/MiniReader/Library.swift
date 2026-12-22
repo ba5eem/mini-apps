@@ -28,6 +28,17 @@ final class Library {
     private var allowed: [String: [String]]
     private static let allowedKey = "allowedSensors"
 
+    /// Nano apps with a heart.
+    private var favorites: Set<UUID>
+    private static let favoritesKey = "favorites"
+
+    /// How many times each nano app has been opened, for putting the most used first.
+    private var opens: [String: Int]
+    private static let opensKey = "timesOpened"
+
+    /// The layout from before the last time everything was organized, so that can be undone.
+    private var homeBefore: [HomeItem]?
+
     /// True once the person has been past the welcome screen.
     private var isWelcomed: Bool
     private static let welcomedKey = "welcomed"
@@ -39,19 +50,23 @@ final class Library {
         self.defaults = defaults
         isWelcomed = defaults.bool(forKey: Self.welcomedKey)
         allowed = defaults.dictionary(forKey: Self.allowedKey) as? [String: [String]] ?? [:]
+        favorites = Set((defaults.stringArray(forKey: Self.favoritesKey) ?? []).compactMap(UUID.init(uuidString:)))
+        opens = defaults.dictionary(forKey: Self.opensKey) as? [String: Int] ?? [:]
         let apps: [MiniApp] = load(Self.key)
         self.apps = apps
         let byID = Dictionary(apps.map { ($0.storageID, $0) }, uniquingKeysWith: { first, _ in first })
 
         self.byID = byID
+        home = Self.complete(load(Self.homeKey), with: apps)
+    }
 
-        // Every app appears exactly once, even if the saved layout is missing or out of date.
-        var unplaced = Set(byID.keys)
-        var home: [HomeItem] = load(Self.homeKey)
+    /// The layout with every app in it exactly once, even if it is missing some or out of date.
+    private static func complete(_ layout: [HomeItem], with apps: [MiniApp]) -> [HomeItem] {
+        var home = layout
+        var unplaced = Set(apps.map(\.storageID))
         for i in home.indices { home[i].apps.removeAll { unplaced.remove($0) == nil } }
         home.removeAll { $0.apps.isEmpty }
-        home += apps.map(\.storageID).filter { unplaced.remove($0) != nil }.map(HomeItem.init(app:))
-        self.home = home
+        return home + apps.map(\.storageID).filter { unplaced.remove($0) != nil }.map(HomeItem.init(app:))
     }
 
     func app(_ id: UUID) -> MiniApp? { byID[id] }
@@ -73,10 +88,14 @@ final class Library {
         for id in ids {
             byID[id] = nil
             allowed[id.uuidString] = nil
+            opens[id.uuidString] = nil
         }
+        favorites.subtract(ids)
         takeOut(ids)
         save()
         defaults.set(allowed, forKey: Self.allowedKey)
+        defaults.set(opens, forKey: Self.opensKey)
+        saveFavorites()
     }
 
     // MARK: Welcome
@@ -151,6 +170,82 @@ final class Library {
         guard let i = home.firstIndex(where: { $0.id == folder && $0.isFolder }) else { return }
         home[i].name = name
         saveHome()
+    }
+
+    // MARK: Favorites and organizing
+
+    func isFavorite(_ id: UUID) -> Bool { favorites.contains(id) }
+
+    /// Gives a nano app a heart and moves it to the top of the home screen, out of any folder.
+    /// Taking the heart away leaves it where it is.
+    func setFavorite(_ id: UUID, _ isFavorite: Bool) {
+        guard byID[id] != nil, favorites.contains(id) != isFavorite else { return }
+        if isFavorite {
+            favorites.insert(id)
+            takeOut([id])
+            home.insert(HomeItem(app: id), at: 0)
+            saveHome()
+        } else {
+            favorites.remove(id)
+        }
+        saveFavorites()
+    }
+
+    func countOpen(of app: MiniApp) {
+        let id = app.storageID
+        guard byID[id] != nil else { return }
+        opens[id.uuidString, default: 0] += 1
+        defaults.set(opens, forKey: Self.opensKey)
+    }
+
+    /// Makes a folder for each category that has two or more nano apps, in alphabetical order. The rest follow, loose.
+    /// `categories` gives a nano app's category by its title; one that isn't in the library has none.
+    func organizeByCategory(_ categories: [String: String]) {
+        organize { ids in
+            var groups: [String: [UUID]] = [:]
+            var loose: [UUID] = []
+            for id in ids {
+                if let category = byID[id].flatMap({ categories[$0.title] }) { groups[category, default: []].append(id) } else { loose.append(id) }
+            }
+            let names = groups.keys.sorted()
+            let single = names.filter { groups[$0]?.count == 1 }.flatMap { groups[$0] ?? [] }
+            return names.compactMap { name in
+                groups[name].flatMap { $0.count > 1 ? HomeItem(folder: name, apps: $0) : nil }
+            } + (single + loose).map(HomeItem.init(app:))
+        }
+    }
+
+    /// Takes everything out of its folder and puts the most opened first. Ties keep their order.
+    func organizeByUse() {
+        organize { ids in
+            let ranked = ids.enumerated().sorted { a, b in
+                let (x, y) = (opens[a.element.uuidString] ?? 0, opens[b.element.uuidString] ?? 0)
+                return x == y ? a.offset < b.offset : x > y
+            }
+            return ranked.map { HomeItem(app: $0.element) }
+        }
+    }
+
+    /// Favorites stay at the top, out of folders. `arrange` lays out all the others.
+    private func organize(_ arrange: ([UUID]) -> [HomeItem]) {
+        homeBefore = home
+        let all = home.flatMap(\.apps)
+        home = all.filter(favorites.contains).map(HomeItem.init(app:)) + arrange(all.filter { !favorites.contains($0) })
+        saveHome()
+    }
+
+    var canUndoOrganizing: Bool { homeBefore != nil }
+
+    /// Puts the old layout back. Nano apps added since then go last.
+    func undoOrganizing() {
+        guard let homeBefore else { return }
+        home = Self.complete(homeBefore, with: apps)
+        self.homeBefore = nil
+        saveHome()
+    }
+
+    private func saveFavorites() {
+        defaults.set(favorites.map(\.uuidString), forKey: Self.favoritesKey)
     }
 
     /// Removes things from wherever they are. Folders left empty go away.

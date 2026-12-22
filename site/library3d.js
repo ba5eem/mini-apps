@@ -10,6 +10,7 @@ import { OutputPass } from './three/OutputPass.js';
 export default function start({ apps, calm, fits, open, isOpen }) {
   const $ = s => document.querySelector(s);
   const show = $('#show'), view = $('#view'), canvas = $('#gl'), pick = $('#pick'), tip = $('#tip'), said = $('#said'), rail = $('#rail');
+  const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
   const NA = apps.length, N = NA * 4, STORY = calm ? 0 : 6;   // screens of scrolling the story takes
 
   const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
@@ -147,8 +148,8 @@ export default function start({ apps, calm, fits, open, isOpen }) {
     camera.aspect = vw / vh; camera.updateProjectionMatrix();
     sideways = camera.aspect > 1;
     const t = Math.tan(camera.fov * Math.PI / 360), top = Math.min(.45, (pick.offsetHeight + 16) / vh), foot = 36 / vh;
-    if (vw < 700) {                                        // a phone: big tiles, and the wall runs on down the page
-      cols = 10; rows = Math.ceil(NA / cols);
+    if (vw < 700 || touch) {                               // for a finger: big tiles, and the wall runs on down the page
+      cols = Math.max(8, Math.floor(vw / 40)); rows = Math.ceil(NA / cols);
       fitD = (cols * TP / 2 + .12) / (t * camera.aspect);
     } else {                                               // the whole wall fits the screen
       cols = Math.max(4, Math.ceil(Math.sqrt(NA * (vw * .92) / (vh * (1 - top - foot)))));

@@ -2,6 +2,8 @@
 
 The website redesign is live, with every nano app in the catalog in the mosaic and the library.
 
+Newest in the iPhone app, not yet built or tried on a phone: in Explore, swiping right installs and a heart puts an app at the top of Home; on Home, Edit can organize everything by category or by use, and undo it. Rows E8 to E16 of `reader/TESTING.md`.
+
 Waiting on the owner for:
 
 1. **The rest of `reader/TESTING.md` on the phone.** The app builds on the Mac and its tests pass in Xcode. The smaller codes are live and confirmed on a phone on 20 December 2026: Bitzy scans them, and the iPhone's own Camera opens them in Bitzy. No issues found so far. The `qr` folder on the MacBook Air is listed for Remote Control but isn't offered to cloud sessions yet.

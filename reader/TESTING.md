@@ -51,6 +51,15 @@ open reader/MiniReader.xcodeproj
 | E5 | Top right menu, pick Games | Only games, starting from the first. "Everything" brings all of them back. |
 | E6 | Airplane mode, then Explore, Install, Open | All of it works. |
 | E7 | Scan the code of an app you installed from Explore | The found screen says "You already have". |
+| E8 | Drag a page to the right with your thumb, slowly | The page follows, with a download arrow on black beside it. After about a third of the screen it turns orange and you feel a tap. Let go: it installs and slides back. |
+| E9 | Drag a little to the right and let go; drag to the left; swipe up at a slant | The first slides back and installs nothing. The second does nothing. The third changes page as before. |
+| E10 | Drag an installed one to the right | It barely moves, with a tick beside it. |
+| E11 | Tap the heart on one that isn't installed | The heart fills, the button becomes Open, and the app is the first icon on Home with a small red heart. |
+| E12 | On Home, hold an icon in a folder and pick Favorite, then Remove from Favorites | It moves to the top of Home with a heart. Removing takes the heart off and leaves it in place. |
+| E13 | Home, Edit, By Category | A folder for each category with two or more apps, in alphabetical order. Favorites stay at the top, and the rest follow the folders. |
+| E14 | Edit, Undo Organizing | Everything is back where it was. |
+| E15 | Open one app three times and another once, then Edit, Most Used First | No folders. Favorites, then the first, then the second, then the others. Opens are counted from this build on. |
+| E16 | Edit, Move or Delete Apps | The icons wiggle and everything from H4 works. |
 
 ## Colour codes (an experiment)
 

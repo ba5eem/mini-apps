@@ -71,6 +71,28 @@ final class HomeEditor {
         }
     }
 
+    // MARK: Organizing
+
+    /// Sorts everything into a folder for each category, as the library has them.
+    func organizeByCategory() {
+        Task {
+            // The library's file is well over a megabyte, so it is read off the main thread.
+            let categories = await Task.detached { ExploreApp.categories() }.value
+            closeFolder()
+            withAnimation(.snappy) { library.organizeByCategory(categories) }
+        }
+    }
+
+    func organizeByUse() {
+        closeFolder()
+        withAnimation(.snappy) { library.organizeByUse() }
+    }
+
+    func undoOrganizing() {
+        closeFolder()
+        withAnimation(.snappy) { library.undoOrganizing() }
+    }
+
     // MARK: Tapping
 
     func item(at point: CGPoint) -> UUID? {
