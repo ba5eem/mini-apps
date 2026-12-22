@@ -31,7 +31,7 @@ Crosstalk between neighbouring pixels inside the screen, the sparkle of a matte 
 
 | Script | What it asks | Results |
 |---|---|---|
-| `repo_facts.js` | How big are the codes this project has really made? | `results/repo_facts.txt` |
+| `repo_facts.js` | How big are the codes this project has really made? | `results/repo_facts.txt` (E1), `results/repo_facts-at-6ca1683.txt` (E20, after main added apps and shrank a Plus game) |
 | `sim.py` | The model itself. Imported by the others. | |
 | `sweep.py blur` / `slip` / `size` | Ten layouts against blur, against alignment error, and at different numbers of cells | `out_blur.json`, `out_slip.json`, `out_size.json` |
 | `own_terms.py` | The proposal's layout on the proposal's own assumptions | `out_own.json` |
@@ -64,7 +64,7 @@ python3 sweep2.py > results/sweep2.txt
 python3 picture_as_file.py > results/picture_as_file.txt
 python3 dictionary.py > results/dictionary.txt
 python3 reach.py > results/reach.txt
-node repo_facts.js > results/repo_facts.txt
+node repo_facts.js > results/repo_facts-at-COMMIT.txt   # a new name each time: results/repo_facts.txt is the run for E1
 ```
 
 Each sweep takes a few minutes on four cores; `sim375.py main` takes about ten.

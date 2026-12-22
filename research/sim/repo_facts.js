@@ -1,7 +1,9 @@
 // The real sizes of the codes this project has made, from the same tools the website uses.
 // Used on 22 December 2026 to check the 100 KB proposal's starting point against the repository.
 //
-//     node research/sim/repo_facts.js > research/sim/results/repo_facts.txt
+//     node research/sim/repo_facts.js > research/sim/results/repo_facts-at-COMMIT.txt
+//
+// Give each run a new name. results/repo_facts.txt is the first run, for E1 in ../log.md, and must stay as it is.
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..', '..');
 const { pack, packColor, size, LIMIT, COLOR_LIMIT } = require(path.join(root, 'tools/pack')), color = require(path.join(root, 'tools/color')), QR = require('qrcode');
 const cat = JSON.parse(fs.readFileSync(path.join(root, 'apps/catalog.json'), 'utf8'));

@@ -10,12 +10,12 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 
 | What | Bytes | How we know |
 |---|---|---|
-**Read by a real iPhone** (measured by other sessions on this repository; E1 and E17 in `log.md`):
+**Read by a real iPhone** (measured by other sessions on this repository; E1, E17 and E20 in `log.md`):
 
 | What | Bytes | How we know |
 |---|---|---|
 | Black-and-white code | 2,854 | Phones read it |
-| Colour code, biggest a phone has read (Orbit Plus) | 2,556 | A real iPhone, from a screen |
+| Colour code, biggest a phone has read (Drop Blocks Plus, 105 squares wide) | 2,899 | A real iPhone, from a screen. At this size some colour codes do not open and nobody knows why: three of the ten Plus games needed their codes redrawn, and of ten other codes 101 and 105 squares wide only one opened (E20). |
 | Colour code at one screen pixel per square (Orbit) | 970 | A real iPhone, held close |
 | Dense code, the densest a phone has read: Orbit Plus with 8 strengths of each colour, cells 3 page pixels wide, half the code spare, 258 page pixels wide | 2,556 | A real iPhone, from a MacBook's screen, at the third press of the picture button |
 | Dense code with cells 2 page pixels wide (Plus Arcade, 374 page pixels wide) | 16,751 | Tried once on a real iPhone. It did not open. |
@@ -37,7 +37,7 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 
 The last row decides the rest. See `notes/2026-12-22-100kb-in-375-pixels.md` for the reasoning and `log.md` for every experiment.
 
-Two things are certain without any model (E18). 100 KB in 375 × 375 page pixels needs cells about one page pixel wide: with cells 2 wide it would need 29 bits a cell, and a screen pixel has 24. And nothing a phone has read comes within a factor of 16.
+Two things are certain without any model. 100 KB in 375 × 375 page pixels needs cells about one page pixel wide: with cells 2 wide it would need 29 bits a cell, and a screen pixel has 24 (E18). And the biggest still code a phone has read holds 2,899 bytes, a thirty-fourth of 100 KB (E20).
 
 The simulations say a cell one page pixel wide carries 5 to 9.5 bits in an ordinary photo at 1×. The one place the model can be held against a real phone is the dense codes, and there the phone did much worse than the model expects. The project's own dense reader, run on this folder's pretend photos, opens every dense code in the first table every time (E19). So the stills the real phone read from were worse than the pretend photos, and the simulated figures above are too high for them.
 
