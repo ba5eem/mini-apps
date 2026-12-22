@@ -1,5 +1,5 @@
 // Builds the website in site/ from tools/site and apps/catalog.json. Run with: npm run build
-const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, packColor, size, LIMIT, COLOR_LIMIT } = require('./pack'), color = require('./color');
+const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, packColor, packBeam, size, LIMIT, COLOR_LIMIT, BEAM_LIMIT } = require('./pack'), color = require('./color'), beam = require('./beam'), dense = require('./dense'), { read: packedBytes } = require('./pack'), { arcade } = require('./arcade');
 const CATEGORIES = require('./categories');
 const root = path.join(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
@@ -154,7 +154,33 @@ function colorPage(apps) {
   says0(widest <= o.modules, "no Plus game's colour code is wider than Orbit's black-and-white one");
   // One code shows at a time, so the camera has a single code in view.
   const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary><figure><div class="qr"><img src="${x.id}-plus.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across. ${x.from.title} is ${x.from.kb} KB.</figcaption></figure></details>`).join('\n');
-  const t = JSON.parse(read('tools/site/color-tests.json')), num = n => n.toLocaleString('en-US');
+  // An animated code: every Plus game in one nano app, too big for any single code, as frames in one picture.
+  const arcadePage = arcade();
+  fs.mkdirSync(path.join(root, 'apps/beam'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'apps/beam/arcade.html'), arcadePage + '\n');
+  const moving = beam.stream(packBeam(arcadePage)), sheet = beam.sheet(Array.from({ length: moving.frames }, (_, f) => beam.frame(moving, f)), { margin });
+  write('color/arcade-frames.png', sheet.png);
+  says0(moving.bytes > COLOR_LIMIT, 'the arcade is too big for one colour code');
+  // Dense codes: not QR codes at all. Three to try on a phone, from the most forgiving to the most packed.
+  const num = n => n.toLocaleString('en-US');
+  const bytesOf = link => Buffer.from(packedBytes(link.replace(/^miniapp:/, '')));
+  const denses = [
+    { file: 'dense-orbit-plus', title: plusOrbit.title, bytes: bytesOf(plusLink), n: 109, bits: 1 },
+    { file: 'dense-arcade', title: esc(arcadePage.match(/<title>([^<]+)/)[1]), bytes: bytesOf(packBeam(arcadePage)), n: 221, bits: 2 },
+    { file: 'dense-arcade-9', title: esc(arcadePage.match(/<title>([^<]+)/)[1]), bytes: bytesOf(packBeam(arcadePage)), n: 177, bits: 3 },
+  ].map(d => {
+    const code = dense.encode(d.bytes, { n: d.n, bits: d.bits }), side = code.T + 8;
+    write(`color/${d.file}.png`, dense.png(code, { scale: 1, margin: 4 }));
+    return { ...d, code, side };
+  });
+  const denseList = denses.map((d, i) => `<details name="dense"${i ? '' : ' open'}><summary>${d.title} <span class="mono">${(d.bytes.length / 1000).toFixed(1)} KB, ${d.bits * 3} bits a cell</span></summary><figure><div class="qr"><img src="${d.file}.png" width="${d.side}" height="${d.side}" style="--n:${d.side}" alt="Dense code for ${d.title}" loading="lazy"></div><figcaption class="mono">${d.code.T} cells across, ${1 << d.bits} strengths of each colour, ${Math.round(100 - d.code.rate / .32)}% of it spare for mending.</figcaption></figure></details>`).join('\n');
+  const dt = JSON.parse(read('tools/dense-tests.json')), dfind = (bits, rate) => Object.values(dt.grids).find(g => g.cells === 177 && g.bits_per_cell === bits && g.rate === rate);
+  const of = r => `${r.ok} of ${r.photos}`, drow = (name, g) => `<tr><th scope="row">${name}</th><td>${num(g.bytes)}</td><td>${of(g.results.medium)}</td><td>${of(g.results.video)}</td><td>${of(g.results.harsh)}</td></tr>`;
+  const dSafe = dfind(3, '24/32'), dMid = dfind(6, '20/32'), dBest = dfind(9, '28/32');
+  says0(dSafe && dMid && dBest && dt.baseline.bytes === COLOR_LIMIT, 'the dense tests still have the three settings the table shows');
+  says0(dBest.results.medium.ok === dBest.results.medium.photos && !dBest.results.video.ok && dMid.results.video.ok === dMid.results.video.photos && !dt.baseline.results.video.ok && dSafe.results.harsh.ok === dSafe.results.harsh.photos,
+    'what the dense tests found');
+  const t = JSON.parse(read('tools/site/color-tests.json'));
   const row = (name, middle, px) => `<tr><th scope="row">${name}</th><td>${middle}</td>${px ? `<td>${num(px)} pixels` : '<td class="no">Never read'}</td></tr>`;
   const says = (ok, what) => { if (!ok) throw new Error(`color.html says ${what}, and tools/site/color-tests.json no longer agrees. Change the page.`); };
   says(t.app.color < t.app.bw && t.full.color > t.full.bw, 'a colour code reads smaller for the same app, and a full one needs a wider picture');
@@ -167,6 +193,12 @@ function colorPage(apps) {
     // The same picture at fewer screen pixels to a square, to find where a phone stops reading it.
     O_STEPS: [2, 1.5, 1].map(px => `<figure><div class="qr"><img src="orbit.png" width="${small.n + margin * 2}" height="${small.n + margin * 2}" style="width:${(small.n + margin * 2) * px}px" alt="Colour code for ${o.title}, ${px} pixels to a square"></div><figcaption class="mono">${(small.n + margin * 2) * px} pixels wide</figcaption></figure>`).join(''),
     O_WIDE: (small.n + margin * 2) * 3, O_SMALL: small.n + margin * 2, O_BW_SMALL: o.modules + margin * 2,
+    B_NAME: esc(arcadePage.match(/<title>([^<]+)/)[1]), B_KB: (moving.bytes / 1000).toFixed(1), B_BLOCKS: moving.count, B_FRAMES: moving.frames,
+    B_N: beam.frame(moving, 0).n, B_SIDE: sheet.side, B_ACROSS: sheet.across, B_ROOM: beam.room, B_BEST: Math.ceil(moving.count / 3), B_SPEED: 6,
+    B_TIMES: (moving.bytes / COLOR_LIMIT).toFixed(1), B_LIMIT_KB: BEAM_LIMIT / 1000, B_SHEET_KB: Math.round(sheet.png.length / 1000),
+    D_LIST: denseList, D_BEST: num(dBest.bytes), D_BEST_TIMES: (dBest.bytes / COLOR_LIMIT).toFixed(1), D_MID: num(dMid.bytes), D_MID_TIMES: (dMid.bytes / COLOR_LIMIT).toFixed(1),
+    D_ROWS: [drow('Colour code (three QR codes)', dt.baseline), drow('Dense, 3 bits a cell', dSafe), drow('Dense, 6 bits a cell', dMid), drow('Dense, 9 bits a cell', dBest)].join('\n'),
+    D_ARCADE_KB: (denses[1].bytes.length / 1000).toFixed(1), D_EVERY: 4, D_SHARE: 16,
     P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: widest, P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...pluses.map(x => x.bytes)) / 1000).toFixed(1),
     P_KB: (size(plusLink) / 1000).toFixed(1), P_N: plus.n, P_SIDE: plus.n + margin * 2, P_TIMES: (size(plusLink) / o.bytes).toFixed(1), P_BW_N: plusBW,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),

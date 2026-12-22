@@ -1,0 +1,2207 @@
+{
+  "about": "Simulated only: pretend photos from tools/dense-sim-photo.py, which is the camera of tools/color-sim.py. No real camera has seen a dense code. ok/photos: how many photos gave back exactly the bytes put in.",
+  "levels": {
+    "mild": {
+      "ppc": 4,
+      "blur": 0.7,
+      "noise": 0.015,
+      "tilt": 0.02,
+      "turn": 4,
+      "dim": [
+        0.85,
+        0.95
+      ],
+      "quality": 95,
+      "subsampling": 0
+    },
+    "medium": {
+      "ppc": 3,
+      "blur": 1,
+      "noise": 0.025,
+      "tilt": 0.04,
+      "turn": 8,
+      "dim": [
+        0.7,
+        0.9
+      ],
+      "quality": 95,
+      "subsampling": 0
+    },
+    "harsh": {
+      "ppc": 2.5,
+      "blur": 1.3,
+      "noise": 0.04,
+      "tilt": 0.06,
+      "turn": 12,
+      "dim": [
+        0.6,
+        0.85
+      ],
+      "quality": 85,
+      "subsampling": 0,
+      "gamma": 0.25,
+      "mix": 1.3
+    },
+    "video": {
+      "ppc": 3,
+      "blur": 1,
+      "noise": 0.025,
+      "tilt": 0.04,
+      "turn": 8,
+      "dim": [
+        0.7,
+        0.9
+      ],
+      "quality": 85,
+      "subsampling": 2
+    },
+    "sensor": {
+      "ppc": 3,
+      "blur": 1,
+      "noise": 0.025,
+      "tilt": 0.04,
+      "turn": 8,
+      "dim": [
+        0.7,
+        0.9
+      ],
+      "quality": 95,
+      "subsampling": 0,
+      "mosaic": 1
+    }
+  },
+  "level_notes": {
+    "medium": "exactly color-sim.py photo(): 3 photo pixels a cell, blur 1 px, grain 0.025, tilt, turn, one side dimmed, JPEG 95",
+    "video": "medium, but JPEG 85 with colour at half resolution (color-sim.py video frame)",
+    "sensor": "medium, plus a sensor that sees one colour per pixel (Bayer) and fills in the rest",
+    "harsh": "2.5 pixels a cell, more blur, grain, tilt and colour mixing, and an unknown tone curve",
+    "mild": "4 pixels a cell, less of everything"
+  },
+  "baseline": {
+    "code": "colour code (3 QR codes)",
+    "cells": 177,
+    "bits_per_cell": 3,
+    "bytes": 8578,
+    "results": {
+      "mild": {
+        "ok": 20,
+        "photos": 20
+      },
+      "medium": {
+        "ok": 50,
+        "photos": 50
+      },
+      "harsh": {
+        "ok": 0,
+        "photos": 20
+      },
+      "video": {
+        "ok": 0,
+        "photos": 20
+      },
+      "sensor": {
+        "ok": 0,
+        "photos": 20
+      }
+    }
+  },
+  "grids": [
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 3,
+      "rate": "16/32",
+      "bytes": 2076,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 17,
+          "photos": 20,
+          "not_found": 3
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 3,
+      "rate": "24/32",
+      "bytes": 3117,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 20,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 3,
+      "rate": "28/32",
+      "bytes": 3637,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 17,
+          "photos": 20,
+          "not_found": 2
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 6,
+      "rate": "12/32",
+      "bytes": 3117,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 14,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 6,
+      "rate": "16/32",
+      "bytes": 4157,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 8,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 6,
+      "rate": "20/32",
+      "bytes": 5197,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5,
+          "not_found": 1
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 6,
+      "rate": "24/32",
+      "bytes": 6238,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 14,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 6,
+      "rate": "28/32",
+      "bytes": 7278,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 9,
+      "rate": "12/32",
+      "bytes": 4677,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 11,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 9,
+      "rate": "16/32",
+      "bytes": 6238,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 9,
+      "rate": "20/32",
+      "bytes": 7798,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 9,
+      "rate": "24/32",
+      "bytes": 9359,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 15,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 9,
+      "rate": "26/32",
+      "bytes": 10139,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 300,
+          "photos": 300
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 9,
+      "rate": "28/32",
+      "bytes": 10919,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 300,
+          "photos": 300
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 9,
+      "rate": "29/32",
+      "bytes": 11309,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 47,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 3,
+      "rate": "16/32",
+      "bytes": 5490,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 20,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 3,
+      "rate": "24/32",
+      "bytes": 8237,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 20,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 3,
+      "rate": "28/32",
+      "bytes": 9611,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 18,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 6,
+      "rate": "12/32",
+      "bytes": 8237,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 13,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 6,
+      "rate": "16/32",
+      "bytes": 10985,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 8,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 6,
+      "rate": "20/32",
+      "bytes": 13732,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 6,
+      "rate": "24/32",
+      "bytes": 16479,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 14,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 6,
+      "rate": "28/32",
+      "bytes": 19226,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 9,
+      "rate": "12/32",
+      "bytes": 12358,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 9,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 9,
+      "rate": "16/32",
+      "bytes": 16479,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 9,
+      "rate": "20/32",
+      "bytes": 20600,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 9,
+      "rate": "24/32",
+      "bytes": 24721,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 16,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 9,
+      "rate": "26/32",
+      "bytes": 26781,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 300,
+          "photos": 300
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 9,
+      "rate": "28/32",
+      "bytes": 28842,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 300,
+          "photos": 300
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 9,
+      "rate": "29/32",
+      "bytes": 29872,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 48,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 3,
+      "rate": "16/32",
+      "bytes": 10970,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 20,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 3,
+      "rate": "24/32",
+      "bytes": 16457,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 20,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 3,
+      "rate": "28/32",
+      "bytes": 19201,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 18,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 6,
+      "rate": "12/32",
+      "bytes": 16457,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 12,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 6,
+      "rate": "16/32",
+      "bytes": 21945,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 8,
+          "photos": 20
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 6,
+      "rate": "20/32",
+      "bytes": 27432,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 20,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 6,
+      "rate": "24/32",
+      "bytes": 32919,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 15,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 6,
+      "rate": "28/32",
+      "bytes": 38406,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 9,
+      "rate": "12/32",
+      "bytes": 24688,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 5,
+          "photos": 20
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 9,
+      "rate": "16/32",
+      "bytes": 32919,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 9,
+      "rate": "20/32",
+      "bytes": 41150,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 20,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 9,
+      "rate": "24/32",
+      "bytes": 49381,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 50,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 16,
+          "photos": 20
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 9,
+      "rate": "26/32",
+      "bytes": 53496,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 300,
+          "photos": 300
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 9,
+      "rate": "28/32",
+      "bytes": 57612,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 300,
+          "photos": 300
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    },
+    {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 9,
+      "rate": "29/32",
+      "bytes": 59670,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 48,
+          "photos": 50
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    }
+  ],
+  "headline": {
+    "109": {
+      "code": "dense",
+      "cells": 109,
+      "cells_with_frame": 117,
+      "bits_per_cell": 9,
+      "rate": "28/32",
+      "bytes": 10919,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 300,
+          "photos": 300
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    },
+    "177": {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 9,
+      "rate": "28/32",
+      "bytes": 28842,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 300,
+          "photos": 300
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    },
+    "250": {
+      "code": "dense",
+      "cells": 250,
+      "cells_with_frame": 258,
+      "bits_per_cell": 9,
+      "rate": "28/32",
+      "bytes": 57612,
+      "results": {
+        "mild": {
+          "ok": 20,
+          "photos": 20
+        },
+        "medium": {
+          "ok": 300,
+          "photos": 300
+        },
+        "harsh": {
+          "ok": 0,
+          "photos": 5
+        },
+        "video": {
+          "ok": 0,
+          "photos": 5
+        },
+        "sensor": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    }
+  },
+  "same_size": {
+    "photo_pixels_across": 555,
+    "note": "every grid squeezed into the same 555 photo pixels (code plus 4 cells of margin each side), medium otherwise",
+    "rows": [
+      {
+        "code": "dense",
+        "cells": 109,
+        "cells_with_frame": 117,
+        "bits_per_cell": 6,
+        "rate": "16/32",
+        "bytes": 4157,
+        "pixels_per_cell": 4.44,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 109,
+        "cells_with_frame": 117,
+        "bits_per_cell": 6,
+        "rate": "24/32",
+        "bytes": 6238,
+        "pixels_per_cell": 4.44,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 109,
+        "cells_with_frame": 117,
+        "bits_per_cell": 6,
+        "rate": "28/32",
+        "bytes": 7278,
+        "pixels_per_cell": 4.44,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 109,
+        "cells_with_frame": 117,
+        "bits_per_cell": 9,
+        "rate": "16/32",
+        "bytes": 6238,
+        "pixels_per_cell": 4.44,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 109,
+        "cells_with_frame": 117,
+        "bits_per_cell": 9,
+        "rate": "24/32",
+        "bytes": 9359,
+        "pixels_per_cell": 4.44,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 109,
+        "cells_with_frame": 117,
+        "bits_per_cell": 9,
+        "rate": "28/32",
+        "bytes": 10919,
+        "pixels_per_cell": 4.44,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 141,
+        "cells_with_frame": 149,
+        "bits_per_cell": 6,
+        "rate": "16/32",
+        "bytes": 6965,
+        "pixels_per_cell": 3.535,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 141,
+        "cells_with_frame": 149,
+        "bits_per_cell": 6,
+        "rate": "24/32",
+        "bytes": 10450,
+        "pixels_per_cell": 3.535,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 141,
+        "cells_with_frame": 149,
+        "bits_per_cell": 6,
+        "rate": "28/32",
+        "bytes": 12192,
+        "pixels_per_cell": 3.535,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 141,
+        "cells_with_frame": 149,
+        "bits_per_cell": 9,
+        "rate": "16/32",
+        "bytes": 10450,
+        "pixels_per_cell": 3.535,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 141,
+        "cells_with_frame": 149,
+        "bits_per_cell": 9,
+        "rate": "24/32",
+        "bytes": 15677,
+        "pixels_per_cell": 3.535,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 141,
+        "cells_with_frame": 149,
+        "bits_per_cell": 9,
+        "rate": "28/32",
+        "bytes": 18290,
+        "pixels_per_cell": 3.535,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 6,
+        "rate": "16/32",
+        "bytes": 10985,
+        "pixels_per_cell": 2.8756,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 6,
+        "rate": "24/32",
+        "bytes": 16479,
+        "pixels_per_cell": 2.8756,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 6,
+        "rate": "28/32",
+        "bytes": 19226,
+        "pixels_per_cell": 2.8756,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 9,
+        "rate": "16/32",
+        "bytes": 16479,
+        "pixels_per_cell": 2.8756,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 9,
+        "rate": "24/32",
+        "bytes": 24721,
+        "pixels_per_cell": 2.8756,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 9,
+        "rate": "28/32",
+        "bytes": 28842,
+        "pixels_per_cell": 2.8756,
+        "result": {
+          "ok": 18,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 213,
+        "cells_with_frame": 221,
+        "bits_per_cell": 6,
+        "rate": "16/32",
+        "bytes": 15915,
+        "pixels_per_cell": 2.4236,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 213,
+        "cells_with_frame": 221,
+        "bits_per_cell": 6,
+        "rate": "24/32",
+        "bytes": 23875,
+        "pixels_per_cell": 2.4236,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 213,
+        "cells_with_frame": 221,
+        "bits_per_cell": 6,
+        "rate": "28/32",
+        "bytes": 27855,
+        "pixels_per_cell": 2.4236,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 213,
+        "cells_with_frame": 221,
+        "bits_per_cell": 9,
+        "rate": "16/32",
+        "bytes": 23875,
+        "pixels_per_cell": 2.4236,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 213,
+        "cells_with_frame": 221,
+        "bits_per_cell": 9,
+        "rate": "24/32",
+        "bytes": 35815,
+        "pixels_per_cell": 2.4236,
+        "result": {
+          "ok": 10,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 213,
+        "cells_with_frame": 221,
+        "bits_per_cell": 9,
+        "rate": "28/32",
+        "bytes": 41785,
+        "pixels_per_cell": 2.4236,
+        "result": {
+          "ok": 0,
+          "photos": 5
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 250,
+        "cells_with_frame": 258,
+        "bits_per_cell": 6,
+        "rate": "16/32",
+        "bytes": 21945,
+        "pixels_per_cell": 2.0865,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 250,
+        "cells_with_frame": 258,
+        "bits_per_cell": 6,
+        "rate": "24/32",
+        "bytes": 32919,
+        "pixels_per_cell": 2.0865,
+        "result": {
+          "ok": 20,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 250,
+        "cells_with_frame": 258,
+        "bits_per_cell": 6,
+        "rate": "28/32",
+        "bytes": 38406,
+        "pixels_per_cell": 2.0865,
+        "result": {
+          "ok": 12,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 250,
+        "cells_with_frame": 258,
+        "bits_per_cell": 9,
+        "rate": "16/32",
+        "bytes": 32919,
+        "pixels_per_cell": 2.0865,
+        "result": {
+          "ok": 16,
+          "photos": 20
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 250,
+        "cells_with_frame": 258,
+        "bits_per_cell": 9,
+        "rate": "24/32",
+        "bytes": 49381,
+        "pixels_per_cell": 2.0865,
+        "result": {
+          "ok": 0,
+          "photos": 5
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 250,
+        "cells_with_frame": 258,
+        "bits_per_cell": 9,
+        "rate": "28/32",
+        "bytes": 57612,
+        "pixels_per_cell": 2.0865,
+        "result": {
+          "ok": 0,
+          "photos": 5
+        }
+      }
+    ]
+  },
+  "by_size": {
+    "note": "medium, with the code at other sizes in the photo; keys are photo pixels a cell (3 is in `grids`)",
+    "rows": [
+      {
+        "code": "colour code (3 QR codes)",
+        "cells": 177,
+        "bits_per_cell": 3,
+        "bytes": 8578,
+        "results": {
+          "2": {
+            "ok": 0,
+            "photos": 20
+          },
+          "4": {
+            "ok": 20,
+            "photos": 20
+          },
+          "6": {
+            "ok": 20,
+            "photos": 20
+          },
+          "1.5": {
+            "ok": 0,
+            "photos": 20
+          },
+          "2.5": {
+            "ok": 1,
+            "photos": 20
+          }
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 3,
+        "rate": "24/32",
+        "bytes": 8237,
+        "results": {
+          "2": {
+            "ok": 20,
+            "photos": 20
+          },
+          "4": {
+            "ok": 20,
+            "photos": 20
+          },
+          "6": {
+            "ok": 20,
+            "photos": 20
+          },
+          "1.5": {
+            "ok": 2,
+            "photos": 20,
+            "not_found": 18
+          },
+          "2.5": {
+            "ok": 20,
+            "photos": 20
+          }
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 6,
+        "rate": "16/32",
+        "bytes": 10985,
+        "results": {
+          "2": {
+            "ok": 20,
+            "photos": 20
+          },
+          "4": {
+            "ok": 20,
+            "photos": 20
+          },
+          "6": {
+            "ok": 20,
+            "photos": 20
+          },
+          "1.5": {
+            "ok": 0,
+            "photos": 5,
+            "not_found": 3
+          },
+          "2.5": {
+            "ok": 20,
+            "photos": 20
+          }
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 6,
+        "rate": "24/32",
+        "bytes": 16479,
+        "results": {
+          "2": {
+            "ok": 18,
+            "photos": 20
+          },
+          "4": {
+            "ok": 20,
+            "photos": 20
+          },
+          "6": {
+            "ok": 20,
+            "photos": 20
+          },
+          "1.5": {
+            "ok": 0,
+            "photos": 5,
+            "not_found": 5
+          },
+          "2.5": {
+            "ok": 20,
+            "photos": 20
+          }
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 9,
+        "rate": "16/32",
+        "bytes": 16479,
+        "results": {
+          "2": {
+            "ok": 0,
+            "photos": 5
+          },
+          "4": {
+            "ok": 20,
+            "photos": 20
+          },
+          "6": {
+            "ok": 20,
+            "photos": 20
+          },
+          "1.5": {
+            "ok": 0,
+            "photos": 5,
+            "not_found": 3
+          },
+          "2.5": {
+            "ok": 20,
+            "photos": 20
+          }
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 9,
+        "rate": "24/32",
+        "bytes": 24721,
+        "results": {
+          "2": {
+            "ok": 0,
+            "photos": 5
+          },
+          "4": {
+            "ok": 20,
+            "photos": 20
+          },
+          "6": {
+            "ok": 20,
+            "photos": 20
+          },
+          "1.5": {
+            "ok": 0,
+            "photos": 5,
+            "not_found": 3
+          },
+          "2.5": {
+            "ok": 17,
+            "photos": 20
+          }
+        }
+      },
+      {
+        "code": "dense",
+        "cells": 177,
+        "cells_with_frame": 185,
+        "bits_per_cell": 9,
+        "rate": "28/32",
+        "bytes": 28842,
+        "results": {
+          "2": {
+            "ok": 0,
+            "photos": 5
+          },
+          "4": {
+            "ok": 20,
+            "photos": 20
+          },
+          "6": {
+            "ok": 20,
+            "photos": 20
+          },
+          "1.5": {
+            "ok": 0,
+            "photos": 5,
+            "not_found": 3
+          },
+          "2.5": {
+            "ok": 0,
+            "photos": 5
+          }
+        }
+      }
+    ]
+  },
+  "arcade": {
+    "file": "apps/beam/arcade.html",
+    "page_bytes": 57255,
+    "packed_bytes": 16751,
+    "code": {
+      "code": "dense",
+      "cells": 177,
+      "cells_with_frame": 185,
+      "bits_per_cell": 9,
+      "rate": "17/32",
+      "bytes": 17509
+    },
+    "unpacks_to_the_page": true,
+    "results": {
+      "mild": {
+        "ok": 20,
+        "photos": 20
+      },
+      "medium": {
+        "ok": 20,
+        "photos": 20
+      },
+      "harsh": {
+        "ok": 0,
+        "photos": 20
+      },
+      "video": {
+        "ok": 0,
+        "photos": 20
+      },
+      "sensor": {
+        "ok": 20,
+        "photos": 20
+      }
+    }
+  },
+  "seconds": 2881
+}

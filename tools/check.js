@@ -68,6 +68,28 @@ function storyCheck(file, html) {
 
 for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) fail(f, 'not in apps/catalog.json');
 
+// The Plus games each fit a colour code, and the arcade made from them survives a moving code read badly:
+// only one of the three colours, starting part-way through, with frames lost.
+{
+  const { packColor, packBeam } = require('./pack'), beam = require('./beam'), { arcade } = require('./arcade');
+  const dir = path.join(apps, 'color');
+  for (const f of fs.readdirSync(dir)) {
+    const html = fs.readFileSync(path.join(dir, f), 'utf8');
+    try { if (unpack(packColor(html)) !== html.trim()) fail(`color/${f}`, "doesn't unpack to the same page"); } catch (e) { fail(`color/${f}`, e.message); }
+  }
+  const page = arcade();
+  if (fs.readFileSync(path.join(apps, 'beam/arcade.html'), 'utf8').trim() !== page) fail('beam/arcade.html', 'is out of date (run npm run build)');
+  const text = packBeam(page), stream = beam.stream(text), got = beam.collector();
+  for (let n = 0, f = 23; n < stream.frames * 2 && !got.text(); n++, f = (f + 1) % stream.frames) if (n % 5) got.add(stream.packet(f * 3 + 1));
+  if (got.text() !== text) fail('beam/arcade.html', "doesn't come back whole from one colour of its moving code");
+  // A dense code of the arcade, drawn three pixels to a cell on white, reads back to the same bytes.
+  const dense = require('./dense'), bytes = Buffer.from(require('./pack').read(text.replace(/^miniapp:/, ''))), code = dense.encode(bytes, { n: 221, bits: 2 });
+  const scale = 3, side = (code.T + 8) * scale, picture = Buffer.alloc(side * side * 3, 255);
+  for (let y = 0; y < code.T * scale; y++) for (let x = 0; x < code.T * scale; x++) Buffer.from(code.rgb.buffer).copy(picture, ((y + 4 * scale) * side + x + 4 * scale) * 3, ((y / scale | 0) * code.T + (x / scale | 0)) * 3, ((y / scale | 0) * code.T + (x / scale | 0)) * 3 + 3);
+  let back; try { back = dense.decodePhoto(picture, side, side); } catch (e) { back = null; }
+  if (!back || !back.equals(bytes)) fail('beam/arcade.html', "doesn't come back whole from its dense code");
+}
+
 const sized = catalog.filter(a => a.size).sort((a, b) => b.size - a.size);
 console.log(`${catalog.length} apps. Biggest: ${sized.slice(0, 3).map(a => `${a.file} ${a.size}`).join(', ')} (limit ${LIMIT}).`);
 const counts = CATEGORIES.map(c => `${c} ${catalog.filter(a => a.category === c).length}`);
