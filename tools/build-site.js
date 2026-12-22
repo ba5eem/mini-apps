@@ -151,16 +151,23 @@ function colorPage(apps) {
   // Dense codes: not QR codes at all. Three to try on a phone, from the most forgiving to the most packed.
   const num = n => n.toLocaleString('en-US');
   const bytesOf = link => Buffer.from(packedBytes(link.replace(/^miniapp:/, '')));
+  // None is drawn wider than the first. The same game at 3, 6 and 9 bits a cell, each on the smallest
+  // square that leaves half of it spare for mending, so the code shrinks as the cells carry more; then
+  // the whole arcade in the first one's width, with smaller cells.
+  const smallest = (bytes, bits) => { let n = 16; while (dense.plan(n, bits, 16).capacity < bytes.length) n++; return n; };
+  const orbitBytes = bytesOf(plusLink), arcadeBytes = bytesOf(packBeam(arcadePage)), arcadeTitle = esc(arcadePage.match(/<title>([^<]+)/)[1]);
   const denses = [
-    { file: 'dense-orbit-plus', title: plusOrbit.title, bytes: bytesOf(plusLink), n: 109, bits: 1 },
-    { file: 'dense-arcade', title: esc(arcadePage.match(/<title>([^<]+)/)[1]), bytes: bytesOf(packBeam(arcadePage)), n: 221, bits: 2 },
-    { file: 'dense-arcade-9', title: esc(arcadePage.match(/<title>([^<]+)/)[1]), bytes: bytesOf(packBeam(arcadePage)), n: 177, bits: 3 },
+    { file: 'dense-orbit-plus', title: plusOrbit.title, bytes: orbitBytes, n: 109, bits: 1, px: 3 },
+    { file: 'dense-orbit-plus-6', title: plusOrbit.title, bytes: orbitBytes, n: smallest(orbitBytes, 2), bits: 2, px: 3 },
+    { file: 'dense-orbit-plus-9', title: plusOrbit.title, bytes: orbitBytes, n: smallest(orbitBytes, 3), bits: 3, px: 3 },
+    { file: 'dense-arcade', title: arcadeTitle, bytes: arcadeBytes, n: 171, bits: 3, px: 2 },
   ].map(d => {
     const code = dense.encode(d.bytes, { n: d.n, bits: d.bits }), side = code.T + 8;
     write(`color/${d.file}.png`, dense.png(code, { scale: 1, margin: 4 }));
-    return { ...d, code, side };
+    return { ...d, code, side, wide: side * d.px };
   });
-  const denseList = denses.map((d, i) => `<details name="dense"${i ? '' : ' open'}><summary><span><b class="tag">D${i + 1}</b> ${d.title}</span> <span class="mono">${(d.bytes.length / 1000).toFixed(1)} KB, ${d.bits * 3} bits a cell</span></summary><figure><p class="tagline"><b class="tag">D${i + 1}</b> Scan this one for test D${i + 1}.</p><div class="qr"><img src="${d.file}.png" width="${d.side}" height="${d.side}" style="--n:${d.side}" alt="Dense code for ${d.title}" loading="lazy"></div><figcaption class="mono">${d.code.T} cells across, ${1 << d.bits} strengths of each colour, ${Math.round(100 - d.code.rate / .32)}% of it spare for mending.</figcaption></figure></details>`).join('\n');
+  says0(denses.every(d => d.wide <= denses[0].wide), 'no dense code is drawn wider than the first');
+  const denseList = denses.map((d, i) => `<details name="dense"${i ? '' : ' open'}><summary><span><b class="tag">D${i + 1}</b> ${d.title}</span> <span class="mono">${(d.bytes.length / 1000).toFixed(1)} KB, ${d.bits * 3} bits a cell</span></summary><figure><p class="tagline"><b class="tag">D${i + 1}</b> Scan this one for test D${i + 1}.</p><div class="qr"><img src="${d.file}.png" width="${d.side}" height="${d.side}" style="--n:${d.side};width:${d.wide}px" alt="Dense code for ${d.title}" loading="lazy"></div><figcaption class="mono">${d.wide} pixels wide, ${d.code.T} cells across, ${1 << d.bits} strengths of each colour, ${Math.round(100 - d.code.rate / .32)}% of it spare for mending.</figcaption></figure></details>`).join('\n');
   const dt = JSON.parse(read('tools/dense-tests.json')), dfind = (bits, rate) => Object.values(dt.grids).find(g => g.cells === 177 && g.bits_per_cell === bits && g.rate === rate);
   const of = r => `${r.ok} of ${r.photos}`, drow = (name, g) => `<tr><th scope="row">${name}</th><td>${num(g.bytes)}</td><td>${of(g.results.medium)}</td><td>${of(g.results.video)}</td><td>${of(g.results.harsh)}</td></tr>`;
   const dSafe = dfind(3, '24/32'), dMid = dfind(6, '20/32'), dBest = dfind(9, '28/32');
@@ -185,7 +192,8 @@ function colorPage(apps) {
     B_TIMES: (moving.bytes / COLOR_LIMIT).toFixed(1), B_LIMIT_KB: BEAM_LIMIT / 1000, B_SHEET_KB: Math.round(sheet.png.length / 1000),
     D_LIST: denseList, D_BEST: num(dBest.bytes), D_BEST_TIMES: (dBest.bytes / COLOR_LIMIT).toFixed(1), D_MID: num(dMid.bytes), D_MID_TIMES: (dMid.bytes / COLOR_LIMIT).toFixed(1),
     D_ROWS: [drow('Colour code (three QR codes)', dt.baseline), drow('Dense, 3 bits a cell', dSafe), drow('Dense, 6 bits a cell', dMid), drow('Dense, 9 bits a cell', dBest)].join('\n'),
-    D_ARCADE_KB: (denses[1].bytes.length / 1000).toFixed(1), D_EVERY: 4, D_SHARE: 16,
+    D_ARCADE_KB: (arcadeBytes.length / 1000).toFixed(1), D_SHARE: 16, D_COUNT: denses.length, D_LAST: denses.length, D_WIDE: denses[0].wide,
+    D_ORBIT: plusOrbit.title, D_ORBIT_KB: (orbitBytes.length / 1000).toFixed(1), D_T1: denses[0].code.T, D_T2: denses[1].code.T, D_T3: denses[2].code.T,
     P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: widest, P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...pluses.map(x => x.bytes)) / 1000).toFixed(1),
     P_KB: (size(plusLink) / 1000).toFixed(1), P_N: plus.n, P_SIDE: plus.n + margin * 2, P_TIMES: (size(plusLink) / o.bytes).toFixed(1), P_BW_N: plusBW,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),

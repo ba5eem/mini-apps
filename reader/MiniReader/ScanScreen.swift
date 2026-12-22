@@ -65,17 +65,23 @@ struct ScanScreen: View {
             .ignoresSafeArea()
             .overlay(alignment: .top) { topBar }
             .overlay(alignment: .bottom) {
-                VStack(spacing: 12) {
+                VStack(alignment: .trailing, spacing: 12) {
                     if isReceiving, let beam {
                         receiving(beam).transition(.move(edge: .bottom).combined(with: .opacity))
                     } else if let notice {
+                        // The picture button stays at the bottom right, above a card when one shows.
+                        pictureButton
                         card(notice).transition(.move(edge: .bottom).combined(with: .opacity))
                     } else if cameraStatus == .authorized && DataScannerViewController.isSupported {
-                        Text("Point at a Bitzy code")
-                            .font(.subheadline.weight(.medium))
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 10)
-                            .background(.regularMaterial, in: .capsule)
+                        ZStack(alignment: .trailing) {
+                            Text("Point at a Bitzy code")
+                                .font(.subheadline.weight(.medium))
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 10)
+                                .background(.regularMaterial, in: .capsule)
+                                .frame(maxWidth: .infinity)
+                            pictureButton
+                        }
                     }
                 }
                 .padding()
@@ -147,6 +153,26 @@ struct ScanScreen: View {
         }
     }
 
+    /// Takes a picture and reads a colour code or a dense code from it. The camera can miss the first
+    /// and never notices the second by itself. It sits at the bottom right, where a thumb reaches.
+    @ViewBuilder private var pictureButton: some View {
+        if cameraStatus == .authorized && DataScannerViewController.isSupported {
+            Button {
+                notice = .working
+                colorFresh += 1
+            } label: {
+                Label("Read a colour or dense code", systemImage: "camera.filters")
+                    .labelStyle(.iconOnly)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 56, height: 56)
+                    .background(Brand.ink, in: .circle)
+                    .overlay(Circle().strokeBorder(.white.opacity(0.6), lineWidth: 1.5))
+            }
+            .disabled(notice == .working)
+        }
+    }
+
     private var topBar: some View {
         HStack(spacing: 10) {
             Button("Close Camera", systemImage: "xmark", action: onClose)
@@ -164,20 +190,6 @@ struct ScanScreen: View {
             .labelStyle(.iconOnly)
             .buttonBorderShape(.capsule)
             .tint(Brand.ink)
-            // Takes a picture and reads a colour code or a dense code from it. The camera can miss the first and never notices the second by itself.
-            if cameraStatus == .authorized && DataScannerViewController.isSupported {
-                Button {
-                    notice = .working
-                    colorFresh += 1
-                } label: {
-                    Label("Read a colour or dense code", systemImage: "camera.filters")
-                        .labelStyle(.iconOnly)
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: 44, height: 44)
-                        .background(Brand.ink, in: .circle)
-                }
-            }
             PhotosPicker(selection: $photo, matching: .images) {
                 Label("Choose a photo", systemImage: "photo")
                     .labelStyle(.iconOnly)
