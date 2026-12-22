@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dungeon Cards</title><meta name=icon content=👺><meta name=theme-color content=#322><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#322;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:16px auto}#g button{aspect-ratio:.8;font-size:38px;padding:0;background:#fff2}#g small{display:block;font-size:20px}#g .h{background:#27a}#g .m{background:#833}#g .n{outline:3px solid #fd4}</style><b id=t></b><div id=g></div><p id=m></p><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let P,b,h,w,co,mv,hi=sv('dungeoncards')||0,ov
+let nw=()=>{let r=M.random(),l=2+mv/9|0;return r<.48?['👺👹💀🐍🦇'.match(/./gu)[R(5)],1+R(l+3),'m']:r<.65?['🗡️',2+R(l+2),'w']:r<.8?['🧪',2+R(5),'p']:r<.96?['🪙',1+R(l+3),'c']:['📦',0,'x']}
+let nb=(i,j)=>M.abs(i%3-j%3)+M.abs((i/3|0)-(j/3|0))==1
+let go=j=>{if(ov||!nb(P,j))return;let[e,v,k]=b[j];mv++;S({m:140,w:500,p:600,c:800,x:300}[k])
+if(k=='m'){let u=M.min(w,v);if(u){w-=u;b[j][1]-=u;co+=u;if(b[j][1]){m.textContent='Your sword broke on it. '+b[j][1]+' left.';mv--;return dr()}}else{h-=v;co+=v}m.textContent=u?'Slain with the sword':'You fought it bare-handed: −'+v}
+if(k=='w'){w=M.max(w,v);m.textContent='Sword of '+w}if(k=='p'){h=M.min(10,h+v);m.textContent='Healed'}if(k=='c'){co+=v;m.textContent='+'+v+' gold'}
+if(k=='x'){b[j]=nw();m.textContent='The box opened';return dr()}
+let d=P-j,q=P;b[j]=0;let o=q+d;if(o>=0&&o<9&&nb(q,o)){b[q]=b[o];let z=o+d;if(z>=0&&z<9&&nb(o,z)){b[o]=b[z];b[z]=nw()}else b[o]=nw()}else b[q]=nw();P=j
+if(h<=0){ov=1;hi=M.max(hi,co);sv('dungeoncards',hi);m.textContent='You fell with '+co+' gold. Tap your hero to go again.'}dr()}
+let dr=()=>{t.textContent='❤️ '+M.max(0,h)+' / 10   🗡️ '+w+'   🪙 '+co+'   Best '+hi;g.replaceChildren();for(let i=0;i<9;i++){let c=b[i];i==P?$(g,(ov?'🪦':'🦸')+'<small>'+M.max(0,h)+'</small>',()=>ov&&N(),'h'):$(g,c[0]+'<small>'+(c[1]||'?')+'</small>',()=>go(i),(c[2]=='m'?'m ':'')+(nb(P,i)&&!ov?'n':''))}}
+let N=()=>{P=4;h=10;w=co=mv=ov=0;b=[...Array(9)].map(nw);m.textContent='Tap a card beside you. Fight it, or keep it.';dr()}
+N()</script>

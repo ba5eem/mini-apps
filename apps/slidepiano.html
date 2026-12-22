@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Slide Piano</title><meta name=icon content=😍><meta name=theme-color content=#143><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#143;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.slidepiano||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.slidepiano=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+let Y=H-150,s=H*.3,X0=v=>W*(.12+.76*v)
+if(on){t+=e*sp;sp+=e*.005;while(nt<t+4){let L=R()<.35?0:.6+R(),m=L&&R()<.6,b=M.max(0,M.min(1,a0+(R()-.5)*.9)),c=m?M.max(0,M.min(1,b+(R()<.5?-1:1)*(.25+R()*.3))):b;q.push({t:nt,e:nt+L+.12,a:b,b:c,k:L?0:1});a0=c;nt+=L+.75}
+q=q.filter(o=>{if(o.t<=t){let v=at(o,t),h=P.some(p=>M.abs(p-X0(v))<44);if(h){o.g=(o.g||0)+e*sp;pt+=e*sp*20;sc=pt|0;hp=M.min(100,hp+e*8);if((sn-=e)<0||!o.h){sn=.12;S(NT[v*9.9|0],.2)}o.h=1}else if(!o.k){hp-=e*32;o.h=0}else if(o.g){hp+=0}}
+if(o.e<t){if(o.k&&!o.g)hp-=10;return}return 1});if(hp<=0)E('The tune stopped')}
+for(let i=5;i--;)B(X0(i/4)-1,130,2,Y-90,'#fff2');B(0,Y-2,W,4,'#fff6')
+q.map(o=>{let y=T0=>Y-(T0-t)*s;x.strokeStyle=o.h?'#fff':o.k?'#fc4':'#4dc';x.lineWidth=30;x.lineCap='round';x.beginPath();let p=M.max(t,o.t);if(o.k)p=o.t;x.moveTo(X0(at(o,p)),y(p));for(let i=0;i<9;i++)x.lineTo(X0(at(o,p+(o.e-p)*i/8)),y(p+(o.e-p)*i/8));x.stroke()})
+P.map(p=>C(p,Y,20,'#fff8'));T(sc,W/2,150,30);B(20,H-40,(W-40)*M.max(0,hp)/100,8,'#5f8')
+if(!on)Z('Touch each note as it meets the line.','Hold the long ones','and slide along the bent ones.')}
+let t=0,nt=2,q=[],a0=.5,sp=1,hp=100,pt=0,sn=0,D={},P=[],NT=[262,294,330,392,440,523,587,659,784,880]
+let at=(o,t)=>{let f=M.max(0,M.min(1,(t-o.t)/(o.e-o.t)));return o.a+(o.b-o.a)*f*f*(3-2*f)}
+let N=()=>{t=sc=pt=0;nt=2;q=[];sp=1;hp=100;on=1}
+let up=()=>P=Object.values(D)
+onpointerdown=e=>{if(!on)return l>wt&&N();D[e.pointerId]=e.clientX;up()}
+onpointermove=e=>{if(e.pointerId in D){D[e.pointerId]=e.clientX;up()}}
+onpointerup=onpointercancel=e=>{delete D[e.pointerId];up()}
+F(0)</script>
