@@ -62,7 +62,7 @@ struct HomeView: View {
                         Button("Done") { editor.done() }.bold()
                     } else {
                         if !library.apps.isEmpty {
-                            Button("Edit") { editor.edit() }
+                            editMenu
                         }
                         NavigationLink {
                             SettingsView(library: library)
@@ -89,6 +89,19 @@ struct HomeView: View {
         } message: {
             Text(editor.deleting.count == 1 ? "Its saved data goes too. You’ll need its QR code to add it again."
                                             : "Their saved data goes too. You’ll need their QR codes to add them again.")
+        }
+    }
+
+    private var editMenu: some View {
+        Menu("Edit") {
+            Button("Move or Delete Apps", systemImage: "hand.tap") { editor.edit() }
+            Section("Organize all apps") {
+                Button("By Category", systemImage: "folder") { editor.organizeByCategory() }
+                Button("Most Used First", systemImage: "chart.bar") { editor.organizeByUse() }
+                if library.canUndoOrganizing {
+                    Button("Undo Organizing", systemImage: "arrow.uturn.backward") { editor.undoOrganizing() }
+                }
+            }
         }
     }
 

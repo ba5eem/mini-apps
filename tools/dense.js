@@ -25,12 +25,18 @@
 // N = 3m x (data cells) bits in all. K = 8 floor(N r / 256) of them are the message: the payload, its CRC-32,
 // then zeros. The other N - K are LDPC parity. Coded bit j is XORed with a scrambling bit and put in slot
 // perm[j]; slot s is bit s % 3m of data cell floor(s / 3m).
+// A MARKER (optional; the first of the header's three spare bits says it is there). The live camera in the
+// reader only notices QR codes, so a dense code can carry a very small one in its middle to be noticed by:
+// a white square 27 cells a side in the centre of the data square (starting at cell floor((n - 27) / 2) each
+// way), with a version 1 QR code, one module to a cell, 3 cells in from its edges. Its text is `miniapp:*`
+// and the CRC-16 of the payload as four capital hex digits. The cells under it are neither pilots nor data:
+// both lists simply leave them out. A code needs a data square of 60 cells or more to carry one. The reader takes a still when it sees the marker, and reads the code from that.
 // (m = 4, sixteen strengths, is accepted too. In tools/dense-sim.js it carried no more than m = 3 did.)
 // Every "random" choice comes from xorshift32 (see rng) with a fixed seed, so reader and writer agree.
 'use strict';
 const zlib = require('zlib');
 
-const RINGS = 4, PILOT = 4, HEADER_BITS = 48;
+const RINGS = 4, PILOT = 4, HEADER_BITS = 48, MARK = 27, MARK_MIN = 60, MARK_START = 'miniapp:*';
 const SEED_PILOT = 0x9E3779B9, SEED_PERM = 0x85EBCA6B, SEED_SCRAMBLE = 0xC2B2AE35, SEED_LDPC = 0x27D4EB2F;
 const COLUMN_WEIGHT = 3;
 
@@ -48,15 +54,17 @@ const crc32 = bytes => zlib.crc32 ? zlib.crc32(bytes) >>> 0 : (() => { let c = 0
 // ---------- the shape of a code ----------
 // Everything about a code with data side n, m bits a channel and rate r/32 that both ends must agree on.
 const plans = new Map();
-const plan = (n, m, r) => {
-  const key = n + '/' + m + '/' + r;
+// Is cell (x, y) of an n-cell data square under the marker?
+const underMark = (n, x, y) => { const a = (n - MARK) >> 1; return x >= a && x < a + MARK && y >= a && y < a + MARK; };
+const plan = (n, m, r, marker = false) => {
+  const key = n + '/' + m + '/' + r + (marker ? '/m' : '');
   if (plans.has(key)) return plans.get(key);
   const T = n + 2 * RINGS, pilots = [], cells = [];
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) (y % PILOT === 0 && x % PILOT === 0 ? pilots : cells).push((y + RINGS) * T + x + RINGS);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!marker || !underMark(n, x, y)) (y % PILOT === 0 && x % PILOT === 0 ? pilots : cells).push((y + RINGS) * T + x + RINGS);
   const N = cells.length * 3 * m, K = Math.floor(N * r / 256) * 8, levels = 1 << m;
   const next = rng(SEED_PILOT), pilotLevels = new Uint8Array(pilots.length * 3);
   for (let i = 0; i < pilotLevels.length; i++) pilotLevels[i] = below(next, levels);
-  const p = { n, m, r, T, pilots, cells, N, K, levels, pilotLevels, capacity: K / 8 - 4 };
+  const p = { n, m, r, T, marker, pilots, cells, N, K, levels, pilotLevels, capacity: K / 8 - 4 };
   plans.set(key, p);
   return p;
 };
@@ -118,8 +126,9 @@ const ldpcDecode = (code, llr, rounds = 60) => {
 
 // ---------- writing ----------
 const grayToLevel = g => g ^ g >> 1 ^ g >> 2 ^ g >> 3;
-const headerBits = (m, r, length) => {
-  const b = Buffer.from([m << 4 | r >> 1, (r & 1) << 7 | length >> 16, length >> 8 & 255, length & 255]), c = crc16(b);
+const markerText = bytes => MARK_START + crc16(bytes).toString(16).toUpperCase().padStart(4, '0');
+const headerBits = (m, r, length, marker) => {
+  const b = Buffer.from([m << 4 | r >> 1, (r & 1) << 7 | (marker ? 0x40 : 0) | length >> 16, length >> 8 & 255, length & 255]), c = crc16(b);
   const all = [...b, c >> 8, c & 255], bits = [];
   for (const byte of all) for (let i = 7; i >= 0; i--) bits.push(byte >> i & 1);
   return bits;
@@ -136,17 +145,19 @@ const ring = (T, k) => {
 const rates = m => { const out = []; for (let r = 4; r <= 30; r++) out.push(r); return out; };
 
 // bytes -> { T, rgb } where rgb is T x T x 3 bytes. Options: n (data side), bits (per channel: 1, 2 or 3),
-// rate (r of r/32; left out, the lowest that fits, which is the most forgiving).
-const encode = (bytes, { n = 177, bits: m = 2, rate } = {}) => {
-  if (rate === undefined) rate = rates(m).find(r => plan(n, m, r).capacity >= bytes.length);
-  if (rate === undefined || plan(n, m, rate).capacity < bytes.length) throw new Error(`Too big: ${bytes.length} bytes, and a ${n}-cell code at ${3 * m} bits a cell holds ${plan(n, m, 30).capacity} at most.`);
-  const p = plan(n, m, rate), { T, N, K, levels } = p, rgb = new Uint8Array(T * T * 3);
+// rate (r of r/32; left out, the lowest that fits, which is the most forgiving), marker (true for a small QR
+// code in the middle that the reader's live camera can notice).
+const encode = (bytes, { n = 177, bits: m = 2, rate, marker = false } = {}) => {
+  if (marker && n < MARK_MIN) throw new Error(`A ${n}-cell code is too small to carry a marker.`);
+  if (rate === undefined) rate = rates(m).find(r => plan(n, m, r, marker).capacity >= bytes.length);
+  if (rate === undefined || plan(n, m, rate, marker).capacity < bytes.length) throw new Error(`Too big: ${bytes.length} bytes, and a ${n}-cell code at ${3 * m} bits a cell holds ${plan(n, m, 30, marker).capacity} at most.`);
+  const p = plan(n, m, rate, marker), { T, N, K, levels } = p, rgb = new Uint8Array(T * T * 3);
   const paint = (cell, r, g, b) => { rgb[cell * 3] = r; rgb[cell * 3 + 1] = g; rgb[cell * 3 + 2] = b; };
   for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) {
     const k = Math.min(x, y, T - 1 - x, T - 1 - y), v = k < 2 || (k === 2 && (x + y) % 2 === 0) ? 0 : 255;
     paint(y * T + x, v, v, v);
   }
-  const head = headerBits(m, rate, bytes.length), path = ring(T, 3);
+  const head = headerBits(m, rate, bytes.length, marker), path = ring(T, 3);
   for (let i = 0; i + 1 < path.length; i += 2) {
     const v = head[(i >> 1) % HEADER_BITS] ? 255 : 0;
     paint(path[i], v, v, v); paint(path[i + 1], 255 - v, 255 - v, 255 - v);
@@ -166,7 +177,14 @@ const encode = (bytes, { n = 177, bits: m = 2, rate } = {}) => {
       rgb[cell * 3 + c] = shade(grayToLevel(g));
     }
   });
-  return { T, n, bits: m, rate, rgb, capacity: p.capacity, word };
+  if (marker) {
+    const a = ((n - MARK) >> 1) + RINGS, qr = require('qrcode').create(markerText(bytes), { errorCorrectionLevel: 'M', version: 1 }).modules;
+    for (let y = 0; y < MARK; y++) for (let x = 0; x < MARK; x++) {
+      const v = x >= 3 && y >= 3 && x < 3 + qr.size && y < 3 + qr.size && qr.get(y - 3, x - 3) ? 0 : 255;
+      paint((a + y) * T + a + x, v, v, v);
+    }
+  }
+  return { T, n, bits: m, rate, marker, rgb, capacity: p.capacity, word };
 };
 // A PNG of a code, `scale` pixels to a cell with `margin` white cells round it.
 const png = ({ T, rgb }, { scale = 4, margin = 4 } = {}) => {
@@ -339,8 +357,8 @@ const readHeader = (S, T) => {
     const bytes = Buffer.alloc(6); sums.forEach((s, i) => { if (s > 0) bytes[i >> 3] |= 128 >> (i & 7); });
     if (crc16(bytes.subarray(0, 4)) !== bytes.readUInt16BE(4)) continue;
     const m = bytes[0] >> 4, r = (bytes[0] & 15) << 1 | bytes[1] >> 7, length = (bytes[1] & 15) << 16 | bytes[2] << 8 | bytes[3];
-    if (m < 1 || m > 4 || r < 1 || bytes[1] & 0x70) continue;
-    return { turn, m, r, length };
+    if (m < 1 || m > 4 || r < 1 || bytes[1] & 0x30) continue;
+    return { turn, m, r, length, marker: !!(bytes[1] & 0x40) };
   }
   return null;
 };
@@ -354,8 +372,10 @@ const turned = (cell, T, turn) => {
 // Samples (T x T x 3 floats, any scale, the right way up) -> bytes, or throws.
 // Options: taps (side of the equaliser's window in cells), rounds (LDPC), passes (how many times to re-train on its own answer).
 const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } = {}) => {
-  const n = T - 2 * RINGS, { m, r, length } = head, p = plan(n, m, r), { levels, N, K } = p;
-  if (length > p.capacity) throw new Error('The header does not make sense.');
+  const n = T - 2 * RINGS, { m, r, length } = head, marker = !!head.marker;
+  if (marker && n < MARK_MIN) throw new Error('The header does not make sense.');
+  const p = plan(n, m, r, marker), { levels, N, K } = p;
+  if (length > p.capacity || K <= 0) throw new Error('The header does not make sense.');
   // 1. Even out the light. The data is as good as random, so near any spot its mean and its spread tell the
   //    black level and the gain there. Both are fitted as smooth surfaces (quadratic in x and y), per colour.
   const Z = new Float32Array(S.length), basis = (x, y) => { const u = x / T * 2 - 1, v = y / T * 2 - 1; return [1, u, v, u * u, u * v, v * v]; };
@@ -363,6 +383,7 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
     const fit = value => {
       const A = new Float64Array(36), b = new Float64Array(6);
       for (let y = RINGS; y < T - RINGS; y++) for (let x = RINGS; x < T - RINGS; x++) {
+        if (marker && underMark(n, x - RINGS, y - RINGS)) continue; // black and white, not data: it would skew the fit
         const f = basis(x, y), v = value(x, y);
         for (let i = 0; i < 6; i++) { b[i] += f[i] * v; for (let j = 0; j < 6; j++) A[i * 6 + j] += f[i] * f[j]; }
       }
@@ -454,7 +475,7 @@ const decodePhoto = (img, w, h, options = {}) => {
   return decodeSamples(S, T, head, options);
 };
 
-Object.assign(exports, { encode, png, decodePhoto, decodeSamples, locate, sample, cellsAcross, readHeader, plan, perm, scramble, codeOf, ldpcEncode, ldpcDecode, rng, below, crc32 });
+Object.assign(exports, { MARK_START, markerText, encode, png, decodePhoto, decodeSamples, locate, sample, cellsAcross, readHeader, plan, perm, scramble, codeOf, ldpcEncode, ldpcDecode, rng, below, crc32 });
 
 if (require.main === module) {
   const fs = require('fs'), [verb, file, out, ...rest] = process.argv.slice(2), opt = name => { const i = rest.indexOf('--' + name); return i < 0 ? undefined : +rest[i + 1]; };

@@ -51,6 +51,15 @@ open reader/MiniReader.xcodeproj
 | E5 | Top right menu, pick Games | Only games, starting from the first. "Everything" brings all of them back. |
 | E6 | Airplane mode, then Explore, Install, Open | All of it works. |
 | E7 | Scan the code of an app you installed from Explore | The found screen says "You already have". |
+| E8 | Drag a page to the right with your thumb, slowly | The page follows, with a download arrow on black beside it. After about a third of the screen it turns orange and you feel a tap. Let go: it installs and slides back. |
+| E9 | Drag a little to the right and let go; drag to the left; swipe up at a slant | The first slides back and installs nothing. The second does nothing. The third changes page as before. |
+| E10 | Drag an installed one to the right | It barely moves, with a tick beside it. |
+| E11 | Tap the heart on one that isn't installed | The heart fills, the button becomes Open, and the app is the first icon on Home with a small red heart. |
+| E12 | On Home, hold an icon in a folder and pick Favorite, then Remove from Favorites | It moves to the top of Home with a heart. Removing takes the heart off and leaves it in place. |
+| E13 | Home, Edit, By Category | A folder for each category with two or more apps, in alphabetical order. Favorites stay at the top, and the rest follow the folders. |
+| E14 | Edit, Undo Organizing | Everything is back where it was. |
+| E15 | Open one app three times and another once, then Edit, Most Used First | No folders. Favorites, then the first, then the second, then the others. Opens are counted from this build on. |
+| E16 | Edit, Move or Delete Apps | The icons wiggle and everything from H4 works. |
 
 ## Colour codes (an experiment)
 
@@ -121,20 +130,31 @@ On 22 December 2026 the app built with the dense reader and D1 passed on a phone
 
 Since then the button takes up to three pictures by itself before giving up, a card says "Reading the picture" while it works, and a card that reports a miss has a code under it and a "Share the picture" button. When a dense code does not read, note the code, and send the picture: share it to the Mac, put it in `reader/misses/` and push it. A picture that did not read is worth more than any description of it.
 
-A dense code has no QR code in it: it is a square of colour cells in a black frame. The camera does not notice one by itself, so every read starts with the button with three circles at the bottom right of the camera. Open `site/color/index.html` on a computer and scroll to "A code with no QR code in it". Three codes are there, one open at a time. Keep the page at its normal zoom, so the cells are drawn sharp.
+Later the same day four smaller codes were tried on the MacBook's screen, each with the button: Orbit Plus opened at 3 and 6 bits a cell at the first press and at 9 bits a cell at the third, each after a wait, and the Plus Arcade at 9 bits a cell with smaller cells did not open. None opened by pointing alone, because nothing in them was a QR code for the camera to notice.
+
+Since then three things changed, and none has been on a phone yet:
+
+- Each dense code has a very small QR code in its middle. It holds no part of the nano app: the camera notices it, and Bitzy then takes still pictures by itself and reads the cells round it. The button still works.
+- Bitzy finds the code in a small copy of the picture and reads only that part of the full picture. This should be quicker, and it gives the reader every pixel the camera took of the code.
+- The codes on the page are new: D1 to D3 are Orbit Plus at 3, 6 and 9 bits a cell, D4 is two games and D5 is three, both in D1's size.
+
+Open `site/color/index.html` on a computer and scroll to "A code that isn't a QR code". Each code is labelled D1 to D5, and none is wider than D1.
 
 | | Do this | Expect |
 |---|---|---|
-| D1 | Open the code labelled D1 (Orbit Plus, 3 bits a cell). Fill most of the phone's screen with it and tap the three-circles button | Up to three shutter sounds while the card says "Reading the picture", then the found screen says Orbit Plus. A build run from Xcode is slower than a released one. |
+| D1 | Open the code labelled D1 (Orbit Plus, 3 bits a cell). Point the camera at it, filling most of the phone's screen, and don't press anything | The card "Reading the picture" and up to three shutter sounds, then the found screen says Orbit Plus. A build run from Xcode is slower than a released one. If nothing happens in five seconds, tap the three-circles button at the bottom right and note that the camera did not notice the code. |
 | D2 | The same with D2 (Orbit Plus, 6 bits a cell, a smaller code) | The found screen says Orbit Plus, or a card with a code. |
 | D3 | The same with D3 (Orbit Plus, 9 bits a cell, smaller again) | The found screen says Orbit Plus, or a card with a code. |
-| D4 | The same with D4 (Plus Arcade, 9 bits a cell, smaller cells) | The found screen says Plus Arcade, or a card with a code. This is the long shot. |
-| D5 | For any that did not read: tap "Try again" on the card, closer, further, and with the page zoomed in one step | Note what, if anything, makes it read. Tap "Share the picture" on one miss and send it (see above). |
-| D6 | Take a screenshot of a code on the computer, send it to the phone, and open it with the photo button | The found screen names the nano app. This tests the reader without the camera. |
-| D7 | Tap the three-circles button while pointing at a desk | The card "No code in that picture", code D1. |
-| D8 | Scan an ordinary code, a colour code and the moving code afterwards | All still open as before. |
+| D4 | The same with D4 (Plus Pair: two games, 6 bits a cell, D1's size) | The found screen says Plus Pair, or a card with a code. |
+| D5 | The same with D5 (Plus Trio: three games, 9 bits a cell, D1's size) | The found screen says Plus Trio, or a card with a code. |
+| D6 | Close a nano app that opened from a dense code, with the code still in view | It stays shut, and a card offers to open it again. Out of view for three seconds and back, it opens without a new picture. |
+| D7 | For any that did not read: tap "Try again" on the card, closer, further, and with the page zoomed in one step | Note what, if anything, makes it read. Tap "Share the picture" on one miss and send it (see above). |
+| D8 | Take a screenshot of a code on the computer, send it to the phone, and open it with the photo button | The found screen names the nano app. This tests the reader without the camera. |
+| D9 | Tap the three-circles button while pointing at a desk | The card "No code in that picture", code D1. |
+| D10 | Point the iPhone's own Camera at a dense code and tap the link if one is offered | Bitzy says it is the marker in the middle of a dense code, and to point Bitzy's camera at the whole code. |
+| D11 | Scan an ordinary code, a colour code and the moving code afterwards | All still open as before. |
 
-Write down for each of D1 to D4: read or not, the code on the card if not, and how far the phone was from the screen.
+Write down for each of D1 to D5: opened by pointing, opened with the button, or not, the code on the card if not, and how far the phone was from the screen.
 
 ### The codes under the cards
 
@@ -144,7 +164,7 @@ Write down for each of D1 to D4: read or not, the code on the card if not, and h
 | `P1` | No QR code in that photo | A saved picture held no QR code, no colour code and no dense code. |
 | `C2-Y` | Couldn't read this colour code | The first number is how many of the three layers were read. The letters are the inks still missing: M, C, Y. |
 | `D1` | No code in that picture | The picture button found no colour code, and nothing that looked like a dense code's black frame. |
-| `D2-117-6` | Couldn't read this dense code | A frame was found, but no header inside it. Then: how many cells across it seemed to be, and how many picture pixels to a cell. |
+| `D2-117-6` | Couldn't read this dense code | A frame was found, but no header inside it. Then: how many cells across it seemed to be, and how many pixels to a cell in the part of the picture that was read. |
 | `D3-117-6-120-12-15-30` | Couldn't read this dense code | The header read and the data did not. After the cells and pixels: bits a channel and the rate run together (`120` is 1 bit, rate 20/32), then how far the known cells landed from where they should for red, green and blue, as a percentage of the gap between two strengths. Under 20 reads easily; the bigger the number, the worse that colour came through. |
 
 ## What did not change
