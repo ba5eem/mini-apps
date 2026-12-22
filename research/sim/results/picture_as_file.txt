@@ -1,0 +1,13 @@
+ 2 levels per colour: PNG   52.7 KB | JPEG 90 full colour   52.7 KB | JPEG 85   25.5 KB | JPEG 75   24.7 KB | JPEG 60   23.3 KB
+ 4 levels per colour: PNG  105.5 KB | JPEG 90 full colour  105.5 KB | JPEG 85   26.9 KB | JPEG 75   25.7 KB | JPEG 60   23.2 KB
+ 8 levels per colour: PNG  158.2 KB | JPEG 90 full colour  152.3 KB | JPEG 85   27.3 KB | JPEG 75   25.7 KB | JPEG 60   22.7 KB
+16 levels per colour: PNG  210.9 KB | JPEG 90 full colour  164.9 KB | JPEG 85   27.6 KB | JPEG 75   26.0 KB | JPEG 60   22.6 KB
+  cells of 2x2 pixels, 2 levels: JPEG 85:  12.4 KB | JPEG 75:  12.2 KB
+  cells of 2x2 pixels, 4 levels: JPEG 85:  17.8 KB | JPEG 75:  17.3 KB
+  cells of 2x2 pixels, 8 levels: JPEG 85:  18.8 KB | JPEG 75:  18.1 KB
+  cells of 3x3 pixels, 2 levels: JPEG 85:   5.5 KB | JPEG 75:   5.5 KB
+  cells of 3x3 pixels, 4 levels: JPEG 85:   8.0 KB | JPEG 75:   7.9 KB
+  cells of 3x3 pixels, 8 levels: JPEG 85:   8.6 KB | JPEG 75:   8.4 KB
+  cells of 4x4 pixels, 2 levels: JPEG 85:   3.2 KB | JPEG 75:   3.2 KB
+  cells of 4x4 pixels, 4 levels: JPEG 85:   6.2 KB | JPEG 75:   6.2 KB
+  cells of 4x4 pixels, 8 levels: JPEG 85:   7.7 KB | JPEG 75:   7.5 KB

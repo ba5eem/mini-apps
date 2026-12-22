@@ -1,0 +1,69 @@
+# Pretend-photo simulations
+
+Everything here is a simulation. None of it is a measurement, and this kind of model has been too hopeful in this project before: the first colour-code simulator (`tools/color-sim.py`) passed codes a real iPhone then read one time in four. Use these numbers to decide what to measure, not what to claim.
+
+## What the model does
+
+1. **The screen.** Each screen pixel is drawn as three vertical stripes: red, green, blue. From `sim375.py` on, each stripe is also a little too bright or too dim, the same in every photo (the screen's own unevenness).
+2. **The lens.** A Gaussian blur, given in camera pixels.
+3. **The sensor.** The picture is sampled onto a slightly rotated grid, the colours are mixed the way a camera's filters mix them, each photosite keeps one colour (a Bayer mosaic), and noise is added that grows with brightness.
+4. **The reader.** Fills in the mosaic, looks up each cell at its known place plus an alignment error it doesn't know about, and passes the samples around that place through a small linear filter trained on 40 to 45% of the cells, whose contents it is told.
+5. **The score.** Mutual information between what was shown and what was read, measured on the rest of the cells: how many bits per pixel the photo really carries.
+6. **Payload.** Pixels × (1 − overhead) × bits per pixel × 0.85 ÷ 8,000 gives KB. Overhead is the share spent on the frame and known pixels: 6% in the first sweeps, 8% from `sim375.py` on. The 0.85 is what a good error-correcting code keeps of what the photo carries.
+
+Words used in the scripts and tables:
+
+- `m`: camera pixels per screen pixel.
+- `blur`: lens blur (sigma) in camera pixels.
+- `noise`: sensor noise as a share of full brightness.
+- `slip` or `align`: the alignment error the reader doesn't know about (rms), in screen pixels in the early sweeps and in camera pixels in `sweep2.py`.
+- `uneven`: how much each stripe's brightness is off (rms).
+- `M`: levels per colour light. M = 2 is 8 colours, 4 is 64, 8 is 512, 16 is 4,096.
+- `dual Y4 C4`: the proposal's layout, approximated: brightness changes every pixel, colour every 2 × 2 block.
+
+## Not modelled
+
+Crosstalk between neighbouring pixels inside the screen, the sparkle of a matte coating, brightness changing with viewing angle, the computer re-scaling the picture, glare, flicker bands, lens distortion and colour fringes, focus changing across a tilted code, a moving hand, and Apple's photo processing.
+
+## The scripts
+
+| Script | What it asks | Results |
+|---|---|---|
+| `repo_facts.js` | How big are the codes this project has really made? | `results/repo_facts.txt` |
+| `sim.py` | The model itself. Imported by the others. | |
+| `sweep.py blur` / `slip` / `size` | Ten layouts against blur, against alignment error, and at different numbers of cells | `out_blur.json`, `out_slip.json`, `out_size.json` |
+| `own_terms.py` | The proposal's layout on the proposal's own assumptions | `out_own.json` |
+| `sim375.py main` | A 375 × 375 code with 2 to 16 levels per light | `out375_main.json` |
+| `ideas.py` | Protecting coarse and fine bits separately; several photos of one still code | `out_ideas.json`, `ideas.txt` |
+| `sweep2.py` | A cell per real screen pixel on a 2× screen; a code taller than wide | `out_sweep2.json`, `sweep2.txt` |
+| `picture_as_file.py` | What survives when the picture is passed as a file and re-saved as JPEG | `picture_as_file.txt` |
+| `dictionary.py` | Would a shared dictionary in the reader make apps smaller? | `dictionary.txt` |
+| `tables.py` | Prints the tables for the first five from the JSON | `tables.txt` |
+
+The files in `results/` are the runs of 22 December 2026, kept as they came out. The random seeds are fixed, so a rerun on the same versions (Python 3.13, NumPy 2.5, SciPy 1.18) gives the same numbers.
+
+## Running them
+
+```bash
+pip install numpy scipy pillow
+pip install zstandard brotli pyppmd   # only for dictionary.py
+```
+
+```bash
+cd research/sim
+python3 sweep.py blur && python3 sweep.py slip && python3 sweep.py size
+python3 own_terms.py
+python3 sim375.py main
+python3 tables.py > results/tables.txt
+python3 ideas.py > results/ideas.txt
+python3 sweep2.py > results/sweep2.txt
+python3 picture_as_file.py > results/picture_as_file.txt
+python3 dictionary.py > results/dictionary.txt
+node repo_facts.js > results/repo_facts.txt
+```
+
+Each sweep takes a few minutes on four cores; `sim375.py main` takes about ten.
+
+## A trap to remember
+
+The first reader sampled a 5 × 5 patch around each cell. With that, the proposal's layout showed 24 to 38% colour errors in sharp focus, which looked like a flaw in the layout. It was the reader. With a 9 × 9 patch the errors went away, every layout was rerun, and the earlier numbers were thrown out. Any comparison of layouts is also a comparison of readers, so check the reader on an easy case first.

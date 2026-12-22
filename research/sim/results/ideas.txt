@@ -1,0 +1,30 @@
+good photo (desk monitor, sharp)
+  photos 1  levels  4:  6.00 bits/px  per bit, coarse to fine: 1.00 1.00   error 2.1%   square   82 KB   375x500  110 KB
+  photos 1  levels  8:  8.88 bits/px  per bit, coarse to fine: 1.00 1.00 0.96   error 2.0%   square  122 KB   375x500  163 KB
+  photos 1  levels 16: 11.03 bits/px  per bit, coarse to fine: 1.00 0.97 0.91 0.80   error 1.9%   square  152 KB   375x500  202 KB
+  photos 4  levels  4:  6.00 bits/px  per bit, coarse to fine: 1.00 1.00   error 1.2%   square   82 KB   375x500  110 KB
+  photos 4  levels  8:  9.00 bits/px  per bit, coarse to fine: 1.00 1.00 1.00   error 1.1%   square  124 KB   375x500  165 KB
+  photos 4  levels 16: 11.77 bits/px  per bit, coarse to fine: 1.00 1.00 0.99 0.93   error 1.1%   square  162 KB   375x500  216 KB
+  photos 8  levels  4:  6.00 bits/px  per bit, coarse to fine: 1.00 1.00   error 1.0%   square   82 KB   375x500  110 KB
+  photos 8  levels  8:  9.00 bits/px  per bit, coarse to fine: 1.00 1.00 1.00   error 0.9%   square  124 KB   375x500  165 KB
+  photos 8  levels 16: 11.88 bits/px  per bit, coarse to fine: 1.00 1.00 1.00 0.96   error 0.9%   square  163 KB   375x500  218 KB
+fair photo (laptop, softer)
+  photos 1  levels  4:  5.64 bits/px  per bit, coarse to fine: 0.99 0.89   error 5.9%   square   78 KB   375x500  103 KB
+  photos 1  levels  8:  6.88 bits/px  per bit, coarse to fine: 0.93 0.79 0.58   error 5.5%   square   95 KB   375x500  126 KB
+  photos 1  levels 16:  6.99 bits/px  per bit, coarse to fine: 0.89 0.73 0.48 0.24   error 5.3%   square   96 KB   375x500  128 KB
+  photos 4  levels  4:  5.99 bits/px  per bit, coarse to fine: 1.00 1.00   error 2.9%   square   82 KB   375x500  110 KB
+  photos 4  levels  8:  8.49 bits/px  per bit, coarse to fine: 1.00 0.97 0.86   error 2.7%   square  117 KB   375x500  156 KB
+  photos 4  levels 16:  9.83 bits/px  per bit, coarse to fine: 0.97 0.91 0.78 0.62   error 2.6%   square  135 KB   375x500  180 KB
+  photos 8  levels  4:  6.00 bits/px  per bit, coarse to fine: 1.00 1.00   error 2.3%   square   82 KB   375x500  110 KB
+  photos 8  levels  8:  8.70 bits/px  per bit, coarse to fine: 1.00 0.99 0.91   error 2.2%   square  120 KB   375x500  159 KB
+  photos 8  levels 16: 10.59 bits/px  per bit, coarse to fine: 0.99 0.95 0.86 0.74   error 2.1%   square  146 KB   375x500  194 KB
+poor photo (far, blurred, noisy)
+  photos 1  levels  4:  1.16 bits/px  per bit, coarse to fine: 0.28 0.11   error 28.9%   square   16 KB   375x500   21 KB
+  photos 1  levels  8:  1.10 bits/px  per bit, coarse to fine: 0.25 0.09 0.02   error 26.0%   square   15 KB   375x500   20 KB
+  photos 1  levels 16:  1.07 bits/px  per bit, coarse to fine: 0.24 0.09 0.02 0.01   error 24.6%   square   15 KB   375x500   20 KB
+  photos 4  levels  4:  1.60 bits/px  per bit, coarse to fine: 0.37 0.16   error 26.4%   square   22 KB   375x500   29 KB
+  photos 4  levels  8:  1.53 bits/px  per bit, coarse to fine: 0.34 0.14 0.03   error 23.8%   square   21 KB   375x500   28 KB
+  photos 4  levels 16:  1.49 bits/px  per bit, coarse to fine: 0.33 0.13 0.03 0.01   error 22.6%   square   20 KB   375x500   27 KB
+  photos 8  levels  4:  1.70 bits/px  per bit, coarse to fine: 0.39 0.17   error 25.9%   square   23 KB   375x500   31 KB
+  photos 8  levels  8:  1.63 bits/px  per bit, coarse to fine: 0.36 0.15 0.04   error 23.4%   square   22 KB   375x500   30 KB
+  photos 8  levels 16:  1.59 bits/px  per bit, coarse to fine: 0.35 0.14 0.03 0.01   error 22.3%   square   22 KB   375x500   29 KB
