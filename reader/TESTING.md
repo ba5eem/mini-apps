@@ -96,7 +96,7 @@ With the fifth build the cards and the button work. Orbit as a colour code (65 s
 
 | C12 | Scan the Orbit Plus colour code on the colour codes page | The found screen says Orbit Plus. It plays with sound, three hearts at the top left under the Close button, and a top-five table after losing. |
 
-The Plus shelf on the colour codes page has ten games, all bigger versions of library games. Ten more came out on 22 December 2026 and only Hill Rider opened on the phone, so those are now small games with ordinary black-and-white codes (rows C15a to C15c). Orbit Plus opened and played on the phone. The others have only run in a phone-sized browser.
+The Plus shelf on the colour codes page has ten games, all bigger versions of library games. Ten more came out on 22 December 2026 and only Hill Rider opened on the phone, so those are now small games with ordinary black-and-white codes (rows C15a to C15c). On 22 December 2026 all of them opened on the phone except Snake Plus, Doubles Plus and Mines Plus. All ten of the small games opened too.
 
 | C13 | Open each game on the Plus shelf in turn and scan its code | The found screen names that game. It plays, with sound, and nothing to tap sits under the Close button. |
 | C14 | In Mines Plus, hold a square | A flag appears after about a third of a second. |
