@@ -13,14 +13,29 @@ research/photos/
   2026-12-23-macbook-air-13/     the day, then the screen
     notes.md                     what was photographed and how (template below)
     IMG_0412.HEIC ...            the photos, exactly as the phone saved them
-    checked/                     what check.py wrote for each photo
+    IMG_0440.DNG ...             RAW photos: on your computer only, git leaves them out (see "Where the photos are kept")
+    checked/                     what check.py wrote for each photo, RAW ones included
 ```
 
 Photos are never edited, cropped, renamed or re-saved. A second look at the same screen on another day is a new folder.
 
+## Where the photos are kept
+
+**Here, in this repository.** The owner decided that on 22 December 2026. The original photos sit beside what was measured from them, and not in a separate repository.
+
+Three things follow, because this repository is public:
+
+- **What is pushed stays.** A file that is deleted later is still in the history, and anyone may have copied it by then. So every file is checked before it is committed, not after ("Getting them here whole", step 3).
+- **A photo says more than a place.** Every file also holds the phone's model and software version, the lens, the day and time it was taken, and how far the phone's clock was from world time. Those stay in, because the measurements use some of them, and `place.py` is only about the place. `check.py --facts` shows what a file says.
+- **Size.** An ordinary iPhone photo is about 2 to 5 MB, and a 48 MP one up to 10 MB. Rows 1 and 2 below are twelve photos, 24 to 60 MB. Every row but the RAW one makes thirty, 60 to 150 MB. The repository is about 70 MB on GitHub today, and GitHub asks that one stays under 1 GB. It warns about a file over 50 MiB and refuses one over 100 MiB, or over 25 MiB when added through the browser (`../prior-art.md`).
+
+**RAW files are the exception, for now.** One is about 12 to 75 MB, and row 6 is twelve of them: 150 to 900 MB, in the history for good. So git leaves `.dng` files in this folder out (`.gitignore`). Take them all the same and keep them where they are, in the session's folder on your computer, backed up as you back up anything else. `check.py` reads them there, and what it wrote is committed. Each result names its photo's size and SHA-256 fingerprint, so a result can always be tied to its file.
+
+That last paragraph is Claude's reading, not the owner's words. The owner chose "photos in this repo" in answer to a recommendation that kept RAW files out. If RAW files should be here too, take the line out of `.gitignore`. A third way, not tried: attach them to a GitHub release of this repository, which keeps them beside the project and out of its history (each file under 2 GiB).
+
 ## Before the first photo
 
-1. **Turn off the place.** This repository is public, and an iPhone writes where each photo was taken into the file. On the iPhone: Settings › Privacy & Security › Location Services › Camera › Never. Turn it back on afterwards if you use it.
+1. **Turn off the place.** This repository is public, and an iPhone writes where each photo was taken into the file. On the iPhone: Settings › Privacy & Security › Location Services › Camera › Never. Turn it back on afterwards if you use it. This is the only dependable way: a place cannot always be taken out of a file afterwards (step 3 of "Getting them here whole").
 2. **Clear what is around the screen.** The picture fills about a third of the photo. The rest shows the screen's edge and whatever is next to it.
 3. **Open the page** on the screen you will photograph: `research/chart/chart.html`, straight from the folder. It needs no network. The page was tested in Chromium, which Chrome is built on. Safari should do the same, and the grey squares in step 5 tell you whether it did.
 4. **Set the screen.** Wipe it. Brightness all the way up. True Tone and Night Shift off (System Settings › Displays). Plug the laptop in so it doesn't dim. Browser zoom at 100% (Command 0).
@@ -73,23 +88,33 @@ Chat apps and some ways of sharing shrink photos or turn them into JPEGs, and a 
    - Display settings used: (what the page said the screen was, for each)
    - Browser:
    - Phone: (model, iOS version). Camera app: . RAW app, if any:
-   - Room:
+   - Room (how it was lit, not where it is):
+   - RAW files, if any (they are not in the repository): how many, and where they are kept
    - Rows photographed:
    - Anything odd:
    ```
 
-3. Check the files before they go anywhere public. This is quick, and it reads only whether a place is there, never the place:
+3. **Check for a place before anything is committed.** This needs nothing installed:
 
    ```bash
-   python3 research/chart/check.py --facts research/photos/2026-12-23-macbook-air-13/*
+   python3 research/chart/place.py research/photos/2026-12-23-macbook-air-13
    ```
 
-   It lists each file's size, camera and exposure, so a shrunk or converted photo shows up at once. It fails if any file says where it was taken. One way to take the place out and change nothing else is `exiftool -gps:all= -overwrite_original FILE` (`brew install exiftool`). Don't do it by re-saving the photo in Preview or Photos: that compresses the photo again.
-4. Commit the folder and push it, or tell Claude it is there.
+   It prints one line a file and fails unless it can pass every one. It does not pass a file that says where it was taken, a photo whose details it cannot follow, a kind of file it does not know, or a video. A video is never passed: it has sound, nothing here measures one, and a `.MOV` beside a photo means Live Photo was on. Leave it out. It never prints the place. Nothing in the folder is committed until it passes.
 
-Setting up Python for step 3 is in `../chart/README.md`. If you'd rather not, leave step 3 out, make sure of step 1 of "Before the first photo", and Claude runs the checker in its own session.
+   **Try it once on a photo that does have a place**, so that you have seen it refuse one of your own phone's files. Pick an old photo that shows a map when you swipe up on it in Photos, AirDrop it to the Mac with Location left on under Options, and run `python3 research/chart/place.py ~/Downloads/IMG_1234.HEIC` (Downloads is where AirDrop puts it, outside the repository). It should say "SAYS WHERE IT WAS TAKEN". It has been tested on other people's iPhone photos and never on yours (`../chart/README.md`, "The check for a place"), and your test photos should give it nothing to find.
 
-Size: an ordinary iPhone photo is 2 to 5 MB, a 48 MP one up to 10 MB, a RAW file 12 to 75 MB. GitHub refuses files over 100 MB. The repository is about 50 MB today, so a few sessions of ordinary photos are fine and a habit of RAW files is not. If this folder grows past a few hundred MB, the originals should move to their own repository and this folder keep the results.
+   If it refuses a test photo, turn Location Services off for the Camera and take the photo again. Taking the place out afterwards is second best: `exiftool '-gps*=' -overwrite_original FILE` (`brew install exiftool`) leaves the picture untouched, but on one of the nine photos it was tried on, from an iPhone XS, it left a second copy of the position in the file. So run `place.py` again afterwards, and leave out any file it still refuses. Don't re-save a photo in Preview or Photos: that compresses it again.
+4. **Look at each photo.** `place.py` reads what a file says, not what the picture shows. A glossy screen can show the room, a window or you. The white around the test picture is the place to look.
+5. Commit the folder and push it, or tell Claude it is there. RAW files stay behind by themselves.
+
+To see each photo's size, camera and exposure, so that a shrunk or converted photo shows up at once:
+
+```bash
+python3 research/chart/check.py --facts research/photos/2026-12-23-macbook-air-13/IMG_*
+```
+
+That needs Python set up as `../chart/README.md` says. If you'd rather not, Claude does it in its own session.
 
 ## Checking them
 
@@ -101,6 +126,8 @@ python3 research/chart/check.py research/photos/2026-12-23-macbook-air-13/IMG_* 
 About a minute a photo. For each one it writes three files into `checked/`: a few plain lines (`.check.txt`), every number (`.check.json`), and a picture of the photo straightened beside what was shown and where the reading went wrong (`.check.png`). How to read them is in `../chart/README.md`.
 
 A photo the checker can't read is still worth keeping. It says why it failed, and the script has only ever met pretend photos, so the first real ones may well find something it gets wrong.
+
+Before `checked/` is committed, run `place.py` on the folder once more. What the checker writes should hold no place: that was tried with a pretend photo that had one (`../chart/README.md`). The second run costs a second and covers anything else that has landed in the folder since.
 
 ## Afterwards
 

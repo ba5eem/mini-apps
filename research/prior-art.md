@@ -41,6 +41,15 @@ Everything outside this repository that the research leans on, with what it was 
 | [Apple Community: Scaling MacBook Air internal display without changing the resolution](https://discussions.apple.com/thread/256083056) | On a 13-inch MacBook Air (2,560 × 1,664 real pixels) the setting that "looks like 1470 × 956" is drawn 2,940 × 1,912 and scaled down to fit. Only 2,560 × 1,664 and "looks like 1280 × 832" put one drawn pixel on one real pixel. | Users' answers, as a search summarised them. The page itself was not read. Used for `chart/rescale.py` (log entry E16). |
 | [BetterDisplay wiki: MacOS scaling, HiDPI, LoDPI explanation](https://github.com/waydabber/BetterDisplay/wiki/MacOS-scaling,-HiDPI,-LoDPI-explanation) | The same: a Mac draws at twice the size it "looks like" and scales that to the screen's real pixels. | A developer's write-up, from a search summary. Two searches found nothing that names the blend a Mac uses when it scales, so `chart/pretend.py` guesses. |
 
+## Keeping photos in a public repository
+
+| Source | What it shows | Trust |
+|---|---|---|
+| [GitHub Docs: About large files on GitHub](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) | GitHub warns about a file over 50 MiB, blocks one over 100 MiB, and takes at most 25 MiB through the browser. It recommends a repository stays under 1 GB, and strongly under 5 GB. | GitHub's own page, read on 22 December 2026. |
+| [GitHub Docs: About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) | A file attached to a release must be under 2 GiB, with no limit on a release's total size. | GitHub's own page, read on 22 December 2026. Not tried. |
+| [ExifTool](https://exiftool.org/) 13.69, by Phil Harvey, as packaged in `exiftool-vendored.pl` on npm | The second opinion and the second writer in `chart/place-test.py`. It cannot take a position out of every part of every HEIC file (E21). Its list of what an iPhone keeps in its own private notes (`lib/Image/ExifTool/Apple.pm`, 42 names) has nothing about a place in it. | The program most people use for this. Run here, not only read about. The list is what its author has worked out, not Apple's word. |
+| The test pictures of [Pillow](https://pypi.org/project/pillow/) 13.0.0, [pillow-heif](https://pypi.org/project/pillow-heif/) 1.9.0 and [piexif](https://pypi.org/project/piexif/) 1.1.3 (their source packages on PyPI) | 1,153 files, among them photos with a position from an iPhone XS, an iPhone 13 Pro, an Apple Vision Pro, a Samsung Galaxy S25 Ultra, a Xiaomi and a Google Pixel 6, one from a Samsung Galaxy S24 Ultra with its position left blank, and one from a Xiaomi Redmi Note 9S with an empty GPS list. Used to test `chart/place.py`. | Other people's real files. They are not copied into this repository; `chart/results/place/place-test.json` has the fingerprint of each one that matters. |
+
 ## Needing fewer bytes
 
 | Source | What it shows | Trust |

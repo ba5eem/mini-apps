@@ -52,7 +52,7 @@ The tool that settles it is built: a test picture and a script that reads photos
 | `prior-art.md` | Every outside source, what it was used for and how far to trust it |
 | `sim/` | Pretend-photo simulations and their results (`sim/README.md`) |
 | `chart/` | The test picture for real screens and the script that reads photos of it (`chart/README.md`) |
-| `photos/` | Real photos of the test picture and what was measured from them (`photos/README.md`) |
+| `photos/` | Real photos of the test picture and what was measured from them (`photos/README.md`). The original photos are kept here, by the owner's choice, and each is checked before it is committed, because this repository is public. |
 
 ## Rules for this folder
 
