@@ -17,6 +17,8 @@
 .plus figure{margin:4px 0 20px}
 .plus .qr{padding:8px;margin:0;border-radius:10px}
 .plus .qr img{width:calc(var(--n)*3px)}
+.tag{display:inline-block;background:var(--ink);color:var(--c);border-radius:6px;padding:2px 8px;margin-right:8px;font:700 14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.tagline{margin:0 0 10px;font-weight:600}
 .beam{margin-top:24px}
 .beam .qr{padding:12px;margin:0;border-radius:10px}
 .beam canvas{display:block;width:calc(var(--n)*4px);max-width:none;height:auto;image-rendering:pixelated}
