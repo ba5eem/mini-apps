@@ -312,7 +312,9 @@ struct ScannerView: UIViewControllerRepresentable {
                 shots.last = picture
                 // The first picture gets a quick look, and the last one a long look.
                 let thorough = number == ScannerView.pictures
-                let result = await Task.detached(operation: { denseReading(in: picture.image, thorough: thorough, markers: markers) }).value
+                // What the picture before could not read is only tried again in one that carries more.
+                let failed = best.map { [$0] } ?? []
+                let result = await Task.detached(operation: { denseReading(in: picture.image, thorough: thorough, markers: markers, failed: failed) }).value
                 shots.took.reading += Date.now.timeIntervalSince(taken)
                 switch result {
                 case .success(let read):
@@ -354,9 +356,9 @@ private nonisolated struct Picture: @unchecked Sendable {
 }
 
 /// The dense code in a picture and what it looked like there, or why there wasn't one to read.
-/// `thorough` and `markers` are as in `Dense.read(width:height:step:thorough:markers:cut:)`.
-nonisolated func denseReading(in image: CIImage, thorough: Bool = true, markers: Set<String> = []) -> Result<Dense.Read, Dense.Miss> {
-    do { return .success(try Dense.reading(image, thorough: thorough, markers: markers)) } catch { return .failure(error) }
+/// `thorough`, `markers` and `failed` are as in `Dense.reading(width:height:step:thorough:markers:failed:cut:)`.
+nonisolated func denseReading(in image: CIImage, thorough: Bool = true, markers: Set<String> = [], failed: [Dense.Miss] = []) -> Result<Dense.Read, Dense.Miss> {
+    do { return .success(try Dense.reading(image, thorough: thorough, markers: markers, failed: failed)) } catch { return .failure(error) }
 }
 
 /// The bytes of the dense code in a picture, or why there wasn't one to read.

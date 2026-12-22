@@ -733,14 +733,122 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
         #expect(!Dense.couldRead(carries: 57, r: 19) && Dense.couldRead(carries: 64, r: 19))
         #expect(!Dense.couldRead(carries: 44, r: 13) && Dense.couldRead(carries: 45, r: 13))
         #expect(Dense.couldRead(carries: 100, r: 30) && !Dense.couldRead(carries: 0, r: 4))
-        // Smoothed too far for either way, the miss reports the way that came nearer.
+        // With 12 hundredths more than the rate, it should read at once.
+        #expect(!Dense.couldRead(carries: 52, r: 13, over: 12) && Dense.couldRead(carries: 53, r: 13, over: 12))
+        // Sixteen strengths need more than a smoothed picture has. Smoothed too far for either way,
+        // the miss reports the way that came nearer.
+        let (fine, fineSide) = Self.picture(of: Self.sixteen, across: Self.across, scale: 8)
         do {
-            _ = try Dense.reading(Self.smoothedColour(sharp, side: side, sigma: 12), width: side, height: side)
+            _ = try Dense.reading(Self.smoothedColour(fine, side: fineSide, sigma: 12), width: fineSide, height: fineSide)
             #expect(Bool(false), "a picture with its colour smoothed away read")
         } catch {
             #expect(error.stage == .unreadable && error.way != nil && error.carries < 50)
             #expect(error.code.hasSuffix("-\(error.way?.rawValue ?? "?")\(error.carries)"))
         }
+    }
+
+    /// With nearly all its colour smoothed away, a picture still carries about a fifth of each bit, in
+    /// its brightness, and this code has so little in it that it needs less. The decoder gets there:
+    /// it weighs every bit for what it is worth, and trains again on its own best guess when a try
+    /// falls a little short. (Here the first two tries each leave a few bits wrong.)
+    @Test func readsAPictureThatCarriesLittleMoreThanTheCodeNeeds() throws {
+        let (sharp, side) = Self.picture(of: Self.marked, across: Self.markedAcross, scale: 8)
+        let read = try Dense.reading(Self.smoothedColour(sharp, side: side, sigma: 40), width: side, height: side)
+        #expect(String(decoding: read.data, as: UTF8.self) == Self.markedText)
+        #expect(read.look.carries < 30)
+    }
+
+    /// The long sums are for the look that has most to go on. A picture that should read at once is
+    /// read wherever it is seen. One that only might is left when a closer look at the same code is
+    /// to come, and when a look that carried as much has been tried already and did not read.
+    @Test func savesTheLongSumsForTheLookThatCarriesMost() throws {
+        let (sharp, side) = Self.picture(of: Self.sixteen, across: Self.across, scale: 8)
+        let dim = Self.smoothedColour(sharp, side: side, sigma: 6.5)
+        let read = try Dense.reading(dim, width: side, height: side)
+        #expect(String(decoding: read.data, as: UTF8.self) == Self.sixteenText)
+        let carries = read.look.carries
+        #expect(Dense.couldRead(carries: carries, r: 4) && !Dense.couldRead(carries: carries, r: 4, over: 12))
+        // A closer look is to come: this one is not tried, and the miss says what it carried.
+        var miss = Dense.Miss.noCode
+        do {
+            _ = try Dense.reading(dim, width: side, height: side, closer: true)
+            #expect(Bool(false), "the long sums were done though a closer look was to come")
+        } catch {
+            #expect(error.stage == .unreadable && error.across == Self.across && error.carries == carries)
+            miss = error
+        }
+        // A look that carried as much has already failed: not tried either.
+        do {
+            _ = try Dense.reading(dim, width: side, height: side, failed: [miss])
+            #expect(Bool(false), "the long sums were done though a look that carried as much had failed")
+        } catch {
+            #expect(error.stage == .unreadable && error.carries == carries)
+        }
+        // One that carried less had failed, or one of another code: this is worth trying.
+        var less = miss
+        less.carries = carries - 1
+        let afterLess = try Dense.reading(dim, width: side, height: side, failed: [less])
+        #expect(afterLess.data == read.data)
+        var another = miss
+        another.r = 5
+        let afterAnother = try Dense.reading(dim, width: side, height: side, failed: [another])
+        #expect(afterAnother.data == read.data)
+        // A sharp picture reads whatever came before and whatever is to come.
+        var all = miss
+        all.carries = 100
+        let clear = try Dense.reading(sharp, width: side, height: side, closer: true, failed: [all])
+        #expect(clear.data == read.data)
+    }
+
+    /// In a photograph, a code that only might read is tried once, with every pixel the camera gave it,
+    /// and not first at the middling size. If the closer look turns out to carry less, the first look
+    /// is tried after all. And what one photograph could not read, the next does not try again unless
+    /// it carries more.
+    @Test func triesACodeThatOnlyMightReadWhereItCarriesMost() throws {
+        let scale = 22
+        let (sharp, side) = Self.picture(of: Self.sixteen, across: Self.across, scale: scale)
+        let dim = Self.smoothedColour(sharp, side: side, sigma: 6.5 * Double(scale) / 8)
+        let dimmer = Self.smoothedColour(sharp, side: side, sigma: 12 * Double(scale) / 8)
+        var looks: [Double] = []
+        /// A part of `photo`, or of `close` when every pixel is asked for.
+        func cutter(_ photo: [UInt8], close: [UInt8]) -> (Dense.Box, Double) -> Dense.Pixels? {
+            { part, wanted in
+                looks.append(wanted)
+                let shrink = max(1, part.longer / wanted), w = Int(part.width / shrink), h = Int(part.height / shrink)
+                let from = shrink == 1 ? close : photo
+                var bytes = [UInt8](repeating: 255, count: w * h * 3)
+                for y in 0..<h {
+                    for x in 0..<w {
+                        let px = min(side - 1, Int(part.x + Double(x) * shrink)), py = min(side - 1, Int(part.y + Double(y) * shrink))
+                        for c in 0..<3 { bytes[(y * w + x) * 3 + c] = from[(py * side + px) * 3 + c] }
+                    }
+                }
+                return (bytes, w, h)
+            }
+        }
+        // The code's part is bigger than the middling size, so a closer look can follow the first.
+        #expect(side > 1200)
+        let read = try Dense.reading(width: Double(side), height: Double(side), thorough: false, cut: cutter(dim, close: dim))
+        #expect(String(decoding: read.data, as: UTF8.self) == Self.sixteenText)
+        #expect(read.look.pixels == scale)
+        #expect(!Dense.couldRead(carries: read.look.carries, r: 4, over: 12))
+        // The closer look carries less than the first did, and too little: the first is tried after all.
+        looks = []
+        let back = try Dense.reading(width: Double(side), height: Double(side), thorough: false, cut: cutter(dim, close: dimmer))
+        #expect(back.data == read.data && back.look.pixels < scale)
+        #expect(looks == [1000, 1200, 2400, 1200])
+        // A photograph before this one could not read a look that carried as much: nothing is tried.
+        var failed = Dense.Miss(stage: .unreadable, across: Self.across, m: 4, r: 4)
+        failed.carries = max(read.look.carries, back.look.carries)
+        do {
+            _ = try Dense.reading(width: Double(side), height: Double(side), thorough: false, failed: [failed], cut: cutter(dim, close: dim))
+            #expect(Bool(false), "a look that carried no more than one that had failed was tried")
+        } catch {
+            #expect(error.stage == .unreadable && error.carries <= failed.carries)
+        }
+        // A sharp photograph reads at the first look.
+        let clear = try Dense.reading(width: Double(side), height: Double(side), thorough: false, failed: [failed], cut: cutter(sharp, close: sharp))
+        #expect(clear.data == read.data && clear.look.pixels < scale)
     }
 
     @Test func readsItAnyWayUp() throws {
@@ -871,5 +979,37 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
         let found = code.decoded(sure)
         #expect(found.ok)
         #expect(found.bits == word)
+        #expect(found.failing == 0)
+    }
+
+    /// A long word as a phone's picture gives it: one bit in three clear, as green is, and the rest not
+    /// much better than a coin toss, as red and blue are. Taken together the bits carry enough, and
+    /// the decoder mends them. The quicker decoder this replaced could not: it took the least sure bit
+    /// of each check at its word, and a weak bit is not worth that.
+    @Test func mendsALongWordOfWeakBits() {
+        let bits = 24_000, message = 9_750
+        let code = Dense.Code(bits: bits, message: message)
+        var random = Dense.Random(2026)
+        var word = [UInt8](repeating: 0, count: bits)
+        for k in 0..<message { word[k] = UInt8(random.next() >> 31) }
+        word = code.encoded(word)
+        func noise() -> Double {
+            let a = (Double(random.next()) + 1) / 4_294_967_297, b = Double(random.next()) / 4_294_967_296
+            return (-2 * log(a)).squareRoot() * cos(2 * Double.pi * b)
+        }
+        // Each bit is sent as +1 or -1 and seen with noise added. How sure that makes it is 2 x seen / noise squared.
+        func seen(_ spread: Double) -> [Float] {
+            (0..<bits).map { j in
+                let s = j % 3 == 1 ? 0.45 : spread
+                let value: Double = (word[j] == 0 ? 1 : -1) + s * noise()
+                return Float(2 * value / (s * s))
+            }
+        }
+        let found = code.decoded(seen(1.63))
+        #expect(found.ok && found.failing == 0)
+        #expect(found.bits == word)
+        // Noise that leaves too little says so, with the count of checks that still fail.
+        let lost = code.decoded(seen(4))
+        #expect(!lost.ok && lost.failing > 0)
     }
 }

@@ -10,11 +10,12 @@ nonisolated extension Dense {
         try reading(image, thorough: thorough, markers: markers).data
     }
 
-    /// As `read`, and also what the code looked like in the picture.
-    static func reading(_ image: CIImage, thorough: Bool = true, markers: Set<String> = []) throws(Miss) -> Read {
+    /// As `read`, and also what the code looked like in the picture. `failed` is what the pictures
+    /// before this one ended in, as in `reading(width:height:step:thorough:markers:failed:cut:)`.
+    static func reading(_ image: CIImage, thorough: Bool = true, markers: Set<String> = [], failed: [Miss] = []) throws(Miss) -> Read {
         let all = image.extent
         guard !all.isInfinite, !all.isEmpty else { throw .noCode }
-        return try reading(width: all.width, height: all.height, step: 4, thorough: thorough, markers: markers) { part, side in
+        return try reading(width: all.width, height: all.height, step: 4, thorough: thorough, markers: markers, failed: failed) { part, side in
             // Core Image counts up from the bottom of a picture, and the pixels count down from the top.
             let place = CGRect(x: all.minX + part.x, y: all.maxY - part.y - part.height, width: part.width, height: part.height)
             return pixels(of: image.cropped(to: place.intersection(all)), side: side)

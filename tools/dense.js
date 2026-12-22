@@ -114,34 +114,50 @@ const ldpcEncode = (code, word) => { // word: N bits with the message in the fir
   for (let i = 0, run = 0; i < M; i++) word[K + i] = run ^= sums[i];
   return word;
 };
-// Layered normalised min-sum. llr[j] > 0 means bit j is probably 0. Returns the bits, and whether every check holds.
-// The count of checks that fail falls fast when the decoder is getting there, by a quarter or more every few
-// rounds in every read that came good in the tests. When it is not 5% lower than it was 5 rounds before, the
-// decoder is going nowhere and stops: a picture that cannot be read should say so quickly.
-const ldpcDecode = (code, llr, rounds = 60) => {
+// phi(x) = -log(tanh(x / 2)), which the decoder needs for every bit of every check: a table of it for x from 0 to
+// 32 in steps of 1/256, each taken at its middle. phi undoes itself, so the one table serves both ways.
+const PHI_STEPS = 256, PHI = Float32Array.from({ length: 32 * PHI_STEPS }, (_, i) => -Math.log(Math.tanh((i + .5) / (2 * PHI_STEPS))));
+// Layered sum-product. llr[j] > 0 means bit j is probably 0. Returns the bits, whether every check holds, and how
+// many do not.
+//
+// Each check tells each of its bits what the others add up to, and how surely. Working that out exactly takes phi
+// of each bit. The decoder this replaced (min-sum) took the least sure of the other bits at four fifths of its
+// word instead, which is quicker and nearly as good when most bits are clear. A phone's picture is not like that:
+// its red and blue bits are little better than a coin toss, and there the short cut needed the picture to carry
+// far more than the code's rate asks for.
+//
+// The count of checks that fail falls fast when the decoder is getting there, and creeps when it is working
+// through a hard word. When 20 rounds have not taken a thousandth off it, the decoder is going nowhere and stops.
+const ldpcDecode = (code, llr, rounds = 100) => {
   const { N, M, start, bits } = code, post = Float32Array.from(llr), msg = new Float32Array(bits.length), out = new Uint8Array(N);
-  const failed = new Float64Array(rounds);
-  let ok = false, round = 0;
-  for (; round < rounds && !ok && !(round > 5 && failed[round - 1] > .95 * failed[round - 6]); round++) {
+  const failed = new Float64Array(Math.max(1, rounds)), last = PHI.length - 1;
+  let ok = false, round = 0, failing = M;
+  for (; round < rounds && !ok && !(round > 20 && failed[round - 1] > .999 * failed[round - 21]); round++) {
     for (let i = 0; i < M; i++) {
-      let min1 = Infinity, min2 = Infinity, where = -1, sign = 0;
+      // phi of each bit as it stands without this check's last word, and their sum.
+      let total = 0, sign = 0;
       for (let e = start[i]; e < start[i + 1]; e++) {
-        const q = post[bits[e]] -= msg[e], a = q < 0 ? -q : q;
+        const b = bits[e], q = Math.fround(post[b] - msg[e]);
+        post[b] = q;
         if (q < 0) sign ^= 1;
-        if (a < min1) { min2 = min1; min1 = a; where = e; } else if (a < min2) min2 = a;
+        const part = PHI[Math.min(last, Math.trunc(Math.abs(q) * PHI_STEPS))];
+        msg[e] = part; total += part;
       }
-      min1 *= .8; min2 *= .8;
+      // To each bit: phi of the sum over the others, which is how sure they are together. Below the table's first
+      // step, phi(x) is -log(x / 2) to a hair.
       for (let e = start[i]; e < start[i + 1]; e++) {
-        const q = post[bits[e]], mag = e === where ? min2 : min1, m = (q < 0 ? 1 : 0) ^ sign ? -mag : mag;
-        msg[e] = m; post[bits[e]] = q + m;
+        const b = bits[e], q = post[b], others = total - msg[e];
+        const size = others * PHI_STEPS >= 1 ? PHI[Math.min(last, Math.trunc(others * PHI_STEPS))] : Math.fround(Math.min(30, -Math.log(Math.max(others, 1e-13) / 2)));
+        const m = (q < 0 ? 1 : 0) ^ sign ? -size : size;
+        msg[e] = m; post[b] = q + m;
       }
     }
-    let failing = 0;
+    failing = 0;
     for (let i = 0; i < M; i++) { let x = 0; for (let e = start[i]; e < start[i + 1]; e++) x ^= post[bits[e]] < 0 ? 1 : 0; failing += x; }
     ok = failing === 0; failed[round] = failing;
   }
   for (let j = 0; j < N; j++) out[j] = post[j] < 0 ? 1 : 0;
-  return { bits: out, ok, rounds: round };
+  return { bits: out, ok, rounds: round, failing };
 };
 
 // ---------- writing ----------
@@ -414,7 +430,7 @@ const turned = (cell, T, turn) => {
 // bits are the message, so the picture must carry at least that share of each bit, and no pretend photo has read
 // with less than 8 hundredths more. The figure comes from the cells the fit was made on, which flatters it, so
 // this errs towards trying.
-const couldRead = (carries, r) => carries * 32 >= r * 100 + 4 * 32;
+const couldRead = (carries, r, over = 4) => carries * 32 >= r * 100 + over * 32, AT_ONCE = 12;
 
 // Samples (T x T x 3 floats, any scale, the right way up) -> { bytes (null if they can't be read without doubt),
 // scatter, carries }. The samples are light, or the picture's numbers when `numbers` says so. `scatter` is how
@@ -422,8 +438,12 @@ const couldRead = (carries, r) => carries * 32 >= r * 100 + 4 * 32;
 // the gap between two strengths. It is no guide to a poor picture: once cells can't be told apart the fit pulls
 // them all to the middle and the scatter falls again. `carries` is the guide there: how many hundredths of each
 // bit the known cells say the picture carries. With `measure`, those two are all that is worked out.
-// Options: taps (side of the equaliser's window in cells), rounds (LDPC), passes (how many times to re-train on its own answer).
-const attempt = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats, numbers = false, measure = false } = {}) => {
+// Options: taps (side of the equaliser's window in cells), rounds (LDPC, the most in one try), passes (the most tries).
+// Each try after the first is trained on every cell with the last try's best guess. After the second, only a near miss
+// gets a third, with no more than 4 in 100 of the checks failing, and after that only a nearer one, with no more than 1
+// in 100: on pretend photos a big code that three tries had not read was hardly ever read by more, and a small one with
+// a few stubborn bits left often was.
+const attempt = (S, T, head, { taps = 5, rounds = 100, passes = 6, stats, numbers = false, measure = false } = {}) => {
   const n = T - 2 * RINGS, { m, r, length } = head, marker = !!head.marker;
   if (marker && n < MARK_MIN) throw new Error('The header does not make sense.');
   const p = plan(n, m, r, marker), { levels, N, K } = p;
@@ -518,7 +538,7 @@ const attempt = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats, numbers
       for (let i = 0; i < body.length * 8; i++) if (found.bits[i]) body[i >> 3] |= 128 >> (i & 7);
       if (crc32(body.subarray(0, length)) === body.readUInt32BE(length)) { result = body.subarray(0, length); break; }
     }
-    if (pass + 1 === passes) break;
+    if (pass + 1 === passes || (pass > 0 && found.failing * (pass === 1 ? 25 : 100) > code.M)) break;
     // Not yet. Train again on every cell, using this attempt's best guess at each: far more cells to learn from,
     // and most guesses are right even when the whole did not decode.
     const guess = new Uint8Array(N); for (let j = 0; j < N; j++) guess[to[j]] = found.bits[j] ^ flip[j];
@@ -564,16 +584,21 @@ const decodePhoto = (img, w, h, options = {}) => {
   const promise = ways.map(({ way, cells }) => attempt(cells, T, head, { ...options, stats: undefined, numbers: way === 'numbers', measure: true }));
   const order = promise[1].carries > promise[0].carries ? [1, 0] : [0, 1];
   if (options.stats) Object.assign(options.stats, { way: ways[order[0]].way, carries: promise[order[0]].carries, scatter: promise[order[0]].scatter });
+  let beaten = -1;
   for (const index of order) {
-    if (!couldRead(promise[index].carries, head.r)) continue;
+    const carried = promise[index].carries;
+    if (!couldRead(carried, head.r)) continue;
+    // A way that carries no more than one that has just failed is only worth the sums if it should read at once.
+    if (!couldRead(carried, head.r, AT_ONCE) && carried <= beaten) continue;
     const { way, cells } = ways[index], stats = options.stats ? {} : undefined, found = attempt(cells, T, head, { ...options, stats, numbers: way === 'numbers' });
     if (found.bytes) { if (options.stats) Object.assign(options.stats, stats, { way, carries: found.carries, scatter: found.scatter }); return found.bytes; }
     if (options.stats && index === order[0]) Object.assign(options.stats, stats);
+    beaten = Math.max(beaten, carried);
   }
   throw new Error('Could not read the code.');
 };
 
-Object.assign(exports, { MARK_START, markerText, encode, png, decodePhoto, decodeSamples, attempt, couldRead, locate, sample, cellsAcross, readHeader, plan, perm, scramble, codeOf, ldpcEncode, ldpcDecode, rng, below, crc32 });
+Object.assign(exports, { MARK_START, markerText, encode, png, decodePhoto, decodeSamples, attempt, couldRead, AT_ONCE, locate, sample, cellsAcross, readHeader, plan, perm, scramble, codeOf, ldpcEncode, ldpcDecode, rng, below, crc32 });
 
 if (require.main === module) {
   const fs = require('fs'), [verb, file, out, ...rest] = process.argv.slice(2), opt = name => { const i = rest.indexOf('--' + name); return i < 0 ? undefined : +rest[i + 1]; };

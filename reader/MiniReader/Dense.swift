@@ -138,6 +138,12 @@ nonisolated enum Dense {
     /// Each number from 0 to 255 as itself, for measuring a picture in its own numbers.
     private static let plain: [Double] = (0..<256).map { Double($0) }
 
+    /// phi(x) = -log(tanh(x / 2)), which the error-correcting decoder needs for every bit of every check
+    /// (see `Code.decoded`): a table of it for x from 0 to 32 in steps of 1/256, each taken at its middle.
+    /// phi undoes itself, so the one table serves both ways.
+    static let phiSteps = 256
+    static let phi: [Float] = (0..<32 * phiSteps).map { Float(-log(tanh((Double($0) + 0.5) / Double(2 * phiSteps)))) }
+
     /// The bytes a dense code in a picture holds. `pixels` is `width` x `height` pixels of `step` bytes
     /// each, red, green and blue first.
     static func read(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) throws(Miss) -> Data {
@@ -145,7 +151,14 @@ nonisolated enum Dense {
     }
 
     /// As `read`, and also what the code looked like in the picture.
-    static func reading(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) throws(Miss) -> Read {
+    ///
+    /// The cells of known colour say how much a picture carries before any of the long sums are done,
+    /// and the sums are kept for the look that has most to go on. A picture that should read at once
+    /// is read. One that only might is left alone in two cases, and the miss then says what it
+    /// carried: when `closer` says that a closer look at the code will follow if it fills this
+    /// picture, and when one of the looks in `failed` was at this code, carried as much and did not
+    /// read.
+    static func reading(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3, closer: Bool = false, failed: [Miss] = []) throws(Miss) -> Read {
         guard width > 8, height > 8, step >= 3, pixels.count >= width * height * step else { throw .noCode }
         let picture = Picture(pixels: pixels, w: width, h: height, step: step)
         var miss = Miss.noCode
@@ -181,12 +194,19 @@ nonisolated enum Dense {
                 miss.scatter = promise[order[0]].scatter
                 miss.way = ways[order[0]].way
                 miss.carries = promise[order[0]].carries
+                let waits = closer && fillsPicture(across: across, pixels: miss.pixels, side: max(width, height))
+                // The most that a look at this code carried and could not be read from.
+                let same = failed.filter { $0.stage == .unreadable && $0.across == across && $0.m == head.m && $0.r == head.r }
+                var beaten: Int = same.map(\.carries).max() ?? -1
                 for index in order where couldRead(carries: promise[index].carries, r: head.r) {
+                    let carried = promise[index].carries
+                    if !couldRead(carries: carried, r: head.r, over: atOnce) && (waits || carried <= beaten) { continue }
                     let found = decode(ways[index].cells, across, head, numbers: ways[index].way == .numbers)
                     if let data = found.data {
                         let look = Look(across: across, pixels: miss.pixels, m: head.m, r: head.r, scatter: found.scatter, way: ways[index].way, carries: found.carries)
                         return Read(data: data, look: look)
                     }
+                    beaten = max(beaten, carried)
                 }
                 throw miss
             }
@@ -357,7 +377,11 @@ nonisolated enum Dense {
 
     /// As `read`, and also what the code looked like in the part it was read from. A miss says which
     /// part of the photograph it was in.
-    static func reading(width: Double, height: Double, step: Int = 3, thorough: Bool = true, markers: Set<String> = [],
+    ///
+    /// The long sums are done once for a code that only might read, on the look that carries most
+    /// (see `reading(_:width:height:step:closer:failed:)`). `failed` is what the photographs before
+    /// this one ended in: a look that carries no more than one of those did is not tried again.
+    static func reading(width: Double, height: Double, step: Int = 3, thorough: Bool = true, markers: Set<String> = [], failed: [Miss] = [],
                         cut: (_ part: Box, _ side: Double) -> Pixels?) throws(Miss) -> Read {
         guard width > 8, height > 8, let small = cut(Box(x: 0, y: 0, width: width, height: height), 1000) else { throw .noCode }
         // How many pixels of the photograph one pixel of the small copy stands for.
@@ -379,6 +403,8 @@ nonisolated enum Dense {
         // Parts a code filled and that did not read with every pixel. A wider part that holds one of
         // these can only show the same code smaller, so it is not looked at.
         var spent: [Box] = []
+        // The looks that were tried and did not read, in this photograph and the ones before it.
+        var failed = failed
         let middling = 1200.0, full = 2400.0
 
         /// What one look at one part gave.
@@ -391,15 +417,18 @@ nonisolated enum Dense {
             /// `fills` is true for a dense code that fills its part and will not read.
             case missed(Miss, fills: Bool)
         }
-        func look(_ part: Box, _ side: Double) -> Seen {
+        /// With `closer`, a closer look at the part will follow if a code fills this one.
+        func look(_ part: Box, _ side: Double, closer: Bool = false) -> Seen {
             guard let pixels = cut(part, side) else { return .nothing }
             do {
-                let found = try reading(pixels.bytes, width: pixels.width, height: pixels.height, step: step)
+                let found = try reading(pixels.bytes, width: pixels.width, height: pixels.height, step: step, closer: closer, failed: failed)
                 let mark = marker(for: found.data).uppercased()
                 return wanted.isEmpty || wanted.contains(mark) ? .read(found) : .other(mark)
             } catch {
-                let fills = Double(error.across * error.pixels) > 0.5 * Double(max(pixels.width, pixels.height))
-                return .missed(error, fills: error.stage == .unreadable && fills)
+                let fills = error.stage == .unreadable && fillsPicture(across: error.across, pixels: error.pixels, side: max(pixels.width, pixels.height))
+                // A look that waited for a closer one has not been tried.
+                if error.stage == .unreadable && !(closer && fills) { failed.append(error) }
+                return .missed(error, fills: fills)
             }
         }
         /// Keeps the miss that says most: the first at each stage, which is the one from nearest the
@@ -414,12 +443,23 @@ nonisolated enum Dense {
             // The second time round, only the parts that were made smaller the first time.
             for (index, part) in parts.enumerated() where part.width > 8 && part.height > 8 && !settled.contains(index) && (side == middling || part.longer > middling) {
                 if spent.contains(where: { part.holds($0) }) { continue }
-                var seen = look(part, side)
+                let closer = side < full && part.longer > side
+                var seen = look(part, side, closer: closer)
                 // The code is there, and this look made it smaller than the camera gave it.
-                if case .missed(let error, true) = seen, side < full, part.longer > side {
+                if case .missed(let error, true) = seen, closer {
                     keep(error, index, everyPixel: false)
                     seen = look(part, full)
                     settled.insert(index)
+                    // The first look might have read and was left for the closer one, which carried less
+                    // after all: back to the first.
+                    let waited = couldRead(carries: error.carries, r: error.r) && !couldRead(carries: error.carries, r: error.r, over: atOnce)
+                    if case .missed(let close, _) = seen, waited, error.carries > close.carries {
+                        let first = look(part, side)
+                        switch first {
+                        case .read, .other: seen = first
+                        case .nothing, .missed: break
+                        }
+                    }
                 }
                 switch seen {
                 case .nothing:
@@ -577,52 +617,77 @@ nonisolated enum Dense {
             return word
         }
 
-        /// Layered min-sum decoding. `sure[j]` above zero means bit j is probably 0. `ok` is true when
-        /// every check came to hold.
+        /// Layered sum-product decoding. `sure[j]` above zero means bit j is probably 0. `ok` is true when
+        /// every check came to hold, and `failing` is how many did not.
         ///
-        /// The count of checks that fail falls fast when the decoder is getting there. When it is not
-        /// 5% lower than it was 5 rounds before, the decoder is going nowhere and stops: a picture that
-        /// cannot be read should say so quickly.
-        func decoded(_ sure: [Float], rounds: Int = 60) -> (bits: [UInt8], ok: Bool) {
+        /// Each check tells each of its bits what the others add up to, and how surely. Working that
+        /// out exactly takes a function of each bit, `phi`, which is looked up in a table. The decoder
+        /// this replaced took the least sure of the other bits at four fifths of its word instead,
+        /// which is quicker and nearly as good when most bits are clear. A phone's picture is not like
+        /// that: its red and blue bits are little better than a coin toss, and there the short cut
+        /// needed the picture to carry far more than the code's rate asks for.
+        ///
+        /// The count of checks that fail falls fast when the decoder is getting there, and creeps when
+        /// it is working through a hard word. When 20 rounds have not taken a thousandth off it, the
+        /// decoder is going nowhere and stops: a picture that cannot be read should say so quickly.
+        func decoded(_ sure: [Float], rounds: Int = 100) -> (bits: [UInt8], ok: Bool, failing: Int) {
             var post = sure, messages = [Float](repeating: 0, count: members.count)
-            var failed = [Double](repeating: 0, count: rounds)
-            var ok = false
+            var failed = [Double](repeating: 0, count: max(1, rounds))
+            var ok = false, left = checks
+            let table = Dense.phi, last = table.count - 1, steps = Double(Dense.phiSteps)
             post.withUnsafeMutableBufferPointer { post in
                 messages.withUnsafeMutableBufferPointer { messages in
                     start.withUnsafeBufferPointer { start in
                         members.withUnsafeBufferPointer { members in
-                            var round = 0
-                            while round < rounds && !ok && !(round > 5 && failed[round - 1] > 0.95 * failed[round - 6]) {
-                                for i in 0..<checks {
-                                    var min1 = Float.infinity, min2 = Float.infinity, place = -1, sign = false
-                                    for e in start[i]..<start[i + 1] {
-                                        let bit = Int(members[e]), q = post[bit] - messages[e], a = abs(q)
-                                        post[bit] = q
-                                        if q < 0 { sign.toggle() }
-                                        if a < min1 { min2 = min1; min1 = a; place = e } else if a < min2 { min2 = a }
+                            table.withUnsafeBufferPointer { phi in
+                                var round = 0
+                                while round < rounds && !ok && !(round > 20 && failed[round - 1] > 0.999 * failed[round - 21]) {
+                                    for i in 0..<checks {
+                                        // phi of each bit as it stands without this check's last word, and their sum.
+                                        var total = 0.0, sign = false
+                                        for e in start[i]..<start[i + 1] {
+                                            let bit = Int(members[e]), q = post[bit] - messages[e]
+                                            post[bit] = q
+                                            if q < 0 { sign.toggle() }
+                                            let place = Int(Double(abs(q)) * steps)
+                                            let part: Float = phi[min(last, place)]
+                                            messages[e] = part
+                                            total += Double(part)
+                                        }
+                                        // To each bit: phi of the sum over the others, which is how sure they are together.
+                                        for e in start[i]..<start[i + 1] {
+                                            let bit = Int(members[e]), q = post[bit]
+                                            let others: Double = total - Double(messages[e])
+                                            var size: Float
+                                            if others * steps >= 1 {
+                                                size = phi[min(last, Int(others * steps))]
+                                            } else {
+                                                // Below the table's first step, phi(x) is -log(x / 2) to a hair.
+                                                let small: Double = max(others, 1e-13)
+                                                let exact: Double = -log(small / 2)
+                                                size = Float(min(30, exact))
+                                            }
+                                            let message: Float = (q < 0) != sign ? -size : size
+                                            messages[e] = message; post[bit] = q + message
+                                        }
                                     }
-                                    min1 *= 0.8; min2 *= 0.8
-                                    for e in start[i]..<start[i + 1] {
-                                        let bit = Int(members[e]), q = post[bit], size = e == place ? min2 : min1
-                                        let message = (q < 0) != sign ? -size : size
-                                        messages[e] = message; post[bit] = q + message
+                                    var failing = 0
+                                    for i in 0..<checks {
+                                        var odd = false
+                                        for e in start[i]..<start[i + 1] where post[Int(members[e])] < 0 { odd.toggle() }
+                                        if odd { failing += 1 }
                                     }
+                                    ok = failing == 0
+                                    left = failing
+                                    failed[round] = Double(failing)
+                                    round += 1
                                 }
-                                var failing = 0
-                                for i in 0..<checks {
-                                    var odd = false
-                                    for e in start[i]..<start[i + 1] where post[Int(members[e])] < 0 { odd.toggle() }
-                                    if odd { failing += 1 }
-                                }
-                                ok = failing == 0
-                                failed[round] = Double(failing)
-                                round += 1
                             }
                         }
                     }
                 }
             }
-            return (post.map { $0 < 0 ? 1 : 0 }, ok)
+            return (post.map { $0 < 0 ? 1 : 0 }, ok, left)
         }
     }
 
@@ -982,18 +1047,33 @@ nonisolated enum Dense {
 
     /// False when a picture that carries so little can't be read at rate `r` of 32, so the long sums
     /// are not worth doing. `r` of every 32 bits are the message, so the picture has to carry at least
-    /// that share of each bit, and no pretend photo has read with less than 8 hundredths more. The
-    /// figure comes from the same cells the fit was made on, which flatters it, so this errs towards
-    /// trying.
-    static func couldRead(carries: Int, r: Int) -> Bool {
-        carries * 32 >= r * 100 + 4 * 32
+    /// that share of each bit, and `over` hundredths more. No pretend photo has read with less than 4
+    /// more, and the big codes need about 8. The figure comes from the same cells the fit was made
+    /// on, which flatters it, so this errs towards trying. With 12 more (`atOnce`), the pretend photos
+    /// read at the first try, quickly.
+    static func couldRead(carries: Int, r: Int, over: Int = 4) -> Bool {
+        carries * 32 >= r * 100 + over * 32
+    }
+    static let atOnce = 12
+
+    /// True when a code this many cells across, at this many pixels a cell, takes up most of a picture
+    /// whose longer side is `side` pixels.
+    static func fillsPicture(across: Int, pixels: Int, side: Int) -> Bool {
+        Double(across * pixels) > 0.5 * Double(side)
     }
 
     /// The bytes, from the light of every cell the right way up, or from the picture's numbers there
     /// when `numbers` says that is what `S` holds. Nil when they can't be read without doubt.
     /// `scatter` and `carries` are what `Miss` describes, measured before any mending. With no
     /// `passes` they are all that is worked out: a quick way to see which way of measuring promises more.
-    static func decode(_ S: [Float], _ across: Int, _ head: Header, numbers: Bool = false, taps: Int = 5, passes: Int = 2) -> (data: Data?, scatter: [Int], carries: Int) {
+    ///
+    /// A try that does not come out is followed by another, trained on every cell with the first
+    /// try's best guess at each. After the second, only a near miss gets a third: when over 4 in 100
+    /// of the checks still fail, the picture does not carry enough. After that only a nearer miss
+    /// gets another, with no more than 1 in 100 failing: on pretend photos a big code that three
+    /// tries had not read was hardly ever read by more, and a small one with a few stubborn bits
+    /// left often was. `passes` is the most there are.
+    static func decode(_ S: [Float], _ across: Int, _ head: Header, numbers: Bool = false, taps: Int = 5, passes: Int = 6) -> (data: Data?, scatter: [Int], carries: Int) {
         let n = across - 2 * rings
         guard n >= 8, S.count == across * across * 3, !head.marker || n >= markMinimum else { return (nil, [], 0) }
         let plan = Plan(n: n, m: head.m, r: head.r, marker: head.marker), levels = plan.levels, m = plan.m, N = plan.bits, K = plan.message
@@ -1189,7 +1269,8 @@ nonisolated enum Dense {
                 let check = body[head.length...].reduce(UInt32(0)) { $0 << 8 | UInt32($1) }
                 if crc32(body[0..<head.length]) == check { return (Data(body[0..<head.length]), scatter, carries) }
             }
-            if pass + 1 == passes { break }
+            let near: Int = pass == 1 ? 25 : 100
+            if pass + 1 == passes || (pass > 0 && found.failing * near > code.checks) { break }
             // Not yet. Train again on every cell, using this attempt's best guess at each: far more
             // cells to learn from, and most guesses are right even when the whole did not decode.
             var guess = [UInt8](repeating: 0, count: N)
