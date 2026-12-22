@@ -351,7 +351,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
             }
         }
         var cuts: [Dense.Box] = []
-        let data = try Dense.read(width: Double(wide), height: Double(high)) { part, side in
+        func cut(_ part: Dense.Box, _ side: Double) -> Dense.Pixels? {
             cuts.append(part)
             let shrink = max(1, part.longer / side), w = Int(part.width / shrink), h = Int(part.height / shrink)
             var bytes = [UInt8](repeating: 255, count: w * h * 3)
@@ -363,10 +363,14 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
             }
             return (bytes, w, h)
         }
+        let data = try Dense.read(width: Double(wide), height: Double(high), cut: cut)
         #expect(String(decoding: data, as: UTF8.self) == Self.markedText)
         // The whole photograph once, to find the code, and then the code alone: not the screen round it.
         #expect(cuts.count == 2)
         #expect(cuts.last.map { $0.longer < 600 && $0.x > 300 && $0.y > 600 } == true)
+        // The same photograph with glare on it, so that black is grey.
+        for i in photo.indices { photo[i] = UInt8(130 + Double(photo[i]) * 110 / 255) }
+        #expect(String(decoding: try Dense.read(width: Double(wide), height: Double(high), cut: cut), as: UTF8.self) == Self.markedText)
         // Nothing to find in a plain picture.
         #expect(throws: Dense.Miss.noCode) {
             try Dense.read(width: 400, height: 300) { _, _ in ([UInt8](repeating: 128, count: 400 * 300 * 3), 400, 300) }
@@ -393,6 +397,65 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
         for y in side / 2..<side / 2 + 12 { for x in side / 4..<side * 3 / 4 { for c in 0..<3 { pixels[(y * side + x) * 3 + c] = 128 } } }
         for i in pixels.indices { pixels[i] = UInt8(Double(pixels[i]) * 0.8 + 20) }
         #expect(String(decoding: try Dense.read(pixels, width: side, height: side), as: UTF8.self) == Self.text)
+    }
+
+    /// The code with a marker, `scale` pixels to a cell, seen through a lens that bows straight lines: each
+    /// place is seen from 1 + `bow` r^2 times as far from the middle, r being 1 at the middle of an edge.
+    /// `blur` is how far the lens spreads light, in pixels.
+    static func photographed(scale: Double, bow: Double, blur: Int = 0) -> (pixels: [UInt8], side: Int) {
+        let margin = 8.0, side = Int((Double(markedAcross) + margin * 2) * scale), middle = Double(side) / 2
+        func light(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
+        func value(_ v: Double) -> Double { v <= 0.0031308 ? v * 12.92 : 1.055 * pow(v, 1 / 2.4) - 0.055 }
+        let lights = (0..<256).map { light(Double($0) / 255) }
+        var seen = [Double](repeating: 0, count: side * side * 3)
+        for y in 0..<side {
+            for x in 0..<side {
+                // The mean of 3 x 3 places in the pixel.
+                for part in 0..<9 {
+                    let u = (Double(x) + (Double(part % 3) + 0.5) / 3 - middle) / middle, v = (Double(y) + (Double(part / 3) + 0.5) / 3 - middle) / middle
+                    let far = 1 + bow * (u * u + v * v)
+                    let cx = Int(((u * far + 1) * middle / scale - margin).rounded(.down)), cy = Int(((v * far + 1) * middle / scale - margin).rounded(.down))
+                    let inside = cx >= 0 && cy >= 0 && cx < markedAcross && cy < markedAcross
+                    for c in 0..<3 { seen[(y * side + x) * 3 + c] += (inside ? lights[Int(marked[(cy * markedAcross + cx) * 3 + c])] : 1) / 9 }
+                }
+            }
+        }
+        // The blur: a running mean across and then down, three times over.
+        for step in blur > 0 ? [3, side * 3, 3, side * 3, 3, side * 3] : [] {
+            let before = seen
+            for i in seen.indices {
+                var sum = 0.0, count = 0.0
+                for k in -blur...blur {
+                    let from = i + k * step
+                    if from >= 0 && from < before.count { sum += before[from]; count += 1 }
+                }
+                seen[i] = sum / count
+            }
+        }
+        return (seen.map { UInt8((value(min(1, max(0, $0))) * 255).rounded()) }, side)
+    }
+
+    /// A lens bows straight lines, so the cells far from the corners are not where the corners say.
+    @Test func readsABentPicture() throws {
+        for bow in [-0.04, 0.04] {
+            let (pixels, side) = Self.photographed(scale: 5, bow: bow)
+            #expect(String(decoding: try Dense.read(pixels, width: side, height: side), as: UTF8.self) == Self.markedText)
+        }
+    }
+
+    /// A lens blurs light, and pixel values are not light.
+    @Test func readsABlurredPicture() throws {
+        let (pixels, side) = Self.photographed(scale: 5, bow: 0, blur: 2)
+        #expect(String(decoding: try Dense.read(pixels, width: side, height: side), as: UTF8.self) == Self.markedText)
+    }
+
+    /// Glare on a screen turns black grey: here to half as bright as white, and more.
+    @Test func readsThroughGlare() throws {
+        for black in [110.0, 130, 150] {
+            var (pixels, side) = Self.picture(scale: 4)
+            for i in pixels.indices { pixels[i] = UInt8(black + Double(pixels[i]) / 255 * (240 - black)) }
+            #expect(String(decoding: try Dense.read(pixels, width: side, height: side), as: UTF8.self) == Self.text)
+        }
     }
 
     @Test func refusesWhatItCannotRead() {

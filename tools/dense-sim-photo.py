@@ -22,6 +22,23 @@ def warp(to, size):
         rows += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]
     return np.linalg.solve(np.array(rows, float), np.array([0, 0, size, 0, size, size, 0, size], float))
 
+def to_light(v): return np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4)
+def to_pixel(v): return np.where(v <= .0031308, v * 12.92, 1.055 * np.maximum(v, 1e-9) ** (1 / 2.4) - .055)
+
+def bow(v, k):
+    """What a lens does to straight lines: each place is seen from 1 + k r^2 times as far from the middle, r being 1 at the middle of an edge."""
+    h, w = v.shape[:2]; y, x = np.mgrid[0:h, 0:w]; x = (x - w / 2) / (w / 2); y = (y - h / 2) / (h / 2); f = 1 + k * (x * x + y * y)
+    x = np.clip((x * f + 1) * w / 2, 0, w - 1.001); y = np.clip((y * f + 1) * h / 2, 0, h - 1.001)
+    i = x.astype(int); j = y.astype(int); a = (x - i)[..., None]; b = (y - j)[..., None]
+    return (v[j, i] * (1 - a) + v[j, i + 1] * a) * (1 - b) + (v[j + 1, i] * (1 - a) + v[j + 1, i + 1] * a) * b
+
+def soften(v, sigma):
+    r = int(sigma * 4) + 1; k = np.exp(-np.arange(-r, r + 1) ** 2 / (2 * sigma * sigma)); k /= k.sum()
+    for axis in (0, 1):
+        pad = [(0, 0)] * 3; pad[axis] = (r, r); p = np.pad(v, pad, mode='edge')
+        v = sum(k[i] * (p[i:i + v.shape[0]] if axis == 0 else p[:, i:i + v.shape[1]]) for i in range(2 * r + 1))
+    return v
+
 shown = {}
 def photo(light, width, s, rng):
     """light: the perfect picture, 0 to 1, with its white margin. width: how many photo pixels it is across."""
@@ -36,9 +53,18 @@ def photo(light, width, s, rng):
     out = Image.new('RGB', (room, room), desk)
     out.paste(flat.transform((room, room), Image.PERSPECTIVE, how, Image.BICUBIC), (0, 0), Image.new('L', (width, width), 255).transform((room, room), Image.PERSPECTIVE, how, Image.BICUBIC))
     turn = s.get('turn', 8)
-    out = out.rotate(rng.uniform(-turn, turn), Image.BICUBIC, fillcolor=desk).filter(ImageFilter.GaussianBlur(s.get('blur', 1)))
+    out = out.rotate(rng.uniform(-turn, turn), Image.BICUBIC, fillcolor=desk)
+    if s.get('light'):                         # as in a real camera: everything the lens and the glass do happens to light, not to pixel values
+        v = to_light(np.asarray(out).astype(float) / 255)
+        if s.get('bow'): v = bow(v, s['bow'])
+        v = soften(v, s.get('blur', 1))
+        haze = s.get('haze', 0)                # light from the room on the screen's glass, strongest on one side: it turns black grey
+        v = to_pixel(np.clip(v * (1 - haze) + haze * np.linspace(1, .5, room)[None, :, None], 0, 1))
+    else:
+        if s.get('bow'): out = Image.fromarray(bow(np.asarray(out).astype(float), s['bow']).round().astype(np.uint8))
+        v = np.asarray(out.filter(ImageFilter.GaussianBlur(s.get('blur', 1)))).astype(float) / 255
     dim = s.get('dim', [.7, .9])
-    v = np.asarray(out).astype(float) / 255 * np.linspace(1, rng.uniform(dim[0], dim[1]), room)[None, :, None]
+    v = v * np.linspace(1, rng.uniform(dim[0], dim[1]), room)[None, :, None]
     v = np.clip(v + np.random.default_rng(rng.randrange(1 << 30)).normal(0, s.get('noise', .025), v.shape), 0, 1)
     gamma = s.get('gamma', 0)                  # the camera's tone curve, somewhere between 1/(1+gamma) and 1+gamma
     if gamma: v = v ** ((1 + gamma) ** rng.uniform(-1, 1))

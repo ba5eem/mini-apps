@@ -22,7 +22,13 @@ const LEVELS = {
   harsh: { ppc: 2.5, blur: 1.3, noise: .04, tilt: .06, turn: 12, dim: [.6, .85], quality: 85, subsampling: 0, gamma: .25, mix: 1.3 },
   video: { ppc: 3, blur: 1, noise: .025, tilt: .04, turn: 8, dim: [.7, .9], quality: 85, subsampling: 2 },      // color-sim.py's video frame: colour at half sharpness
   sensor: { ppc: 3, blur: 1, noise: .025, tilt: .04, turn: 8, dim: [.7, .9], quality: 95, subsampling: 0, mosaic: 1 }, // medium, with one colour per sensor pixel
+  // Things the five above leave out. The first four are medium with one thing more; `together` is all of them, and colour at half sharpness.
+  bowed: { ppc: 3, blur: 1, noise: .025, tilt: .04, turn: 8, dim: [.7, .9], quality: 95, subsampling: 0, bow: -.015 },
+  light: { ppc: 3, blur: 1, noise: .025, tilt: .04, turn: 8, dim: [.7, .9], quality: 95, subsampling: 0, light: 1 },
+  glare: { ppc: 3, blur: 1, noise: .025, tilt: .04, turn: 8, dim: [.7, .9], quality: 95, subsampling: 0, light: 1, haze: .08 },
+  together: { ppc: 4, blur: 1.2, noise: .015, tilt: .04, turn: 8, dim: [.7, .9], quality: 90, subsampling: 2, light: 1, haze: .05, bow: -.01, mosaic: 1 },
 };
+const FIRST = ['mild', 'medium', 'harsh', 'video', 'sensor'], LATER = ['bowed', 'light', 'glare', 'together'];
 
 // One Python camera per process.
 let camera, waiting = [], pictures = 0; // `pictures` counts the code pictures written, so the camera knows when the file is a new one
@@ -91,11 +97,13 @@ const table = async () => {
   const GRIDS = [109, 177, 250], WIDTH = 555;
   const SETTINGS = [[1, 16], [1, 24], [1, 28], [2, 12], [2, 16], [2, 20], [2, 24], [2, 28], [3, 12], [3, 16], [3, 20], [3, 24], [3, 26], [3, 28], [3, 29]];
   const asks = [], ask = (group, what, trials) => asks.push({ group, ...what, trials, seed: 11 });
-  for (const level of Object.keys(LEVELS)) {
+  for (const level of FIRST) {
     const trials = level === 'medium' ? 50 : 20;
     ask('baseline', { baseline: 1, level }, trials);
     for (const n of GRIDS) for (const [bits, rate] of SETTINGS) ask('grid', { n, bits, rate, level }, trials);
   }
+  // What those leave out, for fewer settings.
+  for (const level of LATER) for (const n of [109, 177]) for (const [bits, rate] of [[1, 24], [2, 16], [2, 24], [3, 16], [3, 24]]) ask('grid', { n, bits, rate, level }, 20);
   // The same picture size for every grid: 555 photo pixels across the code and its margin, which is the full colour code at 3 pixels a cell.
   for (const n of [109, 141, 177, 213, 250]) for (const [bits, rate] of [[2, 16], [2, 24], [2, 28], [3, 16], [3, 24], [3, 28]]) ask('same_size', { n, bits, rate, level: 'medium', over: { ppc: +(WIDTH / (n + 16)).toFixed(4) } }, 20);
   // The 177 grid at other sizes in the photo.
@@ -138,9 +146,9 @@ const table = async () => {
   const grid = rows('grid', describe);
   const best = n => grid.filter(g => g.cells === n && passes(g.results.medium)).sort((a, b) => b.bytes - a.bytes)[0] || null;
   const results = {
-    about: 'Simulated only: pretend photos from tools/dense-sim-photo.py, which is the camera of tools/color-sim.py. No real camera has seen a dense code. ok/photos: how many photos gave back exactly the bytes put in.',
+    about: 'Simulated only: pretend photos from tools/dense-sim-photo.py, which is the camera of tools/color-sim.py. What a real phone has read is in reader/TESTING.md. ok/photos: how many photos gave back exactly the bytes put in.',
     levels: LEVELS,
-    level_notes: { medium: 'exactly color-sim.py photo(): 3 photo pixels a cell, blur 1 px, grain 0.025, tilt, turn, one side dimmed, JPEG 95', video: 'medium, but JPEG 85 with colour at half resolution (color-sim.py video frame)', sensor: 'medium, plus a sensor that sees one colour per pixel (Bayer) and fills in the rest', harsh: '2.5 pixels a cell, more blur, grain, tilt and colour mixing, and an unknown tone curve', mild: '4 pixels a cell, less of everything' },
+    level_notes: { medium: 'exactly color-sim.py photo(): 3 photo pixels a cell, blur 1 px, grain 0.025, tilt, turn, one side dimmed, JPEG 95', video: 'medium, but JPEG 85 with colour at half resolution (color-sim.py video frame)', sensor: 'medium, plus a sensor that sees one colour per pixel (Bayer) and fills in the rest', harsh: '2.5 pixels a cell, more blur, grain, tilt and colour mixing, and an unknown tone curve', mild: '4 pixels a cell, less of everything', bowed: 'medium, and a lens that bows straight lines', light: 'medium, but colours mix and blur as light does, not as pixel values do', glare: 'light, and 8% of white shining on the glass, so that black is grey', together: '4 pixels a cell: bowed, blurred as light, 5% glare, one colour per sensor pixel, JPEG 90 with colour at half resolution' },
     baseline: rows('baseline', describe)[0],
     grids: grid,
     headline: Object.fromEntries(GRIDS.map(n => [n, best(n)])),

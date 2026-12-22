@@ -144,6 +144,14 @@ Since then three things changed, and none has been on a phone yet:
 - Bitzy finds the code in a small copy of the picture and reads only that part of the full picture. This should be quicker, and it gives the reader every pixel the camera took of the code.
 - The codes on the page are new: D1 to D3 are Orbit Plus at 3, 6 and 9 bits a cell, D4 is two games and D5 is three, both in D1's size.
 
+Then three more changes to how a picture is read, none tried on a phone either. The codes themselves are the same, so any dense code made before still works. They came from testing the reader on a tougher pretend camera, and each is a guess at why the bigger codes and the external display failed:
+
+- It works out how the picture bends between the corners, from the cells of known colour, and allows for it. A lens bows straight lines, and in a big code that puts the cells far from the corners out of place.
+- It still finds the black frame when glare on the screen has turned black to grey.
+- It tries undoing the blur in amounts of light as well as in pixel values, and starts with whichever made the known cells clearer.
+
+Reading takes about two to three times as long as it did, which is still a small part of a second in a released build.
+
 Open `site/color/index.html` on a computer and scroll to "A code that isn't a QR code". Each code is labelled D1 to D5, and none is wider than D1.
 
 | | Do this | Expect |
@@ -162,7 +170,7 @@ Open `site/color/index.html` on a computer and scroll to "A code that isn't a QR
 
 On 22 December 2026 a 5 KB game in a dense code 105 cells across, at 6 bits a cell, did not read on a phone. The error code was not noted.
 
-Write down for each of D1 to D5: opened by pointing, opened with the button, or not, the code on the card if not, and how far the phone was from the screen.
+Write down for each of D1 to D5: opened by pointing, opened with the button, or not, the code on the card if not, and how far the phone was from the screen. Do D1 to D5 on the external display too, and share the picture of at least one miss from it: we know every cell of these codes, so one real picture shows how much bending, glare and grain there really is.
 
 ### The codes under the cards
 

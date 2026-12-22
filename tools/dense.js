@@ -6,8 +6,8 @@
 //   - soft decisions: every bit is handed on with how sure the reader is of it, to an LDPC code decoded by
 //     belief propagation, which mends far more damage per spare bit than the Reed-Solomon code in a QR code;
 //   - a CRC-32, so a wrong reading is refused, never accepted.
-// Research only. A real iPhone has read one at 3 bits a cell from a screen; 6 and 9 bits a cell are untried. Dense.swift in the reader is the decoder below, step for step, so
-// change both together. tools/dense-sim.js tests this one on pretend photos.
+// Research only. What a real iPhone has read is in reader/TESTING.md. Dense.swift in the reader is the decoder below,
+// step for step, so change both together. tools/dense-sim.js tests this one on pretend photos.
 //
 //   node tools/dense.js encode <file> <out.png> [--n 177] [--bits 2] [--rate 16] [--scale 4]
 //
@@ -236,15 +236,17 @@ const homography = pts => {
 // img: w x h x 3 bytes. Returns the four corners of the frame's outer edge, clockwise, to a fraction of a pixel.
 // A real photo has other dark things in it (the edge of the screen, a keyboard), so `rank` asks for the
 // frame made from the dark blob with the rank-th biggest bounding box: the reader tries the first few.
-const CANDIDATES = 6;
-const locate = (img, w, h, rank = 0) => {
+// `cut` is how dark counts as dark, as a share of the brightest part. Glare on a screen turns its black grey,
+// and the frame then breaks up at the first cut, so the reader goes on to the higher ones if nothing read.
+const CANDIDATES = 6, CUTS = [.4, .55, .7];
+const locate = (img, w, h, rank = 0, cut = CUTS[0]) => {
   const top = new Uint8Array(w * h), grey = new Float32Array(w * h), hist = new Uint32Array(256);
   for (let i = 0; i < w * h; i++) {
     const r = img[i * 3], g = img[i * 3 + 1], b = img[i * 3 + 2];
     top[i] = Math.max(r, g, b); grey[i] = (r + g + b) / 3; hist[top[i]]++;
   }
   let bright = 255; for (let seen = 0; bright > 0 && (seen += hist[bright]) < w * h * .1; bright--);
-  const dark = bright * .4, label = new Int32Array(w * h), stack = new Int32Array(w * h);
+  const dark = bright * cut, label = new Int32Array(w * h), stack = new Int32Array(w * h);
   // The frame is the dark blob with the biggest bounding box.
   let best = null, id = 0; const blobs = [];
   for (let s = 0; s < w * h; s++) {
@@ -314,10 +316,11 @@ const locate = (img, w, h, rank = 0) => {
 };
 
 // The colour of the photo at each cell of a T x T code whose corners are known: the mean of sub x sub points spread over the cell.
-const sample = (img, w, h, corners, T, sub = 4, span = 1) => {
+// `bend` says how far, in cells, the picture is off at a place in the code (see bending); left out, it is taken to be flat.
+const sample = (img, w, h, corners, T, sub = 4, span = 1, bend) => {
   const H = homography(corners), out = new Float32Array(T * T * 3);
-  for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) for (let sy = 0; sy < sub; sy++) for (let sx = 0; sx < sub; sx++) {
-    const u = (x + .5 + ((sx + .5) / sub - .5) * span) / T, v = (y + .5 + ((sy + .5) / sub - .5) * span) / T, d = H[6] * u + H[7] * v + 1;
+  for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) for (let [ox, oy] = bend ? bend(x + .5, y + .5) : [0, 0], sy = 0; sy < sub; sy++) for (let sx = 0; sx < sub; sx++) {
+    const u = (x + .5 + ox + ((sx + .5) / sub - .5) * span) / T, v = (y + .5 + oy + ((sy + .5) / sub - .5) * span) / T, d = H[6] * u + H[7] * v + 1;
     const px = Math.min(w - 1.001, Math.max(0, (H[0] * u + H[1] * v + H[2]) / d)), py = Math.min(h - 1.001, Math.max(0, (H[3] * u + H[4] * v + H[5]) / d));
     const xi = px | 0, yi = py | 0, fx = px - xi, fy = py - yi, i = (yi * w + xi) * 3, o = (y * T + x) * 3, k = 1 / (sub * sub);
     for (let c = 0; c < 3; c++) out[o + c] += k * ((img[i + c] * (1 - fx) + img[i + 3 + c] * fx) * (1 - fy) + (img[i + w * 3 + c] * (1 - fx) + img[i + w * 3 + 3 + c] * fx) * fy);
@@ -369,9 +372,73 @@ const turned = (cell, T, turn) => {
   return y * T + x;
 };
 
+// How the picture bends between the corners. A lens bows straight lines, so in a big code the cells far from the
+// corners are not quite where the corners say. The pilots are spread all over the code and their colours are known,
+// so they show it: the code is cut into tiles, and each tile's pilots are looked for a little to every side, in all
+// three colours, until they match best. A smooth surface (cubic, as a lens needs) goes
+// through what the tiles say, trusting the ones that sit off it less. Done twice, the second time finer.
+// Returns bend(x, y) -> [right, down] in cells, for a place in the photo's own cells, or null if too few tiles matched.
+const TILE = 22, BEND_STEPS = [[1.5, .25], [.5, .125]];
+const bending = (img, w, h, corners, T, head) => {
+  const n = T - 2 * RINGS;
+  if (head.marker && n < MARK_MIN) return null;
+  const H = homography(corners), p = plan(n, head.m, head.r, head.marker), G = Math.max(4, Math.round(n / TILE)), terms = 10;
+  const basis = (x, y) => { const u = x / T * 2 - 1, v = y / T * 2 - 1; return [1, u, v, u * u, u * v, v * v, u * u * u, u * u * v, u * v * v, v * v * v]; };
+  const seen = new Float64Array(3), look = (x, y) => { // the photo's colour at a place in the code
+    const u = x / T, v = y / T, d = H[6] * u + H[7] * v + 1, px = Math.min(w - 1.001, Math.max(0, (H[0] * u + H[1] * v + H[2]) / d)), py = Math.min(h - 1.001, Math.max(0, (H[3] * u + H[4] * v + H[5]) / d));
+    const xi = px | 0, yi = py | 0, fx = px - xi, fy = py - yi, i = (yi * w + xi) * 3;
+    for (let c = 0; c < 3; c++) seen[c] = (img[i + c] * (1 - fx) + img[i + 3 + c] * fx) * (1 - fy) + (img[i + w * 3 + c] * (1 - fx) + img[i + w * 3 + 3 + c] * fx) * fy;
+  };
+  const tiles = Array.from({ length: G * G }, () => []);
+  p.pilots.forEach((cell, i) => {
+    const at = turned(cell, T, head.turn), x = at % T, y = at / T | 0, tile = k => Math.min(G - 1, (k - RINGS) * G / n | 0);
+    tiles[tile(y) * G + tile(x)].push([x + .5, y + .5, i]);
+  });
+  let K = new Float64Array(terms * 2);
+  const bend = (x, y) => { const f = basis(x, y); let a = 0, b = 0; for (let i = 0; i < terms; i++) { a += K[i * 2] * f[i]; b += K[i * 2 + 1] * f[i]; } return [a, b]; };
+  const top = (a, b, c) => { const d = a - 2 * b + c; return d < -1e-9 ? .5 * (a - c) / d : 0; }; // where between three points a parabola peaks
+  for (const [reach, step] of BEND_STEPS) {
+    const R = Math.round(reach / step), W = 2 * R + 1, marks = [];
+    for (const tile of tiles) {
+      const N = tile.length; if (N < 8) continue;
+      const from = tile.map(([x, y]) => { const d = bend(x, y); return [x + d[0], y + d[1]]; }), score = new Float64Array(W * W);
+      for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
+        const s = new Float64Array(15); // for each colour: sums of what is seen, what was sent, their squares and their product
+        for (let t = 0; t < N; t++) {
+          look(from[t][0] + (i - R) * step, from[t][1] + (j - R) * step);
+          for (let c = 0; c < 3; c++) { const a = seen[c], b = p.pilotLevels[tile[t][2] * 3 + c], k = c * 5; s[k] += a; s[k + 1] += b; s[k + 2] += a * a; s[k + 3] += b * b; s[k + 4] += a * b; }
+        }
+        for (let k = 0; k < 15; k += 5) score[j * W + i] += (s[k + 4] - s[k] * s[k + 1] / N) / Math.sqrt(Math.max(1e-9, (s[k + 2] - s[k] * s[k] / N) * (s[k + 3] - s[k + 1] * s[k + 1] / N))) / 3;
+      }
+      let best = 0; for (let k = 1; k < W * W; k++) if (score[k] > score[best]) best = k;
+      const i = best % W, j = best / W | 0;
+      if (score[best] < .4 || i === 0 || j === 0 || i === W - 1 || j === W - 1) continue; // no match, or one that may go on past where we looked
+      let cx = 0, cy = 0; for (const [x, y] of tile) { cx += x; cy += y; } cx /= N; cy /= N;
+      const d = bend(cx, cy);
+      marks.push([cx, cy, d[0] + (i - R + top(score[best - 1], score[best], score[best + 1])) * step, d[1] + (j - R + top(score[best - W], score[best], score[best + W])) * step]);
+    }
+    if (marks.length < terms + 2) return null;
+    let trust = marks.map(() => 1);
+    for (let round = 0; round < 4; round++) {
+      const A = new Float64Array(terms * terms), B = new Float64Array(terms * 2);
+      marks.forEach((m, k) => { const f = basis(m[0], m[1]); for (let i = 0; i < terms; i++) { B[i * 2] += trust[k] * f[i] * m[2]; B[i * 2 + 1] += trust[k] * f[i] * m[3]; for (let j = 0; j < terms; j++) A[i * terms + j] += trust[k] * f[i] * f[j]; } });
+      for (let i = 0; i < terms; i++) A[i * terms + i] += 1e-3;
+      K = solve(A, B, terms, 2);
+      const off = marks.map(m => { const d = bend(m[0], m[1]); return Math.hypot(d[0] - m[2], d[1] - m[3]); }), usual = Math.max(.02, [...off].sort((a, b) => a - b)[off.length >> 1]);
+      trust = off.map(o => 1 / Math.max(1, o / (2 * usual)) ** 2);
+    }
+  }
+  return bend;
+};
+// A pixel's value as an amount of light, 0 to 255 for 0 to 1. Pixel values are not light: a screen and a camera both
+// store it on a curve (this is the sRGB one, which a phone's photo is close to). A lens blurs light.
+const LIGHT = Float32Array.from({ length: 256 }, (_, v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+const inLight = img => { const out = new Float32Array(img.length); for (let i = 0; i < out.length; i++) out[i] = LIGHT[img[i]]; return out; };
+
 // Samples (T x T x 3 floats, any scale, the right way up) -> bytes, or throws.
-// Options: taps (side of the equaliser's window in cells), rounds (LDPC), passes (how many times to re-train on its own answer).
-const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } = {}) => {
+// Options: taps (side of the equaliser's window in cells), rounds (LDPC), passes (how many times to re-train on its own answer),
+// light (the samples are amounts of light, not pixel values), measure (don't decode: return how doubtful the pilots are).
+const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, light = false, measure = false, stats } = {}) => {
   const n = T - 2 * RINGS, { m, r, length } = head, marker = !!head.marker;
   if (marker && n < MARK_MIN) throw new Error('The header does not make sense.');
   const p = plan(n, m, r, marker), { levels, N, K } = p;
@@ -398,7 +465,7 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
   //    (least squares): that undoes blur, colour mixing and the camera's sharpening in one go.
   const half = taps >> 1, P = taps * taps * 3 + 1, offsets = [];
   for (let dy = -half; dy <= half; dy++) for (let dx = -half; dx <= half; dx++) offsets.push((dy * T + dx) * 3);
-  const row = new Float64Array(P), target = l => l / (levels - 1) - .5;
+  const row = new Float64Array(P), target = l => (light ? LIGHT[Math.round(255 * l / (levels - 1))] : l / (levels - 1)) - .5;
   const features = cell => { let k = 0; for (const o of offsets) { const at = cell * 3 + o; row[k++] = Z[at]; row[k++] = Z[at + 1]; row[k++] = Z[at + 2]; } row[k] = 1; };
   const to = perm(p), flip = scramble(p), code = codeOf(p), known = (length + 4) * 8;
   const E = new Float32Array(p.cells.length * 3), llr = new Float32Array(N);
@@ -421,6 +488,20 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
       for (let l = 0; l < levels; l++) { const k = c * levels + l; centre[k] = count[k] > 3 ? sum[k] / count[k] : target(l); within += sq[k] - 2 * centre[k] * sum[k] + count[k] * centre[k] * centre[k]; }
       // The fit flatters itself on the cells it was fitted to; this puts that back.
       noise[c] = Math.max(1e-5, within / Math.max(1, trainCells.length - P - levels) * (1 + P / trainCells.length));
+    }
+    // How doubtful the known cells are: the mean of -log(how likely the right level looked). Unlike the scatter, it
+    // can be compared between pixel values and light, whose levels are spaced differently.
+    if (measure) {
+      let doubt = 0;
+      trainCells.forEach((cell, i) => {
+        out(cell, e, 0);
+        for (let c = 0; c < 3; c++) {
+          const right = -((e[c] - centre[c * levels + trainLevels[i * 3 + c]]) ** 2) / (2 * noise[c]); let all = 0;
+          for (let l = 0; l < levels; l++) all += Math.exp(-((e[c] - centre[c * levels + l]) ** 2) / (2 * noise[c]) - right);
+          doubt += Math.log(all);
+        }
+      });
+      return doubt / (trainCells.length * 3);
     }
     // 4. Soft decisions: for each bit, the log of how much likelier 0 is than 1.
     const like = new Float64Array(levels), slot = new Float32Array(N);
@@ -457,10 +538,13 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
 };
 
 // A photo (w x h x 3 bytes) -> bytes. Throws if no code is found or it cannot be read without doubt.
+// Once the header has read, the known cells say whether the picture is clearer taken as flat or as bent (see bending),
+// and then whether it is clearer as pixel values or as light. Both of those are decoded if need be, the clearer first;
+// the CRC-32 has the last word.
 const decodePhoto = (img, w, h, options = {}) => {
   let corners = options.corners, T, raw, head, framed = false;
-  for (let rank = 0; rank < CANDIDATES && !head; rank++) {
-    if (!options.corners) corners = locate(img, w, h, rank);
+  for (const cut of options.corners ? CUTS.slice(0, 1) : CUTS) for (let rank = 0; rank < CANDIDATES && !head; rank++) {
+    if (!options.corners) corners = locate(img, w, h, rank, cut);
     if (corners) {
       framed = true;
       T = cellsAcross(img, w, h, corners);
@@ -469,10 +553,23 @@ const decodePhoto = (img, w, h, options = {}) => {
     if (options.corners) break;
   }
   if (!head) throw new Error(framed ? 'Found a frame but no header.' : 'No code found.');
-  const S = new Float32Array(raw.length);
-  for (let cell = 0; cell < T * T; cell++) { const from = turned(cell, T, head.turn) * 3; S[cell * 3] = raw[from]; S[cell * 3 + 1] = raw[from + 1]; S[cell * 3 + 2] = raw[from + 2]; }
   if (options.stats) Object.assign(options.stats, { T, head, corners });
-  return decodeSamples(S, T, head, options);
+  const upright = raw => {
+    const S = new Float32Array(raw.length);
+    for (let cell = 0; cell < T * T; cell++) { const from = turned(cell, T, head.turn) * 3; S[cell * 3] = raw[from]; S[cell * 3 + 1] = raw[from + 1]; S[cell * 3 + 2] = raw[from + 2]; }
+    return S;
+  };
+  const doubt = way => { way.doubt = decodeSamples(way.S, T, head, { ...options, light: way.light, measure: true }); return way; };
+  const bend = bending(img, w, h, corners, T, head), flat = doubt({ name: 'flat', S: upright(raw), light: false });
+  const bent = bend && doubt({ name: 'bent', S: upright(sample(img, w, h, corners, T, options.sub, options.span, bend)), light: false });
+  const plain = bent && bent.doubt < flat.doubt ? bent : flat;
+  const lit = doubt({ name: plain.name + ', light', S: upright(sample(inLight(img), w, h, corners, T, options.sub, options.span, plain === bent ? bend : undefined)), light: true });
+  const ways = lit.doubt < plain.doubt ? [lit, plain] : [plain, lit];
+  let miss;
+  for (const { name, S, light } of ways) {
+    try { const back = decodeSamples(S, T, head, { ...options, light }); if (options.stats) options.stats.way = name; return back; } catch (e) { miss = e; }
+  }
+  throw miss;
 };
 
 Object.assign(exports, { MARK_START, markerText, encode, png, decodePhoto, decodeSamples, locate, sample, cellsAcross, readHeader, plan, perm, scramble, codeOf, ldpcEncode, ldpcDecode, rng, below, crc32 });
