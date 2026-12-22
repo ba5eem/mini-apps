@@ -26,10 +26,11 @@ def levels_for(M, gamma):
     return sim.LO + (sim.HI - sim.LO) * (np.arange(M) / (M - 1)) ** gamma
 
 
-def run(M, m, blur, noise, uneven=0.0, slip_rms=0.0, gamma=1.5, N=128, seed=1, K=9, reach=1.5):
+def run(M, m, blur, noise, uneven=0.0, slip_rms=0.0, gamma=1.5, N=128, seed=1, K=9, reach=1.5, levels=None):
+    """`levels`, if given, are the M levels of light (0 to 1) to use instead of the power curve `gamma`."""
     rng = np.random.default_rng(seed)
     sym = rng.integers(0, M, (N, N, 3))
-    lev = levels_for(M, gamma)[sym]
+    lev = (levels_for(M, gamma) if levels is None else sim.LO + (sim.HI - sim.LO) * np.asarray(levels, float))[sym]
     shown = lev * (1 + rng.normal(0, uneven, lev.shape)) if uneven else lev
     raw, masks, geo = sim.photo(shown, m, blur, noise, rng)
     rgb = sim.demosaic(raw, masks)

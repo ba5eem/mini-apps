@@ -1,6 +1,6 @@
 // Checks that the page draws the test picture exactly: every screen pixel of a real browser's screenshot must be
-// the colour pattern.js says, at several numbers of screen pixels to a page pixel, for both shapes and both kinds
-// of cell. Also checks the corner marks against the qrcode package. Needs Playwright (already used by npm test).
+// the colour pattern.js says, at several numbers of screen pixels to a page pixel, for both shapes and all four
+// sizes of cell. Also checks the corner marks against the qrcode package. Needs Playwright (already used by npm test).
 //
 //     node research/chart/test-picture.js
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), { pathToFileURL } = require('url');
@@ -52,12 +52,18 @@ function pixels(png) {
 
   // 3. A real browser draws exactly the cells pattern.js describes.
   const { chromium } = require('playwright'), browser = await chromium.launch(), url = pathToFileURL(path.join(__dirname, 'chart.html')).href;
-  for (const ratio of [1, 2, 3, 1.25, 1.5, 1.75, 2.625, 2.75]) for (const cells of ['page', 'screen']) for (const shape of ['square', 'tall']) {
-    const context = await browser.newContext({ deviceScaleFactor: ratio, viewport: { width: 1300, height: 1000 } }), page = await context.newPage(), errors = [];
+  const SAID = { page: 'one cell to a page pixel', screen: 'one cell to a screen pixel', page2: 'cells of 2 page pixels', page3: 'cells of 3 page pixels' };
+  const tries = [];
+  for (const ratio of [1, 2, 3, 1.25, 1.5, 1.75, 2.625, 2.75]) for (const cells of ['page', 'screen']) for (const shape of ['square', 'tall']) tries.push({ ratio, cells, shape });
+  for (const ratio of [1, 2, 3, 1.25, 1.5]) for (const cells of ['page2', 'page3']) for (const shape of ['square', 'tall']) tries.push({ ratio, cells, shape });
+  for (const { ratio, cells, shape } of tries) {
+    // The window is made big enough for the picture, as a real screen has to be before it is photographed.
+    const want = C.size(ratio, cells, shape === 'tall'), across = Math.ceil(want.W * want.cell / ratio), down = Math.ceil(want.H * want.cell / ratio);
+    const context = await browser.newContext({ deviceScaleFactor: ratio, viewport: { width: Math.max(1300, across + 200), height: Math.max(1000, down + 200) } }), page = await context.newPage(), errors = [];
     page.on('pageerror', e => errors.push(String(e))); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(`${url}?shape=${shape}&cells=${cells}&show=1&full=0`);
-    const at = await page.evaluate(() => window.bitzyPicture), shot = pixels(await page.screenshot()), name = `${shape}, one cell to a ${cells} pixel, ${ratio} screen pixels to a page pixel`;
-    const want = C.size(ratio, cells, shape === 'tall'), pic = C.render(want.W, want.H, at.plan.about);
+    const at = await page.evaluate(() => window.bitzyPicture), shot = pixels(await page.screenshot()), name = `${shape}, ${SAID[cells]}, ${ratio} screen pixels to a page pixel`;
+    const pic = C.render(want.W, want.H, at.plan.about);
     check(errors.length === 0, `${name}: no errors on the page (${errors[0]})`);
     check(at.plan.W === want.W && at.plan.H === want.H && at.plan.cell === want.cell && at.plan.about.ratio === ratio, `${name}: the page chose ${want.W} x ${want.H} cells of ${want.cell}`);
     check(Math.abs(at.x - Math.round(at.x)) < 0.05 && Math.abs(at.y - Math.round(at.y)) < 0.05, `${name}: the picture starts on a whole screen pixel (${at.x}, ${at.y})`);
@@ -73,7 +79,7 @@ function pixels(png) {
     let ring = 0;
     for (let x = x0 - 2; x < x0 + at.w + 2; x++) for (const y of [y0 - 1, y0 - 2, y0 + at.h, y0 + at.h + 1]) if (x >= 0 && y >= 0 && x < shot.width && y < shot.height && shot.rgb[(y * shot.width + x) * 3] !== 255) ring++;
     check(ring === 0, `${name}: white all round the picture`);
-    console.log(`${wrong || ring || errors.length ? 'FAIL' : 'ok  '}  ${name}: ${at.w} x ${at.h} screen pixels${want.exact ? '' : ' (not 375 page pixels wide, and the page says so)'}`);
+    console.log(`${wrong || ring || errors.length ? 'FAIL' : 'ok  '}  ${name}: ${at.w} x ${at.h} screen pixels${want.exact ? '' : ' (not the size asked for, and the page says so)'}`);
     // The page says so when 375 page pixels cannot be drawn exactly, and Esc leaves the picture.
     await page.keyboard.press('Escape');
     const state = await page.evaluate(() => ({ photo: document.body.classList.contains('photo'), notes: document.getElementById('notes').textContent, squares: [...document.querySelectorAll('#greys canvas')].map(c => { const b = c.getBoundingClientRect(); return [b.left * devicePixelRatio, b.top * devicePixelRatio, b.width * devicePixelRatio]; }) }));

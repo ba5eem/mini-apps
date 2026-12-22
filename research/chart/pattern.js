@@ -16,24 +16,42 @@
   else root.BitzyChart = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const VERSION = 1, BASE = 375, TILE = 32, SEED = 0x42697a79;   // "Bizy"
+  // Version 1 (seven kinds of cell in tiles of 32, without the three "as dense codes") was never photographed.
+  // The noise is in tiles of TILE cells, each tile one kind of cell. Small tiles, so that every kind is spread
+  // over the whole picture: a photo is never equally good everywhere, and with ten kinds in tiles of 32 a kind
+  // had only 13 tiles, and where they happened to sit moved its result by a tenth of a bit (research/log.md, E18).
+  const VERSION = 2, BASE = 375, SMALL = 250, TILE = 16, SEED = 0x42697a79;   // "Bizy"
 
-  // What a patch of noise tests: M levels of each colour of light, spaced evenly in light (curve 1) or closer
-  // together at the dark end (curve 1.6), where a camera's noise is smaller.
+  // What a patch of noise tests: M levels of each colour of light. The levels are spaced in one of three ways:
+  //   steps 'light', curve 1     evenly in light;
+  //   steps 'light', curve 1.6   closer together at the dark end, where a camera's noise is smaller;
+  //   steps 'screen'             evenly in the number a page writes, 0 to 255, which is what the dense codes of
+  //                              tools/dense.js do. In light that crowds the dark end most of all, close to a
+  //                              curve of 2.2.
   const KINDS = [
     { name: '8 colours', M: 2, curve: 1 },
     { name: '64 colours', M: 4, curve: 1 },
     { name: '64 colours, dark-weighted', M: 4, curve: 1.6 },
+    { name: '64 colours, as dense codes', M: 4, curve: 2.2, steps: 'screen' },
     { name: '512 colours', M: 8, curve: 1 },
     { name: '512 colours, dark-weighted', M: 8, curve: 1.6 },
+    { name: '512 colours, as dense codes', M: 8, curve: 2.2, steps: 'screen' },
     { name: '4,096 colours', M: 16, curve: 1 },
     { name: '4,096 colours, dark-weighted', M: 16, curve: 1.6 },
+    { name: '4,096 colours, as dense codes', M: 16, curve: 2.2, steps: 'screen' },
   ];
-  // Light (0 to 1) to the number a web page writes (0 to 255), by the sRGB rule every browser uses.
+  // Light (0 to 1) to the number a web page writes (0 to 255), by the sRGB rule every browser uses, and back.
   const encode = light => Math.round(255 * (light <= 0.0031308 ? 12.92 * light : 1.055 * Math.pow(light, 1 / 2.4) - 0.055));
+  const decode = number => { const v = number / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
   for (const k of KINDS) {
-    k.light = Array.from({ length: k.M }, (_, i) => Math.pow(i / (k.M - 1), k.curve));
-    k.code = k.light.map(encode);
+    if (k.steps === 'screen') {
+      k.code = Array.from({ length: k.M }, (_, i) => Math.round(255 * i / (k.M - 1)));
+      k.light = k.code.map(decode);
+    } else {
+      k.steps = 'light';
+      k.light = Array.from({ length: k.M }, (_, i) => Math.pow(i / (k.M - 1), k.curve));
+      k.code = k.light.map(encode);
+    }
   }
 
   // A fixed scramble of a cell's place into a number that looks random. Not a secret: only repeatable.
@@ -111,7 +129,7 @@
 
   // Where everything is. u is the size the marks are built from: one cell, or more when cells are very small.
   function layout(W, H) {
-    if (!(W >= BASE && H >= W)) throw new Error('A test picture is at least 375 cells wide and at least as tall as wide.');
+    if (!(W >= SMALL && H >= W)) throw new Error('A test picture is at least 250 cells wide and at least as tall as wide.');
     const u = Math.max(1, Math.floor(W / BASE)), frame = 4 * u, mark = QN * 2 * u, quiet = 6 * u, corner = frame + mark + quiet;
     const marks = { TL: [frame, frame], TR: [W - frame - mark, frame], BL: [frame, H - frame - mark], BR: [W - frame - mark, H - frame - mark] };
     // The strip of plain patches along the bottom, between the two lower corner marks.
@@ -128,7 +146,7 @@
     });
     // Stripes and checks one cell wide: the finest thing the picture can show.
     'columns rows checks blocks'.split(' ').forEach((lines, i) => patches.push({ name: lines, lines, x: strip.x + (8 + 2 * i) * slot, y: strip.y + 20 * u, w: 2 * slot, h: 10 * u }));
-    return { version: VERSION, W, H, u, frame, mark, module: 2 * u, quiet, tile: TILE, marks, strip, patches, kinds: KINDS.map(({ name, M, curve, light, code }) => ({ name, M, curve, light, code })) };
+    return { version: VERSION, W, H, u, frame, mark, module: 2 * u, quiet, tile: TILE, marks, strip, patches, kinds: KINDS.map(({ name, M, curve, steps, light, code }) => ({ name, M, curve, steps, light, code })) };
   }
 
   // The whole picture. rgb: what to draw. kind: which test a cell belongs to (255: none). level: which level of
@@ -163,14 +181,18 @@
     return Object.assign(L, { rgb, kind, level, scored, texts });
   }
 
-  // The size of picture a screen needs. `per` is 'page' (one cell to a page pixel, 375 across) or 'screen'
-  // (one cell to a real screen pixel).  Returns cells across, cells down and screen pixels to the side of a cell.
+  // The size of picture a screen needs. `per` is 'page' (one cell to a page pixel, 375 across), 'screen' (one
+  // cell to a real screen pixel, so more cells in the same 375 page pixels), 'page2' (375 cells, each 2 page
+  // pixels wide) or 'page3' (250 cells, each 3 page pixels wide). The last two are both 750 page pixels across,
+  // which a laptop's screen can still show whole.
+  // Returns cells across, cells down, screen pixels to the side of a cell and page pixels to the side of a cell.
   function size(ratio, per, tall) {
-    const cell = per === 'page' ? Math.max(1, Math.round(ratio)) : 1, W = per === 'page' ? BASE : Math.max(BASE, Math.round(BASE * ratio));
-    return { W, H: tall ? Math.round(W * 667 / BASE) : W, cell, exact: per !== 'page' || Math.abs(ratio - cell) < 1e-6 };
+    const k = per === 'screen' ? 0 : +String(per).slice(4) || 1;
+    const cell = k ? Math.max(1, Math.round(k * ratio)) : 1, W = k === 3 ? SMALL : k ? BASE : Math.max(BASE, Math.round(BASE * ratio));
+    return { W, H: tall ? Math.round(W * 667 / BASE) : W, cell, page: k || 1 / ratio, exact: !k || Math.abs(k * ratio - cell) < 1e-6 };
   }
 
-  return { VERSION, BASE, TILE, KINDS, encode, pick, qr, QN, label, read, layout, render, size };
+  return { VERSION, BASE, SMALL, TILE, KINDS, encode, decode, pick, qr, QN, label, read, layout, render, size };
 });
 
 if (typeof module === 'object' && module.exports && require.main === module) {

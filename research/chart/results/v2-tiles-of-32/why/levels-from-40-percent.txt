@@ -1,0 +1,11 @@
+blurred.dng level model from 0.4 of the known cells
+  0 8 colours                        half   3.00  few   3.00
+  1 64 colours                       half   5.99  few   5.84
+  2 64 colours, dark-weighted        half   5.82  few   5.55
+  3 64 colours, as dense codes       half   5.34  few   5.10
+  4 512 colours                      half   7.59  few   6.89
+  5 512 colours, dark-weighted       half   7.48  few   6.61
+  6 512 colours, as dense codes      half   6.93  few   6.19
+  7 4,096 colours                    half   7.59  few   6.78
+  8 4,096 colours, dark-weighted     half   7.64  few   6.62
+  9 4,096 colours, as dense codes    half   7.45  few   6.56

@@ -18,9 +18,12 @@ It does this twice, as two readers.  One knows half of the cells: that is close 
 from the photo.  The other knows 6% of them, spread about, as a real code could afford to print: that is closer to
 what a reader would get on its first try.  Neither reader is ever tested on a cell it was told about.
 
-The answer is in bits per cell, for each number of colours the picture tried.  It is how much a well-made reader
-could get out of this photo, not what any reader does today.  Payload in KB is worked out the same way as in
-research/sim: cells x 92% (the rest would be frame and known cells) x bits x 85% (what error correction keeps) / 8000.
+The answer is in bits per cell, for each number of colours the picture tried and each way of spacing them.  It is
+how much a well-made reader could get out of this photo, not what any reader does today.  Payload in KB is worked
+out the same way as in research/sim: cells x 92% (the rest would be frame and known cells) x bits x 85% (what
+error correction keeps) / 8000.  The KB are always for a picture 375 page pixels wide, whatever size of cell was
+photographed: with cells two page pixels wide that picture has a quarter as many cells, and the corner marks say
+which size it was.
 
 Needs Node (for pattern.js) and:  pip install -r requirements.txt
 A photo may be RAW (.dng), which is best, or an ordinary .heic, .jpg or .png.  A photo of 12 million pixels takes
@@ -37,7 +40,9 @@ from scipy import ndimage as ndi
 from scipy.special import logsumexp, erf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = 1
+VERSION = 2                           # the version of the test picture this reads (pattern.js)
+BASE = 375                            # page pixels across: the width the goal is set in
+BLOCK = 32                            # cells to the side of the blocks the readers correct brightness in, and of the map of how well each part read
 OVERHEAD, CODE = 0.08, 0.85           # the same two assumptions as research/sim/sim375.py
 # A browser on a Mac cannot tell that the Mac re-scales everything it draws, which it does at these usual display
 # settings (what the screen says it is, at 2 screen pixels to a page pixel).  The same list is in chart.src.html.
@@ -422,7 +427,10 @@ def read_cells(rect, T, light, known, xy, sparse, taps=None):
     pad = np.pad(rect, ((taps, taps), (taps, taps), (0, 0)), mode='edge')
     reach = range(-taps, taps + 1)
     gather = lambda ii, jj: np.concatenate([pad[3 * ii + 1 + taps + a, 3 * jj + 1 + taps + b] for a in reach for b in reach], 1).astype(np.float64)
-    ti, tj = np.nonzero(tr)
+    # It is learnt from every known noise cell that has only noise cells within reach: the borders between
+    # tiles of different kinds count, the edges beside the frame, the marks and the plain patches do not.
+    among = ndi.minimum_filter(data.astype(np.uint8), size=5, mode='constant', cval=0).astype(bool)
+    ti, tj = np.nonzero(known & among)
     if len(ti) > 60000:
         pick = rng.choice(len(ti), 60000, replace=False)
         ti, tj = ti[pick], tj[pick]
@@ -466,8 +474,8 @@ def read_cells(rect, T, light, known, xy, sparse, taps=None):
     y = out
     notes['local_rules'] = side * side
 
-    # 5. Brightness and black level once more, tile by tile, sharing with neighbouring tiles.
-    tile, frame = T['tile'], T['frame']
+    # 5. Brightness and black level once more, block by block, sharing with neighbouring blocks.
+    tile, frame = BLOCK, T['frame']
     ty, tx = np.clip((np.arange(H) - frame) // tile, 0, None), np.clip((np.arange(W) - frame) // tile, 0, None)
     shape = (int(ty.max()) + 1, int(tx.max()) + 1)
     tiles = ty[:, None] * shape[1] + tx[None, :]
@@ -520,9 +528,12 @@ def kilobytes(bits_per_cell, cells):
     return cells * (1 - OVERHEAD) * bits_per_cell * CODE / 8000
 
 
-def shapes(W):
-    """The three shapes the answer is given for: square, 4:3 and as tall as a small phone screen."""
-    return [(f'{W}x{h}', W * h) for h in (W, round(W * 4 / 3), round(W * 667 / 375))]
+def shapes(across):
+    """The three sizes of picture the answer is given for, in page pixels, each 375 wide: square, 4:3 and as
+    tall as a small phone screen.  `across` is how many of the photographed cells fit across 375 page pixels:
+    375 at one cell to a page pixel, 750 at one to a real pixel of a 2x screen, 187.5 at two page pixels to a
+    cell.  Returns each size's name and how many such cells it holds."""
+    return [(f'{BASE}x{h}', across * across * h / BASE) for h in (BASE, 500, 667)]
 
 
 def score(y, T, light, known, test):
@@ -544,7 +555,7 @@ def score(y, T, light, known, test):
         bits = float(sum(per))
         out.append(dict(bits_per_cell=bits, of_possible=3 * float(np.log2(M)), by_colour=per, wrong_levels=wrong, reading_error=off,
                         by_digit_coarse_to_fine=np.mean(digits, 0).tolist(), cells_tested=int(te.sum()), cells_known=int(tr.sum()),
-                        kilobytes={name: kilobytes(bits, cells) for name, cells in shapes(T['W'])}))
+                        kilobytes={name: kilobytes(bits, cells) for name, cells in shapes(T['across'])}))
     return out
 
 
@@ -685,10 +696,12 @@ def describe(img, facts, where, rect, gain, T, light, seen, tone_curve=None):
 # ---------------------------------------------------------------------------------------------------------------
 # One photo, start to finish
 
-def check(path, out_dir=None, say=print, corners=None, size=None, picture=True):
-    """One photo, start to finish.  Whatever goes wrong, the photo still gets result files, which say what."""
+def check(path, out_dir=None, say=print, corners=None, size=None, picture=True, page=1.0):
+    """One photo, start to finish.  Whatever goes wrong, the photo still gets result files, which say what.
+    `corners`, `size` and `page` (page pixels to the side of a cell) are only for a photo whose corner marks
+    cannot be read: otherwise the marks say all three."""
     try:
-        return read_photo(path, out_dir, say, corners, size, picture)
+        return read_photo(path, out_dir, say, corners, size, picture, page)
     except Exception as e:
         import traceback
         steps = [f'{os.path.basename(f.filename)} line {f.lineno}, in {f.name}' for f in traceback.extract_tb(e.__traceback__)]
@@ -702,7 +715,7 @@ def check(path, out_dir=None, say=print, corners=None, size=None, picture=True):
         return finish(result, path, out_dir, None, picture)
 
 
-def read_photo(path, out_dir, say, corners, size, picture):
+def read_photo(path, out_dir, say, corners, size, picture, page=1.0):
     result = dict(checker=dict(version=VERSION, overhead=OVERHEAD, code=CODE, few=FEW))
     try:
         img, facts = load(path)
@@ -734,6 +747,9 @@ def read_photo(path, out_dir, say, corners, size, picture):
         W, H, about = first['W'], first['H'], dict(ratio=first['ratio'], cell=first['cell'], screen=first['screen'], flags=first['flags'])
         result['marks'] = dict(found=sorted(marks), read_at_scale={k: m['scale'] for k, m in marks.items()})
     T = truth(W, H, about)
+    # How many of these cells fit across 375 page pixels.  The corner marks say.  With corners given by hand
+    # nothing is known about the screen, so it is what the person said (--page), or one cell to a page pixel.
+    T['across'] = BASE / page if corners is not None else BASE * about['ratio'] / about['cell']
     if corners is not None:
         pairs = ([(0, 0), (W, 0), (W, H), (0, H)], corners)
     else:
@@ -744,6 +760,7 @@ def read_photo(path, out_dir, say, corners, size, picture):
             dst += list(m['points'])
         pairs = (src, dst)
     result['picture'] = dict(version=T['version'], cells=[W, H], screen_pixels_to_a_page_pixel=about['ratio'], screen_pixels_to_a_cell=about['cell'], screen_says=about['screen'],
+                             page_pixels_to_a_cell=BASE / T['across'], cells_across_375_page_pixels=T['across'],
                              wide_colour=bool(about['flags'] & 1), high_dynamic_range=bool(about['flags'] & 2), page_says_exact=bool(about['flags'] & 4))
     h0 = fit_homography(*pairs)
     light = decode(T['rgb'])
@@ -803,21 +820,25 @@ def read_photo(path, out_dir, say, corners, size, picture):
         say(f"   {entry['name']:30s} {e['bits_per_cell']:5.2f} of {e['of_possible']:4.1f} bits a cell (knowing few cells: {entry['few']['bits_per_cell']:5.2f})   wrong levels {np.mean(e['wrong_levels']) * 100:4.1f}%   "
             + '  '.join(f"{name} {v:4.0f} KB" for name, v in e['kilobytes'].items()))
     result['carried'] = dict(note=f'half: a reader that has learnt from half the cells. few: a reader that knows {FEW:.0%} of the cells. Both are tested only on cells they were not told.', kinds=kinds)
-    need = {name: 100 / kilobytes(1, cells) for name, cells in shapes(W)}
+    need = {name: 100 / kilobytes(1, cells) for name, cells in shapes(T['across'])}
     result['headline'] = {}
     for who in readers:
         best = max(kinds, key=lambda e: e[who]['bits_per_cell'])
         result['headline'][who] = dict(best=best['name'], bits_per_cell=best[who]['bits_per_cell'], kilobytes=best[who]['kilobytes'])
     result['headline']['bits_per_cell_needed_for_100_kb'] = need
-    # How well each part of the picture was read: the typical reading error in each tile.
-    tile, frame = T['tile'], T['frame']
+    # How well each part of the picture was read: the typical reading error in each block of cells, as a
+    # share of the range from black to white.  A photo is never equally good everywhere.
+    tile, frame = BLOCK, T['frame']
     ty, tx = np.clip((np.arange(H) - frame) // tile, 0, None), np.clip((np.arange(W) - frame) // tile, 0, None)
     shape = (int(ty.max()) + 1, int(tx.max()) + 1)
     tiles = ty[:, None] * shape[1] + tx[None, :]
     err = np.abs(keep['y'] - light).mean(-1)
     count = np.bincount(tiles[test], minlength=shape[0] * shape[1])
     emap = np.where(count > 30, np.bincount(tiles[test], err[test], minlength=shape[0] * shape[1]) / np.maximum(count, 1), np.nan).reshape(shape)
-    result['reading_error_by_tile'] = [[None if np.isnan(v) else round(float(v), 4) for v in row] for row in emap]
+    result['reading_error_by_block'] = dict(cells_to_a_block=BLOCK, error=[[None if np.isnan(v) else round(float(v), 4) for v in row] for row in emap])
+    parts = emap[~np.isnan(emap)]
+    if len(parts) >= 8:
+        result['evenness'] = dict(typical=float(np.median(parts)), best=float(np.percentile(parts, 5)), worst=float(np.percentile(parts, 95)))
     views = dict(seen=keep['rect'][1::3, 1::3] / keep['gain'], white=np.array(result['colour']['white']), black=np.array(result['colour']['black']), light=light, read=keep['y'], scored=scored & seen)
     return finish(result, path, out_dir, views, picture)
 
@@ -848,10 +869,13 @@ def in_words(r):
     pic, g, e = r['picture'], r['geometry'], r['exposure']
     c = g['camera_pixels_to_a_cell']
     n, mac = pic['screen_pixels_to_a_cell'], MAC_RESCALES.get(tuple(pic['screen_says'])) if pic['screen_pixels_to_a_page_pixel'] == 2 else None
-    how = 'The corners were given by hand, so nothing is known about the screen.' if not pic['screen_says'][0] else (
+    how = f"The corners were given by hand, so nothing is known about the screen: the script was told that a cell is {pic['page_pixels_to_a_cell']:g} page pixel{'s' if pic['page_pixels_to_a_cell'] != 1 else ''} wide." if not pic['screen_says'][0] else (
         f"The page drew each cell as {n} x {n} screen pixel{'s' if n > 1 else ''}, on a screen that said it was {pic['screen_says'][0]} x {pic['screen_says'][1]} at {pic['screen_pixels_to_a_page_pixel']:g} screen pixel{'s' if pic['screen_pixels_to_a_page_pixel'] != 1 else ''} to a page pixel."
         + ('' if pic['page_says_exact'] else ' THAT IS NOT A WHOLE NUMBER, SO THE CELLS WERE NOT DRAWN EXACTLY.')
         + (f" If that is {mac} at its usual setting, the Mac re-scaled what the page drew, so the cells were not exact on the glass." if mac else ''))
+    big = pic['page_pixels_to_a_cell']
+    if big > 1.01:
+        how += (f" Each cell was {big:g} x {big:g} page pixels, so a" if pic['screen_says'][0] else ' A') + f" picture 375 page pixels wide has {pic['cells_across_375_page_pixels']:g} of these cells across."
     lines.append(f"Picture: {pic['cells'][0]} x {pic['cells'][1]} cells. {how}")
     lines.append(f"In the photo: {c['middle']:.2f} camera pixels to a cell ({c['least']:.2f} to {c['most']:.2f} across the picture). The picture fills {g['share_of_photo']['width']:.0%} of the photo's width and {g['share_of_photo']['height']:.0%} of its height."
                  + (f" PART OF THE PICTURE IS OUTSIDE THE PHOTO, OR AT ITS VERY EDGE. The answer is from the {pic['share_in_photo']:.0%} of it that is well inside." if pic['share_in_photo'] < 1 else ''))
@@ -868,10 +892,13 @@ def in_words(r):
     bands = [f"{name} {b['strength']:.1%}" + (' (corrected)' if b['corrected'] else '') for name, b in r['flicker_bands'].items() if b['strength'] > 0.005]
     lines.append('Flicker bands: ' + (', '.join(bands) if bands else 'none found') + '.')
     names = [name.replace('x', ' x ') for name in r['carried']['kinds'][0]['half']['kilobytes']]
-    lines.append(f"Bits a cell carried, for a reader that learnt from half the cells and for one that knew {FEW:.0%} of them, and the KB a whole picture of such cells would hold (first reader):")
-    lines.append(f"  {'':30s} {'half':>6s} {'few':>6s} {'most':>6s}   " + ''.join(f"{name:>12s}" for name in names) + ' cells')
+    lines.append(f"Bits a cell carried, for a reader that learnt from half the cells and for one that knew {FEW:.0%} of them, and the KB a picture of such cells would hold at three sizes (first reader):")
+    lines.append(f"  {'':30s} {'half':>6s} {'few':>6s} {'most':>6s}   " + ''.join(f"{name:>12s}" for name in names) + ' page pixels')
     for k in r['carried']['kinds']:
         lines.append(f"  {k['name']:30s} {k['half']['bits_per_cell']:6.2f} {k['few']['bits_per_cell']:6.2f} {k['half']['of_possible']:6.1f}   " + ''.join(f"{v:9.0f} KB" for v in k['half']['kilobytes'].values()))
+    if 'evenness' in r:
+        v = r['evenness']
+        lines.append(f"Across the picture: a typical part was read to within {v['typical']:.1%} of the range from black to white, the best parts {v['best']:.1%}, the worst {v['worst']:.1%}. Every kind of cell is spread over the whole picture.")
     h = r['headline']
     lines.append(f"Best: {h['half']['best']}, {h['half']['bits_per_cell']:.2f} bits a cell; knowing few cells, {h['few']['best']}, {h['few']['bits_per_cell']:.2f}. 100 KB needs "
                  + ', '.join(f"{v:.2f} at {name.replace('x', ' x ')}" for name, v in h['bits_per_cell_needed_for_100_kb'].items()) + '.')
@@ -904,6 +931,7 @@ def main():
     ap.add_argument('--out', help='folder for the results (default: beside each photo)')
     ap.add_argument('--corners', help='if the corner marks cannot be read: the picture\'s four corners in the photo, "x,y x,y x,y x,y", in the order top left, top right, bottom right, bottom left of the picture')
     ap.add_argument('--size', default='375x375', help='with --corners: cells across and down, like 375x667')
+    ap.add_argument('--page', type=float, default=1.0, help='with --corners: page pixels to the side of a cell (1, 2 or 3; 0.5 for one cell to a real pixel of a 2x screen)')
     ap.add_argument('--no-picture', action='store_true', help='do not save the straightened picture')
     ap.add_argument('--quiet', action='store_true', help='print only the result')
     ap.add_argument('--facts', action='store_true', help='only say what each file says about itself, and whether it says where it was taken. Quick. Fails if any does.')
@@ -934,7 +962,7 @@ def main():
     corners = [tuple(float(v) for v in p.split(',')) for p in a.corners.split()] if a.corners else None
     failed = 0
     for photo in a.photos:
-        r = check(photo, a.out, say=(lambda *_: None) if a.quiet else print, corners=corners, size=tuple(int(v) for v in a.size.lower().split('x')), picture=not a.no_picture)
+        r = check(photo, a.out, say=(lambda *_: None) if a.quiet else print, corners=corners, size=tuple(int(v) for v in a.size.lower().split('x')), picture=not a.no_picture, page=a.page)
         print('\n'.join(r['in_words']) + '\n')
         failed += 'failed' in r
     return 1 if failed else 0

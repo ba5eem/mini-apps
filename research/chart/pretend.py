@@ -11,6 +11,8 @@ last word.
     python3 pretend.py out.jpg --tall --m 3.4        a processed photo of the tall picture from further back
     python3 pretend.py out.dng --cells 750           one cell to a real screen pixel on a 2x screen
     python3 pretend.py out.dng --sub 2 --rescale 0.8707 --m 4     a MacBook Air at its usual display setting
+    python3 pretend.py out.dng --sub 4 --page 2 --m 7             cells two page pixels wide on a 2x screen
+    python3 pretend.py out.dng --cells 250 --sub 6 --page 3 --m 10    cells three page pixels wide, as the page draws them
 
 A file ending .dng is the raw sensor data, as an iPhone RAW app saves it.  A file ending .jpg or .heic has been
 through a simple version of what a phone camera does: colours filled in and corrected, tone curve, sharpening,
@@ -66,16 +68,21 @@ def screen(rgb, per, sub, uneven, rng, rescale=1.0, margin=16):
     return fine, margin, per * sub * rescale
 
 
-def pretend(args):
+def pretend(args, rgb=None):
+    """Makes the pretend photo and saves it.  `rgb`: cells to show in place of the test picture, as the numbers a
+    page writes (rows, columns, 3), which is how dense-photo.py photographs a dense code."""
     rng = np.random.default_rng(args.seed)
     W = args.cells
     H = round(W * 667 / 375) if args.tall else W
+    if rgb is not None:
+        H, W = rgb.shape[:2]
     # What the page would have said about the screen in the corner marks.  A browser cannot tell that a Mac is
     # re-scaling, so there it says what it says on a Mac at its usual setting: 1470 x 956, two to a page pixel.
-    ratio = args.sub * (W / 375 if W > 375 else 1)
+    ratio = args.sub / args.page * (W / 375 if W > 375 else 1)
     about = dict(ratio=ratio, cell=args.sub, screen=[1470, 956] if args.rescale != 1 else [1280, 832] if ratio == 2 else [2560, 1440], flags=4)
-    T = truth(W, H, about)
-    per = (args.ss // args.sub) if args.ss else (6 if args.sub > 1 or W * H > 300000 else 9)     # samples across a real screen pixel
+    T = truth(W, H, about) if rgb is None else dict(rgb=rgb)
+    # Samples across a real screen pixel: at least three, one for each coloured stripe.
+    per = (args.ss // args.sub) if args.ss else 3 if args.sub > 2 else 6 if args.sub > 1 or W * H > 300000 else 9
     fine, margin, ss = screen(T['rgb'], per, args.sub, args.uneven, rng, args.rescale)
     sig = np.sqrt(args.blur ** 2 + 1 / 12.0) * ss / args.m                 # lens blur plus the photosite's own width
     for c in range(3):
@@ -170,12 +177,13 @@ def write_processed(path, dn, cfa, args):
         img.save(path, quality=args.quality)
 
 
-if __name__ == '__main__':
+def arguments():
     ap = argparse.ArgumentParser(description='Makes a pretend photo of the Bitzy test picture. Simulation only.')
     ap.add_argument('out', help='where to save it: .dng for raw, .jpg, .heic or .png for a processed photo')
     ap.add_argument('--tall', action='store_true', help='the 375 by 667 picture instead of the square one')
-    ap.add_argument('--cells', type=int, default=375, help='cells across (375, or more for one cell to a real screen pixel)')
+    ap.add_argument('--cells', type=int, default=375, help='cells across: 375, more for one cell to a real screen pixel, or 250 with --page 3')
     ap.add_argument('--sub', type=int, default=1, help='pixels the page draws to the side of a cell')
+    ap.add_argument('--page', type=int, default=1, help='page pixels to the side of a cell: 2 or 3 for the bigger cells the page offers (with --sub 4 or 6 on a 2x screen)')
     ap.add_argument('--rescale', type=float, default=1.0, help='real screen pixels for each pixel the page drew: 1 for exact, 0.8707 for a 13-inch MacBook Air at its usual setting')
     ap.add_argument('--m', type=float, default=5.5, help='camera pixels to a cell at the middle of the picture')
     ap.add_argument('--blur', type=float, default=1.5, help='lens blur, sigma in camera pixels')
@@ -195,5 +203,9 @@ if __name__ == '__main__':
     ap.add_argument('--quality', type=int, default=92, help='saving quality of a processed photo')
     ap.add_argument('--ss', type=int, default=0, help='samples to a cell when drawing the screen')
     ap.add_argument('--seed', type=int, default=1)
-    facts = pretend(ap.parse_args())
+    return ap
+
+
+if __name__ == '__main__':
+    facts = pretend(arguments().parse_args())
     print(f"{facts['out']}: {facts['W']} x {facts['H']} cells at {facts['m']} camera pixels each, blur {facts['blur']}, noise {facts['noise']}, clipped {facts['clipped'] * 100:.2f}%  (simulation)")

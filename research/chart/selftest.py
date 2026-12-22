@@ -11,7 +11,7 @@ the lens and sensor do), runs check.py on each as if it were a real photo, and c
 It also checks that check.py refuses things that are not photos of the picture, copes with a corner mark it
 cannot read and with a picture that runs off the photo's edge, and notices a file that says where it was taken.
 
-    python3 selftest.py              all cases, about ten minutes on four cores -> results/selftest.txt and .json
+    python3 selftest.py              all cases, about a quarter of an hour on four cores -> results/v2/selftest.txt and .json
     python3 selftest.py raw jpg      only the named cases (nothing is written to results/)
     python3 selftest.py --keep DIR   keep the pretend photos and check.py's files in DIR
 
@@ -24,7 +24,12 @@ from multiprocessing import get_context
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..', 'sim'))
-KINDS = [(4, 1.0), (4, 1.6), (8, 1.0), (8, 1.6), (16, 1.0), (16, 1.6)]      # levels and curve, in the picture's order after "8 colours"
+# Levels and how they are spaced, in the picture's order after "8 colours": a curve (1: evenly in light; 1.6:
+# dark-weighted) or 'screen' (evenly in the number a page writes, as dense codes do).
+KINDS = [(M, spaced) for M in (4, 8, 16) for spaced in (1.0, 1.6, 'screen')]
+# Results are kept by the version of the test picture they were made with, so a new version never overwrites them.
+RESULTS = os.path.join(HERE, 'results', 'v2')
+HEADS = ['64', '64 dw', '64 dc', '512', '512 dw', '512 dc', '4,096', '4,096 dw', '4,096 dc']
 AGREE = 0.2                                                                # bits a cell check.py may differ from the direct simulation
 
 # name, the file to make, pretend.py's arguments, (camera pixels to a cell, blur) for the direct simulation, in words
@@ -38,6 +43,8 @@ CASES = [
     dict(name='fine', file='fine.dng', args=['--cells', '750', '--m', '2.75'], sim=(2.75, 1.5), words='RAW, 750 cells across, 2.75 pixels to a cell'),
     dict(name='blurred', file='blurred.dng', args=['--blur', '3'], sim=(5.5, 3.0), words='RAW, out of focus (blur 3)'),
     dict(name='double', file='double.dng', args=['--sub', '2'], sim=None, words='RAW, each cell 2 x 2 real screen pixels'),
+    dict(name='big', file='big.dng', args=['--sub', '4', '--page', '2', '--m', '7'], sim=None, words='RAW, cells 2 page pixels wide, 7 camera pixels to a cell'),
+    dict(name='bigger', file='bigger.dng', args=['--cells', '250', '--sub', '6', '--page', '3', '--m', '10'], sim=None, words='RAW, 250 cells 3 page pixels wide, 10 pixels to a cell'),
     dict(name='exact', file='exact.dng', args=['--sub', '2', '--m', '4.6'], sim=None, words='RAW, a Mac at its exact setting, 4.6 pixels to a cell'),
     dict(name='mac', file='mac.dng', args=['--sub', '2', '--rescale', '0.8707', '--m', '4'], sim=None, words='RAW, that Mac at its usual setting, which re-scales'),
     dict(name='bands', file='bands.dng', args=['--bands', '0.05'], sim=(5.5, 1.5), words='RAW, flicker bands of 5%'),
@@ -74,9 +81,15 @@ def photo(job):
 
 def direct(job):
     """The same screen and camera simulated directly, with a reader that looks as far as check.py's."""
+    import numpy as np
     import sim375
-    m, blur, M, curve = job
-    return job, sim375.run(M, m, blur, 0.02, uneven=0.02, gamma=curve, N=160, K=13, reach=2.0)['total']
+    m, blur, M, spaced = job
+    if spaced == 'screen':                             # the number a page writes, 0 to 255 in even steps, as light
+        v = np.round(255 * np.arange(M) / (M - 1)) / 255
+        how = dict(levels=np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4))
+    else:
+        how = dict(gamma=spaced)
+    return job, sim375.run(M, m, blur, 0.02, uneven=0.02, N=160, K=13, reach=2.0, **how)['total']
 
 
 def places(folder):
@@ -129,6 +142,9 @@ def main():
     ap.add_argument('--jobs', type=int, default=4)
     a = ap.parse_args()
     cases = [c for c in CASES if not a.cases or c['name'] in a.cases]
+    import check
+    if not RESULTS.endswith(f'v{check.VERSION}'):
+        sys.exit(f'check.py reads version {check.VERSION} of the test picture: change RESULTS so that the old results are kept.')
     started = time.time()
     with tempfile.TemporaryDirectory() as tmp:
         folder = a.keep or tmp
@@ -138,18 +154,17 @@ def main():
         Image.fromarray((np.random.default_rng(1).random((600, 800, 3)) * 255).astype(np.uint8)).save(os.path.join(folder, 'not-the-picture.jpg'))
         open(os.path.join(folder, 'not-a-photo.dng'), 'w').write('not a photo')
         with get_context('spawn').Pool(a.jobs) as pool:            # spawn, not fork: the RAW reader's threads do not survive a fork
-            sims = pool.map_async(direct, sorted({(c['sim'][0], c['sim'][1], M, curve) for c in cases if c['sim'] for M, curve in KINDS}))
+            sims = pool.map_async(direct, sorted({(c['sim'][0], c['sim'][1], M, spaced) for c in cases if c['sim'] for M, spaced in KINDS}, key=str))
             photos = pool.map(photo, [(c, folder) for c in cases])
             sims = dict(sims.get())
-        import check
         wrong = {name: check.check(os.path.join(folder, name), os.path.join(folder, 'out'), say=lambda *x: None, picture=False) for name in ('not-the-picture.jpg', 'not-a-photo.dng')}
         where = places(folder)
         if not a.cases:                                  # keep one example of what check.py writes for a photo
-            os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
+            os.makedirs(RESULTS, exist_ok=True)
             for end in ('txt', 'png', 'json'):
-                shutil.copy(os.path.join(folder, 'out', f'raw.dng.check.{end}'), os.path.join(HERE, 'results', f'selftest-raw.check.{end}'))
+                shutil.copy(os.path.join(folder, 'out', f'raw.dng.check.{end}'), os.path.join(RESULTS, f'selftest-raw.check.{end}'))
 
-    lines, fails, record = [], [], dict(simulation=True, cases={}, direct={f'{m} {blur} {M} {curve}': v for (m, blur, M, curve), v in sims.items()})
+    lines, fails, record = [], [], dict(simulation=True, cases={}, direct={f'{m} {blur} {M} {spaced}': v for (m, blur, M, spaced), v in sims.items()})
     def expect(ok, what):
         if not ok:
             fails.append(what)
@@ -160,7 +175,7 @@ def main():
               '"few": the same photo, as the reader that knows 6% of the cells.  "direct": the same screen and camera',
               'simulated directly by research/sim/sim375.py with a reader that looks equally far (13 x 13 samples, 2 cells',
               f'each way), which has no photo to find, straighten or correct.  They should agree within {AGREE} bits a cell.', '',
-              f"{'':{WIDE + 8}s}{'64':>7s}{'64 dw':>7s}{'512':>7s}{'512 dw':>7s}{'4,096':>7s}{'4,096 dw':>9s}        (dw: dark-weighted)"]
+              f"{'':{WIDE + 8}s}" + ''.join(f'{h:>9s}' for h in HEADS) + '     (dw: dark-weighted; dc: as dense codes)']
     apart = 0.0
     for c in cases:
         pretended, found, extra = by_name[c['name']]
@@ -169,11 +184,11 @@ def main():
             continue
         b, few = bits(found), bits(found, 'few')
         record['cases'][c['name']] = dict(words=c['words'], pretended=pretended, photo=b, few=few, in_words=found['in_words'])
-        row = lambda words, label, v: f"{words:{WIDE}s}{label:8s}" + ''.join(f'{x:7.2f}' for x in v[1:])
+        row = lambda words, label, v: f"{words:{WIDE}s}{label:8s}" + ''.join(f'{x:9.2f}' for x in v[1:])
         lines.append(row(c['words'], 'photo', b))
         lines.append(row('', 'few', few))
         if c['sim']:
-            d = [sims[(c['sim'][0], c['sim'][1], M, curve)] for M, curve in KINDS]
+            d = [sims[(c['sim'][0], c['sim'][1], M, spaced)] for M, spaced in KINDS]
             record['cases'][c['name']]['direct'] = d
             worst = max(abs(x - y) for x, y in zip(b[1:], d))
             apart = max(apart, worst)
@@ -217,6 +232,14 @@ def main():
             lines.append(f"   tones: pretended straight (power 1), found {sum(found['tones']['power']) / 3:.2f}" + expect(abs(sum(found['tones']['power']) / 3 - 1) < 0.04, f"{c['name']}: tones"))
         if not raw:
             lines.append("   tones: the phone's curve was " + ('undone before reading' if 'tone_curve' in found else 'NOT undone') + expect('tone_curve' in found, f"{c['name']}: tone curve"))
+        # A picture 375 page pixels wide holds 375 of the cells at one to a page pixel, 750 at one to a real pixel
+        # of a 2x screen, and 187.5 at two page pixels to a cell: the KB must follow.
+        across = 375 * pretended['page_said']['ratio'] / pretended['page_said']['cell']
+        best = found['carried']['kinds'][-2]['half']
+        if across != 375:
+            right = abs(found['picture']['cells_across_375_page_pixels'] - across) < 1e-6 and abs(best['kilobytes']['375x375'] - across ** 2 * 0.92 * best['bits_per_cell'] * 0.85 / 8000) < 0.01
+            lines.append(f"   cells across 375 page pixels: pretended {across:g}, found {found['picture']['cells_across_375_page_pixels']:g}; at {best['bits_per_cell']:.2f} bits a cell that is {best['kilobytes']['375x375']:.0f} KB in 375 x 375"
+                         + expect(right, f"{c['name']}: KB for a picture 375 page pixels wide"))
         share, warned = found['picture']['share_in_photo'], any('OUTSIDE THE PHOTO' in line for line in found['in_words'])
         if share < 1 or warned or c['name'] == 'cut':
             lines.append(f"   in the photo: {share:.0%} of the picture" + (', and check.py said so' if warned else '')
@@ -245,9 +268,9 @@ def main():
     lines.append(f"Took {time.time() - started:.0f} seconds.")
     print('\n'.join(lines))
     if not a.cases:
-        open(os.path.join(HERE, 'results', 'selftest.txt'), 'w').write('\n'.join(lines[:-1]) + '\n')
+        open(os.path.join(RESULTS, 'selftest.txt'), 'w').write('\n'.join(lines[:-1]) + '\n')
         record['not_as_expected'] = fails
-        json.dump(record, open(os.path.join(HERE, 'results', 'selftest.json'), 'w'), indent=1)
+        json.dump(record, open(os.path.join(RESULTS, 'selftest.json'), 'w'), indent=1)
     return 1 if fails else 0
 
 

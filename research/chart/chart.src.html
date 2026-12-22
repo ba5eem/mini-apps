@@ -44,13 +44,15 @@
 
   <fieldset>
     <legend>Shape</legend>
-    <label><input type="radio" name="shape" value="square" checked>Square<small>375 by 375</small></label>
-    <label><input type="radio" name="shape" value="tall">Tall<small>375 by 667, about the shape of a phone screen</small></label>
+    <label><input type="radio" name="shape" value="square" checked>Square<small>As tall as it is wide</small></label>
+    <label><input type="radio" name="shape" value="tall">Tall<small>667 down for every 375 across, about the shape of a phone screen</small></label>
   </fieldset>
   <fieldset>
     <legend>Cells</legend>
-    <label><input type="radio" name="cells" value="page" checked>One to a page pixel<small>What a web page normally draws. 375 cells across.</small></label>
-    <label><input type="radio" name="cells" value="screen">One to a real screen pixel<small>The finest this screen can show. More cells in the same width.</small></label>
+    <label><input type="radio" name="cells" value="page" checked>One to a page pixel<small>What a web page normally draws. The picture is 375 page pixels wide.</small></label>
+    <label><input type="radio" name="cells" value="screen">One to a real screen pixel<small>The finest this screen can show. More cells in the same 375 page pixels.</small></label>
+    <label><input type="radio" name="cells" value="page2">Two page pixels to a cell<small>The same cells drawn twice as big, so the picture is 750 page pixels wide. Shows whether bigger cells with more colours carry more.</small></label>
+    <label><input type="radio" name="cells" value="page3">Three page pixels to a cell<small>The size of cell the dense codes on the colour page use. Fewer cells, 250 across, so this one is 750 page pixels wide too.</small></label>
   </fieldset>
   <p><button id="show" type="button">Show the picture</button></p>
   <p>The picture fills the screen on white. Press Esc or click it to come back.</p>
@@ -157,12 +159,12 @@
       ['The picture will be', `${p.W} × ${p.H} cells, each ${p.cell} × ${p.cell} screen pixel${p.cell > 1 ? 's' : ''}: ${p.wide} × ${p.high} screen pixels, ${+(p.wide / r).toFixed(1)} × ${+(p.high / r).toFixed(1)} page pixels`],
     ];
     if (!grid(r)) notes.push(['warn', `This screen draws ${r} real pixels for each page pixel, an awkward number, so the picture may not be exact. Set the browser's zoom to 100% (Command 0 on a Mac, Control 0 on Windows).`]);
-    if (!p.exact) notes.push(['warn', `This screen draws ${+r.toFixed(3)} real pixels for each page pixel, which is not a whole number, so a picture 375 page pixels wide can't be drawn exactly. The picture shown will be ${+(p.wide / r).toFixed(0)} page pixels wide instead. Set the browser's zoom so the number above is a whole number (on a Mac, Command 0 for 100%), or choose "One to a real screen pixel".`]);
+    if (!p.exact) notes.push(['warn', `This screen draws ${+r.toFixed(3)} real pixels for each page pixel, which is not a whole number, so cells of that size can't be drawn exactly. Each cell will be ${p.cell} × ${p.cell} screen pixels and the picture ${+(p.wide / r).toFixed(0)} page pixels wide instead. Set the browser's zoom so the number above is a whole number (on a Mac, Command 0 for 100%), or choose "One to a real screen pixel".`]);
     if (window.visualViewport && Math.abs(visualViewport.scale - 1) > 0.01) notes.push(['warn', 'The page is pinched in or out. Zoom back to normal size before taking photos.']);
     if (window.outerWidth > 0 && window.innerWidth > 0 && Math.abs(window.outerWidth / window.innerWidth - 1) > 0.06) notes.push(['warn', 'The browser may be zoomed. Press Command 0 (Control 0 on Windows) for 100%, then check the four grey squares below.']);
     if (mac && r === 2 && MAC_SCALED[key]) notes.push(['warn', `This Mac is set to look like ${screen.width} × ${screen.height}. At that setting the Mac re-scales everything it draws, so no picture is exact. That is worth photographing, because it is how most Macs are set. For an exact picture, choose ${MAC_SCALED[key]} in System Settings › Displays, then reload this page.`]);
     else if (mac && r === 2 && MAC_EXACT.includes(key)) notes.push(['ok', `This Mac is set to look like ${screen.width} × ${screen.height}, which on most Macs is the setting that draws exact pixels. Check the four grey squares below to be sure.`]);
-    if (p.wide / r > screen.width + 1 || p.high / r > screen.height + 1) notes.push(['warn', 'The picture is bigger than this screen, so it cannot all be shown at once.']);
+    if (p.wide / r > screen.width + 1 || p.high / r > screen.height + 1) notes.push(['warn', 'The picture is bigger than this screen, so it cannot all be shown at once. Choose smaller cells or the square shape.']);
     $('facts').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
     $('notes').innerHTML = notes.map(([kind, text]) => `<p class="${kind}">${text}</p>`).join('');
   }

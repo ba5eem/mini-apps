@@ -16,13 +16,15 @@ Two web searches found nothing that says how a Mac blends pixels when it scales 
 uses the plainest guess (see `screen` there).  And check.py's readers know nothing about re-scaling.  Real photos
 of both settings are what settles it (../photos/README.md).
 
-    python3 rescale.py        about five minutes -> results/rescale.txt and .json
+    python3 rescale.py        about five minutes -> results/v2/rescale.txt and .json
 """
 import json, os, subprocess, sys, tempfile
 from multiprocessing import get_context
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+# Results are kept by the version of the test picture they were made with, so a new version never overwrites them.
+RESULTS = os.path.join(HERE, 'results', 'v2')
 SHRINK = 2560 / 2940
 CASES = [(name, setting, m, sensor) for name, m, sensor in (('a 12-megapixel photo from close up', 4.0, (4032, 3024)), ('twice the camera pixels each way', 8.0, (8064, 6048)))
          for setting in ('usual', 'exact')]
@@ -40,6 +42,9 @@ def one(job):
 
 
 if __name__ == '__main__':
+    import check
+    if not RESULTS.endswith(f'v{check.VERSION}'):
+        sys.exit(f'check.py reads version {check.VERSION} of the test picture: change RESULTS so that the old results are kept.')
     with tempfile.TemporaryDirectory() as tmp, get_context('spawn').Pool(2) as pool:        # two at a time: the big photos need 2 GB each
         got = pool.map(one, [(c, tmp) for c in CASES])
     lines = ["What a Mac's re-scaling might cost.  SIMULATION ONLY, with a guess at how a Mac blends pixels.", '',
@@ -56,16 +61,16 @@ if __name__ == '__main__':
             lines.append(f"{name if setting == 'usual' else '':44s}{setting:9s}{m:14.2f}    FAILED: {found['failed']}")
             continue
         k = found['carried']['kinds']
-        pair = lambda who, a, b: max(k[a][who]['bits_per_cell'], k[b][who]['bits_per_cell'])       # the better of even and dark-weighted
+        pair = lambda who, *which: max(k[i][who]['bits_per_cell'] for i in which)                  # the best of the three ways of spacing the levels
         h, f = found['headline']['half'], found['headline']['few']
         lines.append(f"{name if setting == 'usual' else '':44s}{setting:9s}{found['geometry']['camera_pixels_to_a_cell']['middle']:14.2f}{'':4s}"
-                     + ''.join(f"{pair('half', a, b):7.2f}" for a, b in ((1, 2), (3, 4), (5, 6)))
+                     + ''.join(f"{pair('half', *which):7.2f}" for which in ((1, 2, 3), (4, 5, 6), (7, 8, 9)))
                      + f"{h['bits_per_cell']:8.2f}{h['kilobytes']['375x375']:6.0f}{'':4s}{f['bits_per_cell']:10.2f}{f['kilobytes']['375x375']:6.0f}"
                      + ('' if found['picture']['share_in_photo'] == 1 else f"   (only {found['picture']['share_in_photo']:.0%} of the picture was in the photo)"))
     lines += ['', '100 KB in a 375 x 375 picture needs 7.27 bits a cell.']
     print('\n'.join(lines))
-    os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
-    open(os.path.join(HERE, 'results', 'rescale.txt'), 'w').write('\n'.join(lines) + '\n')
+    os.makedirs(RESULTS, exist_ok=True)
+    open(os.path.join(RESULTS, 'rescale.txt'), 'w').write('\n'.join(lines) + '\n')
     json.dump([dict(distance=name, setting=setting, camera_pixels_to_a_cell=m, simulation=True, in_words=found['in_words'],
                     kinds=[dict(name=k['name'], half=k['half']['bits_per_cell'], few=k['few']['bits_per_cell']) for k in found.get('carried', {}).get('kinds', [])])
-               for name, setting, m, found in got], open(os.path.join(HERE, 'results', 'rescale.json'), 'w'), indent=1)
+               for name, setting, m, found in got], open(os.path.join(RESULTS, 'rescale.json'), 'w'), indent=1)
