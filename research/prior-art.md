@@ -41,6 +41,34 @@ Everything outside this repository that the research leans on, with what it was 
 | [Apple Community: Scaling MacBook Air internal display without changing the resolution](https://discussions.apple.com/thread/256083056) | On a 13-inch MacBook Air (2,560 × 1,664 real pixels) the setting that "looks like 1470 × 956" is drawn 2,940 × 1,912 and scaled down to fit. Only 2,560 × 1,664 and "looks like 1280 × 832" put one drawn pixel on one real pixel. | Users' answers, as a search summarised them. The page itself was not read. Used for `chart/rescale.py` (log entry E16). |
 | [BetterDisplay wiki: MacOS scaling, HiDPI, LoDPI explanation](https://github.com/waydabber/BetterDisplay/wiki/MacOS-scaling,-HiDPI,-LoDPI-explanation) | The same: a Mac draws at twice the size it "looks like" and scales that to the screen's real pixels. | A developer's write-up, from a search summary. Two searches found nothing that names the blend a Mac uses when it scales, so `chart/pretend.py` guesses. |
 
+## Blur as part of the channel: the mathematics (gathered 22 December 2026)
+
+Two readers were sent to look, and their reports are summarised here. "Abstract" means only the abstract or a search summary was read.
+
+| Source | What it shows | Trust |
+|---|---|---|
+| [Forney, "Shannon meets Wiener II"](https://arxiv.org/abs/cs/0409011), 2004 | Decoding one piece of data at a time, with the earlier ones taken away, collects all the information a blurred channel carries. Blur costs strength, not information, when the reader treats it as known. | Theory. Full text read. |
+| [Cioffi, Dudevoir, Eyuboglu, Forney, "MMSE decision-feedback equalizers and coding"](https://dblp.org/rec/journals/tcom/CioffiDEF95a), 1995 | The same in engineering terms, and that writing the data on many separate frequencies ("multicarrier", as DSL modems do) does as well. | Theory. Abstract. |
+| [Siegel, "Information-theoretic limits of two-dimensional optical recording channels"](https://cmrr-star.ucsd.edu/static/pubs/info_limits_2D.pdf), 2006, with Chen and Siegel 2006 | How much a two-dimensional blurred recording can hold, for cells that are on or off. Readers that go round several times between detecting and decoding come within half a decibel of the best possible; a plain inverse filter is "substantially inferior". | Theory and simulation. Survey read in full. |
+| [Singla and O'Sullivan](https://arxiv.org/abs/cs/0509010), 2005 | The cheapest step up from a one-pass filter: a filter that is told what the code believes so far, run a few times. | Simulation, on-off cells. Full text. |
+| TwoDOS (Philips, 2003 to 2005), [summary](https://pure.ul.ie/en/publications/signal-processing-and-coding-for-two-dimensional-optical-storage/) | An optical disc with data packed in two dimensions so tightly that the spots overlap, read with joint detection. About twice Blu-ray's capacity with the same optics. | Their measurement. Abstracts. |
+| [PixNet](https://dspace.mit.edu/handle/1721.1/61553), Perli, Ahmed and Katabi, 2010 | Data on a screen written as waves and filmed by a camera across a room. The closest published thing to the wave code of E24, for video and from far away. | Their measurement. Abstract. |
+| [Ashok and others, "Capacity of screen-camera communications"](https://www.winlab.rutgers.edu/~gruteser/papers/aashok_PerCom2014.pdf), 2014 | The one published estimate of what a camera can carry from a screen. It counts blur as noise, which E22 shows undercounts. It measured a lens blur of half a camera pixel, and found the codes of the day 2.5 to 7 times short of its estimate. | A model fitted to measurements with a tablet camera. Full text. |
+| [Böcherer, Steiner and Schulte](https://arxiv.org/abs/1502.02733), 2015, and [Wiegart and others](https://arxiv.org/abs/2005.12428), 2020 | How close ordinary codes get to the limit with many-level signals (about one decibel), and that a signal held between a darkest and a brightest value gains little from fancier level choices. | Simulation. Abstracts. |
+
+Not found by either reader: any published code that works where blur is about a cell wide and reads the cells jointly, and any figure for bytes in a single still photo. Every screen-and-camera system found uses blocks of five or six screen pixels and avoids blur.
+
+## What an iPhone camera can do up close (gathered 22 December 2026)
+
+| Source | What it shows | Trust |
+|---|---|---|
+| [Lux: iPhone 14 Pro camera preview](https://lux.camera/iphone-14-pro-camera-preview-the-hardware-changes/) and [Apple, WWDC21](https://developer.apple.com/videos/play/wwdc2021/10047/) | The main camera of a Pro iPhone cannot focus closer than about 20 cm (13 Pro: 15 cm; 12 Pro: 12 cm). Apple publishes no figure for newer phones. | Read from the phone by an app maker; Apple's own talk. |
+| [Apple developer forums](https://developer.apple.com/forums/thread/853978) | An app can get the sensor's raw picture only at 12 megapixels. At 48 megapixels it gets a processed picture. | An Apple engineer's reply. |
+| [Samsung, Hot Chips 2021](https://www.hc33.hotchips.org/assets/program/conference/day2/(Final)Hotchips2021_CIS_Samsung_ISOCELL_GN2.pdf) | Sensors of this class hold 6,000 to 8,000 electrons a pixel, which makes the noise about 1% in a 12-megapixel pixel at mid grey. | A maker's figures for a comparable sensor, not Apple's. |
+| [Notebookcheck: MacBook Air 13 M3](https://www.notebookcheck.net/Apple-MacBook-Air-13-M3-review-A-lot-faster-and-with-Wi-Fi-6E.811129.0.html) | 225 pixels to the inch, 525 nits, no flicker found. | Independent measurement. |
+
+Worked out from these, not measured: at 20 cm a 12-megapixel photo gives about 1.65 camera pixels to each real pixel of a 13-inch MacBook Air, so about 3.3 to a page pixel at the exact display setting and 2.9 at the usual one. A well-focused photo should have a blur of 0.5 to 0.9 camera pixels, or up to 1.3 with slight tilt, which is sharper than the 1.5 this folder's model assumes and far sharper than the 3.5 that the dense-code results suggested (E19). Nobody has published a sharpness measurement for these phones at this distance.
+
 ## Keeping photos in a public repository
 
 | Source | What it shows | Trust |
