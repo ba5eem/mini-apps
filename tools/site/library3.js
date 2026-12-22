@@ -15,7 +15,7 @@ function filter() {
   const n = showing().length;
   for (const li of $$('.group li')) li.hidden = !fits(byId[li.firstChild.hash.slice(1)]);
   for (const g of $$('.group')) g.hidden = !g.querySelector('li:not([hidden])');
-  $('#count').textContent = n === apps.length ? '' : n ? `${n} of ${apps.length}` : 'Nothing matches';
+  $('#count').textContent = n === apps.length ? '' : n ? `${n} found` : 'Nothing matches';
   if (scene) scene.refresh();
 }
 $$('.kinds button').forEach((b, i, all) => b.onclick = () => {
@@ -50,7 +50,7 @@ function fill(a) {
   $('#sheet-about').textContent = a.a;
   $('#sheet-size').textContent = `${a.kb} KB, all of it in the code`;
   $('#sheet-uses').innerHTML = a.u ? `Uses: ${a.u}` : '';
-  $('#pos').textContent = `${list.indexOf(a.id) + 1} of ${list.length}`;
+  $('#pos').textContent = list.length === apps.length ? '' : `${list.indexOf(a.id) + 1} of ${list.length}`;   // the whole library keeps growing, so its size isn't said
   $('#sheet-plus').hidden = !a.plus; $('#sheet-from').hidden = a.plus !== 1;   // 1 is a bigger version of a library game, 2 a game of its own
   const shot = $('#sheet-shot'); shot.src = `../previews/${a.id}.jpg`; shot.alt = `${$('#sheet-title').textContent} on a phone`;
   const canvas = $('#qr'); canvas.width = canvas.height = 0; canvas.ariaLabel = `${a.plus ? 'Colour' : 'QR'} code for ${$('#sheet-title').textContent}`;
