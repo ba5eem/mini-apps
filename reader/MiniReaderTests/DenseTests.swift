@@ -562,6 +562,187 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
         #expect(frames.dropFirst(2).allSatisfy { $0.width < 60 })
     }
 
+    /// A code held near takes up more of the photograph than a look at the middling size keeps. When
+    /// that look finds the code and can't read it, the same picture is read again with every pixel.
+    @Test func readsABigCodeWithEveryPixelWhenFewerAreNotEnough() throws {
+        let wide = 2400, scale = 22, left = 342
+        var photo = [UInt8](repeating: 245, count: wide * wide * 3)
+        for y in 0..<Self.markedAcross * scale {
+            for x in 0..<Self.markedAcross * scale {
+                for c in 0..<3 { photo[((y + left) * wide + x + left) * 3 + c] = Self.marked[(y / scale * Self.markedAcross + x / scale) * 3 + c] }
+            }
+        }
+        let picture = photo
+        // Where the cells are, inside the frame and its rings, in the photograph's pixels.
+        let inside = left + 4 * scale..<left + (Self.markedAcross - 4) * scale
+        var sides: [Double] = []
+        // A part of the photograph with its cells greyed out, as in a picture too soft to tell them apart,
+        // when `lost` says so. The frame and the header ring stay. The small copy of the whole is left alone.
+        func part(_ part: Dense.Box, _ side: Double, lost: (_ shrink: Double) -> Bool) -> Dense.Pixels? {
+            sides.append(side)
+            let shrink = max(1, part.longer / side), w = Int(part.width / shrink), h = Int(part.height / shrink)
+            let grey = part.width < Double(wide) && lost(shrink)
+            var bytes = [UInt8](repeating: 255, count: w * h * 3)
+            for y in 0..<h {
+                for x in 0..<w {
+                    let px = min(wide - 1, Int(part.x + Double(x) * shrink)), py = min(wide - 1, Int(part.y + Double(y) * shrink))
+                    for c in 0..<3 { bytes[(y * w + x) * 3 + c] = grey && inside.contains(px) && inside.contains(py) ? 128 : picture[(py * wide + px) * 3 + c] }
+                }
+            }
+            return (bytes, w, h)
+        }
+        func soft(_ box: Dense.Box, _ side: Double) -> Dense.Pixels? { part(box, side) { $0 > 1 } }
+        func spoiled(_ box: Dense.Box, _ side: Double) -> Dense.Pixels? { part(box, side) { _ in true } }
+        // A quick look, as the first of several pictures gets: the small copy, the middling size, every pixel.
+        let read = try Dense.reading(width: Double(wide), height: Double(wide), thorough: false, cut: soft)
+        #expect(String(decoding: read.data, as: UTF8.self) == Self.markedText)
+        #expect(read.look.pixels == scale)
+        #expect(sides == [1000, 1200, 2400])
+        // When every pixel is not enough either, the miss is the one from that look, which says how many
+        // pixels the camera really gave each cell. A quick look stops there.
+        sides = []
+        do {
+            _ = try Dense.reading(width: Double(wide), height: Double(wide), thorough: false, cut: spoiled)
+            #expect(Bool(false), "a code with no cells read")
+        } catch {
+            #expect(error.stage == .unreadable && error.across == Self.markedAcross && error.pixels == scale)
+            #expect(sides == [1000, 1200, 2400])
+        }
+        // A long look does not read the same part with every pixel twice.
+        sides = []
+        do {
+            _ = try Dense.reading(width: Double(wide), height: Double(wide), cut: spoiled)
+            #expect(Bool(false), "a code with no cells read")
+        } catch {
+            #expect(error.pixels == scale)
+            #expect(sides.prefix(3) == [1000, 1200, 2400] && sides.filter { $0 == 2400 }.count == 1)
+        }
+    }
+
+    /// A screen's dark edge makes a second, wider part with the code inside it. Once the code's own part
+    /// has been read with every pixel and not read, the wider part can only show the same code smaller.
+    @Test func doesNotLookAgainAtAWiderPartOnceTheCodeDidNotReadWithEveryPixel() throws {
+        let wide = 2400, tall = 3200, scale = 12, left = 700, top = 1100, edge = 60
+        var photo = [UInt8](repeating: 245, count: wide * tall * 3)
+        for y in 0..<tall {
+            for x in 0..<wide where x < edge || y < edge || x >= wide - edge || y >= tall - edge {
+                for c in 0..<3 { photo[(y * wide + x) * 3 + c] = 12 }
+            }
+        }
+        for y in 0..<Self.markedAcross * scale {
+            for x in 0..<Self.markedAcross * scale {
+                for c in 0..<3 { photo[((y + top) * wide + x + left) * 3 + c] = Self.marked[(y / scale * Self.markedAcross + x / scale) * 3 + c] }
+            }
+        }
+        let picture = photo
+        let insideX = left + 4 * scale..<left + (Self.markedAcross - 4) * scale, insideY = top + 4 * scale..<top + (Self.markedAcross - 4) * scale
+        var looks: [(part: Dense.Box, side: Double)] = []
+        // Every part comes with the code's cells greyed out, so the code is found and never reads. The
+        // small copy of the whole photograph is left alone.
+        func spoiled(_ part: Dense.Box, _ side: Double) -> Dense.Pixels? {
+            looks.append((part, side))
+            let shrink = max(1, part.longer / side), w = Int(part.width / shrink), h = Int(part.height / shrink)
+            var bytes = [UInt8](repeating: 255, count: w * h * 3)
+            for y in 0..<h {
+                for x in 0..<w {
+                    let px = min(wide - 1, Int(part.x + Double(x) * shrink)), py = min(tall - 1, Int(part.y + Double(y) * shrink))
+                    let grey = side != 1000 && insideX.contains(px) && insideY.contains(py)
+                    for c in 0..<3 { bytes[(y * w + x) * 3 + c] = grey ? 128 : picture[(py * wide + px) * 3 + c] }
+                }
+            }
+            return (bytes, w, h)
+        }
+        do {
+            _ = try Dense.reading(width: Double(wide), height: Double(tall), cut: spoiled)
+            #expect(Bool(false), "a code with no cells read")
+        } catch {
+            #expect(error.stage == .unreadable && error.across == Self.markedAcross && error.pixels == scale)
+        }
+        // The code's own part is the first to be looked at with every pixel, straight after its middling look.
+        let spent = looks.firstIndex { $0.side == 2400 }
+        #expect(spent != nil)
+        if let spent {
+            let own = looks[spent].part
+            #expect(looks[spent - 1].part == own && own.width < Double(wide))
+            // The whole photograph is a part too, because of the dark edge. Nothing looks at it after that.
+            #expect(!looks.suffix(from: spent + 1).contains { $0.part.holds(own) })
+        }
+    }
+
+    /// What a phone does to a picture before handing it over: the colour (the two differences between
+    /// the colours' numbers) is smoothed by a Gaussian of `sigma` pixels, and the brightness is left sharp.
+    static func smoothedColour(_ pixels: [UInt8], side: Int, sigma: Double) -> [UInt8] {
+        let count = side * side
+        var bright = [Float](repeating: 0, count: count), blue = bright, red = bright
+        for i in 0..<count {
+            let r = Float(pixels[i * 3]), g = Float(pixels[i * 3 + 1]), b = Float(pixels[i * 3 + 2])
+            bright[i] = 0.299 * r + 0.587 * g + 0.114 * b
+            blue[i] = (b - bright[i]) / 1.772
+            red[i] = (r - bright[i]) / 1.402
+        }
+        let reach = max(1, Int((3 * sigma).rounded()))
+        var bell = (-reach...reach).map { Float(exp(-0.5 * Double($0 * $0) / (sigma * sigma))) }
+        let total = bell.reduce(0, +)
+        bell = bell.map { $0 / total }
+        func smoothed(_ plane: [Float]) -> [Float] {
+            var across = [Float](repeating: 0, count: count), down = across
+            for y in 0..<side {
+                for x in 0..<side {
+                    var sum: Float = 0
+                    for k in -reach...reach { sum += bell[k + reach] * plane[y * side + min(side - 1, max(0, x + k))] }
+                    across[y * side + x] = sum
+                }
+            }
+            for y in 0..<side {
+                for x in 0..<side {
+                    var sum: Float = 0
+                    for k in -reach...reach { sum += bell[k + reach] * across[min(side - 1, max(0, y + k)) * side + x] }
+                    down[y * side + x] = sum
+                }
+            }
+            return down
+        }
+        blue = smoothed(blue)
+        red = smoothed(red)
+        var out = [UInt8](repeating: 0, count: count * 3)
+        for i in 0..<count {
+            let r = bright[i] + 1.402 * red[i], b = bright[i] + 1.772 * blue[i], g = (bright[i] - 0.299 * r - 0.114 * b) / 0.587
+            out[i * 3] = UInt8(min(255, max(0, r.rounded())))
+            out[i * 3 + 1] = UInt8(min(255, max(0, g.rounded())))
+            out[i * 3 + 2] = UInt8(min(255, max(0, b.rounded())))
+        }
+        return out
+    }
+
+    /// A phone smooths the colour of its pictures, and does it to the picture's numbers, not to light.
+    /// Undoing the blur as light can't mend that. Undoing it as numbers can.
+    @Test func readsAPictureWhoseColourThePhoneSmoothed() throws {
+        let (sharp, side) = Self.picture(of: Self.marked, across: Self.markedAcross, scale: 8)
+        let read = try Dense.reading(Self.smoothedColour(sharp, side: side, sigma: 4), width: side, height: side)
+        #expect(String(decoding: read.data, as: UTF8.self) == Self.markedText)
+        // It says which way it read, and how much of each bit the known cells said the picture carried.
+        #expect(read.look.way == .numbers)
+        #expect(read.look.carries > 50 && read.look.carries <= 100)
+        #expect(read.look.code.hasSuffix("-n\(read.look.carries)"))
+        // A sharp picture reads either way, and carries nearly all of every bit.
+        let clear = try Dense.reading(sharp, width: side, height: side)
+        #expect(clear.data == read.data)
+        #expect(clear.look.way != nil && clear.look.carries > 90)
+        // A picture that carries less than the code needs is not worth the long sums: the rate is the
+        // share of the bits that are the message, and the picture must carry a little more than that.
+        #expect(!Dense.couldRead(carries: 57, r: 19) && Dense.couldRead(carries: 64, r: 19))
+        #expect(!Dense.couldRead(carries: 44, r: 13) && Dense.couldRead(carries: 45, r: 13))
+        #expect(Dense.couldRead(carries: 100, r: 30) && !Dense.couldRead(carries: 0, r: 4))
+        // Smoothed too far for either way, the miss reports the way that came nearer.
+        do {
+            _ = try Dense.reading(Self.smoothedColour(sharp, side: side, sigma: 12), width: side, height: side)
+            #expect(Bool(false), "a picture with its colour smoothed away read")
+        } catch {
+            #expect(error.stage == .unreadable && error.way != nil && error.carries < 50)
+            #expect(error.code.hasSuffix("-\(error.way?.rawValue ?? "?")\(error.carries)"))
+        }
+    }
+
     @Test func readsItAnyWayUp() throws {
         for turns in 1..<4 {
             let (pixels, side) = Self.picture(scale: 3, turns: turns)
@@ -645,8 +826,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
         timed.took = Dense.Took(pictures: 2, camera: 1.14, reading: 0.46, saving: 0.2)
         #expect(timed.code == "D3-117-8-317-72-36-80 T2-1.1-0.5-0.2")
         #expect(Dense.Took(pictures: 1, camera: 0.62, reading: 0.18).code == "T1-0.6-0.2")
+        // How big the camera's picture was comes last of all, in millions of pixels, when that is known.
+        #expect(Dense.Took(pictures: 1, camera: 0.62, reading: 0.18, megapixels: 12).code == "T1-0.6-0.2 P12")
+        timed.took?.megapixels = 12
+        #expect(timed.code == "D3-117-8-317-72-36-80 T2-1.1-0.5-0.2 P12")
         #expect(Dense.Look(across: 117, pixels: 8, m: 2, r: 19, scatter: [31, 15, 34]).code == "117-8-219-31-15-34")
         #expect(Dense.Look(across: 117, pixels: 8, m: 1, r: 7, scatter: [9, 5, 11]).code == "117-8-107-9-5-11")
+        // Which way the cells were read, and how many hundredths of each bit the picture carried.
+        #expect(Dense.Look(across: 179, pixels: 5, m: 2, r: 13, scatter: [42, 30, 45], way: .numbers, carries: 61).code == "179-5-213-42-30-45-n61")
+        #expect(Dense.Miss(stage: .unreadable, across: 179, pixels: 5, m: 2, r: 13, scatter: [57, 57, 58], way: .light, carries: 9, others: 1).code == "D3-179-5-213-57-57-58-l9+1")
+        // The scatter is no guide to a poor picture (it falls again once the cells can't be told apart), so
+        // the miss that carries more is the one that tells more.
+        let near = Dense.Miss(stage: .unreadable, scatter: [57, 57, 58], way: .numbers, carries: 38), far = Dense.Miss(stage: .unreadable, scatter: [40, 40, 40], way: .light, carries: 12)
+        #expect(near.tellsMore(than: far) && !far.tellsMore(than: near))
         let sharp = Dense.Miss(stage: .unreadable, scatter: [10, 10, 10]), soft = Dense.Miss(stage: .unreadable, scatter: [30, 30, 30])
         #expect(sharp.tellsMore(than: soft))
         #expect(soft.tellsMore(than: .noCode))

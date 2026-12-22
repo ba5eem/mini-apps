@@ -187,6 +187,11 @@ function colorPage(apps) {
   const six = smallCells.slice(1);
   says0(six.length === 3 && six.slice(1).every((d, i) => d.spare < six[i].spare), 'of the last three dense codes, each has less spare than the one before');
   says0(smallCells[0].code.T ** 2 > 2 * denses[0].code.T ** 2, 'the smaller cells are more than twice as many in the same square');
+  // The most a real iPhone has read from one dense code is the third: three games, 3 bits a cell, the smaller cells.
+  // The page says that is less than a colour code holds, and more than the phone has read from a single colour
+  // code. The biggest of those it has read is the one of Orbit Plus (the same bytes as the first dense code).
+  const denseRead = denses[2];
+  says0(denseRead.bits === 1 && denseRead.px === 2 && denseRead.bytes.length < COLOR_LIMIT && denseRead.bytes.length > orbitBytes.length, 'the most a phone has read from a dense code is less than a colour code holds and more than it has read from one');
   // How many still pictures the reader takes of a dense code is the reader's to say.
   const densePictures = +read('reader/MiniReader/ScannerView.swift').match(/static let pictures = (\d+)/)[1];
   const denseList = denses.map((d, i) => `<details name="dense"${i ? '' : ' open'}><summary><span><b class="tag">D${i + 1}</b> ${d.title}</span> <span class="mono">${(d.bytes.length / 1000).toFixed(1)} KB, ${d.bits * 3} bits a cell</span></summary><figure><p class="tagline"><b class="tag">D${i + 1}</b> Scan this one for test D${i + 1}.</p><div class="qr"><img src="${d.file}.png" width="${d.side}" height="${d.side}" style="--n:${d.side};width:${d.wide}px" alt="Dense code for ${d.title}" loading="lazy"></div><figcaption class="mono">${d.wide} pixels wide, ${d.code.T} cells across of ${d.px} pixels, ${1 << d.bits} strengths of each colour, ${d.spare}% of it spare for mending.</figcaption></figure></details>`).join('\n');
@@ -222,7 +227,7 @@ function colorPage(apps) {
     D_ROWS: [drow('Colour code (three QR codes)', dt.baseline), ...[dSafe, dMid, dBest, dTop].map(g => drow(`Dense, ${g.bits_per_cell} bits a cell`, g))].join('\n'),
     D_SHARE: 16, D_LAST: denses.length, D_WIDE: denses[0].wide,
     D_ORBIT: plusOrbit.title, D_ORBIT_KB: (orbitBytes.length / 1000).toFixed(1), D_TOP_KB: (denses.at(-1).bytes.length / 1000).toFixed(1),
-    D_BIG_PX: denses[0].px, D_SMALL_PX: smallCells[0].px, D_PICTURES: densePictures, D_READ_KB: (denses[1].bytes.length / 1000).toFixed(1),
+    D_BIG_PX: denses[0].px, D_SMALL_PX: smallCells[0].px, D_PICTURES: densePictures, D_READ_KB: (denseRead.bytes.length / 1000).toFixed(1),
     P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: widest, P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...pluses.map(x => x.bytes)) / 1000).toFixed(1),
     P_KB: (size(plusLink) / 1000).toFixed(1), P_N: plus.n, P_SIDE: plus.n + margin * 2, P_TIMES: (size(plusLink) / o.bytes).toFixed(1), P_BW_N: plusBW,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),

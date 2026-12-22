@@ -307,6 +307,7 @@ struct ScannerView: UIViewControllerRepresentable {
                 let taken = Date.now
                 shots.took.pictures = number
                 shots.took.camera += taken.timeIntervalSince(asked)
+                shots.took.megapixels = Int((image.extent.width * image.extent.height / 1_000_000).rounded())
                 let picture = Picture(image: image)
                 shots.last = picture
                 // The first picture gets a quick look, and the last one a long look.

@@ -129,12 +129,28 @@ Then the reader was remade to work in light. It had been tuned on pretend photos
 
 Those two codes say the same thing. The known cells landed about a tenth of the way from black to full away from their strengths in red and blue, and half that in green. That is near enough for 4 strengths and too far for 8, so working in light did not get 9 bits a cell read, and why the phone's picture of a screen is that rough is not known. Nobody has looked at one of the pictures: when a card comes up, please send the picture (row D8). And the reads were far too slow, the ones that failed most of all.
 
+Then the reads were made quick, and that was tried on the phone the same day. Test builds are optimised now (an unoptimised one ran the reader 7 to 9 times slower). Bitzy takes two still pictures at most, a code that didn't read is left alone until "Try again" is tapped or it has been out of view for four seconds, and every dense read says how long it took. The page's codes stop at 6 bits a cell, and D3 to D6 hold more by having cells 2 pixels across, not 3. What the phone said, pointing at the MacBook's screen from about a hand's length:
+
+| | What happened | The line or the code |
+|---|---|---|
+| D1 | Opened fast | `S1-117-8-121-21-109-24 T1-0.8-0.2` as it was typed; the green figure is most likely 10 |
+| D2 | Opened fast | `S1-117-8-219-38-20-41 T1-0.1-0.1` |
+| D3 | Opened fast | `S2-179-5-120-26-16-26 T2-0.1-0.3` |
+| D4 | Couldn't read | `D3-179-5-213-57-57-58 T2-0.1-1.5-0.2` |
+| D5 | Wouldn't open | `D2-32-17 T2-0.1-0.5-0.5` |
+| D6 | Wouldn't open | `D3-179-5-218-57-35-59 T2-0.3-1.4-0.2` |
+
+D3's 6.0 KB is the most the phone has read from one code. Its cells were 5 pixels wide in the picture, and it needed the second picture. D4 and D6 had the same 5 pixels to a cell and four strengths to tell apart, not two. Their red and blue figures, 57 to 59, are as high as that figure goes: it tops out near 25 for 2 strengths, 56 for 4, 115 for 8 and 230 for 16, because a fit that can't tell the cells apart pulls them all to the middle. So red and blue carried next to nothing there, and D3's 26 says the same of its red and blue: it read on green and what little the others gave. Why D5 stopped at the frame is not known.
+
 ### What changed after that, and has not been on a phone
 
-- **Quicker.** A build run from Xcode used to be an unoptimised one, and the reader is arithmetic: on a Linux machine it ran 7 to 9 times slower that way (0.9 seconds against 0.1 for a code that read, 2.8 against 0.4 for one that didn't, 9.7 against 1.4 for the long look). Test builds are now optimised. Bitzy takes two still pictures at most, not three, and the picture kept after a miss is only the part with the code in it, which is quicker to save.
-- **No going round again.** A code that didn't read used to get another three pictures as soon as the camera lost sight of its marker for a moment. Now it is left alone until it has been out of view for four seconds, or until "Try again" or the picture button is pressed.
-- **How long it took.** The code under a miss card ends with the time, and after a dense code opens, the camera screen shows a line such as `S1-117-8-219-31-15-34 T1-0.6-0.2` (test builds only). Both are in the table below.
-- **No code past 6 bits a cell.** D1 and D2 are the two kinds the phone read. D3 to D6 are new: they hold more by having cells 2 pixels across, not 3, which is more than twice as many cells in the same square.
+- **Two ways to undo the blur.** A lens blurs light. A phone then keeps its picture as brightness and colour and smooths the colour, and it does that to the picture's numbers, not to light. Red and blue are mostly colour, green mostly brightness. Pretend photos with the colour smoothed that way gave figures close to the six above, and no sum of light undoes it. So the reader now measures the cells both ways, as light and as numbers, and tries first the way the cells of known colour say carries more. In pretend photos smoothed like that, D4 and D6 read, D5 did not, and 9 bits a cell with cells 3 pixels across read. Whether a real phone's pictures are like that is the thing to find out.
+- **What the picture carries.** Each line and each `D3` code now ends with the way and a figure, such as `-n66` or `-l43`: `n` for numbers, `l` for light, then how many hundredths of each bit the cells of known colour say the picture carries. It has to be well above the code's rate to read, and the rates are 41 for D4 (13/32), 47 for D5 and 56 for D6. In pretend photos nothing read with less than 8 more than its rate, and some did not read with 20 more. Unlike the three scatters it does not top out.
+- **Every pixel.** A big code is first read from a copy 1,200 pixels wide. When that finds the code and can't read it, the same part is now read again at once with every pixel the camera gave, on the first picture too, and a miss reports that look. So the pixels to a cell in a code are what the camera really gave. A wider part of the picture that holds the same code is not read again.
+- **Quick to give up.** A picture that carries less than the code's rate needs is not put through the long sums. In pretend photos a hopeless miss took 0.3 seconds, not 2.
+- **The picture's size.** The time ends with `P12`: the picture was 12 million pixels.
+
+For this round: D1 to D6 by pointing, from about a hand's length. For one that doesn't open, keep the card, move in until the code is about three quarters of the width of the phone's screen, hold still and tap "Try again". Note the line or the code each time.
 
 Open `site/color/index.html` on a computer and scroll to "A code that isn't a QR code". Each code is labelled D1 to D6, and only one is open at a time.
 
@@ -169,10 +185,10 @@ Write down for each of D1 to D6 what happened: the line that starts with `S` on 
 | `D0` | The camera gave no picture | Bitzy asked the camera for a still picture and got none. |
 | `D1` | No code in that picture | Nothing in the picture looked like a dense code's black frame, and the picture button found no colour code either. |
 | `D2-117-6` | Couldn't read this dense code | A frame was found, but no header inside it. Then: how many cells across it seemed to be, and how many pixels to a cell in the part of the picture that was read. |
-| `D3-117-6-120-12-15-30` | Couldn't read this dense code | The header read and the data did not. After the cells and pixels: bits a channel and the rate run together (`120` is 1 bit, rate 20/32; `317` is 3 bits, rate 17/32), then how far the known cells landed from where they should for red, green and blue, as a percentage of the gap between two strengths. Under 20 reads easily; the bigger the number, the worse that colour came through. |
+| `D3-117-6-120-12-15-30-l48` | Couldn't read this dense code | The header read and the data did not. After the cells and pixels: bits a channel and the rate run together (`120` is 1 bit, rate 20/32; `317` is 3 bits, rate 17/32), then how far the known cells landed from where they should for red, green and blue, as a percentage of the gap between two strengths. Under 20 reads easily. Past about 25, 56, 115 and 230 (for 2, 4, 8 and 16 strengths) the figure falls again, so it is no guide to a poor picture. The last part is: `l` when the cells were measured as light and `n` as the picture's numbers, whichever came nearer, then how many hundredths of each bit the picture carried that way. A code reads when that is well above its rate (20/32 is 63). |
 | `…+1` | Any of the three above | A dense code did read, and it was not the one whose marker the camera saw. The number is how many. |
-| `… T2-1.1-0.5-0.2` | Any dense miss | How long it took: 2 still pictures, 1.1 seconds waiting for the camera, 0.5 reading the pictures and 0.2 saving the one that didn't read. |
-| `S1-117-8-219-31-15-34 T1-0.6-0.2` | None: it is on the camera screen after a dense code opens, in test builds | The code read from picture 1. Then what a `D3` code gives: cells across, pixels to a cell, bits a channel and rate, and the three scatters. Then the time: 1 picture, 0.6 seconds of camera and 0.2 of reading. |
+| `… T2-1.1-0.5-0.2 P12` | Any dense miss | How long it took: 2 still pictures, 1.1 seconds waiting for the camera, 0.5 reading the pictures and 0.2 saving the one that didn't read. Then the size of the last picture: 12 million pixels. |
+| `S1-117-8-219-31-15-34-n88 T1-0.6-0.2 P12` | None: it is on the camera screen after a dense code opens, in test builds | The code read from picture 1. Then what a `D3` code gives: cells across, pixels to a cell, bits a channel and rate, the three scatters, and the way it read with what the picture carried. Then the time: 1 picture, 0.6 seconds of camera and 0.2 of reading, and the picture's size. |
 
 ## What did not change
 

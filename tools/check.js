@@ -82,6 +82,29 @@ for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) f
   let again; try { again = dense.decodePhoto(drawn, across * 3, across * 3); } catch (e) { again = null; }
   if (!again || !again.equals(bytes)) fail('beam/arcade.html', "doesn't come back whole from its dense code with a marker");
   if (!/^miniapp:\*[0-9A-F]{4}$/.test(dense.markerText(bytes))) fail('beam/arcade.html', 'has a marker the reader would not know');
+  // A phone smooths the colour of its pictures (the two differences between the colours' numbers) and leaves the
+  // brightness sharp, and it does that to the picture's numbers, not to light. A small dense code drawn eight
+  // pixels to a cell and smoothed that way reads back, and the reader says it read the cells as numbers.
+  const small = dense.encode(bytes.subarray(0, 500), { n: 70, bits: 3, rate: 4, marker: true }), wide = (small.T + 8) * 8, sharp = Buffer.alloc(wide * wide * 3, 255);
+  for (let y = 0; y < small.T * 8; y++) for (let x = 0; x < small.T * 8; x++) for (let k = 0; k < 3; k++) sharp[((y + 32) * wide + x + 32) * 3 + k] = small.rgb[((y >> 3) * small.T + (x >> 3)) * 3 + k];
+  const smoothedColour = (img, size, sigma) => {
+    const count = size * size, bright = new Float32Array(count), blue = new Float32Array(count), red = new Float32Array(count), out = Buffer.alloc(count * 3);
+    for (let i = 0; i < count; i++) { const r = img[i * 3], g = img[i * 3 + 1], b = img[i * 3 + 2]; bright[i] = .299 * r + .587 * g + .114 * b; blue[i] = (b - bright[i]) / 1.772; red[i] = (r - bright[i]) / 1.402; }
+    const reach = Math.max(1, Math.round(3 * sigma)), bell = []; let total = 0;
+    for (let k = -reach; k <= reach; k++) { bell.push(Math.exp(-.5 * k * k / (sigma * sigma))); total += bell[bell.length - 1]; }
+    const smooth = plane => {
+      const over = new Float32Array(count), down = new Float32Array(count), at = v => Math.min(size - 1, Math.max(0, v));
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { let sum = 0; for (let k = -reach; k <= reach; k++) sum += bell[k + reach] * plane[y * size + at(x + k)]; over[y * size + x] = sum / total; }
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { let sum = 0; for (let k = -reach; k <= reach; k++) sum += bell[k + reach] * over[at(y + k) * size + x]; down[y * size + x] = sum / total; }
+      return down;
+    };
+    const softBlue = smooth(blue), softRed = smooth(red), byte = v => Math.min(255, Math.max(0, Math.round(v)));
+    for (let i = 0; i < count; i++) { const r = bright[i] + 1.402 * softRed[i], b = bright[i] + 1.772 * softBlue[i]; out[i * 3] = byte(r); out[i * 3 + 1] = byte((bright[i] - .299 * r - .114 * b) / .587); out[i * 3 + 2] = byte(b); }
+    return out;
+  };
+  const stats = {}; let soft; try { soft = dense.decodePhoto(smoothedColour(sharp, wide, 4), wide, wide, { stats }); } catch (e) { soft = null; }
+  if (!soft || !soft.equals(bytes.subarray(0, 500))) fail('beam/arcade.html', "has a dense code that doesn't read once a phone has smoothed its colour");
+  else if (stats.way !== 'numbers' || !(stats.carries > 50 && stats.carries <= 100)) fail('beam/arcade.html', 'has a dense code whose reader does not say how it read it');
 }
 
 const sized = catalog.filter(a => a.size).sort((a, b) => b.size - a.size);

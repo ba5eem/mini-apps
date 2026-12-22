@@ -52,6 +52,8 @@ const SHADES = [null, [0, 255], [0, 142, 202, 255], [0, 95, 132, 161, 186, 209, 
 const shades = (m, light) => light ? SHADES[m] : Array.from({ length: 1 << m }, (_, level) => Math.round(255 * level / ((1 << m) - 1)));
 // How much light a screen gives for each number from 0 to 255 (the sRGB curve), with full light as 255.
 const LIGHT = Float64Array.from({ length: 256 }, (_, v) => { const s = v / 255; return 255 * (s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4); });
+// Each number as itself, for measuring a picture in its own numbers (see "Two ways to undo the blur" below).
+const PLAIN = Float64Array.from({ length: 256 }, (_, v) => v);
 
 // xorshift32. below(k) is floor(x k / 2^32), exact in a double for k below 2^21 (in Swift: (UInt64(x) * UInt64(k)) >> 32).
 const rng = seed => { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s; }; };
@@ -342,15 +344,16 @@ const locate = (img, w, h, rank = 0, share = DARKS[0]) => {
 
 // The light of the photo at each cell of a T x T code whose corners are known, for red, green and blue (0 to 255):
 // the mean of sub x sub points spread over the cell, 4 x 4 for small cells and up to 6 x 6 for big ones. It is
-// the light that is averaged, not the picture's numbers, because that is what the camera's blur averaged.
-const sample = (img, w, h, corners, T, sub, span = 1) => {
-  const H = homography(corners), out = new Float32Array(T * T * 3);
+// the light that is averaged, not the picture's numbers, because that is what a lens's blur averaged. With
+// `numbers` it is the picture's numbers that are averaged instead (see "Two ways to undo the blur" below).
+const sample = (img, w, h, corners, T, sub, span = 1, numbers = false) => {
+  const H = homography(corners), out = new Float32Array(T * T * 3), tone = numbers ? PLAIN : LIGHT;
   if (!sub) sub = Math.min(6, Math.max(4, Math.ceil(Math.hypot(corners[1][0] - corners[0][0], corners[1][1] - corners[0][1]) / T / 1.5)));
   for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) for (let sy = 0; sy < sub; sy++) for (let sx = 0; sx < sub; sx++) {
     const u = (x + .5 + ((sx + .5) / sub - .5) * span) / T, v = (y + .5 + ((sy + .5) / sub - .5) * span) / T, d = H[6] * u + H[7] * v + 1;
     const px = Math.min(w - 1.001, Math.max(0, (H[0] * u + H[1] * v + H[2]) / d)), py = Math.min(h - 1.001, Math.max(0, (H[3] * u + H[4] * v + H[5]) / d));
     const xi = px | 0, yi = py | 0, fx = px - xi, fy = py - yi, i = (yi * w + xi) * 3, o = (y * T + x) * 3, k = 1 / (sub * sub);
-    for (let c = 0; c < 3; c++) out[o + c] += k * ((LIGHT[img[i + c]] * (1 - fx) + LIGHT[img[i + 3 + c]] * fx) * (1 - fy) + (LIGHT[img[i + w * 3 + c]] * (1 - fx) + LIGHT[img[i + w * 3 + 3 + c]] * fx) * fy);
+    for (let c = 0; c < 3; c++) out[o + c] += k * ((tone[img[i + c]] * (1 - fx) + tone[img[i + 3 + c]] * fx) * (1 - fy) + (tone[img[i + w * 3 + c]] * (1 - fx) + tone[img[i + w * 3 + 3 + c]] * fx) * fy);
   }
   return out;
 };
@@ -399,9 +402,28 @@ const turned = (cell, T, turn) => {
   return y * T + x;
 };
 
-// Samples (T x T x 3 floats of light, any scale, the right way up) -> bytes, or throws.
+// Two ways to undo the blur. A lens blurs light, so the first reader measured the cells as light and undid the
+// blur there. But a phone then works on its picture: it smooths the colour (the two differences between the
+// colours' numbers) and leaves the brightness sharp, and it does that to the picture's numbers, which are not
+// light (a number half way up is about a fifth of the light). No sum of light undoes a smoothing of numbers, and
+// that is what left red and blue rough on a real phone while green was fine. So the cells are measured both
+// ways, as light and as numbers, and the equaliser is fitted to each. The cells of known colour say which way
+// carries more (see `carries` below), that way is tried first, and the other one only if it does not read.
+
+// True when a picture that carries this many hundredths of each bit could be read at rate r of 32. r of every 32
+// bits are the message, so the picture must carry at least that share of each bit, and no pretend photo has read
+// with less than 8 hundredths more. The figure comes from the cells the fit was made on, which flatters it, so
+// this errs towards trying.
+const couldRead = (carries, r) => carries * 32 >= r * 100 + 4 * 32;
+
+// Samples (T x T x 3 floats, any scale, the right way up) -> { bytes (null if they can't be read without doubt),
+// scatter, carries }. The samples are light, or the picture's numbers when `numbers` says so. `scatter` is how
+// far the known cells fall from their strengths before any mending, for red, green and blue, in hundredths of
+// the gap between two strengths. It is no guide to a poor picture: once cells can't be told apart the fit pulls
+// them all to the middle and the scatter falls again. `carries` is the guide there: how many hundredths of each
+// bit the known cells say the picture carries. With `measure`, those two are all that is worked out.
 // Options: taps (side of the equaliser's window in cells), rounds (LDPC), passes (how many times to re-train on its own answer).
-const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } = {}) => {
+const attempt = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats, numbers = false, measure = false } = {}) => {
   const n = T - 2 * RINGS, { m, r, length } = head, marker = !!head.marker;
   if (marker && n < MARK_MIN) throw new Error('The header does not make sense.');
   const p = plan(n, m, r, marker), { levels, N, K } = p;
@@ -425,16 +447,17 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
   }
   // 2. The equaliser. The light a cell was sent as is taken to be a weighted sum of the light seen in the taps x
   //    taps cells round it, in all three colours, plus a constant. The weights are whatever fits the known cells
-  //    best (least squares): that undoes blur, colour mixing and the camera's sharpening in one go. It only
-  //    holds for light: blur adds light to light, and the numbers in a picture are not light.
+  //    best (least squares): that undoes blur, colour mixing and the camera's sharpening in one go. A lens's
+  //    blur adds light to light and a phone's smoothing of colour adds number to number, so the cells and what
+  //    they are fitted to are both light or both numbers.
   const half = taps >> 1, P = taps * taps * 3 + 1, offsets = [];
   for (let dy = -half; dy <= half; dy++) for (let dx = -half; dx <= half; dx++) offsets.push((dy * T + dx) * 3);
-  const table = shades(m, head.light), row = new Float64Array(P), target = l => LIGHT[table[l]] / 255 - .5;
+  const table = shades(m, head.light), row = new Float64Array(P), target = l => (numbers ? table[l] : LIGHT[table[l]]) / 255 - .5;
   const features = cell => { let k = 0; for (const o of offsets) { const at = cell * 3 + o; row[k++] = Z[at]; row[k++] = Z[at + 1]; row[k++] = Z[at + 2]; } row[k] = 1; };
   const to = perm(p), flip = scramble(p), code = codeOf(p), known = (length + 4) * 8;
   const E = new Float32Array(p.cells.length * 3), llr = new Float32Array(N);
-  let trainCells = p.pilots, trainLevels = p.pilotLevels, result = null;
-  for (let pass = 0; pass < passes; pass++) {
+  let trainCells = p.pilots, trainLevels = p.pilotLevels, result = null, scatter = [], carries = 0;
+  for (let pass = 0; pass < Math.max(1, passes); pass++) {
     const A = new Float64Array(P * P), B = new Float64Array(P * 3);
     trainCells.forEach((cell, i) => {
       features(cell);
@@ -459,17 +482,33 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
     }
     // 4. Soft decisions: for each bit, the log of how much likelier 0 is than 1.
     const like = new Float64Array(levels), slot = new Float32Array(N);
+    // The soft decision for each bit of colour c of a cell seen as v.
+    const soft = (v, c, each) => {
+      let top = -Infinity;
+      for (let l = 0; l < levels; l++) { const k = c * levels + l; like[l] = -((v - centre[k]) ** 2) / (2 * spread[k]) - .5 * Math.log(spread[k]); if (like[l] > top) top = like[l]; }
+      for (let b = 0; b < m; b++) {
+        let zero = 0, one = 0;
+        for (let g = 0; g < levels; g++) { const w = Math.exp(like[grayToLevel(g)] - top); g >> (m - 1 - b) & 1 ? one += w : zero += w; }
+        each(b, Math.max(-30, Math.min(30, Math.log((zero + 1e-30) / (one + 1e-30)))));
+      }
+    };
+    if (pass === 0) {
+      scatter = Array.from(noise, v => Math.min(999, Math.round(Math.sqrt(v) * (levels - 1) * 100)));
+      // How much of each bit the picture carries, by the cells of known colour: 1 for a bit that comes out right
+      // and sure, 0 for a coin toss, less for one that is sure and wrong.
+      let held = 0; const grayOf = []; for (let g = 0; g < levels; g++) grayOf[grayToLevel(g)] = g;
+      p.pilots.forEach((cell, i) => {
+        out(cell, e, 0);
+        const seen = [e[0], e[1], e[2]];
+        for (let c = 0; c < 3; c++) { const g = grayOf[p.pilotLevels[i * 3 + c]]; soft(seen[c], c, (b, sure) => { held += 1 - Math.log2(1 + Math.exp(g >> (m - 1 - b) & 1 ? sure : -sure)); }); }
+      });
+      carries = Math.max(0, Math.min(100, Math.round(100 * held / Math.max(1, p.pilots.length * 3 * m))));
+      if (stats) Object.assign(stats, { scatter, carries });
+    }
+    if (measure) break;
     p.cells.forEach((cell, i) => {
       out(cell, E, i * 3);
-      for (let c = 0; c < 3; c++) {
-        const v = E[i * 3 + c]; let top = -Infinity;
-        for (let l = 0; l < levels; l++) { const k = c * levels + l; like[l] = -((v - centre[k]) ** 2) / (2 * spread[k]) - .5 * Math.log(spread[k]); if (like[l] > top) top = like[l]; }
-        for (let b = 0; b < m; b++) {
-          let zero = 0, one = 0;
-          for (let g = 0; g < levels; g++) { const w = Math.exp(like[grayToLevel(g)] - top); g >> (m - 1 - b) & 1 ? one += w : zero += w; }
-          slot[(i * 3 + c) * m + b] = Math.max(-30, Math.min(30, Math.log((zero + 1e-30) / (one + 1e-30))));
-        }
-      }
+      for (let c = 0; c < 3; c++) soft(E[i * 3 + c], c, (b, sure) => { slot[(i * 3 + c) * m + b] = sure; });
     });
     for (let j = 0; j < N; j++) llr[j] = j >= known && j < K ? 40 : flip[j] ? -slot[to[j]] : slot[to[j]];
     const found = ldpcDecode(code, llr, rounds);
@@ -487,13 +526,24 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
     p.cells.forEach((cell, i) => { for (let c = 0; c < 3; c++) { let g = 0; for (let b = 0; b < m; b++) g = g << 1 | guess[(i * 3 + c) * m + b]; allLevels[(p.pilots.length + i) * 3 + c] = grayToLevel(g); } });
     trainCells = all; trainLevels = allLevels;
   }
-  if (!result) throw new Error('Could not read the code.');
-  return result;
+  return { bytes: result, scatter, carries };
+};
+
+// Samples of light (T x T x 3 floats, any scale, the right way up) -> bytes, or throws.
+const decodeSamples = (S, T, head, options = {}) => {
+  const { bytes } = attempt(S, T, head, options);
+  if (!bytes) throw new Error('Could not read the code.');
+  return bytes;
 };
 
 // A photo (w x h x 3 bytes) -> bytes. Throws if no code is found or it cannot be read without doubt.
 const decodePhoto = (img, w, h, options = {}) => {
   let corners = options.corners, T, raw, head, framed = false;
+  const upright = from => {
+    const S = new Float32Array(from.length);
+    for (let cell = 0; cell < T * T; cell++) { const at = turned(cell, T, head.turn) * 3; S[cell * 3] = from[at]; S[cell * 3 + 1] = from[at + 1]; S[cell * 3 + 2] = from[at + 2]; }
+    return S;
+  };
   for (const share of DARKS) {
     for (let rank = 0; rank < CANDIDATES && !head; rank++) {
       if (!options.corners) corners = locate(img, w, h, rank, share);
@@ -507,13 +557,23 @@ const decodePhoto = (img, w, h, options = {}) => {
     if (head || options.corners) break;
   }
   if (!head) throw new Error(framed ? 'Found a frame but no header.' : 'No code found.');
-  const S = new Float32Array(raw.length);
-  for (let cell = 0; cell < T * T; cell++) { const from = turned(cell, T, head.turn) * 3; S[cell * 3] = raw[from]; S[cell * 3 + 1] = raw[from + 1]; S[cell * 3 + 2] = raw[from + 2]; }
   if (options.stats) Object.assign(options.stats, { T, head, corners });
-  return decodeSamples(S, T, head, options);
+  // The cells measured both ways (see "Two ways to undo the blur"). The way the known cells say carries more is
+  // tried first, and the other if that does not read. A way that carries too little to read is not tried.
+  const ways = [{ way: 'light', cells: upright(raw) }, { way: 'numbers', cells: upright(sample(img, w, h, corners, T, options.sub, options.span, true)) }];
+  const promise = ways.map(({ way, cells }) => attempt(cells, T, head, { ...options, stats: undefined, numbers: way === 'numbers', measure: true }));
+  const order = promise[1].carries > promise[0].carries ? [1, 0] : [0, 1];
+  if (options.stats) Object.assign(options.stats, { way: ways[order[0]].way, carries: promise[order[0]].carries, scatter: promise[order[0]].scatter });
+  for (const index of order) {
+    if (!couldRead(promise[index].carries, head.r)) continue;
+    const { way, cells } = ways[index], stats = options.stats ? {} : undefined, found = attempt(cells, T, head, { ...options, stats, numbers: way === 'numbers' });
+    if (found.bytes) { if (options.stats) Object.assign(options.stats, stats, { way, carries: found.carries, scatter: found.scatter }); return found.bytes; }
+    if (options.stats && index === order[0]) Object.assign(options.stats, stats);
+  }
+  throw new Error('Could not read the code.');
 };
 
-Object.assign(exports, { MARK_START, markerText, encode, png, decodePhoto, decodeSamples, locate, sample, cellsAcross, readHeader, plan, perm, scramble, codeOf, ldpcEncode, ldpcDecode, rng, below, crc32 });
+Object.assign(exports, { MARK_START, markerText, encode, png, decodePhoto, decodeSamples, attempt, couldRead, locate, sample, cellsAcross, readHeader, plan, perm, scramble, codeOf, ldpcEncode, ldpcDecode, rng, below, crc32 });
 
 if (require.main === module) {
   const fs = require('fs'), [verb, file, out, ...rest] = process.argv.slice(2), opt = name => { const i = rest.indexOf('--' + name); return i < 0 ? undefined : +rest[i + 1]; };

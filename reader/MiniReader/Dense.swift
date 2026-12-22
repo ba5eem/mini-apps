@@ -34,8 +34,14 @@ nonisolated enum Dense {
         /// From the header: bits a channel and the rate in 32nds.
         var m = 0, r = 0
         /// How far the cells of known colour landed from where they should, for red, green and blue,
-        /// as a percentage of the gap between two neighbouring strengths. Under 20 reads easily.
+        /// as a percentage of the gap between two neighbouring strengths. Under 20 reads easily. It is
+        /// no guide to a poor picture: past about 25, 56, 115 and 230 (for 2, 4, 8 and 16 strengths)
+        /// it falls again, because a fit that can't tell the cells apart pulls them all to the middle.
         var scatter: [Int] = []
+        /// Which way the cells were read (see `Way`), and how many hundredths of each bit the cells of
+        /// known colour said the picture carried. A code reads when that is well above its rate.
+        var way: Way?
+        var carries = 0
         /// How many other dense codes in the same picture did read. They were not the one asked for.
         var others = 0
         /// The part of the photograph the code was read from, when it was read from a photograph.
@@ -45,22 +51,34 @@ nonisolated enum Dense {
 
         static let noCode = Miss(stage: .noCode), noPicture = Miss(stage: .noPicture)
 
-        /// A short code to read out, such as `D3-117-6-120-12-15-30`: the stage, cells across, pixels
-        /// a cell, bits a channel and rate run together, then the three scatters. `+1` on the end
-        /// says that one other dense code in the picture did read. How long it took comes last, when
-        /// that was timed (see `Took`).
+        /// A short code to read out, such as `D3-117-6-120-12-15-30-l48`: the stage, cells across, pixels
+        /// a cell, bits a channel and rate run together, the three scatters, then the way that came
+        /// nearer to reading (`l` for light, `n` for numbers) with how many hundredths of each bit the
+        /// picture carried that way. `+1` on the end says that one other dense code in the picture did
+        /// read. How long it took comes last, when that was timed (see `Took`).
         var code: String {
             var parts = ["D\(stage.rawValue)"]
             if across > 0 { parts += ["\(across)", "\(pixels)"] }
             if m > 0 { parts.append("\(m)\(r < 10 ? "0" : "")\(r)") }
-            return (parts + scatter.map(String.init)).joined(separator: "-") + (others > 0 ? "+\(others)" : "") + (took.map { " " + $0.code } ?? "")
+            parts += scatter.map(String.init)
+            if let way { parts.append("\(way.rawValue)\(carries)") }
+            let more: String = others > 0 ? "+\(others)" : ""
+            let time: String = took.map { " " + $0.code } ?? ""
+            return parts.joined(separator: "-") + more + time
         }
 
         /// True when this one says more about the picture than `other` does.
         func tellsMore(than other: Miss) -> Bool {
             if stage != other.stage { return stage.rawValue > other.stage.rawValue }
+            if way != nil && other.way != nil { return carries > other.carries }
             return scatter.reduce(0, +) < other.scatter.reduce(0, +)
         }
+    }
+
+    /// The two ways the blur in a picture can be undone. A lens blurs light. A phone then smooths the
+    /// colour of its picture, and does that to the picture's numbers, which are not light.
+    enum Way: String {
+        case light = "l", numbers = "n"
     }
 
     private static let rings = 4, pilotEvery = 4, headerBits = 48, columnWeight = 3
@@ -117,6 +135,9 @@ nonisolated enum Dense {
         return 255 * (s <= 0.04045 ? s / 12.92 : pow((s + 0.055) / 1.055, 2.4))
     }
 
+    /// Each number from 0 to 255 as itself, for measuring a picture in its own numbers.
+    private static let plain: [Double] = (0..<256).map { Double($0) }
+
     /// The bytes a dense code in a picture holds. `pixels` is `width` x `height` pixels of `step` bytes
     /// each, red, green and blue first.
     static func read(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) throws(Miss) -> Data {
@@ -143,15 +164,29 @@ nonisolated enum Dense {
                 guard let head = header(raw, across) else { continue }
                 let side = hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y)
                 miss = Miss(stage: .unreadable, across: across, pixels: Int((side / Double(across)).rounded()), m: head.m, r: head.r)
-                var upright = [Float](repeating: 0, count: raw.count)
-                for cell in 0..<across * across {
-                    let from = turned(cell, across, head.turn) * 3
-                    upright[cell * 3] = raw[from]; upright[cell * 3 + 1] = raw[from + 1]; upright[cell * 3 + 2] = raw[from + 2]
+                func upright(_ raw: [Float]) -> [Float] {
+                    var upright = [Float](repeating: 0, count: raw.count)
+                    for cell in 0..<across * across {
+                        let from = turned(cell, across, head.turn) * 3
+                        upright[cell * 3] = raw[from]; upright[cell * 3 + 1] = raw[from + 1]; upright[cell * 3 + 2] = raw[from + 2]
+                    }
+                    return upright
                 }
-                let found = decode(upright, across, head)
-                miss.scatter = found.scatter
-                if let data = found.data {
-                    return Read(data: data, look: Look(across: across, pixels: miss.pixels, m: head.m, r: head.r, scatter: found.scatter))
+                // The cells measured both ways (see `Way`). Which way reads depends on what blurred the
+                // picture most, and the cells of known colour say that: the way they say carries more is
+                // tried first, and the other if that does not read.
+                let ways: [(way: Way, cells: [Float])] = [(.light, upright(raw)), (.numbers, upright(sample(picture, corners, across, numbers: true)))]
+                let promise = ways.map { decode($0.cells, across, head, numbers: $0.way == .numbers, passes: 0) }
+                let order = promise[1].carries > promise[0].carries ? [1, 0] : [0, 1]
+                miss.scatter = promise[order[0]].scatter
+                miss.way = ways[order[0]].way
+                miss.carries = promise[order[0]].carries
+                for index in order where couldRead(carries: promise[index].carries, r: head.r) {
+                    let found = decode(ways[index].cells, across, head, numbers: ways[index].way == .numbers)
+                    if let data = found.data {
+                        let look = Look(across: across, pixels: miss.pixels, m: head.m, r: head.r, scatter: found.scatter, way: ways[index].way, carries: found.carries)
+                        return Read(data: data, look: look)
+                    }
                 }
                 throw miss
             }
@@ -163,11 +198,16 @@ nonisolated enum Dense {
     struct Look: Equatable {
         var across = 0, pixels = 0, m = 0, r = 0
         var scatter: [Int] = []
+        var way: Way?
+        var carries = 0
 
-        /// A short code to read out, such as `117-8-219-31-15-34`: cells across, pixels a cell, bits a
-        /// channel and rate run together, then the three scatters.
+        /// A short code to read out, such as `117-8-219-31-15-34-n61`: cells across, pixels a cell, bits a
+        /// channel and rate run together, the three scatters, then the way it read (`l` for light, `n`
+        /// for numbers) with how many hundredths of each bit the picture carried.
         var code: String {
-            (["\(across)", "\(pixels)", "\(m)\(r < 10 ? "0" : "")\(r)"] + scatter.map(String.init)).joined(separator: "-")
+            var parts: [String] = ["\(across)", "\(pixels)", "\(m)\(r < 10 ? "0" : "")\(r)"] + scatter.map(String.init)
+            if let way { parts.append("\(way.rawValue)\(carries)") }
+            return parts.joined(separator: "-")
         }
     }
 
@@ -183,11 +223,15 @@ nonisolated enum Dense {
         var pictures = 0
         var camera = 0.0, reading = 0.0
         var saving: Double?
+        /// How big the last picture was, in millions of pixels. Zero when that is not known.
+        var megapixels = 0
 
         /// A short code to read out, such as `T2-1.1-0.5`: two pictures, 1.1 seconds of camera and 0.5
-        /// of reading. A fourth number is the seconds spent saving the picture.
+        /// of reading. A fourth number is the seconds spent saving the picture. ` P12` on the end says
+        /// that the camera's picture was 12 million pixels.
         var code: String {
             "T\(pictures)-" + ([camera, reading] + (saving.map { [$0] } ?? [])).map { String(format: "%.1f", $0) }.joined(separator: "-")
+                + (megapixels > 0 ? " P\(megapixels)" : "")
         }
     }
 
@@ -298,9 +342,14 @@ nonisolated enum Dense {
     /// wanted (see `marker(for:)`): a code that reads but carries another marker is passed over. With
     /// no markers, the first code that reads is the answer.
     ///
+    /// A code held near takes up more of the photograph than the middling size keeps. When a look at
+    /// that size finds such a code and can't read it, the part is read again straight away with every
+    /// pixel the camera gave it: more pixels to a cell is what a cell with many strengths needs. A miss
+    /// then reports that look, which says how many pixels the camera really gave each cell.
+    ///
     /// When more pictures can be taken, a quick look at each is better than a long look at one: with
-    /// `thorough` false, each part is read at the middling size only, and the first dense code that
-    /// will not read ends the look, since it is the one nearest the middle.
+    /// `thorough` false, the first dense code that will not read ends the look, since it is the one
+    /// nearest the middle, and no other part is read with every pixel.
     static func read(width: Double, height: Double, step: Int = 3, thorough: Bool = true, markers: Set<String> = [],
                      cut: (_ part: Box, _ side: Double) -> Pixels?) throws(Miss) -> Data {
         try reading(width: width, height: height, step: step, thorough: thorough, markers: markers, cut: cut).data
@@ -321,31 +370,71 @@ nonisolated enum Dense {
         }
         let wanted = Set(markers.map { $0.uppercased() })
         var miss = Miss.noCode
+        // Which part the miss is from.
+        var missed = -1
         // Parts that need no second look: read already, or read at every pixel the camera gave them.
         var settled: Set<Int> = []
         // The dense codes that read and were not asked for. One code can be in two parts.
         var others: Set<String> = []
-        for side in thorough ? [1200.0, 2400.0] : [1200.0] {
+        // Parts a code filled and that did not read with every pixel. A wider part that holds one of
+        // these can only show the same code smaller, so it is not looked at.
+        var spent: [Box] = []
+        let middling = 1200.0, full = 2400.0
+
+        /// What one look at one part gave.
+        enum Seen {
+            case nothing
+            /// The code asked for.
+            case read(Read)
+            /// A dense code, and not the one asked for.
+            case other(String)
+            /// `fills` is true for a dense code that fills its part and will not read.
+            case missed(Miss, fills: Bool)
+        }
+        func look(_ part: Box, _ side: Double) -> Seen {
+            guard let pixels = cut(part, side) else { return .nothing }
+            do {
+                let found = try reading(pixels.bytes, width: pixels.width, height: pixels.height, step: step)
+                let mark = marker(for: found.data).uppercased()
+                return wanted.isEmpty || wanted.contains(mark) ? .read(found) : .other(mark)
+            } catch {
+                let fills = Double(error.across * error.pixels) > 0.5 * Double(max(pixels.width, pixels.height))
+                return .missed(error, fills: error.stage == .unreadable && fills)
+            }
+        }
+        /// Keeps the miss that says most: the first at each stage, which is the one from nearest the
+        /// middle, and for the same part the look at every pixel rather than the look at fewer.
+        func keep(_ error: Miss, _ index: Int, everyPixel: Bool) {
+            guard error.stage.rawValue > miss.stage.rawValue || (index == missed && everyPixel && error.stage == miss.stage) else { return }
+            miss = error
+            miss.part = parts[index]
+            missed = index
+        }
+        sizes: for side in thorough ? [middling, full] : [middling] {
             // The second time round, only the parts that were made smaller the first time.
-            for (index, part) in parts.enumerated() where part.width > 8 && part.height > 8 && !settled.contains(index) && (side == 1200 || part.longer > 1200) {
-                guard let pixels = cut(part, side) else { continue }
-                do {
-                    let found = try reading(pixels.bytes, width: pixels.width, height: pixels.height, step: step)
-                    let mark = marker(for: found.data).uppercased()
-                    if wanted.isEmpty || wanted.contains(mark) { return found }
-                    // A dense code, and not the one asked for.
+            for (index, part) in parts.enumerated() where part.width > 8 && part.height > 8 && !settled.contains(index) && (side == middling || part.longer > middling) {
+                if spent.contains(where: { part.holds($0) }) { continue }
+                var seen = look(part, side)
+                // The code is there, and this look made it smaller than the camera gave it.
+                if case .missed(let error, true) = seen, side < full, part.longer > side {
+                    keep(error, index, everyPixel: false)
+                    seen = look(part, full)
+                    settled.insert(index)
+                }
+                switch seen {
+                case .nothing:
+                    continue
+                case .read(let found):
+                    return found
+                case .other(let mark):
                     others.insert(mark)
                     settled.insert(index)
-                } catch {
-                    // The first miss at each stage is the one from nearest the middle, so it is kept.
-                    if error.stage.rawValue > miss.stage.rawValue {
-                        miss = error
-                        miss.part = part
-                    }
-                    // A dense code that fills its part and will not read.
-                    let fills = Double(error.across * error.pixels) > 0.5 * Double(max(pixels.width, pixels.height))
-                    if error.stage == .unreadable && fills {
-                        if !thorough { break }
+                case .missed(let error, let fills):
+                    let everyPixel = side == full || settled.contains(index) || part.longer <= side
+                    keep(error, index, everyPixel: everyPixel)
+                    if fills {
+                        if !thorough { break sizes }
+                        if everyPixel { spent.append(part) }
                         if part.longer <= side { settled.insert(index) }
                     }
                 }
@@ -592,11 +681,17 @@ nonisolated enum Dense {
         let pixels: [UInt8], w: Int, h: Int, step: Int
 
         /// The light at a place between pixels, as red, green and blue (0 to 255).
-        func light(_ x: Double, _ y: Double) -> (Double, Double, Double) {
+        func light(_ x: Double, _ y: Double) -> (Double, Double, Double) { tone(x, y, Dense.light) }
+
+        /// The picture's own numbers at a place between pixels (0 to 255). They are not light: a number
+        /// half way up is about a fifth of the light.
+        func numbers(_ x: Double, _ y: Double) -> (Double, Double, Double) { tone(x, y, Dense.plain) }
+
+        private func tone(_ x: Double, _ y: Double, _ table: [Double]) -> (Double, Double, Double) {
             let px = min(Double(w) - 1.001, max(0, x)), py = min(Double(h) - 1.001, max(0, y))
             let xi = Int(px), yi = Int(py), fx = px - Double(xi), fy = py - Double(yi), i = (yi * w + xi) * step, down = w * step
             return pixels.withUnsafeBufferPointer { p in
-                Dense.light.withUnsafeBufferPointer { light in
+                table.withUnsafeBufferPointer { light in
                     func channel(_ c: Int) -> Double {
                         (light[Int(p[i + c])] * (1 - fx) + light[Int(p[i + step + c])] * fx) * (1 - fy)
                             + (light[Int(p[i + down + c])] * (1 - fx) + light[Int(p[i + down + step + c])] * fx) * fy
@@ -816,8 +911,10 @@ nonisolated enum Dense {
     }
 
     /// The light of the picture at each cell: the mean of 4 x 4 places spread over the cell, and of up
-    /// to 6 x 6 over a big one. It is light that is averaged, because light is what the blur averaged.
-    private static func sample(_ picture: Picture, _ corners: [Point], _ across: Int) -> [Float] {
+    /// to 6 x 6 over a big one. It is light that is averaged, because light is what a lens's blur
+    /// averaged. With `numbers`, it is the picture's numbers that are averaged instead, for undoing
+    /// what a phone did to them after the lens (see `Way`).
+    private static func sample(_ picture: Picture, _ corners: [Point], _ across: Int, numbers: Bool = false) -> [Float] {
         let H = homography(corners), cell = hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y) / Double(across)
         let sub = min(6, max(4, Int((cell / 1.5).rounded(.up))))
         var out = [Float](repeating: 0, count: across * across * 3)
@@ -829,7 +926,8 @@ nonisolated enum Dense {
                         let u = (Double(x) + 0.5 + (Double(sx) + 0.5) / Double(sub) - 0.5) / Double(across)
                         let v = (Double(y) + 0.5 + (Double(sy) + 0.5) / Double(sub) - 0.5) / Double(across)
                         let d = H[6] * u + H[7] * v + 1
-                        let c = picture.light((H[0] * u + H[1] * v + H[2]) / d, (H[3] * u + H[4] * v + H[5]) / d)
+                        let px = (H[0] * u + H[1] * v + H[2]) / d, py = (H[3] * u + H[4] * v + H[5]) / d
+                        let c = numbers ? picture.numbers(px, py) : picture.light(px, py)
                         r += c.0; g += c.1; b += c.2
                     }
                 }
@@ -882,14 +980,25 @@ nonisolated enum Dense {
         return nil
     }
 
-    /// The bytes, from the light of every cell the right way up. Nil when they can't be read without doubt.
-    /// `scatter` is what `Miss.scatter` describes, measured before any mending.
-    static func decode(_ S: [Float], _ across: Int, _ head: Header, taps: Int = 5, passes: Int = 2) -> (data: Data?, scatter: [Int]) {
+    /// False when a picture that carries so little can't be read at rate `r` of 32, so the long sums
+    /// are not worth doing. `r` of every 32 bits are the message, so the picture has to carry at least
+    /// that share of each bit, and no pretend photo has read with less than 8 hundredths more. The
+    /// figure comes from the same cells the fit was made on, which flatters it, so this errs towards
+    /// trying.
+    static func couldRead(carries: Int, r: Int) -> Bool {
+        carries * 32 >= r * 100 + 4 * 32
+    }
+
+    /// The bytes, from the light of every cell the right way up, or from the picture's numbers there
+    /// when `numbers` says that is what `S` holds. Nil when they can't be read without doubt.
+    /// `scatter` and `carries` are what `Miss` describes, measured before any mending. With no
+    /// `passes` they are all that is worked out: a quick way to see which way of measuring promises more.
+    static func decode(_ S: [Float], _ across: Int, _ head: Header, numbers: Bool = false, taps: Int = 5, passes: Int = 2) -> (data: Data?, scatter: [Int], carries: Int) {
         let n = across - 2 * rings
-        guard n >= 8, S.count == across * across * 3, !head.marker || n >= markMinimum else { return (nil, []) }
+        guard n >= 8, S.count == across * across * 3, !head.marker || n >= markMinimum else { return (nil, [], 0) }
         let plan = Plan(n: n, m: head.m, r: head.r, marker: head.marker), levels = plan.levels, m = plan.m, N = plan.bits, K = plan.message
-        guard head.length <= plan.capacity, K > 0, N > K else { return (nil, []) }
-        var scatter: [Int] = []
+        guard head.length <= plan.capacity, K > 0, N > K else { return (nil, [], 0) }
+        var scatter: [Int] = [], carries = 0
 
         // 1. Even out the light. The data is as good as random, so near any spot its mean and its spread
         //    tell the black level and the gain there. Both are fitted as smooth surfaces, per colour.
@@ -931,13 +1040,14 @@ nonisolated enum Dense {
 
         // 2. The equaliser. The light a cell was sent as is taken to be a weighted sum of the light seen
         //    in the taps x taps cells round it, in all three colours, plus a constant. The weights are
-        //    whatever fits the known cells best. That undoes blur and colour mixing in one go, and it
-        //    only holds for light: blur adds light to light.
+        //    whatever fits the known cells best. That undoes blur and colour mixing in one go. A lens's
+        //    blur adds light to light, and a phone's smoothing of colour adds number to number, so the
+        //    cells and what they are fitted to are both light or both numbers.
         let half = taps >> 1, P = taps * taps * 3 + 1
         var offsets: [Int] = []
         for dy in -half...half { for dx in -half...half { offsets.append((dy * across + dx) * 3) } }
         var row = [Double](repeating: 0, count: P)
-        let targets = shades(m: m, byLight: head.byLight).map { light[$0] / 255 - 0.5 }
+        let targets = shades(m: m, byLight: head.byLight).map { (numbers ? Double($0) : light[$0]) / 255 - 0.5 }
         func target(_ level: Int) -> Double { targets[level] }
         func features(_ cell: Int) {
             var k = 0
@@ -955,7 +1065,7 @@ nonisolated enum Dense {
         let order = plan.order, flips = plan.flips, code = Code(bits: N, message: K), known = (head.length + 4) * 8
         var trainCells = plan.pilots, trainLevels = plan.pilotLevels
 
-        for pass in 0..<passes {
+        for pass in 0..<max(1, passes) {
             var A = [Double](repeating: 0, count: P * P), B = [Double](repeating: 0, count: P * 3)
             for (i, cell) in trainCells.enumerated() {
                 features(cell)
@@ -1019,29 +1129,55 @@ nonisolated enum Dense {
                     spread[k] = max(1e-5, (spread[k] * back + 8 * noise[c]) / (counts[k] + 8))
                 }
             }
-            if pass == 0 { scatter = noise.map { min(999, Int(($0.squareRoot() * Double(levels - 1) * 100).rounded())) } }
 
             // 4. Soft decisions: for each bit, the log of how much likelier 0 is than 1.
             var like = [Double](repeating: 0, count: levels), slots = [Float](repeating: 0, count: N)
             let grays = (0..<levels).map { level(ofGray: $0) }
+            /// The soft decision for bit `b` of colour `c` of a cell seen as `v`, for each of its bits.
+            func soft(_ v: Double, _ c: Int, _ each: (_ b: Int, _ sure: Double) -> Void) {
+                var most = -Double.infinity
+                for l in 0..<levels {
+                    let k = c * levels + l, d = v - centre[k]
+                    like[l] = -(d * d) / (2 * spread[k]) - 0.5 * log(spread[k])
+                    most = max(most, like[l])
+                }
+                for b in 0..<m {
+                    var zero = 0.0, one = 0.0
+                    for g in 0..<levels {
+                        let weight = exp(like[grays[g]] - most)
+                        if g >> (m - 1 - b) & 1 != 0 { one += weight } else { zero += weight }
+                    }
+                    each(b, max(-30, min(30, log((zero + 1e-30) / (one + 1e-30)))))
+                }
+            }
+            if pass == 0 {
+                scatter = noise.map { min(999, Int(($0.squareRoot() * Double(levels - 1) * 100).rounded())) }
+                // How much of each bit the picture carries, by the cells of known colour: 1 for a bit that
+                // comes out right and sure, 0 for a coin toss, less for one that is sure and wrong. The
+                // scatter can't say this: once cells can't be told apart, the fit gives up and pulls them
+                // all to the middle, and the scatter falls again.
+                var held = 0.0
+                var grayOf = [Int](repeating: 0, count: levels)
+                for g in 0..<levels { grayOf[grays[g]] = g }
+                for (i, cell) in plan.pilots.enumerated() {
+                    let e = sent(cell), values = [e.0, e.1, e.2]
+                    for c in 0..<3 {
+                        let g = grayOf[Int(plan.pilotLevels[i * 3 + c])]
+                        soft(values[c], c) { b, sure in
+                            let one = g >> (m - 1 - b) & 1 != 0
+                            let against: Double = one ? sure : -sure
+                            held += 1 - log2(1 + exp(against))
+                        }
+                    }
+                }
+                let share: Double = held / Double(max(1, plan.pilots.count * 3 * m))
+                carries = max(0, min(100, Int((100 * share).rounded())))
+            }
+            if passes == 0 { break }
             for (i, cell) in plan.cells.enumerated() {
                 let e = sent(cell), values = [e.0, e.1, e.2]
                 for c in 0..<3 {
-                    let v = values[c]
-                    var most = -Double.infinity
-                    for l in 0..<levels {
-                        let k = c * levels + l, d = v - centre[k]
-                        like[l] = -(d * d) / (2 * spread[k]) - 0.5 * log(spread[k])
-                        most = max(most, like[l])
-                    }
-                    for b in 0..<m {
-                        var zero = 0.0, one = 0.0
-                        for g in 0..<levels {
-                            let weight = exp(like[grays[g]] - most)
-                            if g >> (m - 1 - b) & 1 != 0 { one += weight } else { zero += weight }
-                        }
-                        slots[(i * 3 + c) * m + b] = Float(max(-30, min(30, log((zero + 1e-30) / (one + 1e-30)))))
-                    }
+                    soft(values[c], c) { b, sure in slots[(i * 3 + c) * m + b] = Float(sure) }
                 }
             }
             var sure = [Float](repeating: 0, count: N)
@@ -1051,7 +1187,7 @@ nonisolated enum Dense {
                 var body = [UInt8](repeating: 0, count: head.length + 4)
                 for i in 0..<body.count * 8 where found.bits[i] != 0 { body[i >> 3] |= 128 >> UInt8(i & 7) }
                 let check = body[head.length...].reduce(UInt32(0)) { $0 << 8 | UInt32($1) }
-                if crc32(body[0..<head.length]) == check { return (Data(body[0..<head.length]), scatter) }
+                if crc32(body[0..<head.length]) == check { return (Data(body[0..<head.length]), scatter, carries) }
             }
             if pass + 1 == passes { break }
             // Not yet. Train again on every cell, using this attempt's best guess at each: far more
@@ -1068,6 +1204,6 @@ nonisolated enum Dense {
             }
             trainCells = plan.pilots + plan.cells; trainLevels = allLevels
         }
-        return (nil, scatter)
+        return (nil, scatter, carries)
     }
 }
