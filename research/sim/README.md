@@ -41,6 +41,7 @@ Crosstalk between neighbouring pixels inside the screen, the sparkle of a matte 
 | `picture_as_file.py` | What survives when the picture is passed as a file and re-saved as JPEG | `picture_as_file.txt` |
 | `dictionary.py` | Would a shared dictionary in the reader make apps smaller? | `dictionary.txt` |
 | `reach.py` | How far should the reader look around a cell? | `reach.txt` |
+| `dense-in-375.js` | What does a dense code (`tools/dense.js`) hold in a picture 375 page pixels wide, and how far from 100 KB are the dense codes a real iPhone was shown? Arithmetic, in Node. | `dense-in-375.txt` |
 | `tables.py` | Prints the tables for the first five from the JSON | `tables.txt` |
 
 The files in `results/` are the runs of 22 December 2026, kept as they came out. The random seeds are fixed, so a rerun on the same versions (Python 3.13, NumPy 2.5, SciPy 1.18) gives the same numbers.

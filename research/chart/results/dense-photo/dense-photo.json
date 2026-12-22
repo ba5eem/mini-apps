@@ -1,0 +1,1959 @@
+[
+ {
+  "what": "code",
+  "code": "Orbit Plus, 3 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 109,
+  "cells_across_with_frame": 117,
+  "bits_a_cell": 3,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.375,
+  "rate": 20,
+  "real_iphone": "opened at the first press",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 117,
+    "raw": [
+     0
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 419,
+    "side": 2400,
+    "pixels_to_a_cell": 5.9523809523809526
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 117,
+   "raw": [
+    0
+   ],
+   "passes": 1,
+   "rounds": 1,
+   "ms": 1253,
+   "side": 4032,
+   "pixels_to_a_cell": 10.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 3 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 109,
+  "cells_across_with_frame": 117,
+  "bits_a_cell": 3,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.375,
+  "rate": 20,
+  "real_iphone": "opened at the first press",
+  "screen": "usual",
+  "held": "17 cm, tipped more",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 117,
+    "raw": [
+     0
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 392,
+    "side": 2400,
+    "pixels_to_a_cell": 5.9523809523809526
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 117,
+   "raw": [
+    0
+   ],
+   "passes": 1,
+   "rounds": 1,
+   "ms": 992,
+   "side": 4032,
+   "pixels_to_a_cell": 10.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 3 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 109,
+  "cells_across_with_frame": 117,
+  "bits_a_cell": 3,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.375,
+  "rate": 20,
+  "real_iphone": "opened at the first press",
+  "screen": "usual",
+  "held": "21 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 8.0,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 117,
+    "raw": [
+     0
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 477,
+    "side": 2400,
+    "pixels_to_a_cell": 4.761904761904762
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 117,
+   "raw": [
+    0
+   ],
+   "passes": 1,
+   "rounds": 1,
+   "ms": 1027,
+   "side": 4032,
+   "pixels_to_a_cell": 8.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 3 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 109,
+  "cells_across_with_frame": 117,
+  "bits_a_cell": 3,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.375,
+  "rate": 20,
+  "real_iphone": "opened at the first press",
+  "screen": "exact",
+  "held": "17 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 11.484375,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 117,
+    "raw": [
+     0
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 566,
+    "side": 2400,
+    "pixels_to_a_cell": 6.8359375
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 117,
+   "raw": [
+    0
+   ],
+   "passes": 1,
+   "rounds": 1,
+   "ms": 1344,
+   "side": 4032,
+   "pixels_to_a_cell": 11.484375
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 3 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 109,
+  "cells_across_with_frame": 117,
+  "bits_a_cell": 3,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.375,
+  "rate": 20,
+  "real_iphone": "opened at the first press",
+  "screen": "exact",
+  "held": "17 cm, tipped more",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 11.484375,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 117,
+    "raw": [
+     0
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 474,
+    "side": 2400,
+    "pixels_to_a_cell": 6.8359375
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 117,
+   "raw": [
+    0
+   ],
+   "passes": 1,
+   "rounds": 1,
+   "ms": 1766,
+   "side": 4032,
+   "pixels_to_a_cell": 11.484375
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 3 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 109,
+  "cells_across_with_frame": 117,
+  "bits_a_cell": 3,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.375,
+  "rate": 20,
+  "real_iphone": "opened at the first press",
+  "screen": "exact",
+  "held": "21 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 9.1875,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 117,
+    "raw": [
+     0
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 387,
+    "side": 2400,
+    "pixels_to_a_cell": 5.46875
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 117,
+   "raw": [
+    0
+   ],
+   "passes": 1,
+   "rounds": 1,
+   "ms": 675,
+   "side": 4032,
+   "pixels_to_a_cell": 9.1875
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 6 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 86,
+  "cells_across_with_frame": 94,
+  "bits_a_cell": 6,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the first press",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 94,
+    "raw": [
+     0.0013020833333333333
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 398,
+    "side": 2400,
+    "pixels_to_a_cell": 5.9523809523809526
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 94,
+   "raw": [
+    0.002435378086419753
+   ],
+   "passes": 1,
+   "rounds": 1,
+   "ms": 693,
+   "side": 4032,
+   "pixels_to_a_cell": 10.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 6 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 86,
+  "cells_across_with_frame": 94,
+  "bits_a_cell": 6,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the first press",
+  "screen": "usual",
+  "held": "17 cm, tipped more",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 94,
+    "raw": [
+     0.0013744212962962963
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 446,
+    "side": 2400,
+    "pixels_to_a_cell": 5.9523809523809526
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 94,
+   "raw": [
+    0.002652391975308642
+   ],
+   "passes": 1,
+   "rounds": 1,
+   "ms": 1326,
+   "side": 4032,
+   "pixels_to_a_cell": 10.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 6 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 86,
+  "cells_across_with_frame": 94,
+  "bits_a_cell": 6,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the first press",
+  "screen": "usual",
+  "held": "21 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 8.0,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 94,
+    "raw": [
+     0.004243827160493827
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 419,
+    "side": 2400,
+    "pixels_to_a_cell": 4.761904761904762
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 94,
+   "raw": [
+    0.006655092592592593
+   ],
+   "passes": 1,
+   "rounds": 1,
+   "ms": 653,
+   "side": 4032,
+   "pixels_to_a_cell": 8.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 6 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 86,
+  "cells_across_with_frame": 94,
+  "bits_a_cell": 6,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the first press",
+  "screen": "exact",
+  "held": "17 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 11.484375,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 94,
+    "raw": [
+     0.0022665895061728396
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 358,
+    "side": 2400,
+    "pixels_to_a_cell": 6.8359375
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 94,
+   "raw": [
+    0.0040750385802469135
+   ],
+   "passes": 1,
+   "rounds": 1,
+   "ms": 626,
+   "side": 4032,
+   "pixels_to_a_cell": 11.484375
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 6 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 86,
+  "cells_across_with_frame": 94,
+  "bits_a_cell": 6,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the first press",
+  "screen": "exact",
+  "held": "17 cm, tipped more",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 11.484375,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 94,
+    "raw": [
+     0.0023148148148148147
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 474,
+    "side": 2400,
+    "pixels_to_a_cell": 6.8359375
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 94,
+   "raw": [
+    0.00390625
+   ],
+   "passes": 1,
+   "rounds": 1,
+   "ms": 680,
+   "side": 4032,
+   "pixels_to_a_cell": 11.484375
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 6 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 86,
+  "cells_across_with_frame": 94,
+  "bits_a_cell": 6,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the first press",
+  "screen": "exact",
+  "held": "21 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 9.1875,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 94,
+    "raw": [
+     0.007113233024691358
+    ],
+    "passes": 1,
+    "rounds": 1,
+    "ms": 475,
+    "side": 2400,
+    "pixels_to_a_cell": 5.46875
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 94,
+   "raw": [
+    0.011357060185185185
+   ],
+   "passes": 1,
+   "rounds": 2,
+   "ms": 665,
+   "side": 4032,
+   "pixels_to_a_cell": 9.1875
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 9 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 70,
+  "cells_across_with_frame": 78,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the third press",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 78,
+    "raw": [
+     0.031662781662781664
+    ],
+    "passes": 1,
+    "rounds": 2,
+    "ms": 389,
+    "side": 2400,
+    "pixels_to_a_cell": 5.9523809523809526
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 78,
+   "raw": [
+    0.03632478632478633
+   ],
+   "passes": 1,
+   "rounds": 2,
+   "ms": 677,
+   "side": 4032,
+   "pixels_to_a_cell": 10.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 9 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 70,
+  "cells_across_with_frame": 78,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the third press",
+  "screen": "usual",
+  "held": "17 cm, tipped more",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 78,
+    "raw": [
+     0.030788655788655788
+    ],
+    "passes": 1,
+    "rounds": 2,
+    "ms": 362,
+    "side": 2400,
+    "pixels_to_a_cell": 5.9523809523809526
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 78,
+   "raw": [
+    0.04023407148407149
+   ],
+   "passes": 1,
+   "rounds": 3,
+   "ms": 815,
+   "side": 4032,
+   "pixels_to_a_cell": 10.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 9 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 70,
+  "cells_across_with_frame": 78,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the third press",
+  "screen": "usual",
+  "held": "21 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 8.0,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 78,
+    "raw": [
+     0.049873737373737376
+    ],
+    "passes": 1,
+    "rounds": 3,
+    "ms": 397,
+    "side": 2400,
+    "pixels_to_a_cell": 4.761904761904762
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 78,
+   "raw": [
+    0.06291278166278166
+   ],
+   "passes": 1,
+   "rounds": 4,
+   "ms": 656,
+   "side": 4032,
+   "pixels_to_a_cell": 8.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 9 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 70,
+  "cells_across_with_frame": 78,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the third press",
+  "screen": "exact",
+  "held": "17 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 11.484375,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 78,
+    "raw": [
+     0.035742035742035744
+    ],
+    "passes": 1,
+    "rounds": 2,
+    "ms": 368,
+    "side": 2400,
+    "pixels_to_a_cell": 6.8359375
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 78,
+   "raw": [
+    0.044094794094794096
+   ],
+   "passes": 1,
+   "rounds": 2,
+   "ms": 650,
+   "side": 4032,
+   "pixels_to_a_cell": 11.484375
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 9 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 70,
+  "cells_across_with_frame": 78,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the third press",
+  "screen": "exact",
+  "held": "17 cm, tipped more",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 11.484375,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 78,
+    "raw": [
+     0.036421911421911424
+    ],
+    "passes": 1,
+    "rounds": 2,
+    "ms": 357,
+    "side": 2400,
+    "pixels_to_a_cell": 6.8359375
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 78,
+   "raw": [
+    0.04275932400932401
+   ],
+   "passes": 1,
+   "rounds": 3,
+   "ms": 650,
+   "side": 4032,
+   "pixels_to_a_cell": 11.484375
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 9 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 70,
+  "cells_across_with_frame": 78,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the third press",
+  "screen": "exact",
+  "held": "21 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 9.1875,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 78,
+    "raw": [
+     0.05215617715617716
+    ],
+    "passes": 1,
+    "rounds": 2,
+    "ms": 410,
+    "side": 2400,
+    "pixels_to_a_cell": 5.46875
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 78,
+   "raw": [
+    0.06415112665112666
+   ],
+   "passes": 1,
+   "rounds": 4,
+   "ms": 712,
+   "side": 4032,
+   "pixels_to_a_cell": 9.1875
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Plus Arcade, 9 bits a cell",
+  "bytes": 16751,
+  "data_cells_across": 171,
+  "cells_across_with_frame": 179,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 2,
+  "spare": 0.4375,
+  "rate": 18,
+  "real_iphone": "did not open",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 6.75,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 179,
+    "raw": [
+     0.036584079698857734
+    ],
+    "passes": 1,
+    "rounds": 3,
+    "ms": 592,
+    "side": 2400,
+    "pixels_to_a_cell": 4.017857142857143
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 179,
+   "raw": [
+    0.0455607476635514
+   ],
+   "passes": 1,
+   "rounds": 4,
+   "ms": 908,
+   "side": 4032,
+   "pixels_to_a_cell": 6.75
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Plus Arcade, 9 bits a cell",
+  "bytes": 16751,
+  "data_cells_across": 171,
+  "cells_across_with_frame": 179,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 2,
+  "spare": 0.4375,
+  "rate": 18,
+  "real_iphone": "did not open",
+  "screen": "usual",
+  "held": "17 cm, tipped more",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 6.75,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 179,
+    "raw": [
+     0.037768529335410174
+    ],
+    "passes": 1,
+    "rounds": 4,
+    "ms": 638,
+    "side": 2400,
+    "pixels_to_a_cell": 4.017857142857143
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 179,
+   "raw": [
+    0.04643691588785047
+   ],
+   "passes": 1,
+   "rounds": 5,
+   "ms": 1129,
+   "side": 4032,
+   "pixels_to_a_cell": 6.75
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Plus Arcade, 9 bits a cell",
+  "bytes": 16751,
+  "data_cells_across": 171,
+  "cells_across_with_frame": 179,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 2,
+  "spare": 0.4375,
+  "rate": 18,
+  "real_iphone": "did not open",
+  "screen": "usual",
+  "held": "21 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 5.4,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 179,
+    "raw": [
+     0.06092614226375909
+    ],
+    "passes": 1,
+    "rounds": 6,
+    "ms": 631,
+    "side": 2400,
+    "pixels_to_a_cell": 3.2142857142857144
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 179,
+   "raw": [
+    0.06721346053997923
+   ],
+   "passes": 1,
+   "rounds": 7,
+   "ms": 1164,
+   "side": 4032,
+   "pixels_to_a_cell": 5.4
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Plus Arcade, 9 bits a cell",
+  "bytes": 16751,
+  "data_cells_across": 171,
+  "cells_across_with_frame": 179,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 2,
+  "spare": 0.4375,
+  "rate": 18,
+  "real_iphone": "did not open",
+  "screen": "exact",
+  "held": "17 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 7.751953125,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 179,
+    "raw": [
+     0.041309709241952236
+    ],
+    "passes": 1,
+    "rounds": 3,
+    "ms": 725,
+    "side": 2400,
+    "pixels_to_a_cell": 4.6142578125
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 179,
+   "raw": [
+    0.047231957424714435
+   ],
+   "passes": 1,
+   "rounds": 4,
+   "ms": 2397,
+   "side": 4032,
+   "pixels_to_a_cell": 7.751953125
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Plus Arcade, 9 bits a cell",
+  "bytes": 16751,
+  "data_cells_across": 171,
+  "cells_across_with_frame": 179,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 2,
+  "spare": 0.4375,
+  "rate": 18,
+  "real_iphone": "did not open",
+  "screen": "exact",
+  "held": "17 cm, tipped more",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 7.751953125,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 179,
+    "raw": [
+     0.041719399013499484
+    ],
+    "passes": 1,
+    "rounds": 4,
+    "ms": 549,
+    "side": 2400,
+    "pixels_to_a_cell": 4.6142578125
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 179,
+   "raw": [
+    0.047832294911734165
+   ],
+   "passes": 1,
+   "rounds": 4,
+   "ms": 920,
+   "side": 4032,
+   "pixels_to_a_cell": 7.751953125
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Plus Arcade, 9 bits a cell",
+  "bytes": 16751,
+  "data_cells_across": 171,
+  "cells_across_with_frame": 179,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 2,
+  "spare": 0.4375,
+  "rate": 18,
+  "real_iphone": "did not open",
+  "screen": "exact",
+  "held": "21 cm, nearly square on",
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 6.2015625000000005,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 179,
+    "raw": [
+     0.05824084890965732
+    ],
+    "passes": 1,
+    "rounds": 4,
+    "ms": 653,
+    "side": 2400,
+    "pixels_to_a_cell": 3.6914062500000004
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 179,
+   "raw": [
+    0.07156185098650052
+   ],
+   "passes": 1,
+   "rounds": 6,
+   "ms": 1340,
+   "side": 4032,
+   "pixels_to_a_cell": 6.2015625000000005
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 9 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 70,
+  "cells_across_with_frame": 78,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the third press",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 2.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 78,
+    "raw": [
+     0.08102661227661227
+    ],
+    "passes": 1,
+    "rounds": 4,
+    "ms": 391,
+    "side": 2400,
+    "pixels_to_a_cell": 5.9523809523809526
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 78,
+   "raw": [
+    0.0853486790986791
+   ],
+   "passes": 1,
+   "rounds": 6,
+   "ms": 796,
+   "side": 4032,
+   "pixels_to_a_cell": 10.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 9 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 70,
+  "cells_across_with_frame": 78,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the third press",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 3.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 78,
+    "raw": [
+     0.14746017871017872,
+     0.1179098679098679
+    ],
+    "passes": 2,
+    "rounds": 14,
+    "ms": 760,
+    "side": 2400,
+    "pixels_to_a_cell": 5.9523809523809526
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 78,
+   "raw": [
+    0.14695027195027194,
+    0.11992521367521368
+   ],
+   "passes": 2,
+   "rounds": 15,
+   "ms": 1247,
+   "side": 4032,
+   "pixels_to_a_cell": 10.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 9 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 70,
+  "cells_across_with_frame": 78,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the third press",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 4.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "as_on_the_day": [
+   {
+    "read": false,
+    "wrong": false,
+    "why": "Could not read the code.",
+    "found": 78,
+    "raw": [
+     0.2097902097902098,
+     0.20083041958041958
+    ],
+    "passes": 2,
+    "rounds": 60,
+    "ms": 1032,
+    "side": 2400,
+    "pixels_to_a_cell": 5.9523809523809526
+   },
+   {
+    "read": false,
+    "wrong": false,
+    "why": "Could not read the code.",
+    "found": 78,
+    "raw": [
+     0.19442016317016317,
+     0.17868589743589744
+    ],
+    "passes": 2,
+    "rounds": 60,
+    "ms": 721,
+    "side": 1400,
+    "pixels_to_a_cell": 3.4722222222222223
+   }
+  ],
+  "full_size": {
+   "read": false,
+   "wrong": false,
+   "why": "Could not read the code.",
+   "found": 78,
+   "raw": [
+    0.20947455322455322,
+    0.20112179487179488
+   ],
+   "passes": 2,
+   "rounds": 60,
+   "ms": 1155,
+   "side": 4032,
+   "pixels_to_a_cell": 10.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 9 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 70,
+  "cells_across_with_frame": 78,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the third press",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 6.0,
+  "camera_pixels_to_a_cell": 10.0,
+  "as_on_the_day": [
+   {
+    "read": false,
+    "wrong": false,
+    "why": "Could not read the code.",
+    "found": 78,
+    "raw": [
+     0.2855963480963481,
+     0.2829982517482518
+    ],
+    "passes": 2,
+    "rounds": 60,
+    "ms": 802,
+    "side": 2400,
+    "pixels_to_a_cell": 5.9523809523809526
+   },
+   {
+    "read": false,
+    "wrong": false,
+    "why": "Could not read the code.",
+    "found": 78,
+    "raw": [
+     0.2581099456099456,
+     0.25308372183372185
+    ],
+    "passes": 2,
+    "rounds": 60,
+    "ms": 702,
+    "side": 1400,
+    "pixels_to_a_cell": 3.4722222222222223
+   }
+  ],
+  "full_size": {
+   "read": false,
+   "wrong": false,
+   "why": "Could not read the code.",
+   "found": 78,
+   "raw": [
+    0.2853049728049728,
+    0.2813956876456876
+   ],
+   "passes": 2,
+   "rounds": 60,
+   "ms": 1283,
+   "side": 4032,
+   "pixels_to_a_cell": 10.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Orbit Plus, 9 bits a cell",
+  "bytes": 2556,
+  "data_cells_across": 70,
+  "cells_across_with_frame": 78,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 3,
+  "spare": 0.5,
+  "rate": 16,
+  "real_iphone": "opened at the third press",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 8.0,
+  "camera_pixels_to_a_cell": 10.0,
+  "as_on_the_day": [
+   {
+    "read": false,
+    "wrong": false,
+    "why": "No code found.",
+    "found": 0,
+    "raw": [],
+    "passes": 0,
+    "rounds": 0,
+    "ms": 522,
+    "side": 2400,
+    "pixels_to_a_cell": 5.9523809523809526
+   },
+   {
+    "read": false,
+    "wrong": false,
+    "why": "No code found.",
+    "found": 0,
+    "raw": [],
+    "passes": 0,
+    "rounds": 0,
+    "ms": 196,
+    "side": 1400,
+    "pixels_to_a_cell": 3.4722222222222223
+   }
+  ],
+  "full_size": {
+   "read": false,
+   "wrong": false,
+   "why": "No code found.",
+   "found": 0,
+   "raw": [],
+   "passes": 0,
+   "rounds": 0,
+   "ms": 1853,
+   "side": 4032,
+   "pixels_to_a_cell": 10.0
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Plus Arcade, 9 bits a cell",
+  "bytes": 16751,
+  "data_cells_across": 171,
+  "cells_across_with_frame": 179,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 2,
+  "spare": 0.4375,
+  "rate": 18,
+  "real_iphone": "did not open",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 2.5,
+  "camera_pixels_to_a_cell": 6.75,
+  "as_on_the_day": [
+   {
+    "read": true,
+    "wrong": false,
+    "found": 179,
+    "raw": [
+     0.09535630841121495
+    ],
+    "passes": 1,
+    "rounds": 16,
+    "ms": 1676,
+    "side": 2400,
+    "pixels_to_a_cell": 4.017857142857143
+   }
+  ],
+  "full_size": {
+   "read": true,
+   "wrong": false,
+   "found": 179,
+   "raw": [
+    0.1025441329179647
+   ],
+   "passes": 1,
+   "rounds": 23,
+   "ms": 3305,
+   "side": 4032,
+   "pixels_to_a_cell": 6.75
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Plus Arcade, 9 bits a cell",
+  "bytes": 16751,
+  "data_cells_across": 171,
+  "cells_across_with_frame": 179,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 2,
+  "spare": 0.4375,
+  "rate": 18,
+  "real_iphone": "did not open",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 3.5,
+  "camera_pixels_to_a_cell": 6.75,
+  "as_on_the_day": [
+   {
+    "read": false,
+    "wrong": false,
+    "why": "Could not read the code.",
+    "found": 179,
+    "raw": [
+     0.1675347222222222,
+     0.16530779465212878
+    ],
+    "passes": 2,
+    "rounds": 60,
+    "ms": 7228,
+    "side": 2400,
+    "pixels_to_a_cell": 4.017857142857143
+   },
+   {
+    "read": false,
+    "wrong": false,
+    "why": "Could not read the code.",
+    "found": 179,
+    "raw": [
+     0.1652307242990654,
+     0.1628455996884735
+    ],
+    "passes": 2,
+    "rounds": 60,
+    "ms": 3020,
+    "side": 1400,
+    "pixels_to_a_cell": 2.34375
+   }
+  ],
+  "full_size": {
+   "read": false,
+   "wrong": false,
+   "why": "Could not read the code.",
+   "found": 179,
+   "raw": [
+    0.1733068860332295,
+    0.17157483125649015
+   ],
+   "passes": 2,
+   "rounds": 60,
+   "ms": 3549,
+   "side": 4032,
+   "pixels_to_a_cell": 6.75
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Plus Arcade, 9 bits a cell",
+  "bytes": 16751,
+  "data_cells_across": 171,
+  "cells_across_with_frame": 179,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 2,
+  "spare": 0.4375,
+  "rate": 18,
+  "real_iphone": "did not open",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 4.5,
+  "camera_pixels_to_a_cell": 6.75,
+  "as_on_the_day": [
+   {
+    "read": false,
+    "wrong": false,
+    "why": "Could not read the code.",
+    "found": 179,
+    "raw": [
+     0.24498637071651092,
+     0.24582197559709243
+    ],
+    "passes": 2,
+    "rounds": 60,
+    "ms": 3871,
+    "side": 2400,
+    "pixels_to_a_cell": 4.017857142857143
+   },
+   {
+    "read": false,
+    "wrong": false,
+    "why": "Could not read the code.",
+    "found": 179,
+    "raw": [
+     0.24245927440290757,
+     0.24338006230529596
+    ],
+    "passes": 2,
+    "rounds": 60,
+    "ms": 3033,
+    "side": 1400,
+    "pixels_to_a_cell": 2.34375
+   }
+  ],
+  "full_size": {
+   "read": false,
+   "wrong": false,
+   "why": "Found a frame but no header.",
+   "found": 0,
+   "raw": [],
+   "passes": 0,
+   "rounds": 0,
+   "ms": 2237,
+   "side": 4032,
+   "pixels_to_a_cell": 6.75
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Plus Arcade, 9 bits a cell",
+  "bytes": 16751,
+  "data_cells_across": 171,
+  "cells_across_with_frame": 179,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 2,
+  "spare": 0.4375,
+  "rate": 18,
+  "real_iphone": "did not open",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 6.0,
+  "camera_pixels_to_a_cell": 6.75,
+  "as_on_the_day": [
+   {
+    "read": false,
+    "wrong": false,
+    "why": "No code found.",
+    "found": 0,
+    "raw": [],
+    "passes": 0,
+    "rounds": 0,
+    "ms": 586,
+    "side": 2400,
+    "pixels_to_a_cell": 4.017857142857143
+   },
+   {
+    "read": false,
+    "wrong": false,
+    "why": "No code found.",
+    "found": 0,
+    "raw": [],
+    "passes": 0,
+    "rounds": 0,
+    "ms": 198,
+    "side": 1400,
+    "pixels_to_a_cell": 2.34375
+   }
+  ],
+  "full_size": {
+   "read": false,
+   "wrong": false,
+   "why": "No code found.",
+   "found": 0,
+   "raw": [],
+   "passes": 0,
+   "rounds": 0,
+   "ms": 1098,
+   "side": 4032,
+   "pixels_to_a_cell": 6.75
+  },
+  "simulation": true
+ },
+ {
+  "what": "code",
+  "code": "Plus Arcade, 9 bits a cell",
+  "bytes": 16751,
+  "data_cells_across": 171,
+  "cells_across_with_frame": 179,
+  "bits_a_cell": 9,
+  "page_pixels_to_a_cell": 2,
+  "spare": 0.4375,
+  "rate": 18,
+  "real_iphone": "did not open",
+  "screen": "usual",
+  "held": "17 cm, nearly square on",
+  "blur": 8.0,
+  "camera_pixels_to_a_cell": 6.75,
+  "as_on_the_day": [
+   {
+    "read": false,
+    "wrong": false,
+    "why": "No code found.",
+    "found": 0,
+    "raw": [],
+    "passes": 0,
+    "rounds": 0,
+    "ms": 511,
+    "side": 2400,
+    "pixels_to_a_cell": 4.017857142857143
+   },
+   {
+    "read": false,
+    "wrong": false,
+    "why": "No code found.",
+    "found": 0,
+    "raw": [],
+    "passes": 0,
+    "rounds": 0,
+    "ms": 149,
+    "side": 1400,
+    "pixels_to_a_cell": 2.34375
+   }
+  ],
+  "full_size": {
+   "read": false,
+   "wrong": false,
+   "why": "No code found.",
+   "found": 0,
+   "raw": [],
+   "passes": 0,
+   "rounds": 0,
+   "ms": 1072,
+   "side": 4032,
+   "pixels_to_a_cell": 6.75
+  },
+  "simulation": true
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 3,
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 8.7099303200451,
+   "few": 8.610265025552938
+  },
+  "best": {
+   "half": 11.883453100431451,
+   "few": 11.809753076890622,
+   "kilobytes_half": 18.150117821362098,
+   "kilobytes_few": 18.037552551032164
+  },
+  "blur_found": [
+   1.6966966983807967,
+   3.792616149321782
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 3,
+  "blur": 2.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 8.563455782523295,
+   "few": 8.460547387229084
+  },
+  "best": {
+   "half": 11.70375686284604,
+   "few": 11.47363327794622,
+   "kilobytes_half": 17.875659895987507,
+   "kilobytes_few": 17.524182076863173
+  },
+  "blur_found": [
+   2.5950938951607294,
+   4.09226345006115
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 3,
+  "blur": 3.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 8.343119247153405,
+   "few": 7.985941724010596
+  },
+  "best": {
+   "half": 11.230733555804772,
+   "few": 10.290184613986202,
+   "kilobytes_half": 17.153190704373692,
+   "kilobytes_few": 15.716649156517988
+  },
+  "blur_found": [
+   3.4936888826948627,
+   4.691525071047386
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 3,
+  "blur": 4.5,
+  "camera_pixels_to_a_cell": 10.0,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 7.925095107652015,
+   "few": 7.1830073803022785
+  },
+  "best": {
+   "half": 10.019898697484269,
+   "few": 8.356602391958507,
+   "kilobytes_half": 15.303829651235738,
+   "kilobytes_few": 12.763404434592877
+  },
+  "blur_found": [
+   4.492308905431939,
+   5.390770686518327
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 3,
+  "blur": 6.0,
+  "camera_pixels_to_a_cell": 10.0,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 6.264674539647813,
+   "few": 5.099572047136589
+  },
+  "best": {
+   "half": 6.636630899899054,
+   "few": 5.099572047136589,
+   "kilobytes_half": 10.136416726017696,
+   "kilobytes_few": 7.788799493868775
+  },
+  "blur_found": [
+   5.990712208528429,
+   6.689628632856746
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 3,
+  "blur": 8.0,
+  "camera_pixels_to_a_cell": 10.0,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 2.9825213418756022,
+   "few": 1.930322693608959
+  },
+  "best": {
+   "half": 3.3091991917221173,
+   "few": 2.33537255391428,
+   "kilobytes_half": 5.054284702981827,
+   "kilobytes_few": 3.566916674142513
+  },
+  "blur_found": [
+   7.9882912082647355,
+   8.487559408781282
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 2,
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 6.75,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 8.285424483154365,
+   "few": 8.224229744325461
+  },
+  "best": {
+   "half": 10.782241076552076,
+   "few": 10.527925653767696,
+   "kilobytes_half": 37.053424168346446,
+   "kilobytes_few": 36.17946325743019
+  },
+  "blur_found": [
+   1.7515279334264522,
+   2.8293912770735
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 2,
+  "blur": 2.5,
+  "camera_pixels_to_a_cell": 6.75,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 7.9832435248726,
+   "few": 7.7274432285054555
+  },
+  "best": {
+   "half": 9.836824297930296,
+   "few": 9.1816399071811,
+   "kilobytes_half": 33.80447725040694,
+   "kilobytes_few": 31.55292073571318
+  },
+  "blur_found": [
+   2.6944767797571623,
+   3.3680959746964536
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 2,
+  "blur": 3.5,
+  "camera_pixels_to_a_cell": 6.75,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 6.956794512445214,
+   "few": 6.215834013553348
+  },
+  "best": {
+   "half": 7.4259156694141915,
+   "few": 6.5546368630380645,
+   "kilobytes_half": 25.51933324284037,
+   "kilobytes_few": 22.525163204131786
+  },
+  "blur_found": [
+   3.637082628558466,
+   4.108556302630859
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 2,
+  "blur": 4.5,
+  "camera_pixels_to_a_cell": 6.75,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 4.412038324947159,
+   "few": 3.694911241286828
+  },
+  "best": {
+   "half": 4.5427830370712305,
+   "few": 3.9171564715143656,
+   "kilobytes_half": 15.611380378372715,
+   "kilobytes_few": 13.461400022713919
+  },
+  "blur_found": [
+   4.579308946880972,
+   4.983365618664587
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 2,
+  "blur": 6.0,
+  "camera_pixels_to_a_cell": 6.75,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 1.982440406592581,
+   "few": 1.5309922654093109
+  },
+  "best": {
+   "half": 2.196862123519135,
+   "few": 1.8212493716420326,
+   "kilobytes_half": 7.549568176429527,
+   "kilobytes_few": 6.2587661511799935
+  },
+  "blur_found": [
+   6.126608394351061,
+   6.328584495263733
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 2,
+  "blur": 8.0,
+  "failed": "Found 0 of the 4 corner marks (none). The whole picture must be in the photo, sharp, with nothing over it.",
+  "simulation": true
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 1,
+  "blur": 1.5,
+  "camera_pixels_to_a_cell": 3.5,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 5.961106802912562,
+   "few": 5.451951140741448
+  },
+  "best": {
+   "half": 6.09652345676544,
+   "few": 5.628580337683726,
+   "kilobytes_half": 83.8033829857718,
+   "kilobytes_few": 77.37099300120715
+  },
+  "blur_found": [
+   1.8164322865785234,
+   2.0609520174640936
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 1,
+  "blur": 2.5,
+  "camera_pixels_to_a_cell": 3.5,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 2.656751456301362,
+   "few": 2.243823819300408
+  },
+  "best": {
+   "half": 2.8661913206746776,
+   "few": 2.4833699819211574,
+   "kilobytes_half": 39.39893459943043,
+   "kilobytes_few": 34.136636587424036
+  },
+  "blur_found": [
+   2.6545097210647324,
+   2.8291485185032017
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 1,
+  "blur": 3.5,
+  "camera_pixels_to_a_cell": 3.5,
+  "simulation": true,
+  "nine_bit_cell": {
+   "half": 1.0654309235783903,
+   "few": 0.7481766110797297
+  },
+  "best": {
+   "half": 1.2610633008730905,
+   "few": 0.9813769451350942,
+   "kilobytes_half": 17.334694358485958,
+   "kilobytes_few": 13.490099491915611
+  },
+  "blur_found": [
+   3.6328839471185694,
+   3.7027470999477727
+  ]
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 1,
+  "blur": 4.5,
+  "failed": "Found 0 of the 4 corner marks (none). The whole picture must be in the photo, sharp, with nothing over it.",
+  "simulation": true
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 1,
+  "blur": 6.0,
+  "failed": "Found 0 of the 4 corner marks (none). The whole picture must be in the photo, sharp, with nothing over it.",
+  "simulation": true
+ },
+ {
+  "what": "picture",
+  "page_pixels_to_a_cell": 1,
+  "blur": 8.0,
+  "failed": "Found 0 of the 4 corner marks (none). The whole picture must be in the photo, sharp, with nothing over it.",
+  "simulation": true
+ }
+]
