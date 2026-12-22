@@ -455,6 +455,56 @@ def _extract_modules(canon_lin: np.ndarray, grid_n: int, dx_mod: np.ndarray, dy_
     return acc * 0.25
 
 
+def _extract_modules_bayer_direct(
+    bayer_rggb: np.ndarray,
+    H_init: np.ndarray,
+    grid_n: int,
+    dx_mod: np.ndarray,
+    dy_mod: np.ndarray,
+) -> np.ndarray:
+    """Bayer-direct super-sampled module integrator (Milestone M3).
+
+    Projects each module's refined 2x2 sub-module integration footprint directly through
+    H_init^{-1} onto the native un-demosaiced RGGB sensor sub-planes (R, G1, G2, B),
+    eliminating both Bayer demosaic colour-fringing and intermediate perspective-warp blur.
+    """
+    S = CANON_SCALE
+    pad_px = CANON_PAD * S
+    H_inv = np.linalg.inv(H_init.astype(np.float64))
+
+    r_plane = np.ascontiguousarray(bayer_rggb[0::2, 0::2], dtype=np.float32)
+    g1_plane = np.ascontiguousarray(bayer_rggb[0::2, 1::2], dtype=np.float32)
+    g2_plane = np.ascontiguousarray(bayer_rggb[1::2, 0::2], dtype=np.float32)
+    b_plane = np.ascontiguousarray(bayer_rggb[1::2, 1::2], dtype=np.float32)
+
+    yy, xx = np.mgrid[0:grid_n, 0:grid_n].astype(np.float64)
+    cx0 = (xx + 0.5 + dx_mod.astype(np.float64)) * S + pad_px
+    cy0 = (yy + 0.5 + dy_mod.astype(np.float64)) * S + pad_px
+
+    acc = np.zeros((grid_n, grid_n, 3), dtype=np.float32)
+    taps = (-0.18 * S, 0.18 * S)
+    for oy in taps:
+        for ox in taps:
+            X = cx0 + ox
+            Y = cy0 + oy
+            w = H_inv[2, 0] * X + H_inv[2, 1] * Y + H_inv[2, 2]
+            u = ((H_inv[0, 0] * X + H_inv[0, 1] * Y + H_inv[0, 2]) / w).astype(np.float32)
+            v = ((H_inv[1, 0] * X + H_inv[1, 1] * Y + H_inv[1, 2]) / w).astype(np.float32)
+
+            u_e = u * 0.5
+            v_e = v * 0.5
+            u_o = (u - 1.0) * 0.5
+            v_o = (v - 1.0) * 0.5
+
+            acc[:, :, 0] += cv2.remap(r_plane, u_e, v_e, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            g1 = cv2.remap(g1_plane, u_o, v_e, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            g2 = cv2.remap(g2_plane, u_e, v_o, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            acc[:, :, 1] += 0.5 * (g1 + g2)
+            acc[:, :, 2] += cv2.remap(b_plane, u_o, v_o, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+    return acc * 0.25
+
+
 def _mmse31_equalize(
     obs: np.ndarray,
     gt_cal: np.ndarray,
@@ -527,14 +577,22 @@ def decode_image(
     is_linear: bool = False,
     quadrant_blend: bool = True,
 ) -> tuple[bytes, dict]:
-    """Full end-to-end offline optical decoder: photo -> verified raw binary payload + diagnostics."""
+    """Full end-to-end offline optical decoder: photo (sRGB, linear RGB, or 2D RGGB Bayer mosaic) -> verified payload."""
     t0 = time.perf_counter()
     p = PROFILES[profile_name]
     N = p["grid_n"]
     spec = CONSTELLATIONS[p["constellation"]]
     grid_struct, zones, pilots = _build_layout(profile_name)
 
-    if is_linear:
+    is_bayer_direct = (img.ndim == 2)
+    if is_bayer_direct:
+        bayer_lin = np.clip(img.astype(np.float32), 0.0, 1.0)
+        # Fast luminance image for geometry tracking only; colour readout uses native un-demosaiced RGGB planes
+        bayer_u16 = np.round(bayer_lin * 65535.0).astype(np.uint16)
+        g_lin = cv2.cvtColor(bayer_u16, cv2.COLOR_BAYER_BG2GRAY).astype(np.float32) / 65535.0
+        img_gray = np.clip(np.round(np.power(np.clip(g_lin, 0.0, 1.0), 1.0 / 2.2) * 255.0), 0, 255).astype(np.uint8)
+        img_lin = None
+    elif is_linear:
         img_lin = np.clip(img.astype(np.float32), 0.0, 1.0)
         img_gray = np.clip(np.round(np.power(np.clip(img_lin[:, :, 1], 0, 1), 1.0 / 2.2) * 255.0), 0, 255).astype(np.uint8)
     else:
@@ -554,11 +612,14 @@ def decode_image(
     ], dtype=np.float32)
     H_init = cv2.getPerspectiveTransform(corners, dst_pts)
     canon_size = (N + 2 * pad) * S
-    canon_lin = cv2.warpPerspective(img_lin, H_init, (canon_size, canon_size), flags=cv2.INTER_LINEAR)
     canon_gray = cv2.warpPerspective(img_gray, H_init, (canon_size, canon_size), flags=cv2.INTER_LINEAR)
 
     dx_mod, dy_mod, mesh_stats = _refine_mesh_4x4(canon_gray, N, pilots)
-    obs = _extract_modules(canon_lin, N, dx_mod, dy_mod)
+    if is_bayer_direct:
+        obs = _extract_modules_bayer_direct(bayer_lin, H_init, N, dx_mod, dy_mod)
+    else:
+        canon_lin = cv2.warpPerspective(img_lin, H_init, (canon_size, canon_size), flags=cv2.INTER_LINEAR)
+        obs = _extract_modules(canon_lin, N, dx_mod, dy_mod)
 
     cal_mask = (zones == 1)
     data_mask = (zones == 2)
@@ -572,6 +633,7 @@ def decode_image(
     snr_db = [round(float(10.0 * math.log10((A * A / 12.0) / max(1e-9, s * s))), 2) for s in sigma_rgb]
     return payload, {
         "profile": profile_name,
+        "bayer_direct": is_bayer_direct,
         "quadrant_blend": quadrant_blend,
         "decode_ms": elapsed_ms,
         "mesh_stats": mesh_stats,

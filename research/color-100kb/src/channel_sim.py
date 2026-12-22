@@ -218,11 +218,6 @@ def simulate_capture(
     )
     bayer_q = np.clip(np.round(np.clip(bayer + noise, 0.0, 1.0) * 4095.0) / 4095.0, 0.0, 1.0)
 
-    # OpenCV Bayer demosaicing on 16-bit linear sensor data (keeps linear radiometry!)
-    bayer_u16 = np.round(bayer_q * 65535.0).astype(np.uint16)
-    # Note: OpenCV COLOR_BAYER_BG2RGB corresponds to RGGB top-left pixel convention
-    lin_demosaic = cv2.cvtColor(bayer_u16, cv2.COLOR_BAYER_BG2RGB).astype(np.float32) / 65535.0
-
     info = {
         "mode": mode,
         "frame_size": frame_size,
@@ -237,6 +232,14 @@ def simulate_capture(
         "noise_iso_scale": noise_iso_scale,
         "obstruction_frac": obstruction_frac,
     }
+
+    if mode == "bayer_mosaic":
+        return bayer_q, info
+
+    # OpenCV Bayer demosaicing on 16-bit linear sensor data (keeps linear radiometry!)
+    bayer_u16 = np.round(bayer_q * 65535.0).astype(np.uint16)
+    # Note: OpenCV COLOR_BAYER_BG2RGB corresponds to RGGB top-left pixel convention
+    lin_demosaic = cv2.cvtColor(bayer_u16, cv2.COLOR_BAYER_BG2RGB).astype(np.float32) / 65535.0
 
     if mode == "bayer_raw":
         return lin_demosaic, info

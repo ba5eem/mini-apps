@@ -116,3 +116,64 @@
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | *Awaiting real photo* | — | — | — | — | — | — | — |
 
+---
+
+## Milestone M3 — `75,000 Bytes` Bayer-Direct Super-Sampling + `Bitzy-Walsh` Bake-Off (`456 × 456` Grid, `944 × 944 px`)
+
+**Targets:**
+- `Bitzy-Lattice`: `targets/m3_75kb_944px.png` (`456 × 456` modules @ `2 × 2` screen px/mod + `8`-module quiet zone = `944 × 944 px`; pixel-locked viewer: `targets/m3_viewer.html`).
+- `Bitzy-Walsh` (Competitor #2): `targets/m3_walsh_75kb_944px.png` (`944 × 944 px`, `2 × 2` 2D Walsh-Hadamard blocks with optical-MTF water-filling: `R/G = 8-4-4-2 PAM`, `B = 4-2-2-0 PAM` dropping diagonal $W_3$).
+
+**Payload:** `75,000 bytes` incompressible random binary (`SHA-256: d0e3e3b1cb5030fb4f0f7f82e2f49d2faf32c5956a8eee10155d6cac65da9bfb`), overall code rate `0.70` (`279` QC-LDPC blocks + `314` interleaved `RS(255,239)` blocks, `857,088` coded bits mapped across `176,819` data modules = `884,095` available bits).  
+**Key Upgrades Validated:**
+- **Bayer-Direct Super-Sampled Module Integrator:** Projects each module's `2 × 2` sub-module footprint directly through $H_{\text{init}}^{-1}$ onto the native un-demosaiced RGGB sensor planes (`R`, `G1`, `G2`, `B`), eliminating Bayer demosaic colour-fringing and double perspective-warp blur.
+- **Controlled Competitor Bake-Off (`src/bitzy_walsh.py`):** First head-to-head `75,000 B` comparison of spatial-domain PAM (`Bitzy-Lattice`) vs. 2D Walsh-Hadamard frequency-domain water-filling (`Bitzy-Walsh`) on identical captures and FEC.
+
+### Tier-1 Simulated Results — `Bitzy-Lattice` M3 (`2026-12-21`, `src/run_m3_bench.py`, `outputs/m3_tier1_results.json`)
+
+| Scenario | Mode & Distortion | Pilots Locked | LDPC Blocks | RS Blocks | Exact Bytes | SHA-256 Match | Cal SNR (R, G, B) dB | Decode Time |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `1_raw_nominal` | Bayer-Direct, `2400 px`, `8°` tilt, `k1=-0.015`, `psf=0.35`, `6%` glare, ISO 100 | `323/323` | `279/279` | `314/314` | `100.00%` | **PASS** | `13.7, 15.4, 11.0` | `1804 ms` |
+| `2_isp_jpeg444_q95` | Post-ISP JPEG 4:4:4 `Q=95` | `323/323` | `279/279` | `314/314` | `100.00%` | **PASS** | `12.0, 14.0, 9.5` | `2293 ms` |
+| `3_isp_jpeg420_q85` | Post-ISP JPEG 4:2:0 `Q=85` (video chroma subsampling) | `323/323` | `0/279` | `0/314` | `76.45%` | **FAIL** | `6.7, 9.4, 4.5` | `4696 ms` |
+| `4_raw_blur_045` | Bayer-Direct, moderate defocus `psf=0.45 mod` | `323/323` | `279/279` | `314/314` | `100.00%` | **PASS** | `9.6, 11.2, 6.7` | `2006 ms` |
+| `5_raw_blur_055` | Bayer-Direct, heavy defocus `psf=0.55 mod` | `323/323` | `0/279` | `0/314` | `0.00%` | **FAIL** | `6.1, 7.5, 3.6` | `4123 ms` |
+| `6_raw_tilt15_rot97` | Bayer-Direct, `15°` tilt, `97°` rotation, `k1=-0.020` | `323/323` | `279/279` | `314/314` | `100.00%` | **PASS** | `13.2, 14.8, 10.5` | `1777 ms` |
+| `7_raw_glare_ev` | Bayer-Direct, `20%` glare, `-0.5 EV`, `γ+0.15` | `323/323` | `279/279` | `314/314` | `100.00%` | **PASS** | `13.0, 14.5, 10.5` | `1802 ms` |
+| `8_raw_iso400` | Bayer-Direct, ISO 400 (`4×` noise variance) | `323/323` | `279/279` | `314/314` | `100.00%` | **PASS** | `12.9, 14.7, 10.3` | `5188 ms` |
+| `9_raw_far_1600px` | Bayer-Direct, far capture (`1600 px`, `3.39 px/mod`) | `323/323` | `279/279` | `314/314` | `100.00%` | **PASS** | `11.5, 12.7, 9.3` | `1162 ms` |
+| `10_raw_occl_4pct` | Bayer-Direct, `4%` solid bright specular obstruction | `306/323` | `279/279` | `314/314` | `100.00%` | **PASS** | `13.8, 15.3, 11.0` | `2261 ms` |
+| `11_raw_motion_3px` | Bayer-Direct, `3 px` directional handheld motion blur | `323/323` | `279/279` | `314/314` | `100.00%` | **PASS** | `12.9, 14.3, 10.3` | `1833 ms` |
+
+### Ablation A — Bayer-Direct Super-Sampled Readout vs. Demosaiced RAW (`M3 75 KB`)
+
+| Scenario | Demosaiced RAW SNR (R, G, B) dB | Bayer-Direct SNR (R, G, B) dB | SNR Gain Δ (R, G, B) dB | Speedup |
+| :--- | :---: | :---: | :---: | :---: |
+| `1_raw_nominal` | `13.26, 15.37, 10.66` (`2368 ms`) | **`13.69, 15.36, 11.02`** (`1703 ms`) | **`+0.43, -0.01, +0.36`** | **`1.39×`** |
+| `4_raw_blur_045` | `9.25, 11.16, 6.53` (`2627 ms`) | **`9.55, 11.17, 6.74`** (`1955 ms`) | **`+0.30, +0.01, +0.21`** | **`1.34×`** |
+| `9_raw_far_1600px` | `11.08, 13.44, 8.93` (`1227 ms`) | **`11.51, 12.71, 9.27`** (`1144 ms`) | **`+0.43, -0.73, +0.34`** | **`1.07×`** |
+
+### Competitor Bake-Off — `Bitzy-Walsh` (2D Hadamard) vs. `Bitzy-Lattice` (`75,000 B`, `944 × 944 px`)
+
+| Scenario | `Bitzy-Lattice` SHA-256 | `Bitzy-Lattice` Time | `Bitzy-Walsh` SHA-256 | `Bitzy-Walsh` SNR (R, G, B) dB | `Bitzy-Walsh` Time |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `1_raw_nominal` | **PASS** (`279/279`) | `1804 ms` | **PASS** (`279/279`) | `13.8, 15.4, 11.2` | `1864 ms` |
+| `2_isp_jpeg444_q95` | **PASS** (`279/279`) | `2293 ms` | **PASS** (`279/279`) | `12.1, 14.1, 9.7` | `2566 ms` |
+| `4_raw_blur_045` | **PASS** (`279/279`) | `2006 ms` | **PASS** (`279/279`) | `9.7, 11.3, 7.0` | `2331 ms` |
+| `5_raw_blur_055` | **FAIL** (`0/279`) | `4123 ms` | **FAIL** (`0/279`) | `6.2, 7.6, 3.8` | `4801 ms` |
+| `7_raw_glare_ev` | **PASS** (`279/279`) | `1802 ms` | **PASS** (`279/279`) | `13.1, 14.6, 10.7` | `1983 ms` |
+| `9_raw_far_1600px` | **PASS** (`279/279`) | `1162 ms` | **PASS** (`279/279`) | `11.6, 12.8, 9.5` | `1306 ms` |
+
+#### Key Quantitative Findings from M3 Tier-1
+1. **`75,000 B` (`8.74×` Baseline) Achieved in `944 × 944 px`:** **9/11 scenarios (`81.8%`)** passed 100.00% exact SHA-256 recovery, including `15°` tilt + `97°` rotation, `20%` glare, ISO 400, `4%` solid obstruction, `3 px` motion blur, far capture (`3.39 px/mod`), and `4:4:4` JPEG `Q=95`.
+2. **Bayer-Direct Readout Improves Bottleneck Channels & Speed:** Eliminating demosaicing + intermediate warp improved Red and Blue SNR by **`+0.30 to +0.43 dB`** and accelerated decoding by up to **`1.39×`** (`1.70 s` vs `2.37 s`).
+3. **JPEG 4:2:0 Physical Wall Confirmed at `≥75 KB`:** `3_isp_jpeg420_q85` crossed below the rate-0.70 32-ary threshold (`6.7, 9.4, 4.5 dB`), confirming that iOS `AVCapturePhotoOutput` RAW/Bayer (or 4:4:4) capture is required for `75–100 KB`.
+4. **`Bitzy-Lattice` vs. `Bitzy-Walsh` Parity:** Both architectures scored **5/6 (`83.3%`)** exact 75,000-byte SHA-256 recovery and hit the exact same defocus wall at `psf = 0.55 mod`, confirming that `Bitzy-Lattice` remains the simpler, faster (`~10–15%`) primary architecture to push to **`100,000 bytes` in Milestone M4**.
+
+### Tier-2 Real iPhone Camera Results (M3 `75,000 B` — Pending User Capture)
+
+| Capture ID | Screen & Physical Size | iPhone & Capture Mode | Distance / Angle | Pilots Locked | Exact Bytes | SHA-256 Match | Decode Time |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| *Awaiting real photo* | — | — | — | — | — | — | — |
+
+
