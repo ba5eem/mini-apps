@@ -85,9 +85,6 @@ body:has(.three) .bar{position:relative;z-index:5;background:none}
 #sheet .shot{max-width:230px;justify-self:center}
 .card{background:#fff;border-radius:22px;padding:14px;width:fit-content;max-width:100%;justify-self:center;line-height:0}
 .computer{display:none}
-.play{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0;line-height:1.4;color:#0b0b14}
-.play[hidden]{display:none}
-.play button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#0b0b14;color:#fff;font:inherit;cursor:pointer}
 @media(hover:none) and (pointer:coarse){.card{display:none}}
 @media(hover:hover) and (pointer:fine){
   .phone,.actions{display:none}

@@ -1,7 +1,8 @@
-// Plays the animated codes on the colour codes page. The frames are one picture, laid out in rows, and this
+// Plays an animated code on the colour codes page. The frames are one picture, laid out in rows, and this
 // draws one of them at a time. Nothing moves until Start is pressed.
-const stops = [];
-document.querySelectorAll('.beam').forEach(box => {
+(() => {
+  const box = document.querySelector('.beam');
+  if (!box) return;
   const canvas = box.querySelector('canvas'), ctx = canvas.getContext('2d'), status = box.querySelector('[data-status]');
   const [play, slower, faster] = ['play', 'slower', 'faster'].map(k => box.querySelector(`[data-${k}]`));
   const { sheet, side, across, frames } = box.dataset, speeds = [2, 3, 4, 6, 8, 10, 12, 15];
@@ -25,8 +26,6 @@ document.querySelectorAll('.beam').forEach(box => {
     requestAnimationFrame(tick);
   };
   const start = () => {
-    // One plays at a time, so the camera never has two in view.
-    stops.forEach(f => f());
     running = true;
     // Carry on from the frame that is showing.
     started = performance.now() - Math.max(shown, 0) * 1000 / speeds[speed];
@@ -34,7 +33,6 @@ document.querySelectorAll('.beam').forEach(box => {
     requestAnimationFrame(tick);
   };
   const stop = () => { running = false; say(); };
-  stops.push(stop);
 
   play.onclick = () => {
     if (running) return stop();
@@ -59,4 +57,4 @@ document.querySelectorAll('.beam').forEach(box => {
   box.show = f => { draw(f); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); };
   box.hidden = false;
   say();
-});
+})();

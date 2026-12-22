@@ -1,6 +1,7 @@
 // Checks every app in the catalog without a browser: it packs into a QR code, has a face, and has a preview.
 // Run with: npm run check
 const fs = require('fs'), path = require('path'), { pack, unpack, size, LIMIT } = require('./pack');
+const { WIDEST, denseFor, packedBytes } = require('./plus-code'), color = require('./color');
 const CATEGORIES = require('./categories').map(c => c.id).filter(id => id !== 'plus');
 const root = path.join(__dirname, '..'), apps = path.join(root, 'apps');
 const catalog = JSON.parse(fs.readFileSync(path.join(apps, 'catalog.json'), 'utf8'));
@@ -87,9 +88,12 @@ for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) f
     const title = (html.match(/<title>([^<]+)/) || [])[1];
     if (titles[title]) fail(`color/${f}`, `same title "${title}" as ${titles[title]}`); else titles[title] = `color/${f}`;
     try { if (unpack(packColor(html)) !== html.trim()) fail(`color/${f}`, "doesn't unpack to the same page");
-      const text = packBeam(html), m = beam.stream(text), got = beam.collector();
-      for (let f = 3; f < m.frames && !got.text(); f++) got.add(m.packet(f * 3 + 1));
-      if (got.text() !== text) fail(`color/${f}`, "doesn't come back whole from one colour of a moving code"); } catch (e) { fail(`color/${f}`, e.message); }
+      // One too big for a colour code of the widest size has a dense code, which must read back too.
+      if (color.layers(packColor(html)).n > WIDEST) {
+        const code = denseFor(html), scale = 3, side = (code.T + 8) * scale, picture = Buffer.alloc(side * side * 3, 255), cells = Buffer.from(code.rgb.buffer);
+        for (let y = 0; y < code.T * scale; y++) for (let x = 0; x < code.T * scale; x++) cells.copy(picture, ((y + 4 * scale) * side + x + 4 * scale) * 3, ((y / scale | 0) * code.T + (x / scale | 0)) * 3, ((y / scale | 0) * code.T + (x / scale | 0)) * 3 + 3);
+        if (code.T > WIDEST || !require('./dense').decodePhoto(picture, side, side).equals(packedBytes(html))) fail(`color/${f}`, "doesn't come back whole from its dense code");
+      } } catch (e) { fail(`color/${f}`, e.message); }
   }
   const page = arcade();
   if (fs.readFileSync(path.join(apps, 'beam/arcade.html'), 'utf8').trim() !== page) fail('beam/arcade.html', 'is out of date (run npm run build)');
