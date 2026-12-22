@@ -14,9 +14,9 @@ struct ScannerView: UIViewControllerRepresentable {
     /// A colour code was seen, but a still picture didn't give all three layers. These are the inks
     /// of the ones still missing.
     let onColorMiss: ([String]) -> Void
-    /// The person asked for a picture and it held a dense code (see `Dense`): its bytes, or why it
-    /// didn't read.
-    let onDense: (Result<Data, Dense.Miss>) -> Void
+    /// The person asked for a picture and it held no colour code. This is what a dense code in it
+    /// held (see `Dense`), or why none read, with the picture saved as a file for sharing.
+    let onDense: (Result<Data, Dense.Miss>, URL?) -> Void
 
     func makeCoordinator() -> Coordinator {
         Coordinator(colorRetry: colorRetry, colorFresh: colorFresh, onScan: onScan, onColorMiss: onColorMiss, onDense: onDense)
@@ -57,7 +57,7 @@ struct ScannerView: UIViewControllerRepresentable {
         var colorFresh: Int
         var onScan: ([String], Bool) -> Void
         var onColorMiss: ([String]) -> Void
-        var onDense: (Result<Data, Dense.Miss>) -> Void
+        var onDense: (Result<Data, Dense.Miss>, URL?) -> Void
         /// Colour codes already read, by the one layer the live camera sees, and the ones that didn't
         /// read. Taking a still makes the shutter sound, so each code gets one try by itself.
         private var solved: [String: String] = [:]
@@ -69,7 +69,7 @@ struct ScannerView: UIViewControllerRepresentable {
         private var isReadingColor = false
 
         init(colorRetry: Int, colorFresh: Int, onScan: @escaping ([String], Bool) -> Void, onColorMiss: @escaping ([String]) -> Void,
-             onDense: @escaping (Result<Data, Dense.Miss>) -> Void) {
+             onDense: @escaping (Result<Data, Dense.Miss>, URL?) -> Void) {
             self.colorRetry = colorRetry
             self.colorFresh = colorFresh
             self.onScan = onScan
@@ -125,6 +125,7 @@ struct ScannerView: UIViewControllerRepresentable {
                 defer { isReadingColor = false }
                 var result: (whole: String?, layers: [String]) = (nil, known)
                 var dense: Result<Data, Dense.Miss>?
+                var missed: URL?
                 if let photo = try? await scanner.capturePhoto(), let image = CIImage(image: photo) {
                     let picture = Picture(image: image)
                     result = await Task.detached { ColorCode.read(picture.image, known: known) }.value
@@ -132,10 +133,25 @@ struct ScannerView: UIViewControllerRepresentable {
                     // looked for when the person asked for the picture and no colour code was in it.
                     if asked && result.layers.isEmpty {
                         dense = await Task.detached { denseCode(in: picture.image) }.value
+                        // One that was found and didn't read gets two more pictures without being
+                        // asked: a hand moves, and the next picture is often the sharper one.
+                        var tries = 1
+                        while case .failure(let miss)? = dense, miss.stage != .noCode, tries < 3,
+                              let photo = try? await scanner.capturePhoto(), let image = CIImage(image: photo) {
+                            tries += 1
+                            let again = Picture(image: image)
+                            switch await Task.detached(operation: { denseCode(in: again.image) }).value {
+                            case .success(let data): dense = .success(data)
+                            case .failure(let other): if other.tellsMore(than: miss) { dense = .failure(other) }
+                            }
+                        }
+                        // Kept for the card's share button, so that a picture that didn't read can be looked into.
+                        if case .failure? = dense { missed = await Task.detached { Dense.save(missed: picture.image) }.value }
                     }
                 }
-                if let dense, dense != .failure(.noCode) {
-                    onDense(dense)
+                // Asked for, and no colour code in it: say what the dense reader made of the picture.
+                if let dense {
+                    onDense(dense, missed)
                     return
                 }
                 // The layer the live camera can see, so the same code isn't photographed again.

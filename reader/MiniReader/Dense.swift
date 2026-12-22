@@ -11,13 +11,41 @@ import Foundation
 /// Swift, step for step, so change both together. Nothing here touches the camera: it is arithmetic on
 /// the bytes of a picture.
 nonisolated enum Dense {
-    enum Miss: Error, Equatable {
-        /// Nothing in the picture looked like the black frame.
-        case noCode
-        /// A frame was found, but what was inside it did not read as a dense code.
-        case noHeader
-        /// It is a dense code, and the picture was not good enough to read it without doubt.
-        case unreadable
+    /// Why a picture gave no bytes, with what was measured on the way, for the code the card shows.
+    struct Miss: Error, Equatable {
+        enum Stage: Int {
+            /// Nothing in the picture looked like the black frame.
+            case noCode = 1
+            /// A frame was found, but what was inside it did not read as a dense code.
+            case noHeader
+            /// It is a dense code, and the picture was not good enough to read it without doubt.
+            case unreadable
+        }
+        var stage: Stage
+        /// How many cells across the code seemed to be, and how many picture pixels to a cell.
+        var across = 0, pixels = 0
+        /// From the header: bits a channel and the rate in 32nds.
+        var m = 0, r = 0
+        /// How far the cells of known colour landed from where they should, for red, green and blue,
+        /// as a percentage of the gap between two neighbouring strengths. Under 20 reads easily.
+        var scatter: [Int] = []
+
+        static let noCode = Miss(stage: .noCode)
+
+        /// A short code to read out, such as `D3-117-6-120-12-15-30`: the stage, cells across, pixels
+        /// a cell, bits a channel and rate run together, then the three scatters.
+        var code: String {
+            var parts = ["D\(stage.rawValue)"]
+            if across > 0 { parts += ["\(across)", "\(pixels)"] }
+            if m > 0 { parts.append("\(m)\(r < 10 ? "0" : "")\(r)") }
+            return (parts + scatter.map(String.init)).joined(separator: "-")
+        }
+
+        /// True when this one says more about the picture than `other` does.
+        func tellsMore(than other: Miss) -> Bool {
+            if stage != other.stage { return stage.rawValue > other.stage.rawValue }
+            return scatter.reduce(0, +) < other.scatter.reduce(0, +)
+        }
     }
 
     private static let rings = 4, pilotEvery = 4, headerBits = 48, columnWeight = 3
@@ -31,23 +59,31 @@ nonisolated enum Dense {
     static func read(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) throws(Miss) -> Data {
         guard width > 8, height > 8, step >= 3, pixels.count >= width * height * step else { throw .noCode }
         let picture = Picture(pixels: pixels, w: width, h: height, step: step)
-        var framed = false
+        var miss = Miss.noCode
         for rank in 0..<candidates {
             guard let corners = locate(picture, rank: rank) else { continue }
-            framed = true
             let across = cellsAcross(picture, corners)
+            // The first frame found is the likeliest, so it is the one a miss reports.
+            if miss.stage == .noCode {
+                let side = hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y)
+                miss = Miss(stage: .noHeader, across: across, pixels: across > 0 ? Int((side / Double(across)).rounded()) : 0)
+            }
             guard across > 2 * rings else { continue }
             let raw = sample(picture, corners, across)
             guard let head = header(raw, across) else { continue }
+            let side = hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y)
+            miss = Miss(stage: .unreadable, across: across, pixels: Int((side / Double(across)).rounded()), m: head.m, r: head.r)
             var upright = [Float](repeating: 0, count: raw.count)
             for cell in 0..<across * across {
                 let from = turned(cell, across, head.turn) * 3
                 upright[cell * 3] = raw[from]; upright[cell * 3 + 1] = raw[from + 1]; upright[cell * 3 + 2] = raw[from + 2]
             }
-            guard let data = decode(upright, across, head) else { throw .unreadable }
-            return data
+            let found = decode(upright, across, head)
+            if let data = found.data { return data }
+            miss.scatter = found.scatter
+            throw miss
         }
-        throw framed ? .noHeader : .noCode
+        throw miss
     }
 
     // MARK: Numbers both ends agree on
@@ -525,11 +561,13 @@ nonisolated enum Dense {
     }
 
     /// The bytes, from the colour of every cell the right way up. Nil when they can't be read without doubt.
-    static func decode(_ S: [Float], _ across: Int, _ head: Header, taps: Int = 5, passes: Int = 2) -> Data? {
+    /// `scatter` is what `Miss.scatter` describes, measured before any mending.
+    static func decode(_ S: [Float], _ across: Int, _ head: Header, taps: Int = 5, passes: Int = 2) -> (data: Data?, scatter: [Int]) {
         let n = across - 2 * rings
-        guard n >= 8, S.count == across * across * 3 else { return nil }
+        guard n >= 8, S.count == across * across * 3 else { return (nil, []) }
         let plan = Plan(n: n, m: head.m, r: head.r), levels = plan.levels, m = plan.m, N = plan.bits, K = plan.message
-        guard head.length <= plan.capacity, K > 0, N > K else { return nil }
+        guard head.length <= plan.capacity, K > 0, N > K else { return (nil, []) }
+        var scatter: [Int] = []
 
         // 1. Even out the light. The data is as good as random, so near any spot its mean and its spread
         //    tell the black level and the gain there. Both are fitted as smooth surfaces, per colour.
@@ -646,6 +684,7 @@ nonisolated enum Dense {
                 // The fit flatters itself on the cells it was fitted to; this puts that back.
                 noise[c] = max(1e-5, within / Double(max(1, trainCells.count - P - levels)) * (1 + Double(P) / Double(trainCells.count)))
             }
+            if pass == 0 { scatter = noise.map { min(999, Int(($0.squareRoot() * Double(levels - 1) * 100).rounded())) } }
 
             // 4. Soft decisions: for each bit, the log of how much likelier 0 is than 1.
             var like = [Double](repeating: 0, count: levels), slots = [Float](repeating: 0, count: N)
@@ -677,7 +716,7 @@ nonisolated enum Dense {
                 var body = [UInt8](repeating: 0, count: head.length + 4)
                 for i in 0..<body.count * 8 where found.bits[i] != 0 { body[i >> 3] |= 128 >> UInt8(i & 7) }
                 let check = body[head.length...].reduce(UInt32(0)) { $0 << 8 | UInt32($1) }
-                if crc32(body[0..<head.length]) == check { return Data(body[0..<head.length]) }
+                if crc32(body[0..<head.length]) == check { return (Data(body[0..<head.length]), scatter) }
             }
             if pass + 1 == passes { break }
             // Not yet. Train again on every cell, using this attempt's best guess at each: far more
@@ -694,6 +733,6 @@ nonisolated enum Dense {
             }
             trainCells = plan.pilots + plan.cells; trainLevels = allLevels
         }
-        return nil
+        return (nil, scatter)
     }
 }

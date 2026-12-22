@@ -135,7 +135,26 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
         // The frame is whole, and everything inside it is one grey.
         let from = 8 * 4, to = side - 8 * 4
         for y in from..<to { for x in from..<to { for c in 0..<3 { pixels[(y * side + x) * 3 + c] = 128 } } }
-        #expect(throws: Dense.Miss.self) { try Dense.read(pixels, width: side, height: side) }
+        do {
+            _ = try Dense.read(pixels, width: side, height: side)
+            #expect(Bool(false), "a grey square read as a code")
+        } catch {
+            // The frame was found and measured, and the code says so.
+            #expect(error.stage != .noCode)
+            #expect(error.across == Self.across)
+            #expect(error.pixels == 4)
+            #expect(error.code.hasPrefix("D\(error.stage.rawValue)-\(Self.across)-4"))
+        }
+    }
+
+    @Test func missCodes() {
+        #expect(Dense.Miss.noCode.code == "D1")
+        #expect(Dense.Miss(stage: .noHeader, across: 117, pixels: 6).code == "D2-117-6")
+        #expect(Dense.Miss(stage: .unreadable, across: 117, pixels: 6, m: 1, r: 20, scatter: [12, 15, 30]).code == "D3-117-6-120-12-15-30")
+        #expect(Dense.Miss(stage: .unreadable, across: 185, pixels: 9, m: 3, r: 7, scatter: [40, 41, 42]).code == "D3-185-9-307-40-41-42")
+        let sharp = Dense.Miss(stage: .unreadable, scatter: [10, 10, 10]), soft = Dense.Miss(stage: .unreadable, scatter: [30, 30, 30])
+        #expect(sharp.tellsMore(than: soft))
+        #expect(soft.tellsMore(than: .noCode))
     }
 
     @Test func sameNumbersAsTheTool() {

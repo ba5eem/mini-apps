@@ -18,8 +18,11 @@ struct ScanScreen: View {
         case colorMissed([String])
         /// The nano app that was just closed is still in view, so it stays shut until asked for.
         case justClosed(Found)
-        /// A dense code was found in a picture the person asked for, and it didn't read.
-        case denseMissed
+        /// A picture the person asked for held no colour code, and no dense code that read.
+        /// The picture is there to share when it was kept.
+        case denseMissed(Dense.Miss, picture: URL?)
+        /// A picture has been asked for and is being read.
+        case working
     }
 
     /// False while something else is in front, so the camera rests.
@@ -111,7 +114,7 @@ struct ScanScreen: View {
                     } else {
                         // No QR code: it may be a dense code, which has none in it.
                         let dense = await Task.detached { denseCode(inImage: data) }.value
-                        if dense == .failure(.noCode) { notice = .noCodeInPhoto } else { open(dense) }
+                        if case .failure(let miss) = dense, miss.stage == .noCode { notice = .noCodeInPhoto } else { open(dense) }
                     }
                 }
             }
@@ -138,7 +141,7 @@ struct ScanScreen: View {
             ScannerView(isActive: isActive && scenePhase == .active, colorRetry: colorRetry, colorFresh: colorFresh,
                         onScan: { read($0, fromCamera: !$1) },
                         onColorMiss: { if isActive { notice = .colorMissed($0) } },
-                        onDense: { if isActive { open($0) } })
+                        onDense: { if isActive { open($0, picture: $1) } })
         } else {
             Color.black   // not asked yet
         }
@@ -164,7 +167,7 @@ struct ScanScreen: View {
             // Takes a picture and reads a colour code or a dense code from it. The camera can miss the first and never notices the second by itself.
             if cameraStatus == .authorized && DataScannerViewController.isSupported {
                 Button {
-                    notice = nil
+                    notice = .working
                     colorFresh += 1
                 } label: {
                     Label("Read a colour or dense code", systemImage: "camera.filters")
@@ -206,16 +209,20 @@ struct ScanScreen: View {
                 Text("This code is damaged").font(.headline)
                 Text("Part of the nano app is missing. Try again closer, or in better light.")
                     .font(.subheadline).foregroundStyle(.secondary)
+                code("A1")
             case .other:
                 Text("No app inside this one").font(.headline)
                 Text("It isn’t a web link either. Try it in your iPhone’s Camera app.")
                     .font(.subheadline).foregroundStyle(.secondary)
             case .noCodeInPhoto:
                 Text("No QR code in that photo").font(.headline)
+                code("P1")
             case .colorMissed(let missing):
                 Text("Couldn’t read this colour code").font(.headline)
                 Text("Bitzy has \(3 - missing.count) of its 3 layers. Missing: \(missing.formatted(.list(type: .and))). Fill the screen with the code, hold still and try again. It keeps the layers it has.")
                     .font(.subheadline).foregroundStyle(.secondary)
+                // The inks still missing, by their first letters.
+                code("C\(3 - missing.count)-" + missing.map { $0.prefix(1).uppercased() }.joined())
                 Button {
                     self.notice = nil
                     colorRetry += 1
@@ -224,18 +231,43 @@ struct ScanScreen: View {
                 }
                 .buttonStyle(.ink)
                 .padding(.top, 6)
-            case .denseMissed:
-                Text("Couldn’t read this dense code").font(.headline)
-                Text("Bitzy found its frame but not all of what is inside. Fill the screen with the code, keep it flat and sharp, and try again.")
+            case .working:
+                Text("Reading the picture").font(.headline)
+                ProgressView().padding(.vertical, 4)
+                Text("Hold still. A dense code can take a few pictures.")
                     .font(.subheadline).foregroundStyle(.secondary)
+            case .denseMissed(let miss, let picture):
+                switch miss.stage {
+                case .noCode:
+                    Text("No code in that picture").font(.headline)
+                    Text("Bitzy found no colour code and no dense code. Fill most of the screen with the code and try again.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                case .noHeader:
+                    Text("Couldn’t read this dense code").font(.headline)
+                    Text("Bitzy found a frame but couldn’t tell what kind of code is inside. Keep the whole code in view, flat and sharp, and try again.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                case .unreadable:
+                    Text("Couldn’t read this dense code").font(.headline)
+                    Text("Bitzy found the code but not all of what is inside. Fill the screen with it, keep it flat and sharp, and try again.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
+                code(miss.code)
                 Button {
-                    self.notice = nil
+                    self.notice = .working
                     colorFresh += 1
                 } label: {
                     Label("Try again", systemImage: "camera").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.ink)
                 .padding(.top, 6)
+                // The picture that didn't read, to send to whoever is looking into why.
+                if let picture {
+                    ShareLink(item: picture) {
+                        Label("Share the picture", systemImage: "square.and.arrow.up")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+                }
             case .justClosed(let found):
                 Text("You just closed \(found.app.title)").font(.headline)
                 Text("Its code is still in view.").font(.subheadline).foregroundStyle(.secondary)
@@ -261,6 +293,15 @@ struct ScanScreen: View {
         .padding(.bottom, 8)
         .frame(maxWidth: .infinity)
         .background(Color(.systemBackground), in: .rect(cornerRadius: 24))
+    }
+
+    /// A short code under a card that says exactly what went wrong, to read out when reporting it.
+    /// `reader/TESTING.md` lists what each one means.
+    private func code(_ text: String) -> some View {
+        Text("Code \(text)")
+            .font(.footnote.monospaced())
+            .foregroundStyle(.secondary)
+            .textSelection(.enabled)
     }
 
     /// What shows while a moving code is being gathered.
@@ -332,9 +373,12 @@ struct ScanScreen: View {
     }
 
     /// Opens the nano app a dense code held, or says that the code didn't read.
-    private func open(_ dense: Result<Data, Dense.Miss>) {
-        guard case .success(let data) = dense else {
-            notice = .denseMissed
+    private func open(_ dense: Result<Data, Dense.Miss>, picture: URL? = nil) {
+        let data: Data
+        switch dense {
+        case .success(let bytes): data = bytes
+        case .failure(let miss):
+            notice = .denseMissed(miss, picture: picture)
             return
         }
         guard let app = try? MiniApp(packed: data) else {
@@ -348,6 +392,8 @@ struct ScanScreen: View {
 
     private func read(_ texts: [String], fromCamera: Bool) {
         guard isActive else { return }
+        // Whatever was read answers a picture that was asked for.
+        if notice == .working { notice = nil }
         var texts = texts
         // Packets of a moving code are gathered, not opened one by one.
         if fromCamera {

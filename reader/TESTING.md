@@ -117,7 +117,9 @@ If M1 never shows the card, the ordinary camera isn't reading a frame: try Slowe
 
 ## Dense codes (an experiment)
 
-On 22 December 2026 the app built with the dense reader and D1 passed on a phone: Orbit Plus opened from its dense code after a couple of tries. D2 to D7 are still to do.
+On 22 December 2026 the app built with the dense reader and D1 passed on a phone: Orbit Plus opened from its dense code on a MacBook's own screen at about a hand's length, though not every time, and never from an external display. D2 to D7 are still to do.
+
+Since then the button takes up to three pictures by itself before giving up, a card says "Reading the picture" while it works, and a card that reports a miss has a code under it and a "Share the picture" button. When a dense code does not read, note the code, and send the picture: share it to the Mac, put it in `reader/misses/` and push it. A picture that did not read is worth more than any description of it.
 
 A dense code has no QR code in it: it is a square of colour cells in a black frame. The camera does not notice one by itself, so every read starts with the button with three circles at the top of the camera. Open `site/color/index.html` on a computer and scroll to "A code with no QR code in it". Three codes are there, one open at a time. Keep the page at its normal zoom, so the cells are drawn sharp.
 
@@ -131,7 +133,18 @@ A dense code has no QR code in it: it is a square of colour cells in a black fra
 | D6 | Tap the three-circles button while pointing at a desk | Nothing opens, and no dense-code card shows. The colour-code card may show, as before. |
 | D7 | Scan an ordinary code, a colour code and the moving code afterwards | All still open as before. |
 
-Write down for each of D1 to D3: read or not, how many tries, and how far the phone was from the screen.
+Write down for each of D1 to D3: read or not, the code on the card if not, and how far the phone was from the screen.
+
+### The codes under the cards
+
+| Code | The card | What it means |
+|---|---|---|
+| `A1` | This code is damaged | The text was a nano app's, and it did not unpack. |
+| `P1` | No QR code in that photo | A saved picture held no QR code, no colour code and no dense code. |
+| `C2-Y` | Couldn't read this colour code | The first number is how many of the three layers were read. The letters are the inks still missing: M, C, Y. |
+| `D1` | No code in that picture | The picture button found no colour code, and nothing that looked like a dense code's black frame. |
+| `D2-117-6` | Couldn't read this dense code | A frame was found, but no header inside it. Then: how many cells across it seemed to be, and how many picture pixels to a cell. |
+| `D3-117-6-120-12-15-30` | Couldn't read this dense code | The header read and the data did not. After the cells and pixels: bits a channel and the rate run together (`120` is 1 bit, rate 20/32), then how far the known cells landed from where they should for red, green and blue, as a percentage of the gap between two strengths. Under 20 reads easily; the bigger the number, the worse that colour came through. |
 
 ## What did not change
 

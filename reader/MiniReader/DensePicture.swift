@@ -8,16 +8,26 @@ nonisolated extension Dense {
     /// that didn't read.
     static func read(_ image: CIImage) throws(Miss) -> Data {
         var miss = Miss.noCode
-        for side in [2400.0, 1500.0] {
+        for side in [2400.0, 1400.0] {
             guard let picture = pixels(of: image, side: side) else { continue }
             do {
                 return try read(picture.bytes, width: picture.width, height: picture.height, step: 4)
             } catch {
                 // Keep the most telling reason: a code that was found says more than none.
-                if miss == .noCode || error == .unreadable { miss = error }
+                if error.tellsMore(than: miss) { miss = error }
             }
         }
         throw miss
+    }
+
+    /// Saves a picture that didn't read, so that it can be shared and looked at later. There is one
+    /// file, written over each time.
+    static func save(missed image: CIImage) -> URL? {
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let data = CIContext().pngRepresentation(of: image, format: .RGBA8, colorSpace: space) else { return nil }
+        let file = FileManager.default.temporaryDirectory.appending(path: "bitzy-missed-code.png")
+        do { try data.write(to: file) } catch { return nil }
+        return file
     }
 
     /// The picture as red, green, blue and a spare byte for each pixel, its longer side `side` at most.
