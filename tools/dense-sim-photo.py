@@ -1,8 +1,13 @@
 """The camera half of tools/dense-sim.js: takes a perfect picture of a code and gives back a pretend phone photo.
 
-It is the photo() of tools/color-sim.py with its fixed numbers turned into settings, so that the dense code and
-the colour code can be put through exactly the same thing. With the "medium" settings in dense-sim.js it is that
-function unchanged. It is run by dense-sim.js, which sends one JSON request a line and gets one JSON line back.
+It began as the photo() of tools/color-sim.py with its fixed numbers turned into settings, so that the dense code
+and the colour code can be put through exactly the same thing. It differs from that one in one way that matters:
+everything a lens and a sensor do (the screen's colours mixing, the picture being made smaller, tilted and
+blurred, one side being dimmer) is done to light, and the picture is only turned back into numbers at the end,
+as a real camera does. color-sim.py does all of that to the numbers themselves. The first dense codes were tuned
+against a camera like that, read well in it, and then read badly on a real phone: blurring numbers is kinder to
+dark colours than blurring light is. It is run by dense-sim.js, which sends one JSON request a line and gets one
+JSON line back.
 
     {"png": path, "out": path, "seed": 1, "ppc": 3, "blur": 1, ...}   -> writes raw RGB bytes to out, replies {"w":..,"h":..}
     {"baseline": true, "seed": 1, "ppc": 3, ...}                      -> replies {"ok": true/false}: did today's full
@@ -10,7 +15,7 @@ function unchanged. It is run by dense-sim.js, which sends one JSON request a li
 """
 import io, json, os, random, subprocess, sys
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # A camera looking at a screen: each of its colours picks up a little of its neighbours. (As in color-sim.py.)
@@ -22,28 +27,49 @@ def warp(to, size):
         rows += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]
     return np.linalg.solve(np.array(rows, float), np.array([0, 0, size, 0, size, size, 0, size], float))
 
+# Numbers to light and back: the sRGB curve, which screens and cameras both use.
+def to_light(v): return np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4)
+def to_numbers(l): l = np.clip(l, 0, 1); return np.where(l <= .0031308, l * 12.92, 1.055 * l ** (1 / 2.4) - .055)
+
+def blurred(a, sigma):
+    """A Gaussian blur of a float picture, along rows and then columns."""
+    if sigma <= 0: return a
+    r = max(1, int(3 * sigma + .5)); k = np.exp(-.5 * (np.arange(-r, r + 1) / sigma) ** 2); k /= k.sum()
+    for axis in (0, 1):
+        p = np.pad(a, [(r, r) if i == axis else (0, 0) for i in range(a.ndim)], mode='edge'); n = a.shape[axis]
+        a = sum(k[i] * np.take(p, range(i, i + n), axis=axis) for i in range(2 * r + 1))
+    return a
+
 shown = {}
 def photo(light, width, s, rng):
-    """light: the perfect picture, 0 to 1, with its white margin. width: how many photo pixels it is across."""
+    """light: the perfect picture as numbers, 0 to 1, with its white margin. width: how many photo pixels it is across."""
     key = (s.get('which', 'colour'), s.get('mix', 1))
     if key not in shown:                       # the same picture is photographed many times: work out how it looks once
         mix = np.eye(3) + s.get('mix', 1) * (SCREEN - np.eye(3))
-        shown.clear(); shown[key] = (light, Image.fromarray(((.04 + .90 * np.clip(light @ mix.T, 0, 1)) * 255).astype(np.uint8)))
-    flat = shown[key][1].resize((width, width), Image.LANCZOS)
+        # A screen's black is not quite black and its white not quite full: numbers 0.04 and 0.94, as light.
+        black, white = to_light(np.array([.04, .94]))
+        shown.clear(); shown[key] = (light, (black + (white - black) * np.clip(to_light(light) @ mix.T, 0, 1)).astype(np.float32))
+    # From here to the mosaic everything is light, held as floats, one colour at a time.
+    channels = [Image.fromarray(shown[key][1][:, :, c], 'F').resize((width, width), Image.LANCZOS) for c in range(3)]
     room = int(width * 1.5); edge = (room - width) / 2; tilt = s.get('tilt', .04); nudge = lambda: rng.uniform(-tilt, tilt) * width
     corners = [(edge + nudge(), edge + nudge()), (edge + width + nudge(), edge + nudge()), (edge + width + nudge(), edge + width + nudge()), (edge + nudge(), edge + width + nudge())]
-    how = warp(corners, width); desk = (200, 200, 196)
-    out = Image.new('RGB', (room, room), desk)
-    out.paste(flat.transform((room, room), Image.PERSPECTIVE, how, Image.BICUBIC), (0, 0), Image.new('L', (width, width), 255).transform((room, room), Image.PERSPECTIVE, how, Image.BICUBIC))
-    turn = s.get('turn', 8)
-    out = out.rotate(rng.uniform(-turn, turn), Image.BICUBIC, fillcolor=desk).filter(ImageFilter.GaussianBlur(s.get('blur', 1)))
-    dim = s.get('dim', [.7, .9])
-    v = np.asarray(out).astype(float) / 255 * np.linspace(1, rng.uniform(dim[0], dim[1]), room)[None, :, None]
-    v = np.clip(v + np.random.default_rng(rng.randrange(1 << 30)).normal(0, s.get('noise', .025), v.shape), 0, 1)
-    gamma = s.get('gamma', 0)                  # the camera's tone curve, somewhere between 1/(1+gamma) and 1+gamma
-    if gamma: v = v ** ((1 + gamma) ** rng.uniform(-1, 1))
+    how = warp(corners, width); desk = to_light(np.array([200, 200, 196]) / 255)
+    turn = rng.uniform(-s.get('turn', 8), s.get('turn', 8))
+    inside = Image.new('L', (width, width), 255).transform((room, room), Image.PERSPECTIVE, how, Image.BICUBIC)
+    layers = []
+    for c in range(3):
+        out = Image.new('F', (room, room), float(desk[c]))
+        out.paste(channels[c].transform((room, room), Image.PERSPECTIVE, how, Image.BICUBIC), (0, 0), inside)
+        layers.append(np.asarray(out.rotate(turn, Image.BICUBIC, fillcolor=float(desk[c]))))
+    v = blurred(np.clip(np.stack(layers, -1).astype(float), 0, 1), s.get('blur', 1))
+    dim = s.get('dim', [.7, .9])               # how much darker one side looks, as numbers: so that much to the power 2.2 as light
+    v = v * np.linspace(1, rng.uniform(dim[0], dim[1]), room)[None, :, None] ** 2.2
     if s.get('mosaic'):                        # a sensor sees one colour per pixel and guesses the other two from neighbours
         v = mosaic(v)
+    # Now the camera turns light into numbers. Grain is added as it looks in the picture.
+    v = np.clip(to_numbers(v) + np.random.default_rng(rng.randrange(1 << 30)).normal(0, s.get('noise', .025), v.shape), 0, 1)
+    gamma = s.get('gamma', 0)                  # the camera's tone curve, somewhere between 1/(1+gamma) and 1+gamma
+    if gamma: v = v ** ((1 + gamma) ** rng.uniform(-1, 1))
     file = io.BytesIO()
     Image.fromarray((v * 255).astype(np.uint8)).save(file, 'JPEG', quality=s.get('quality', 95), subsampling=s.get('subsampling', 0))
     return np.asarray(Image.open(file).convert('RGB'))

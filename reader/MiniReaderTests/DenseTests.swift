@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import MiniReader
 
-/// Dense codes: the reader in `Dense.swift` against a code made by `tools/dense.js`.
+/// Dense codes: the reader in `Dense.swift` against codes made by `tools/dense.js`.
 struct DenseTests {
     /// A 48-cell code from the tool (6 bits a cell, rate 4/32): the colour of every cell, row by row.
     static let cells = Data(base64Encoded: """
@@ -373,6 +373,167 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
         }
     }
 
+    /// A 48-cell code from the tool at 12 bits a cell (rate 4/32): sixteen strengths of each colour,
+    /// spaced by the light they give and not evenly as numbers.
+    static let sixteen = Data(base64Encoded: """
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////
+AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAAAAAAAAAAAAAA////AAAA////////
+AAAAAAAA////AAAA////AAAA////AAAA////////AAAAAAAA////AAAA////AAAA////////AAAAAAAA////AAAA////AAAA////AAAA////AAAA////AAAA
+////AAAA////AAAA////AAAA////AAAA////AAAAAAAAAAAAAAAAAAAAAAAAAAAAjvSoQerK6sqO1LPfAPT/cADfv+pB/7Nw1P/K37Oov/Rw1HDf1EH/jvSO
+1I7K37PKnIAA6oBBjsrqs/+/gACo9EHq/6iO3wBBAP+znAC/gKgAs//fyqgA/9//XPTUv7OA1HDq1NTUnMqz1HDfjv//QYDKyr/U9OqOAAAA////AAAAAAAA
+AAAAAAAA////////XP/qnNSzgP8AcFyAAKj0XJz/XAD/AACAcP/qcICcgEGOqNT09I5w1Fyzs6i/nHD0v1y//6jKqAAA9Kj/gADqjvTUAFzfqLPU//Tq/1yo
+6uqoyqgA9P+AqN/fs4CzXHCzXI7UjgCz/wBB3/+OylzUgHC/ALNwswDU////AAAAAAAAAAAAAAAAAAAAAAAAAAAA3wAAcLPKAL9wv9RcnID01P9wQb/0swD0
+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
+QfRBqPTqcKhcAIDK36iOyqic1ID0ypz/////AAAAAAAAAAAAAAAAAAAAAAAA////AAAA////AAAA////AAAAAAAA////////AAAA////AAAA////AAAAAAAA
+////////AAAA////AAAA////AAAA////AAAAAAAA////////AAAA////AAAAAAAA////AAAA////////AAAAAAAA////AAAA////////AAAA////AAAAAAAA
+AAAAAAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA
+////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAA////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+""", options: .ignoreUnknownCharacters)!
+    static let sixteenText = "Sixteen strengths of each colour, spaced by the light they give."
+
+    /// A perfect picture of a code given as the colour of every cell: `scale` pixels to a cell, white round it.
+    static func picture(of cells: Data, across: Int, scale: Int, margin: Int = 4) -> (pixels: [UInt8], side: Int) {
+        let side = (across + margin * 2) * scale
+        var pixels = [UInt8](repeating: 255, count: side * side * 3)
+        for y in 0..<across * scale {
+            for x in 0..<across * scale {
+                for c in 0..<3 { pixels[((y + margin * scale) * side + x + margin * scale) * 3 + c] = cells[(y / scale * across + x / scale) * 3 + c] }
+            }
+        }
+        return (pixels, side)
+    }
+
+    @Test func readsSixteenStrengthsSpacedByLight() throws {
+        let (pixels, side) = Self.picture(of: Self.sixteen, across: Self.across, scale: 3)
+        #expect(String(decoding: try Dense.read(pixels, width: side, height: side), as: UTF8.self) == Self.sixteenText)
+        // The numbers a screen is sent for each strength, as the tool has them.
+        #expect(Dense.shades(m: 4, byLight: true) == [0, 65, 92, 112, 128, 142, 156, 168, 179, 191, 202, 212, 223, 234, 244, 255])
+        #expect(Dense.shades(m: 3, byLight: true) == [0, 95, 132, 161, 186, 209, 232, 255])
+        #expect(Dense.shades(m: 2, byLight: true) == [0, 142, 202, 255])
+        #expect(Dense.shades(m: 1, byLight: true) == [0, 255])
+        // The first dense codes spaced them evenly, and still read.
+        #expect(Dense.shades(m: 3, byLight: false) == [0, 36, 73, 109, 146, 182, 219, 255])
+        #expect(Dense.shades(m: 2, byLight: false) == [0, 85, 170, 255])
+    }
+
+    /// A page can show two dense codes. The one nearest the middle is read, unless a marker asks for the other.
+    @Test func readsTheCodeThatIsAskedFor() throws {
+        let wide = 1600, high = 1200
+        var photo = [UInt8](repeating: 245, count: wide * high * 3)
+        func draw(_ cells: Data, across: Int, left: Int, top: Int) {
+            let scale = 5
+            for y in 0..<across * scale {
+                for x in 0..<across * scale {
+                    for c in 0..<3 { photo[((y + top) * wide + x + left) * 3 + c] = cells[(y / scale * across + x / scale) * 3 + c] }
+                }
+            }
+        }
+        // The code with a marker in the middle, and the sixteen-strength one up in a corner.
+        draw(Self.marked, across: Self.markedAcross, left: 605, top: 405)
+        draw(Self.sixteen, across: Self.across, left: 60, top: 60)
+        let picture = photo
+        func cut(_ part: Dense.Box, _ side: Double) -> Dense.Pixels? {
+            let shrink = max(1, part.longer / side), w = Int(part.width / shrink), h = Int(part.height / shrink)
+            var bytes = [UInt8](repeating: 255, count: w * h * 3)
+            for y in 0..<h {
+                for x in 0..<w {
+                    let from = (min(high - 1, Int(part.y + Double(y) * shrink)) * wide + min(wide - 1, Int(part.x + Double(x) * shrink))) * 3
+                    for c in 0..<3 { bytes[(y * w + x) * 3 + c] = picture[from + c] }
+                }
+            }
+            return (bytes, w, h)
+        }
+        let middle = try Dense.read(width: Double(wide), height: Double(high), cut: cut)
+        #expect(String(decoding: middle, as: UTF8.self) == Self.markedText)
+        // A quick look, as the first of several pictures gets, finds the same one.
+        let quick = try Dense.read(width: Double(wide), height: Double(high), thorough: false, cut: cut)
+        #expect(quick == middle)
+        let corner = try Dense.read(width: Double(wide), height: Double(high), markers: [Dense.marker(for: Data(Self.sixteenText.utf8))], cut: cut)
+        #expect(String(decoding: corner, as: UTF8.self) == Self.sixteenText)
+        // The marker is matched whatever its case.
+        let again = try Dense.read(width: Double(wide), height: Double(high), markers: ["MINIAPP:*44c0"], cut: cut)
+        #expect(again == middle)
+        // Asked for a code that isn't there, both read and neither will do. The miss says how many did.
+        do {
+            _ = try Dense.read(width: Double(wide), height: Double(high), markers: ["miniapp:*0000"], cut: cut)
+            #expect(Bool(false), "a code that was not asked for was given")
+        } catch {
+            #expect(error.others == 2)
+            #expect(error.code.hasSuffix("+2"))
+        }
+        // The code in the middle comes first, then the other, and the small shapes of a marker after both.
+        let small = try #require(cut(Dense.Box(x: 0, y: 0, width: Double(wide), height: Double(high)), 1000))
+        let frames = Dense.frames(small.bytes, width: small.width, height: small.height)
+        #expect(frames.count >= 2)
+        #expect(frames.prefix(2).map { $0.width > 200 } == [true, false])
+        #expect(frames.dropFirst(2).allSatisfy { $0.width < 60 })
+    }
+
     @Test func readsItAnyWayUp() throws {
         for turns in 1..<4 {
             let (pixels, side) = Self.picture(scale: 3, turns: turns)
@@ -414,7 +575,9 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
     }
 
     @Test func missCodes() {
+        #expect(Dense.Miss.noPicture.code == "D0")
         #expect(Dense.Miss.noCode.code == "D1")
+        #expect(Dense.Miss(stage: .unreadable, across: 117, pixels: 7, m: 3, r: 17, scatter: [22, 25, 24], others: 1).code == "D3-117-7-317-22-25-24+1")
         #expect(Dense.Miss(stage: .noHeader, across: 117, pixels: 6).code == "D2-117-6")
         #expect(Dense.Miss(stage: .unreadable, across: 117, pixels: 6, m: 1, r: 20, scatter: [12, 15, 30]).code == "D3-117-6-120-12-15-30")
         #expect(Dense.Miss(stage: .unreadable, across: 185, pixels: 9, m: 3, r: 7, scatter: [40, 41, 42]).code == "D3-185-9-307-40-41-42")

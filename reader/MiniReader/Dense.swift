@@ -1,11 +1,16 @@
 import Foundation
 
 /// A dense code: an experiment in how much one still picture can carry from a screen to the camera.
-/// It is not made of QR codes. It is a square of colour cells, each of red, green and blue at 2, 4 or 8
-/// strengths, inside a black frame. One cell in sixteen is a known colour, and from those the reader
-/// learns what the camera did to the colours and the sharpness and undoes it. Every bit is then handed,
-/// with how sure the reader is of it, to an error-correcting code (LDPC), and a CRC-32 refuses anything
-/// that still came out wrong.
+/// It is not made of QR codes. It is a square of colour cells, each of red, green and blue at 2, 4, 8
+/// or 16 strengths, inside a black frame. One cell in sixteen is a known colour, and from those the
+/// reader learns what the camera did to the colours and the sharpness and undoes it. Every bit is then
+/// handed, with how sure the reader is of it, to an error-correcting code (LDPC), and a CRC-32 refuses
+/// anything that still came out wrong.
+///
+/// The reader works in light, not in the numbers a picture is stored as. A screen turns numbers into
+/// light along a curve, and a camera's blur mixes light. Where the frame's edge is, what a cell
+/// averages to and how its neighbours leaked into it only come out right when they are worked out in
+/// light.
 ///
 /// `tools/dense.js` makes them and has the format written out at the top. This file is that reader in
 /// Swift, step for step, so change both together. Nothing here touches the camera: it is arithmetic on
@@ -14,8 +19,10 @@ nonisolated enum Dense {
     /// Why a picture gave no bytes, with what was measured on the way, for the code the card shows.
     struct Miss: Error, Equatable {
         enum Stage: Int {
+            /// The camera gave no picture to read.
+            case noPicture = 0
             /// Nothing in the picture looked like the black frame.
-            case noCode = 1
+            case noCode
             /// A frame was found, but what was inside it did not read as a dense code.
             case noHeader
             /// It is a dense code, and the picture was not good enough to read it without doubt.
@@ -29,16 +36,19 @@ nonisolated enum Dense {
         /// How far the cells of known colour landed from where they should, for red, green and blue,
         /// as a percentage of the gap between two neighbouring strengths. Under 20 reads easily.
         var scatter: [Int] = []
+        /// How many other dense codes in the same picture did read. They were not the one asked for.
+        var others = 0
 
-        static let noCode = Miss(stage: .noCode)
+        static let noCode = Miss(stage: .noCode), noPicture = Miss(stage: .noPicture)
 
         /// A short code to read out, such as `D3-117-6-120-12-15-30`: the stage, cells across, pixels
-        /// a cell, bits a channel and rate run together, then the three scatters.
+        /// a cell, bits a channel and rate run together, then the three scatters. `+1` on the end
+        /// says that one other dense code in the picture did read.
         var code: String {
             var parts = ["D\(stage.rawValue)"]
             if across > 0 { parts += ["\(across)", "\(pixels)"] }
             if m > 0 { parts.append("\(m)\(r < 10 ? "0" : "")\(r)") }
-            return (parts + scatter.map(String.init)).joined(separator: "-")
+            return (parts + scatter.map(String.init)).joined(separator: "-") + (others > 0 ? "+\(others)" : "")
         }
 
         /// True when this one says more about the picture than `other` does.
@@ -75,35 +85,64 @@ nonisolated enum Dense {
     private static let seedScramble: UInt32 = 0xC2B2_AE35, seedLDPC: UInt32 = 0x27D4_EB2F
     /// How many dark shapes to try as the frame. A photo has other dark things in it.
     private static let candidates = 6
+    /// A pixel counts as part of the frame when its brightest colour gives less than this share of the
+    /// light that the picture's bright parts give. The first share is right for a sharp picture. In a
+    /// soft one the white either side of a thin frame leaks into it, so when nothing found that way
+    /// reads as a code, the search is run again with the second, which lets more through (and more of
+    /// what is round the code, which is why it is second).
+    private static let darks = [0.13, 0.25]
+
+    /// The numbers a screen is given for each strength when the strengths are spaced by the light they
+    /// give (see `tools/dense.js`), by bits a channel.
+    private static let spaced: [[Int]] = [
+        [], [0, 255], [0, 142, 202, 255], [0, 95, 132, 161, 186, 209, 232, 255],
+        [0, 65, 92, 112, 128, 142, 156, 168, 179, 191, 202, 212, 223, 234, 244, 255],
+    ]
+
+    /// The number a screen is given for each strength of a colour. The first dense codes spaced them
+    /// evenly as numbers; `byLight` is for the ones that space them by light.
+    static func shades(m: Int, byLight: Bool) -> [Int] {
+        let top = (1 << m) - 1
+        return byLight ? spaced[m] : (0...top).map { Int((255 * Double($0) / Double(top)).rounded()) }
+    }
+
+    /// How much light a screen gives for each number from 0 to 255 (the sRGB curve), full light being 255.
+    private static let light: [Double] = (0..<256).map { number in
+        let s = Double(number) / 255
+        return 255 * (s <= 0.04045 ? s / 12.92 : pow((s + 0.055) / 1.055, 2.4))
+    }
 
     /// The bytes a dense code in a picture holds. `pixels` is `width` x `height` pixels of `step` bytes
     /// each, red, green and blue first.
     static func read(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) throws(Miss) -> Data {
         guard width > 8, height > 8, step >= 3, pixels.count >= width * height * step else { throw .noCode }
-        let picture = Picture(pixels: pixels, w: width, h: height, step: step), shapes = shapes(picture)
+        let picture = Picture(pixels: pixels, w: width, h: height, step: step)
         var miss = Miss.noCode
-        for rank in 0..<min(candidates, shapes.blobs.count) {
-            guard let corners = locate(picture, shapes, rank: rank) else { continue }
-            let across = cellsAcross(picture, corners)
-            // The first frame found is the likeliest, so it is the one a miss reports.
-            if miss.stage == .noCode {
+        for share in darks {
+            let shapes = shapes(picture, share: share)
+            for rank in 0..<min(candidates, shapes.blobs.count) {
+                guard let corners = locate(picture, shapes, rank: rank) else { continue }
+                let across = cellsAcross(picture, corners)
+                // The first frame found is the likeliest, so it is the one a miss reports.
+                if miss.stage == .noCode {
+                    let side = hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y)
+                    miss = Miss(stage: .noHeader, across: across, pixels: across > 0 ? Int((side / Double(across)).rounded()) : 0)
+                }
+                guard across > 2 * rings else { continue }
+                let raw = sample(picture, corners, across)
+                guard let head = header(raw, across) else { continue }
                 let side = hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y)
-                miss = Miss(stage: .noHeader, across: across, pixels: across > 0 ? Int((side / Double(across)).rounded()) : 0)
+                miss = Miss(stage: .unreadable, across: across, pixels: Int((side / Double(across)).rounded()), m: head.m, r: head.r)
+                var upright = [Float](repeating: 0, count: raw.count)
+                for cell in 0..<across * across {
+                    let from = turned(cell, across, head.turn) * 3
+                    upright[cell * 3] = raw[from]; upright[cell * 3 + 1] = raw[from + 1]; upright[cell * 3 + 2] = raw[from + 2]
+                }
+                let found = decode(upright, across, head)
+                if let data = found.data { return data }
+                miss.scatter = found.scatter
+                throw miss
             }
-            guard across > 2 * rings else { continue }
-            let raw = sample(picture, corners, across)
-            guard let head = header(raw, across) else { continue }
-            let side = hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y)
-            miss = Miss(stage: .unreadable, across: across, pixels: Int((side / Double(across)).rounded()), m: head.m, r: head.r)
-            var upright = [Float](repeating: 0, count: raw.count)
-            for cell in 0..<across * across {
-                let from = turned(cell, across, head.turn) * 3
-                upright[cell * 3] = raw[from]; upright[cell * 3 + 1] = raw[from + 1]; upright[cell * 3 + 2] = raw[from + 2]
-            }
-            let found = decode(upright, across, head)
-            if let data = found.data { return data }
-            miss.scatter = found.scatter
-            throw miss
         }
         throw miss
     }
@@ -112,6 +151,25 @@ nonisolated enum Dense {
     struct Box: Equatable {
         var x: Double, y: Double, width: Double, height: Double
         var longer: Double { max(width, height) }
+
+        /// How much of the two boxes together is in both: 1 for the same box, 0 for boxes apart.
+        func overlap(_ other: Box) -> Double {
+            let w = min(x + width, other.x + other.width) - max(x, other.x), h = min(y + height, other.y + other.height) - max(y, other.y)
+            guard w > 0, h > 0 else { return 0 }
+            return w * h / (width * height + other.width * other.height - w * h)
+        }
+
+        /// True when `other` is a smaller box inside this one.
+        func holds(_ other: Box) -> Bool {
+            other.x >= x && other.y >= y && other.x + other.width <= x + width && other.y + other.height <= y + height
+                && other.width * other.height < 0.7 * width * height
+        }
+
+        /// True when `other` is inside the middle half of this box, which is where a code keeps its marker.
+        func holdsInItsMiddle(_ other: Box) -> Bool {
+            other.x >= x + width / 4 && other.y >= y + height / 4
+                && other.x + other.width <= x + width * 3 / 4 && other.y + other.height <= y + height * 3 / 4
+        }
     }
 
     /// Pixels, `step` bytes each, of which the first three are red, green and blue.
@@ -121,17 +179,29 @@ nonisolated enum Dense {
     /// first. A small copy of a photograph is enough to find them in.
     static func frames(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) -> [Box] {
         guard width > 8, height > 8, step >= 3, pixels.count >= width * height * step else { return [] }
-        let blobs = shapes(Picture(pixels: pixels, w: width, h: height, step: step)).blobs.prefix(candidates)
-        // A code is about square and whole. The dark edge of a laptop's screen, or a dark table, is
-        // often the biggest shape in a photograph, and is neither.
-        func likely(_ b: Blob) -> Bool {
-            let shape = Double(b.width) / Double(max(1, b.height))
-            return shape > 0.75 && shape < 1.34 && b.x > 0 && b.y > 0 && b.x + b.width < width - 1 && b.y + b.height < height - 1
+        let picture = Picture(pixels: pixels, w: width, h: height, step: step)
+        var likely: [Box] = [], rest: [Box] = []
+        for share in darks {
+            for blob in shapes(picture, share: share).blobs.prefix(candidates) {
+                let box = Box(x: Double(blob.x), y: Double(blob.y), width: Double(blob.width), height: Double(blob.height))
+                // The same shape, found again with the other share.
+                if (likely + rest).contains(where: { $0.overlap(box) > 0.8 }) { continue }
+                // A code is about square and whole. The dark edge of a laptop's screen, or a dark table,
+                // is often the biggest shape in a photograph, and is neither.
+                let shape = box.width / max(1, box.height)
+                let whole = blob.x > 0 && blob.y > 0 && blob.x + blob.width < width - 1 && blob.y + blob.height < height - 1
+                if shape > 0.75 && shape < 1.34 && whole { likely.append(box) } else { rest.append(box) }
+            }
         }
-        // Of the likely ones the smallest goes first: a code sits inside a screen, never round one.
-        return (blobs.filter(likely).reversed() + blobs.filter { !likely($0) }).map {
-            Box(x: Double($0.x), y: Double($0.y), width: Double($0.width), height: Double($0.height))
-        }
+        // A page can show several codes at once. The one being pointed at is nearest the middle.
+        func off(_ box: Box) -> Double { hypot(box.x + box.width / 2 - Double(width) / 2, box.y + box.height / 2 - Double(height) / 2) }
+        let nearest = likely.sorted { off($0) < off($1) }
+        // A shape in the middle of another is most likely that code's own marker, and is looked at last.
+        func marker(_ box: Box) -> Bool { likely.contains { $0.holdsInItsMiddle(box) } }
+        // A code sits inside a screen, never round one: a shape with another inside it, anywhere but
+        // its middle, waits its turn.
+        func round(_ box: Box) -> Bool { likely.contains { box.holds($0) && !box.holdsInItsMiddle($0) } }
+        return nearest.filter { !marker($0) && !round($0) } + nearest.filter { !marker($0) && round($0) } + nearest.filter(marker) + rest
     }
 
     /// Reads the dense code in a photograph `width` by `height` pixels, a part at a time. `cut` gives the
@@ -141,7 +211,16 @@ nonisolated enum Dense {
     /// then read alone, which is quicker than reading everything and keeps every pixel the camera
     /// gave the code. A phone's still of a screen is so sharp that the screen's own dots can get in the
     /// way, so each part is read at a middling size first and at its full size if nothing read.
-    static func read(width: Double, height: Double, step: Int = 3, cut: (_ part: Box, _ side: Double) -> Pixels?) throws(Miss) -> Data {
+    ///
+    /// A picture of a page often has several dense codes in it. `markers` are the markers of the ones
+    /// wanted (see `marker(for:)`): a code that reads but carries another marker is passed over. With
+    /// no markers, the first code that reads is the answer.
+    ///
+    /// When more pictures can be taken, a quick look at each is better than a long look at one: with
+    /// `thorough` false, each part is read at the middling size only, and the first dense code that
+    /// will not read ends the look, since it is the one nearest the middle.
+    static func read(width: Double, height: Double, step: Int = 3, thorough: Bool = true, markers: Set<String> = [],
+                     cut: (_ part: Box, _ side: Double) -> Pixels?) throws(Miss) -> Data {
         guard width > 8, height > 8, let small = cut(Box(x: 0, y: 0, width: width, height: height), 1000) else { throw .noCode }
         // How many pixels of the photograph one pixel of the small copy stands for.
         let scale = max(width, height) / Double(max(small.width, small.height))
@@ -151,22 +230,36 @@ nonisolated enum Dense {
             let x = max(0, (box.x - more) * scale), y = max(0, (box.y - more) * scale)
             return Box(x: x, y: y, width: min(width, (box.x + box.width + more) * scale) - x, height: min(height, (box.y + box.height + more) * scale) - y)
         }
+        let wanted = Set(markers.map { $0.uppercased() })
         var miss = Miss.noCode
-        for side in [1200.0, 2400.0] {
+        // Parts that need no second look: read already, or read at every pixel the camera gave them.
+        var settled: Set<Int> = []
+        // The dense codes that read and were not asked for. One code can be in two parts.
+        var others: Set<String> = []
+        for side in thorough ? [1200.0, 2400.0] : [1200.0] {
             // The second time round, only the parts that were made smaller the first time.
-            for part in parts where part.width > 8 && part.height > 8 && (side == 1200 || part.longer > 1200) {
+            for (index, part) in parts.enumerated() where part.width > 8 && part.height > 8 && !settled.contains(index) && (side == 1200 || part.longer > 1200) {
                 guard let pixels = cut(part, side) else { continue }
                 do {
-                    return try read(pixels.bytes, width: pixels.width, height: pixels.height, step: step)
+                    let data = try read(pixels.bytes, width: pixels.width, height: pixels.height, step: step)
+                    let mark = marker(for: data).uppercased()
+                    if wanted.isEmpty || wanted.contains(mark) { return data }
+                    // A dense code, and not the one asked for.
+                    others.insert(mark)
+                    settled.insert(index)
                 } catch {
-                    if error.tellsMore(than: miss) { miss = error }
-                    // A code that fills its part, read at every pixel the camera gave it, and still
-                    // not readable: no other part or size will do better.
+                    // The first miss at each stage is the one from nearest the middle, so it is kept.
+                    if error.stage.rawValue > miss.stage.rawValue { miss = error }
+                    // A dense code that fills its part and will not read.
                     let fills = Double(error.across * error.pixels) > 0.5 * Double(max(pixels.width, pixels.height))
-                    if error.stage == .unreadable && fills && part.longer <= side { throw miss }
+                    if error.stage == .unreadable && fills {
+                        if !thorough { break }
+                        if part.longer <= side { settled.insert(index) }
+                    }
                 }
             }
         }
+        miss.others = others.count
         throw miss
     }
 
@@ -303,17 +396,22 @@ nonisolated enum Dense {
             return word
         }
 
-        /// Layered min-sum decoding. `sure[j]` above zero means bit j is probably 0. Nil unless every
-        /// check comes to hold.
+        /// Layered min-sum decoding. `sure[j]` above zero means bit j is probably 0. `ok` is true when
+        /// every check came to hold.
+        ///
+        /// The count of checks that fail falls fast when the decoder is getting there. When it is not
+        /// 5% lower than it was 5 rounds before, the decoder is going nowhere and stops: a picture that
+        /// cannot be read should say so quickly.
         func decoded(_ sure: [Float], rounds: Int = 60) -> (bits: [UInt8], ok: Bool) {
             var post = sure, messages = [Float](repeating: 0, count: members.count)
+            var failed = [Double](repeating: 0, count: rounds)
             var ok = false
             post.withUnsafeMutableBufferPointer { post in
                 messages.withUnsafeMutableBufferPointer { messages in
                     start.withUnsafeBufferPointer { start in
                         members.withUnsafeBufferPointer { members in
                             var round = 0
-                            while round < rounds && !ok {
+                            while round < rounds && !ok && !(round > 5 && failed[round - 1] > 0.95 * failed[round - 6]) {
                                 for i in 0..<checks {
                                     var min1 = Float.infinity, min2 = Float.infinity, place = -1, sign = false
                                     for e in start[i]..<start[i + 1] {
@@ -329,12 +427,14 @@ nonisolated enum Dense {
                                         messages[e] = message; post[bit] = q + message
                                     }
                                 }
-                                ok = true
-                                for i in 0..<checks where ok {
+                                var failing = 0
+                                for i in 0..<checks {
                                     var odd = false
                                     for e in start[i]..<start[i + 1] where post[Int(members[e])] < 0 { odd.toggle() }
-                                    if odd { ok = false }
+                                    if odd { failing += 1 }
                                 }
+                                ok = failing == 0
+                                failed[round] = Double(failing)
                                 round += 1
                             }
                         }
@@ -399,16 +499,18 @@ nonisolated enum Dense {
     private struct Picture {
         let pixels: [UInt8], w: Int, h: Int, step: Int
 
-        /// The colour at a place between pixels, as red, green and blue.
-        func colour(_ x: Double, _ y: Double) -> (Double, Double, Double) {
+        /// The light at a place between pixels, as red, green and blue (0 to 255).
+        func light(_ x: Double, _ y: Double) -> (Double, Double, Double) {
             let px = min(Double(w) - 1.001, max(0, x)), py = min(Double(h) - 1.001, max(0, y))
             let xi = Int(px), yi = Int(py), fx = px - Double(xi), fy = py - Double(yi), i = (yi * w + xi) * step, down = w * step
             return pixels.withUnsafeBufferPointer { p in
-                func channel(_ c: Int) -> Double {
-                    (Double(p[i + c]) * (1 - fx) + Double(p[i + step + c]) * fx) * (1 - fy)
-                        + (Double(p[i + down + c]) * (1 - fx) + Double(p[i + down + step + c]) * fx) * fy
+                Dense.light.withUnsafeBufferPointer { light in
+                    func channel(_ c: Int) -> Double {
+                        (light[Int(p[i + c])] * (1 - fx) + light[Int(p[i + step + c])] * fx) * (1 - fy)
+                            + (light[Int(p[i + down + c])] * (1 - fx) + light[Int(p[i + down + step + c])] * fx) * fy
+                    }
+                    return (channel(0), channel(1), channel(2))
                 }
-                return (channel(0), channel(1), channel(2))
             }
         }
     }
@@ -430,7 +532,7 @@ nonisolated enum Dense {
     private struct Shapes {
         /// For each pixel, the shape it belongs to, or 0.
         var label: [Int32]
-        /// For each pixel, how light it is.
+        /// For each pixel, how much light it shows (0 to 255).
         var grey: [Float]
         var blobs: [Blob]
     }
@@ -441,13 +543,16 @@ nonisolated enum Dense {
         var x: Int, y: Int, width: Int, height: Int
     }
 
-    private static func shapes(_ picture: Picture) -> Shapes {
+    private static func shapes(_ picture: Picture, share: Double) -> Shapes {
         let w = picture.w, h = picture.h, step = picture.step, count = w * h
         var top = [UInt8](repeating: 0, count: count), grey = [Float](repeating: 0, count: count), histogram = [Int](repeating: 0, count: 256)
         picture.pixels.withUnsafeBufferPointer { p in
-            for i in 0..<count {
-                let r = p[i * step], g = p[i * step + 1], b = p[i * step + 2]
-                top[i] = max(r, g, b); grey[i] = (Float(r) + Float(g) + Float(b)) / 3; histogram[Int(top[i])] += 1
+            light.withUnsafeBufferPointer { light in
+                for i in 0..<count {
+                    let r = p[i * step], g = p[i * step + 1], b = p[i * step + 2]
+                    top[i] = max(r, g, b); histogram[Int(top[i])] += 1
+                    grey[i] = Float((light[Int(r)] + light[Int(g)] + light[Int(b)]) / 3)
+                }
             }
         }
         var bright = 255, seen = 0
@@ -456,14 +561,15 @@ nonisolated enum Dense {
             if Double(seen) >= Double(count) * 0.1 { break }
             bright -= 1
         }
-        let dark = Double(bright) * 0.4
+        var dark = 0
+        while dark < 255 && light[dark] < share * light[bright] { dark += 1 }
         var label = [Int32](repeating: 0, count: count), stack = [Int32](repeating: 0, count: count)
         var blobs: [Blob] = []
         var id: Int32 = 0
         top.withUnsafeBufferPointer { top in
             label.withUnsafeMutableBufferPointer { label in
                 stack.withUnsafeMutableBufferPointer { stack in
-                    for s in 0..<count where label[s] == 0 && Double(top[s]) < dark {
+                    for s in 0..<count where label[s] == 0 && Int(top[s]) < dark {
                         id += 1
                         var sp = 0, x0 = w, x1 = 0, y0 = h, y1 = 0, size = 0
                         stack[sp] = Int32(s); sp += 1; label[s] = id
@@ -472,10 +578,10 @@ nonisolated enum Dense {
                             let at = Int(stack[sp]), x = at % w, y = at / w
                             size += 1
                             if x < x0 { x0 = x }; if x > x1 { x1 = x }; if y < y0 { y0 = y }; if y > y1 { y1 = y }
-                            if x > 0 && label[at - 1] == 0 && Double(top[at - 1]) < dark { label[at - 1] = id; stack[sp] = Int32(at - 1); sp += 1 }
-                            if x < w - 1 && label[at + 1] == 0 && Double(top[at + 1]) < dark { label[at + 1] = id; stack[sp] = Int32(at + 1); sp += 1 }
-                            if y > 0 && label[at - w] == 0 && Double(top[at - w]) < dark { label[at - w] = id; stack[sp] = Int32(at - w); sp += 1 }
-                            if y < h - 1 && label[at + w] == 0 && Double(top[at + w]) < dark { label[at + w] = id; stack[sp] = Int32(at + w); sp += 1 }
+                            if x > 0 && label[at - 1] == 0 && Int(top[at - 1]) < dark { label[at - 1] = id; stack[sp] = Int32(at - 1); sp += 1 }
+                            if x < w - 1 && label[at + 1] == 0 && Int(top[at + 1]) < dark { label[at + 1] = id; stack[sp] = Int32(at + 1); sp += 1 }
+                            if y > 0 && label[at - w] == 0 && Int(top[at - w]) < dark { label[at - w] = id; stack[sp] = Int32(at - w); sp += 1 }
+                            if y < h - 1 && label[at + w] == 0 && Int(top[at + w]) < dark { label[at + w] = id; stack[sp] = Int32(at + w); sp += 1 }
                         }
                         let area = (x1 - x0) * (y1 - y0)
                         if area >= 400 { blobs.append(Blob(id: id, area: area, count: size, x: x0, y: y0, width: x1 - x0, height: y1 - y0)) }
@@ -514,7 +620,9 @@ nonisolated enum Dense {
         var rough = [a, b, c, d].sorted { atan2($0.y - my, $0.x - mx) < atan2($1.y - my, $1.x - mx) }
 
         // Sharpen each side: find where the picture goes from white to black along many short lines
-        // across it, and fit a straight line through those places.
+        // across it, and fit a straight line through those places. The edge is half way up in light:
+        // in the picture's numbers that point is well to the dark side of a soft edge, the frame came
+        // out too small, and every cell near the rim was read a little off its place.
         func greyAt(_ x: Double, _ y: Double) -> Double {
             if x < 0 || y < 0 || x >= Double(w - 1) || y >= Double(h - 1) { return 255 }
             let xi = Int(x), yi = Int(y), fx = x - Double(xi), fy = y - Double(yi), i = yi * w + xi
@@ -539,7 +647,7 @@ nonisolated enum Dense {
                         s += 0.5
                     }
                     t += 2
-                    if high - low < 40 { continue }
+                    if high - low < 25 { continue }
                     let mid = (low + high) / 2
                     var i = values.count - 1
                     while i > 0 {
@@ -595,7 +703,7 @@ nonisolated enum Dense {
         let H = homography(corners)
         func grey(_ u: Double, _ v: Double) -> Double {
             let d = H[6] * u + H[7] * v + 1
-            let (r, g, b) = picture.colour((H[0] * u + H[1] * v + H[2]) / d, (H[3] * u + H[4] * v + H[5]) / d)
+            let (r, g, b) = picture.light((H[0] * u + H[1] * v + H[2]) / d, (H[3] * u + H[4] * v + H[5]) / d)
             return r + g + b
         }
         let size = hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y)
@@ -615,9 +723,11 @@ nonisolated enum Dense {
         return best
     }
 
-    /// The colour of the picture at each cell: the mean of 4 x 4 places spread over the cell.
+    /// The light of the picture at each cell: the mean of 4 x 4 places spread over the cell, and of up
+    /// to 6 x 6 over a big one. It is light that is averaged, because light is what the blur averaged.
     private static func sample(_ picture: Picture, _ corners: [Point], _ across: Int) -> [Float] {
-        let H = homography(corners), sub = 4
+        let H = homography(corners), cell = hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y) / Double(across)
+        let sub = min(6, max(4, Int((cell / 1.5).rounded(.up))))
         var out = [Float](repeating: 0, count: across * across * 3)
         for y in 0..<across {
             for x in 0..<across {
@@ -627,7 +737,7 @@ nonisolated enum Dense {
                         let u = (Double(x) + 0.5 + (Double(sx) + 0.5) / Double(sub) - 0.5) / Double(across)
                         let v = (Double(y) + 0.5 + (Double(sy) + 0.5) / Double(sub) - 0.5) / Double(across)
                         let d = H[6] * u + H[7] * v + 1
-                        let c = picture.colour((H[0] * u + H[1] * v + H[2]) / d, (H[3] * u + H[4] * v + H[5]) / d)
+                        let c = picture.light((H[0] * u + H[1] * v + H[2]) / d, (H[3] * u + H[4] * v + H[5]) / d)
                         r += c.0; g += c.1; b += c.2
                     }
                 }
@@ -647,6 +757,8 @@ nonisolated enum Dense {
         var m: Int, r: Int, length: Int
         /// True when the middle of the code is a marker and not data.
         var marker = false
+        /// True when the strengths are spaced by the light they give, not evenly as numbers.
+        var byLight = false
     }
 
     /// Where cell `cell` is in the samples when the picture is `turn` quarter turns round.
@@ -672,13 +784,13 @@ nonisolated enum Dense {
             guard crc16(bytes[0..<4]) == UInt16(bytes[4]) << 8 | UInt16(bytes[5]) else { continue }
             let m = Int(bytes[0] >> 4), r = Int(bytes[0] & 15) << 1 | Int(bytes[1] >> 7)
             let length = Int(bytes[1] & 15) << 16 | Int(bytes[2]) << 8 | Int(bytes[3])
-            if m < 1 || m > 4 || r < 1 || bytes[1] & 0x30 != 0 { continue }
-            return Header(turn: turn, m: m, r: r, length: length, marker: bytes[1] & 0x40 != 0)
+            if m < 1 || m > 4 || r < 1 || bytes[1] & 0x10 != 0 { continue }
+            return Header(turn: turn, m: m, r: r, length: length, marker: bytes[1] & 0x40 != 0, byLight: bytes[1] & 0x20 != 0)
         }
         return nil
     }
 
-    /// The bytes, from the colour of every cell the right way up. Nil when they can't be read without doubt.
+    /// The bytes, from the light of every cell the right way up. Nil when they can't be read without doubt.
     /// `scatter` is what `Miss.scatter` describes, measured before any mending.
     static func decode(_ S: [Float], _ across: Int, _ head: Header, taps: Int = 5, passes: Int = 2) -> (data: Data?, scatter: [Int]) {
         let n = across - 2 * rings
@@ -725,14 +837,16 @@ nonisolated enum Dense {
             }
         }
 
-        // 2. The equaliser. What a cell was sent as is taken to be a weighted sum of what was seen in
-        //    the taps x taps cells round it, in all three colours, plus a constant. The weights are
-        //    whatever fits the known cells best. That undoes blur and colour mixing in one go.
+        // 2. The equaliser. The light a cell was sent as is taken to be a weighted sum of the light seen
+        //    in the taps x taps cells round it, in all three colours, plus a constant. The weights are
+        //    whatever fits the known cells best. That undoes blur and colour mixing in one go, and it
+        //    only holds for light: blur adds light to light.
         let half = taps >> 1, P = taps * taps * 3 + 1
         var offsets: [Int] = []
         for dy in -half...half { for dx in -half...half { offsets.append((dy * across + dx) * 3) } }
         var row = [Double](repeating: 0, count: P)
-        func target(_ level: Int) -> Double { Double(level) / Double(levels - 1) - 0.5 }
+        let targets = shades(m: m, byLight: head.byLight).map { light[$0] / 255 - 0.5 }
+        func target(_ level: Int) -> Double { targets[level] }
         func features(_ cell: Int) {
             var k = 0
             Z.withUnsafeBufferPointer { Z in
@@ -792,16 +906,26 @@ nonisolated enum Dense {
                     sum[k] += values[c]; squares[k] += values[c] * values[c]; counts[k] += 1
                 }
             }
-            var centre = [Double](repeating: 0, count: 3 * levels), noise = [Double](repeating: 0, count: 3)
+            var centre = [Double](repeating: 0, count: 3 * levels), spread = centre, noise = [Double](repeating: 0, count: 3)
             for c in 0..<3 {
                 var within = 0.0
                 for l in 0..<levels {
                     let k = c * levels + l
                     centre[k] = counts[k] > 3 ? sum[k] / counts[k] : target(l)
-                    within += squares[k] - 2 * centre[k] * sum[k] + counts[k] * centre[k] * centre[k]
+                    spread[k] = squares[k] - 2 * centre[k] * sum[k] + counts[k] * centre[k] * centre[k]
+                    within += spread[k]
                 }
                 // The fit flatters itself on the cells it was fitted to; this puts that back.
-                noise[c] = max(1e-5, within / Double(max(1, trainCells.count - P - levels)) * (1 + Double(P) / Double(trainCells.count)))
+                let trained = Double(trainCells.count)
+                let back = (1 + Double(P) / trained) / Double(max(1, trainCells.count - P - levels)) * trained
+                noise[c] = max(1e-5, within / trained * back)
+                // Each strength scatters by its own amount (the brightest is squeezed when the camera
+                // lets in too much light), so each gets its own figure, pulled towards the shared one
+                // where few cells show that strength.
+                for l in 0..<levels {
+                    let k = c * levels + l
+                    spread[k] = max(1e-5, (spread[k] * back + 8 * noise[c]) / (counts[k] + 8))
+                }
             }
             if pass == 0 { scatter = noise.map { min(999, Int(($0.squareRoot() * Double(levels - 1) * 100).rounded())) } }
 
@@ -814,8 +938,8 @@ nonisolated enum Dense {
                     let v = values[c]
                     var most = -Double.infinity
                     for l in 0..<levels {
-                        let d = v - centre[c * levels + l]
-                        like[l] = -(d * d) / (2 * noise[c])
+                        let k = c * levels + l, d = v - centre[k]
+                        like[l] = -(d * d) / (2 * spread[k]) - 0.5 * log(spread[k])
                         most = max(most, like[l])
                     }
                     for b in 0..<m {

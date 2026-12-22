@@ -1,12 +1,13 @@
 // A dense code: an experiment in how many bytes one still picture can carry from a screen to a phone camera.
 // It is NOT made of QR codes. It is built the way a modem signal is:
-//   - a square of colour cells, each channel (red, green, blue) at 2, 4 or 8 strengths: 3, 6 or 9 bits a cell;
+//   - a square of colour cells, each channel (red, green, blue) at 2, 4, 8 or 16 strengths: 3, 6, 9 or 12 bits a cell;
 //   - pilot cells of known colour every 4th row and column, from which the reader learns what the camera did
 //     to the colours and the sharpness, and undoes it (a trained linear equaliser);
 //   - soft decisions: every bit is handed on with how sure the reader is of it, to an LDPC code decoded by
 //     belief propagation, which mends far more damage per spare bit than the Reed-Solomon code in a QR code;
 //   - a CRC-32, so a wrong reading is refused, never accepted.
-// Research only. A real iPhone has read one at 3 bits a cell from a screen; 6 and 9 bits a cell are untried. Dense.swift in the reader is the decoder below, step for step, so
+// Research only. A real iPhone has read them from a laptop's screen at 3 and 6 bits a cell by pointing at them,
+// and at 9 bits a cell only now and then. Dense.swift in the reader is the decoder below, step for step, so
 // change both together. tools/dense-sim.js tests this one on pretend photos.
 //
 //   node tools/dense.js encode <file> <out.png> [--n 177] [--bits 2] [--rate 16] [--scale 4]
@@ -16,12 +17,19 @@
 //   ring 0, 1   black frame, two cells thick. Its outer edge is what the reader finds first.
 //   ring 2      timing: black where (row + column) is even, white where odd. Tells the reader what T is.
 //   ring 3      header, read clockwise from cell (3,3). Cells go in pairs: white,black is a 1 and black,white a 0.
-//               48 bits, repeated round the ring: bits-per-channel (4 bits), rate r (5), 3 zero bits,
-//               payload length in bytes (20), then CRC-16/CCITT of those four bytes.
+//               48 bits, repeated round the ring: bits-per-channel (4 bits), rate r (5), three flags (a marker,
+//               strengths spaced by light, and one that is always 0), payload length in bytes (20), then
+//               CRC-16/CCITT of those four bytes.
 //   rows and columns 4 .. T-5   the n x n data square.
 // In the data square a cell whose row and column are both multiples of 4 is a pilot. The rest, in reading
 // order, are data cells. Each cell holds 3m bits: m for red, then m for green, then m for blue, most
-// significant first, Gray coded (level = g ^ g>>1 ^ g>>2 ^ g>>3), level L shown as round(255 L / (2^m - 1)).
+// significant first, Gray coded (level = g ^ g>>1 ^ g>>2 ^ g>>3).
+// HOW A LEVEL IS SHOWN. At first level L was the number round(255 L / (2^m - 1)): evenly spaced as numbers. A
+// screen does not turn numbers into light evenly (73 of 255 is 7% of the light), so the dark levels sat close
+// together as light, and a camera's blur mixes light. With the header's second flag set, the levels are the
+// numbers in SHADES below instead: level L of n gives sinh(1.2 L / n) / sinh(1.2) of full light, which is even
+// steps of light opened up a little at the bright end, where a camera's noise and its squeezing of highlights
+// are worse. The tool writes these; the reader reads both.
 // N = 3m x (data cells) bits in all. K = 8 floor(N r / 256) of them are the message: the payload, its CRC-32,
 // then zeros. The other N - K are LDPC parity. Coded bit j is XORed with a scrambling bit and put in slot
 // perm[j]; slot s is bit s % 3m of data cell floor(s / 3m).
@@ -30,8 +38,8 @@
 // a white square 27 cells a side in the centre of the data square (starting at cell floor((n - 27) / 2) each
 // way), with a version 1 QR code, one module to a cell, 3 cells in from its edges. Its text is `miniapp:*`
 // and the CRC-16 of the payload as four capital hex digits. The cells under it are neither pilots nor data:
-// both lists simply leave them out. A code needs a data square of 60 cells or more to carry one. The reader takes a still when it sees the marker, and reads the code from that.
-// (m = 4, sixteen strengths, is accepted too. In tools/dense-sim.js it carried no more than m = 3 did.)
+// both lists simply leave them out. A code needs a data square of 60 cells or more to carry one. The reader
+// takes a still when it sees the marker, and reads the code from that.
 // Every "random" choice comes from xorshift32 (see rng) with a fixed seed, so reader and writer agree.
 'use strict';
 const zlib = require('zlib');
@@ -39,6 +47,11 @@ const zlib = require('zlib');
 const RINGS = 4, PILOT = 4, HEADER_BITS = 48, MARK = 27, MARK_MIN = 60, MARK_START = 'miniapp:*';
 const SEED_PILOT = 0x9E3779B9, SEED_PERM = 0x85EBCA6B, SEED_SCRAMBLE = 0xC2B2AE35, SEED_LDPC = 0x27D4EB2F;
 const COLUMN_WEIGHT = 3;
+// The numbers a screen is given for each level when the levels are spaced by light (see the notes above), by m.
+const SHADES = [null, [0, 255], [0, 142, 202, 255], [0, 95, 132, 161, 186, 209, 232, 255], [0, 65, 92, 112, 128, 142, 156, 168, 179, 191, 202, 212, 223, 234, 244, 255]];
+const shades = (m, light) => light ? SHADES[m] : Array.from({ length: 1 << m }, (_, level) => Math.round(255 * level / ((1 << m) - 1)));
+// How much light a screen gives for each number from 0 to 255 (the sRGB curve), with full light as 255.
+const LIGHT = Float64Array.from({ length: 256 }, (_, v) => { const s = v / 255; return 255 * (s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4); });
 
 // xorshift32. below(k) is floor(x k / 2^32), exact in a double for k below 2^21 (in Swift: (UInt64(x) * UInt64(k)) >> 32).
 const rng = seed => { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s; }; };
@@ -100,10 +113,14 @@ const ldpcEncode = (code, word) => { // word: N bits with the message in the fir
   return word;
 };
 // Layered normalised min-sum. llr[j] > 0 means bit j is probably 0. Returns the bits, and whether every check holds.
+// The count of checks that fail falls fast when the decoder is getting there, by a quarter or more every few
+// rounds in every read that came good in the tests. When it is not 5% lower than it was 5 rounds before, the
+// decoder is going nowhere and stops: a picture that cannot be read should say so quickly.
 const ldpcDecode = (code, llr, rounds = 60) => {
   const { N, M, start, bits } = code, post = Float32Array.from(llr), msg = new Float32Array(bits.length), out = new Uint8Array(N);
+  const failed = new Float64Array(rounds);
   let ok = false, round = 0;
-  for (; round < rounds && !ok; round++) {
+  for (; round < rounds && !ok && !(round > 5 && failed[round - 1] > .95 * failed[round - 6]); round++) {
     for (let i = 0; i < M; i++) {
       let min1 = Infinity, min2 = Infinity, where = -1, sign = 0;
       for (let e = start[i]; e < start[i + 1]; e++) {
@@ -117,8 +134,9 @@ const ldpcDecode = (code, llr, rounds = 60) => {
         msg[e] = m; post[bits[e]] = q + m;
       }
     }
-    ok = true;
-    for (let i = 0; i < M && ok; i++) { let x = 0; for (let e = start[i]; e < start[i + 1]; e++) x ^= post[bits[e]] < 0 ? 1 : 0; if (x) ok = false; }
+    let failing = 0;
+    for (let i = 0; i < M; i++) { let x = 0; for (let e = start[i]; e < start[i + 1]; e++) x ^= post[bits[e]] < 0 ? 1 : 0; failing += x; }
+    ok = failing === 0; failed[round] = failing;
   }
   for (let j = 0; j < N; j++) out[j] = post[j] < 0 ? 1 : 0;
   return { bits: out, ok, rounds: round };
@@ -127,8 +145,8 @@ const ldpcDecode = (code, llr, rounds = 60) => {
 // ---------- writing ----------
 const grayToLevel = g => g ^ g >> 1 ^ g >> 2 ^ g >> 3;
 const markerText = bytes => MARK_START + crc16(bytes).toString(16).toUpperCase().padStart(4, '0');
-const headerBits = (m, r, length, marker) => {
-  const b = Buffer.from([m << 4 | r >> 1, (r & 1) << 7 | (marker ? 0x40 : 0) | length >> 16, length >> 8 & 255, length & 255]), c = crc16(b);
+const headerBits = (m, r, length, marker, light) => {
+  const b = Buffer.from([m << 4 | r >> 1, (r & 1) << 7 | (marker ? 0x40 : 0) | (light ? 0x20 : 0) | length >> 16, length >> 8 & 255, length & 255]), c = crc16(b);
   const all = [...b, c >> 8, c & 255], bits = [];
   for (const byte of all) for (let i = 7; i >= 0; i--) bits.push(byte >> i & 1);
   return bits;
@@ -144,10 +162,11 @@ const ring = (T, k) => {
 };
 const rates = m => { const out = []; for (let r = 4; r <= 30; r++) out.push(r); return out; };
 
-// bytes -> { T, rgb } where rgb is T x T x 3 bytes. Options: n (data side), bits (per channel: 1, 2 or 3),
+// bytes -> { T, rgb } where rgb is T x T x 3 bytes. Options: n (data side), bits (per channel: 1, 2, 3 or 4),
 // rate (r of r/32; left out, the lowest that fits, which is the most forgiving), marker (true for a small QR
-// code in the middle that the reader's live camera can notice).
-const encode = (bytes, { n = 177, bits: m = 2, rate, marker = false } = {}) => {
+// code in the middle that the reader's live camera can notice), light (false for levels evenly spaced as
+// numbers, the way the first dense codes were made).
+const encode = (bytes, { n = 177, bits: m = 2, rate, marker = false, light = true } = {}) => {
   if (marker && n < MARK_MIN) throw new Error(`A ${n}-cell code is too small to carry a marker.`);
   if (rate === undefined) rate = rates(m).find(r => plan(n, m, r, marker).capacity >= bytes.length);
   if (rate === undefined || plan(n, m, rate, marker).capacity < bytes.length) throw new Error(`Too big: ${bytes.length} bytes, and a ${n}-cell code at ${3 * m} bits a cell holds ${plan(n, m, 30, marker).capacity} at most.`);
@@ -157,12 +176,12 @@ const encode = (bytes, { n = 177, bits: m = 2, rate, marker = false } = {}) => {
     const k = Math.min(x, y, T - 1 - x, T - 1 - y), v = k < 2 || (k === 2 && (x + y) % 2 === 0) ? 0 : 255;
     paint(y * T + x, v, v, v);
   }
-  const head = headerBits(m, rate, bytes.length, marker), path = ring(T, 3);
+  const head = headerBits(m, rate, bytes.length, marker, light), path = ring(T, 3);
   for (let i = 0; i + 1 < path.length; i += 2) {
     const v = head[(i >> 1) % HEADER_BITS] ? 255 : 0;
     paint(path[i], v, v, v); paint(path[i + 1], 255 - v, 255 - v, 255 - v);
   }
-  const shade = level => Math.round(255 * level / (levels - 1));
+  const table = shades(m, light), shade = level => table[level];
   p.pilots.forEach((cell, i) => paint(cell, shade(p.pilotLevels[i * 3]), shade(p.pilotLevels[i * 3 + 1]), shade(p.pilotLevels[i * 3 + 2])));
   // The message, its check, zeros; then parity; then scrambled into its slots.
   const word = new Uint8Array(N), body = Buffer.alloc(bytes.length + 4);
@@ -184,7 +203,7 @@ const encode = (bytes, { n = 177, bits: m = 2, rate, marker = false } = {}) => {
       paint((a + y) * T + a + x, v, v, v);
     }
   }
-  return { T, n, bits: m, rate, marker, rgb, capacity: p.capacity, word };
+  return { T, n, bits: m, rate, marker, light, rgb, capacity: p.capacity, word };
 };
 // A PNG of a code, `scale` pixels to a cell with `margin` white cells round it.
 const png = ({ T, rgb }, { scale = 4, margin = 4 } = {}) => {
@@ -236,15 +255,23 @@ const homography = pts => {
 // img: w x h x 3 bytes. Returns the four corners of the frame's outer edge, clockwise, to a fraction of a pixel.
 // A real photo has other dark things in it (the edge of the screen, a keyboard), so `rank` asks for the
 // frame made from the dark blob with the rank-th biggest bounding box: the reader tries the first few.
-const CANDIDATES = 6;
-const locate = (img, w, h, rank = 0) => {
+// The edge is looked for in light, not in the numbers of the picture. A blurred edge is half way up in light
+// where the edge really is, and well to the dark side of that in numbers; found by numbers, a soft picture's
+// frame came out too small, and every cell near the rim was read a little off its place.
+// A pixel counts as part of the frame when its brightest colour gives less than this share of the light that
+// the picture's bright parts give. The first share is right for a sharp picture. In a soft one the white either
+// side of a thin frame leaks into it, so when nothing found that way reads as a code, the search is run again
+// with the second, which lets more through (and more of what is round the code, which is why it is second).
+const CANDIDATES = 6, DARKS = [.13, .25];
+const locate = (img, w, h, rank = 0, share = DARKS[0]) => {
   const top = new Uint8Array(w * h), grey = new Float32Array(w * h), hist = new Uint32Array(256);
   for (let i = 0; i < w * h; i++) {
     const r = img[i * 3], g = img[i * 3 + 1], b = img[i * 3 + 2];
-    top[i] = Math.max(r, g, b); grey[i] = (r + g + b) / 3; hist[top[i]]++;
+    top[i] = Math.max(r, g, b); grey[i] = (LIGHT[r] + LIGHT[g] + LIGHT[b]) / 3; hist[top[i]]++;
   }
   let bright = 255; for (let seen = 0; bright > 0 && (seen += hist[bright]) < w * h * .1; bright--);
-  const dark = bright * .4, label = new Int32Array(w * h), stack = new Int32Array(w * h);
+  let dark = 0; while (dark < 255 && LIGHT[dark] < share * LIGHT[bright]) dark++;
+  const label = new Int32Array(w * h), stack = new Int32Array(w * h);
   // The frame is the dark blob with the biggest bounding box.
   let best = null, id = 0; const blobs = [];
   for (let s = 0; s < w * h; s++) {
@@ -287,7 +314,7 @@ const locate = (img, w, h, rank = 0) => {
       for (let t = len * .05; t < len * .95; t += 2) {
         const px = P[0] + dx * t, py = P[1] + dy * t; let lo = 255, hi = 0; const f = [];
         for (let s = -reach; s <= reach; s += .5) { const v = at(px + nx * s, py + ny * s); f.push(v); if (v < lo) lo = v; if (v > hi) hi = v; }
-        if (hi - lo < 40) continue;
+        if (hi - lo < 25) continue;
         const mid = (lo + hi) / 2;
         for (let i = f.length - 1; i > 0; i--) if (f[i] >= mid && f[i - 1] < mid) { const s = -reach + (i - (f[i] - mid) / (f[i] - f[i - 1])) * .5; pts.push([px + nx * s, py + ny * s]); break; }
       }
@@ -313,24 +340,27 @@ const locate = (img, w, h, rank = 0) => {
   return rough;
 };
 
-// The colour of the photo at each cell of a T x T code whose corners are known: the mean of sub x sub points spread over the cell.
-const sample = (img, w, h, corners, T, sub = 4, span = 1) => {
+// The light of the photo at each cell of a T x T code whose corners are known, for red, green and blue (0 to 255):
+// the mean of sub x sub points spread over the cell, 4 x 4 for small cells and up to 6 x 6 for big ones. It is
+// the light that is averaged, not the picture's numbers, because that is what the camera's blur averaged.
+const sample = (img, w, h, corners, T, sub, span = 1) => {
   const H = homography(corners), out = new Float32Array(T * T * 3);
+  if (!sub) sub = Math.min(6, Math.max(4, Math.ceil(Math.hypot(corners[1][0] - corners[0][0], corners[1][1] - corners[0][1]) / T / 1.5)));
   for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) for (let sy = 0; sy < sub; sy++) for (let sx = 0; sx < sub; sx++) {
     const u = (x + .5 + ((sx + .5) / sub - .5) * span) / T, v = (y + .5 + ((sy + .5) / sub - .5) * span) / T, d = H[6] * u + H[7] * v + 1;
     const px = Math.min(w - 1.001, Math.max(0, (H[0] * u + H[1] * v + H[2]) / d)), py = Math.min(h - 1.001, Math.max(0, (H[3] * u + H[4] * v + H[5]) / d));
     const xi = px | 0, yi = py | 0, fx = px - xi, fy = py - yi, i = (yi * w + xi) * 3, o = (y * T + x) * 3, k = 1 / (sub * sub);
-    for (let c = 0; c < 3; c++) out[o + c] += k * ((img[i + c] * (1 - fx) + img[i + 3 + c] * fx) * (1 - fy) + (img[i + w * 3 + c] * (1 - fx) + img[i + w * 3 + 3 + c] * fx) * fy);
+    for (let c = 0; c < 3; c++) out[o + c] += k * ((LIGHT[img[i + c]] * (1 - fx) + LIGHT[img[i + 3 + c]] * fx) * (1 - fy) + (LIGHT[img[i + w * 3 + c]] * (1 - fx) + LIGHT[img[i + w * 3 + 3 + c]] * fx) * fy);
   }
   return out;
 };
 // How many cells across the code is: the T whose timing ring shows the strongest black-white beat.
 const cellsAcross = (img, w, h, corners) => {
-  const H = homography(corners);
+  const H = homography(corners), V = LIGHT;
   const grey = (u, v) => {
     const d = H[6] * u + H[7] * v + 1, px = Math.min(w - 1.001, Math.max(0, (H[0] * u + H[1] * v + H[2]) / d)), py = Math.min(h - 1.001, Math.max(0, (H[3] * u + H[4] * v + H[5]) / d));
     const xi = px | 0, yi = py | 0, fx = px - xi, fy = py - yi, i = (yi * w + xi) * 3;
-    let s = 0; for (let c = 0; c < 3; c++) s += (img[i + c] * (1 - fx) + img[i + 3 + c] * fx) * (1 - fy) + (img[i + w * 3 + c] * (1 - fx) + img[i + w * 3 + 3 + c] * fx) * fy;
+    let s = 0; for (let c = 0; c < 3; c++) s += (V[img[i + c]] * (1 - fx) + V[img[i + 3 + c]] * fx) * (1 - fy) + (V[img[i + w * 3 + c]] * (1 - fx) + V[img[i + w * 3 + 3 + c]] * fx) * fy;
     return s;
   };
   const size = Math.hypot(corners[1][0] - corners[0][0], corners[1][1] - corners[0][1]);
@@ -345,7 +375,7 @@ const cellsAcross = (img, w, h, corners) => {
 };
 
 // ---------- reading ----------
-// The header, from samples of a T x T code, trying the four ways up. Returns { turn, m, r, length } or null.
+// The header, from samples of a T x T code, trying the four ways up. Returns { turn, m, r, length, marker, light } or null.
 const readHeader = (S, T) => {
   const path = ring(T, 3);
   for (let turn = 0; turn < 4; turn++) {
@@ -357,8 +387,8 @@ const readHeader = (S, T) => {
     const bytes = Buffer.alloc(6); sums.forEach((s, i) => { if (s > 0) bytes[i >> 3] |= 128 >> (i & 7); });
     if (crc16(bytes.subarray(0, 4)) !== bytes.readUInt16BE(4)) continue;
     const m = bytes[0] >> 4, r = (bytes[0] & 15) << 1 | bytes[1] >> 7, length = (bytes[1] & 15) << 16 | bytes[2] << 8 | bytes[3];
-    if (m < 1 || m > 4 || r < 1 || bytes[1] & 0x30) continue;
-    return { turn, m, r, length, marker: !!(bytes[1] & 0x40) };
+    if (m < 1 || m > 4 || r < 1 || bytes[1] & 0x10) continue;
+    return { turn, m, r, length, marker: !!(bytes[1] & 0x40), light: !!(bytes[1] & 0x20) };
   }
   return null;
 };
@@ -369,7 +399,7 @@ const turned = (cell, T, turn) => {
   return y * T + x;
 };
 
-// Samples (T x T x 3 floats, any scale, the right way up) -> bytes, or throws.
+// Samples (T x T x 3 floats of light, any scale, the right way up) -> bytes, or throws.
 // Options: taps (side of the equaliser's window in cells), rounds (LDPC), passes (how many times to re-train on its own answer).
 const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } = {}) => {
   const n = T - 2 * RINGS, { m, r, length } = head, marker = !!head.marker;
@@ -393,12 +423,13 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
     const mean = fit((x, y) => S[(y * T + x) * 3 + c]), spread = fit((x, y) => (S[(y * T + x) * 3 + c] - mean(x, y)) ** 2);
     for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) Z[(y * T + x) * 3 + c] = (S[(y * T + x) * 3 + c] - mean(x, y)) / Math.sqrt(Math.max(spread(x, y), 1e-6));
   }
-  // 2. The equaliser. What a cell was sent as is taken to be a weighted sum of what was seen in the taps x taps
-  //    cells round it, in all three colours, plus a constant. The weights are whatever fits the known cells best
-  //    (least squares): that undoes blur, colour mixing and the camera's sharpening in one go.
+  // 2. The equaliser. The light a cell was sent as is taken to be a weighted sum of the light seen in the taps x
+  //    taps cells round it, in all three colours, plus a constant. The weights are whatever fits the known cells
+  //    best (least squares): that undoes blur, colour mixing and the camera's sharpening in one go. It only
+  //    holds for light: blur adds light to light, and the numbers in a picture are not light.
   const half = taps >> 1, P = taps * taps * 3 + 1, offsets = [];
   for (let dy = -half; dy <= half; dy++) for (let dx = -half; dx <= half; dx++) offsets.push((dy * T + dx) * 3);
-  const row = new Float64Array(P), target = l => l / (levels - 1) - .5;
+  const table = shades(m, head.light), row = new Float64Array(P), target = l => LIGHT[table[l]] / 255 - .5;
   const features = cell => { let k = 0; for (const o of offsets) { const at = cell * 3 + o; row[k++] = Z[at]; row[k++] = Z[at + 1]; row[k++] = Z[at + 2]; } row[k] = 1; };
   const to = perm(p), flip = scramble(p), code = codeOf(p), known = (length + 4) * 8;
   const E = new Float32Array(p.cells.length * 3), llr = new Float32Array(N);
@@ -415,12 +446,16 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
     // 3. Where each level really lands, and how much the cells scatter round it, from the known cells again.
     const sum = new Float64Array(3 * levels), sq = new Float64Array(3 * levels), count = new Float64Array(3 * levels), e = new Float32Array(3);
     trainCells.forEach((cell, i) => { out(cell, e, 0); for (let c = 0; c < 3; c++) { const l = trainLevels[i * 3 + c], k = c * levels + l; sum[k] += e[c]; sq[k] += e[c] * e[c]; count[k]++; } });
-    const centre = new Float64Array(3 * levels), noise = new Float64Array(3);
+    const centre = new Float64Array(3 * levels), spread = new Float64Array(3 * levels), noise = new Float64Array(3);
     for (let c = 0; c < 3; c++) {
       let within = 0;
-      for (let l = 0; l < levels; l++) { const k = c * levels + l; centre[k] = count[k] > 3 ? sum[k] / count[k] : target(l); within += sq[k] - 2 * centre[k] * sum[k] + count[k] * centre[k] * centre[k]; }
+      for (let l = 0; l < levels; l++) { const k = c * levels + l; centre[k] = count[k] > 3 ? sum[k] / count[k] : target(l); spread[k] = sq[k] - 2 * centre[k] * sum[k] + count[k] * centre[k] * centre[k]; within += spread[k]; }
       // The fit flatters itself on the cells it was fitted to; this puts that back.
-      noise[c] = Math.max(1e-5, within / Math.max(1, trainCells.length - P - levels) * (1 + P / trainCells.length));
+      const back = (1 + P / trainCells.length) / Math.max(1, trainCells.length - P - levels) * trainCells.length;
+      noise[c] = Math.max(1e-5, within / trainCells.length * back);
+      // Each level scatters by its own amount (the brightest is squeezed when the camera lets in too much
+      // light), so each gets its own figure, pulled towards the shared one where few cells show the level.
+      for (let l = 0; l < levels; l++) { const k = c * levels + l; spread[k] = Math.max(1e-5, (spread[k] * back + 8 * noise[c]) / (count[k] + 8)); }
     }
     // 4. Soft decisions: for each bit, the log of how much likelier 0 is than 1.
     const like = new Float64Array(levels), slot = new Float32Array(N);
@@ -428,7 +463,7 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
       out(cell, E, i * 3);
       for (let c = 0; c < 3; c++) {
         const v = E[i * 3 + c]; let top = -Infinity;
-        for (let l = 0; l < levels; l++) { like[l] = -((v - centre[c * levels + l]) ** 2) / (2 * noise[c]); if (like[l] > top) top = like[l]; }
+        for (let l = 0; l < levels; l++) { const k = c * levels + l; like[l] = -((v - centre[k]) ** 2) / (2 * spread[k]) - .5 * Math.log(spread[k]); if (like[l] > top) top = like[l]; }
         for (let b = 0; b < m; b++) {
           let zero = 0, one = 0;
           for (let g = 0; g < levels; g++) { const w = Math.exp(like[grayToLevel(g)] - top); g >> (m - 1 - b) & 1 ? one += w : zero += w; }
@@ -459,14 +494,17 @@ const decodeSamples = (S, T, head, { taps = 5, rounds = 60, passes = 2, stats } 
 // A photo (w x h x 3 bytes) -> bytes. Throws if no code is found or it cannot be read without doubt.
 const decodePhoto = (img, w, h, options = {}) => {
   let corners = options.corners, T, raw, head, framed = false;
-  for (let rank = 0; rank < CANDIDATES && !head; rank++) {
-    if (!options.corners) corners = locate(img, w, h, rank);
-    if (corners) {
-      framed = true;
-      T = cellsAcross(img, w, h, corners);
-      if (T) { raw = sample(img, w, h, corners, T, options.sub, options.span); head = readHeader(raw, T); }
+  for (const share of DARKS) {
+    for (let rank = 0; rank < CANDIDATES && !head; rank++) {
+      if (!options.corners) corners = locate(img, w, h, rank, share);
+      if (corners) {
+        framed = true;
+        T = cellsAcross(img, w, h, corners);
+        if (T) { raw = sample(img, w, h, corners, T, options.sub, options.span); head = readHeader(raw, T); }
+      }
+      if (options.corners) break;
     }
-    if (options.corners) break;
+    if (head || options.corners) break;
   }
   if (!head) throw new Error(framed ? 'Found a frame but no header.' : 'No code found.');
   const S = new Float32Array(raw.length);
