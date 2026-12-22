@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rooftop Dash</title><meta name=icon content=😰><meta name=theme-color content=#f97><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#f97;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.rooftopdash||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.rooftopdash=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+let g=H*.62;for(let i=0;i<9;i++)B(((i*90-d*.2)%(W+90)+W+90)%(W+90)-90,g-60-i*37%90,66,H,'#d76a')
+if(on){sp+=e*4;d+=sp*e;sc=d/20|0;sl-=e;v+=1900*e;y+=v*e
+while(r[r.length-1].x<d+W+300){let q=r[r.length-1],w=300+R()*260,gp=70+sp*.17+R()*30;r.push({x:q.x+q.w+gp,w,y:M.max(-50,M.min(70,q.y+R()*80-45)),o:R()<.3?0:R()<.5?1:2})}
+r=r.filter(o=>o.x+o.w>d-300);let o=r.find(o=>d+70>o.x-12&&d+58<o.x+o.w),t=o?g+o.y:9e9;gr=0
+if(y>=t){if(y-t>26&&y-v*e>t+20)E('You hit the building');else{y=t;v=0;gr=1}}
+if(o&&o.o){let X=o.x+o.w*.6-d-60;if(M.abs(X)<20&&(o.o<2?y>t-32:y>t-60&&sl<0))E(o.o<2?'You tripped':'You hit the sign')}
+if(y>H)E('You fell')}
+r.map(o=>{let f=on&&o.x+o.w<d+40?(d+40-o.x-o.w)*1.5:0,X=o.x-d,Y=g+o.y+f;B(X,Y,o.w,H,'#435');B(X,Y,o.w,8,'#657');for(let i=20;i<o.w-20;i+=40)for(let j=30;j<200;j+=44)B(X+i,Y+j,16,22,(i+j)%3?'#546':'#fc6')
+if(o.o==1)B(X+o.w*.6-12,Y-30,24,30,'#a53');if(o.o>1){B(X+o.w*.6-4,Y-150,8,112,'#a53');B(X+o.w*.6-22,Y-72,44,34,'#fd4')}})
+x.save();x.translate(60,y-(sl>0?14:24));x.rotate(gr||sl>0?0:M.max(-6.3,-d/60%6.3));x.fillStyle='#124';sl>0?x.fillRect(-24,-4,48,18):x.fillRect(-10,-22,20,46);x.restore()
+T(sc+' m',W/2,150,28)
+if(!on)Z('Tap to jump.','Swipe down to slide under signs.')}
+let d=0,y=300,v=0,sp=230,sl=0,gr,r=[{x:0,w:700,y:0,o:0}],P
+let N=()=>{d=v=sl=0;y=H*.5;sp=230;r=[{x:0,w:700,y:0,o:0}];on=1}
+onpointerdown=e=>{if(!on)return l>wt&&N();P=e.clientY;if(gr){v=-640;S(400,.08)}}
+onpointermove=e=>{if(P&&e.clientY-P>24){P=0;sl=.6;v=M.max(v,300);S(200,.1)}}
+onpointerup=()=>{P=0;if(v<-250)v=-250}
+F(0)</script>

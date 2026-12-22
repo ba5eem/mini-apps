@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Shake the Safe</title><meta name=icon content=🦹><meta name=theme-color content=#234><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#234;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.shakethesafe||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.shakethesafe=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+let Y=H*.52,r=M.min(W*.36,H*.2)
+if(on){tm-=e;let v=M.floor((((a/360*60)%60)+60)%60+.5)%60,d=M.min((v-cd[i]+60)%60,(cd[i]-v+60)%60);if(v!=ov){ov=v;ho=0;S(d?d<4?500-d*70:180:950,d?.02:.09)}
+ho+=e;if(!d&&ho>.9){i++;S(700,.25);if(i>2){sc++;tm=M.min(60,tm+18);mk()}ho=0}if(tm<0)E('The guard came back')}
+B(W/2-r-26,Y-r-26,r*2+52,r*2+52,'#567');C(W/2,Y,r+8,'#222');x.save();x.translate(W/2,Y);x.rotate(-a/57.3)
+C(0,0,r,'#dde');for(let j=60;j--;){x.save();x.rotate(j/60*6.283);B(-1,-r,2,j%5?8:16,'#222');if(j%10==0)T(j,0,-r+34,16,'#222');x.restore()}C(0,0,r*.45,'#345');B(-5,-r*.42,10,r*.3,'#fff');x.restore();T('▼',W/2,Y-r-6,20,'#f55')
+for(let j=3;j--;)T(j<i?'🟢':'⚪',W/2-40+j*40,Y+r+64,24)
+T('Safes '+sc+(on?'   '+M.ceil(tm)+' s':''),W/2,150,22)
+if(!on)Z('Turn the dial with your finger,','or turn the phone flat on a table.','Ticks rise as you get close.','On the high click, hold still.')}
+let a=0,cd=[9,9,9],i=0,ov=0,ho=0,tm=0,P,al
+let mk=()=>{i=0;cd=cd.map(()=>R()*60|0)}
+let N=()=>{sc=0;tm=60;mk();on=1;try{DeviceOrientationEvent.requestPermission().catch(e=>e)}catch(e){}}
+let an=e=>M.atan2(e.clientY-H*.52,e.clientX-W/2)*57.3,df=d=>((d+540)%360+360)%360-180
+ondeviceorientation=e=>{if(e.alpha==null)return;if(al!=null&&!P&&on){let d=df(e.alpha-al);if(M.abs(d)<1.5)return;a+=d}al=e.alpha}
+onpointerdown=e=>{if(!on)return l>wt&&N();P=[an(e)]}
+onpointermove=e=>{if(P){let n=an(e);a-=df(n-P[0]);P=[n]}}
+onpointerup=()=>P=0
+F(0)</script>

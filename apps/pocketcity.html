@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pocket City</title><meta name=icon content=🚎><meta name=theme-color content=#456><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#456;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:min(364px,45vh);margin:10px auto}#g button{aspect-ratio:1;padding:0;min-height:0;font-size:25px;border-radius:5px;background:#7a6;position:relative}#g small{position:absolute;right:2px;bottom:0;font-size:11px;color:#fff;background:#000a;border-radius:4px;padding:0 3px}#a button{width:23%;margin:1%;font-size:14px}#a .s{background:#fd4;color:#234}p{margin:6px 0}</style><b id=t></b><div id=g></div><p id=m></p><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let K={home:['🏠',10,'Home'],shop:['🏪',15,'Shop'],park:['🌳',8,'Park'],bus:['🚌',20,'Bus']}
+let n=7,b,k='home',c,d,ld,hi=sv('pocketcity')||0,ov,ds=(i,j)=>M.abs(i%n-j%n)+M.abs((i/n|0)-(j/n|0))
+let calc=()=>{ld=Array(49).fill(0);let S1=[],H=[],r={pay:0,hap:0,jam:0};b.map((q,i)=>{if(q=='shop')S1.push([i,3]);if(q=='home')H.push(i)});let trip=[]
+H.map(i=>{let s=S1.filter(s=>s[1]>0).sort((x,y)=>ds(i,x[0])-ds(i,y[0]))[0];if(!s)return;s[1]--;let X=i%n,Y=i/n|0,A=s[0]%n,B=s[0]/n|0,p=[];while(X!=A){X+=M.sign(A-X);p.push(Y*n+X)}while(Y!=B){Y+=M.sign(B-Y);p.push(Y*n+X)}p.map(j=>ld[j]++);trip.push([i,p])})
+b.map((q,i)=>{if(q=='bus')ld=ld.map((v,j)=>ds(i,j)<3?M.max(0,v-1):v)});r.jam=ld.filter(v=>v>2).length
+trip.map(([i,p])=>{r.pay+=p.some(j=>ld[j]>2)?1:4});H.map(i=>{r.hap+=1+b.filter((q,j)=>q=='park'&&ds(i,j)<3).length-(ld[i]>2?1:0)});r.job=trip.length;r.homes=H.length;return r}
+let sc=r=>r.homes*5+M.max(0,r.hap)*3+r.pay*2-r.jam*5
+let put=i=>{if(ov)return;if(b[i]){m.textContent=K[b[i]][2]+(ld[i]?'. Cars passing: '+ld[i]:'');return}let q=K[k];if(c<q[1]){m.textContent='Not enough money. End the day to earn.';return S(130)}c-=q[1];b[i]=k;S(400);m.textContent=q[2]+' built';dr()}
+let next=()=>{let r=calc();c+=5+r.pay;m.textContent='Earned '+(5+r.pay)+'.'+(r.homes>r.job?' '+(r.homes-r.job)+' homes have no shop to work in.':'')+(r.jam?' Jams on '+r.jam+' squares cut the pay.':'');S(600,.1);if(++d>24){ov=1;d=24;let v=sc(r);hi=M.max(hi,v);sv('pocketcity',hi);m.textContent='Twenty-four days. Your city scores '+v+'. Best '+hi;S(700,.4)}dr()}
+let dr=()=>{let r=calc();t.textContent='Day '+d+'/24   💵 '+c+'   🙂 '+r.hap+'   ⭐ '+sc(r);g.replaceChildren();b.map((q,i)=>{let e=$(g,(q?K[q][0]:'')+(ld[i]?'<small>'+ld[i]+'</small>':''),()=>put(i));e.style.background=ld[i]>2?'#b43':ld[i]?'#889':''})
+a.replaceChildren();for(let q in K)$(a,K[q][0]+' '+K[q][2]+'<br>$'+K[q][1],()=>{k=q;dr()},q==k?'s':'');ov?$(a,'New city',N):($(a,'End day',next),$(a,'Restart',N))}
+let N=()=>{b=Array(49).fill('');c=40;d=1;ov=0;m.textContent='Each shop has three jobs. Parks cheer homes two squares away. Three cars on a square is a jam.';dr()}
+N()</script>

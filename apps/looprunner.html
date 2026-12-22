@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset=utf-8><title>Loop Runner</title><meta name=icon content=😅><meta name=theme-color content=#213><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#213;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.looprunner||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.looprunner=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+let r=M.min(W*.3,H*.22),Y=H*.55
+if(on){let q=a;a+=sp*e;v-=11*e;j+=v*e;if(j<0){j=0;v=0}
+if((a/6.283|0)>(q/6.283|0)){lp++;sc+=10;S(700,.2);if(g.length>6){g=[];sp+=.12}add()}
+for(let o of g){let t=((a-o+9.42)%6.283)-3.14;if(M.abs(t)<.09&&j<.3){E('You tripped on lap '+(lp+1));break}}}
+for(let i=30;i--;)B(i*97%W,i*61%H,2,2,'#fff6')
+x.save();x.translate(W/2,Y);x.rotate(-a)
+C(0,0,r,'#c84');C(-r*.3,-r*.2,r*.2,'#a63');C(r*.35,r*.3,r*.28,'#a63');C(r*.2,-r*.5,r*.12,'#a63')
+for(let o of g){x.save();x.rotate(o);B(-6,-r-24,12,26,'#5d8');B(-13,-r-16,8,8,'#5d8');B(5,-r-20,8,8,'#5d8');x.restore()}
+x.restore();T('🏃',W/2,Y-r-2-j*70,32)
+T(sc,W/2,150,30);T('Lap '+(lp+1),W/2,172,15,'#fc8')
+if(!on)Z('Tap to jump.','Every lap plants another cactus.')}
+let a=0,j=0,v=0,sp=1.25,g=[],lp=0
+let add=()=>{let o=[];for(let i=0;i<63;i++){let t=i/10;if(g.concat(a%6.283).every(q=>M.abs(((t-q+9.42)%6.283)-3.14)>.78))o.push(t)}if(o.length)g.push(o[R()*o.length|0])}
+let N=()=>{a=j=v=lp=sc=0;sp=1.25;g=[];add();on=1}
+onpointerdown=()=>{if(!on)return l>wt&&N();if(j<=0){v=3.3;S(420,.08)}}
+F(0)</script>
