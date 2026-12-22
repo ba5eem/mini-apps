@@ -1,6 +1,6 @@
 # Research: how much can one still code hold?
 
-The question this folder works on: **can one still picture, 375 pixels wide, hold a 100 KB app that an iPhone reads from a screen?** Today's codes hold 2,854 bytes in black and white and 8,578 bytes in colour.
+The question this folder works on: **can one still picture, 375 pixels wide, hold a 100 KB app that an iPhone reads from a screen?** Today's codes hold 2,854 bytes in black and white and up to 8,578 in colour, and the biggest a phone has read holds 2,899.
 
 Everything is kept here: every script, every result as it came out, the dead ends, and the sources. Nothing is thrown away, because the highlights are meant for the website and the whole record is meant for a research paper.
 
@@ -8,8 +8,6 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 
 ## Where it stands
 
-| What | Bytes | How we know |
-|---|---|---|
 **Read by a real iPhone** (measured by other sessions on this repository; E1, E17 and E20 in `log.md`):
 
 | What | Bytes | How we know |
