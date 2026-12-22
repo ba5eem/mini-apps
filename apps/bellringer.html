@@ -5,7 +5,7 @@ let S=(q,d=.3,g=.2,y='sine')=>{try{A=A||new AudioContext;let o=A.createOscillato
 let T=(q,X,Y,z,c='#fff')=>{x.fillStyle=c;x.font='bold '+z+'px system-ui';x.fillText(q,X,Y)}
 let N=()=>{p=-Q/2;h=-1;v=3;s=0;K={};on=1;m=''}
 let Z=n=>n<3?0:K[n]??(K[n]=Math.random()<Math.min(.35,s*.02))
-let X=r=>{v--;f=-.4;m=r;S(150,.4,.25,'sawtooth');if(navigator.vibrate)navigator.vibrate(80);if(v<1){on=0;b=Math.max(b,s);w=performance.now()+700;try{localStorage.bell=b}catch(e){}}}
+let X=r=>{v--;f=-.4;m=r;S(150,.4,.25,'sawtooth');if(self.mini)mini('buzz','error').catch(e=>0);if(v<1){on=0;b=Math.max(b,s);w=performance.now()+700;try{localStorage.bell=b}catch(e){}}}
 onpointerdown=()=>{if(!on){performance.now()>w&&N();return}
 let n=Math.round(p/Q),d=Math.abs(p-n*Q),z=Math.max(.14,.34-s*.005)
 if(d<z&&n>h){h=n;if(Z(n))X('That one was a rest!');else{s++;f=.5;m='';S(523*(1+n%3/4),1.2,.25);S(1046,.5,.06)}}else X('Too early')}

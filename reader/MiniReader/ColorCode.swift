@@ -28,10 +28,11 @@ nonisolated enum ColorCode {
 
     /// The text of every QR code in a picture. A colour code comes back as one text, already joined.
     static func texts(in image: CIImage) -> [String] {
-        let plain = codes(in: image).compactMap(\.messageString)
+        let detector = makeDetector()
+        let plain = codes(in: image, with: detector).compactMap(\.messageString)
         // Only look closer when nothing was read, or when one layer of a colour code was.
         guard plain.isEmpty || plain.contains(where: isFirstLayer) else { return plain }
-        guard let whole = read(image).whole else { return plain }
+        guard let whole = read(image, known: plain, detector: detector).whole else { return plain }
         return plain.filter { !isFirstLayer($0) } + [whole]
     }
 
@@ -43,9 +44,18 @@ nonisolated enum ColorCode {
     /// Reads a colour code from a picture. `known` is any layers read already, by the live camera or
     /// from an earlier picture, so only the rest are looked for. `layers` is every layer in hand
     /// afterwards, which is worth keeping when it isn't all three.
-    static func read(_ image: CIImage, known: [String] = []) -> (whole: String?, layers: [String]) {
+    /// One detector does every look at the picture; making one is slow, and a read can take 19 looks.
+    static func read(_ image: CIImage, known: [String] = [], detector: CIDetector? = nil) -> (whole: String?, layers: [String]) {
         var found = known.filter { text in starts.contains { text.hasPrefix($0) } }
         if let whole = join(found) { return (whole, found) }
+        let detector = detector ?? makeDetector()
+        // The magenta layer usually reads from the picture as it is. That says where the code is, and
+        // it counts as a layer read, so the closer looks only have to find the other two.
+        let first = codes(in: image, with: detector).first { isFirstLayer($0.messageString ?? "") }
+        if let text = first?.messageString, !found.contains(where: { $0.hasPrefix(starts[0]) }) {
+            found.append(text)
+            if let whole = join(found) { return (whole, found) }
+        }
         // Red light shows the cyan layer, green the magenta one and blue the yellow one. `apart` takes
         // the other colours away from each, for a screen or camera whose colours bleed into each
         // other. A wide-colour screen showing an ordinary picture adds red to every green and cyan
@@ -55,7 +65,7 @@ nonisolated enum ColorCode {
             (starts[0], CIVector(x: 0, y: 1, z: 0, w: 0), [CIVector(x: -0.6, y: 2, z: -0.6, w: 0)]),
             (starts[2], CIVector(x: 0, y: 0, z: 1, w: 0), [CIVector(x: -0.6, y: -0.6, z: 2, w: 0), CIVector(x: 0, y: -1, z: 2, w: 0)]),
         ]
-        for picture in views(of: image) {
+        for picture in views(of: image, around: first?.bounds) {
             for light in lights where !found.contains(where: { $0.hasPrefix(light.start) }) {
                 // A grey picture of one colour of light alone.
                 let grey = picture.applyingFilter("CIColorMatrix", parameters: [
@@ -75,7 +85,7 @@ nonisolated enum ColorCode {
                     .applyingFilter("CIUnsharpMask", parameters: [kCIInputRadiusKey: reach, kCIInputIntensityKey: 4.0])
                     .cropped(to: picture.extent))
                 for attempt in attempts {
-                    let texts = codes(in: attempt).compactMap(\.messageString)
+                    let texts = codes(in: attempt, with: detector).compactMap(\.messageString)
                     guard let layer = texts.first(where: { $0.hasPrefix(light.start) }) else { continue }
                     found.append(layer)
                     break
@@ -84,6 +94,22 @@ nonisolated enum ColorCode {
             if let whole = join(found) { return (whole, found) }
         }
         return (nil, found)
+    }
+
+    /// Three grey pictures of one video frame, one for each colour of light, for reading a moving code
+    /// (see `Beam`). A video frame is gone too soon to try every way of pulling the colours apart, as
+    /// `read` does for a still. So `turn` picks one way, and the caller counts it up frame by frame:
+    /// each colour alone, each with the others taken away, then both again with dim parts cut to black.
+    static func greys(of image: CIImage, turn: Int) -> [CIImage] {
+        let alone: [(CGFloat, CGFloat, CGFloat)] = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+        let apart: [(CGFloat, CGFloat, CGFloat)] = [(2.5, -1.5, 0), (-0.6, 2, -0.6), (-0.6, -0.6, 2)]
+        return (turn % 2 == 0 ? alone : apart).map { mix in
+            let light = CIVector(x: mix.0, y: mix.1, z: mix.2, w: 0)
+            let grey = image.applyingFilter("CIColorMatrix", parameters: [
+                "inputRVector": light, "inputGVector": light, "inputBVector": light,
+            ])
+            return turn % 4 < 2 ? grey : hard(grey)
+        }
     }
 
     /// A grey picture with its dim parts made black and its bright parts white. A colour that should be
@@ -99,10 +125,10 @@ nonisolated enum ColorCode {
     /// The picture to try, closest first: the code alone at a size that is easy to read, then the
     /// whole picture smaller, then the whole picture as it came. A phone's still of a screen is so
     /// sharp that the screen's own dots get in the way, and making it smaller smooths them out.
-    private static func views(of image: CIImage) -> [CIImage] {
+    /// `bounds` is where the code is, when its magenta layer was read.
+    private static func views(of image: CIImage, around bounds: CGRect?) -> [CIImage] {
         var views: [CIImage] = []
-        let first = codes(in: image).first { isFirstLayer($0.messageString ?? "") }
-        if let bounds = first?.bounds {
+        if let bounds {
             let around = bounds.insetBy(dx: -bounds.width * 0.15, dy: -bounds.height * 0.15).intersection(image.extent)
             if !around.isEmpty { views.append(sized(image.cropped(to: around), to: 900)) }
         }
@@ -118,9 +144,13 @@ nonisolated enum ColorCode {
         return image.applyingFilter("CILanczosScaleTransform", parameters: [kCIInputScaleKey: scale, kCIInputAspectRatioKey: 1.0])
     }
 
-    private static func codes(in image: CIImage) -> [CIQRCodeFeature] {
-        let detector = CIDetector(ofType: CIDetectorTypeQRCode, context: nil,
-                                  options: [CIDetectorAccuracy: CIDetectorAccuracyHigh])
-        return (detector?.features(in: image) ?? []).compactMap { $0 as? CIQRCodeFeature }
+    /// Made once for each picture and used for every look at it. It isn't shared between pictures,
+    /// because two pictures can be read at the same time on different threads.
+    private static func makeDetector() -> CIDetector? {
+        CIDetector(ofType: CIDetectorTypeQRCode, context: nil, options: [CIDetectorAccuracy: CIDetectorAccuracyHigh])
+    }
+
+    private static func codes(in image: CIImage, with detector: CIDetector?) -> [CIQRCodeFeature] {
+        (detector?.features(in: image) ?? []).compactMap { $0 as? CIQRCodeFeature }
     }
 }

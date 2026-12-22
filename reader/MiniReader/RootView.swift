@@ -66,7 +66,7 @@ struct RootView: View {
             play(app)
         }
         .onOpenURL { open($0.absoluteString) }   // from the Camera, or an Add button on a web page
-        .alert("Couldn’t open that", isPresented: .constant(problem != nil)) {
+        .alert("Couldn’t open that", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
             Button("OK") { problem = nil }
         } message: {
             Text(problem ?? "")

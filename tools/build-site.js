@@ -1,5 +1,5 @@
 // Builds the website in site/ from tools/site and apps/catalog.json. Run with: npm run build
-const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, packColor, size, LIMIT, COLOR_LIMIT } = require('./pack'), color = require('./color');
+const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, packColor, packBeam, size, LIMIT, COLOR_LIMIT, BEAM_LIMIT } = require('./pack'), color = require('./color'), beam = require('./beam'), dense = require('./dense'), { read: packedBytes } = require('./pack'), { arcade } = require('./arcade');
 const CATEGORIES = require('./categories');
 const root = path.join(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
@@ -30,7 +30,8 @@ const hsl = hex => {
   return [h * 60, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l];
 };
 
-async function loadApp({ file, kind, category, about, uses }) {
+// `files: false` only reads the app, for tools/make-art.js, and writes nothing into site/.
+async function loadApp({ file, kind, category, about, uses }, { files = true } = {}) {
   const html = read('apps', file).trim(), link = pack(html), id = path.basename(file, '.html');
   const find = (re, what) => { const m = html.match(re); if (!m) throw new Error(`${file} has no ${what}`); return esc(m[1]); };
   const color = find(/name=theme-color content=(#(?:[0-9a-f]{3}){1,2})\b/i, 'theme-color');
@@ -38,10 +39,10 @@ async function loadApp({ file, kind, category, about, uses }) {
   // The code's squares, four to a letter, so the library can draw it only when someone asks for it.
   let bits = '';
   for (let i = 0; i < code.data.length; i += 4) bits += ((code.data[i] << 3) | (code.data[i + 1] << 2) | (code.data[i + 2] << 1) | code.data[i + 3]).toString(16);
-  write(`library/a/${id}.json`, JSON.stringify({ link, n: code.size, bits }));
+  if (files) write(`library/a/${id}.json`, JSON.stringify({ link, n: code.size, bits }));
   const svg = await QR.toString(link, { type: 'svg', errorCorrectionLevel: 'L', margin });
   const title = find(/<title>([^<]+)/, 'title');
-  copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
+  if (files) copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
   return {
     id, kind, category, about, uses, link, color, title, ink: ink(color), icon: find(/name=icon content=([^ >]+)/, 'icon'),
     modules: code.size, bytes: size(link), kb: (size(link) / 1000).toFixed(1),
@@ -81,17 +82,29 @@ function mosaic(apps, link) {
   }
   return `<svg class="mosaic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"${link ? '' : ' role="img" aria-label="The Bitzy symbol"'}>${out}</svg>`;
 }
-// The small icon, for the browser tab, beside the name and on the iPhone's home screen: the mosaic at
-// 11 by 11 with all 94 of its squares in color, once around the rainbow. The apps' own colors leave
-// gaps (few are green), so here the squares are a picture; in the big mosaic each one is a real app.
-const ICON_SQUARES = 11 * 11 - 27;
-const iconApps = () => Array.from({ length: ICON_SQUARES }, (_, i) => {
-  const h = i * 350 / ICON_SQUARES, s = [.78, .68, .84, .72][i % 4], l = [.54, .62, .48, .58, .52][i % 5];
-  const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); };
-  return { color: `#${f(0)}${f(8)}${f(4)}` };
-});
-const icon = apps => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" rx="96" fill="#fff"/><g transform="translate(60 60)">${mosaic(iconApps(apps)).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/ style="--i:\d+"/g, '')}</g></svg>`;
-exports.mosaic = mosaic; exports.loadApp = loadApp; exports.iconApps = iconApps;
+// The icon, for the browser tab, beside the name and on the iPhone's home screen: a picture in the style of
+// the mosaic, not real apps. Color runs off all four sides, in rainbow rows with thin black lines, and the
+// three corner marks sit one square in so the iPhone's rounded corners don't cut them.
+// `round` rounds the tile itself. The iPhone rounds its own, so its picture stays square.
+const icon = ({ round = 0 } = {}) => {
+  const S = 1024, N = 11, gap = 12, over = 14, black = '#0b0c0e', cell = (S + 2 * over - (N - 1) * gap) / N;
+  const n = v => +v.toFixed(1), at = i => i * (cell + gap) - over, marks = [[1, 1], [1, N - 4], [N - 4, 1]];
+  const hex = (h, s, l) => '#' + [0, 8, 4].map(v => { const k = (v + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }).join('');
+  let out = `<rect width="${S}" height="${S}" fill="${black}"/>`, i = 0;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    if (marks.some(([y, x]) => r >= y && r < y + 3 && c >= x && c < x + 3)) continue;
+    const color = hex(i * 340 / (N * N - 27), [.8, .7, .86, .74][i % 4], [.54, .61, .49, .58, .52][i % 5]); i++;
+    out += `<rect x="${n(at(c))}" y="${n(at(r))}" width="${n(cell)}" height="${n(cell)}" rx="${n(cell * .16)}" fill="${color}"/>`;
+  }
+  marks.forEach(([r, c], j) => {
+    const w = cell * 3 + gap * 2, x = at(c), y = at(r);
+    out += `<rect x="${n(x + cell * .3)}" y="${n(y + cell * .3)}" width="${n(w - cell * .6)}" height="${n(w - cell * .6)}" rx="${n(cell * .25)}" fill="${black}" stroke="#fff" stroke-width="${n(cell * .6)}"/>`
+      + `<rect x="${n(x + w / 2 - cell * .38)}" y="${n(y + w / 2 - cell * .38)}" width="${n(cell * .76)}" height="${n(cell * .76)}" rx="${n(cell * .12)}" fill="${j ? '#fff' : '#ff4d1a'}"/>`;
+  });
+  const clip = round ? `<clipPath id="tile"><rect width="${S}" height="${S}" rx="${round}"/></clipPath>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}">${clip}<g${round ? ' clip-path="url(#tile)"' : ''}>${out}</g></svg>`;
+};
+exports.mosaic = mosaic; exports.loadApp = loadApp; exports.icon = icon;
 
 // The library is one big code. It is `wide` squares across, with three 3 by 3 corners taken, so it needs this many rows.
 const rowsFor = (count, wide) => Math.ceil((count + 27) / wide);
@@ -141,7 +154,33 @@ function colorPage(apps) {
   says0(widest <= o.modules, "no Plus game's colour code is wider than Orbit's black-and-white one");
   // One code shows at a time, so the camera has a single code in view.
   const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary><figure><div class="qr"><img src="${x.id}-plus.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across. ${x.from.title} is ${x.from.kb} KB.</figcaption></figure></details>`).join('\n');
-  const t = JSON.parse(read('tools/site/color-tests.json')), num = n => n.toLocaleString('en-US');
+  // An animated code: every Plus game in one nano app, too big for any single code, as frames in one picture.
+  const arcadePage = arcade();
+  fs.mkdirSync(path.join(root, 'apps/beam'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'apps/beam/arcade.html'), arcadePage + '\n');
+  const moving = beam.stream(packBeam(arcadePage)), sheet = beam.sheet(Array.from({ length: moving.frames }, (_, f) => beam.frame(moving, f)), { margin });
+  write('color/arcade-frames.png', sheet.png);
+  says0(moving.bytes > COLOR_LIMIT, 'the arcade is too big for one colour code');
+  // Dense codes: not QR codes at all. Three to try on a phone, from the most forgiving to the most packed.
+  const num = n => n.toLocaleString('en-US');
+  const bytesOf = link => Buffer.from(packedBytes(link.replace(/^miniapp:/, '')));
+  const denses = [
+    { file: 'dense-orbit-plus', title: plusOrbit.title, bytes: bytesOf(plusLink), n: 109, bits: 1 },
+    { file: 'dense-arcade', title: esc(arcadePage.match(/<title>([^<]+)/)[1]), bytes: bytesOf(packBeam(arcadePage)), n: 221, bits: 2 },
+    { file: 'dense-arcade-9', title: esc(arcadePage.match(/<title>([^<]+)/)[1]), bytes: bytesOf(packBeam(arcadePage)), n: 177, bits: 3 },
+  ].map(d => {
+    const code = dense.encode(d.bytes, { n: d.n, bits: d.bits }), side = code.T + 8;
+    write(`color/${d.file}.png`, dense.png(code, { scale: 1, margin: 4 }));
+    return { ...d, code, side };
+  });
+  const denseList = denses.map((d, i) => `<details name="dense"${i ? '' : ' open'}><summary><span><b class="tag">D${i + 1}</b> ${d.title}</span> <span class="mono">${(d.bytes.length / 1000).toFixed(1)} KB, ${d.bits * 3} bits a cell</span></summary><figure><p class="tagline"><b class="tag">D${i + 1}</b> Scan this one for test D${i + 1}.</p><div class="qr"><img src="${d.file}.png" width="${d.side}" height="${d.side}" style="--n:${d.side}" alt="Dense code for ${d.title}" loading="lazy"></div><figcaption class="mono">${d.code.T} cells across, ${1 << d.bits} strengths of each colour, ${Math.round(100 - d.code.rate / .32)}% of it spare for mending.</figcaption></figure></details>`).join('\n');
+  const dt = JSON.parse(read('tools/dense-tests.json')), dfind = (bits, rate) => Object.values(dt.grids).find(g => g.cells === 177 && g.bits_per_cell === bits && g.rate === rate);
+  const of = r => `${r.ok} of ${r.photos}`, drow = (name, g) => `<tr><th scope="row">${name}</th><td>${num(g.bytes)}</td><td>${of(g.results.medium)}</td><td>${of(g.results.video)}</td><td>${of(g.results.harsh)}</td></tr>`;
+  const dSafe = dfind(3, '24/32'), dMid = dfind(6, '20/32'), dBest = dfind(9, '28/32');
+  says0(dSafe && dMid && dBest && dt.baseline.bytes === COLOR_LIMIT, 'the dense tests still have the three settings the table shows');
+  says0(dBest.results.medium.ok === dBest.results.medium.photos && !dBest.results.video.ok && dMid.results.video.ok === dMid.results.video.photos && !dt.baseline.results.video.ok && dSafe.results.harsh.ok === dSafe.results.harsh.photos,
+    'what the dense tests found');
+  const t = JSON.parse(read('tools/site/color-tests.json'));
   const row = (name, middle, px) => `<tr><th scope="row">${name}</th><td>${middle}</td>${px ? `<td>${num(px)} pixels` : '<td class="no">Never read'}</td></tr>`;
   const says = (ok, what) => { if (!ok) throw new Error(`color.html says ${what}, and tools/site/color-tests.json no longer agrees. Change the page.`); };
   says(t.app.color < t.app.bw && t.full.color > t.full.bw, 'a colour code reads smaller for the same app, and a full one needs a wider picture');
@@ -154,6 +193,12 @@ function colorPage(apps) {
     // The same picture at fewer screen pixels to a square, to find where a phone stops reading it.
     O_STEPS: [2, 1.5, 1].map(px => `<figure><div class="qr"><img src="orbit.png" width="${small.n + margin * 2}" height="${small.n + margin * 2}" style="width:${(small.n + margin * 2) * px}px" alt="Colour code for ${o.title}, ${px} pixels to a square"></div><figcaption class="mono">${(small.n + margin * 2) * px} pixels wide</figcaption></figure>`).join(''),
     O_WIDE: (small.n + margin * 2) * 3, O_SMALL: small.n + margin * 2, O_BW_SMALL: o.modules + margin * 2,
+    B_NAME: esc(arcadePage.match(/<title>([^<]+)/)[1]), B_KB: (moving.bytes / 1000).toFixed(1), B_BLOCKS: moving.count, B_FRAMES: moving.frames,
+    B_N: beam.frame(moving, 0).n, B_SIDE: sheet.side, B_ACROSS: sheet.across, B_ROOM: beam.room, B_BEST: Math.ceil(moving.count / 3), B_SPEED: 6,
+    B_TIMES: (moving.bytes / COLOR_LIMIT).toFixed(1), B_LIMIT_KB: BEAM_LIMIT / 1000, B_SHEET_KB: Math.round(sheet.png.length / 1000),
+    D_LIST: denseList, D_BEST: num(dBest.bytes), D_BEST_TIMES: (dBest.bytes / COLOR_LIMIT).toFixed(1), D_MID: num(dMid.bytes), D_MID_TIMES: (dMid.bytes / COLOR_LIMIT).toFixed(1),
+    D_ROWS: [drow('Colour code (three QR codes)', dt.baseline), drow('Dense, 3 bits a cell', dSafe), drow('Dense, 6 bits a cell', dMid), drow('Dense, 9 bits a cell', dBest)].join('\n'),
+    D_ARCADE_KB: (denses[1].bytes.length / 1000).toFixed(1), D_EVERY: 4, D_SHARE: 16,
     P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: widest, P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...pluses.map(x => x.bytes)) / 1000).toFixed(1),
     P_KB: (size(plusLink) / 1000).toFixed(1), P_N: plus.n, P_SIDE: plus.n + margin * 2, P_TIMES: (size(plusLink) / o.bytes).toFixed(1), P_BW_N: plusBW,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),
@@ -169,7 +214,7 @@ function colorPage(apps) {
   };
 }
 
-const FOOT = [['', 'Home'], ['library/', 'Library'], ['color/', 'Colour codes'], ['about/', 'About'], ['privacy/', 'Privacy']];
+const FOOT = [['', 'Home'], ['library/', 'Library'], ['color/', 'Colour codes'], ['idea/', 'Suggest an app'], ['about/', 'About'], ['privacy/', 'Privacy']];
 const pages = [];
 function page(name, dir, values) {
   let body = read('tools/site', `${name}.html`);
@@ -216,7 +261,7 @@ ${extra.filter(f => f.endsWith('.js')).map(f => `<script src="${ROOT}${f}" defer
     return v;
   });
   // The pages are written with the name Mini Reader. To rename it everywhere, change readerName in package.json.
-  const named = html.replaceAll('Mini Reader', esc(readerName));
+  const named = html.replaceAll('Mini Reader', esc(readerName)).replaceAll('Mini%20Reader', encodeURIComponent(readerName));
   // What a first visit downloads: this page, its styles and scripts and the two fonts. Pictures come on top.
   const shared = ['style.css', ...extra, ...later.filter(f => !/LICENSE$/.test(f)), 'fraunces.woff2', 'fraunces-italic.woff2'].reduce((n, f) => n + fs.statSync(path.join(root, 'tools/site', f)).size, 0);
   const kb = Math.round((Buffer.byteLength(named) + shared) / 1000);
@@ -263,6 +308,8 @@ if (require.main === module) (async () => {
     // One filter button per category that has apps, in the categories' order.
     CATEGORY_BUTTONS: CATEGORIES.map(c => [c, apps.filter(a => a.category === c.id).length]).filter(([, n]) => n)
       .map(([c, n]) => `<button aria-pressed="false" data-show="${c.id}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)} ${n}</button>`).join(''),
+    // The idea page opens GitHub's own form (.github/ISSUE_TEMPLATE/app-idea.yml) with the answers filled in.
+    IDEA_LINK: `${REPO}/issues/new`, IDEA_CATEGORIES: CATEGORIES.map(c => `<option>${esc(c.name)}</option>`).join(''),
     ...library(apps),
     ...colorPage(apps),
   };
@@ -270,11 +317,17 @@ if (require.main === module) (async () => {
   // Two libraries are kept: 2 is the flat code, 3 is the cube that opens into a wall. libraryVersion in package.json picks one.
   page(`library${libraryVersion}`, 'library/', values);
   page('color', 'color/', values);
+  page('idea', 'idea/', values);
   page('about', 'about/', values);
   page('privacy', 'privacy/', values);
   page('get', 'get/', values);
   for (const f of STATIC) copy(`tools/site/${f}`, f);
-  write('icon.svg', icon(apps));
+  write('icon.svg', icon({ round: 229 }));
+  // Codes and previews of apps that are no longer in the catalog are removed.
+  const ids = new Set(apps.map(x => x.id));
+  for (const [dir, ext] of [['library/a', '.json'], ['previews', '.jpg']]) {
+    for (const f of fs.readdirSync(path.join(root, 'site', dir))) if (f.endsWith(ext) && !ids.has(path.basename(f, ext))) fs.rmSync(path.join(root, 'site', dir, f));
+  }
   // The library as the iPhone app carries it, for its Explore screen: each app's name, emoji, color, line
   // of description, category and the same text its QR code holds. The app reads it from its own bundle.
   const plain = t => t.replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]);

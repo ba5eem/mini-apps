@@ -17,7 +17,7 @@ open reader/MiniReader.xcodeproj
 | # | Do this | Expect |
 |---|---|---|
 | 1 | Delete the app, install, open | The welcome screen once: mosaic, headline in Fraunces, "Get started", then the home screen. The camera question comes the first time you tap "Scan a code", not before. |
-| 2 | iPhone home screen | The name is Bitzy and the icon is the mosaic with every square in colour, none grey. |
+| 2 | iPhone home screen | The name is Bitzy and the icon is rainbow squares running off every edge, with thin black lines and three white corner marks. No white border. |
 | 3 | Point at a nano app code | A full screen in the app's colour with its name and size. Nothing runs yet. |
 | 4 | Tap Open | It plays. Close it. The same code, still in view, does not pop up again. |
 | 5 | Move away for a few seconds, point again | The found screen comes back, now saying "You already have". |
@@ -35,7 +35,7 @@ open reader/MiniReader.xcodeproj
 | 16a | Scan a code from the live library, made with the new packing | The found screen, with the same size the website shows. If it says the app is damaged, Brotli unpacking in `MiniApp.swift` is the first place to look. (Scanning confirmed on 20 December 2026.) |
 | 17 | Dark mode, and Larger Text in Settings | Everything reads; nothing is cut off. |
 | 18 | VoiceOver | The found screen, cards and bar are all read out and reachable. |
-| 19 | Look at the logo beside "bitzy" at the top of the home screen | The mosaic on a white tile, the same picture as the app icon. If it is blank, the Logo picture is missing from the asset catalog. |
+| 19 | Look at the logo beside "bitzy" at the top of the home screen | The same picture as the app icon: colour to every edge, no white border. If it is blank, the Logo picture is missing from the asset catalog. |
 | 20 | Open Pet Rock, tap Rename, type a name, OK | A box asks for the name; the rock shows it. Cancel leaves the old name. |
 | 21 | Open an app that asks before deleting (for example Acrostic Builder), delete something | A Cancel/OK question appears; Cancel keeps it, OK deletes it. |
 | H1 | Open Bitzy | The home screen, not the camera: "bitzy" top left, a black "Scan a code." card with an orange button, Paste under it, then your nano apps. Two tabs at the bottom, Home and Explore. |
@@ -90,6 +90,61 @@ The Plus shelf on the colour codes page has ten games, each a bigger version of 
 | C14 | In Mines Plus, hold a square | A flag appears after about a third of a second. |
 | C15 | In Drop Blocks Plus and Doubles Plus, swipe on the board | Pieces and tiles follow the swipe; the page itself does not scroll or bounce. |
 | C16 | Keep a Plus game, close Bitzy, open it again and play | Its best scores are still there. |
+
+## Moving codes (an experiment)
+
+On 22 December 2026 the app built with the moving-code reader and a phone read the Plus Arcade's moving code on the first attempt (M1 and M2). M3 to M9 are still to do, and the time it took was not noted.
+
+A moving code is colour codes shown one after another, for a nano app too big for one code. The colour codes page plays one for Plus Arcade, which is all ten Plus games in one nano app. Everything below is untested: the Swift was written without a Mac. The packet sums in `Beam.swift` were compiled and run on Linux against packets from `tools/beam.js`; the camera in `BeamView.swift` was not.
+
+Open the colour codes page on a computer, find "A code that moves" and press Start.
+
+| # | Do this | It should |
+|---|---|---|
+| M1 | Point Bitzy at the moving code | Within a second or two the card "Reading a moving code" appears with a bar, and the camera picture carries on (it may blink once as the camera changes). |
+| M2 | Hold steady | The bar fills and the found screen says Plus Arcade. Note how long it took. |
+| M3 | Open it and play a game, then tap "All games" | The game fills the screen above a bar at the bottom. The menu comes back and says "Played 1 time". |
+| M4 | Close it without keeping it, with the code still playing in view | The card "You just closed Plus Arcade". "Open it again" opens it at once, without reading the code again. |
+| M5 | Start again, and half-way point the phone away for ten seconds, then back | The card goes and the ordinary camera returns. Pointing back carries on from where the bar was. |
+| M6 | Start again and tap Cancel | The card goes, and stays away while the code is in view. Point away for three seconds and back: it starts again from nothing. |
+| M7 | Press Faster on the page a few times, and Slower | Find the fastest speed that still fills the bar, and note it. |
+| M8 | Point the iPhone's own Camera at the moving code and open the link | Bitzy says it is one frame of a moving code. |
+| M9 | Scan an ordinary code and a colour code afterwards | Both still open as before. |
+
+If the new camera reads nothing for six seconds, Bitzy goes back to the ordinary camera and gathers the code with that alone. It still finishes, about a third as fast, and the picture no longer blinks. If that is what you see, say so: it means the new camera isn't working.
+
+If M1 never shows the card, the ordinary camera isn't reading a frame: try Slower, or make the page bigger. If the card shows but the bar never moves or crawls, say which, and how far it got.
+
+## Dense codes (an experiment)
+
+On 22 December 2026 the app built with the dense reader and D1 passed on a phone: Orbit Plus opened from its dense code on a MacBook's own screen at about a hand's length, though not every time, and never from an external display. D2 to D7 are still to do.
+
+Since then the button takes up to three pictures by itself before giving up, a card says "Reading the picture" while it works, and a card that reports a miss has a code under it and a "Share the picture" button. When a dense code does not read, note the code, and send the picture: share it to the Mac, put it in `reader/misses/` and push it. A picture that did not read is worth more than any description of it.
+
+A dense code has no QR code in it: it is a square of colour cells in a black frame. The camera does not notice one by itself, so every read starts with the button with three circles at the top of the camera. Open `site/color/index.html` on a computer and scroll to "A code with no QR code in it". Three codes are there, one open at a time. Keep the page at its normal zoom, so the cells are drawn sharp.
+
+| | Do this | Expect |
+|---|---|---|
+| D1 | Open the first code (Orbit Plus, 3 bits a cell). Fill most of the phone's screen with it and tap the three-circles button | The shutter sounds, and after a few seconds the found screen says Orbit Plus. A build run from Xcode is slower than a released one. |
+| D2 | The same with the second (Plus Arcade, 6 bits a cell) | The found screen says Plus Arcade. Note how many tries it took. |
+| D3 | The same with the third (Plus Arcade, 9 bits a cell) | The found screen says Plus Arcade, or the card "Couldn't read this dense code". Either is worth knowing: this is the most packed one. |
+| D4 | For any that did not read: tap "Try again" on the card, closer, further, and with the page zoomed in one step | Note what, if anything, makes it read. |
+| D5 | Take a screenshot of a code on the computer, send it to the phone, and open it with the photo button | The found screen names the nano app. This tests the reader without the camera. |
+| D6 | Tap the three-circles button while pointing at a desk | Nothing opens, and no dense-code card shows. The colour-code card may show, as before. |
+| D7 | Scan an ordinary code, a colour code and the moving code afterwards | All still open as before. |
+
+Write down for each of D1 to D3: read or not, the code on the card if not, and how far the phone was from the screen.
+
+### The codes under the cards
+
+| Code | The card | What it means |
+|---|---|---|
+| `A1` | This code is damaged | The text was a nano app's, and it did not unpack. |
+| `P1` | No QR code in that photo | A saved picture held no QR code, no colour code and no dense code. |
+| `C2-Y` | Couldn't read this colour code | The first number is how many of the three layers were read. The letters are the inks still missing: M, C, Y. |
+| `D1` | No code in that picture | The picture button found no colour code, and nothing that looked like a dense code's black frame. |
+| `D2-117-6` | Couldn't read this dense code | A frame was found, but no header inside it. Then: how many cells across it seemed to be, and how many picture pixels to a cell. |
+| `D3-117-6-120-12-15-30` | Couldn't read this dense code | The header read and the data did not. After the cells and pixels: bits a channel and the rate run together (`120` is 1 bit, rate 20/32), then how far the known cells landed from where they should for red, green and blue, as a percentage of the gap between two strengths. Under 20 reads easily; the bigger the number, the worse that colour came through. |
 
 ## What did not change
 

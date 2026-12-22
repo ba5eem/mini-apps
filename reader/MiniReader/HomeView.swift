@@ -83,13 +83,21 @@ struct HomeView: View {
         .sensoryFeedback(.impact, trigger: editor.drag?.id) { _, new in new != nil }
         .sensoryFeedback(.selection, trigger: editor.folderTarget) { _, new in new != nil }
         .sheet(item: $editor.addingToHomeScreen, onDismiss: onSheetDismiss) { AddToHomeScreenView(app: $0) }
-        .alert(deleteTitle, isPresented: .constant(!editor.deleting.isEmpty)) {
+        .alert(deleteTitle, isPresented: deleteIsAsked) {
             Button("Delete", role: .destructive) { editor.deleteConfirmed() }
             Button("Cancel", role: .cancel) { editor.deleting = [] }
         } message: {
             Text(editor.deleting.count == 1 ? "Its saved data goes too. You’ll need its QR code to add it again."
                                             : "Their saved data goes too. You’ll need their QR codes to add them again.")
         }
+    }
+
+    /// Clears the question if iOS closes it without a button. It waits a moment, so the Delete
+    /// button still finds what it was asked to delete.
+    private var deleteIsAsked: Binding<Bool> {
+        Binding(get: { !editor.deleting.isEmpty }, set: { shown in
+            if !shown { Task { @MainActor in editor.deleting = [] } }
+        })
     }
 
     private var deleteTitle: String {
@@ -158,7 +166,7 @@ struct HomeView: View {
     /// Shown until the first nano app is kept.
     private var emptyShelf: some View {
         VStack(spacing: 0) {
-            Mosaic()
+            Mosaic(ink: .primary)
                 .frame(width: 120)
             Text("Nothing here yet")
                 .font(.title3.bold())

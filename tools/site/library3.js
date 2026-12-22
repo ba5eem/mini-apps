@@ -62,6 +62,7 @@ function open(id) {
   const a = byId[id];
   if (!a) return;
   current = id;
+  if (scene && scene.stopHop) scene.stopHop();
   fill(a);
   if (!sheet.open) { cameFrom = document.activeElement; sheet.showModal(); }
   sheet.scrollTop = 0;
@@ -69,7 +70,7 @@ function open(id) {
 }
 function shut() {
   current = null;
-  history.replaceState(null, '', location.pathname);
+  history.replaceState(null, '', location.pathname + location.search);
   sheet.close();
   if (cameFrom && cameFrom.isConnected) cameFrom.focus({ preventScroll: true });
 }
@@ -102,7 +103,11 @@ $('#lucky').onclick = () => {
 };
 
 // A link from the home page names its app after the #.
-const fromAddress = () => { const id = decodeURIComponent(location.hash.slice(1)); if (byId[id] && id !== current) open(id); };
+const fromAddress = () => {
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }   // an address that isn't written properly
+  if (byId[id] && id !== current) open(id);
+};
 addEventListener('hashchange', fromAddress);
 fromAddress();
 // A browser can bring back what was typed in the search box.

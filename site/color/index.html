@@ -81,6 +81,39 @@
 <details name="plus"><summary>Stack Plus <span class="mono">2.4 KB</span></summary><figure><div class="qr"><img src="stack-plus.png" width="101" height="101" style="--n:101" alt="Colour code for Stack Plus" loading="lazy"></div><figcaption class="mono">97 squares across. Stack is 0.9 KB.</figcaption></figure></details>
 </div>
 
+<h2>A code that moves</h2>
+<p>One colour code stops at 8,578 bytes. A screen doesn’t have to stop there: it can show one colour code after another, and the reader can keep what it reads until it has the whole nano app. A real iPhone has read the one below, at the speed it starts at.</p>
+<p>This is Plus Arcade: all 10 Plus games behind one menu, as one nano app of 16.8 KB. That is 2.0 times what one colour code holds. It is cut into 50 blocks of 336 bytes and shown as 70 frames, each a colour code 65 squares across.</p>
+<div class="beam" hidden data-sheet="arcade-frames.png" data-side="69" data-across="10" data-frames="70" data-speed="6">
+<div class="qr"><canvas width="69" height="69" style="--n:69" role="img" aria-label="Animated colour code for Plus Arcade"></canvas></div>
+<p class="mono" data-status aria-live="off"></p>
+<p class="row"><button data-play aria-pressed="false">Start</button><button data-slower>Slower</button><button data-faster>Faster</button></p>
+<p class="mono">It flickers quickly once started. The frames are a 135 KB picture, fetched when you press Start.</p>
+</div>
+<noscript><p>The moving code needs JavaScript to play.</p></noscript>
+<p>Each of the three colours in a frame carries a packet of its own, so a colour that doesn’t read costs a third of that frame and nothing else. The first 50 packets are the blocks themselves. Every packet after that is a different mix of about half the blocks, and any set of packets a little bigger than 50 can be untangled into the whole nano app. So the reader can start anywhere, miss frames and never has to wait for one particular frame to come round again. If every colour of every frame read, 17 frames would be enough.</p>
+<p>Bitzy is set to take a nano app of up to 100 KB this way. It only works from a screen.</p>
+
+<h2>A code with no QR code in it</h2>
+<p>Everything above is made of QR codes, and a QR code was designed in 1994 for scanners that could tell black from white and little else. This is the first code here that isn’t one. It is the newest experiment. A real iPhone has read the first of the three below, after a couple of tries; the other two haven’t been tried.</p>
+<p>A dense code is a square of colour cells in a black frame. Each cell shows red, green and blue at 2, 4 or 8 strengths, so it carries 3, 6 or 9 bits where a square of a colour code carries 3. One cell in every 16 is a colour the reader already knows; from those it works out what the camera did to the colours and the sharpness in that picture, and undoes it. The reader doesn’t decide each bit there and then. It passes on how sure it is of each one, and the error-correcting code (the kind phones and Wi-Fi use) mends the doubtful ones. A check at the end refuses anything that still came out wrong.</p>
+<p>To try one: nothing in it is a QR code, so Bitzy’s camera won’t notice it by itself. Point the camera at the code so it fills most of the screen, then press the button with three circles at the top. Or take a screenshot of the code and open it with the photo button. Each is labelled with its row in the phone checklist, D1 to D3. D1 is the most forgiving and D3 the most packed. D2 holds Plus Arcade, 16.8 KB, in one still code; above, it needs a moving one.</p>
+<div class="plus dense">
+<details name="dense" open><summary><span><b class="tag">D1</b> Orbit Plus</span> <span class="mono">2.6 KB, 3 bits a cell</span></summary><figure><p class="tagline"><b class="tag">D1</b> Scan this one for test D1.</p><div class="qr"><img src="dense-orbit-plus.png" width="125" height="125" style="--n:125" alt="Dense code for Orbit Plus" loading="lazy"></div><figcaption class="mono">117 cells across, 2 strengths of each colour, 38% of it spare for mending.</figcaption></figure></details>
+<details name="dense"><summary><span><b class="tag">D2</b> Plus Arcade</span> <span class="mono">16.8 KB, 6 bits a cell</span></summary><figure><p class="tagline"><b class="tag">D2</b> Scan this one for test D2.</p><div class="qr"><img src="dense-arcade.png" width="237" height="237" style="--n:237" alt="Dense code for Plus Arcade" loading="lazy"></div><figcaption class="mono">229 cells across, 4 strengths of each colour, 50% of it spare for mending.</figcaption></figure></details>
+<details name="dense"><summary><span><b class="tag">D3</b> Plus Arcade</span> <span class="mono">16.8 KB, 9 bits a cell</span></summary><figure><p class="tagline"><b class="tag">D3</b> Scan this one for test D3.</p><div class="qr"><img src="dense-arcade-9.png" width="193" height="193" style="--n:193" alt="Dense code for Plus Arcade" loading="lazy"></div><figcaption class="mono">185 cells across, 8 strengths of each colour, 47% of it spare for mending.</figcaption></figure></details>
+</div>
+<p>In pretend photos, a dense code of the same 177 cells as the fullest colour code held up to 28,842 bytes, 3.4 times as much, but only in the kindest pretend photos: a sharp still with every colour at full sharpness. With colour at half sharpness, which is how a phone keeps video and most photos, that setting read nothing, and 13,732 bytes (1.6 times) is what survived. These are counts of pretend photos read, at three levels of roughness.</p>
+<table>
+<thead><tr><th scope="col">Code, 177 cells across</th><th scope="col">Bytes</th><th scope="col">Sharp still</th><th scope="col">Video frame</th><th scope="col">Rough photo</th></tr></thead>
+<tbody>
+<tr><th scope="row">Colour code (three QR codes)</th><td>8,578</td><td>50 of 50</td><td>0 of 20</td><td>0 of 20</td></tr>
+<tr><th scope="row">Dense, 3 bits a cell</th><td>8,237</td><td>50 of 50</td><td>20 of 20</td><td>20 of 20</td></tr>
+<tr><th scope="row">Dense, 6 bits a cell</th><td>13,732</td><td>50 of 50</td><td>20 of 20</td><td>0 of 5</td></tr>
+<tr><th scope="row">Dense, 9 bits a cell</th><td>28,842</td><td>300 of 300</td><td>0 of 5</td><td>0 of 5</td></tr>
+</tbody>
+</table>
+
 <h2>How it works</h2>
 <p>Cyan ink soaks up red light and lets the rest through. Magenta soaks up green. Yellow soaks up blue. A camera records red, green and blue separately, so each of the three shows it a different code.</p>
 <div class="layers">
@@ -121,12 +154,15 @@
 <h2>Not known yet</h2>
 <ul>
 <li><b>How far away, and on paper.</b> Bitzy on a real iPhone has read colour codes from a computer screen down to one screen pixel to a square, held close. From how far it reads one, and how small a printed one can be, hasn’t been measured.</li>
+<li><b>How fast a moving code can go.</b> Bitzy on a real iPhone has read the one above from a computer screen, at the 6 frames a second it starts at. How many frames a second a phone can keep up with, how long a read takes, and from how far, have not been measured.</li>
+<li><b>How much a dense code holds on a real iPhone.</b> Bitzy on a real iPhone has read the smallest dense code above, at 3 bits a cell, from a laptop’s own screen at about a hand’s length. It did not read every time, and it has not read one from an external display. Whether a phone can read the ones at 6 and 9 bits a cell, which is where a dense code holds more than a colour code, is not known, nor from how far. A screen’s own dots, the camera’s sharpening and a dark screen edge in the picture are all things the pretend photos leave out.</li>
 <li><b>A real printer.</b> Nothing here has been printed. Screens are the easy case, because their red, green and blue are clean.</li>
 <li><b>Other scanners.</b> Only Bitzy can read a colour code. The iPhone’s Camera sees one third of it.</li>
 <li><b>One-ink printing.</b> Stamps, engraving and black-and-white printers can’t make one, so the black-and-white code stays.</li>
 </ul>
 </div>
 </main>
-<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer"><a href="../">Home</a><a href="../library/">Library</a><a href="../color/" aria-current="page">Colour codes</a><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../about/#support">Support</a><a href="../about/#hire">Hire me</a><a href="https://github.com/ba5eem/mini-apps">GitHub</a></nav><p class="mono">This page weighs 195 KB before pictures. All 1147 nano apps together weigh 1676 KB.</p></footer>
+<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer"><a href="../">Home</a><a href="../library/">Library</a><a href="../color/" aria-current="page">Colour codes</a><a href="../idea/">Suggest an app</a><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../about/#support">Support</a><a href="../about/#hire">Hire me</a><a href="https://github.com/ba5eem/mini-apps">GitHub</a></nav><p class="mono">This page weighs 206 KB before pictures. All 1147 nano apps together weigh 1676 KB.</p></footer>
+<script src="../color-beam.js" defer></script>
 </body>
 </html>

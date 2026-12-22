@@ -1,0 +1,40 @@
+<!--title: Suggest a nano app-->
+<!--description: Tell us the tiny app you wish existed. If it fits in a QR code, it can be built and added to the library.-->
+<!--files: idea.js-->
+<main id="main">
+<div class="page">
+<h1>What should we <em>build?</em></h1>
+<p class="lead">Tell us the tiny app you wish existed. If it fits in a QR code, it can be built and added to the library of {{ALL}}.</p>
+
+<form class="idea" id="idea" action="{{IDEA_LINK}}" method="get">
+<input type="hidden" name="template" value="app-idea.yml">
+<label for="idea-title">Give it a name, or say it in a few words</label>
+<input id="idea-title" name="title" required maxlength="80" autocomplete="off" placeholder="A tip splitter for big tables">
+
+<label for="idea-what">What should it do?</label>
+<p class="hint" id="what-hint">A sentence or two. What do you tap, and what happens?</p>
+<textarea id="idea-what" name="what" required rows="4" maxlength="1200" aria-describedby="what-hint"></textarea>
+
+<label for="idea-who">Who is it for, and where would they use it? <span class="opt">optional</span></label>
+<input id="idea-who" name="who" maxlength="200" autocomplete="off" placeholder="A café that wants a stamp card by the till">
+
+<label for="idea-category">Which shelf does it belong on?</label>
+<select id="idea-category" name="category"><option>Not sure</option>{{IDEA_CATEGORIES}}</select>
+
+<label for="idea-phone">Does it need part of the phone? <span class="opt">optional</span></label>
+<input id="idea-phone" name="phone" maxlength="120" autocomplete="off" placeholder="Camera, sound, vibration, location, motion">
+
+<label for="idea-more">Anything else? <span class="opt">optional</span></label>
+<textarea id="idea-more" name="more" rows="3" maxlength="1200"></textarea>
+
+<p class="row"><button class="full" type="submit">Continue on GitHub</button></p>
+<p class="hint" id="idea-next">This opens GitHub with your answers filled in. Sign in with a free GitHub account, check them and press Submit there. Nothing is sent from this page.</p>
+</form>
+
+<h2>What happens next</h2>
+<p>Your idea becomes a public note on <a href="{{REPO}}/issues?q=label%3A%22app+idea%22">the project’s list on GitHub</a>, where anyone can read it, so leave out anything private. GitHub emails you when someone replies, and again when the note is closed. It is closed when the app is in the library, or with a reason if it can’t be built.</p>
+
+<h2>What fits</h2>
+<p>A nano app is one small page of at most {{LIMIT}} bytes once packed. That is room for one screen that does one job: a game, a timer, a counter, a guide, a card. It can’t go online, load pictures or have accounts, and it keeps what it saves on your phone.</p>
+</div>
+</main>
