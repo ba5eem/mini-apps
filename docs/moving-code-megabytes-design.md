@@ -107,7 +107,7 @@ The settings, with the bytes a second each one offers if every packet is read. C
 
 Careful is the only one a real iPhone has read, so it is where the page starts until a phone says otherwise. Which of the others becomes the usual one is decided on the phone.
 
-**The QR maker.** The build makes QR codes with the `qrcode` package, which doesn't run in a browser as it comes, and the site takes no new dependencies and no bundler. So the page gets a small maker of its own: the packing alphabet's kind of text only, the lowest error correction only, any size from 21 to 177 squares, one mask. A test makes the same codes with the package, with the same mask, and they must match square for square.
+**The QR maker.** The build makes QR codes with the `qrcode` package, which doesn't run in a browser as it comes, and the site takes no new dependencies and no bundler. So the page gets a small maker of its own: the packing alphabet's kind of text only, the lowest error correction only, any size from 25 to 177 squares, one mask. A test makes the same codes with the package, with the same mask, and they must match square for square.
 
 ## The reader
 

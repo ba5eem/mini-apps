@@ -129,6 +129,24 @@ const icon = ({ round = 0 } = {}) => {
 };
 exports.mosaic = mosaic; exports.loadApp = loadApp; exports.icon = icon;
 
+// The sender for a file by moving code (docs/moving-code-megabytes-design.md): one file with its style and
+// script inside it, which loads nothing. Its first lines let only that one style and that one script run, by
+// their fingerprints, and forbid everything else, so it can't fetch or send. It is not wrapped like the other
+// pages, because it has to work saved to a disk with none of the site beside it.
+function sendPage() {
+  const { FILE_LIMIT } = require('./pack'), named = s => s.replaceAll('Mini Reader', readerName);
+  const script = named(['qr-make.js', 'send-core.js', 'send.js'].map(f => read('tools/site', f).trim()).join('\n'));
+  if (/<\/script/i.test(script)) throw new Error('The sender page\'s script would end early.');
+  const hash = text => `'sha256-${require('crypto').createHash('sha256').update(text).digest('base64')}'`;
+  let html = named(read('tools/site', 'send.html')).replace(/\{\{(FILE_MB|SITE|REPO)\}\}/g, (m, key) => ({ FILE_MB: FILE_LIMIT / 1e6, SITE, REPO })[key]);
+  const style = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+  const csp = `default-src 'none'; script-src ${hash(script)}; style-src ${hash(style)}; base-uri 'none'; form-action 'none'`;
+  html = html.replace('{{CSP}}', csp).replace('{{SCRIPT}}', () => script);
+  // The page says its own weight, and saying it must not change it by enough to matter.
+  return html.replace('{{PAGE_KB}}', Math.round(Buffer.byteLength(html) / 1000));
+}
+exports.sendPage = sendPage;
+
 // The library is one big code. It is `wide` squares across, with three 3 by 3 corners taken, so it needs this many rows.
 const rowsFor = (count, wide) => Math.ceil((count + 27) / wide);
 const NARROW = 12;   // squares across on a phone. On a wide screen the code is as close to square as it can be.
@@ -357,6 +375,7 @@ if (require.main === module) (async () => {
   page('about', 'about/', values);
   page('privacy', 'privacy/', values);
   page('get', 'get/', values);
+  write('send/index.html', sendPage());
   for (const f of STATIC) copy(`tools/site/${f}`, f);
   write('icon.svg', icon({ round: 229 }));
   // Codes and previews of apps that are no longer in the catalog are removed.
