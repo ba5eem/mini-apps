@@ -1,5 +1,6 @@
 /* The colour codes page. Pictures of codes are one pixel to a square, so they are scaled by whole numbers to stay sharp. */
-.color .qr{box-shadow:0 0 0 1px var(--line)}
+/* A code wider than the phone scrolls inside its own frame, so its squares stay whole and the page stays put. */
+.color .qr{box-shadow:0 0 0 1px var(--line);overflow-x:auto}
 .color .qr img{width:calc(var(--n)*2px);max-width:none;height:auto;image-rendering:pixelated}
 .color figure{width:fit-content;max-width:100%}
 .color figcaption{margin-top:10px}
