@@ -1,13 +1,13 @@
 # 500 ideas for new Plus games
 
-The ten marked ✅ are built and in the library, under Plus. The rest are ideas only. They were checked by hand against the names and descriptions of the games in `apps/catalog.json` in December 2026. Some share a theme with an existing game, but each plays differently.
+The ten marked ✅ are built and in the library, under Games. They came out first as Plus games in colour codes, but on 22 December 2026 the owner could open only Hill Rider on a phone, so each was rebuilt under 2 KB with an ordinary black-and-white code. **Build new games that way first**: a colour code near 105 squares can't be counted on. The rest are ideas only. They were checked by hand against the names and descriptions of the games in `apps/catalog.json` in December 2026. Some share a theme with an existing game, but each plays differently.
 
 - ★ marks the 61 to build first: rules people already know, and enough depth to come back to.
 - † marks the 43 most likely to go over the size limit, because of word lists, a computer opponent, real physics or many parts. A smaller version may still fit.
 
 ## What a Plus game has to fit
 
-- About 2.9 KB packed, so its colour code stays within 105 squares (`WIDEST` in `tools/build-site.js`). The first twenty pack to between 2.3 and 2.9 KB, from 4.8 to 6.2 KB of HTML.
+- About 2.9 KB packed, so its colour code stays within 105 squares (`WIDEST` in `tools/build-site.js`). That width is no promise that a phone will read it.
 - A new game goes in `apps/color/<id>.html` and doesn't need a small version. Only a bigger version of a library game is called `<id>-plus.html`.
 - The marks and the fit are judgements. The only real test is to build one and pack it.
 
@@ -321,7 +321,7 @@ The ten marked ✅ are built and in the library, under Plus. The rest are ideas 
 
 ## Cards, dice and casino-style
 
-276. ★ **Klondike** ✅: The solitaire everyone knows, with undo and draw one or three.
+276. ★ **Klondike** ✅: The solitaire everyone knows, with undo.
 277. ★ **FreeCell** †: Every card face up. Nearly every deal can be won.
 278. ★ **Spider** †: One or two suits, eight runs to clear.
 279. **Pyramid**: Pair cards that add to thirteen and clear the pyramid.

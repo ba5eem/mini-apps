@@ -16,7 +16,7 @@ Every picture opens the library, where you can scan the app's code.
 
 **Plus**
 
-Bigger games, with levels, power-ups, saved scores and sound. Some are library games rebuilt, and the rest only come this way. They are 2 to 3 KB, so their codes are in colour, which is still an experiment: only Bitzy can read them.
+Bigger games, with levels, power-ups, saved scores and sound. They are library games rebuilt, at 2 to 3 KB, so their codes are in colour, which is still an experiment: only Bitzy can read them, and not every one has been read by a real iPhone. The game each came from has an ordinary code.
 
 <!--plus-->
 <table><tr>
@@ -31,18 +31,6 @@ Bigger games, with levels, power-ups, saved scores and sound. Some are library g
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#runner-plus"><img src="apps/previews/runner-plus.jpg" width="110" alt="Runner Plus"></a><br><b>Runner Plus</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#merge-plus"><img src="apps/previews/merge-plus.jpg" width="110" alt="Doubles Plus"></a><br><b>Doubles Plus</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#mines-plus"><img src="apps/previews/mines-plus.jpg" width="110" alt="Mines Plus"></a><br><b>Mines Plus</b></td>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fruitmerge"><img src="apps/previews/fruitmerge.jpg" width="110" alt="Fruit Merge"></a><br><b>Fruit Merge</b></td>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#blockfit"><img src="apps/previews/blockfit.jpg" width="110" alt="Block Fit"></a><br><b>Block Fit</b></td>
-</tr><tr>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#gemswap"><img src="apps/previews/gemswap.jpg" width="110" alt="Gem Swap"></a><br><b>Gem Swap</b></td>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#klondike"><img src="apps/previews/klondike.jpg" width="110" alt="Klondike"></a><br><b>Klondike</b></td>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#hillrider"><img src="apps/previews/hillrider.jpg" width="110" alt="Hill Rider"></a><br><b>Hill Rider</b></td>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#rocksplitter"><img src="apps/previews/rocksplitter.jpg" width="110" alt="Rock Splitter"></a><br><b>Rock Splitter</b></td>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pocketdungeon"><img src="apps/previews/pocketdungeon.jpg" width="110" alt="Pocket Dungeon"></a><br><b>Pocket Dungeon</b></td>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pegshot"><img src="apps/previews/pegshot.jpg" width="110" alt="Peg Shot"></a><br><b>Peg Shot</b></td>
-</tr><tr>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fivedice"><img src="apps/previews/fivedice.jpg" width="110" alt="Five Dice"></a><br><b>Five Dice</b></td>
-<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#sungka"><img src="apps/previews/sungka.jpg" width="110" alt="Sungka"></a><br><b>Sungka</b></td>
 </tr></table>
 <!--/plus-->
 
@@ -723,6 +711,17 @@ Bigger games, with levels, power-ups, saved scores and sound. Some are library g
 </tr><tr>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#railswitch"><img src="apps/previews/railswitch.jpg" width="110" alt="Rail Switch"></a><br><b>Rail Switch</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dash"><img src="apps/previews/dash.jpg" width="110" alt="Dash Line"></a><br><b>Dash Line</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fruitmerge"><img src="apps/previews/fruitmerge.jpg" width="110" alt="Fruit Merge"></a><br><b>Fruit Merge</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#blockfit"><img src="apps/previews/blockfit.jpg" width="110" alt="Block Fit"></a><br><b>Block Fit</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#gemswap"><img src="apps/previews/gemswap.jpg" width="110" alt="Gem Swap"></a><br><b>Gem Swap</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#klondike"><img src="apps/previews/klondike.jpg" width="110" alt="Klondike"></a><br><b>Klondike</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#hillrider"><img src="apps/previews/hillrider.jpg" width="110" alt="Hill Rider"></a><br><b>Hill Rider</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#rocksplitter"><img src="apps/previews/rocksplitter.jpg" width="110" alt="Rock Splitter"></a><br><b>Rock Splitter</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pocketdungeon"><img src="apps/previews/pocketdungeon.jpg" width="110" alt="Pocket Dungeon"></a><br><b>Pocket Dungeon</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pegshot"><img src="apps/previews/pegshot.jpg" width="110" alt="Peg Shot"></a><br><b>Peg Shot</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fivedice"><img src="apps/previews/fivedice.jpg" width="110" alt="Five Dice"></a><br><b>Five Dice</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#sungka"><img src="apps/previews/sungka.jpg" width="110" alt="Sungka"></a><br><b>Sungka</b></td>
 </tr></table>
 
 **Utilities**
@@ -1416,7 +1415,7 @@ Bitzy also blocks nano apps from reaching the internet, and gives each one its o
 
 Start from any file in [`apps/`](apps) and keep to these rules:
 
-- **Stay small.** The packed app has to fit in 2,854 bytes. The ones here use between 775 and 2,948. The smaller it is, the smaller its code can be printed.
+- **Stay small.** The packed app has to fit in 2,854 bytes. The library's use between 511 and 1,987. The smaller it is, the smaller its code can be printed.
 - **Bring everything.** No images, libraries, fonts or links, because nothing can be downloaded.
 - **Give it a face.** Add a `<title>`, plus an icon and a color, with no quotes around the values:
   ```html
