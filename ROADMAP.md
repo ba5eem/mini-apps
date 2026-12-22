@@ -8,6 +8,17 @@
 | 4 | iPhone app | Plan approved and written (`docs/ios-app-audit-and-plan.md`). Not yet built: it needs a Mac with Xcode. Checklist in `reader/TESTING.md`. |
 | 5 | Polish and validation | Not started. |
 
+## Beside the redesign: a file with no radio
+
+An experiment, written on 22 December 2026 and not yet tried on a phone: a file of up to 5 MB sent from a computer's screen to the iPhone by moving code, with no Wi-Fi, Bluetooth or signal. The design is `docs/moving-code-megabytes-design.md`.
+
+| Step | Status |
+|---|---|
+| Packets and sums for a file | Done, with checks (`node tools/send-test.js`). |
+| The sending page, `/send/` | Done, with checks in a test browser. Linked from `/color/` only. |
+| The reader | Written. Not built on the Mac, not tried on a phone. Rows S1 to S17 of `reader/TESTING.md`. |
+| The usual setting, the real speeds, and what to say in public | Waits for the phone. |
+
 ## Before launch, outside the redesign
 
 - Read Apple's guideline 4.7 on mini apps in full and check Bitzy against it.

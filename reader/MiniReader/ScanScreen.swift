@@ -23,6 +23,8 @@ struct ScanScreen: View {
         case denseMissed(Dense.Miss, picture: URL?)
         /// A picture has been asked for and is being read.
         case working
+        /// A file came by moving code, but what arrived doesn't match its own fingerprint.
+        case fileDamaged
     }
 
     /// False while something else is in front, so the camera rests.
@@ -41,8 +43,10 @@ struct ScanScreen: View {
     @State private var colorFresh = 0
     /// The just-closed nano app whose card the person dismissed, so the card doesn't come straight back.
     @State private var hushed: String?
-    /// A moving code being gathered, a few packets from each video frame (see `Beam`).
-    @State private var beam: BeamCollector?
+    /// Gathers a moving code, a few packets from each video frame, away from the main thread (see `Beam`).
+    @State private var gatherer = BeamGatherer()
+    /// A file that has just arrived by moving code, shown until the person is done with it.
+    @State private var received: BeamFile?
     /// True while the camera that reads moving codes is the one running.
     @State private var isReceiving = false
     @State private var lastPacket = Date.distantPast
@@ -69,8 +73,8 @@ struct ScanScreen: View {
             .overlay(alignment: .top) { topBar }
             .overlay(alignment: .bottom) {
                 VStack(alignment: .trailing, spacing: 12) {
-                    if isReceiving, let beam {
-                        receiving(beam).transition(.move(edge: .bottom).combined(with: .opacity))
+                    if isReceiving, let progress = gatherer.progress {
+                        receiving(progress).transition(.move(edge: .bottom).combined(with: .opacity))
                     } else if let notice {
                         // The picture button stays at the bottom right, above a card when one shows.
                         pictureButton
@@ -111,6 +115,21 @@ struct ScanScreen: View {
             }
             .onChange(of: isActive) { _, active in
                 if active { pause.value.resume() } else { isReceiving = false; plainOnly = false }
+            }
+            // A moving code that has all arrived: a nano app to open, or a file to show.
+            .onChange(of: gatherer.arrivals) { _, _ in
+                if let arrival = gatherer.arrival { arrived(arrival) }
+            }
+            // A long read shouldn't end with the screen going dark.
+            .onChange(of: isReceiving) { _, receiving in UIApplication.shared.isIdleTimerDisabled = receiving }
+            .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+            .fullScreenCover(item: $received) { file in
+                FileFoundView(file: file) {
+                    received = nil
+                    // The code is likely still playing in front of the camera. It stays quiet until it has
+                    // been out of view for a while.
+                    if let turnedDown = refused { refused = (turnedDown.stream, .now) }
+                }
             }
             // Coming back from Settings, where the camera may just have been allowed.
             .onChange(of: scenePhase) { _, phase in
@@ -154,7 +173,7 @@ struct ScanScreen: View {
         } else if cameraStatus == .authorized && isReceiving && !plainOnly {
             BeamView(onTexts: { beamReads += 1; read($0, fromCamera: true) })
         } else if cameraStatus == .authorized {
-            ScannerView(isActive: isActive && scenePhase == .active, colorRetry: colorRetry, colorFresh: colorFresh,
+            ScannerView(isActive: isActive && scenePhase == .active && received == nil, colorRetry: colorRetry, colorFresh: colorFresh,
                         onScan: { read($0, fromCamera: !$1) },
                         onColorMiss: { if isActive { notice = .colorMissed($0) } },
                         onDense: { if isActive { open($0, picture: $1, asked: $2) } },
@@ -254,6 +273,11 @@ struct ScanScreen: View {
                 }
                 .buttonStyle(.ink)
                 .padding(.top, 6)
+            case .fileDamaged:
+                Text("The file didn’t arrive whole").font(.headline)
+                Text("What arrived doesn’t match its fingerprint, so Bitzy has thrown it away. Keep the code in view and it will be read again.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                code("F1")
             case .working:
                 Text("Reading the picture").font(.headline)
                 ProgressView().padding(.vertical, 4)
@@ -328,16 +352,20 @@ struct ScanScreen: View {
     }
 
     /// What shows while a moving code is being gathered.
-    private func receiving(_ beam: BeamCollector) -> some View {
+    private func receiving(_ beam: BeamProgress) -> some View {
         VStack(spacing: 8) {
-            Text("Reading a moving code").font(.headline)
-            ProgressView(value: beam.progress)
+            Text(beam.isFile ? "Receiving a file" : "Reading a moving code").font(.headline)
+            ProgressView(value: beam.fraction)
             // The percent sign comes from the formatter: typed into this text it would be read as a placeholder.
-            Text("\(beam.progress.formatted(.percent.precision(.fractionLength(0)))). Keep the whole code in view.")
+            Text("\(beam.fraction.formatted(.percent.precision(.fractionLength(0)))) of \(beam.sizeText). Keep the whole code in view.")
                 .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
+            // How fast it is going and how long is left, once a few seconds have shown that.
+            if let speed = beam.speedText {
+                Text(speed).font(.footnote.monospaced()).foregroundStyle(.secondary)
+            }
             Button("Cancel") {
                 refused = (beam.stream, Date.now)
-                self.beam = nil
+                gatherer.drop()
                 isReceiving = false
             }
             .font(.subheadline.weight(.semibold))
@@ -351,10 +379,13 @@ struct ScanScreen: View {
         .background(Color(.systemBackground), in: .rect(cornerRadius: 24))
     }
 
-    /// Takes in packets of a moving code from either camera, and opens the nano app once it is whole.
+    /// Takes in packets of a moving code from either camera. The gatherer does the sums and says when
+    /// the whole of it has arrived.
     private func receive(_ packets: [BeamPacket]) {
+        var wanted: [BeamPacket] = []
         for packet in packets {
-            // One that was just turned down stays quiet while it is still in view.
+            // One that was just turned down, or a file that was just received, stays quiet while it is
+            // still in view.
             if let turnedDown = refused, turnedDown.stream == packet.stream {
                 if Date.now.timeIntervalSince(turnedDown.seen) < 3 {
                     refused?.seen = .now
@@ -362,8 +393,8 @@ struct ScanScreen: View {
                 }
                 refused = nil
             }
-            // One already gathered opens from memory, unless it was only just closed.
-            if let done = beamed, done.stream == packet.stream {
+            // A nano app already gathered opens from memory, unless it was only just closed.
+            if let done = beamed, done.stream == packet.stream, !packet.isFile {
                 if pause.value.shouldSkip(done.found.id) {
                     if hushed != done.found.id { notice = .justClosed(done.found) }
                 } else {
@@ -374,25 +405,39 @@ struct ScanScreen: View {
                 }
                 return
             }
-            if beam?.stream != packet.stream || beam?.length != packet.length { beam = BeamCollector(packet) }
-            beam?.add(packet)
-            if beam != nil {
-                lastPacket = .now
-                notice = nil
-                isReceiving = true
-            }
+            // Too big, or empty: left alone, as it was before files.
+            if BeamCollector.takes(packet) { wanted.append(packet) }
         }
-        guard let whole = beam, whole.isComplete else { return }
-        beam = nil
+        guard !wanted.isEmpty else { return }
+        lastPacket = .now
+        notice = nil
+        isReceiving = true
+        gatherer.take(wanted)
+    }
+
+    /// A moving code has all arrived.
+    private func arrived(_ arrival: BeamArrival) {
         isReceiving = false
-        guard let data = whole.data(), let app = try? MiniApp(packed: data) else {
-            notice = .damaged
-            return
+        // If the camera is no longer in front, what arrived is let go.
+        guard isActive else { return }
+        switch arrival {
+        case .app(let stream, let packed):
+            guard let app = try? MiniApp(packed: packed) else {
+                notice = .damaged
+                return
+            }
+            let found = Found(app: app, size: packed.count)
+            beamed = (stream, found)
+            hushed = nil
+            onFound(found)
+        case .file(let stream, let file):
+            // Its code stays quiet while the file is on show, and after, until it has been out of view.
+            refused = (stream, .now)
+            notice = nil
+            received = file
+        case .damaged(let isFile):
+            notice = isFile ? .fileDamaged : .damaged
         }
-        let found = Found(app: app, size: data.count)
-        beamed = (whole.stream, found)
-        hushed = nil
-        onFound(found)
     }
 
     /// Opens the nano app a dense code held, or says that the code didn't read.
@@ -427,7 +472,8 @@ struct ScanScreen: View {
     }
 
     private func read(_ texts: [String], fromCamera: Bool) {
-        guard isActive else { return }
+        // Nothing is read while a file that just arrived is on show.
+        guard isActive, received == nil else { return }
         // Whatever was read answers a picture that was asked for.
         if notice == .working { notice = nil }
         var texts = texts
