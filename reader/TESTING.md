@@ -61,7 +61,7 @@ open reader/MiniReader.xcodeproj
 | E15 | Open one app three times and another once, then Edit, Most Used First | No folders. Favorites, then the first, then the second, then the others. Opens are counted from this build on. |
 | E16 | Edit, Move or Delete Apps | The icons wiggle and everything from H4 works. |
 | E17 | Top right menu in Explore | Plus is the first category under Everything, then the others by name. |
-| E18 | Pick Plus, swipe through all ten, Install and Open each | Each one installs and plays with sound. The size on the page is between 2 and 3 KB, and 8.5 KB for Sky Defense Plus. |
+| E18 | Pick Plus, swipe through all ten, Install and Open each | Each one installs and plays with sound. The size on the page is between 2 and 3 KB. |
 | E19 | On the website's library, on the phone, open a Plus game and tap Add | Bitzy opens with that game. If not, Copy and then Paste in Bitzy works. |
 
 ## Colour codes (an experiment)
@@ -102,10 +102,6 @@ The Plus shelf on the colour codes page has ten games, each a bigger version of 
 | C14 | In Mines Plus, hold a square | A flag appears after about a third of a second. |
 | C15 | In Drop Blocks Plus and Doubles Plus, swipe on the board | Pieces and tiles follow the swipe; the page itself does not scroll or bounce. |
 | C16 | Keep a Plus game, close Bitzy, open it again and play | Its best scores are still there. |
-| C17 | Scan the Sky Defense Plus code, from the colour codes page and from the library page | The found screen says Sky Defense Plus. It is the first full colour code (177 squares across), so note how close the phone had to be and how many tries it took. |
-| C18 | Play Sky Defense Plus with one finger, then tap anywhere with a second finger | The ship follows the finger without lagging, the music plays, and the second finger sets off the blast. |
-| C19 | In Sky Defense Plus, get to wave 3, leave the game and Bitzy, and open it again | "Continue wave 3" is there, with the same score, lives and upgrades. |
-| C20 | Play Sky Defense Plus to the first boss (wave 5) and past it | The game stays smooth. Note whether it is too easy or too hard. |
 
 ## Moving codes (an experiment)
 
@@ -160,6 +156,8 @@ Open `site/color/index.html` on a computer and scroll to "A code that isn't a QR
 | D9 | Tap the three-circles button while pointing at a desk | The card "No code in that picture", code D1. |
 | D10 | Point the iPhone's own Camera at a dense code and tap the link if one is offered | Bitzy says it is the marker in the middle of a dense code, and to point Bitzy's camera at the whole code. |
 | D11 | Scan an ordinary code, a colour code and the moving code afterwards | All still open as before. |
+
+On 22 December 2026 a 5 KB game in a dense code 105 cells across, at 6 bits a cell, did not read on a phone. The error code was not noted.
 
 Write down for each of D1 to D5: opened by pointing, opened with the button, or not, the code on the card if not, and how far the phone was from the screen.
 
