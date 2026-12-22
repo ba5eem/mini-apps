@@ -4,7 +4,7 @@
   { "file": "flap-plus.html", "about": "Flap with coins to chain, gates that move and breathe, shields, slow time and a level every eight gates.", "uses": "vibration" },
   { "file": "snake-plus.html", "about": "Snake with three lives, new walls every seven apples and power-ups that don't wait. Eat quickly to chain.", "uses": "vibration" },
   { "file": "bricks-plus.html", "about": "Bricks with exploding bricks, tough bricks, extra balls and a fireball. Five wall patterns, faster every level.", "uses": "vibration" },
-  { "file": "invaders-plus.html", "about": "Sky Defense as a whole adventure: five worlds, five bosses, seven kinds of enemy, an upgrade after every wave, and music. It saves your run.", "uses": "vibration" },
+  { "file": "invaders-plus.html", "about": "Sky Defense as a whole adventure: five worlds, five bosses, five kinds of enemy, an upgrade after every wave, and music. It saves your run." },
   { "file": "dropblocks-plus.html", "about": "Drop Blocks with a hold box, two pieces of warning, a landing shadow and bigger scores for rows in a run.", "uses": "vibration" },
   { "file": "runner-plus.html", "about": "Runner with a double jump, birds to stomp, coins to chain, a magnet and a shield, through five places.", "uses": "vibration" },
   { "file": "merge-plus.html", "about": "Doubles on a 4 by 4 or 5 by 5 board, with five undos. It saves your game, so you can come back to it.", "uses": "vibration" },

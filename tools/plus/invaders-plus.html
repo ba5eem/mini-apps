@@ -1,235 +1,168 @@
-<!DOCTYPE html><meta charset=utf-8><title>Sky Defense Plus</title><meta name=icon content=👾><meta name=theme-color content=#0b0b1e><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#0b0b1e;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
-let x=c.getContext('2d'),M=Math,r=M.random,U=M.abs,P=M.PI*2,k,z,W=0,H=0,top0,last=0,A,out,clock=0
-let min=M.min,max=M.max,lim=(v,a,b)=>max(a,min(b,v)),near=(a,b,d)=>M.hypot(a.x-b.x,a.y-b.y)<d
-// Sprites, in the order enemies 0 to 7, the saucer, your ship and the five bosses: the left half of each picture, one row after another, in hex. Eight squares wide, or twelve for a boss.
-let ART='10081f377f5f500c 1f7fffcfcfff7f3321 030f3f7873783f0b11 80c1e3ff7f3b0f070301 3c7effcfcfff7e34 0f304f9f999f4f300f 01c3673ffffc7f1f0709 0c1f371f09 071f3fffdb7f19 0101030307272f7fef9f0d 00f03f1ff7fff3ff38ffffff7bf71f21d209 07f1e039f73fe78cf3cf3e7873f39f1e007f088108 300780cc0c00e1f77f3ff0e73e77ffcff9bf31f233 00701f07b0ef1f737d3ff77b7df6fb3df3ef1be0fb03f00d 00100701f07f1e67fffffdb6fff7ff1ff33f21e20c004'.split(' ')
-let COL=['#5f8','#cde','#f66','#fa4','#d7f','#4cf','#f7b','#d7f','#f8b','#7ef']
-// The five worlds: name, sky top, sky bottom, land, light, boss name, boss color, chords.
-let WORLD=[['Night City','#0b0b2e','#3a2a6e','#0a0a20','#fd8','The Warden','#f55',[0,0,-4,-2]],['Cloud Deck','#2b1244','#e0705a','#5a2a55','#fc9','The Watcher','#fb4',[0,5,-2,3]],['Ice Moon','#04202e','#2f7f98','#0b3344','#cff','Frost Claw','#6ef',[0,-4,3,-2]],['Ember Storm','#1c0508','#8e2a12','#200608','#f84','The Hive','#fd4',[0,1,0,-2]],['The Void','#05020f','#3c0f52','#0a0316','#d9f','Mothership','#f4d',[0,-1,3,-4]]]
-let UPS=[['⚡','Rapid fire','Shoot faster',5],['💥','Power','Shots hit harder',5],['🔱','Extra barrel','One more shot',3],['📐','Side guns','Shots fan out',3],['🚀','Missiles','They find a target',4],['🛸','Drone','It shoots too',2],['🗡️','Piercing','Shots pass through',2],['🛡️','Shield','Takes a hit, recharges',3],['🧲','Magnet','More drops',2],['☀️','Nova','One more blast',99],['❤️','Repair','One more life',99]]
-let mode=0,wait=0,pause=0,V=1,s=0,hp=3,nova=1,u=Array(11).fill(0),m=1,ct=0,hi=[],D={music:1},cards=[],btn=[]
-let X,Y,finger=null,fx,fy,inv=0,sh=0,shT=0,fire=0,mis=0,over=0,hurtN=0
-let E=[],shots=[],Q=[],drops=[],B=[],rings=[],beams=[],words=[],saucer=0,sauT=9,boss=0,ox=0,oy=0,quiet=0,shake=0,slow=0,msg='',sub='',mt=0,clear=0
-try{hi=JSON.parse(localStorage.invadersplus||'[]')}catch(e){}
-try{D=JSON.parse(localStorage.skyplus)||D}catch(e){}
-let keep=()=>{try{localStorage.skyplus=JSON.stringify(D);localStorage.invadersplus=JSON.stringify(hi)}catch(e){}}
-let saveRun=shop=>{D.run={V,s,hp,nova,u,shop};keep()}
+<!DOCTYPE html><meta charset=utf-8><title>Sky Defense Plus</title><meta name=icon content=👾><meta name=theme-color content=#113><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#113;overflow:hidden;touch-action:none;-webkit-user-select:none}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,r=M.random,U=M.abs,P=M.PI*2,sin=M.sin,cos=M.cos,min=M.min,max=M.max,far=(o,a=X,b=Y)=>M.hypot(o.x-a,o.y-b),lim=(v,a,b)=>max(a,min(b,v)),k,z,W,H,top0,last=0,A,clock=0
+// Sprites, in the order enemies 0 to 4, your ship and the five bosses: the left half of each picture, one row after another, in hex. Eight squares wide, or twelve for a boss.
+let ART='10081f377f5f500c 1f7fffcfcfff7f3321 030f3f7873783f0b11 80c1e3ff7f3b0f070301 3c7effcfcfff7e34 0101030307272f7fef9f0d 00f03f1ff7fff3ff38ffffff7bf71f21d209 07f1e039f73fe78cf3cf3e7873f39f1e007f088108 300780cc0c00e1f77f3ff0e73e77ffcff9bf31f233 00701f07b0ef1f737d3ff77b7df6fb3df3ef1be0fb03f00d 00100701f07f1e67fffffdb6fff7ff1ff33f21e20c004'.split(' ')
+// The five worlds: name, sky top, sky bottom, land, light, boss color, where the sun is and how big.
+let WORLD=[['Night City','#113','#437','#112','#fd8','#f55',.8,.3,26],['Cloud Deck','#214','#e76','#a56','#fc9','#fb4',.3,.6,60],['Ice Moon','#023','#389','#134','#cff','#6ef',.3,.3,44],['Ember Storm','#200','#931','#200','#f84','#fd4',.6,.8,70],['The Void','#001','#415','#001','#a4f','#f4d',.7,.3,54]]
+// Upgrades: picture, name, how many times you can take it.
+let UPS=[['⚡','Rapid fire',5],['💥','More power',5],['🔱','Extra barrel',3],['📐','Side guns',3],['🔵','Shield',3],['☀','One more blast',99],['♥','One more life',5]]
+// Enemies: 0 plain, 1 armored, 2 aims, 3 dives, 4 splits in two. Their color, strength and points, and who is in each world.
+let COL=['#5f8','#cde','#f66','#fa4','#d7f','#7ef'],HP=[1,3,2,2,3],CAST=['0123','3342','1324','3412','2143']
+// mode: 0 title, 1 playing, 2 picking an upgrade
+let mode=0,wait=0,pause=0,V=1,s=0,hp,nova,u=[],m=1,ct=0,D={best:0},cards=[],btn=[],ly
+let X=0,Y,finger=null,fx,fy,inv,sh,shT,fire,hurtN,E=[],shots=[],Q=[],drops=[],B=[],beams=[],quiet,shake=0,msg,sub,mt=0,clear=0
+try{D.best=JSON.parse(localStorage.invadersplus||'[]')[0]||0;D=JSON.parse(localStorage.skyrun)}catch(e){}
+let save=()=>{try{localStorage.skyrun=JSON.stringify(D)}catch(e){}}
+let world=()=>((V-1)/5|0)%5,hard=()=>1+V*V/99+V/5
 
 // Sound: short sweeps for the game, and a small band that plays along.
-let wake=()=>{try{if(!A){A=new AudioContext;out=A.createGain();out.gain.value=.8;out.connect(A.destination)}A.state=='running'||A.resume()}catch(e){}}
-let note=(f,at,z,y,o,to=1)=>{let O=A.createOscillator(),G=A.createGain();O.type=y;O.frequency.setValueAtTime(f,at);O.frequency.exponentialRampToValueAtTime(f*to,at+z);G.gain.setValueAtTime(o,at);G.gain.exponentialRampToValueAtTime(.001,at+z);O.connect(G).connect(out);O.start(at);O.stop(at+z)}
-let S=(f,z=.15,y='sine',o=.2,to=1.5)=>A&&note(f,A.currentTime,z,y,o,to)
-let buzz=h=>{try{self.mini&&mini('buzz',h)}catch(e){}}
+let S=(f,z=.15,o=.1,at=A?A.currentTime:0)=>{if(!A)return;let O=A.createOscillator(),G=A.createGain();O.type='triangle';O.frequency.value=f;G.gain.setValueAtTime(o,at);G.gain.linearRampToValueAtTime(0,at+z);O.connect(G).connect(A.destination);O.start(at);O.stop(at+z)}
 let beat=0,beatAt=0
-let band=()=>{if(!A||!D.music||A.state!='running')return
-let now=A.currentTime,w=WORLD[world()],len=60/(boss?150:112+world()*6)/4
-if(beatAt<now)beatAt=now+.05
-while(beatAt<now+.2){let i=beat++,q=i%16,root=55*2**((w[7][(i>>4)%4]+world()*2)/12),up=[0,7,12,15,19,15,12,7][(i*(boss?3:1)+(i>>5))%8]
-q%4<1&&note(130,beatAt,.12,'sine',.25,.3)
-q%4==2&&note(root,beatAt,.18,'triangle',.22)
-if(i%2<1||boss)note(root*4*2**(up/12),beatAt,.12,'square',.022)
-beatAt+=len}}
+let band=()=>{if(A)for(beatAt=max(beatAt,A.currentTime);beatAt<A.currentTime+.2;beatAt+=.12-world()*.005){let q=beat++,f=55*2**((world()*2+[0,5,-2,3][(q>>4)%4])/12)
+q%2||S(f*(q%4?4:2),.18,.2,beatAt)
+S(f*4*2**([0,7,12,15,19,15,12,7][(q*3+(q>>5))%8]/12),.1,.05,beatAt)}}
 
-let world=()=>((V-1)/5|0)%5,loop=()=>(V-1)/25|0
-let sprites={}
-let sprite=(i,f)=>{let key=i+f;if(sprites[key])return sprites[key]
-let n=i>9?3:2,rows=ART[i].match(RegExp('.{'+n+'}','g')),a=n*8,p=6,q=document.createElement('canvas'),g=q.getContext('2d');q.width=(a+4)*p;q.height=(rows.length+4)*p
-g.fillStyle=f;g.shadowColor=f;g.shadowBlur=9
-rows.map((h,j)=>{let v=parseInt(h,16);for(let b=0;b<n*4;b++)if(v>>n*4-1-b&1){g.fillRect((b+2)*p,(j+2)*p,p+.5,p+.5);g.fillRect((a+1-b)*p,(j+2)*p,p+.5,p+.5)}})
-if(f!='#fff'){g.shadowBlur=0;g.globalCompositeOperation='source-atop';let l=g.createLinearGradient(0,0,0,q.height);l.addColorStop(0,'#fff9');l.addColorStop(.45,'#fff0');l.addColorStop(1,'#000a');g.fillStyle=l;g.fillRect(0,0,q.width,q.height)}
-return sprites[key]=q}
-let draw=(i,f,X,Y,w,turn=0)=>{let q=sprite(i,f),n=i>9?24:16,a=w*(n+4)/n,h=a*q.height/q.width;x.save();x.translate(X,Y);turn&&x.rotate(turn);x.drawImage(q,-a/2,-h/2,a,h);x.restore()}
 let R=(X,Y,a,h,f)=>{x.fillStyle=f;x.fillRect(X,Y,a,h)}
-let C=(X,Y,z,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,max(0,z),0,P);x.fill()}
-let O=(X,Y,z,f,y=2)=>{x.strokeStyle=f;x.lineWidth=y;x.beginPath();x.arc(X,Y,max(0,z),0,P);x.stroke()}
-let T=(t,X,Y,z,f='#fff',al='center',b='bold ')=>{x.textAlign=al;x.fillStyle=f;x.font=b+z+'px system-ui';x.fillText(t,X,Y)}
-let Tc=(t,y,z,f)=>T(t,W/2,y,z,f)
+let C=(X,Y,z,f)=>{x.fillStyle=f;x.beginPath();x.arc(X,Y,z,0,P);x.fill()}
+let O=(X,Y,z,f)=>{x.strokeStyle=f;x.lineWidth=2;x.beginPath();x.arc(X,Y,z,0,P);x.stroke()}
+let T=(t,X,Y,z,f='#fff')=>{x.textAlign='center';x.fillStyle=f;x.font=`bold ${z}px system-ui`;x.fillText(t,X,Y)}
 let Al=a=>x.globalAlpha=a
-let box=(X,Y,a,h,f,l)=>{x.beginPath();x.roundRect(X,Y,a,h,14);x.fillStyle=f;x.fill();if(l){x.strokeStyle=l;x.lineWidth=2;x.stroke()}}
-let button=(t,Y,a,h,f,go,ink)=>{let b=W/2-a/2;Y-=h/2;box(b,Y,a,h,f);Tc(t,Y+h/2+6,18,ink);btn.push([b,Y,a,h,go])}
-let bits=(X,Y,f,n=12,v=1)=>{for(;n--&&B.length<220;){let b=r()*P,q=(40+r()*180)*v;B.push([X,Y,M.cos(b)*q,M.sin(b)*q,.4+r()*.5,f])}}
-let say=(t,b='',q=1.8)=>{msg=t;sub=b;mt=q}
-let word=(t,X,Y,f)=>words.push([t,X,Y,.8,f])
+let canvas=(a,b)=>new OffscreenCanvas(a,b)
+let shade=(g,h,a,b)=>{let l=g.createLinearGradient(0,0,0,h);l.addColorStop(0,a);l.addColorStop(1,b);g.fillStyle=l;g.fillRect(0,0,2e3,h)}
+let sprites={}
+let draw=(i,f,X,Y,w,turn=0)=>{let n=i>5?3:2,q=sprites[i+f],h
+if(!q){let rows=ART[i].match(RegExp('.{'+n+'}','g')),g;q=sprites[i+f]=canvas(n*48,rows.length*6);g=q.getContext('2d');g.fillStyle=f
+rows.map((h,j)=>{for(let b=0;b<n*4;b++)if(parseInt(h,16)>>b&1){g.fillRect((n*4-1-b)*6,j*6,6,6);g.fillRect((n*4+b)*6,j*6,6,6)}})
+g.globalCompositeOperation='source-atop';shade(g,q.height,'#fff8',f=='#fff'?f:'#0008')}
+h=w*q.height/q.width;x.save();x.translate(X,Y);x.rotate(turn);x.drawImage(q,-w/2,-h/2,w,h);x.restore()}
+// Sparks and rising words are the same thing: x, y, speed, life, color, text.
+let bits=(X,Y,f,n)=>{for(;n--;){let b=r()*P,q=40+r()*n*14;B.push([X,Y,cos(b)*q,sin(b)*q,.3+r()*.5,f])}}
+let word=(t,X,Y,f='#fd4')=>B.push([X,Y,0,-40,.9,f,t])
+let say=(t,b)=>{msg=t;sub=b;mt=2}
 
-// The sky of each world is painted once, on a canvas of its own.
+// The sky of each world is painted once: a sun, then three layers of buildings, clouds or mountains.
 let sky,skyOf
-let paint=()=>{let key=[world(),W,H]+'';if(key==skyOf)return;skyOf=key
-sky=document.createElement('canvas');sky.width=W;sky.height=H;let g=x,w=WORLD[world()],seed=7,n=()=>(seed=seed*16807%2147483647)/2147483647,i,a,h=H,path=(f,y,d,step,al)=>{Al(al);x.fillStyle=f;x.beginPath();x.moveTo(0,h);for(i=0;i<=W+step;i+=step)x.lineTo(i,y-n()*d);x.lineTo(W+step,h);x.fill();Al(1)}
-x=sky.getContext('2d');a=x.createLinearGradient(0,0,0,h);a.addColorStop(0,w[1]);a.addColorStop(1,w[2]);R(0,0,W,h,a)
-let glow=(X,Y,z,f)=>{let q=x.createRadialGradient(X,Y,z*.3,X,Y,z*2.4);q.addColorStop(0,f);q.addColorStop(1,f+'0');Al(.35);R(0,0,W,h,q);Al(.8);C(X,Y,z,f);Al(1)}
-let t=world()
-if(t<1){glow(W*.78,h*.3,26,'#ffd');for(let q=0;q<2;q++)for(i=-9;i<W;i+=a+3){a=22+n()*26;let b=(q?60:120)+n()*70;R(i,h-b,a,b,q?'#0a0a20':'#1c1842');for(let j=h-b+8;j<h-8;j+=11)for(let d=i+5;d<i+a-6;d+=8)n()<(q?.4:.22)&&R(d,j,3,5,q?'#fd8':'#a86')}}
-else if(t<2){glow(W*.3,h*.62,60,'#fd9');for(let q=0;q<4;q++)for(i=0;i<14;i++){Al(.3+q*.1);C(n()*W,h-120+q*38+n()*20,30+n()*42,['#f9a','#c67','#844','#5a2a55'][q])}Al(1)}
-else if(t<3){glow(W*.25,h*.28,44,'#dff');path('#5fb3c8',h-110,130,38,.4);path('#1d5a70',h-60,110,30,.8);path('#0b3344',h-20,70,24,1)}
-else if(t<4){glow(W*.6,h*.8,70,'#f73');path('#5a1408',h-90,150,46,.8);path('#200608',h-30,90,34,1);}
-else{glow(W*.72,h*.3,54,'#a4f');x.strokeStyle='#ecf';x.lineWidth=7;x.beginPath();x.ellipse(W*.72,h*.3,96,20,-.4,0,P);x.stroke();for(i=0;i<9;i++)R(0,h-110+i*i*2,W,1,'#d5f8')}
-x=g}
-let DUST=[...Array(46)].map(()=>[r(),r(),r()*2+.6])
+let paint=()=>{let t=world(),key=[t,W,H]+'';if(key==skyOf)return;skyOf=key
+let g=x,w=WORLD[t],X=W*w[6],Y=H*w[7],i,q,a,b;sky=canvas(W,H);x=sky.getContext('2d');shade(x,H,w[1],w[2])
+Al(.12);for(i=1;i<4;i++)C(X,Y,w[8]+i*i*7,w[4]);Al(.8);C(X,Y,w[8],w[4])
+if(t>3){x.strokeStyle='#ecf';x.lineWidth=7;x.beginPath();x.ellipse(X,Y,96,20,-.4,0,P);x.stroke()}
+else for(q=0;q<3;q++){Al(.4+q*.3);for(i=-9;i<W;i+=a){a=22+r()*26;b=H-(3-q)*42-r()*60
+if(t<1){R(i,b,a-3,H,w[3]);for(let j=0;j<40;j++)r()<.3&&R(i+5+j%3*7,b+8+(j>>2)*11,3,5,'#fd8')}
+else if(t<2)C(i,b+60,45,w[3])
+else{x.fillStyle=w[3];x.beginPath();x.moveTo(i+a/2,b);x.lineTo(i+150,H);x.lineTo(i-120,H);x.fill()}}}
+Al(1);x=g}
 
-// Enemies: 0 plain, 1 armored, 2 aims, 3 dives, 4 splits, 5 shields the others, 6 bombs, 7 a splitter's half.
-let HP=[1,3,2,2,3,4,3,1],PTS=[10,20,20,25,25,40,35,10],CAST=[[0,0,1,2,3],[0,3,3,4,2],[1,0,5,2,4],[3,6,4,2,1],[6,5,4,3,1]]
-let hard=()=>1+(V-1)*.22+max(0,V-10)*.08+loop()*1.5
-let foe=(t,col,row,X,Y,way,d)=>{let h=HP[t]*hard();E.push({t,col,row,x:X,y:Y,X,Y,way,d,h,H:h,f:0,a:r()*P})}
-let wave=()=>{let q=(V-1)%5,cast=CAST[world()],w=WORLD[world()],i;E=[];Q=[];beams=[];drops=drops.filter(o=>0);shots=[];ox=0;oy=top0+92;boss=saucer=0;sauT=6+r()*6;clear=0;hurtN=0;mode=1;quiet=1.4;saveRun(0)
-if(q>3){let h=(54+V*8)*hard()*(1+u[2]*.18+u[4]*.12);boss={x:W/2,y:-90,h,H:h,f:0,n:world(),t:2.5,a:0,on:0,c:0,go:0,spin:0};say(w[5],'Boss')}
-else{let shape=[(a,b)=>1,(a,b)=>(a+b)%2<1,(a,b)=>U(a-3)<=b+1,(a,b)=>b%2?a>0&&a<6:a!=3,(a,b)=>U(a-3)+b!=2][(V*7+q)%5],rows=min(5,3+(V>2)+(V>8))
-for(let b=0;b<rows;b++)for(let a=0;a<7;a++)if(shape(a,b)){let t=V<2?0:r()<.3+min(.35,V*.02)?cast[1+r()*4|0]:b<1?cast[1]:0
-if(t==5&&E.filter(o=>o.t==5).length>1)t=1
-let left=(b+q)%2;foe(t,a,b,left?-40:W+40,top0+r()*60,2,-(a+b*2)*.09)}
-q<1?say(w[0],loop()?'Round '+(loop()+1)+'  Wave '+V:'Wave '+V,2.4):say('Wave '+V)}
-S(440,.3)}
-let begin=run=>{B=[];words=[];rings=[];m=1;ct=0;over=0;inv=1;fire=0;finger=null
-if(run){({V,s,hp,nova}=run);u=run.u.slice()}else{V=1;s=0;hp=3;nova=1;u=Array(11).fill(0)}
-X=W/2;Y=H-150;sh=u[7]?1:0;shT=0;run&&run.shop?shop():wave()}
-let shop=()=>{let p=UPS.map((_,i)=>i).filter(i=>u[i]<UPS[i][3]&&(i<9||(i>9?hp<5:nova<5)));cards=[];while(cards.length<3&&p.length)cards.push(p.splice(r()*p.length|0,1)[0])
-if(hp<2&&!cards.includes(10))cards[2]=10
-mode=2;wait=.35;saveRun(1)}
-let take=i=>{u[i]++;if(i>9)hp++;else if(i>8)nova++;if(i==7)sh=1;S(520,.3,'triangle');buzz('light');wave()}
-let end=()=>{mode=3;wait=.9;delete D.run;hi.push(s);hi.sort((a,b)=>b-a);hi=hi.slice(0,5);keep()}
+let foe=(t,X,Y,hx,hy,way,j)=>{let h=j?1:(HP[t]||(99+V*2)*(1+u[2]*.18))*hard();E.push({t,j,x:X,y:Y,hx,hy,way,h,H:h,f:0,a:0,d:2.5,c:0,go:0})}
+let store=shop=>{D.run=[V,s,hp,nova,shop,...u];save()}
+let wave=()=>{let q=(V-1)%5;E=[];Q=[];beams=[];drops=[];shots=[];clear=hurtN=0;mode=1;quiet=1.5;store(0)
+if(q>3){foe(6+world(),W/2,-90)}
+else{for(let b=0;b<min(5,3+V/4);b++)for(let a=0;a<7;a++)if([1,(a+b)%2<1,U(a-3)<=b+1,b%2?a%6:a!=3][q]){let t=V>1&&r()<.3+V*.02?+CAST[world()][r()*4|0]:0
+foe(t,b%2?-40:W+40,top0,a-3,b)}
+}
+say(q>3?'Boss':'Wave '+V,WORLD[world()][0]);S(440,.3)}
+let begin=(run=[1,0,3,1,0,0,0,0,0,0,0,0])=>{m=1;ct=fire=shT=0;inv=1;finger=null;[V,s,hp,nova,mode,...u]=run
+X=W/2;Y=H-150;sh=u[4];mode?shop():wave()}
+let shop=()=>{let p=[0,1,2,3,4,5,6].filter(i=>(i>5?hp:u[i])<UPS[i][2]);cards=[];for(let i=3;i--;)cards.push(...p.splice(r()*p.length,1))
+mode=2;wait=.4;store(1)}
+let take=i=>{u[i]++;i>5?hp++:i>4?nova++:i>3?sh=1:0;wave()}
 
-let hurt=()=>{if(inv>0||mode!=1||clear)return
-if(sh){sh=0;shT=0;inv=1;S(300,.3,'square',.15);rings.push([X,Y,20,'#4af']);word('Shield',X,Y-30,'#4af');return}
-hp--;hurtN++;inv=2;shake=.45;slow=.35;m=1;Q=[];S(110,.5,'sawtooth',.3,.3);buzz('heavy');bits(X,Y,'#7ef',30);rings.push([X,Y,10,'#f66'])
-if(hp<1){bits(X,Y,'#fff',40,1.6);end()}}
-let blast=()=>{if(nova<1||mode!=1||clear||pause)return
-nova--;shake=.5;Q=[];beams=[];rings.push([X,Y,10,'#fd4',1],[X,Y,-60,'#fff',1]);S(90,.8,'sawtooth',.3,.4);buzz('heavy');inv=max(inv,1)
-E.slice().map(e=>hit(e,6*hard(),1));boss&&boss.on&&bruise(14*hard());saucer&&(saucer.h=0)}
-let gain=(n,X,Y)=>{m=ct>0?min(5,m+.2):1;ct=1.8;n*=m|0;s+=n;return n}
-let hit=(e,d,big)=>{if(e.g&&!big)return
-e.h-=d;e.f=.08;if(e.h>0||e.dead)return
-e.dead=1;E.splice(E.indexOf(e),1);let n=gain(PTS[e.t]);n>49&&word('+'+n,e.x,e.y,'#fd4');bits(e.x,e.y,COL[e.t],10);rings.push([e.x,e.y,4,COL[e.t]]);S(160+m*50+r()*30,.12,'square',.08,.5)
-if(e.t==4)for(let j of[-1,1]){foe(7,0,0,e.x+j*12,e.y,1,j)}
-r()<.07+u[8]*.04&&drop(e.x,e.y)}
-// Drops: 0 star, 1 overdrive, 2 nova, 3 life.
-let drop=(X,Y,t)=>drops.push({x:X,y:Y,t:t??(r()<.55?0:r()<.7?1:r()<.6?2:hp<5?3:0)})
-let bruise=d=>{let b=boss;b.h-=d;b.f=.06
-if(b.h<=0&&!clear){let n=(200+V*20)*(loop()+1);s+=n;word('+'+n,b.x,b.y,'#fd4');for(let i=0;i<5;i++){bits(b.x+(r()-.5)*120,b.y+(r()-.5)*60,WORLD[b.n][6],30,1.5);rings.push([b.x+(r()-.5)*90,b.y+(r()-.5)*50,-i*50,'#fff',1])}
-drop(b.x-24,b.y,0);drop(b.x+24,b.y,hp<4?3:2);E=[];Q=[];beams=[];shake=.7;slow=1.2;S(70,1.2,'sawtooth',.35,.3);buzz('heavy');boss=0;finish()}}
-let finish=()=>{clear=2.2;let b=V*10+(hurtN?0:50);s+=b;say(V%25?'Wave clear':'You saved the sky!',(hurtN?'':'No hits! ')+'+'+b,2);S(520,.5,'triangle')}
-let shot=(X,Y,a,v,t=0)=>Q.push({x:X,y:Y,a:M.cos(a)*v,b:M.sin(a)*v,t,n:0})
-let pace=()=>min(290,140+V*5+loop()*20)
-let aim=o=>M.atan2(Y-o.y,X-o.x)
+let hurt=()=>{if(inv>0||clear)return
+inv=2;shake=.4;S(70,.4)
+if(sh)return sh=shT=0
+hp--;hurtN++;m=1;Q=[];bits(X,Y,'#7ef',30)
+if(hp<1){E=[];mode=0;wait=.9;delete D.run;D.best=max(D.best,s);save()}}
+let blast=()=>{if(nova<1||clear)return
+nova--;shake=.5;Q=[];beams=[];bits(X,Y,'#fd4',60);S(50,.8);[...E].map(e=>hit(e,e.t>5?14*hard():99))}
+let hit=(e,d)=>{e.h-=d;e.f=.08;if(e.h>0||e.dead)return
+let boss=e.t>5,n
+e.dead=1;E=E.filter(o=>o!=e);m=ct>0?min(5,m+.2):1;ct=1.8;n=(boss?200+V*20:HP[e.t]*10)*(m|0);s+=n;n>49&&word('+'+n,e.x,e.y);bits(e.x,e.y,COL[e.t]||'#fff',boss?70:12);S(160+m*50,.1)
+if(e.t==4&&!e.j)for(let j of[-1,1])foe(4,e.x+j*12,e.y,0,0,1,j)
+if(boss){E=[];Q=[];beams=[];shake=.7}
+(boss||r()<.04)&&drops.push({x:e.x,y:e.y,t:r()*1.4|0})}
+let shot=(o,a,v)=>Q.push({x:o.x,y:o.y,a:cos(a)*v,b:sin(a)*v})
+let pace=()=>min(330,150+V*9),aim=o=>M.atan2(Y-o.y,X-o.x)
 
 // What bosses do. Each runs for a while: b is the boss, i counts the shots, and the answer is the wait before the next.
 let MOVES=[
-(b,i)=>{let n=3+min(4,V/6|0),a=aim(b);for(let j=0;j<n;j++)shot(b.x,b.y+30,a+(j-(n-1)/2)*.24,pace());S(220,.1,'square',.06,.5);return i<4?.55:0},                       // a fan, aimed
-(b,i)=>{for(let j=0;j<3;j++)shot(b.x,b.y,i*.23+j*P/3,pace()*.75);return i<26?.11:0},                                                                                     // a spiral
-(b,i)=>{beams.push({x:i%2?X:lim(X+(r()-.5)*200,30,W-30),t:0});S(900,.3,'sine',.06,.5);return i<4?.6:0},                                                                    // beams, after a warning
-(b,i)=>{for(let j=0;j<16;j++)shot(b.x,b.y,j*P/16+i*.2,pace()*.7);S(180,.15,'square',.06,.5);return i<3?.8:0},                                                              // rings
-(b,i)=>{foe(3,0,0,b.x+(i%2?50:-50),b.y+20,1,i%2?1:-1);S(500,.1,'triangle',.1);return i<3?.5:0},                                                                             // divers
-(b,i)=>{let gap=40+r()*(W-80);for(let j=10;j<W;j+=30)if(U(j-gap)>44)shot(j,top0+30,P/4,pace()*.6);S(260,.2,'triangle',.08,.5);return i<3?1.15:0}]                         // a curtain with a gap
-let PLAN=[[0,5,0],[1,0,3],[2,0,2,5],[4,3,4,1],[2,1,4,5,3,0]]
+(b,i)=>{for(let j=-3;j<4;j++)shot(b,aim(b)+j*.2,pace());return i<4&&.55},                 // a fan, aimed
+(b,i)=>{for(let j=0;j<3;j++)shot(b,i*.23+j*P/3,pace()*.75);return i<26&&.11},              // a spiral
+(b,i)=>{beams.push({x:i%2?X:30+r()*(W-60),t:0});S(900,.3);return i<4&&.6},                 // beams, after a warning
+(b,i)=>{for(let j=0;j<16;j++)shot(b,j*P/16+i*.2,pace()*.7);return i<3&&.8},                // rings
+(b,i)=>{foe(3,b.x,b.y,0,0,1,i%2*2-1);return i<3&&.5}]                                      // divers
+let PLAN=['030','103','2023','4341','21430']
 
-let shoot=()=>{let d=1+u[1]*.5,n=1+u[2]+(over>0?1:0)
-let one=(X,Y,a,d)=>shots.push({x:X,y:Y,a:M.sin(a)*620,b:-M.cos(a)*620,d,p:u[6],hit:[]})
-for(let j=0;j<n;j++)one(X+(j-(n-1)/2)*11,Y-16,0,d)
-for(let j=1;j<=u[3];j++){one(X-12,Y-6,-j*.17,d*.6);one(X+12,Y-6,j*.17,d*.6)}
-for(let j=0;j<u[5];j++)one(...drone(j),0,d*.7)
-S(880,.04,'square',.02,.6)}
-let drone=j=>[X+(j?-1:1)*(38+4*M.sin(clock*3)),Y+10+5*M.cos(clock*3+j)]
+let play=e=>{
+inv-=e;ct-=e;quiet-=e;fire-=e
+if(u[4]&&!sh&&(shT+=e)>25-u[4]*5)sh=1
+if(fire<0){fire=.28*.84**u[0];S(880,.03)
+let d=1+u[1]*.5,n=1+u[2],one=(o,a,d)=>shots.push({x:X+o,y:Y-12,a:sin(a)*620,b:-cos(a)*620,d})
+for(let j=0;j<n;j++)one((j-(n-1)/2)*11,0,d)
+for(let j=1;j<=u[3];j++)one(-12,-j*.17,d*.6),one(12,j*.17,d*.6)
+}
+shots=shots.filter(o=>{o.x+=o.a*e;o.y+=o.b*e
+for(let q of E)if(q.y>top0&&far(o,q.x,q.y)<(q.t>5?56:20)){hit(q,o.d);bits(o.x,o.y,'#fff',2);return}
+return o.y>top0+34})
+for(let q of E){q.f-=e
+if(q.t>5){let mad=q.h<q.H*.45,p=PLAN[q.t-6],v;q.a+=e*(mad?1.1:.7);q.x=W/2+sin(q.a)*(W/2-76);q.y+=(top0+130+sin(q.a*1.7)*22-q.y)*e*3;q.d-=e
+if(q.d<0){v=MOVES[p[q.go%p.length]](q,q.c++);if(!v){q.c=0;q.go++}q.d=v||1}}
+else if(q.way){q.a+=e*3;q.y+=pace()*e;q.x=lim(q.x+(lim((X-q.x)*1.2,-90,90)+cos(q.a)*90+(q.j||0)*60)*e,14,W-14)
+if(q.y>H+30){if(q.j)q.h=0;q.y=top0-30;q.way=0}}
+else{q.x+=(W/2+sin(clock*.8)*36+q.hx*46-q.x)*e*4;q.y+=(top0+92+q.hy*38-q.y)*e*4
+if(quiet<0&&r()<e*(q.t==3?.2:E.length<5?.4:.01))q.way=1
+if(quiet<0&&r()<e*min(6,1+V*.2)/E.length)shot(q,q.t==2?aim(q):P/4+(r()-.5)*.3,pace())}
+if(far(q)<(q.t>5?50:24)){hurt();q.t<6&&hit(q,99)}}
+E=E.filter(q=>q.h>0)
+beams=beams.filter(b=>{b.t+=e;b.t>.9&&U(X-b.x)<24&&hurt();return b.t<1.4})
+Q=Q.filter(o=>{o.x+=o.a*e;o.y+=o.b*e;if(inv<=0&&far(o)<13)hurt();return Q.length&&o.y<H+20&&o.y>-60&&o.x>-20&&o.x<W+20})
+drops=drops.filter(o=>{o.y+=110*e;let d=far(o);if(d<70||clear){o.x+=(X-o.x)*e*7;o.y+=(Y-o.y)*e*7}
+if(d<26){S(660,.3);o.t?hp=min(5,hp+1):nova++;word(o.t?'+1 life':'+1 blast',X,Y-34)}
+return d>=26&&o.y<H+20})
+if(clear){if((clear-=e)<=0){V++;shop()}}
+else if(mode==1&&!E.length){clear=2.2;let b=V*10+(hurtN?0:50);s+=b;say('Wave clear','+'+b);S(520,.5)}}
 
-let play=e=>{let n=clock
-inv-=e;ct-=e;over-=e;quiet-=e;fire-=e;mis-=e;if(ct<0)m=1
-if(u[7]&&!sh&&(shT+=e)>[0,20,14,9][u[7]]){sh=1;S(600,.2,'triangle',.1)}
-if(fire<0&&!clear){fire=.27*.84**u[0]*(over>0?.6:1);shoot()}
-if(u[4]&&mis<0&&!clear){mis=2.6-u[4]*.4;for(let j of u[4]>2?[-1,1]:[1])shots.push({x:X+j*14,y:Y,a:j*120,b:-60,d:3+u[1]*.8,p:0,hit:[],home:1});S(140,.2,'sawtooth',.05,2)}
-// Your shots.
-let marks=boss&&boss.on?[...E,boss]:E
-shots=shots.filter(o=>{if(o.home){let t=0,b=1e9;marks.map(q=>{let d=M.hypot(q.x-o.x,q.y-o.y);if(d<b&&q.y>top0)b=d,t=q});if(t){let a=M.atan2(t.y-o.y,t.x-o.x);o.a+=(M.cos(a)*430-o.a)*e*5;o.b+=(M.sin(a)*430-o.b)*e*5}else o.b-=400*e;B.push([o.x,o.y,0,0,.3,'#fa4'])}
-o.x+=o.a*e;o.y+=o.b*e
-if(saucer&&near(o,saucer,24)){saucer.h-=o.d;return 0}
-if(boss&&boss.on&&near(o,boss,56)){bruise(o.d);bits(o.x,o.y,'#fff',2,.5);return 0}
-for(let q of E)if(!q.g&&q.y>top0&&U(o.x-q.x)<19&&U(o.y-q.y)<16&&!o.hit.includes(q)){hit(q,o.d);bits(o.x,o.y,'#fff',2,.4);if(o.p--<1)return 0;o.hit.push(q)}
-return o.y>top0+34&&o.y<H+20&&o.x>-20&&o.x<W+20})
-// The formation sways, creeps down, and lets go of its divers.
-let few=E.length&&E.length<5&&!boss
-ox=M.sin(n*.8)*max(0,(W-7*46)/2-4);oy+=e*(3+min(7,V*.3))
-let ward=E.filter(q=>q.t==5)
-E.slice().map(q=>{q.f-=e;q.g=q.t!=5&&ward.some(o=>near(o,q,64))
-let hx=W/2+ox+(q.col-3)*46,hy=oy+q.row*38
-if(q.way>1){q.d+=e;let t=lim(q.d/1.1,0,1),v=1-(1-t)**3;q.x=q.X+(hx-q.X)*v;q.y=q.Y+(hy-q.Y)*v-M.sin(t*P/2)*30;if(t>=1)q.way=0}
-else if(q.way){q.a+=e*3;let v=150+min(110,V*5);q.y+=v*e;q.x=lim(q.x+(lim((X-q.x)*1.2,-90,90)+M.cos(q.a)*90+(q.t>6?q.d*60:0))*e,14,W-14);if(q.y>H+30){if(q.t>6||boss)E.splice(E.indexOf(q),1);else{q.X=hx;q.y=q.Y=top0-30;q.way=2;q.d=0}}}
-else{q.x=hx;q.y=hy;if(quiet<0&&r()<e*(q.t==3?.16:few?.35:0)){q.way=1;q.d=0;q.a=r()*P;S(420,.3,'triangle',.05,.5)}
-if(hy>H-200){oy=top0+92;Q=[];E.map(o=>{if(!o.way)o.way=2,o.d=0,o.X=o.x,o.Y=o.y});inv=0;sh=0;hurt()}}
-if(M.hypot(q.x-X,q.y-Y)<24){hit(q,5,1);hurt()}})
-if(mode!=1)return
-if(E.length&&!boss&&quiet<0&&r()<e*min(3.4,.7+V*.11)){let q=E[r()*E.length|0],v=pace();if(q.y<Y-110&&q.y>top0)q.t==6?shot(q.x,q.y,P/4,v*.5,1):q.t==2?(shot(q.x,q.y,aim(q),v),V>12&&shot(q.x,q.y,aim(q)+.25,v),V>12&&shot(q.x,q.y,aim(q)-.25,v)):shot(q.x,q.y,P/4+(r()-.5)*.3,v)}
-// The saucer always leaves something behind.
-sauT-=e;if(sauT<0&&!boss&&!saucer&&!clear){saucer={x:-30,y:top0+48,h:3*hard()};sauT=14+r()*8}
-if(saucer){saucer.x+=95*e;if(saucer.h<=0){s+=50;word('+50',saucer.x,saucer.y,'#f8b');bits(saucer.x,saucer.y,'#f8b',20);S(990,.3,'triangle');drop(saucer.x,saucer.y,1+r()*2|0);saucer=0}else if(saucer.x>W+30)saucer=0}
-if(boss){let b=boss,mad=b.h<b.H*.45;b.f-=e
-if(!b.on){b.y+=(top0+130-b.y)*e*2;if(b.y>top0+115)b.on=1}
-else{b.a+=e*(mad?1.1:.7);b.x=W/2+M.sin(b.a)*(W/2-76);b.y=top0+130+M.sin(b.a*1.7)*22;b.t-=e;if(b.t<0){let plan=PLAN[b.n],v=MOVES[plan[b.go%plan.length]](b,b.c++);if(v)b.t=v*(mad?.8:1);else{b.c=0;b.go++;b.t=mad?.8:1.4}}
-if(M.hypot(b.x-X,b.y-Y)<50)hurt()}}
-beams=beams.filter(b=>{b.t+=e;if(b.t>.9&&b.t<1.4&&U(X-b.x)<24)hurt();if(b.t>.9&&!b.s){b.s=1;S(120,.4,'sawtooth',.15,.6);shake=max(shake,.15)}return b.t<1.4})
-// A bomb adds to Q while this runs, and a hit empties it.
-let old=Q;Q=[];for(let o of old){o.x+=o.a*e;o.y+=o.b*e;o.n+=e
-if(o.t&&o.n>1.5){for(let j=0;j<7;j++)shot(o.x,o.y,j*P/7,pace()*.65);S(200,.2,'square',.07,.4);continue}
-let d=M.hypot(o.x-X,o.y-Y);if(d<(o.t?17:12)&&inv<=0){hurt();break}
-if(d<26&&!o.k&&inv<=0){o.k=1;s+=2;ct=max(ct,1);bits(o.x,o.y,'#fff',3,.5)}
-o.y<H+20&&o.y>-60&&o.x>-20&&o.x<W+20&&Q.push(o)}
-drops=drops.filter(o=>{o.y+=110*e;let d=M.hypot(o.x-X,o.y-Y),far=50+u[8]*70;if(d<far||clear){o.x+=(X-o.x)*e*7;o.y+=(Y-o.y)*e*7}
-if(d<26){S(660,.3,'triangle');buzz('light');bits(o.x,o.y,'#fd4',8);o.t<1?word('+'+gain(50),o.x,o.y,'#fd4'):o.t<2?(over=7,word('Overdrive',X,Y-34,'#fa4')):o.t<3?(nova=min(5,nova+1),word('+1 nova',X,Y-34,'#fd4')):(hp=min(5,hp+1),word('+1 life',X,Y-34,'#f8b'));return 0}return o.y<H+20})
-if(clear){if((clear-=e)<=0){clear=0;V++;shop()}}
-else if(!E.length&&!boss)finish()}
+let field=e=>{let w=WORLD[world()]
+beams.map(b=>R(b.x-22,top0,44,H,b.t<.9?'#f664':'#fcc'))
+E.map(q=>{let b=q.t>5;draw(q.t,q.f>0?'#fff':COL[q.t]||w[5],q.x,q.y,b?120:q.j?20:30,q.way?cos(q.a)*.3:sin(clock*3+q.hx)*.08)
+b&&R(60,top0+40,(W-120)*q.h/q.H,6,w[5])})
+drops.map(o=>{O(o.x,o.y,14,'#fd4');T('☀♥'[o.t],o.x,o.y+6,17)})
+shots.map(o=>R(o.x-1.5,o.y,3,12,'#9ef'))
+if(mode==1&&(inv<=0||clock%.16<.08)){C(X,Y+14+r()*4,5,'#fa4');draw(5,'#7ef',X,Y,30);sh&&O(X,Y,26,'#4af')}
+Q.map(o=>{C(o.x,o.y,7,'#f57');C(o.x,o.y,3,'#fff')})
+B=B.filter(o=>{o[0]+=o[2]*e;o[1]+=o[3]*e;let a=(o[4]-=e)*8;a>0&&(o[6]?T(o[6],o[0],o[1],14,o[5]):R(o[0],o[1],a,a,o[5]));return a>0})}
+let hud=()=>{let y=top0+20;T('♥ '+hp,30,y,18,'#f57');T(s+(m>=2?' x'+(m|0):''),W/2,y,24);T('Wave '+V+' ❚❚',W-55,y,14);btn.push([W-60,y-26,60,44,()=>pause=1])
+if(nova){let a=W-40,b=H-44;T('☀'+nova,a,b+7,20,'#fd4');btn.push([a-30,b-30,60,60,blast])}
+if(mt>0){T(msg,W/2,H/2,28);T(sub,W/2,H/2+26,16,'#fd4')}}
 
-let scene=e=>{let w=WORLD[world()],n=clock;paint();x.drawImage(sky,-6,-6,W+12,H+12)
-DUST.map(o=>{let t=world(),v=(o[1]*H+n*o[2]*(t==3?-26:t==2?30:14)+1e5*H)%H,h=(o[0]*W+(t>1&&t<4?M.sin(n+o[1]*9)*14:0));Al(.25+o[2]*.2);t==2||t==3?C(h,v,o[2],w[4]):R(h,v,o[2],t>3?o[2]*5:o[2],w[4])});Al(1)}
-let field=()=>{let n=clock,w=WORLD[world()]
-beams.map(b=>{if(b.t<.9){Al(.3+.3*M.sin(b.t*40));R(b.x-1,top0+20,2,H,'#f66');R(b.x-22,top0+20,44,H,'#f662');Al(1)}else{let a=22*min(1,(1.4-b.t)*5);R(b.x-a,top0+20,a*2,H,'#f668');R(b.x-a*.5,top0+20,a,H,'#fff')}})
-E.map(q=>{if(q.y<top0-20)return;draw(q.t,q.f>0?'#fff':COL[q.t],q.x,q.y,q.t>6?24:34,q.way==1?M.cos(q.a)*.3:M.sin(n*3+q.col)*.08);q.g&&O(q.x,q.y,21,'#4cf9');if(q.h<q.H&&q.H>3&&!q.g){R(q.x-12,q.y-22,24*max(0,q.h)/q.H,3,'#fff')}})
-saucer&&draw(8,COL[8],saucer.x,saucer.y+M.sin(n*6)*3,40)
-if(boss){let b=boss;draw(10+b.n,b.f>0?'#fff':w[6],b.x,b.y,132,M.sin(n*2)*.04);let a=W-120;R(60,top0+40,a,6,'#0008');R(60,top0+40,a*max(0,b.h)/b.H,6,w[6])}
-drops.map(o=>{let f=['#fd4','#fa4','#fff','#f8b'][o.t];O(o.x,o.y,14,f);T('★»☀♥'[o.t],o.x,o.y+6,17,f)})
-shots.map(o=>{if(o.home){C(o.x,o.y,4,'#fa4');return}x.strokeStyle=over>0?'#fd4':'#9ef';x.lineWidth=2.5+u[1]*.4;x.beginPath();x.moveTo(o.x,o.y);x.lineTo(o.x-o.a*.02,o.y-o.b*.02);x.stroke()})
-if(mode==1){for(let j=0;j<u[5];j++){draw(8,'#7ef',...drone(j),18)}
-if(inv<=0||n%.16<.08){C(X,Y+16+r()*4,4+r()*3,'#fa4c');draw(9,'#7ef',X,Y,34);C(X,Y,3,'#fff')}
-sh&&O(X,Y,26+M.sin(n*4),'#4af',3)}
-Q.map(o=>{let f=o.t?'#fa4':'#f57',a=o.t?9+2*M.sin(o.n*14):6;C(o.x,o.y,a+3,f+'5');C(o.x,o.y,a,f);C(o.x,o.y,a*.5,'#fff')})}
-let extras=e=>{B=B.filter(o=>{o[0]+=o[2]*e;o[1]+=o[3]*e;o[4]-=e;let a=o[4]*8;a>0&&R(o[0]-a/2,o[1]-a/2,a,a,o[5]);return o[4]>0})
-rings=rings.filter(o=>{o[2]+=(o[4]?520:130)*e;if(o[2]>0){Al(lim(1-o[2]/(o[4]?500:60),0,1));O(o[0],o[1],o[2],o[3],3);Al(1)}return o[2]<(o[4]?500:60)})
-words=words.filter(o=>{o[3]-=e;o[2]-=40*e;Al(lim(o[3]*2,0,1));T(o[0],o[1],o[2],14,o[4]);Al(1);return o[3]>0})}
-let hud=()=>{let y=top0+20;T('♥'.repeat(max(0,hp))||' ',14,y,18,'#f57','left');Tc(s,y+2,24);T('Wave '+V,W-50,y,14,'#fff','right');T('❚❚',W-26,y,15,'#fffc');btn.push([W-48,y-26,48,44,()=>pause=1])
-m>=2&&Tc('x'+(m|0),y+22,16,'#fd4');over>0&&R(W/2-30,H-14,60*over/7,4,'#fa4')
-if(nova){let a=W-40,b=H-44;C(a,b,26,'#0008');O(a,b,26,'#fd4');T('☀',a,b+3,20,'#fd4');T(nova,a,b+19,12);btn.push([a-30,b-30,60,60,blast])}
-if(mt>0&&!pause){Al(min(1,mt*2));Tc(msg,H*.52,28);Tc(sub,H*.52+26,16,'#fd4');Al(1)}}
-let veil=()=>R(-20,-20,W+40,H+40,'#0009')
-let music=y=>button(D.music?'♪ Music on':'♪ Music off',y,140,40,'#0007',()=>{D.music^=1;keep()})
-let title=()=>{let v=H/2,y=max(top0+36,v-250);Tc('SKY DEFENSE',y,38,'#fff');Tc('PLUS',y+32,26,'#fd4')
-for(let i=0;i<7;i++)draw(i,COL[i],W/2+(i-3)*46,y+70+M.sin(clock*3+i)*5,32)
-Tc('Drag anywhere to fly. You fire by yourself.',y+120,15);Tc('Tap ☀ to clear the sky.',y+146,15,'#fd4');Tc('Blue rings: hit the shield ship first.',y+172,15,'#7ef')
-let b=y+226;if(D.run){button('Continue wave '+D.run.V,b,240,54,'#fd4',()=>begin(D.run),'#201');b+=66}
-button('New game',b,240,54,D.run?'#0007':'#fd4',()=>begin(),D.run?'#fff':'#201');b+=58;music(b);b+=48
-hi[0]&&Tc('Best '+hi[0],b,15,'#cde')}
-let store=()=>{veil();let y=max(top0+44,H/2-230);Tc('Pick one',y,28);Tc('Next: wave '+V+(V%5?'':', '+WORLD[world()][5]),y+26,15,'#fd4')
-cards.map((i,j)=>{let o=UPS[i],b=y+50+j*104,a=min(W-32,380),q=(W-a)/2;box(q,b,a,92,'#1a2350ee','#7ef8');T(o[0],q+42,b+58,34);T(o[1],q+82,b+36,19,'#fff','left');T(o[2],q+82,b+58,14,'#bcd','left','');if(i<9)for(let d=0;d<o[3];d++)R(q+82+d*16,b+70,12,6,d<u[i]?'#7ef':d==u[i]?'#fd4':'#fff3')
-btn.push([q,b,a,92,()=>take(i)])})
-Tc('♥ '+hp+'    ☀ '+nova+'    Score '+s,y+390,15,'#cde')}
-let lost=()=>{veil();let v=max(top0+70,H/2-190);Tc('Game over',v,32);Tc('Score '+s,v+42,28,'#fd4');Tc(WORLD[world()][0]+', wave '+V,v+68,15,'#cde')
-hi.map((o,i)=>Tc(i+1+'.  '+o,v+106+i*25,18,o==s?'#7ef':'#cde'));button('Play again',v+266,220,54,'#fd4',()=>begin(),'#201');button('Menu',v+328,140,42,'#0007',menu)}
-let menu=()=>{pause=mode=0;wait=.2;E=[];Q=[];drops=[];shots=[];beams=[];boss=saucer=0}
-let rest=()=>{veil();let v=H/2-60;Tc('Paused',v,30);button('Keep going',v+56,220,54,'#fd4',()=>pause=0,'#201');music(v+116);button('Leave',v+168,140,40,'#0007',menu);Tc('The wave is saved.',v+212,14,'#cde')}
+// Screens are written from the top down: each line and button moves `ly` on.
+let line=(t,z=15,f='#cde')=>T(t,W/2,ly+=z*1.6,z,f)
+let button=(t,go,f='#125e',ink='#fff')=>{let a=W/2-140;ly+=14;x.beginPath();x.roundRect(a,ly,280,54,14);x.fillStyle=f;x.fill();T(t,W/2,ly+34,18,ink);btn.push([a,ly,280,54,go]);ly+=54}
+let main=(t,go)=>button(t,go,'#fd4','#201')
+let screen=()=>{btn=[];ly=max(top0,H/2-240)
+if(mode)R(-20,-20,W+40,H+40,'#0009')
+if(mode==1){line('Paused',30,'#fff');main('Keep going',()=>pause=0)}
+else if(mode==2){line('Pick one',30,'#fff');cards.map(i=>button(UPS[i][0]+' '+UPS[i][1]+(i<5?' '+(u[i]+1):''),()=>take(i)));line('♥'+hp+'  ☀'+nova)}
+else{line('SKY DEFENSE PLUS',34,'#fff');ly+=30;for(let i=0;i<5;i++)draw(i,COL[i],W/2+(i-2)*46,ly+sin(clock*3+i)*5,30)
+ly+=20;line('Drag to fly. Tap ☀ to clear the sky.')
+D.run&&main('Continue wave '+D.run[0],()=>begin(D.run));main('New game',()=>begin());line('Score '+s+'   Best '+D.best)}}
 
-onpointerdown=e=>{wake();let a=e.clientX/z,b=e.clientY/z
-if(wait<=0)for(let q of btn.slice().reverse())if(a>q[0]&&a<q[0]+q[2]&&b>q[1]&&b<q[1]+q[3]){q[4]();S(500,.06,'triangle',.08);return}
-if(finger!=null&&finger!=e.pointerId)return blast()
+onpointerdown=e=>{A||=new AudioContext;A.resume();let a=e.clientX/z,b=e.clientY/z
+if(wait<=0)for(let q of btn)if(a>q[0]&&a<q[0]+q[2]&&b>q[1]&&b<q[1]+q[3])return q[4]()
+if(finger!=null)return mode==1&&!pause&&blast()
 finger=e.pointerId;fx=a;fy=b}
 onpointermove=e=>{if(e.pointerId!=finger)return
-let a=e.clientX/z,b=e.clientY/z;if(mode==1&&!pause){X=lim(X+(a-fx)*1.25,18,W-18);Y=lim(Y+(b-fy)*1.25,H*.45,H-40)}fx=a;fy=b}
+let a=e.clientX/z,b=e.clientY/z;if(mode==1&&!pause){X+=(a-fx)*1.25;Y+=(b-fy)*1.25}fx=a;fy=b}
 onpointerup=onpointercancel=e=>{if(e.pointerId==finger)finger=null}
-document.onvisibilitychange=()=>{if(document.hidden){if(mode==1)pause=1;finger=null;A&&A.suspend()}else A&&A.resume()}
+document.onvisibilitychange=()=>{if(document.hidden){pause=mode==1;finger=null}}
 
-let F=n=>{let e=min(.034,(n-last)/1e3);last=n
-let w=innerWidth,h=innerHeight,d=min(3,devicePixelRatio);k=d
-if(c.width!=(w*k|0)||c.height!=(h*k|0)){c.width=w*k;c.height=h*k;c.style.cssText=`display:block;width:${w}px;height:${h}px`}
-z=min(w/390,h/720);W=w/z;H=h/z;top0=120/z
-btn=[];wait-=e;shake-=e;mt-=pause?0:e
-if(X==null){X=W/2;Y=H-150}X=min(X,W-18);Y=min(Y,H-40)
-let g=shake>0&&!pause?shake*22:0;x.setTransform(k*z,0,0,k*z,(r()-.5)*g*k,(r()-.5)*g*k)
-if(slow>0){slow-=e;e*=.35}
-pause||(clock+=e);scene();mode==1&&!pause&&play(e)
-if(mode){field();extras(pause?0:e);mode==1&&hud()}
-pause&&mode==1?(btn=[],rest()):mode<1?title():mode==2?store():mode>2&&lost()
-if(mode==1&&!pause)band()
+let F=n=>{let e=min(.034,(n-last)/1e3),w=innerWidth,h=innerHeight,g;last=n
+k=min(3,devicePixelRatio);if(c.width!=(w*k|0)||c.height!=(h*k|0)){c.width=w*k;c.height=h*k}
+z=min(w/390,h/720);W=w/z;H=h/z;top0=120/z;X=lim(X,18,W-18);Y=lim(Y||0,H*.45,H-40)
+btn=[];wait-=e;if(pause)e=0;shake-=e;mt-=e;clock+=e;g=max(0,shake)*20*(e>0)
+x.setTransform(k*z,0,0,k*z,(r()-.5)*g*k,(r()-.5)*g*k);paint();x.drawImage(sky,-6,-6,W+12,H+12)
+// Stars, snow, embers or rain.
+for(let i=0,t=world();i<46;i++)C((i*97.3)%W,((i*61.7+clock*(t==3?-30:9+i%5*9))%H+H)%H,i%3*.6+.5,WORLD[t][4])
+if(mode==1&&!pause){play(e);band()}
+field(e)
+mode==1&&!pause?hud():screen()
 requestAnimationFrame(F)}
 requestAnimationFrame(F)</script>

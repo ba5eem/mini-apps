@@ -86,7 +86,10 @@ for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) f
     else for (const [, call] of html.matchAll(/mini\(\s*['"`](\w+)/g)) if (HARDWARE[call] && !(entry.uses || '').toLowerCase().includes(HARDWARE[call].toLowerCase())) fail(`color/${f}`, `calls mini('${call}') but "uses" in apps/plus.json doesn't list ${HARDWARE[call]}`);
     const title = (html.match(/<title>([^<]+)/) || [])[1];
     if (titles[title]) fail(`color/${f}`, `same title "${title}" as ${titles[title]}`); else titles[title] = `color/${f}`;
-    try { if (unpack(packColor(html)) !== html.trim()) fail(`color/${f}`, "doesn't unpack to the same page"); } catch (e) { fail(`color/${f}`, e.message); }
+    try { if (unpack(packColor(html)) !== html.trim()) fail(`color/${f}`, "doesn't unpack to the same page");
+      const text = packBeam(html), m = beam.stream(text), got = beam.collector();
+      for (let f = 3; f < m.frames && !got.text(); f++) got.add(m.packet(f * 3 + 1));
+      if (got.text() !== text) fail(`color/${f}`, "doesn't come back whole from one colour of a moving code"); } catch (e) { fail(`color/${f}`, e.message); }
   }
   const page = arcade();
   if (fs.readFileSync(path.join(apps, 'beam/arcade.html'), 'utf8').trim() !== page) fail('beam/arcade.html', 'is out of date (run npm run build)');
