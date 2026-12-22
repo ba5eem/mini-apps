@@ -47,6 +47,8 @@ body:has(.three) .bar{position:relative;z-index:5;background:none}
 .three .skip-story{display:inline-grid;position:absolute;z-index:2;right:max(var(--pad),48px);bottom:16px;min-height:44px;padding:0 18px;font-size:15px;border-color:#fff;background:#0b0c0ecc}
 .three .skip-story[hidden]{display:none}
 .three.calm .cap,.three.calm .hint,.three.calm .rail,.three.calm .skip-story{display:none}
+/* Reduced motion skips the story, so the search bar is there from the start. It goes below the site's header, unless there is room beside it. */
+@media(max-width:1249px),(max-height:499px){.three.calm .show{margin-top:0}}
 
 /* Every app by name, for searching eyes and for people who don't use a pointer. */
 .names{position:relative;background:#0b0c0e;padding:56px var(--pad) 72px;border-top:1px solid #23262c}
