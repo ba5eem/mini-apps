@@ -1,0 +1,47 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sungka</title><meta name=icon content=🐚><meta name=theme-color content=#531><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#531;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;left:0;top:0;width:100%;height:100%}nav{position:fixed;left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}button{flex:1;height:46px;border:0;border-radius:12px;background:#852;color:#fff;font:600 15px system-ui}</style><canvas id=c></canvas><nav><button id=nb>New</button><button id=lb></button></nav><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,W,H,A,b,p,X=[],an,nt=0,l=0,D={},lv=1,rd,w=0,msg='',cu,sure,sp=0,z,oy
+try{D=JSON.parse(localStorage.sungka)||{}}catch(e){}
+lv=D.l??1
+let S=(f,z=.15,y='sine',o=.2)=>{try{A=A||new AudioContext;let O=A.createOscillator(),G=A.createGain(),T=A.currentTime;O.type=y;O.frequency.setValueAtTime(f,T);O.frequency.exponentialRampToValueAtTime(f*(y=='sawtooth'?.3:1.5),T+z);G.gain.setValueAtTime(o,T);G.gain.exponentialRampToValueAtTime(.001,T+z);O.connect(G).connect(A.destination);O.start();O.stop(T+z)}catch(e){}}
+let Z=h=>{try{self.mini&&mini('buzz',h)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let sv=()=>{lb.textContent=['Easy','Medium','Hard'][lv];try{localStorage.sungka=JSON.stringify({...D,l:lv,g:w?0:[b,p,X,rd]})}catch(e){}}
+let N=()=>{b=[...Array(16)].map((_,i)=>i%8>6?0:7);X=[];p=w=an=0;rd=1;msg='Your turn. Tap one of your holes.';sv()}
+let go=function*(b,p,i){let h=p?15:7,o=22-h,n=b[i],t=0;b[i]=0;yield[i,n,1]
+for(;t++<99;){while(n){i=(i+1)%16;if(i==o||X[i])continue;b[i]++;n--;yield[i,n]}
+if(i==h)return 1
+if(b[i]>1){n=b[i];b[i]=0;yield[i,n,1];continue}
+if(i>7==p&&b[14-i]){b[h]+=b[14-i]+1;b[i]=b[14-i]=0;yield[h,0,2]}
+return 0}}
+let mvs=(b,p)=>[0,1,2,3,4,5,6].map(i=>i+p*8).filter(i=>b[i])
+let run=(b,p,i)=>{let g=go(b,p,i),r;do r=g.next();while(!r.done);return r.value}
+let ev=(a,q,d)=>{let v=mvs(a,q),s=a[15]-a[7];if(!d||!v.length&&!mvs(a,1-q).length)return s;if(!v.length)return ev(a,1-q,d-1);let r=v.map(i=>{let c=[...a],g=run(c,q,i);return ev(c,g?q:1-q,d-1)});return q?M.max(...r):M.min(...r)}
+let think=()=>{let v=mvs(b,1),m=-1e9,r;v.map(i=>{let c=[...b],g=run(c,1,i),s=ev(c,g?1:0,[0,1,3][lv])+M.random()*[14,2,.1][lv];if(s>m){m=s;r=i}});return r}
+let turn=()=>{let a=mvs(b,0).length,c=mvs(b,1).length;if(!a&&!c)return fin();if(!mvs(b,p).length){p=1-p;msg=p?'You have no shells to move':'The phone has none. Your turn'}
+if(p)nt=l+700;sv()}
+let fin=()=>{let u=b[7],v=b[15],o=X.slice();rd++;X=[];for(let q of[0,1]){let h=q?15:7,g=b[h];for(let i=6;i>=0;i--){let j=i+q*8;if(g>6){g-=7;b[j]=7}else{b[j]=0;X[j]=1}}b[h]=g}
+p=u<v?1:0;if(u<7||v<7||rd>9||!mvs(b,0).length){w=u<v?2:1;D.w=D.w||[0,0];D.w[w-1]++;Z('success');[523,659,784,1047].map((f,i)=>setTimeout(S,i*120,w>1?f/2:f,.3))}else{msg=u<v?'The phone took that round':u>v?'You took that round!':'An even round';nt=l+2500}
+D.r=[u,v];sv();cu=0}
+let play=i=>{an=go(b,p,i);nt=0;msg=p?'The phone is sowing':''}
+let F=n=>{l=n
+W=innerWidth;H=innerHeight;if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k}
+x.setTransform(k,0,0,k,0,0);x.textAlign='center'
+z=M.min((H-250)/8.6,W/5.2);oy=130;x.fillStyle='#531';x.fillRect(0,0,W,H)
+if(an&&n>nt){nt=n+(sp?25:125);let r=an.next();if(r.done){an=cu=0;if(r.value){msg=p?'The phone goes again':'Go again!';S(660,.3,'triangle')}else{p=1-p;msg=p?'':'Your turn'}turn()}else{cu=r.value;let[i,h,t]=cu;S(t>1?700:t?240:320+i%8*30,t?.2:.05,'triangle',.12);Z(t>1?'heavy':'light');if(t>1)msg=p?'The phone captured!':'Captured!'}}
+else if(!an&&p&&!w&&n>nt)play(think())
+x.fillStyle='#a63';x.beginPath();x.roundRect(W/2-z*2,oy,z*4,z*8.6,z);x.fill()
+b.map((v,i)=>{let[X0,Y,r]=at(i),h=i%8>6;x.fillStyle=X[i]?'#a63':'#742';x.strokeStyle=cu&&cu[0]==i?'#fd5':!p&&!an&&!w&&i<7&&v?'#fc8':'#0003';x.lineWidth=3;x.beginPath();h?x.roundRect(X0-z*1.5,Y-z*.42,z*3,z*.84,z*.42):x.arc(X0,Y,r,0,7);x.fill();x.stroke();if(X[i])return T('✕',X0,Y+6,18,'#742')
+for(let j=0;j<M.min(v,h?60:26);j++){let a=j*2.4,q=M.sqrt(j+.5)*z*(h?.055:.075);x.fillStyle=['#fff','#fec','#fdb'][j%3];x.beginPath();x.ellipse(X0+M.cos(a)*q*(h?3:1),Y+M.sin(a)*q*(h?.75:1),z*.075,z*.055,a,0,7);x.fill()}
+h?T((i>7?'Phone  ':'You  ')+v,X0,Y+(i>7?-.5:.62)*z+(i>7?-2:6),17,'#fff'):T(v,X0+(i<7?1:-1)*z*.78,Y+6,17)})
+if(cu&&cu[1])T(cu[1]+' in hand',W/2,oy+z*4.35,15,'#fd5')
+T(msg,W/2,H-74,16,'#fd5')
+if(w){x.fillStyle='#531d';x.fillRect(0,0,W,H);T(w>1?'The phone wins':'You win!',W/2,H/2-60,34);T('Last round '+D.r[0]+' to '+D.r[1],W/2,H/2-24,17,'#fd5');T('Games  You '+D.w[0]+'  ·  Phone '+D.w[1],W/2,H/2+8,15,'#fc9');T('Tap to play again',W/2,H/2+70,20)}
+else if(!D.s){x.fillStyle='#531e';x.fillRect(0,0,W,H);let y=H/2-150;T('SUNGKA',W/2,y,36);['Your holes are on the right.','Tap one to sow its shells, one to a hole,','down to your house and round the board.','Last shell in your house: go again.','In a hole with shells: pick up and carry on.','In your own empty hole: take it','and all the shells across from it.','A hole you can’t fill next round is burnt.'].map((f,i)=>T(f,W/2,y+44+i*26,15,i%2?'#fff':'#fd9'));T('Tap to play',W/2,y+300,20)}
+requestAnimationFrame(F)}
+let at=i=>{let h=i%8>6;return[h?W/2:W/2+(i<7?1:-1)*z*.95,h?oy+(i>7?.62:7.98)*z:oy+((i<7?i:14-i)*.93+1.51)*z,z*.42]}
+c.onpointerdown=e=>{sure=0;nb.textContent='New';if(!D.s){D.s=1;return sv()}if(w)return N();sp=an?1:0;if(an||p)return
+for(let i=0;i<7;i++){let[X,Y]=at(i);if(M.abs(Y-e.clientY)<z*.46&&e.clientX>W/2)return b[i]?play(i):0}}
+nb.onclick=()=>{if(sure||w){sure=0;nb.textContent='New';N()}else{sure=1;nb.textContent='Sure?'}}
+lb.onclick=()=>{lv=(lv+1)%3;sv()}
+if(D.g){[b,p,X,rd]=D.g;msg=p?'':'Your turn';sv()}else N()
+F(0)</script>

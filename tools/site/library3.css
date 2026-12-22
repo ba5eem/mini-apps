@@ -20,7 +20,8 @@ body:has(.lib){--c:#0b0c0e;--ink:#fff;background:#0b0c0e}
 #count{color:#c9cdd6}
 .kinds{display:flex;gap:8px;margin:12px calc(var(--pad)*-1) 0;padding:0 var(--pad) 4px;overflow-x:auto;scrollbar-width:none}
 .kinds button{flex:none;min-height:44px;padding:0 14px;font-size:15px;display:inline-flex;align-items:center;gap:6px;border-color:var(--edge);background:#0b0c0ecc}
-.kinds [aria-pressed=true]{border-color:#fff;background:#fff}
+.kinds .plus{border-color:var(--hot);color:var(--hot)}
+.kinds [aria-pressed=true]{border-color:#fff;background:#fff;color:#0b0c0e}
 
 /* With the scene running: the view sticks to the screen while the page scrolls through the story. */
 /* The view starts under the site's header, so it fills the first screen exactly. */
@@ -46,6 +47,8 @@ body:has(.three) .bar{position:relative;z-index:5;background:none}
 .three .skip-story{display:inline-grid;position:absolute;z-index:2;right:max(var(--pad),48px);bottom:16px;min-height:44px;padding:0 18px;font-size:15px;border-color:#fff;background:#0b0c0ecc}
 .three .skip-story[hidden]{display:none}
 .three.calm .cap,.three.calm .hint,.three.calm .rail,.three.calm .skip-story{display:none}
+/* Reduced motion skips the story, so the search bar is there from the start. It goes below the site's header, unless there is room beside it. */
+@media(max-width:1249px),(max-height:499px){.three.calm .show{margin-top:0}}
 
 /* Every app by name, for searching eyes and for people who don't use a pointer. */
 .names{position:relative;background:#0b0c0e;padding:56px var(--pad) 72px;border-top:1px solid #23262c}
@@ -73,6 +76,8 @@ body:has(.three) .bar{position:relative;z-index:5;background:none}
 .what h2{font-size:clamp(46px,7vw,100px);margin-top:14px;overflow-wrap:anywhere}
 .what .about{font-size:21px;line-height:1.4;margin-top:16px;max-width:26em}
 .what .mono{color:inherit;margin-top:10px}
+.what .plus-note{margin-top:14px;max-width:30em}
+.plus-note a{color:inherit}
 .how{margin-top:20px;max-width:30em}
 .actions{margin-top:20px}
 .actions>*{flex:1 1 auto}
@@ -95,7 +100,17 @@ body:has(.three) .bar{position:relative;z-index:5;background:none}
 @media(max-width:699px){
   .three .cap{bottom:76px}
   .three .hint{display:none}
-  .three .pick{background:linear-gradient(#0b0c0e 92%,#0b0c0e00)}
-  .three #lucky{padding:0 14px}
+}
+/* A phone, either way up: nothing may sit on top of the tiles or of another button. */
+@media(max-width:899px),(max-height:499px){
+  .three .rail{display:none}
+  .three .skip-story{right:var(--pad)}
+  /* The number found has its own line, kept free, so the bar never grows over the wall. */
+  .three .pick{padding-bottom:30px;background:linear-gradient(#0b0c0e 92%,#0b0c0e00)}
+  .three #count{position:absolute;left:var(--pad);bottom:8px}
+  .three .tools{flex-wrap:nowrap}
+  .three .find{flex:1 1 0}
+  .three .find input{font-size:16px;padding:0 16px;text-overflow:ellipsis}
+  .three #lucky{flex:none;padding:0 14px}
 }
 @media(prefers-reduced-motion:reduce){.three .cap,.three .pick,.tip,#sheet[open]{transition:none;animation:none}}

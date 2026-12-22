@@ -16,4 +16,4 @@ let S=[
 ['🪙','Coin',t=>{os(t,'square',988,.08,.15);os(t+.08,'square',1319,.4,.15)}],
 ['💨','Whoosh',t=>{let n=A.sampleRate,b=A.createBuffer(1,n,n),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;let s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=b;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(3e3,t+.5);f.frequency.exponentialRampToValueAtTime(400,t+1);g.gain.setValueAtTime(.01,t);g.gain.linearRampToValueAtTime(.8,t+.5);g.gain.linearRampToValueAtTime(.001,t+1);s.connect(f).connect(g).connect(M);s.start(t)}],
 ['🦗','Crickets',t=>{for(let i=0;i<12;i++)os(t+i*.17+(i%3)*.04,'sine',4500,.05,.12)}]]
-S.map(([e,n,f])=>{let b=document.createElement('button');b.innerHTML='<b>'+e+'</b>'+n;b.onclick=()=>{f(ac()+.02);b.className='on';setTimeout(()=>b.className='',200);try{navigator.vibrate(15)}catch(x){}};g.append(b)})</script>
+S.map(([e,n,f])=>{let b=document.createElement('button');b.innerHTML='<b>'+e+'</b>'+n;b.onclick=()=>{f(ac()+.02);b.className='on';setTimeout(()=>b.className='',200);if(self.mini)mini('buzz','light').catch(e=>0);};g.append(b)})</script>

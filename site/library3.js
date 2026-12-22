@@ -26,13 +26,15 @@ $('#q').oninput = e => { query = e.target.value.trim().toLowerCase(); filter(); 
 
 // Draws a QR code from its squares, four to a letter. Every square is a whole number of screen dots wide,
 // so the code stays crisp enough to scan.
-function draw({ n, bits }) {
+// A Plus game's colour code comes as a picture instead, one pixel to a square with the same edge around it.
+function draw({ n, bits }, picture) {
   const canvas = $('#qr'), edge = 2, cells = n + edge * 2, dots = devicePixelRatio || 1;
   const room = Math.min(420, innerWidth - 100, innerHeight - 200), px = Math.max(1, Math.floor(room * dots / cells));
   canvas.width = canvas.height = px * cells;
   canvas.style.width = canvas.style.height = `${px * cells / dots}px`;
   const g = canvas.getContext('2d');
   g.fillStyle = '#fff'; g.fillRect(0, 0, canvas.width, canvas.height);
+  if (picture) { g.imageSmoothingEnabled = false; g.drawImage(picture, 0, 0, canvas.width, canvas.height); return; }
   g.fillStyle = '#000';
   for (let i = 0; i < n * n; i++) if (parseInt(bits[i >> 2], 16) >> (3 - (i & 3)) & 1) g.fillRect((i % n + edge) * px, ((i / n | 0) + edge) * px, px, px);
 }
@@ -49,19 +51,24 @@ function fill(a) {
   $('#sheet-size').textContent = `${a.kb} KB, all of it in the code`;
   $('#sheet-uses').innerHTML = a.u ? `Uses: ${a.u}` : '';
   $('#pos').textContent = `${list.indexOf(a.id) + 1} of ${list.length}`;
+  $('#sheet-plus').hidden = !a.plus; $('#sheet-from').hidden = a.plus !== 1;   // 1 is a bigger version of a library game, 2 a game of its own
   const shot = $('#sheet-shot'); shot.src = `../previews/${a.id}.jpg`; shot.alt = `${$('#sheet-title').textContent} on a phone`;
-  const canvas = $('#qr'); canvas.width = canvas.height = 0; canvas.ariaLabel = `QR code for ${$('#sheet-title').textContent}`;
+  const canvas = $('#qr'); canvas.width = canvas.height = 0; canvas.ariaLabel = `${a.plus ? 'Colour' : 'QR'} code for ${$('#sheet-title').textContent}`;
   add.removeAttribute('href'); copy.disabled = true; copy.textContent = 'Copy';
   sheet.dataset.list = list.join(' ');
-  fetch(`./a/${a.id}.json`).then(r => r.json()).then(d => {
+  fetch(`./a/${a.id}.json`).then(r => r.json()).then(async d => {
     if (current !== a.id) return;
-    add.href = d.link; copy.disabled = false; draw(d);
+    add.href = d.link; copy.disabled = false;
+    let picture;
+    if (d.png) { picture = new Image(); picture.src = d.png; await picture.decode(); if (current !== a.id) return; }
+    draw(d, picture);
   }).catch(() => { if (current === a.id) $('#sheet-size').textContent += '. Its code couldn’t be loaded. Check your connection.'; });
 }
 function open(id) {
   const a = byId[id];
   if (!a) return;
   current = id;
+  if (scene && scene.stopHop) scene.stopHop();
   fill(a);
   if (!sheet.open) { cameFrom = document.activeElement; sheet.showModal(); }
   sheet.scrollTop = 0;
@@ -69,7 +76,7 @@ function open(id) {
 }
 function shut() {
   current = null;
-  history.replaceState(null, '', location.pathname);
+  history.replaceState(null, '', location.pathname + location.search);
   sheet.close();
   if (cameFrom && cameFrom.isConnected) cameFrom.focus({ preventScroll: true });
 }
@@ -102,7 +109,11 @@ $('#lucky').onclick = () => {
 };
 
 // A link from the home page names its app after the #.
-const fromAddress = () => { const id = decodeURIComponent(location.hash.slice(1)); if (byId[id] && id !== current) open(id); };
+const fromAddress = () => {
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }   // an address that isn't written properly
+  if (byId[id] && id !== current) open(id);
+};
 addEventListener('hashchange', fromAddress);
 fromAddress();
 // A browser can bring back what was typed in the search box.

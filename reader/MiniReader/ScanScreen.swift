@@ -18,6 +18,11 @@ struct ScanScreen: View {
         case colorMissed([String])
         /// The nano app that was just closed is still in view, so it stays shut until asked for.
         case justClosed(Found)
+        /// A picture the person asked for held no colour code, and no dense code that read.
+        /// The picture is there to share when it was kept.
+        case denseMissed(Dense.Miss, picture: URL?)
+        /// A picture has been asked for and is being read.
+        case working
     }
 
     /// False while something else is in front, so the camera rests.
@@ -36,6 +41,23 @@ struct ScanScreen: View {
     @State private var colorFresh = 0
     /// The just-closed nano app whose card the person dismissed, so the card doesn't come straight back.
     @State private var hushed: String?
+    /// A moving code being gathered, a few packets from each video frame (see `Beam`).
+    @State private var beam: BeamCollector?
+    /// True while the camera that reads moving codes is the one running.
+    @State private var isReceiving = false
+    @State private var lastPacket = Date.distantPast
+    /// How many frames the moving-code camera has read since it last started.
+    @State private var beamReads = 0
+    /// True once the moving-code camera has run and read nothing. The ordinary camera then gathers
+    /// the code by itself, a third as fast, because it sees one of each frame's three codes.
+    @State private var plainOnly = false
+    /// The last moving code that was gathered whole, so seeing it again opens it at once.
+    @State private var beamed: (stream: UInt16, found: Found)?
+    /// A moving code the person turned down, left alone until it has been out of view for a while.
+    @State private var refused: (stream: UInt16, seen: Date)?
+    /// The last dense code that was read, unpacked. The camera reports a code in view many times a
+    /// second, and the same bytes need not be unpacked each time.
+    @State private var densed: (data: Data, found: Found)?
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
@@ -46,20 +68,41 @@ struct ScanScreen: View {
             .ignoresSafeArea()
             .overlay(alignment: .top) { topBar }
             .overlay(alignment: .bottom) {
-                VStack(spacing: 12) {
-                    if let notice {
+                VStack(alignment: .trailing, spacing: 12) {
+                    if isReceiving, let beam {
+                        receiving(beam).transition(.move(edge: .bottom).combined(with: .opacity))
+                    } else if let notice {
+                        // The picture button stays at the bottom right, above a card when one shows.
+                        pictureButton
                         card(notice).transition(.move(edge: .bottom).combined(with: .opacity))
                     } else if cameraStatus == .authorized && DataScannerViewController.isSupported {
-                        Text("Point at a Bitzy code")
-                            .font(.subheadline.weight(.medium))
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 10)
-                            .background(.regularMaterial, in: .capsule)
+                        ZStack(alignment: .trailing) {
+                            Text("Point at a Bitzy code")
+                                .font(.subheadline.weight(.medium))
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 10)
+                                .background(.regularMaterial, in: .capsule)
+                                .frame(maxWidth: .infinity)
+                            pictureButton
+                        }
                     }
                 }
                 .padding()
             }
             .animation(.snappy, value: notice)
+            .animation(.snappy, value: isReceiving)
+            // Back to the ordinary camera once the moving code has been out of view for a while.
+            // What was gathered is kept, so pointing at the code again carries on from there.
+            .task(id: isReceiving) {
+                beamReads = 0
+                while isReceiving, !Task.isCancelled {
+                    try? await Task.sleep(for: .seconds(1))
+                    if Date.now.timeIntervalSince(lastPacket) > 6 {
+                        if !plainOnly && beamReads == 0 { plainOnly = true }
+                        isReceiving = false
+                    }
+                }
+            }
             // Asked the first time the camera is opened, so the question has some context.
             .task(id: isActive) {
                 guard isActive else { return }
@@ -67,16 +110,28 @@ struct ScanScreen: View {
                 cameraStatus = AVCaptureDevice.authorizationStatus(for: .video)
             }
             .onChange(of: isActive) { _, active in
-                if active { pause.value.resume() }
+                if active { pause.value.resume() } else { isReceiving = false; plainOnly = false }
+            }
+            // Coming back from Settings, where the camera may just have been allowed.
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { cameraStatus = AVCaptureDevice.authorizationStatus(for: .video) }
             }
             .onChange(of: photo) { _, item in
                 guard let item else { return }
                 photo = nil
                 Task {
-                    guard let data = try? await item.loadTransferable(type: Data.self),
-                          case let texts = qrTexts(inImage: data), !texts.isEmpty
-                    else { notice = .noCodeInPhoto; return }
-                    read(texts, fromCamera: false)
+                    guard let data = try? await item.loadTransferable(type: Data.self) else { notice = .noCodeInPhoto; return }
+                    // A colour code takes many looks at a full-size photo, so it is read off the main thread.
+                    // The small QR code in the middle of a dense code doesn't count: it holds no nano app.
+                    let texts = await Task.detached { qrTexts(inImage: data) }.value.filter { !Dense.isMarker($0) }
+                    if !texts.isEmpty {
+                        read(texts, fromCamera: false)
+                    } else {
+                        // No QR code with something in it: it may be a dense code.
+                        notice = .working
+                        let dense = await Task.detached { denseCode(inImage: data) }.value
+                        if case .failure(let miss) = dense, miss.stage == .noCode { notice = .noCodeInPhoto } else { open(dense) }
+                    }
                 }
             }
     }
@@ -96,12 +151,36 @@ struct ScanScreen: View {
                     .buttonStyle(.ink(fill: .white, text: Brand.ink))
             }
             .environment(\.colorScheme, .dark)
+        } else if cameraStatus == .authorized && isReceiving && !plainOnly {
+            BeamView(onTexts: { beamReads += 1; read($0, fromCamera: true) })
         } else if cameraStatus == .authorized {
             ScannerView(isActive: isActive && scenePhase == .active, colorRetry: colorRetry, colorFresh: colorFresh,
                         onScan: { read($0, fromCamera: !$1) },
-                        onColorMiss: { if isActive { notice = .colorMissed($0) } })
+                        onColorMiss: { if isActive { notice = .colorMissed($0) } },
+                        onDense: { if isActive { open($0, picture: $1, asked: $2) } },
+                        onDenseSeen: { if isActive { notice = .working } })
         } else {
             Color.black   // not asked yet
+        }
+    }
+
+    /// Takes a picture and reads a colour code or a dense code from it. The camera can miss the first
+    /// and never notices the second by itself. It sits at the bottom right, where a thumb reaches.
+    @ViewBuilder private var pictureButton: some View {
+        if cameraStatus == .authorized && DataScannerViewController.isSupported {
+            Button {
+                notice = .working
+                colorFresh += 1
+            } label: {
+                Label("Read a colour or dense code", systemImage: "camera.filters")
+                    .labelStyle(.iconOnly)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 56, height: 56)
+                    .background(Brand.ink, in: .circle)
+                    .overlay(Circle().strokeBorder(.white.opacity(0.6), lineWidth: 1.5))
+            }
+            .disabled(notice == .working)
         }
     }
 
@@ -122,20 +201,6 @@ struct ScanScreen: View {
             .labelStyle(.iconOnly)
             .buttonBorderShape(.capsule)
             .tint(Brand.ink)
-            // Takes a picture and reads a colour code from it, for when the camera doesn't notice one by itself.
-            if cameraStatus == .authorized && DataScannerViewController.isSupported {
-                Button {
-                    notice = nil
-                    colorFresh += 1
-                } label: {
-                    Label("Read a colour code", systemImage: "camera.filters")
-                        .labelStyle(.iconOnly)
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: 44, height: 44)
-                        .background(Brand.ink, in: .circle)
-                }
-            }
             PhotosPicker(selection: $photo, matching: .images) {
                 Label("Choose a photo", systemImage: "photo")
                     .labelStyle(.iconOnly)
@@ -167,16 +232,20 @@ struct ScanScreen: View {
                 Text("This code is damaged").font(.headline)
                 Text("Part of the nano app is missing. Try again closer, or in better light.")
                     .font(.subheadline).foregroundStyle(.secondary)
+                code("A1")
             case .other:
                 Text("No app inside this one").font(.headline)
                 Text("It isn’t a web link either. Try it in your iPhone’s Camera app.")
                     .font(.subheadline).foregroundStyle(.secondary)
             case .noCodeInPhoto:
                 Text("No QR code in that photo").font(.headline)
+                code("P1")
             case .colorMissed(let missing):
                 Text("Couldn’t read this colour code").font(.headline)
                 Text("Bitzy has \(3 - missing.count) of its 3 layers. Missing: \(missing.formatted(.list(type: .and))). Fill the screen with the code, hold still and try again. It keeps the layers it has.")
                     .font(.subheadline).foregroundStyle(.secondary)
+                // The inks still missing, by their first letters.
+                code("C\(3 - missing.count)-" + missing.map { $0.prefix(1).uppercased() }.joined())
                 Button {
                     self.notice = nil
                     colorRetry += 1
@@ -185,6 +254,43 @@ struct ScanScreen: View {
                 }
                 .buttonStyle(.ink)
                 .padding(.top, 6)
+            case .working:
+                Text("Reading the picture").font(.headline)
+                ProgressView().padding(.vertical, 4)
+                Text("Hold still. A dense code can take a few pictures.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            case .denseMissed(let miss, let picture):
+                switch miss.stage {
+                case .noCode:
+                    Text("No code in that picture").font(.headline)
+                    Text("Bitzy found no colour code and no dense code. Fill most of the screen with the code and try again.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                case .noHeader:
+                    Text("Couldn’t read this dense code").font(.headline)
+                    Text("Bitzy found a frame but couldn’t tell what kind of code is inside. Keep the whole code in view, flat and sharp, and try again.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                case .unreadable:
+                    Text("Couldn’t read this dense code").font(.headline)
+                    Text("Bitzy found the code but not all of what is inside. Fill the screen with it, keep it flat and sharp, and try again.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
+                code(miss.code)
+                Button {
+                    self.notice = .working
+                    colorFresh += 1
+                } label: {
+                    Label("Try again", systemImage: "camera").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.ink)
+                .padding(.top, 6)
+                // The picture that didn't read, to send to whoever is looking into why.
+                if let picture {
+                    ShareLink(item: picture) {
+                        Label("Share the picture", systemImage: "square.and.arrow.up")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+                }
             case .justClosed(let found):
                 Text("You just closed \(found.app.title)").font(.headline)
                 Text("Its code is still in view.").font(.subheadline).foregroundStyle(.secondary)
@@ -212,8 +318,126 @@ struct ScanScreen: View {
         .background(Color(.systemBackground), in: .rect(cornerRadius: 24))
     }
 
+    /// A short code under a card that says exactly what went wrong, to read out when reporting it.
+    /// `reader/TESTING.md` lists what each one means.
+    private func code(_ text: String) -> some View {
+        Text("Code \(text)")
+            .font(.footnote.monospaced())
+            .foregroundStyle(.secondary)
+            .textSelection(.enabled)
+    }
+
+    /// What shows while a moving code is being gathered.
+    private func receiving(_ beam: BeamCollector) -> some View {
+        VStack(spacing: 8) {
+            Text("Reading a moving code").font(.headline)
+            ProgressView(value: beam.progress)
+            // The percent sign comes from the formatter: typed into this text it would be read as a placeholder.
+            Text("\(beam.progress.formatted(.percent.precision(.fractionLength(0)))). Keep the whole code in view.")
+                .font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
+            Button("Cancel") {
+                refused = (beam.stream, Date.now)
+                self.beam = nil
+                isReceiving = false
+            }
+            .font(.subheadline.weight(.semibold))
+            .frame(minHeight: 44)
+        }
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 20)
+        .padding(.top, 20)
+        .padding(.bottom, 8)
+        .frame(maxWidth: .infinity)
+        .background(Color(.systemBackground), in: .rect(cornerRadius: 24))
+    }
+
+    /// Takes in packets of a moving code from either camera, and opens the nano app once it is whole.
+    private func receive(_ packets: [BeamPacket]) {
+        for packet in packets {
+            // One that was just turned down stays quiet while it is still in view.
+            if let turnedDown = refused, turnedDown.stream == packet.stream {
+                if Date.now.timeIntervalSince(turnedDown.seen) < 3 {
+                    refused?.seen = .now
+                    continue
+                }
+                refused = nil
+            }
+            // One already gathered opens from memory, unless it was only just closed.
+            if let done = beamed, done.stream == packet.stream {
+                if pause.value.shouldSkip(done.found.id) {
+                    if hushed != done.found.id { notice = .justClosed(done.found) }
+                } else {
+                    hushed = nil
+                    notice = nil
+                    isReceiving = false
+                    onFound(done.found)
+                }
+                return
+            }
+            if beam?.stream != packet.stream || beam?.length != packet.length { beam = BeamCollector(packet) }
+            beam?.add(packet)
+            if beam != nil {
+                lastPacket = .now
+                notice = nil
+                isReceiving = true
+            }
+        }
+        guard let whole = beam, whole.isComplete else { return }
+        beam = nil
+        isReceiving = false
+        guard let data = whole.data(), let app = try? MiniApp(packed: data) else {
+            notice = .damaged
+            return
+        }
+        let found = Found(app: app, size: data.count)
+        beamed = (whole.stream, found)
+        hushed = nil
+        onFound(found)
+    }
+
+    /// Opens the nano app a dense code held, or says that the code didn't read.
+    /// `asked` is false when the live camera saw the code by itself, and then a code that was just
+    /// closed stays shut, as any other does.
+    private func open(_ dense: Result<Data, Dense.Miss>, picture: URL? = nil, asked: Bool = true) {
+        let data: Data
+        switch dense {
+        case .success(let bytes): data = bytes
+        case .failure(let miss):
+            notice = .denseMissed(miss, picture: picture)
+            return
+        }
+        let found: Found
+        if let last = densed, last.data == data {
+            found = last.found
+        } else {
+            guard let app = try? MiniApp(packed: data) else {
+                notice = .damaged
+                return
+            }
+            found = Found(app: app, size: data.count)
+            densed = (data, found)
+        }
+        if !asked && pause.value.shouldSkip(found.id) {
+            if hushed != found.id { notice = .justClosed(found) }
+            return
+        }
+        hushed = nil
+        notice = nil
+        onFound(found)
+    }
+
     private func read(_ texts: [String], fromCamera: Bool) {
         guard isActive else { return }
+        // Whatever was read answers a picture that was asked for.
+        if notice == .working { notice = nil }
+        var texts = texts
+        // Packets of a moving code are gathered, not opened one by one.
+        if fromCamera {
+            let packets = texts.compactMap { BeamPacket(text: $0) }
+            if !packets.isEmpty { receive(packets) }
+            texts.removeAll { Beam.isPacket($0) }
+        }
+        guard !texts.isEmpty else { return }
         switch ScanResult(texts) {
         case .app(let app):
             // A code that was just closed stays quiet while it is still in view.

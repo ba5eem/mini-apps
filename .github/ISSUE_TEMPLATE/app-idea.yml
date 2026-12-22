@@ -1,0 +1,53 @@
+name: Nano app idea
+description: Suggest a tiny app for the Bitzy library. The form on the website fills this in for you.
+title: "App idea: "
+labels: ["app idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A nano app fits in one QR code, so it has to be small: one screen, one job, no internet, no pictures or accounts.
+        GitHub emails you when someone replies and when this is closed, which is when the app is in the library.
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+      description: A sentence or two is enough. What do you tap, and what happens?
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who is it for, and where would they use it?
+      placeholder: For example, a café that wants a stamp card by the till
+  - type: dropdown
+    id: category
+    attributes:
+      label: Which shelf of the library does it belong on?
+      options:
+        - Not sure
+        - Games
+        - Utilities
+        - Brain & Learning
+        - Creativity
+        - Random & Fun
+        - Explore
+        - Food & Drink
+        - Travel
+        - Lifestyle
+        - Social
+        - Music & Sound
+        - Stories
+        - Business
+        - Education
+        - Puzzles
+        - Local Guides
+  - type: input
+    id: phone
+    attributes:
+      label: Does it need part of the phone?
+      description: Such as the camera, sound, vibration, location or motion. Leave empty if not.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?

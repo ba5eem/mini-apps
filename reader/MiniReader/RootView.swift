@@ -60,13 +60,14 @@ struct RootView: View {
         .tint(Color.primary)
         .sensoryFeedback(.success, trigger: found?.id) { _, new in new != nil }
         .fullScreenCover(item: $playing) { PlayerView(app: $0, library: library).id($0.id) }
+        .onChange(of: playing) { _, app in if let app { library.countOpen(of: app) } }
         .onChange(of: Launcher.shared.requested, initial: true) { _, app in
             guard let app else { return }
             Launcher.shared.requested = nil
             play(app)
         }
         .onOpenURL { open($0.absoluteString) }   // from the Camera, or an Add button on a web page
-        .alert("Couldn’t open that", isPresented: .constant(problem != nil)) {
+        .alert("Couldn’t open that", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
             Button("OK") { problem = nil }
         } message: {
             Text(problem ?? "")

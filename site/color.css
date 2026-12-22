@@ -1,5 +1,6 @@
 /* The colour codes page. Pictures of codes are one pixel to a square, so they are scaled by whole numbers to stay sharp. */
-.color .qr{box-shadow:0 0 0 1px var(--line)}
+/* A code wider than the phone scrolls inside its own frame, so its squares stay whole and the page stays put. */
+.color .qr{box-shadow:0 0 0 1px var(--line);overflow-x:auto}
 .color .qr img{width:calc(var(--n)*2px);max-width:none;height:auto;image-rendering:pixelated}
 .color figure{width:fit-content;max-width:100%}
 .color figcaption{margin-top:10px}
@@ -16,6 +17,16 @@
 .plus figure{margin:4px 0 20px}
 .plus .qr{padding:8px;margin:0;border-radius:10px}
 .plus .qr img{width:calc(var(--n)*3px)}
+.tag{display:inline-block;background:var(--ink);color:var(--c);border-radius:6px;padding:2px 8px;margin-right:8px;font:700 14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.tagline{margin:0 0 10px;font-weight:600}
+.beam{margin-top:24px}
+.beam .qr{padding:12px;margin:0;border-radius:10px}
+.beam canvas{display:block;width:calc(var(--n)*4px);max-width:none;height:auto;image-rendering:pixelated}
+.beam .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.beam button{min-height:44px;padding:0 20px}
+.beam button:disabled{opacity:.4;cursor:default}
+.beam .mono{margin-top:10px}
+@media(min-width:620px){.beam canvas{width:calc(var(--n)*5px)}}
 .scan{margin-top:20px}
 .scan .qr{padding:12px}
 .scan .qr img{width:calc(var(--n)*3px)}

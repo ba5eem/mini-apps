@@ -1,0 +1,1120 @@
+{
+ "about": "Bytes hidden in an ordinary picture as small colour changes (tools/pic.js), read back from pretend phone photos of a screen (tools/pic-sim.py). Simulated only: no real camera, no real screen, no printer.",
+ "quick_run": false,
+ "picture": {
+  "width": 720,
+  "height": 528,
+  "frame": 6,
+  "margin": 10
+ },
+ "levels": {
+  "mild": {
+   "nudge": 0.02,
+   "turn": 4,
+   "blur": 0.6,
+   "dim": [
+    0.85,
+    0.95
+   ],
+   "grain": 0.015,
+   "jpeg": 95,
+   "half": false,
+   "cast": 0.03,
+   "curve": 0.05
+  },
+  "medium": {
+   "nudge": 0.04,
+   "turn": 8,
+   "blur": 1.0,
+   "dim": [
+    0.7,
+    0.9
+   ],
+   "grain": 0.025,
+   "jpeg": 95,
+   "half": false,
+   "cast": 0.06,
+   "curve": 0.1
+  },
+  "video": {
+   "nudge": 0.04,
+   "turn": 8,
+   "blur": 1.0,
+   "dim": [
+    0.7,
+    0.9
+   ],
+   "grain": 0.025,
+   "jpeg": 85,
+   "half": true,
+   "cast": 0.06,
+   "curve": 0.1
+  },
+  "harsh": {
+   "nudge": 0.06,
+   "turn": 12,
+   "blur": 1.5,
+   "dim": [
+    0.55,
+    0.8
+   ],
+   "grain": 0.04,
+   "jpeg": 80,
+   "half": true,
+   "cast": 0.12,
+   "curve": 0.2
+  }
+ },
+ "look": "Claude looking at the saved pictures at real size and enlarged four times, not a test on people.",
+ "headline": {
+  "setting": "two colours",
+  "bytes": 1708,
+  "look": "faint",
+  "level": "medium",
+  "camera_pixels_per_screen_pixel": 2,
+  "photos": 300,
+  "read": 300,
+  "covers": [
+   "shots",
+   "art",
+   "flat"
+  ]
+ },
+ "rows": [
+  {
+   "setting": "two colours",
+   "cover": "shots",
+   "cell": 6,
+   "planes": "br",
+   "strength": "6-6",
+   "rate": "2/3",
+   "bytes": 1708,
+   "room": 1708,
+   "copies": 1,
+   "psnr": 39.7,
+   "delta_e_mean": 2.4,
+   "delta_e_95": 6.3,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 100,
+     "read": 100,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x1": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x1.5": {
+     "photos": 12,
+     "read": 6,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x3": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, less spare",
+   "cover": "shots",
+   "cell": 6,
+   "planes": "br",
+   "strength": "6-6",
+   "rate": "3/4",
+   "bytes": 1922,
+   "room": 1922,
+   "copies": 1,
+   "psnr": 39.7,
+   "delta_e_mean": 2.4,
+   "delta_e_95": 6.3,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 40,
+     "read": 40,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "blue only, gentle",
+   "cover": "shots",
+   "cell": 8,
+   "planes": "b",
+   "strength": "4",
+   "rate": "2/3",
+   "bytes": 443,
+   "room": 443,
+   "copies": 1,
+   "psnr": 47.1,
+   "delta_e_mean": 1.16,
+   "delta_e_95": 3.13,
+   "look": "invisible",
+   "photos": {
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "colours and brightness",
+   "cover": "shots",
+   "cell": 8,
+   "planes": "bry",
+   "strength": "6-4-2",
+   "rate": "2/3",
+   "bytes": 1433,
+   "room": 1433,
+   "copies": 1,
+   "psnr": 40.2,
+   "delta_e_mean": 2.15,
+   "delta_e_95": 6.25,
+   "look": "visible",
+   "photos": {
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 6,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "big cells, for video",
+   "cover": "shots",
+   "cell": 12,
+   "planes": "br",
+   "strength": "4-4",
+   "rate": "1/2",
+   "bytes": 290,
+   "room": 290,
+   "copies": 1,
+   "psnr": 42.2,
+   "delta_e_mean": 1.74,
+   "delta_e_95": 4.44,
+   "look": "faint",
+   "photos": {
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x1": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, cell 8",
+   "cover": "shots",
+   "cell": 8,
+   "planes": "br",
+   "strength": "6-4",
+   "rate": "3/4",
+   "bytes": 1055,
+   "room": 1055,
+   "copies": 1.0,
+   "psnr": 41.4,
+   "delta_e_mean": 2.12,
+   "delta_e_95": 6.78,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, lighter",
+   "cover": "shots",
+   "cell": 6,
+   "planes": "br",
+   "strength": "4-4",
+   "rate": "1/2",
+   "bytes": 1280,
+   "room": 1280,
+   "copies": 1,
+   "psnr": 42.9,
+   "delta_e_mean": 1.7,
+   "delta_e_95": 4.42,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, stronger",
+   "cover": "shots",
+   "cell": 6,
+   "planes": "br",
+   "strength": "8-8",
+   "rate": "3/4",
+   "bytes": 1922,
+   "room": 1922,
+   "copies": 1,
+   "psnr": 37.0,
+   "delta_e_mean": 3.32,
+   "delta_e_95": 8.83,
+   "look": "visible",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "brightness only",
+   "cover": "shots",
+   "cell": 8,
+   "planes": "y",
+   "strength": "2",
+   "rate": "1/2",
+   "bytes": 331,
+   "room": 331,
+   "copies": 1.0,
+   "psnr": 45.9,
+   "delta_e_mean": 0.42,
+   "delta_e_95": 0.97,
+   "look": "visible",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours",
+   "cover": "art",
+   "cell": 6,
+   "planes": "br",
+   "strength": "6-6",
+   "rate": "2/3",
+   "bytes": 1708,
+   "room": 1708,
+   "copies": 1,
+   "psnr": 39.7,
+   "delta_e_mean": 2.43,
+   "delta_e_95": 6.27,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 100,
+     "read": 100,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x1": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x1.5": {
+     "photos": 12,
+     "read": 4,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x3": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, less spare",
+   "cover": "art",
+   "cell": 6,
+   "planes": "br",
+   "strength": "6-6",
+   "rate": "3/4",
+   "bytes": 1922,
+   "room": 1922,
+   "copies": 1,
+   "psnr": 39.7,
+   "delta_e_mean": 2.43,
+   "delta_e_95": 6.26,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 40,
+     "read": 40,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "blue only, gentle",
+   "cover": "art",
+   "cell": 8,
+   "planes": "b",
+   "strength": "4",
+   "rate": "2/3",
+   "bytes": 443,
+   "room": 443,
+   "copies": 1,
+   "psnr": 47.1,
+   "delta_e_mean": 1.11,
+   "delta_e_95": 2.77,
+   "look": "invisible",
+   "photos": {
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "colours and brightness",
+   "cover": "art",
+   "cell": 8,
+   "planes": "bry",
+   "strength": "6-4-2",
+   "rate": "2/3",
+   "bytes": 1433,
+   "room": 1433,
+   "copies": 1,
+   "psnr": 40.2,
+   "delta_e_mean": 2.16,
+   "delta_e_95": 5.29,
+   "look": "visible",
+   "photos": {
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 10,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "big cells, for video",
+   "cover": "art",
+   "cell": 12,
+   "planes": "br",
+   "strength": "4-4",
+   "rate": "1/2",
+   "bytes": 290,
+   "room": 290,
+   "copies": 1,
+   "psnr": 42.3,
+   "delta_e_mean": 1.74,
+   "delta_e_95": 4.47,
+   "look": "faint",
+   "photos": {
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 11,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x1": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, cell 8",
+   "cover": "art",
+   "cell": 8,
+   "planes": "br",
+   "strength": "6-4",
+   "rate": "3/4",
+   "bytes": 1055,
+   "room": 1055,
+   "copies": 1.0,
+   "psnr": 41.4,
+   "delta_e_mean": 2.1,
+   "delta_e_95": 5.46,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, lighter",
+   "cover": "art",
+   "cell": 6,
+   "planes": "br",
+   "strength": "4-4",
+   "rate": "1/2",
+   "bytes": 1280,
+   "room": 1280,
+   "copies": 1,
+   "psnr": 42.9,
+   "delta_e_mean": 1.72,
+   "delta_e_95": 4.33,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, stronger",
+   "cover": "art",
+   "cell": 6,
+   "planes": "br",
+   "strength": "8-8",
+   "rate": "3/4",
+   "bytes": 1922,
+   "room": 1922,
+   "copies": 1,
+   "psnr": 37.1,
+   "delta_e_mean": 3.37,
+   "delta_e_95": 8.43,
+   "look": "visible",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "brightness only",
+   "cover": "art",
+   "cell": 8,
+   "planes": "y",
+   "strength": "2",
+   "rate": "1/2",
+   "bytes": 331,
+   "room": 331,
+   "copies": 1.0,
+   "psnr": 45.8,
+   "delta_e_mean": 0.43,
+   "delta_e_95": 0.93,
+   "look": "visible",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours",
+   "cover": "flat",
+   "cell": 6,
+   "planes": "br",
+   "strength": "6-6",
+   "rate": "2/3",
+   "bytes": 1708,
+   "room": 1708,
+   "copies": 1,
+   "psnr": 40.0,
+   "delta_e_mean": 2.08,
+   "delta_e_95": 7.05,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 100,
+     "read": 100,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, less spare",
+   "cover": "flat",
+   "cell": 6,
+   "planes": "br",
+   "strength": "6-6",
+   "rate": "3/4",
+   "bytes": 1922,
+   "room": 1922,
+   "copies": 1,
+   "psnr": 40.0,
+   "delta_e_mean": 2.09,
+   "delta_e_95": 7.05,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 40,
+     "read": 40,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "blue only, gentle",
+   "cover": "flat",
+   "cell": 8,
+   "planes": "b",
+   "strength": "4",
+   "rate": "2/3",
+   "bytes": 443,
+   "room": 443,
+   "copies": 1,
+   "psnr": 47.8,
+   "delta_e_mean": 1.11,
+   "delta_e_95": 2.59,
+   "look": "invisible",
+   "photos": {
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "colours and brightness",
+   "cover": "flat",
+   "cell": 8,
+   "planes": "bry",
+   "strength": "6-4-2",
+   "rate": "2/3",
+   "bytes": 1433,
+   "room": 1433,
+   "copies": 1,
+   "psnr": 40.6,
+   "delta_e_mean": 1.97,
+   "delta_e_95": 5.39,
+   "look": "visible",
+   "photos": {
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "big cells, for video",
+   "cover": "flat",
+   "cell": 12,
+   "planes": "br",
+   "strength": "4-4",
+   "rate": "1/2",
+   "bytes": 290,
+   "room": 290,
+   "copies": 1,
+   "psnr": 42.6,
+   "delta_e_mean": 1.52,
+   "delta_e_95": 4.96,
+   "look": "faint",
+   "photos": {
+    "mild x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "harsh x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, cell 8",
+   "cover": "flat",
+   "cell": 8,
+   "planes": "br",
+   "strength": "6-4",
+   "rate": "3/4",
+   "bytes": 1055,
+   "room": 1055,
+   "copies": 1.0,
+   "psnr": 41.8,
+   "delta_e_mean": 1.96,
+   "delta_e_95": 5.53,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, lighter",
+   "cover": "flat",
+   "cell": 6,
+   "planes": "br",
+   "strength": "4-4",
+   "rate": "1/2",
+   "bytes": 1280,
+   "room": 1280,
+   "copies": 1,
+   "psnr": 43.3,
+   "delta_e_mean": 1.47,
+   "delta_e_95": 4.96,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours, stronger",
+   "cover": "flat",
+   "cell": 6,
+   "planes": "br",
+   "strength": "8-8",
+   "rate": "3/4",
+   "bytes": 1922,
+   "room": 1922,
+   "copies": 1,
+   "psnr": 37.2,
+   "delta_e_mean": 2.93,
+   "delta_e_95": 9.86,
+   "look": "visible",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "brightness only",
+   "cover": "flat",
+   "cell": 8,
+   "planes": "y",
+   "strength": "2",
+   "rate": "1/2",
+   "bytes": 331,
+   "room": 331,
+   "copies": 1.0,
+   "psnr": 46.4,
+   "delta_e_mean": 0.39,
+   "delta_e_95": 0.77,
+   "look": "visible",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "two colours",
+   "cover": "busy",
+   "cell": 6,
+   "planes": "br",
+   "strength": "6-6",
+   "rate": "2/3",
+   "bytes": 1708,
+   "room": 1708,
+   "copies": 1,
+   "psnr": 35.1,
+   "delta_e_mean": 3.29,
+   "delta_e_95": 9.36,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "busy picture, fewer bytes",
+   "cover": "busy",
+   "cell": 6,
+   "planes": "br",
+   "strength": "6-6",
+   "rate": "1/3",
+   "bytes": 400,
+   "room": 852,
+   "copies": 2.12,
+   "psnr": 35.0,
+   "delta_e_mean": 3.31,
+   "delta_e_95": 9.38,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 12,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "big cells, for video",
+   "cover": "busy",
+   "cell": 12,
+   "planes": "br",
+   "strength": "4-4",
+   "rate": "1/2",
+   "bytes": 290,
+   "room": 290,
+   "copies": 1,
+   "psnr": 37.8,
+   "delta_e_mean": 2.25,
+   "delta_e_95": 7.14,
+   "look": "faint",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  },
+  {
+   "setting": "blue only, gentle",
+   "cover": "busy",
+   "cell": 8,
+   "planes": "b",
+   "strength": "4",
+   "rate": "2/3",
+   "bytes": 443,
+   "room": 443,
+   "copies": 1,
+   "psnr": 41.4,
+   "delta_e_mean": 1.43,
+   "delta_e_95": 6.36,
+   "look": "invisible",
+   "photos": {
+    "medium x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    },
+    "video x2": {
+     "photos": 12,
+     "read": 0,
+     "wrong": 0,
+     "no_frame": 0
+    }
+   }
+  }
+ ],
+ "real": {
+  "app": "apps/truthordare.html",
+  "packed_bytes": 1708,
+  "cover": "apps/previews/truthordare.jpg, twice its size, a 720 x 528 piece",
+  "setting": "two colours",
+  "room": 1708,
+  "photo": "medium, 2 camera pixels per screen pixel",
+  "psnr": 39.9,
+  "delta_e_mean": 2.53,
+  "delta_e_95": 8.09,
+  "biggest_step": 18,
+  "bytes_came_back_the_same": true,
+  "unpacked_to_the_same_page": true,
+  "cells_wrong_before_correction": 0.015965732087227413,
+  "error": null
+ }
+}
