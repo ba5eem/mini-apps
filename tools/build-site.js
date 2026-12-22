@@ -56,13 +56,14 @@ async function loadApp({ file, kind, category, about, uses }, { files = true } =
 // for the promises made about nano apps (under 2 KB, an ordinary QR code), so they are kept out of the catalog and its
 // counts, and each gets a colour code: site/color/<its name>.png, one pixel to a square with `margin` around it.
 // The widest a Plus game's colour code may be: a real iPhone didn't read one of 177 squares. It leaves room for about 2.9 KB.
+// "move" in plus.json splits a game's three codes another way, for one an iPhone didn't read (see layers() in color.js).
 const WIDEST = 105;
 function loadPluses(apps, margin = 2) {
-  return JSON.parse(read('apps/plus.json')).map(({ file, about, uses }) => {
+  return JSON.parse(read('apps/plus.json')).map(({ file, about, uses, move }) => {
     const id = path.basename(file, '.html'), from = apps.find(x => `${x.id}-plus` === id), html = read('apps/color', file).trim();
     if (id.endsWith('-plus') && !from) throw new Error(`apps/color/${file} has no smaller version in the catalog. A new game's name doesn't end in -plus.`);
     if (apps.some(x => x.id === id)) throw new Error(`apps/color/${file} has the same name as an app in the catalog`);
-    const link = packColor(html), code = color.layers(link), find = re => esc(html.match(re)[1]), theme = find(/name=theme-color content=(#[0-9a-f]+)/i);
+    const link = packColor(html), code = color.layers(link, move), find = re => esc(html.match(re)[1]), theme = find(/name=theme-color content=(#[0-9a-f]+)/i);
     write(`color/${id}.png`, color.png(code, { margin }));
     write(`library/a/${id}.json`, JSON.stringify({ link, n: code.n, png: `../color/${id}.png` }));
     copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
