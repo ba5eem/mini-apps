@@ -41,3 +41,36 @@
 | Capture ID | Screen Model & PPI | Physical Size (mm) | iPhone Model & Capture Mode | Distance / Angle | Pilots Locked | `Lin4` 32-ary BER | `MMSE31` 32-ary BER | `MMSE31` 64-ary BER | SNR (R, G, B) dB | Implied Net KB |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | *Awaiting real photo #1* | — | — | — | — | — | — | — | — | — | — |
+
+
+---
+
+## Milestone M1 — `25,000 Bytes` End-to-End Arbitrary Binary Codec (`336 × 336` Grid, `704 × 704 px`, 8-ary + Soft QC-LDPC + RS(255,239))
+
+**Target:** `targets/m1_25kb_704px.png` (`336 × 336` modules @ `2 × 2` screen px/mod + `8`-module quiet zone = `704 × 704 px`; pixel-locked viewer: `targets/m1_viewer.html`).  
+**Payload:** `25,000 bytes` incompressible random binary (`SHA-256: 09c488fb022d59f19f2c5980cd121449bc9f1b5bb162c561ac59ec8b5eec0d89`), overall code rate `0.70` (`93` QC-LDPC blocks + `105` interleaved `RS(255,239)` blocks).  
+**Key Upgrades Validated:** Blur-proof `4 × 4` interior pilots (`2 × 2` white core inside `4 × 4` black frame), soft Gaussian LLR demapper with specular-clipping erasure attenuation, and widened `1.55×` simulator canvas.
+
+### Tier-1 Simulated Results (`2026-12-21`, `src/run_m1_bench.py`, `outputs/m1_tier1_results.json`)
+
+| Scenario | Mode & Distortion | Pilots Locked | LDPC Blocks | RS Blocks | Exact Bytes | SHA-256 Match | Cal SNR (R, G, B) dB | Decode Time |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `1_raw_nominal` | Bayer RAW, `2000 px`, `8°` tilt, `k1=-0.015`, `psf=0.35`, `6%` glare, ISO 100 | `168/168` | `93/93` | `105/105` | `100.00%` | **PASS** | `10.5, 12.4, 8.2` | `1098 ms` |
+| `2_isp_jpeg444_q95` | Post-ISP JPEG 4:4:4 `Q=95` | `168/168` | `93/93` | `105/105` | `100.00%` | **PASS** | `9.7, 11.6, 7.5` | `904 ms` |
+| `3_isp_jpeg420_q85` | Post-ISP JPEG 4:2:0 `Q=85` (video chroma subsampling) | `168/168` | `93/93` | `105/105` | `100.00%` | **PASS** | `6.3, 8.6, 4.0` | `881 ms` |
+| `4_raw_blur_055` | Bayer RAW, heavy defocus `psf=0.55 mod` | `168/168` | `93/93` | `105/105` | `100.00%` | **PASS** | `3.5, 5.2, 1.5` | `1140 ms` |
+| `5_raw_blur_075` | Bayer RAW, severe defocus `psf=0.75 mod` | `168/168` | `0/93` | `0/105` | `0.00%` | **FAIL** | `-0.6, 0.4, -1.8` | `1957 ms` |
+| `6_raw_tilt20_rot97` | Bayer RAW, `20°` tilt, `97°` rotation, `k1=-0.025` | `168/168` | `93/93` | `105/105` | `100.00%` | **PASS** | `9.0, 10.7, 7.1` | `1058 ms` |
+| `7_raw_glare_ev` | Bayer RAW, `20%` glare, `-0.5 EV`, `γ+0.15` | `168/168` | `93/93` | `105/105` | `100.00%` | **PASS** | `9.5, 11.0, 7.5` | `1092 ms` |
+| `8_raw_iso400` | Bayer RAW, ISO 400 (`4×` noise variance) | `168/168` | `93/93` | `105/105` | `100.00%` | **PASS** | `10.4, 12.2, 8.1` | `13435 ms` |
+| `9_raw_far_1400px` | Bayer RAW, far capture (`1400 px`, `3.98 px/mod`) | `168/168` | `93/93` | `105/105` | `100.00%` | **PASS** | `9.3, 11.6, 7.4` | `552 ms` |
+| `10_raw_occl_4pct` | Bayer RAW, `4%` solid bright specular obstruction | `159/168` | `93/93` | `105/105` | `100.00%` | **PASS** | `10.5, 12.3, 8.3` | `1110 ms` |
+| `11_raw_motion_3px` | Bayer RAW, `3 px` directional handheld motion blur | `168/168` | `93/93` | `105/105` | `100.00%` | **PASS** | `10.2, 12.0, 8.2` | `958 ms` |
+
+**Tier-1 Summary:** **10/11 scenarios (`90.9%`) passed exact 25,000-byte SHA-256 recovery.** Both M0 failure modes were resolved (`4_raw_blur_055` and `6_raw_tilt20_rot97` both locked `168/168` pilots and passed `SHA-256`!). The only failure (`5_raw_blur_075`) still locked `168/168` pilots cleanly but fell below the rate-0.75 Shannon SNR floor (`~0 dB`).
+
+### Tier-2 Real iPhone Camera Results (M1 `25,000 B` — Pending User Capture)
+
+| Capture ID | Screen & Physical Size | iPhone & Capture Mode | Distance / Angle | Pilots Locked | Exact Bytes | SHA-256 Match | Decode Time |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| *Awaiting real photo* | — | — | — | — | — | — | — |

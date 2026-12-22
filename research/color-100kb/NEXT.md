@@ -1,10 +1,9 @@
 # NEXT.md — Next Concrete Task
 
-## Current Milestone: M0 (Setup & Real-Channel Audit)
+## Completed: Milestone M0 & Milestone M1 (Tier-1 Simulated)
+- **M0:** Optical calibration target (`targets/m0_cal_target_992px.png`) & 31-feature 2D Spatial-Chromatic MMSE analyzer (`0.382%` 32-ary BER in Tier-1 sim).
+- **M1:** Full end-to-end **`25,000-byte` random binary** encoder/decoder (`src/fec_codec.py`, `src/bitzy_lattice.py`, `targets/m1_25kb_704px.png`) passed **10/11 Tier-1 distortion scenarios** with **100.00% exact SHA-256 recovery**.
 
-### Immediate Action After M0 Tooling Completes
-1. Open `research/color-100kb/targets/viewer.html` on your `1920 × 1080` test screen at **100% browser zoom** (the viewer automatically locks `devicePixelRatio` to exact physical monitor pixels).
-2. Measure the physical width (in mm) of the rendered `960 × 960 px` calibration target on your screen.
-3. Capture **2 to 5 handheld single-shot photos** with your iPhone from ~20–30 cm (standard HEIC/JPEG photo, plus a Bayer RAW `.dng` photo if available) and note your screen size/model and iPhone model.
-4. Feed the photo(s) into `python3 research/color-100kb/src/cal_analyze.py <photo_path>` to measure your real screen-to-iPhone spectral matrix $\mathbf{H}_c$, optical PSF blur, post-MMSE $\sigma_{\text{eff}}$ per channel, and exact achievable raw capacity.
-5. Record the Tier-2 Real iPhone measurements in `EXPERIMENTS.md` and proceed to **Milestone M1 (`25,000 bytes` end-to-end SHA-256 codec)** upon approval.
+## Next Step (Awaiting User Approval)
+1. **Optional Tier-2 Real iPhone Validation of M0 / M1:** Open `targets/viewer.html` (M0) or `targets/m1_viewer.html` (M1 25 KB) on your `1920 × 1080` screen at 100% zoom, take a single handheld iPhone photo, and share or run `cal_analyze.py` / `bitzy_lattice.py` to record our first Tier-2 real-world data points.
+2. **Proceed to Milestone M2 (`50,000 bytes` raw binary):** Activate the `M2_50KB_32ARY` profile (`384 × 384` modules, `784 × 784 px`, Bayer-asymmetric `4R × 4G × 2B` 32-ary constellation, quadrant-adaptive 2D MMSE equalization, and full Tier-1 11-scenario SHA-256 benchmark).

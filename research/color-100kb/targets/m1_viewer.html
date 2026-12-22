@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bitzy 100 KB Research — M0 Optical Calibration Target</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; background: #14161a; color: #e8eaed;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh;
+  }
+  .hud {
+    position: fixed; top: 10px; left: 14px; font-size: 12px; line-height: 1.5;
+    background: rgba(20,22,26,0.88); padding: 8px 12px; border-radius: 8px;
+    border: 1px solid #303640; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .warn { color: #ff8a65; font-weight: 600; }
+  .ok { color: #81c784; font-weight: 600; }
+  #frame {
+    background: #ffffff;
+    box-shadow: 0 0 0 1px #444;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+</style>
+</head>
+<body>
+  <div class="hud" id="hud">Loading pixel-locked target...</div>
+  <img id="frame" src="m1_25kb_704px.png" alt="M0 Calibration Target (704x704 physical pixels)">
+  <script>
+    const img = document.getElementById('frame');
+    const hud = document.getElementById('hud');
+    const PHYS = 704;
+    function lockPixels() {
+      const dpr = window.devicePixelRatio || 1;
+      const cssPx = PHYS / dpr;
+      img.style.width = cssPx + 'px';
+      img.style.height = cssPx + 'px';
+      const fits = (window.innerWidth * dpr >= PHYS) && (window.innerHeight * dpr >= PHYS);
+      hud.innerHTML =
+        '<b>Bitzy 100 KB — M0 Calibration Target</b><br>' +
+        'Physical size: ' + PHYS + ' × ' + PHYS + ' px (480×480 mod @ 2×2 px)<br>' +
+        'Screen: ' + Math.round(screen.width * dpr) + '×' + Math.round(screen.height * dpr) +
+        ' px | DPR: ' + dpr.toFixed(2) + ' | CSS: ' + cssPx.toFixed(1) + ' px<br>' +
+        (fits ? '<span class="ok">1:1 physical pixel lock OK</span>' :
+                '<span class="warn">Viewport smaller than ' + PHYS + 'px — press Fullscreen (F11)</span>');
+    }
+    window.addEventListener('resize', lockPixels);
+    lockPixels();
+  </script>
+</body>
+</html>

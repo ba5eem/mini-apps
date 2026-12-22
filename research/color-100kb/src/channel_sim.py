@@ -130,6 +130,7 @@ def simulate_capture(
     noise_iso_scale: float = 1.0,   # 1.0 = ISO 100 equivalent; 4.0 = ISO 400
     jpeg_quality: int = 95,
     obstruction_frac: float = 0.0,  # localized opaque patch fraction of code area
+    total_mods: int | None = None,  # total modules including quiet zone (default src_w // 2)
     H_c: np.ndarray = DEFAULT_H_C,
     seed: int = 42,
 ) -> tuple[np.ndarray, dict]:
@@ -144,6 +145,8 @@ def simulate_capture(
     rng = np.random.default_rng(seed)
     src_h, src_w = display_srgb_u8.shape[:2]
     assert src_h == src_w, "Expected square target image"
+    if total_mods is None:
+        total_mods = src_w // 2
 
     # 1. Display EOTF (sRGB -> linear radiance, with optional viewing-angle gamma perturbation)
     lin = srgb_u8_to_linear(display_srgb_u8)
@@ -154,9 +157,8 @@ def simulate_capture(
     lin_cam = np.tensordot(lin, H_c.T, axes=([2], [0])).astype(np.float32)
     lin_cam = np.clip(lin_cam, 0.0, 1.0)
 
-    # 3. Perspective homography into camera sensor frame
-    frame_size = int(round(code_cam_px * 1.25))
-    # Keep even dimensions for RGGB Bayer alignment
+    # 3. Perspective homography into camera sensor frame (1.55x margin prevents clipping under 45/97 deg rot + 25 deg tilt)
+    frame_size = int(round(code_cam_px * 1.55))
     frame_size += frame_size % 2
     P = _perspective_matrix(src_w, frame_size, code_cam_px, tilt_deg, rot_deg, rng)
     bg_val = 0.10  # dark room / monitor bezel surround
@@ -170,7 +172,7 @@ def simulate_capture(
     warped = _apply_radial_distortion(warped, k1_lens)
 
     # 5. Wavelength-dependent optical PSF blur (Blue suffers strongest chromatic aberration)
-    cam_px_per_mod = code_cam_px / 496.0  # 480 data + 16 quiet modules
+    cam_px_per_mod = code_cam_px / float(total_mods)
     sigma_g = max(0.3, psf_sigma_mod * cam_px_per_mod)
     sigma_r = sigma_g * 1.08
     sigma_b = sigma_g * 1.25
