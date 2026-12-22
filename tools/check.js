@@ -1,7 +1,7 @@
 // Checks every app in the catalog without a browser: it packs into a QR code, has a face, and has a preview.
 // Run with: npm run check
 const fs = require('fs'), path = require('path'), { pack, unpack, size, LIMIT } = require('./pack');
-const CATEGORIES = require('./categories').map(c => c.id);
+const CATEGORIES = require('./categories').map(c => c.id).filter(id => id !== 'plus');
 const root = path.join(__dirname, '..'), apps = path.join(root, 'apps');
 const catalog = JSON.parse(fs.readFileSync(path.join(apps, 'catalog.json'), 'utf8'));
 const problems = [], seen = new Set();
@@ -73,8 +73,19 @@ for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) f
 {
   const { packColor, packBeam } = require('./pack'), beam = require('./beam'), { arcade } = require('./arcade');
   const dir = path.join(apps, 'color');
+  const plus = JSON.parse(fs.readFileSync(path.join(apps, 'plus.json'), 'utf8'));
+  for (const { file, about } of plus) {
+    if (!fs.existsSync(path.join(dir, file))) fail(`color/${file}`, 'is in apps/plus.json but not found');
+    if (!about) fail(`color/${file}`, 'no "about" text in apps/plus.json');
+    const shot = `apps/previews/${path.basename(file, '.html')}.jpg`;
+    if (!fs.existsSync(path.join(root, shot))) fail(`color/${file}`, `no preview at ${shot} (run npm run previews)`);
+  }
   for (const f of fs.readdirSync(dir)) {
-    const html = fs.readFileSync(path.join(dir, f), 'utf8');
+    const html = fs.readFileSync(path.join(dir, f), 'utf8'), entry = plus.find(a => a.file === f);
+    if (!entry) fail(`color/${f}`, 'not in apps/plus.json');
+    else for (const [, call] of html.matchAll(/mini\(\s*['"`](\w+)/g)) if (HARDWARE[call] && !(entry.uses || '').toLowerCase().includes(HARDWARE[call].toLowerCase())) fail(`color/${f}`, `calls mini('${call}') but "uses" in apps/plus.json doesn't list ${HARDWARE[call]}`);
+    const title = (html.match(/<title>([^<]+)/) || [])[1];
+    if (titles[title]) fail(`color/${f}`, `same title "${title}" as ${titles[title]}`); else titles[title] = `color/${f}`;
     try { if (unpack(packColor(html)) !== html.trim()) fail(`color/${f}`, "doesn't unpack to the same page"); } catch (e) { fail(`color/${f}`, e.message); }
   }
   const page = arcade();

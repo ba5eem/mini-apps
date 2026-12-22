@@ -51,6 +51,21 @@ async function loadApp({ file, kind, category, about, uses }, { files = true } =
   };
 }
 
+// The Plus games: apps/color/<id>-plus.html, bigger versions of apps/<id>.html, listed in apps/plus.json. They are too big
+// for the promises made about nano apps (under 2 KB, an ordinary QR code), so they are kept out of the catalog and its
+// counts, and each gets a colour code: site/color/<id>-plus.png, one pixel to a square with `margin` around it.
+function loadPluses(apps, margin = 2) {
+  return JSON.parse(read('apps/plus.json')).map(({ file, about, uses }) => {
+    const id = path.basename(file, '.html'), from = apps.find(x => `${x.id}-plus` === id), html = read('apps/color', file).trim();
+    if (!from) throw new Error(`apps/color/${file} has no smaller version in the catalog`);
+    const link = packColor(html), code = color.layers(link), find = re => esc(html.match(re)[1]), theme = find(/name=theme-color content=(#[0-9a-f]+)/i);
+    write(`color/${id}.png`, color.png(code, { margin }));
+    write(`library/a/${id}.json`, JSON.stringify({ link, n: code.n, png: `../color/${id}.png` }));
+    copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
+    return { id, from, link, code, about, uses, category: 'plus', plus: true, color: theme, ink: ink(theme), title: find(/<title>([^<]+)/), icon: find(/name=icon content=([^ >]+)/), bytes: size(link), kb: (size(link) / 1000).toFixed(1) };
+  });
+}
+
 // The Bitzy symbol: a square shaped like a QR code, where every other square is one nano app in its own
 // color, in rainbow order with the greys last. It grows by itself as apps are added to the catalog.
 // --i runs from 0 to 90 however many apps there are, so the squares always light up in about a second.
@@ -110,7 +125,9 @@ exports.mosaic = mosaic; exports.loadApp = loadApp; exports.icon = icon;
 const rowsFor = (count, wide) => Math.ceil((count + 27) / wide);
 const NARROW = 12;   // squares across on a phone. On a wide screen the code is as close to square as it can be.
 const uses = a => a.uses ? esc(a.uses.toLowerCase().replace(/gps|nfc|face id/g, m => m === 'face id' ? 'Face ID' : m.toUpperCase())) : '';
-function library(apps) {
+// The Plus games come first in version 3: the top of the wall, and the first list of names. Version 2 is one QR code
+// drawn from the catalog, so it goes without them.
+function library(apps, pluses) {
   const WIDE = Math.ceil(Math.sqrt(apps.length + 27));
   const order = rainbow(apps), rows = rowsFor(apps.length, WIDE), rowsM = rowsFor(apps.length, NARROW);
   const cat = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
@@ -120,10 +137,11 @@ function library(apps) {
   const spare = wide => wide * rowsFor(apps.length, wide) - 27 - apps.length;
   const fillers = Array.from({ length: Math.max(spare(WIDE), spare(NARROW)) }, (_, i) => `<i class="sq none${i < spare(WIDE) ? ' w' : ''}${i < spare(NARROW) ? ' n' : ''}"></i>`).join('');
   const eyes = '<i class="eye a"></i><i class="eye b"></i><i class="eye c"></i>';
-  const names = CATEGORIES.map(c => [c, apps.filter(a => a.category === c.id).sort((a, b) => a.title.localeCompare(b.title))]).filter(([, list]) => list.length)
+  const all = [...pluses, ...order];
+  const names = CATEGORIES.map(c => [c, all.filter(a => a.category === c.id).sort((a, b) => a.title.localeCompare(b.title))]).filter(([, list]) => list.length)
     .map(([c, list]) => `<div class="group" data-group="${c.id}"><h3><span aria-hidden="true">${c.icon}</span> ${esc(c.name)}</h3><ul>${list.map(a => `<li><a href="#${a.id}">${a.title}</a></li>`).join('')}</ul></div>`).join('\n');
   // What the page needs to know about each app. The code itself is fetched when the app is opened.
-  const data = order.map(a => ({ id: a.id, t: a.title, i: a.icon, c: six(a.color), ink: a.ink, a: a.about, kb: a.kb, g: cat[a.category] ? cat[a.category].name : '', k: [a.category, ...(a.uses ? ['hardware'] : [])], u: uses(a) }));
+  const data = all.map(a => ({ id: a.id, t: a.title, i: a.icon, c: six(a.color), ink: a.ink, a: a.about, kb: a.kb, g: cat[a.category] ? cat[a.category].name : '', k: [a.category, ...(a.uses ? ['hardware'] : [])], u: uses(a), ...(a.plus ? { plus: 1 } : {}) }));
   return {
     ROWS: rows, ROWS_M: rowsM, WIDE, NARROW, SQUARES: eyes + squares + fillers, NAMES: names,
     APP_DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
@@ -132,7 +150,7 @@ function library(apps) {
 
 // The colour codes page: the biggest app as an ordinary code and as a colour code, and what the tests in
 // tools/color-sim.py found. The page's sentences are checked against the test results, so they can't drift apart.
-function colorPage(apps) {
+function colorPage(apps, pluses) {
   const says0 = (ok, what) => { if (!ok) throw new Error(`color.html says ${what}, and it isn't. Change the page.`); };
   const a = apps.reduce((x, y) => y.bytes > x.bytes ? y : x), code = color.layers(a.link), margin = 2;
   write('color/code.png', color.png(code, { margin }));
@@ -142,18 +160,11 @@ function colorPage(apps) {
   write('color/orbit.png', color.png(small, { margin }));
   says0(small.n < o.modules, 'the colour code for Orbit is smaller than its black-and-white one');
   // A bigger Orbit that uses the room: its colour code must be no wider than Orbit's black-and-white one.
-  // Every Plus game is apps/color/<id>-plus.html, a bigger version of apps/<id>.html, and gets a colour code of its own.
-  const pluses = fs.readdirSync(path.join(root, 'apps/color')).filter(f => f.endsWith('-plus.html')).sort().map(f => {
-    const id = f.replace('-plus.html', ''), from = apps.find(x => x.id === id), html = read('apps/color', f).trim(), link = packColor(html), code = color.layers(link);
-    if (!from) throw new Error(`apps/color/${f} has no apps/${id}.html to be a bigger version of`);
-    write(`color/${id}-plus.png`, color.png(code, { margin }));
-    return { id, from, link, code, title: esc(html.match(/<title>([^<]+)/)[1]), bytes: size(link), kb: (size(link) / 1000).toFixed(1) };
-  });
-  const plusOrbit = pluses.find(x => x.id === 'orbit'), plusLink = plusOrbit.link, plus = plusOrbit.code;
+  const plusOrbit = pluses.find(x => x.id === 'orbit-plus'), plusLink = plusOrbit.link, plus = plusOrbit.code;
   const plusBW = QR.create(plusLink, { errorCorrectionLevel: 'L' }).modules.size, widest = Math.max(...pluses.map(x => x.code.n));
   says0(widest <= o.modules, "no Plus game's colour code is wider than Orbit's black-and-white one");
   // One code shows at a time, so the camera has a single code in view.
-  const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary><figure><div class="qr"><img src="${x.id}-plus.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across. ${x.from.title} is ${x.from.kb} KB.</figcaption></figure></details>`).join('\n');
+  const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary><figure><div class="qr"><img src="${x.id}.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across. ${x.from.title} is ${x.from.kb} KB.</figcaption></figure></details>`).join('\n');
   // An animated code: every Plus game in one nano app, too big for any single code, as frames in one picture.
   const arcadePage = arcade();
   fs.mkdirSync(path.join(root, 'apps/beam'), { recursive: true });
@@ -258,7 +269,7 @@ function page(name, dir, values) {
 <link rel="stylesheet" href="${ROOT}style.css">${extra.filter(f => f.endsWith('.css')).map(f => `\n<link rel="stylesheet" href="${ROOT}${f}">`).join('')}
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="logo" href="${ROOT}"><img src="${ROOT}icon.svg" alt="">bitzy</a><nav aria-label="Main">${a('library/', `All ${values.ALL} nano apps`)}<a href="${ROOT}#places">For your place</a>${a('get/', 'Get Mini Reader', 'get-it')}</nav></header>
+<header class="bar"><a class="logo" href="${ROOT}"><img src="${ROOT}icon.svg" alt="">bitzy</a><nav aria-label="Main">${a('library/', `All ${values.WALL} nano apps`)}<a href="${ROOT}#places">For your place</a>${a('get/', 'Get Mini Reader', 'get-it')}</nav></header>
 ${body}<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer">${FOOT.map(([to, label]) => a(to, label)).join('')}<a href="${ROOT}about/#support">Support</a><a href="${ROOT}about/#hire">Hire me</a><a href="${REPO}">GitHub</a></nav><p class="mono">{{WEIGHT}}</p></footer>
 ${extra.filter(f => f.endsWith('.js')).map(f => `<script src="${ROOT}${f}" defer></script>\n`).join('')}</body>
 </html>
@@ -281,6 +292,7 @@ if (require.main === module) (async () => {
   const apps = [];
   for (const entry of JSON.parse(read('apps/catalog.json'))) apps.push(await loadApp(entry));
   for (const a of apps) console.log(`${a.title}: ${a.kb} KB`);
+  const pluses = loadPluses(apps), shelf = libraryVersion === 3 ? pluses : [], wall = apps.length + shelf.length;
   const count = kind => apps.filter(a => a.kind === kind).length;
   const app = id => { const a = apps.find(a => a.id === id); if (!a) throw new Error(`The home page shows ${id}, which isn't in the catalog`); return a; };
   // The small code for people who don't have the reader yet. It goes to a page here, so printed codes
@@ -296,7 +308,7 @@ if (require.main === module) (async () => {
   if (apps.some(a => a.bytes >= 2000)) throw new Error('A nano app is 2 KB or more. Change "under 2 KB" in tools/site/home.html.');
 
   const values = {
-    ALL: apps.length, GAMES: count('game'), UTILITIES: count('utility'), SAMPLES: count('sample'), HARDWARE: apps.filter(a => a.uses).length,
+    ALL: apps.length, WALL: wall, PLUS: pluses.length, GAMES: count('game'), UTILITIES: count('utility'), SAMPLES: count('sample'), HARDWARE: [...apps, ...shelf].filter(a => a.uses).length,
     BIGGEST: Math.max(...apps.map(a => a.kb)).toFixed(1), LIMIT: LIMIT.toLocaleString('en-US'),
     TOTAL_KB: Math.round(apps.reduce((n, a) => n + a.bytes, 0) / 1000),
     MAIL_IDEA: `mailto:${EMAIL}?subject=${encodeURIComponent('A nano app for my place')}&amp;body=${encodeURIComponent('My place:\n\nWhat people do while they wait:\n\nMy idea, if I have one:\n')}`,
@@ -314,12 +326,13 @@ if (require.main === module) (async () => {
     GET: get,
     GET_STEPS: reader ? 'Once it’s on your iPhone, open it, tap Scan and point it at the big code.' : 'It’s coming to the App Store soon, and this page will have the link.',
     // One filter button per category that has apps, in the categories' order.
-    CATEGORY_BUTTONS: CATEGORIES.map(c => [c, apps.filter(a => a.category === c.id).length]).filter(([, n]) => n)
-      .map(([c, n]) => `<button aria-pressed="false" data-show="${c.id}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)} ${n}</button>`).join(''),
+    CATEGORY_BUTTONS: CATEGORIES.map(c => [c, [...shelf, ...apps].filter(a => a.category === c.id).length]).filter(([, n]) => n)
+      .map(([c, n]) => `<button aria-pressed="false" data-show="${c.id}"${c.id === 'plus' ? ' class="plus"' : ''}><span aria-hidden="true">${c.icon}</span> ${esc(c.name)} ${n}</button>`).join(''),
     // The idea page opens GitHub's own form (.github/ISSUE_TEMPLATE/app-idea.yml) with the answers filled in.
-    IDEA_LINK: `${REPO}/issues/new`, IDEA_CATEGORIES: CATEGORIES.map(c => `<option>${esc(c.name)}</option>`).join(''),
-    ...library(apps),
-    ...colorPage(apps),
+    IDEA_LINK: `${REPO}/issues/new`, IDEA_CATEGORIES: CATEGORIES.filter(c => c.id !== 'plus').map(c => `<option>${esc(c.name)}</option>`).join(''),
+    ...library(apps, shelf),
+    ...colorPage(apps, pluses),
+    P_SHELF: shelf.length ? ' They are also in <a href="../library/#orbit-plus">the library</a>, under Plus.' : '',
   };
   page('home', '', values);
   // Two libraries are kept: 2 is the flat code, 3 is the cube that opens into a wall. libraryVersion in package.json picks one.
@@ -332,7 +345,7 @@ if (require.main === module) (async () => {
   for (const f of STATIC) copy(`tools/site/${f}`, f);
   write('icon.svg', icon({ round: 229 }));
   // Codes and previews of apps that are no longer in the catalog are removed.
-  const ids = new Set(apps.map(x => x.id));
+  const ids = new Set([...apps, ...pluses].map(x => x.id));
   for (const [dir, ext] of [['library/a', '.json'], ['previews', '.jpg']]) {
     for (const f of fs.readdirSync(path.join(root, 'site', dir))) if (f.endsWith(ext) && !ids.has(path.basename(f, ext))) fs.rmSync(path.join(root, 'site', dir, f));
   }
@@ -340,7 +353,7 @@ if (require.main === module) (async () => {
   // of description, category and the same text its QR code holds. The app reads it from its own bundle.
   const plain = t => t.replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]);
   const cats = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
-  fs.writeFileSync(path.join(root, 'reader/MiniReader/Explore.json'), JSON.stringify(apps.map(a => ({
+  fs.writeFileSync(path.join(root, 'reader/MiniReader/Explore.json'), JSON.stringify([...pluses, ...apps].map(a => ({
     t: plain(a.title), i: plain(a.icon), c: six(a.color), d: a.ink !== '#fff', a: a.about, kb: a.kb,
     g: cats[a.category] ? `${cats[a.category].icon} ${cats[a.category].name}` : '', l: a.link,
   }))) + '\n');

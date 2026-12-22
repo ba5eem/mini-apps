@@ -136,6 +136,12 @@ export default function start({ apps, calm, fits, open, isOpen }) {
     apps.forEach((a, j) => {
       actx.globalAlpha = fits(a) ? 1 : .1;
       actx.fillText(a.i, (j % cols + .5) * cell, (((j / cols) | 0) + .54) * cell);
+      if (a.plus) {   // a white frame and a plus sign in the corner
+        const X = j % cols * cell, Y = (j / cols | 0) * cell, w = cell * .07, s = cell * .26, m = cell * .14;
+        actx.strokeStyle = actx.fillStyle = '#fff'; actx.lineWidth = w; actx.strokeRect(X + m, Y + m, cell - m * 2, cell - m * 2);
+        actx.fillRect(X + cell - m - s, Y + m, s, s);
+        actx.fillStyle = '#0b0c0e'; actx.fillRect(X + cell - m - s * .8, Y + m + s * .4, s * .6, s * .2); actx.fillRect(X + cell - m - s * .6, Y + m + s * .2, s * .2, s * .6);
+      }
     });
     artTex.needsUpdate = true; dirty = true; poke();
   }

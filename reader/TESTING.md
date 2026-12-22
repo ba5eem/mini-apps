@@ -51,6 +51,9 @@ open reader/MiniReader.xcodeproj
 | E5 | Top right menu, pick Games | Only games, starting from the first. "Everything" brings all of them back. |
 | E6 | Airplane mode, then Explore, Install, Open | All of it works. |
 | E7 | Scan the code of an app you installed from Explore | The found screen says "You already have". |
+| E8 | Top right menu in Explore | Plus is the first category under Everything, then the others by name. |
+| E9 | Pick Plus, swipe through all ten, Install and Open each | Each one installs and plays with sound. The size on the page is between 2 and 3 KB. |
+| E10 | On the website's library, on the phone, open a Plus game and tap Add | Bitzy opens with that game. If not, Copy and then Paste in Bitzy works. |
 
 ## Colour codes (an experiment)
 
