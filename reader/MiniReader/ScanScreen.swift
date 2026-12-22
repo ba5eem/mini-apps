@@ -58,11 +58,22 @@ struct ScanScreen: View {
     /// The last dense code that was read, unpacked. The camera reports a code in view many times a
     /// second, and the same bytes need not be unpacked each time.
     @State private var densed: (data: Data, found: Found)?
-    /// Which still picture of a dense code is being read: 1, 2 or 3. It is 0 when the picture being
-    /// read is not one of those.
+    /// Which still picture of a dense code is being read: 1 or 2. It is 0 when the picture being read
+    /// is not one of those.
     @State private var densePicture = 0
+    /// How the last dense code read: a short code from `ScannerView`, such as `S1-117-8-219-31-15-34 T1-0.6-0.2`.
+    @State private var lastDense = ""
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
+
+    /// How the last dense code read, to report with a test. Only a test build shows it.
+    private var denseNote: String {
+        #if DEBUG
+        return lastDense
+        #else
+        return ""
+        #endif
+    }
 
     var body: some View {
         camera
@@ -72,6 +83,15 @@ struct ScanScreen: View {
             .overlay(alignment: .top) { topBar }
             .overlay(alignment: .bottom) {
                 VStack(alignment: .trailing, spacing: 12) {
+                    if !denseNote.isEmpty && !isReceiving {
+                        Text(denseNote)
+                            .font(.footnote.monospaced())
+                            .textSelection(.enabled)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .background(.regularMaterial, in: .capsule)
+                            .frame(maxWidth: .infinity)
+                    }
                     if isReceiving, let beam {
                         receiving(beam).transition(.move(edge: .bottom).combined(with: .opacity))
                     } else if let notice {
@@ -162,6 +182,9 @@ struct ScanScreen: View {
                                 densePicture = picture
                                 notice = .working
                             }
+                        },
+                        onDenseRead: { note in
+                            if isActive { lastDense = note }
                         })
         } else {
             Color.black   // not asked yet
@@ -264,10 +287,10 @@ struct ScanScreen: View {
                 Text("Reading the picture").font(.headline)
                 ProgressView().padding(.vertical, 4)
                 if densePicture > 0 {
-                    Text("Picture \(densePicture) of 3. Hold still.")
+                    Text("Picture \(densePicture) of \(ScannerView.pictures). Hold still.")
                         .font(.subheadline).foregroundStyle(.secondary)
                 } else {
-                    Text("Hold still. A dense code can take a few pictures.")
+                    Text("Hold still. A dense code can take two pictures.")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 // Which picture it is on, to say where a read that never ends got to.
@@ -422,6 +445,7 @@ struct ScanScreen: View {
         switch dense {
         case .success(let bytes): data = bytes
         case .failure(let miss):
+            lastDense = ""
             notice = .denseMissed(miss, picture: picture)
             return
         }

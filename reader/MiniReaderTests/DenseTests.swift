@@ -526,6 +526,34 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
             #expect(error.others == 2)
             #expect(error.code.hasSuffix("+2"))
         }
+        // A read says what the code looked like, as a miss does: here the one in the middle, sharp.
+        let seen = try Dense.reading(width: Double(wide), height: Double(high), thorough: false, cut: cut)
+        #expect(seen.data == middle)
+        #expect(seen.look.across == Self.markedAcross && seen.look.pixels == 5)
+        #expect(seen.look.scatter.count == 3 && seen.look.scatter.allSatisfy { $0 < 20 })
+        // A code that won't read says which part of the photograph it was in, so that part can be kept.
+        // Here the sixteen-strength one in the corner is asked for, greyed over.
+        var spoiled = photo
+        for y in 100..<60 + Self.across * 5 - 40 { for x in 100..<60 + Self.across * 5 - 40 { for c in 0..<3 { spoiled[(y * wide + x) * 3 + c] = 128 } } }
+        func cutSpoiled(_ part: Dense.Box, _ side: Double) -> Dense.Pixels? {
+            let shrink = max(1, part.longer / side), w = Int(part.width / shrink), h = Int(part.height / shrink)
+            var bytes = [UInt8](repeating: 255, count: w * h * 3)
+            for y in 0..<h {
+                for x in 0..<w {
+                    let from = (min(high - 1, Int(part.y + Double(y) * shrink)) * wide + min(wide - 1, Int(part.x + Double(x) * shrink))) * 3
+                    for c in 0..<3 { bytes[(y * w + x) * 3 + c] = spoiled[from + c] }
+                }
+            }
+            return (bytes, w, h)
+        }
+        do {
+            _ = try Dense.reading(width: Double(wide), height: Double(high), markers: [Dense.marker(for: Data(Self.sixteenText.utf8))], cut: cutSpoiled)
+            #expect(Bool(false), "a greyed code read")
+        } catch {
+            let part = try #require(error.part)
+            #expect(part.x < 60 && part.y < 60 && part.x + part.width > Double(60 + Self.across * 5) && part.width < 400)
+            #expect(error.others == 1)
+        }
         // The code in the middle comes first, then the other, and the small shapes of a marker after both.
         let small = try #require(cut(Dense.Box(x: 0, y: 0, width: Double(wide), height: Double(high)), 1000))
         let frames = Dense.frames(small.bytes, width: small.width, height: small.height)
@@ -574,6 +602,37 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
         }
     }
 
+    @Test func leavesACodeThatDidNotReadAloneWhileItStaysInView() {
+        var misses = Dense.Misses()
+        let start = Date(timeIntervalSinceReferenceDate: 1000)
+        // A code that has not missed gets its try.
+        #expect(!misses.holds("a", at: start))
+        misses.add("a")
+        // In view, it is left alone however long it stays there.
+        #expect(misses.holds("a", at: start + 1))
+        #expect(misses.holds("a", at: start + 60))
+        // The camera loses sight of it for a moment: still left alone, then and long after.
+        misses.lost(["a"], at: start + 61)
+        #expect(misses.holds("a", at: start + 62))
+        #expect(misses.holds("a", at: start + 120))
+        // Out of view for long enough and back: it gets another try.
+        misses.lost(["a"], at: start + 121)
+        #expect(!misses.holds("a", at: start + 121 + Dense.Misses.away))
+        // The camera stopping counts as losing sight of it, from when it first stopped.
+        misses.add("b")
+        misses.rest(at: start + 200)
+        #expect(misses.holds("b", at: start + 201))
+        misses.rest(at: start + 202)
+        misses.rest(at: start + 300)
+        #expect(!misses.holds("b", at: start + 207))
+        // Losing sight of a code that never missed changes nothing, and asking for a picture forgets them all.
+        misses.lost(["c"], at: start)
+        #expect(!misses.holds("c", at: start + 1))
+        misses.add("d")
+        misses.forget()
+        #expect(!misses.holds("d", at: start + 301))
+    }
+
     @Test func missCodes() {
         #expect(Dense.Miss.noPicture.code == "D0")
         #expect(Dense.Miss.noCode.code == "D1")
@@ -581,6 +640,13 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
         #expect(Dense.Miss(stage: .noHeader, across: 117, pixels: 6).code == "D2-117-6")
         #expect(Dense.Miss(stage: .unreadable, across: 117, pixels: 6, m: 1, r: 20, scatter: [12, 15, 30]).code == "D3-117-6-120-12-15-30")
         #expect(Dense.Miss(stage: .unreadable, across: 185, pixels: 9, m: 3, r: 7, scatter: [40, 41, 42]).code == "D3-185-9-307-40-41-42")
+        // How long it took goes on the end, when it was timed.
+        var timed = Dense.Miss(stage: .unreadable, across: 117, pixels: 8, m: 3, r: 17, scatter: [72, 36, 80])
+        timed.took = Dense.Took(pictures: 2, camera: 1.14, reading: 0.46, saving: 0.2)
+        #expect(timed.code == "D3-117-8-317-72-36-80 T2-1.1-0.5-0.2")
+        #expect(Dense.Took(pictures: 1, camera: 0.62, reading: 0.18).code == "T1-0.6-0.2")
+        #expect(Dense.Look(across: 117, pixels: 8, m: 2, r: 19, scatter: [31, 15, 34]).code == "117-8-219-31-15-34")
+        #expect(Dense.Look(across: 117, pixels: 8, m: 1, r: 7, scatter: [9, 5, 11]).code == "117-8-107-9-5-11")
         let sharp = Dense.Miss(stage: .unreadable, scatter: [10, 10, 10]), soft = Dense.Miss(stage: .unreadable, scatter: [30, 30, 30])
         #expect(sharp.tellsMore(than: soft))
         #expect(soft.tellsMore(than: .noCode))

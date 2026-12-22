@@ -38,17 +38,22 @@ nonisolated enum Dense {
         var scatter: [Int] = []
         /// How many other dense codes in the same picture did read. They were not the one asked for.
         var others = 0
+        /// The part of the photograph the code was read from, when it was read from a photograph.
+        var part: Box?
+        /// How long the pictures and the reading took, when that was timed.
+        var took: Took?
 
         static let noCode = Miss(stage: .noCode), noPicture = Miss(stage: .noPicture)
 
         /// A short code to read out, such as `D3-117-6-120-12-15-30`: the stage, cells across, pixels
         /// a cell, bits a channel and rate run together, then the three scatters. `+1` on the end
-        /// says that one other dense code in the picture did read.
+        /// says that one other dense code in the picture did read. How long it took comes last, when
+        /// that was timed (see `Took`).
         var code: String {
             var parts = ["D\(stage.rawValue)"]
             if across > 0 { parts += ["\(across)", "\(pixels)"] }
             if m > 0 { parts.append("\(m)\(r < 10 ? "0" : "")\(r)") }
-            return (parts + scatter.map(String.init)).joined(separator: "-") + (others > 0 ? "+\(others)" : "")
+            return (parts + scatter.map(String.init)).joined(separator: "-") + (others > 0 ? "+\(others)" : "") + (took.map { " " + $0.code } ?? "")
         }
 
         /// True when this one says more about the picture than `other` does.
@@ -115,6 +120,11 @@ nonisolated enum Dense {
     /// The bytes a dense code in a picture holds. `pixels` is `width` x `height` pixels of `step` bytes
     /// each, red, green and blue first.
     static func read(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) throws(Miss) -> Data {
+        try reading(pixels, width: width, height: height, step: step).data
+    }
+
+    /// As `read`, and also what the code looked like in the picture.
+    static func reading(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) throws(Miss) -> Read {
         guard width > 8, height > 8, step >= 3, pixels.count >= width * height * step else { throw .noCode }
         let picture = Picture(pixels: pixels, w: width, h: height, step: step)
         var miss = Miss.noCode
@@ -139,12 +149,84 @@ nonisolated enum Dense {
                     upright[cell * 3] = raw[from]; upright[cell * 3 + 1] = raw[from + 1]; upright[cell * 3 + 2] = raw[from + 2]
                 }
                 let found = decode(upright, across, head)
-                if let data = found.data { return data }
                 miss.scatter = found.scatter
+                if let data = found.data {
+                    return Read(data: data, look: Look(across: across, pixels: miss.pixels, m: head.m, r: head.r, scatter: found.scatter))
+                }
                 throw miss
             }
         }
         throw miss
+    }
+
+    /// What a code that read looked like in its picture: the figures a miss gives (see `Miss`).
+    struct Look: Equatable {
+        var across = 0, pixels = 0, m = 0, r = 0
+        var scatter: [Int] = []
+
+        /// A short code to read out, such as `117-8-219-31-15-34`: cells across, pixels a cell, bits a
+        /// channel and rate run together, then the three scatters.
+        var code: String {
+            (["\(across)", "\(pixels)", "\(m)\(r < 10 ? "0" : "")\(r)"] + scatter.map(String.init)).joined(separator: "-")
+        }
+    }
+
+    /// The bytes a dense code held, and what the code looked like in the picture they were read from.
+    struct Read: Equatable {
+        var data: Data
+        var look: Look
+    }
+
+    /// How long a read took: how many still pictures, and the seconds spent waiting for the camera,
+    /// reading the pictures and, after a miss, saving the one that didn't read.
+    struct Took: Equatable {
+        var pictures = 0
+        var camera = 0.0, reading = 0.0
+        var saving: Double?
+
+        /// A short code to read out, such as `T2-1.1-0.5`: two pictures, 1.1 seconds of camera and 0.5
+        /// of reading. A fourth number is the seconds spent saving the picture.
+        var code: String {
+            "T\(pictures)-" + ([camera, reading] + (saving.map { [$0] } ?? [])).map { String(format: "%.1f", $0) }.joined(separator: "-")
+        }
+    }
+
+    /// The dense codes that didn't read, by marker, so that the camera doesn't take pictures of the
+    /// same code over and over while it stays in view.
+    struct Misses {
+        /// When each went out of view: the far future while it is still in view.
+        private var left: [String: Date] = [:]
+        /// How many seconds a code must be out of view before it gets another try by itself. The
+        /// camera often loses sight of a code for a moment, and that is not somebody pointing afresh.
+        static let away = 4.0
+
+        /// The code with this marker didn't read, and is in view.
+        mutating func add(_ mark: String) { left[mark] = .distantFuture }
+
+        /// The camera lost sight of the codes with these markers.
+        mutating func lost(_ marks: [String], at now: Date = .now) {
+            for mark in marks where left[mark] != nil { left[mark] = now }
+        }
+
+        /// The camera has stopped, and says nothing more about the codes it had in view.
+        mutating func rest(at now: Date = .now) {
+            for (mark, time) in left where time == .distantFuture { left[mark] = now }
+        }
+
+        /// The code with this marker is in view. True when it is one that didn't read and should be
+        /// left alone. One that has been out of view for long enough is forgotten, and gets its try.
+        mutating func holds(_ mark: String, at now: Date = .now) -> Bool {
+            guard let time = left[mark] else { return false }
+            if now.timeIntervalSince(time) < Self.away {
+                left[mark] = .distantFuture
+                return true
+            }
+            left[mark] = nil
+            return false
+        }
+
+        /// Every code gets a try again, as when the person asks for a picture.
+        mutating func forget() { left = [:] }
     }
 
     /// A place in a picture, in pixels from its top left corner.
@@ -221,6 +303,13 @@ nonisolated enum Dense {
     /// will not read ends the look, since it is the one nearest the middle.
     static func read(width: Double, height: Double, step: Int = 3, thorough: Bool = true, markers: Set<String> = [],
                      cut: (_ part: Box, _ side: Double) -> Pixels?) throws(Miss) -> Data {
+        try reading(width: width, height: height, step: step, thorough: thorough, markers: markers, cut: cut).data
+    }
+
+    /// As `read`, and also what the code looked like in the part it was read from. A miss says which
+    /// part of the photograph it was in.
+    static func reading(width: Double, height: Double, step: Int = 3, thorough: Bool = true, markers: Set<String> = [],
+                        cut: (_ part: Box, _ side: Double) -> Pixels?) throws(Miss) -> Read {
         guard width > 8, height > 8, let small = cut(Box(x: 0, y: 0, width: width, height: height), 1000) else { throw .noCode }
         // How many pixels of the photograph one pixel of the small copy stands for.
         let scale = max(width, height) / Double(max(small.width, small.height))
@@ -241,15 +330,18 @@ nonisolated enum Dense {
             for (index, part) in parts.enumerated() where part.width > 8 && part.height > 8 && !settled.contains(index) && (side == 1200 || part.longer > 1200) {
                 guard let pixels = cut(part, side) else { continue }
                 do {
-                    let data = try read(pixels.bytes, width: pixels.width, height: pixels.height, step: step)
-                    let mark = marker(for: data).uppercased()
-                    if wanted.isEmpty || wanted.contains(mark) { return data }
+                    let found = try reading(pixels.bytes, width: pixels.width, height: pixels.height, step: step)
+                    let mark = marker(for: found.data).uppercased()
+                    if wanted.isEmpty || wanted.contains(mark) { return found }
                     // A dense code, and not the one asked for.
                     others.insert(mark)
                     settled.insert(index)
                 } catch {
                     // The first miss at each stage is the one from nearest the middle, so it is kept.
-                    if error.stage.rawValue > miss.stage.rawValue { miss = error }
+                    if error.stage.rawValue > miss.stage.rawValue {
+                        miss = error
+                        miss.part = part
+                    }
                     // A dense code that fills its part and will not read.
                     let fills = Double(error.across * error.pixels) > 0.5 * Double(max(pixels.width, pixels.height))
                     if error.stage == .unreadable && fills {

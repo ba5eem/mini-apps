@@ -149,6 +149,8 @@ function colorPage(apps) {
   write('color/arcade-frames.png', sheet.png);
   says0(moving.bytes > COLOR_LIMIT, 'the arcade is too big for one colour code');
   // Dense codes: not QR codes at all. A ladder to try on a phone, from the most forgiving to the most packed.
+  // A real iPhone read 3 and 6 bits a cell and neither 9 nor 12, so none goes past 6. The first two are the
+  // kinds it read. The rest hold more by having smaller cells, and give up spare as they go.
   const num = n => n.toLocaleString('en-US');
   const bytesOf = link => Buffer.from(packedBytes(link.replace(/^miniapp:/, '')));
   // All are one size, and each has a small QR code in its middle for the camera to notice. Each holds a different
@@ -160,28 +162,34 @@ function colorPage(apps) {
   const pair = fewer(ladder.slice(0, 2)), trio = fewer(ladder.slice(0, 3));
   // The pictures are named after what is in them, so a browser never shows a stale one.
   for (const f of fs.readdirSync(path.join(root, 'site/color'))) if (/^dense-.*\.png$/.test(f)) fs.unlinkSync(path.join(root, 'site/color', f));
+  const denseWide = 375, denseMargin = 4;
   const denses = [
-    { title: plusOrbit.title, bytes: orbitBytes, bits: 1 },
-    { ...pair, bits: 2 },
-    { ...trio, bits: 3 },
-    { ...fewer(ladder.slice(0, 4)), bits: 3 },
-    { ...fewer(ladder.slice(0, 5)), bits: 4 },
-    { ...fewer(ladder.slice(0, 6)), bits: 4 },
+    { title: plusOrbit.title, bytes: orbitBytes, bits: 1, px: 3 },
+    { ...pair, bits: 2, px: 3 },
+    { ...trio, bits: 1, px: 2 },
+    { ...fewer(ladder.slice(0, 4)), bits: 2, px: 2 },
+    { ...fewer(ladder.slice(0, 5)), bits: 2, px: 2 },
+    { ...fewer(ladder.slice(0, 6)), bits: 2, px: 2 },
   ].map((d, i) => {
-    const px = 3, code = dense.encode(d.bytes, { n: 109, bits: d.bits, marker: true }), side = code.T + 8, picture = dense.png(code, { scale: 1, margin: 4 });
+    // As many cells as fit in the width at that many pixels each: the picture's margin, the frame's four rings, the data.
+    const n = Math.floor(denseWide / d.px) - 2 * denseMargin - 8;
+    const code = dense.encode(d.bytes, { n, bits: d.bits, marker: true }), side = code.T + 2 * denseMargin, picture = dense.png(code, { scale: 1, margin: denseMargin });
     const file = `dense-d${i + 1}-${crypto.createHash('sha1').update(picture).digest('hex').slice(0, 8)}`;
     write(`color/${file}.png`, picture);
-    return { ...d, file, px, code, side, wide: side * px };
+    return { ...d, file, code, side, wide: side * d.px, spare: Math.round(100 - code.rate / .32) };
   });
-  // What the three-game one would take as a colour code, at the same pixels to a square.
-  const trioColor = (color.layers(packColor(trio.page)).n + margin * 2) * 3;
-  says0(trioColor > denses[0].wide, 'a colour code for the three games would be wider than their dense code');
-  says0(denses.every(d => d.wide === denses[0].wide), 'every dense code is drawn the same size');
+  says0(denses[0].wide === denseWide && denses.every(d => d.wide <= denseWide && d.wide > denseWide - d.px), 'no dense code is wider than the first');
   says0(new Set(denses.map(d => dense.markerText(d.bytes))).size === denses.length, 'every dense code holds a different nano app');
-  says0(denses.every((d, i) => !i || (d.bytes.length > denses[i - 1].bytes.length && d.bits >= denses[i - 1].bits)), 'each dense code holds more than the one before');
-  const over = denses.filter(d => d.bytes.length > COLOR_LIMIT);
-  says0(over.length === 2 && over.every(d => d.bits === 4) && denses.map(d => d.bits).join() === '1,2,3,3,4,4', 'the dense codes go 3, 6, 9, 9, 12 and 12 bits a cell, and the last two hold more than a colour code can');
-  const denseList = denses.map((d, i) => `<details name="dense"${i ? '' : ' open'}><summary><span><b class="tag">D${i + 1}</b> ${d.title}</span> <span class="mono">${(d.bytes.length / 1000).toFixed(1)} KB, ${d.bits * 3} bits a cell</span></summary><figure><p class="tagline"><b class="tag">D${i + 1}</b> Scan this one for test D${i + 1}.</p><div class="qr"><img src="${d.file}.png" width="${d.side}" height="${d.side}" style="--n:${d.side};width:${d.wide}px" alt="Dense code for ${d.title}" loading="lazy"></div><figcaption class="mono">${d.wide} pixels wide, ${d.code.T} cells across, ${1 << d.bits} strengths of each colour, ${Math.round(100 - d.code.rate / .32)}% of it spare for mending.</figcaption></figure></details>`).join('\n');
+  says0(denses.every((d, i) => !i || d.bytes.length > denses[i - 1].bytes.length), 'each dense code holds more than the one before');
+  const over = denses.filter(d => d.bytes.length > COLOR_LIMIT), smallCells = denses.slice(2);
+  says0(denses.map(d => d.bits).join() === '1,2,1,2,2,2' && denses.slice(0, 2).every(d => d.px === 3) && smallCells.every(d => d.px === 2), 'the dense codes go 3 and 6 bits a cell, then 3, 6, 6 and 6 with smaller cells');
+  says0(over.length === 2 && over.every(d => d.bits === 2 && d.px === 2), 'the last two dense codes hold more than a colour code can');
+  const six = smallCells.slice(1);
+  says0(six.length === 3 && six.slice(1).every((d, i) => d.spare < six[i].spare), 'of the last three dense codes, each has less spare than the one before');
+  says0(smallCells[0].code.T ** 2 > 2 * denses[0].code.T ** 2, 'the smaller cells are more than twice as many in the same square');
+  // How many still pictures the reader takes of a dense code is the reader's to say.
+  const densePictures = +read('reader/MiniReader/ScannerView.swift').match(/static let pictures = (\d+)/)[1];
+  const denseList = denses.map((d, i) => `<details name="dense"${i ? '' : ' open'}><summary><span><b class="tag">D${i + 1}</b> ${d.title}</span> <span class="mono">${(d.bytes.length / 1000).toFixed(1)} KB, ${d.bits * 3} bits a cell</span></summary><figure><p class="tagline"><b class="tag">D${i + 1}</b> Scan this one for test D${i + 1}.</p><div class="qr"><img src="${d.file}.png" width="${d.side}" height="${d.side}" style="--n:${d.side};width:${d.wide}px" alt="Dense code for ${d.title}" loading="lazy"></div><figcaption class="mono">${d.wide} pixels wide, ${d.code.T} cells across of ${d.px} pixels, ${1 << d.bits} strengths of each colour, ${d.spare}% of it spare for mending.</figcaption></figure></details>`).join('\n');
   const dt = JSON.parse(read('tools/dense-tests.json')), dgrid = Object.values(dt.grids).filter(g => g.cells === 177);
   const of = r => `${r.ok} of ${r.photos}`, drow = (name, g) => `<tr><th scope="row">${name}</th><td>${num(g.bytes)}</td><td>${of(g.results.medium)}</td><td>${of(g.results.video)}</td><td>${of(g.results.harsh)}</td></tr>`;
   // One row for each number of strengths: the setting that holds the most and still read at least nine photos in
@@ -213,7 +221,8 @@ function colorPage(apps) {
     D_LIST: denseList, D_BEST: num(dBest.bytes), D_BEST_TIMES: (dBest.bytes / COLOR_LIMIT).toFixed(1), D_MID: num(dMid.bytes), D_MID_TIMES: (dMid.bytes / COLOR_LIMIT).toFixed(1),
     D_ROWS: [drow('Colour code (three QR codes)', dt.baseline), ...[dSafe, dMid, dBest, dTop].map(g => drow(`Dense, ${g.bits_per_cell} bits a cell`, g))].join('\n'),
     D_SHARE: 16, D_LAST: denses.length, D_WIDE: denses[0].wide,
-    D_ORBIT: plusOrbit.title, D_ORBIT_KB: (orbitBytes.length / 1000).toFixed(1), D_TOP_KB: (denses.at(-1).bytes.length / 1000).toFixed(1), D_TRIO_COLOR: trioColor,
+    D_ORBIT: plusOrbit.title, D_ORBIT_KB: (orbitBytes.length / 1000).toFixed(1), D_TOP_KB: (denses.at(-1).bytes.length / 1000).toFixed(1),
+    D_BIG_PX: denses[0].px, D_SMALL_PX: smallCells[0].px, D_PICTURES: densePictures, D_READ_KB: (denses[1].bytes.length / 1000).toFixed(1),
     P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: widest, P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...pluses.map(x => x.bytes)) / 1000).toFixed(1),
     P_KB: (size(plusLink) / 1000).toFixed(1), P_N: plus.n, P_SIDE: plus.n + margin * 2, P_TIMES: (size(plusLink) / o.bytes).toFixed(1), P_BW_N: plusBW,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),

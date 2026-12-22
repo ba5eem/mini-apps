@@ -18,12 +18,20 @@ struct ScannerView: UIViewControllerRepresentable {
     /// as a file for sharing. The last is true when the person asked for the picture themselves, and
     /// false when the live camera saw the code's marker.
     let onDense: (Result<Data, Dense.Miss>, URL?, Bool) -> Void
-    /// A still picture is being taken to read a dense code from: the first, second or third. Reading
-    /// takes a moment, and `onDense` follows the last.
+    /// A still picture is being taken to read a dense code from: the first or the second. `onDense`
+    /// follows the last.
     let onDenseSeen: (_ picture: Int) -> Void
+    /// A dense code read from a still picture. The text is a short code that says which picture it
+    /// read from, what the code looked like in it and how long it took, for test builds to show.
+    let onDenseRead: (String) -> Void
+
+    /// How many still pictures a dense code gets before Bitzy says that it didn't read. Each one costs
+    /// about a second, and a code that two pictures can't read is seldom read by a third.
+    static let pictures = 2
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(colorRetry: colorRetry, colorFresh: colorFresh, onScan: onScan, onColorMiss: onColorMiss, onDense: onDense, onDenseSeen: onDenseSeen)
+        Coordinator(colorRetry: colorRetry, colorFresh: colorFresh, onScan: onScan, onColorMiss: onColorMiss, onDense: onDense,
+                    onDenseSeen: onDenseSeen, onDenseRead: onDenseRead)
     }
 
     func makeUIViewController(context: Context) -> DataScannerViewController {
@@ -42,7 +50,8 @@ struct ScannerView: UIViewControllerRepresentable {
         coordinator.onColorMiss = onColorMiss
         coordinator.onDense = onDense
         coordinator.onDenseSeen = onDenseSeen
-        if isActive { try? scanner.startScanning() } else { scanner.stopScanning() }
+        coordinator.onDenseRead = onDenseRead
+        if isActive { try? scanner.startScanning() } else { scanner.stopScanning(); coordinator.rest() }
         if coordinator.colorFresh != colorFresh {
             coordinator.colorFresh = colorFresh
             coordinator.forget()
@@ -64,8 +73,12 @@ struct ScannerView: UIViewControllerRepresentable {
         var onColorMiss: ([String]) -> Void
         var onDense: (Result<Data, Dense.Miss>, URL?, Bool) -> Void
         var onDenseSeen: (Int) -> Void
+        var onDenseRead: (String) -> Void
         /// Dense codes already read, by the marker the live camera sees in the middle of each.
         private var densed: [String: Data] = [:]
+        /// Dense codes that didn't read. One is left alone until it has been out of view for a few
+        /// seconds, or the person asks for a picture.
+        private var misses = Dense.Misses()
         /// The markers of the dense codes the live camera saw last, and when.
         private var lastMarks: (texts: Set<String>, seen: Date) = ([], .distantPast)
         /// Colour codes already read, by the one layer the live camera sees, and the ones that didn't
@@ -83,13 +96,15 @@ struct ScannerView: UIViewControllerRepresentable {
         private var isReading: Bool { Date.now.timeIntervalSince(readingSince) < 45 }
 
         init(colorRetry: Int, colorFresh: Int, onScan: @escaping ([String], Bool) -> Void, onColorMiss: @escaping ([String]) -> Void,
-             onDense: @escaping (Result<Data, Dense.Miss>, URL?, Bool) -> Void, onDenseSeen: @escaping (Int) -> Void) {
+             onDense: @escaping (Result<Data, Dense.Miss>, URL?, Bool) -> Void, onDenseSeen: @escaping (Int) -> Void,
+             onDenseRead: @escaping (String) -> Void) {
             self.colorRetry = colorRetry
             self.colorFresh = colorFresh
             self.onScan = onScan
             self.onColorMiss = onColorMiss
             self.onDense = onDense
             self.onDenseSeen = onDenseSeen
+            self.onDenseRead = onDenseRead
         }
 
         func dataScanner(_ scanner: DataScannerViewController, didAdd added: [RecognizedItem], allItems: [RecognizedItem]) {
@@ -104,16 +119,33 @@ struct ScannerView: UIViewControllerRepresentable {
         /// not straight away: the camera often loses sight of a code for a moment.
         func dataScanner(_ scanner: DataScannerViewController, didRemove removed: [RecognizedItem], allItems: [RecognizedItem]) {
             if allItems.isEmpty, Date.now.timeIntervalSince(lastColorTry) > 6 { missed = [] }
+            // A dense code that didn't read has gone out of view. How long for is what counts.
+            misses.lost(denseMarks(in: codeTexts(of: removed)))
+        }
+
+        /// The camera has stopped, and says nothing more about the codes it had in view.
+        func rest() {
+            misses.rest()
+        }
+
+        /// The text of each QR code among `items`.
+        private func codeTexts(of items: [RecognizedItem]) -> [String] {
+            items.compactMap { item -> String? in
+                if case .barcode(let code) = item { code.payloadStringValue } else { nil }
+            }
+        }
+
+        /// The markers of dense codes among the texts of QR codes.
+        private func denseMarks(in texts: [String]) -> [String] {
+            texts.filter { Dense.isMarker($0) }.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
         }
 
         private func report(_ items: [RecognizedItem], from scanner: DataScannerViewController) {
-            let texts = items.compactMap { item -> String? in
-                if case .barcode(let code) = item { code.payloadStringValue } else { nil }
-            }
+            let texts = codeTexts(of: items)
             // The live camera reads one layer of a colour code as if it were an ordinary code, and the
             // small marker in the middle of a dense code. Neither is a nano app by itself.
             let layers = texts.filter { ColorCode.isFirstLayer($0) }
-            let marks = texts.filter { Dense.isMarker($0) }.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            let marks = denseMarks(in: texts)
             let plain = texts.filter { !ColorCode.isFirstLayer($0) && !Dense.isMarker($0) } + layers.compactMap { solved[$0] }
             if !plain.isEmpty { onScan(plain, false) }
             if !marks.isEmpty { lastMarks = (Set(marks), .now) }
@@ -121,7 +153,11 @@ struct ScannerView: UIViewControllerRepresentable {
                 // A dense code read already opens from memory. A new one gets a still picture.
                 if let data = densed[mark] {
                     onDense(.success(data), nil, false)
-                } else if !missed.contains(mark) {
+                } else if misses.holds(mark) {
+                    // One that didn't read is left alone while it stays in view, and when the camera
+                    // only lost sight of it for a moment. The card says what to do, and more pictures
+                    // of the same thing would only keep the person waiting.
+                } else {
                     readDense(from: scanner, mark: mark)
                 }
             }
@@ -137,6 +173,7 @@ struct ScannerView: UIViewControllerRepresentable {
             lastLayer = nil
             gathered = []
             missed = []
+            misses.forget()
         }
 
         /// Takes a still picture, which has all three layers, and reads the colour code from it.
@@ -191,13 +228,11 @@ struct ScannerView: UIViewControllerRepresentable {
                 let shots = await densePictures(from: scanner, markers: [mark])
                 if case .success(let data)? = shots.dense {
                     densed[mark] = data
+                    if let note = shots.note { onDenseRead(note) }
                     onDense(.success(data), nil, false)
                 } else {
-                    // Left alone until it has been out of view, like a colour code that didn't read.
-                    missed.insert(mark)
-                    var miss = Dense.Miss.noPicture
-                    if case .failure(let found)? = shots.dense { miss = found }
-                    onDense(.failure(miss), await kept(shots.last), false)
+                    misses.add(mark)
+                    await reportMiss(shots, asked: false)
                 }
             }
         }
@@ -216,6 +251,7 @@ struct ScannerView: UIViewControllerRepresentable {
                 let shots = await densePictures(from: scanner, markers: markers, orColor: markers.isEmpty)
                 if case .success(let data)? = shots.dense {
                     densed[Dense.marker(for: data)] = data
+                    if let note = shots.note { onDenseRead(note) }
                     onDense(.success(data), nil, true)
                     return
                 }
@@ -223,53 +259,90 @@ struct ScannerView: UIViewControllerRepresentable {
                     finishColor(color, asked: true)
                     return
                 }
-                // Neither kind of code. The picture is kept, in case one should have been found.
-                var miss = Dense.Miss.noPicture
-                if case .failure(let found)? = shots.dense { miss = found }
-                onDense(.failure(miss), await kept(shots.last), true)
+                // Neither kind of code. The live camera won't try these by itself again while they stay in view.
+                for mark in markers { misses.add(mark) }
+                await reportMiss(shots, asked: true)
             }
         }
 
-        /// Up to three still pictures, until a dense code reads from one. A hand moves, and the next
-        /// picture is often the sharper one. `dense` is nil when no picture could be taken.
-        /// `markers` are the markers of the codes that will do (see `Dense.read`); none means any.
+        /// What a run of still pictures gave.
+        private struct Shots {
+            /// The bytes of the dense code, or the miss that says most. Nil when no picture could be taken.
+            var dense: Result<Data, Dense.Miss>?
+            /// The last picture taken.
+            var last: Picture?
+            /// What the first picture held of a colour code, when it was looked at for one and held any.
+            var color: (whole: String?, layers: [String])?
+            /// After a dense code read: the short code that says how (see `onDenseRead`).
+            var note: String?
+            var took = Dense.Took()
+        }
+
+        /// Tells the screen that no dense code read, with how long it took and the picture that didn't
+        /// read, kept in case a code should have been found in it.
+        private func reportMiss(_ shots: Shots, asked: Bool) async {
+            var miss = Dense.Miss.noPicture
+            if case .failure(let found)? = shots.dense { miss = found }
+            let began = Date.now
+            let file = await kept(shots.last, part: miss.part)
+            var took = shots.took
+            took.saving = Date.now.timeIntervalSince(began)
+            miss.took = took
+            onDense(.failure(miss), file, asked)
+        }
+
+        /// Up to `pictures` still pictures, until a dense code reads from one. A hand moves, and the next
+        /// picture is often the sharper one. `markers` are the markers of the codes that will do (see
+        /// `Dense.read`); none means any.
         ///
         /// With `orColor`, the first picture is also looked at for a colour code, unless a dense code's
-        /// header read in it. `color` is what that found, when it found any of the three layers.
-        private func densePictures(from scanner: DataScannerViewController, markers: Set<String>, orColor: Bool = false)
-            async -> (dense: Result<Data, Dense.Miss>?, last: Picture?, color: (whole: String?, layers: [String])?) {
+        /// header read in it.
+        private func densePictures(from scanner: DataScannerViewController, markers: Set<String>, orColor: Bool = false) async -> Shots {
+            var shots = Shots()
             var best: Dense.Miss?
-            var last: Picture?
-            for number in 1...3 {
+            for number in 1...ScannerView.pictures {
                 onDenseSeen(number)
+                let asked = Date.now
                 guard let photo = try? await scanner.capturePhoto(), let image = CIImage(image: photo) else { break }
+                let taken = Date.now
+                shots.took.pictures = number
+                shots.took.camera += taken.timeIntervalSince(asked)
                 let picture = Picture(image: image)
-                last = picture
-                // The first two pictures get a quick look, and the last one a long look.
-                let thorough = number == 3
-                switch await Task.detached(operation: { denseCode(in: picture.image, thorough: thorough, markers: markers) }).value {
-                case .success(let data):
-                    return (.success(data), picture, nil)
+                shots.last = picture
+                // The first picture gets a quick look, and the last one a long look.
+                let thorough = number == ScannerView.pictures
+                let result = await Task.detached(operation: { denseReading(in: picture.image, thorough: thorough, markers: markers) }).value
+                shots.took.reading += Date.now.timeIntervalSince(taken)
+                switch result {
+                case .success(let read):
+                    shots.dense = .success(read.data)
+                    shots.note = "S\(number)-\(read.look.code) \(shots.took.code)"
+                    return shots
                 case .failure(let miss):
                     if best.map({ miss.tellsMore(than: $0) }) ?? true { best = miss }
+                    shots.dense = best.map { .failure($0) }
                 }
                 // A dark shape with no header in it need not be a dense code. A screen's edge is one,
                 // and so is a corner square of a colour code.
                 if orColor && number == 1 && best?.stage != .unreadable {
                     let found = await Task.detached { ColorCode.read(picture.image) }.value
-                    if found.whole != nil || !found.layers.isEmpty { return (best.map { .failure($0) }, picture, found) }
+                    if found.whole != nil || !found.layers.isEmpty {
+                        shots.color = found
+                        return shots
+                    }
                 }
                 // Nothing like a dense code in the picture, and no marker says one is there: another
                 // picture won't find one.
                 if markers.isEmpty && best?.stage == .noCode { break }
             }
-            return (best.map { .failure($0) }, last, nil)
+            return shots
         }
 
-        /// A picture that didn't read, saved for the card's share button so that it can be looked into.
-        private func kept(_ picture: Picture?) async -> URL? {
+        /// A picture that didn't read, saved for the card's share button so that it can be looked into:
+        /// the part of it with the code in, when that is known.
+        private func kept(_ picture: Picture?, part: Dense.Box?) async -> URL? {
             guard let picture else { return nil }
-            return await Task.detached { Dense.save(missed: picture.image) }.value
+            return await Task.detached { Dense.save(missed: picture.image, part: part) }.value
         }
     }
 }
@@ -279,10 +352,15 @@ private nonisolated struct Picture: @unchecked Sendable {
     let image: CIImage
 }
 
-/// The dense code in a picture, or why there wasn't one to read. `thorough` and `markers` are as in
-/// `Dense.read(width:height:step:thorough:markers:cut:)`.
-nonisolated func denseCode(in image: CIImage, thorough: Bool = true, markers: Set<String> = []) -> Result<Data, Dense.Miss> {
-    do { return .success(try Dense.read(image, thorough: thorough, markers: markers)) } catch { return .failure(error) }
+/// The dense code in a picture and what it looked like there, or why there wasn't one to read.
+/// `thorough` and `markers` are as in `Dense.read(width:height:step:thorough:markers:cut:)`.
+nonisolated func denseReading(in image: CIImage, thorough: Bool = true, markers: Set<String> = []) -> Result<Dense.Read, Dense.Miss> {
+    do { return .success(try Dense.reading(image, thorough: thorough, markers: markers)) } catch { return .failure(error) }
+}
+
+/// The bytes of the dense code in a picture, or why there wasn't one to read.
+nonisolated func denseCode(in image: CIImage) -> Result<Data, Dense.Miss> {
+    denseReading(in: image).map { $0.data }
 }
 
 /// The dense code in a saved picture.

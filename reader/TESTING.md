@@ -119,39 +119,42 @@ If M1 never shows the card, the ordinary camera isn't reading a frame: try Slowe
 
 On 22 December 2026 the app built with the dense reader and D1 passed on a phone: Orbit Plus opened from its dense code on a MacBook's own screen at about a hand's length, though not every time, and never from an external display. Two bigger codes of the Plus Arcade, at 6 and 9 bits a cell, did not read at all; they were found too big on the page as well, and D2 to D4 below replaced them.
 
-Since then the button takes up to three pictures by itself before giving up, a card says "Reading the picture" while it works, and a card that reports a miss has a code under it and a "Share the picture" button. When a dense code does not read, note the code, and send the picture: share it to the Mac, put it in `reader/misses/` and push it. A picture that did not read is worth more than any description of it.
+Since then the button takes more than one picture by itself before giving up, a card says "Reading the picture" while it works, and a card that reports a miss has a code under it and a "Share the picture" button. When a dense code does not read, note the code, and send the picture: share it to the Mac, put it in `reader/misses/` and push it (row D8 has the command). A picture that did not read is worth more than any description of it.
 
 Later the same day four smaller codes were tried on the MacBook's screen, each with the button: Orbit Plus opened at 3 and 6 bits a cell at the first press and at 9 bits a cell at the third, each after a wait, and the Plus Arcade at 9 bits a cell with smaller cells did not open. None opened by pointing alone, because nothing in them was a QR code for the camera to notice.
 
 After that each dense code got a very small QR code in its middle. It holds no part of the nano app: the camera notices it, and Bitzy then takes still pictures by itself and reads the cells round it. Five codes were tried that way on the MacBook's screen. Orbit Plus at 3 bits a cell opened by pointing, quickly. Two games at 6 bits a cell opened by pointing, a little slower. Three games at 9 bits a cell did not open, and no card said why. Two of the five told nothing: they held the same game as the first, and Bitzy answers a code it has already read from memory, or keeps it shut as one that was just closed.
 
+Then the reader was remade to work in light. It had been tuned on pretend photos that blurred the numbers a screen is sent, and a real lens blurs light. It now finds the frame, measures each cell and undoes the blur in light, new codes space the strengths of each colour by the light they give, and a code can carry 16 strengths, 12 bits a cell. Six codes were tried, each a different nano app, all with cells 3 pixels across: 3, 6, 9, 9, 12 and 12 bits a cell. One game at 3 bits a cell opened by pointing, slowly. Two games at 6 bits a cell opened, quicker. Nothing at 9 or 12 bits a cell opened. Two cards came up, with `D3-117-8-317-72-36-80` and `D3-117-8-419-172-98-193`; one code went through its three pictures and started again; one was given up on.
+
+Those two codes say the same thing. The known cells landed about a tenth of the way from black to full away from their strengths in red and blue, and half that in green. That is near enough for 4 strengths and too far for 8, so working in light did not get 9 bits a cell read, and why the phone's picture of a screen is that rough is not known. Nobody has looked at one of the pictures: when a card comes up, please send the picture (row D8). And the reads were far too slow, the ones that failed most of all.
+
 ### What changed after that, and has not been on a phone
 
-- **Light.** The reader had been tuned on pretend photos that blurred the numbers a screen is sent. A real lens blurs light, and the two are not the same. The reader now finds the frame, measures each cell and undoes the blur in light, and new codes space the strengths of each colour by the light they give. Codes made before still read.
-- **16 strengths.** A code can now carry 12 bits a cell. D5 and D6 do.
-- **Six codes, six different nano apps.** D1 is one game, and each one after it has one more game behind a menu, so none can be answered from memory of another. All are D1's size.
-- **Giving up sooner.** A read that is going nowhere stops after a few rounds of mending, where it used to run all sixty. The first two still pictures get a quick look and the third a long one.
-- **Saying what is happening.** The card reads "Picture 1 of 3" while Bitzy works. Every card has a code under it, the "just closed" card included, so that nothing happens without a code to report.
-- **The right code.** When a picture holds more than one dense code, Bitzy reads the one whose marker the camera saw, and otherwise the one nearest the middle of the picture.
+- **Quicker.** A build run from Xcode used to be an unoptimised one, and the reader is arithmetic: on a Linux machine it ran 7 to 9 times slower that way (0.9 seconds against 0.1 for a code that read, 2.8 against 0.4 for one that didn't, 9.7 against 1.4 for the long look). Test builds are now optimised. Bitzy takes two still pictures at most, not three, and the picture kept after a miss is only the part with the code in it, which is quicker to save.
+- **No going round again.** A code that didn't read used to get another three pictures as soon as the camera lost sight of its marker for a moment. Now it is left alone until it has been out of view for four seconds, or until "Try again" or the picture button is pressed.
+- **How long it took.** The code under a miss card ends with the time, and after a dense code opens, the camera screen shows a line such as `S1-117-8-219-31-15-34 T1-0.6-0.2` (test builds only). Both are in the table below.
+- **No code past 6 bits a cell.** D1 and D2 are the two kinds the phone read. D3 to D6 are new: they hold more by having cells 2 pixels across, not 3, which is more than twice as many cells in the same square.
 
 Open `site/color/index.html` on a computer and scroll to "A code that isn't a QR code". Each code is labelled D1 to D6, and only one is open at a time.
 
 | | Do this | Expect |
 |---|---|---|
-| D1 | Open the code labelled D1 (Orbit Plus, 3 bits a cell). Point the camera at it from about a hand's length, so that it fills most of the phone's screen, and don't press anything | The card "Reading the picture", "Picture 1 of 3" and a shutter sound, then the found screen says Orbit Plus. If nothing happens in five seconds, tap the three-circles button at the bottom right and note that the camera did not notice the code. |
+| D1 | Open the code labelled D1 (Orbit Plus, 3 bits a cell). Point the camera at it from about a hand's length, so that it fills most of the phone's screen, and don't press anything | A shutter sound and the card "Reading the picture", then the found screen says Orbit Plus, within about two seconds of the sound. If nothing happens in three seconds, tap the three-circles button at the bottom right and note that the camera did not notice the code. |
 | D2 | Close it, open D2 on the page (Plus Pair: two games, 6 bits a cell) and point | The found screen says Plus Pair, or a card with a code. |
-| D3 | The same with D3 (Plus Trio: three games, 9 bits a cell) | The found screen says Plus Trio, or a card with a code. |
-| D4 | The same with D4 (Plus 4: four games, 9 bits a cell, less of it spare for mending) | The found screen says Plus 4, or a card with a code. |
-| D5 | The same with D5 (Plus 5: five games, 12 bits a cell) | The found screen says Plus 5, or a card with a code. |
-| D6 | The same with D6 (Plus 6: six games, 12 bits a cell, less of it spare) | The found screen says Plus 6, or a card with a code. |
+| D3 | The same with D3 (Plus Trio: three games, 3 bits a cell, cells 2 pixels across) | The found screen says Plus Trio, or a card with a code. The small QR code in the middle is smaller in D3 to D6, so the camera may not notice these: then tap the three-circles button. |
+| D4 | The same with D4 (Plus 4: four games, 6 bits a cell, cells 2 pixels across) | The found screen says Plus 4, or a card with a code. |
+| D5 | The same with D5 (Plus 5: five games, 6 bits a cell, less of it spare for mending) | The found screen says Plus 5, or a card with a code. |
+| D6 | The same with D6 (Plus 6: six games, 6 bits a cell, less of it spare again) | The found screen says Plus 6, or a card with a code. |
 | D7 | Close a nano app that opened from a dense code, with the code still in view | It stays shut, and a card offers to open it again, with the code J1. Out of view for three seconds and back, it opens without a new picture. |
-| D8 | For any that did not read: tap "Try again" on the card, closer, further, and with the page zoomed in one step | Note what, if anything, makes it read. Tap "Share the picture" on one miss and send it (see above). |
-| D9 | Take a screenshot of a code on the computer, send it to the phone, and open it with the photo button | The found screen names the nano app. This tests the reader without the camera. |
+| D8 | For one that did not read: tap "Share the picture" on the card and AirDrop it to the Mac. In the checkout, run `cp ~/Downloads/bitzy-missed-code*.png reader/misses/ && git add reader/misses && git commit -m "A picture that did not read" && git push` | The picture is the part of the photo with the code in it, a few megabytes. It is the one thing that can show why a code didn't read. |
+| D9 | Keep pointing at a code that did not read, after its card | The card stays. No more pictures are taken until "Try again" is tapped, or the code has been out of view for four seconds and comes back. |
 | D10 | Tap the three-circles button while pointing at a desk | The card "No code in that picture", code D1. |
 | D11 | Point the iPhone's own Camera at a dense code and tap the link if one is offered | Bitzy says it is the marker in the middle of a dense code, and to point Bitzy's camera at the whole code. |
 | D12 | Scan an ordinary code, a colour code and the moving code afterwards | All still open as before. |
+| D13 | Take a screenshot of a code on the computer, send it to the phone, and open it with the photo button | The found screen names the nano app. This tests the reader without the camera. |
 
-Write down for each of D1 to D6 what happened: it opened (and whether that was quick or slow), or the code under the card. A build run from Xcode is slower than a released one.
+Write down for each of D1 to D6 what happened: the line that starts with `S` on the camera screen after it opened (close the nano app to see it), or the code under the card.
 
 ### The codes under the cards
 
@@ -162,12 +165,14 @@ Write down for each of D1 to D6 what happened: it opened (and whether that was q
 | `Q1` | No app inside this one | The code was read, and it is neither a nano app nor a link. |
 | `J1` | You just closed … | The code in view is the one that was just closed, so it stays shut. |
 | `C2-Y` | Couldn't read this colour code | The first number is how many of the three layers were read. The letters are the inks still missing: M, C, Y. |
-| `W1` | Reading the picture | Bitzy is taking or reading a still picture: the first, second or third. `W0` is a saved picture, or one that is about to be taken. A card that stays on `W3` for most of a minute is a read that never ended. |
+| `W1` | Reading the picture | Bitzy is taking or reading a still picture: the first or the second. `W0` is a saved picture, or one that is about to be taken. A card that stays on `W1` or `W2` for more than a few seconds is a read that is too slow. |
 | `D0` | The camera gave no picture | Bitzy asked the camera for a still picture and got none. |
 | `D1` | No code in that picture | Nothing in the picture looked like a dense code's black frame, and the picture button found no colour code either. |
 | `D2-117-6` | Couldn't read this dense code | A frame was found, but no header inside it. Then: how many cells across it seemed to be, and how many pixels to a cell in the part of the picture that was read. |
 | `D3-117-6-120-12-15-30` | Couldn't read this dense code | The header read and the data did not. After the cells and pixels: bits a channel and the rate run together (`120` is 1 bit, rate 20/32; `317` is 3 bits, rate 17/32), then how far the known cells landed from where they should for red, green and blue, as a percentage of the gap between two strengths. Under 20 reads easily; the bigger the number, the worse that colour came through. |
 | `…+1` | Any of the three above | A dense code did read, and it was not the one whose marker the camera saw. The number is how many. |
+| `… T2-1.1-0.5-0.2` | Any dense miss | How long it took: 2 still pictures, 1.1 seconds waiting for the camera, 0.5 reading the pictures and 0.2 saving the one that didn't read. |
+| `S1-117-8-219-31-15-34 T1-0.6-0.2` | None: it is on the camera screen after a dense code opens, in test builds | The code read from picture 1. Then what a `D3` code gives: cells across, pixels to a cell, bits a channel and rate, and the three scatters. Then the time: 1 picture, 0.6 seconds of camera and 0.2 of reading. |
 
 ## What did not change
 
