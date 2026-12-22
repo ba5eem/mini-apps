@@ -104,6 +104,9 @@ The Plus shelf on the colour codes page has ten games, all bigger versions of li
 | C15a | Scan the library codes for Fruit Merge, Block Fit, Gem Swap, Klondike, Hill Rider, Rock Splitter, Pocket Dungeon, Peg Shot, Five Dice and Sungka | Each opens from its black-and-white code and plays. |
 | C15b | In Hill Rider, tap to start, then hold the right side of the screen | The car drives off. Holding the left side brakes, then backs up. |
 | C15c | In Klondike, use the buttons along the bottom | They sit above the home bar and are easy to hit. Undo also takes back New game. |
+| C15d | Scan the library codes for Eight-Ball, Chess and Backgammon | Each opens. They are the biggest of the 50 games added on 22 December 2026, at 149 squares, as wide as the widest codes already in the library. |
+| C15e | In Tilt Maze Deep and Shake the Safe, tap to play and allow motion, then turn the phone | The ball rolls the way the phone tilts, and the dial turns with the phone. Dragging with a finger works too. |
+| C15f | In FreeCell, Spider, Tiny Farm and Idle Mine, play a little, close the game and open it again | The game is where you left it. |
 | C16 | Keep a Plus game, close Bitzy, open it again and play | Its best scores are still there. |
 
 ## Moving codes (an experiment)

@@ -1,0 +1,37 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tomb Lizard</title><meta name=icon content=⚱️><meta name=theme-color content=#213><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#213;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.tomblizard||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.tomblizard=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+z=M.min((W-10)/w,(H-190)/h);ox=(W-z*w)/2;oy=170
+if(on){wa-=e*(.18+lv*.05);let r=(p.y-p.Y)*(p.y-p.Y)+(p.x-p.X)*(p.x-p.X)
+for(let s=e*16;s>0&&on;){let a=p.X-p.x,b=p.Y-p.y,m=M.abs(a)+M.abs(b);if(m>.001){let q=M.min(s,m);p.x+=M.sign(a)*q;p.y+=M.sign(b)*q;s-=q;continue}
+p.x=p.X;p.y=p.Y;let i=p.y*w+p.x;if(g[i]==1){g[i]=2;sc++;S(400+sc%8*40,.03)}
+if(nd&&!g[i+nd]<1){d=nd;nd=0}
+if(d&&g[i+d]){p.X+=d%w;p.Y+=d/w|0}else{d=0;break}}
+g.map((v,i)=>{if(v==1&&(i/w|0)>wa)g[i]=2})
+if(p.y>wa)E('The water got you');else if(!g.includes(1)){sc+=20;S(700,.3);mk()}}
+if(g){g.map((v,i)=>{let X=ox+i%w*z,Y=oy+(i/w|0)*z;if(!v)B(X,Y,z+.5,z+.5,'#b84');else if(v<2)C(X+z/2,Y+z/2,z*.13,'#fe8')})
+C(ox+(p.x+.5)*z,oy+(p.y+.5)*z,z*.42,'#6e6');T('🦎',ox+(p.x+.5)*z,oy+(p.y+.8)*z,z*.8)
+B(ox,oy+(wa+1)*z,w*z,M.max(0,(h-wa-1)*z),'#28fb')}
+T(sc,W/2,150,28)
+if(!on)Z('Swipe to run along the tomb.','Eat the dots before the water does.')}
+let w=11,h=17,g,p,d,nd,wa,lv=0,z,ox,oy,P
+let mk=()=>{lv++;g=Array(w*h).fill(0);let q=[w*(h-2)+1];g[q[0]]=1
+while(q.length){let i=q[q.length-1],o=[2,-2,2*w,-2*w].filter(d=>{let j=i+d,X=j%w,Y=j/w|0;return X>0&&X<w-1&&Y>0&&Y<h-1&&M.abs(X-i%w)<3&&!g[j]})
+if(o.length){let d=o[R()*o.length|0];g[i+d/2]=g[i+d]=1;q.push(i+d)}else q.pop()}
+for(let n=26;n--;){let i=w+R()*w*(h-2)|0,X=i%w,Y=i/w|0;if(X>0&&X<w-1&&(X+Y)%2)g[i]=1}
+p={x:1,y:h-2,X:1,Y:h-2};d=nd=0;wa=h+2}
+let N=()=>{sc=lv=0;on=1;mk()}
+onpointerdown=e=>{if(!on)return l>wt&&N();P=[e.clientX,e.clientY]}
+onpointermove=e=>{if(!P)return;let a=e.clientX-P[0],b=e.clientY-P[1];if(M.hypot(a,b)>22){nd=M.abs(a)>M.abs(b)?M.sign(a):M.sign(b)*w;P=[e.clientX,e.clientY]}}
+onpointerup=()=>P=0
+F(0)</script>
