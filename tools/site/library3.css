@@ -20,7 +20,8 @@ body:has(.lib){--c:#0b0c0e;--ink:#fff;background:#0b0c0e}
 #count{color:#c9cdd6}
 .kinds{display:flex;gap:8px;margin:12px calc(var(--pad)*-1) 0;padding:0 var(--pad) 4px;overflow-x:auto;scrollbar-width:none}
 .kinds button{flex:none;min-height:44px;padding:0 14px;font-size:15px;display:inline-flex;align-items:center;gap:6px;border-color:var(--edge);background:#0b0c0ecc}
-.kinds [aria-pressed=true]{border-color:#fff;background:#fff}
+.kinds .plus{border-color:var(--hot);color:var(--hot)}
+.kinds [aria-pressed=true]{border-color:#fff;background:#fff;color:#0b0c0e}
 
 /* With the scene running: the view sticks to the screen while the page scrolls through the story. */
 /* The view starts under the site's header, so it fills the first screen exactly. */
@@ -73,6 +74,8 @@ body:has(.three) .bar{position:relative;z-index:5;background:none}
 .what h2{font-size:clamp(46px,7vw,100px);margin-top:14px;overflow-wrap:anywhere}
 .what .about{font-size:21px;line-height:1.4;margin-top:16px;max-width:26em}
 .what .mono{color:inherit;margin-top:10px}
+.what .plus-note{margin-top:14px;max-width:30em}
+.plus-note a{color:inherit}
 .how{margin-top:20px;max-width:30em}
 .actions{margin-top:20px}
 .actions>*{flex:1 1 auto}

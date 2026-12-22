@@ -58,9 +58,11 @@ struct ExploreView: View {
     @State private var hasLoaded = false
 
     private var shown: [ExploreApp] { group.map { wanted in all.filter { $0.group == wanted } } ?? all }
+    /// The categories by name, with the bigger Plus games first.
     private var groups: [String] {
         var seen = Set<String>()
-        return all.map(\.group).filter { !$0.isEmpty && seen.insert($0).inserted }.sorted { $0.dropFirst(2) < $1.dropFirst(2) }
+        let names = all.map(\.group).filter { !$0.isEmpty && seen.insert($0).inserted }.sorted { $0.dropFirst(2) < $1.dropFirst(2) }
+        return names.filter { $0.hasSuffix(" Plus") } + names.filter { !$0.hasSuffix(" Plus") }
     }
     private var currentApp: ExploreApp? { shown.first { $0.id == current } ?? shown.first }
 

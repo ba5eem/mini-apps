@@ -60,6 +60,9 @@ open reader/MiniReader.xcodeproj
 | E14 | Edit, Undo Organizing | Everything is back where it was. |
 | E15 | Open one app three times and another once, then Edit, Most Used First | No folders. Favorites, then the first, then the second, then the others. Opens are counted from this build on. |
 | E16 | Edit, Move or Delete Apps | The icons wiggle and everything from H4 works. |
+| E17 | Top right menu in Explore | Plus is the first category under Everything, then the others by name. |
+| E18 | Pick Plus, swipe through all ten, Install and Open each | Each one installs and plays with sound. The size on the page is between 2 and 3 KB. |
+| E19 | On the website's library, on the phone, open a Plus game and tap Add | Bitzy opens with that game. If not, Copy and then Paste in Bitzy works. |
 
 ## Colour codes (an experiment)
 

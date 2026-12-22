@@ -5,11 +5,11 @@
 <main id="main" class="lib">
 <section class="show" id="show" aria-label="The library">
 <div class="view" id="view">
-<canvas id="gl" tabindex="0" role="application" aria-label="A wall of {{ALL}} nano apps. Once it has formed, use the arrow keys to move and Enter to open one. Every app is also listed by name further down."></canvas>
+<canvas id="gl" tabindex="0" role="application" aria-label="A wall of {{WALL}} nano apps. Once it has formed, use the arrow keys to move and Enter to open one. Every app is also listed by name further down."></canvas>
 <div class="cap" data-from="-1" data-to=".11">
 <p class="mono step">Tiny</p>
 <h1>{{ALL}} apps. Each one fits in a <em>QR code.</em></h1>
-<p class="lead">Games, tools and guides, none bigger than {{BIGGEST}} KB. {{READER_STATUS}}</p>
+<p class="lead">Games, tools and guides, none bigger than {{BIGGEST}} KB. And {{PLUS}} bigger ones, the Plus games. {{READER_STATUS}}</p>
 </div>
 <div class="cap" data-from=".16" data-to=".36" aria-hidden="true">
 <p class="mono step">Nothing to install</p>
@@ -34,7 +34,7 @@
 <span class="mono" id="count" aria-live="polite"></span>
 </div>
 <div class="kinds" role="group" aria-label="Show">
-<button aria-pressed="true" data-show="">All {{ALL}}</button>{{CATEGORY_BUTTONS}}<button aria-pressed="false" data-show="hardware">Uses iPhone hardware {{HARDWARE}}</button>
+<button aria-pressed="true" data-show="">All {{WALL}}</button>{{CATEGORY_BUTTONS}}<button aria-pressed="false" data-show="hardware">Uses iPhone hardware {{HARDWARE}}</button>
 </div>
 </div>
 <p class="mono hint" id="hint" aria-hidden="true">Scroll</p>
@@ -60,6 +60,7 @@
 <p class="about" id="sheet-about"></p>
 <p class="mono" id="sheet-size"></p>
 <p class="mono" id="sheet-uses"></p>
+<p class="plus-note" id="sheet-plus" hidden>A bigger version of a library game. <span class="computer">Its code is in colour, which is still an experiment, and only Mini Reader can read it. More on the <a href="../color/">colour codes page</a>.</span></p>
 <p class="how"><span class="computer">Open Mini Reader on your iPhone, tap Scan and point it at the code.</span><span class="phone">With Mini Reader on your iPhone, tap Add. If that doesn’t open it, tap Copy, then Paste in the app.</span></p>
 <div class="row actions"><a class="btn full" id="add">Add to Mini Reader</a><button id="copy">Copy</button></div>
 </div>

@@ -14,6 +14,10 @@ Scan one with Bitzy, and it's on your iPhone. No download, no server and no inte
 
 Every picture opens the library, where you can scan the app's code.
 
+**Plus**
+
+Ten of the games also come in a bigger version, with lives, levels, power-ups and sound. They are 2 to 3 KB, so their codes are in colour, which is still an experiment: only Bitzy can read them. [See them in the library](https://ba5eem.github.io/mini-apps/library/#orbit-plus).
+
 **Games**
 
 <table><tr>
