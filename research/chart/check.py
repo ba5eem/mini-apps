@@ -2,8 +2,11 @@
 """Reads a photo of the Bitzy test picture and works out how much data a picture like it could carry.
 
     python3 check.py photo.dng [more photos ...] [--out folder]
-    python3 check.py --facts photos...        only what each file says about itself, and whether it says where
-                                              it was taken: run this before photos go anywhere public
+    python3 check.py --facts photos...        only what each file says about itself: its size, the camera, the
+                                              exposure, and whether it says where it was taken
+
+Before a photo goes anywhere public, run place.py on it, which is the same check for a place and needs nothing
+installed.
 
 The test picture (chart.html) is noise made on purpose, and pattern.js knows what every cell of it showed.
 Given a photo of it, this script
@@ -36,6 +39,7 @@ readers could not", not "no reader could".
 """
 import argparse, json, os, re, subprocess, sys, tempfile
 import numpy as np
+import place                          # place.py, beside this file: whether a file says where it was taken
 from scipy import ndimage as ndi
 from scipy.special import logsumexp, erf
 
@@ -76,32 +80,12 @@ def decode(code):
     return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4).astype(np.float32)
 
 
-def tiff_position(path):
-    """Whether a TIFF-like file (a DNG is one) has a place on Earth written in it.  None if it cannot be told."""
-    import struct
-    try:
-        with open(path, 'rb') as f:
-            head = f.read(8)
-            order = {b'II': '<', b'MM': '>'}.get(head[:2])
-            if not order or struct.unpack(order + 'H', head[2:4])[0] != 42:
-                return None
-            def entries(at):
-                f.seek(at)
-                return {tag: value for tag, _, _, value in (struct.unpack(order + 'HHI4s', f.read(12)) for _ in range(struct.unpack(order + 'H', f.read(2))[0]))}
-            first = entries(struct.unpack(order + 'I', head[4:8])[0])
-            if 34853 not in first:
-                return False
-            gps = entries(struct.unpack(order + 'I', first[34853])[0])
-            return 2 in gps or 4 in gps
-    except Exception:
-        return None
-
-
 def details(path):
     """What the file says about itself apart from its pixels: the camera, the exposure, the zoom, and whether
-    it says where it was taken.  The place itself is never read or kept."""
+    it says where it was taken (place.py: the place itself is never printed or kept).  Its fingerprint is kept
+    too, so that a result can be tied to its photo even when the photo is kept somewhere else."""
     ext = os.path.splitext(path)[1].lower()
-    facts, im = dict(file=os.path.basename(path), bytes=os.path.getsize(path), says_where_it_was_taken=None), None
+    facts, im = dict(file=os.path.basename(path), bytes=os.path.getsize(path), sha256=place.sha256(path), says_where_it_was_taken=None), None
     try:
         from PIL import Image
         if ext in ('.heic', '.heif'):
@@ -117,14 +101,11 @@ def details(path):
         for tag, name in ((33434, 'exposure_seconds'), (34855, 'iso'), (33437, 'f_number'), (37386, 'focal_length_mm'), (41989, 'focal_length_as_35mm'),
                           (41988, 'digital_zoom'), (42036, 'lens'), (36867, 'taken')):
             if more.get(tag) is not None: facts[name] = str(more[tag]).strip('\x00 ') if name in ('lens', 'taken') else float(more[tag])
-        place = exif.get_ifd(0x8825)
-        facts['says_where_it_was_taken'] = bool(2 in place or 4 in place)
     except Exception:
         pass
-    if facts['says_where_it_was_taken'] is None or ext in RAW_FILES:
-        found = tiff_position(path)
-        if found is not None:
-            facts['says_where_it_was_taken'] = bool(found or facts['says_where_it_was_taken'])
+    facts['says_where_it_was_taken'], how = place.says_where(path)
+    if how:
+        facts['place_check'] = how
     return facts, im, ext
 
 
@@ -852,10 +833,11 @@ def told(p):
                                  f"digital zoom {p['digital_zoom']:g}" if p.get('digital_zoom', 1) not in (0, 1) else None, p.get('taken')) if v)
     if cam or shot:
         lines.append('Taken with: ' + ', '.join(v for v in (cam, shot) if v))
+    how = ' (' + '; '.join(p['place_check']) + ')' if p.get('place_check') else ''
     if p.get('says_where_it_was_taken'):
-        lines.append('THIS FILE SAYS WHERE IT WAS TAKEN. Take the place out before the file goes anywhere public (see research/photos/README.md).')
+        lines.append(f'THIS FILE SAYS WHERE IT WAS TAKEN{how}. It must not go anywhere public as it is (see research/photos/README.md).')
     elif p.get('says_where_it_was_taken') is None:
-        lines.append('Could not tell whether this file says where it was taken. Look before it goes anywhere public.')
+        lines.append(f'Could not tell whether this file says where it was taken{how}. It must not go anywhere public until someone has looked.')
     return lines
 
 

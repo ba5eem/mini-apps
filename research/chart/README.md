@@ -18,6 +18,8 @@ The picture is at version 2. Version 1 was never photographed. What changed, and
 | `build.js` | Puts `pattern.js` into `chart.src.html` to make `chart.html` |
 | `test-picture.js` | Checks that a browser draws every screen pixel of the picture as `pattern.js` says |
 | `check.py` | Reads photos of the picture |
+| `place.py` | Says whether a file says where it was taken. Needs nothing installed. Run it before a photo is committed, because this repository is public. |
+| `place-test.py` | Tests `place.py` on made files, on files exiftool wrote, and against exiftool on other people's files, which are not kept here. Results in `results/place/`. |
 | `pretend.py` | Makes pretend photos, to test `check.py`. Simulation. |
 | `selftest.py` | Runs `check.py` on pretend photos and compares it with `../sim/sim375.py` |
 | `rescale.py` | Pretend photos of a Mac at its usual and its exact display setting. Simulation, with a guess in it. |
@@ -70,6 +72,8 @@ For tests, the page takes `?shape=tall&cells=screen&show=1&full=0`. `cells` is `
 ## Checking photos
 
 ```bash
+python3 research/chart/place.py photos/                    # first, and it needs nothing installed: does any file say where it was taken?
+
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r research/chart/requirements.txt
 
@@ -77,9 +81,42 @@ python3 research/chart/check.py --facts photos/*           # quick: what each fi
 python3 research/chart/check.py photos/* --out checked     # about a minute a photo
 ```
 
-It needs Node as well, for `pattern.js`. It has run on Linux with Python 3.13. It has not been run on a Mac yet.
+`check.py` needs Node as well, for `pattern.js`. It has run on Linux with Python 3.13. It has not been run on a Mac yet.
 
-`--facts` reads nothing but the file's own details: size, camera, exposure, and whether it says where it was taken. It fails if any file does. This repository is public, so run it before photos are committed.
+`--facts` reads nothing but the file's own details: size, camera, exposure, and whether it says where it was taken. Every result also keeps the photo's size in bytes and its SHA-256 fingerprint, so a result can be tied to its photo when the photo is kept somewhere else, as RAW files are.
+
+### The check for a place
+
+This repository is public and the original photos are kept in it (`../photos/README.md`), and an iPhone writes where a photo was taken into the file unless it is told not to. So nothing goes into `../photos/` until `place.py` has passed it:
+
+```bash
+python3 research/chart/place.py research/photos/2026-12-23-macbook-air-13
+```
+
+It needs only Python 3.9 or later, which a Mac with Xcode's tools has, so it can run before anything else is set up. It prints one line a file and fails unless it can pass every file. It never prints or keeps the place. `check.py` uses the same code, so its results carry the same warning. It takes a tenth of a second for a 5 MB photo and under three seconds for a 79 MB file (timed here, once).
+
+**What it looks for**, in every file whatever its name: a position in the photo's details (EXIF GPS, in HEIC, JPEG and RAW), a position or a place name in notes that programs add (XMP and IPTC, also where a PNG squeezes them), and a position in a video's details (the video half of a Live Photo), wherever in the file any of them is.
+
+**What it passes**: a HEIC, JPEG, PNG or TIFF picture (an iPhone's RAW file is a TIFF) or a file of plain words, in which it found none of that. It passes nothing else. Not a video, even one with no position: it has only met made ones, and a video carries the sound of the room. Not a kind of file it does not know, such as another maker's RAW format. Not a file whose details it cannot follow to their end.
+
+**What it does not look for**, so a file it passes can still hold one: a place name in a camera maker's own private notes, anything squeezed or scrambled other than a PNG's text, a place in plain words, and what the picture shows. The whole list is at the top of `place.py`.
+
+How it was tested (`place-test.py`, `results/place/place-test.txt` and `.json`). All of it is a test of a script on files, none of it a measurement of codes, and none of it used a photo from the owner's phone.
+
+- **Made files.** 73 small files of every kind that could end up in the folder: a position in either byte order, a blank position as a Samsung phone writes when it may not know the place, an empty GPS list as a Xiaomi phone writes, two sets of details in one file, files cut short, seventy lists of details in a row, details where none are expected, letters that only look like the start of some, a file made like a Canon RAW file, notes, results, videos, a photo in a folder whose name starts with a dot. `place.py` says what it should of each. The tests were written first and seen to fail: 43 against an empty script, and 13 more when a second read of the script found ways a file could slip past.
+- **Files exiftool wrote.** 28 more: a position and place names written by exiftool 13.69 into JPEG, HEIC, PNG, RAW-like TIFF and MOV files, and taken out again. exiftool was also asked about all 101 files as a second opinion. It has one for 97, and wherever `place.py` should say that a file does or does not say where, the two agree. Of the 16 files `place.py` must refuse to pass, exiftool has an opinion on 13 and would pass 12.
+- **Other people's files.** The 1,153 pictures that Pillow, pillow-heif and piexif keep for their own tests. exiftool finds a place in 11 of them, among them photos from an iPhone XS, an iPhone 13 Pro, an Apple Vision Pro, a Samsung, a Xiaomi and a Google Pixel 6. `place.py` finds all 11, and none that exiftool does not. It passes 716 of the files and does not pass 426, nearly all of them kinds it does not know.
+- **A wider net.** exiftool was then asked for everything it can name in each file, and every name that sounds like a place, in a file `place.py` passes, was looked at. There are four. Two are the city a camera's clock is set to, in the private notes of five Casio photos and one Canon: `place.py` does not look there, as it says. Two are not places (where a Sony focused, and whether a Panasonic's clock was on travel time). In the five files from Apple's cameras every such name is in the GPS list, and exiftool's list of what an iPhone keeps in its private notes has no place in it.
+- **Cut short.** The photos with a position, cut at every byte for 6,000 bytes from where the details that hold it begin: 44,098 files from 9 photos. None was passed once the start of those details was in the file.
+- **Run as a person would**, with Python 3.9.25, the version a Mac's Xcode tools have: the command fails on the folder, names all 66 files that should stop it, does not print the place, and passes once they are taken away. It has not been run on a Mac.
+- **What the checker writes.** Once, by hand: a pretend photo of the test picture with the made-up place in its details went through `check.py`. Its result says in capitals that the photo says where it was taken. The three files it wrote pass `place.py`, and the place's digits are nowhere in them.
+
+Two things the test found that matter when a photo does have a place in it:
+
+- **A position cannot always be taken out afterwards.** `exiftool '-gps*='` took it out of 7 of the 9 photos it could write, leaving the picture the same pixel for pixel in each of the 8 that could be compared. The iPhone XS photo holds its details twice, and exiftool reaches only the first set, so the position stayed in the file. `place.py` still refuses that file, and so does exiftool when asked again. Turning Location Services off for the Camera before taking the photos is the only dependable way.
+- **`place.py` is the stricter of the two.** After the recipe it still would not pass the Xiaomi photo, in which a second, cut-off set of details promises a GPS list that is not there. exiftool finds nothing in it. A file that `place.py` cannot follow does not go in.
+
+Not tested: a photo from the owner's own iPhone, a real RAW file from an iPhone, and a real Live Photo video. The first time a real photo with a place meets `place.py` should be on purpose (`../photos/README.md` says how), because the test photos themselves should have no place to find. And nothing makes anyone run it: it is a command, not a lock on the repository.
 
 For each photo the checker:
 
@@ -188,7 +225,7 @@ It also checks that the checker:
 - gives the same answer with only three corner marks, and with corners given by hand 12 pixels out;
 - reads the part that is in the photo when the picture runs off its edge;
 - refuses a photo of something else and a file that is not a photo, and leaves a result file that says why;
-- notices a file that says where it was taken, in JPEG, HEIC and RAW.
+- notices a file that says where it was taken, in JPEG, HEIC and RAW (through `place.py`, which has a fuller test of its own, above).
 
 Outside the self-test, version 1 read a pretend 48-megapixel RAW file (`pretend.py big.dng --sensor 8064 6048 --m 8`) and a 24-megapixel HEIC (`pretend.py big.heic --sensor 5712 4284 --m 5.6 --contrast 0.8`), each in about a minute and a half and 1.5 GB of memory. Version 2 read a 48-megapixel RAW file of the picture with the biggest cells at 20 camera pixels to a cell (`pretend.py huge.dng --cells 250 --sub 6 --page 3 --m 20 --sensor 8064 6048`): 12.00 of 12 bits a cell, in under a minute. With corners given by hand and `--page 2`, it gave the same answer as from the marks (11.85 bits a cell both ways; the reader told few cells 11.67 against 11.69).
 

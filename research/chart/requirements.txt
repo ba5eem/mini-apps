@@ -1,4 +1,6 @@
 # What check.py, pretend.py and selftest.py need, besides Node for pattern.js.
+# place.py needs none of this: only Python 3.9 or later.  place-test.py makes its files with pillow, pillow-heif
+# and tifffile, and with ffmpeg and exiftool if they are there.
 #
 #   python3 -m venv .venv && . .venv/bin/activate
 #   pip install -r research/chart/requirements.txt

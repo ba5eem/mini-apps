@@ -8,6 +8,7 @@
  "photo": {
   "file": "raw.dng",
   "bytes": 24386016,
+  "sha256": "6dec6ea92178d842cb73f50525c5cd5017967b68855d2292719175adb39b9e72",
   "says_where_it_was_taken": false,
   "kind": "raw",
   "linear": true,
