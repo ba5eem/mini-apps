@@ -28,7 +28,7 @@ CANON_SCALE = 4
 CANON_PAD = 12
 
 PROFILES = {
-    "M1_25KB_8ARY":   dict(profile_id=1, grid_n=336, px_per_mod=2, quiet_mods=8, cal_ring=10, constellation="8ary",  target_bytes=25000),
+    "M1_25KB_8ARY":   dict(profile_id=1, grid_n=336, px_per_mod=2, quiet_mods=8, cal_ring=8,  constellation="8ary",  target_bytes=25000),
     "M2_50KB_32ARY":  dict(profile_id=2, grid_n=384, px_per_mod=2, quiet_mods=8, cal_ring=12, constellation="32ary", target_bytes=50000),
     "M3_75KB_32ARY":  dict(profile_id=3, grid_n=456, px_per_mod=2, quiet_mods=8, cal_ring=12, constellation="32ary", target_bytes=75000),
     "M4_100KB_32ARY": dict(profile_id=4, grid_n=520, px_per_mod=2, quiet_mods=8, cal_ring=8,  constellation="32ary", target_bytes=100000),
@@ -105,14 +105,28 @@ def _build_layout(profile_name: str):
         grid_struct[pr - 1:pr + 1, pc - 1:pc + 1, :] = 1.0
         zones[pr - 2:pr + 2, pc - 2:pc + 2] = 0
 
-    # Fill 4-edge calibration ring (zone 1) with deterministic rich 3x3-context transitions
+    # Fill 4-edge calibration ring (zone 1) with deterministic cross-language SplitMix64 transitions
+    # Matches Swift `LatticeProfile.buildCalibrationGroundTruth()` bit-for-bit!
     cal_mask = (zones == 1)
-    rng_cal = np.random.default_rng(777000 + p["profile_id"])
-    n_cal = int(cal_mask.sum())
     cal_spec = CONSTELLATIONS["64ary"] if p["constellation"] != "8ary" else spec
-    grid_struct[cal_mask, 0] = cal_spec["r"][rng_cal.integers(0, len(cal_spec["r"]), size=n_cal)]
-    grid_struct[cal_mask, 1] = cal_spec["g"][rng_cal.integers(0, len(cal_spec["g"]), size=n_cal)]
-    grid_struct[cal_mask, 2] = cal_spec["b"][rng_cal.integers(0, len(cal_spec["b"]), size=n_cal)]
+    lv_r, lv_g, lv_b = cal_spec["r"], cal_spec["g"], cal_spec["b"]
+    nr, ng, nb = len(lv_r), len(lv_g), len(lv_b)
+    mask64 = 0xFFFFFFFFFFFFFFFF
+    state = (777000 + p["profile_id"]) & mask64
+
+    def _sm64_next():
+        nonlocal state
+        state = (state + 0x9E3779B97F4A7C15) & mask64
+        z = state
+        z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & mask64
+        z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & mask64
+        return z ^ (z >> 31)
+
+    rs, cs = np.where(cal_mask)
+    for r_i, c_i in zip(rs, cs):
+        grid_struct[r_i, c_i, 0] = lv_r[_sm64_next() % nr]
+        grid_struct[r_i, c_i, 1] = lv_g[_sm64_next() % ng]
+        grid_struct[r_i, c_i, 2] = lv_b[_sm64_next() % nb]
 
     return grid_struct, zones, np.array(pilots, dtype=np.int32)
 

@@ -49,7 +49,7 @@ public struct LatticeProfile: Sendable {
 
     public static let m1_25kb = LatticeProfile(
         name: "M1_25KB_8ARY", profileID: 1, gridN: 336, pxPerMod: 2,
-        quietMods: 8, calRing: 10, constellation: .ary8, targetBytes: 25_000
+        quietMods: 8, calRing: 8, constellation: .ary8, targetBytes: 25_000
     )
     public static let m2_50kb = LatticeProfile(
         name: "M2_50KB_32ARY", profileID: 2, gridN: 384, pxPerMod: 2,
@@ -145,6 +145,26 @@ public struct LatticeProfile: Sendable {
             }
         }
         return zones
+    }
+
+    /// Generate exact SplitMix64 4-edge calibration ground truth (N*N*3 Float32 linear RGB)
+    /// matching `bitzy_lattice.py` bit-for-bit with zero external files or Python needed.
+    public func buildCalibrationGroundTruth(zones: [UInt8]) -> [Float] {
+        let N = gridN
+        var gt = [Float](repeating: 0.5, count: N * N * 3)
+        let lv4: [Float] = [0.04, 0.34666667, 0.65333333, 0.96]
+        let lv2: [Float] = [0.04, 0.96]
+        let lvR = (constellation == .ary8) ? lv2 : lv4
+        let lvG = (constellation == .ary8) ? lv2 : lv4
+        let lvB = (constellation == .ary8) ? lv2 : lv4
+        var rng = SplitMix64(seed: UInt64(777_000 + Int(profileID)))
+        for idx in 0..<(N * N) where zones[idx] == 1 {
+            let b = idx * 3
+            gt[b] = lvR[rng.nextInt(upperBound: lvR.count)]
+            gt[b + 1] = lvG[rng.nextInt(upperBound: lvG.count)]
+            gt[b + 2] = lvB[rng.nextInt(upperBound: lvB.count)]
+        }
+        return gt
     }
 }
 

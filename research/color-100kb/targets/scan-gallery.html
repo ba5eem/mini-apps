@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bitzy 100 KB Optical Research — Scan Gallery (Gemini Neon Medium)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #111; color: #eee; font-family: -apple-system, system-ui, sans-serif; }
+  .bar { position: fixed; top: 8px; left: 8px; right: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: rgba(20,20,20,0.88); padding: 8px 12px; border-radius: 10px; z-index: 10; font-size: 13px; }
+  button { background: #2c2c2e; color: #fff; border: 1px solid #444; border-radius: 7px; padding: 6px 12px; cursor: pointer; font-weight: 600; }
+  button.active { background: #0a84ff; border-color: #0a84ff; }
+  .stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+  img { image-rendering: pixelated; image-rendering: crisp-edges; display: block; box-shadow: 0 0 0 1px #333; }
+  #info { font-family: ui-monospace, monospace; font-size: 12px; color: #aaa; margin-left: auto; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <strong>Bitzy 100 KB Targets (Display at 100% Zoom):</strong>
+    <button onclick="show('m1_25kb_704px.png', 704, 'M1_25KB_8ARY', '09c488fb022d59f19f2c5980cd121449bc9f1b5bb162c561ac59ec8b5eec0d89')" id="btn-M1_25KB_8ARY">25 KB (8-ary, 704×704 px)</button>
+    <button onclick="show('m2_50kb_800px.png', 800, 'M2_50KB_32ARY', 'dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542')" id="btn-M2_50KB_32ARY">50 KB (32-ary, 800×800 px)</button>
+    <button onclick="show('m3_75kb_944px.png', 944, 'M3_75KB_32ARY', 'd0e3e3b1cb5030fb4f0f7f82e2f49d2faf32c5956a8eee10155d6cac65da9bfb')" id="btn-M3_75KB_32ARY">75 KB (32-ary, 944×944 px)</button>
+    <button onclick="show('m4_100kb_1072px.png', 1072, 'M4_100KB_32ARY', 'bb0a29c4add595072c884f2b315ba12bab403f2f510f1e773b4b5a14d2452b52')" id="btn-M4_100KB_32ARY">100 KB (32-ary, 1072×1072 px)</button>
+    <span id="info"></span>
+  </div>
+  <div class="stage">
+    <img id="code" alt="Bitzy Optical Code">
+  </div>
+  <script>
+    function show(png, px, prof, sha) {
+      const dpr = window.devicePixelRatio || 1;
+      const cssPx = px / dpr;
+      const img = document.getElementById('code');
+      img.src = png;
+      img.style.width = cssPx + 'px';
+      img.style.height = cssPx + 'px';
+      document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-' + prof).classList.add('active');
+      document.getElementById('info').textContent = prof + ' | ' + px + 'px (DPR ' + dpr + ') | SHA ' + sha.slice(0, 12) + '...';
+    }
+    show('m1_25kb_704px.png', 704, 'M1_25KB_8ARY', '09c488fb022d59f19f2c5980cd121449bc9f1b5bb162c561ac59ec8b5eec0d89');
+    window.addEventListener('resize', () => {
+      const active = document.querySelector('button.active');
+      if (active) active.click();
+    });
+  </script>
+</body>
+</html>

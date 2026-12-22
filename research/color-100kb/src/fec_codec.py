@@ -323,8 +323,26 @@ def ldpc_decode_batch(llrs: np.ndarray, max_iter: int = 25, alpha: float = 0.75)
     }
 
 
+_MASK64 = 0xFFFFFFFFFFFFFFFF
+
+
+def splitmix64_permutation(n: int, seed: int = 9001) -> np.ndarray:
+    """Deterministic cross-language SplitMix64 Fisher-Yates permutation (bit-exact with Swift BitzyLatticeKit)."""
+    arr = list(range(n))
+    state = seed & _MASK64
+    for i in range(n - 1, 0, -1):
+        state = (state + 0x9E3779B97F4A7C15) & _MASK64
+        z = state
+        z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & _MASK64
+        z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & _MASK64
+        z = z ^ (z >> 31)
+        j = z % (i + 1)
+        arr[i], arr[j] = arr[j], arr[i]
+    return np.array(arr, dtype=np.int32)
+
+
 def _interleave_perm(n_bits: int, seed: int = 9001) -> np.ndarray:
-    return np.random.default_rng(seed).permutation(n_bits)
+    return splitmix64_permutation(n_bits, seed=seed)
 
 
 def encode_payload_to_bits(
