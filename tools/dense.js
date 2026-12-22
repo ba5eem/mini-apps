@@ -6,7 +6,7 @@
 //   - soft decisions: every bit is handed on with how sure the reader is of it, to an LDPC code decoded by
 //     belief propagation, which mends far more damage per spare bit than the Reed-Solomon code in a QR code;
 //   - a CRC-32, so a wrong reading is refused, never accepted.
-// Research only: no real camera has read one. Dense.swift in the reader is the decoder below, step for step, so
+// Research only. A real iPhone has read one at 3 bits a cell from a screen; 6 and 9 bits a cell are untried. Dense.swift in the reader is the decoder below, step for step, so
 // change both together. tools/dense-sim.js tests this one on pretend photos.
 //
 //   node tools/dense.js encode <file> <out.png> [--n 177] [--bits 2] [--rate 16] [--scale 4]

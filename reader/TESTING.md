@@ -113,7 +113,9 @@ If the new camera reads nothing for six seconds, Bitzy goes back to the ordinary
 
 If M1 never shows the card, the ordinary camera isn't reading a frame: try Slower, or make the page bigger. If the card shows but the bar never moves or crawls, say which, and how far it got.
 
-## Dense codes (an experiment, never yet run on a phone)
+## Dense codes (an experiment)
+
+On 22 December 2026 the app built with the dense reader and D1 passed on a phone: Orbit Plus opened from its dense code after a couple of tries. D2 to D7 are still to do.
 
 A dense code has no QR code in it: it is a square of colour cells in a black frame. The camera does not notice one by itself, so every read starts with the button with three circles at the top of the camera. Open `site/color/index.html` on a computer and scroll to "A code with no QR code in it". Three codes are there, one open at a time. Keep the page at its normal zoom, so the cells are drawn sharp.
 
