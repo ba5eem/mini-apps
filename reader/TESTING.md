@@ -71,7 +71,7 @@ The third build keeps the layers it has between pictures, counts the layer the l
 
 Later the same day, with the third build: it opens the app, but the camera does not always notice a colour code by itself. Sometimes nothing happens until the phone is pointed away and back. Two possible causes, not yet told apart: the code was just closed and Bitzy stays quiet about it for three seconds (as it does for any code), or the live camera only sometimes reads the one layer it can see. The fourth build adds a button at the top of the scanning screen (three overlapping circles) that takes a picture and reads a colour code from it without waiting for the camera to notice.
 
-| C7 | When the camera does nothing with a colour code in view, tap the three-circles button | One shutter sound, then the found screen or the card. |
+| C7 | When the camera does nothing with a colour code in view, tap the three-circles button (now at the bottom right) | One shutter sound, then the found screen or the card. |
 
 With the fourth build: from a fresh start the camera noticed the colour code every time. After closing the app with the code still in view, nothing happened, and the button didn't open it either. So the cause was the quiet rule, not the live camera: the button's picture was read, then thrown away as "just closed". The fifth build lets the button and "Try again" open the app whatever was just closed, and shows a card when a just-closed code is still in view (this is for ordinary codes too).
 
@@ -117,23 +117,24 @@ If M1 never shows the card, the ordinary camera isn't reading a frame: try Slowe
 
 ## Dense codes (an experiment)
 
-On 22 December 2026 the app built with the dense reader and D1 passed on a phone: Orbit Plus opened from its dense code on a MacBook's own screen at about a hand's length, though not every time, and never from an external display. D2 to D7 are still to do.
+On 22 December 2026 the app built with the dense reader and D1 passed on a phone: Orbit Plus opened from its dense code on a MacBook's own screen at about a hand's length, though not every time, and never from an external display. Two bigger codes of the Plus Arcade, at 6 and 9 bits a cell, did not read at all; they were found too big on the page as well, and D2 to D4 below replaced them.
 
 Since then the button takes up to three pictures by itself before giving up, a card says "Reading the picture" while it works, and a card that reports a miss has a code under it and a "Share the picture" button. When a dense code does not read, note the code, and send the picture: share it to the Mac, put it in `reader/misses/` and push it. A picture that did not read is worth more than any description of it.
 
-A dense code has no QR code in it: it is a square of colour cells in a black frame. The camera does not notice one by itself, so every read starts with the button with three circles at the top of the camera. Open `site/color/index.html` on a computer and scroll to "A code with no QR code in it". Three codes are there, one open at a time. Keep the page at its normal zoom, so the cells are drawn sharp.
+A dense code has no QR code in it: it is a square of colour cells in a black frame. The camera does not notice one by itself, so every read starts with the button with three circles at the bottom right of the camera. Open `site/color/index.html` on a computer and scroll to "A code with no QR code in it". Three codes are there, one open at a time. Keep the page at its normal zoom, so the cells are drawn sharp.
 
 | | Do this | Expect |
 |---|---|---|
-| D1 | Open the first code (Orbit Plus, 3 bits a cell). Fill most of the phone's screen with it and tap the three-circles button | The shutter sounds, and after a few seconds the found screen says Orbit Plus. A build run from Xcode is slower than a released one. |
-| D2 | The same with the second (Plus Arcade, 6 bits a cell) | The found screen says Plus Arcade. Note how many tries it took. |
-| D3 | The same with the third (Plus Arcade, 9 bits a cell) | The found screen says Plus Arcade, or the card "Couldn't read this dense code". Either is worth knowing: this is the most packed one. |
-| D4 | For any that did not read: tap "Try again" on the card, closer, further, and with the page zoomed in one step | Note what, if anything, makes it read. |
-| D5 | Take a screenshot of a code on the computer, send it to the phone, and open it with the photo button | The found screen names the nano app. This tests the reader without the camera. |
-| D6 | Tap the three-circles button while pointing at a desk | Nothing opens, and no dense-code card shows. The colour-code card may show, as before. |
-| D7 | Scan an ordinary code, a colour code and the moving code afterwards | All still open as before. |
+| D1 | Open the code labelled D1 (Orbit Plus, 3 bits a cell). Fill most of the phone's screen with it and tap the three-circles button | Up to three shutter sounds while the card says "Reading the picture", then the found screen says Orbit Plus. A build run from Xcode is slower than a released one. |
+| D2 | The same with D2 (Orbit Plus, 6 bits a cell, a smaller code) | The found screen says Orbit Plus, or a card with a code. |
+| D3 | The same with D3 (Orbit Plus, 9 bits a cell, smaller again) | The found screen says Orbit Plus, or a card with a code. |
+| D4 | The same with D4 (Plus Arcade, 9 bits a cell, smaller cells) | The found screen says Plus Arcade, or a card with a code. This is the long shot. |
+| D5 | For any that did not read: tap "Try again" on the card, closer, further, and with the page zoomed in one step | Note what, if anything, makes it read. Tap "Share the picture" on one miss and send it (see above). |
+| D6 | Take a screenshot of a code on the computer, send it to the phone, and open it with the photo button | The found screen names the nano app. This tests the reader without the camera. |
+| D7 | Tap the three-circles button while pointing at a desk | The card "No code in that picture", code D1. |
+| D8 | Scan an ordinary code, a colour code and the moving code afterwards | All still open as before. |
 
-Write down for each of D1 to D3: read or not, the code on the card if not, and how far the phone was from the screen.
+Write down for each of D1 to D4: read or not, the code on the card if not, and how far the phone was from the screen.
 
 ### The codes under the cards
 
