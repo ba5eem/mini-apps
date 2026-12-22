@@ -91,7 +91,9 @@ The Plus shelf on the colour codes page has ten games, each a bigger version of 
 | C15 | In Drop Blocks Plus and Doubles Plus, swipe on the board | Pieces and tiles follow the swipe; the page itself does not scroll or bounce. |
 | C16 | Keep a Plus game, close Bitzy, open it again and play | Its best scores are still there. |
 
-## Moving codes (an experiment, never yet run on a phone)
+## Moving codes (an experiment)
+
+On 22 December 2026 the app built with the moving-code reader and a phone read the Plus Arcade's moving code on the first attempt (M1 and M2). M3 to M9 are still to do, and the time it took was not noted.
 
 A moving code is colour codes shown one after another, for a nano app too big for one code. The colour codes page plays one for Plus Arcade, which is all ten Plus games in one nano app. Everything below is untested: the Swift was written without a Mac. The packet sums in `Beam.swift` were compiled and run on Linux against packets from `tools/beam.js`; the camera in `BeamView.swift` was not.
 
