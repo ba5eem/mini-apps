@@ -1,6 +1,6 @@
 # 500 ideas for new Plus games
 
-The ten marked ✅ are built and in the library, under Games. They came out first as Plus games in colour codes, but on 22 December 2026 the owner could open only Hill Rider on a phone, so each was rebuilt under 2 KB with an ordinary black-and-white code. **Build new games that way first**: a colour code near 105 squares can't be counted on. The rest are ideas only. They were checked by hand against the names and descriptions of the games in `apps/catalog.json` in December 2026. Some share a theme with an existing game, but each plays differently.
+The ten marked ✅ are built and in the library, under Games. They came out first as Plus games in colour codes, but on 22 December 2026 the owner could open only Hill Rider on a phone, so each was rebuilt under 2 KB with an ordinary black-and-white code. All ten of those open. **Build new games that way first**: a colour code near 105 squares can't be counted on. The rest are ideas only. They were checked by hand against the names and descriptions of the games in `apps/catalog.json` in December 2026. Some share a theme with an existing game, but each plays differently.
 
 - ★ marks the 61 to build first: rules people already know, and enough depth to come back to.
 - † marks the 43 most likely to go over the size limit, because of word lists, a computer opponent, real physics or many parts. A smaller version may still fit.
