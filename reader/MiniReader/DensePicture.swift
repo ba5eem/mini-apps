@@ -3,21 +3,16 @@ import Foundation
 
 /// Reads a dense code (see `Dense`) from a picture: this is the part that needs Core Image.
 nonisolated extension Dense {
-    /// The bytes of the dense code in a picture. A phone's still of a screen is so sharp that the
-    /// screen's own dots get in the way, so the picture is made smaller first, and smaller again if
-    /// that didn't read.
+    /// The bytes of the dense code in a picture. The code is found in a small copy of the picture and
+    /// then read from the part of the full picture that holds it (see `read(width:height:step:cut:)`).
     static func read(_ image: CIImage) throws(Miss) -> Data {
-        var miss = Miss.noCode
-        for side in [2400.0, 1400.0] {
-            guard let picture = pixels(of: image, side: side) else { continue }
-            do {
-                return try read(picture.bytes, width: picture.width, height: picture.height, step: 4)
-            } catch {
-                // Keep the most telling reason: a code that was found says more than none.
-                if error.tellsMore(than: miss) { miss = error }
-            }
+        let all = image.extent
+        guard !all.isInfinite, !all.isEmpty else { throw .noCode }
+        return try read(width: all.width, height: all.height, step: 4) { part, side in
+            // Core Image counts up from the bottom of a picture, and the pixels count down from the top.
+            let place = CGRect(x: all.minX + part.x, y: all.maxY - part.y - part.height, width: part.width, height: part.height)
+            return pixels(of: image.cropped(to: place.intersection(all)), side: side)
         }
-        throw miss
     }
 
     /// Saves a picture that didn't read, so that it can be shared and looked at later. There is one
@@ -31,7 +26,7 @@ nonisolated extension Dense {
     }
 
     /// The picture as red, green, blue and a spare byte for each pixel, its longer side `side` at most.
-    private static func pixels(of image: CIImage, side: Double) -> (bytes: [UInt8], width: Int, height: Int)? {
+    private static func pixels(of image: CIImage, side: Double) -> Pixels? {
         var image = image
         let scale = side / max(image.extent.width, image.extent.height)
         if scale < 1 {

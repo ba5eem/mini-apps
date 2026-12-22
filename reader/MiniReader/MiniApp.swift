@@ -15,6 +15,8 @@ nonisolated enum MiniAppError: LocalizedError, Equatable {
     case colorLayer
     /// One frame of a moving code, without the rest.
     case beamPart
+    /// The small QR code in the middle of a dense code, without the code round it.
+    case densePart
 
     var errorDescription: String? {
         switch self {
@@ -22,6 +24,7 @@ nonisolated enum MiniAppError: LocalizedError, Equatable {
         case .damaged: "That nano app looks damaged. Try scanning or copying it again."
         case .colorLayer: "That’s one part of a colour code. Scan the whole code with Bitzy’s camera."
         case .beamPart: "That’s one frame of a moving code. Point Bitzy’s camera at the code while it plays."
+        case .densePart: "That’s the marker in the middle of a dense code. Point Bitzy’s camera at the whole code."
         }
     }
 }
@@ -42,6 +45,8 @@ nonisolated extension MiniApp {
             throw MiniAppError.colorLayer
         } else if Beam.isPacket(text) {
             throw MiniAppError.beamPart
+        } else if Dense.isMarker(text) {
+            throw MiniAppError.densePart
         } else if text.lowercased().hasPrefix("miniapp:") {
             payload = String(text.dropFirst("miniapp:".count))
             if let packed = Data(packed: payload) {
@@ -99,7 +104,7 @@ nonisolated enum ScanResult: Equatable {
             do {
                 self = .app(try MiniApp(qrText: text))
                 return
-            } catch MiniAppError.damaged, MiniAppError.colorLayer, MiniAppError.beamPart {
+            } catch MiniAppError.damaged, MiniAppError.colorLayer, MiniAppError.beamPart, MiniAppError.densePart {
                 result = .damaged
             } catch {
                 if result == .other, let url = Self.webLink(text) { result = .link(url) }
