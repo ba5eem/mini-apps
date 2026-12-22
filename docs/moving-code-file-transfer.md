@@ -2,7 +2,7 @@
 
 Research, 22 December 2026. **Nothing in this note is built.** The moving code is an experiment, and so is everything here. Speeds marked "measured here" were measured in this repository on a computer. Every other speed comes from someone else's write-up, and most of those are the authors' own figures that nobody has checked. kB means 1,000 bytes and MB means 1,000,000.
 
-The question: is it worth growing the moving code into a way to send files of 2 to 3 MB or more to an iPhone, with no Wi-Fi, no Bluetooth and no signal?
+The question: is it worth growing the moving code into a way to send files of 2 to 3 MB or more to an iPhone with no radio at all? No Wi-Fi, no Bluetooth, no mobile signal, nothing plugged in: the only thing that crosses the gap is light. The owner's aim is air-gapped transfer, for people in the United States first. A design for the first step is in `docs/moving-code-megabytes-design.md`.
 
 ## The short answer
 
@@ -10,7 +10,7 @@ The question: is it worth growing the moving code into a way to send files of 2 
 - **Today's moving code can't do it.** It offers 1,008 bytes a frame at 2 to 15 frames a second, so 15 kB a second at the very best, and the reader stops at 100,000 bytes. 3 MB would mean holding a phone still for between 3 and 25 minutes.
 - **The gap is roughly 10 to 100 times, and most of it is not in the code's design.** In order of gain: several codes in every frame, a camera at 60 frames a second with its focus and exposure locked, quicker reading of each frame, and sums that still work with thousands of blocks.
 - **The reader that is already built may do part of this.** Read from its code and not yet tried on a phone: it takes several codes in one frame, any size of QR code, and plain black-and-white codes. So a web page alone can find out what the phone manages today. That page has been made. See "The test to run first".
-- **Sending a file by camera is not new, and between two phones radio wins.** What is worth showing is what radio can't do: the sender is nothing but a web page or a screen, one screen can feed a room of phones, and what lands in Bitzy opens and works with no network at all.
+- **Sending a file by camera is not new.** The tools in the table below do it, and two of them are on the App Store. What Bitzy can do differently is in "Is it worth it": a sender that is one file a person can read, proof that the file arrived whole, and a reader that can't reach a network while it looks.
 - **A fair target is 100 kB a second.** That is 3 MB in half a minute, about as long as people will hold a phone up, going by one study.
 
 ## What exists today
@@ -148,20 +148,37 @@ Later, if those are not enough: reading the camera's own picture format, where b
 
 ## Is it worth it
 
-**Where light wins.** The sender is only a web page, a television, a projector or a recorded video, with nothing to pair and nothing to install on it. One screen reaches every phone that can see it. It works on a phone whose radios are off, locked down or broken. And the owner of the phone can see the only way in.
+**What it is.** Air-gapped transfer: a file leaves a computer and lands on an iPhone, and no radio takes part. That rules out comparing it with AirDrop, Quick Share, Bluetooth or NFC, which are all radio and are exactly what an air gap forbids. The fair comparisons are the things people use across an air gap now: a USB stick, a burned disc, typing it in by hand, and a single QR code.
 
-**Where it loses.** Two phones side by side: since November 2025 AirDrop and Android's Quick Share work together, [on more than 70 Android models by December 2026](https://www.techtimes.com/articles/332375/20261209/google-brings-airdrop-via-quick-share-more-70-android-devices.htm). By the rough figures in print they are tens to hundreds of times faster than any camera, and neither needs a signal. Anything over a few tens of megabytes. Anything far away. Anyone without an iPhone, since there is no reader for Android. And it needs a steady hand for the whole time.
+**Where light wins over those.**
 
-**What 2 to 3 MB holds that 100 kB doesn't:** a photo at full size, a short book with pictures, a quarter of an hour of speech, a guide or a map with real images, or as much as [an ordinary web page weighs today](https://almanac.httparchive.org/en/2025/page-weight) (about 2.4 MB).
+- Nothing is plugged in. A USB stick is a well-known way for malware to cross an air gap, in either direction, and a screen can't be infected by being looked at.
+- It goes one way only, and the person can see the whole channel.
+- The sender needs nothing installed and nothing paired: one saved web page, opened from the disk.
+- The phone can be in aeroplane mode from start to finish.
+- A single QR code stops at about 3 kB. This carries a thousand times more.
 
-**Who uses moving codes now.** One group, every day: people signing Bitcoin payments on a device kept off every network, and what they send is under 100 kB. No shop, museum, school or relief agency was found using one. The tools in the table drew a burst of attention each (Decimen has about 7,000 stars on GitHub and a headline in [Tom's Hardware](https://www.tomshardware.com/networking/streaming-qr-codes-at-60-fps-achieves-nearly-190-kb-s-data-rate-in-phone-to-phone-tests-browser-based-method-requires-no-app-no-networking-no-pairing-and-no-permissions-beyond-camera-access)), and the same four replies every time: it already exists, use AirDrop, how big and how fast, and it didn't work on my phone.
+**Where it is weak, said plainly.**
 
-**So what is worth building is a showcase, not a rival to AirDrop.** The evidence supports megabytes as a way to answer "how big, how fast?" and to show things that read as real. It does not show people waiting for this. What Bitzy has that the file tools don't is that what arrives opens, works offline and can't reach the network. Ideas for showing it, none of them tried:
+- **It only goes out.** A screen to a phone moves data off the computer. Putting data on to an air-gapped computer would need the phone to show the code and the computer to have a camera, which is a different project.
+- **Many places with a strict air gap don't let a camera phone into the room.** The research found that, and found that security teams tend to see a tool like this as a way to leak data, not as a help. It suits a person's own air gap far better than an employer's.
+- **Anyone who can see the screen can copy the file.** Nothing is hidden unless the file was locked before it was sent.
+- It needs a steady hand for the whole time, it is slow next to a cable, and there is no reader for Android.
 
-- One take on video: a phone in aeroplane mode with its status bar in view, a laptop showing a web page, a timer and a byte count on the screen, and at the end something anyone knows on sight opens on the phone. A full-size photo is the plainest.
-- The sender as one saved file, opened from the disk with the laptop's Wi-Fi off.
-- One screen and a room of phones, all gathering at once with nothing to pair.
-- A guide that matters when the network is down: first aid, or what to do before a storm, with pictures.
+**Who uses moving codes now.** One group, every day: people signing Bitcoin payments on a device kept off every network, and what they send is under 100 kB. They are the nearest thing to a ready audience, and megabytes are not what they are missing. No lab, hospital, law office, factory or newsroom was found using one, which may mean nobody has offered them a good one or may mean they don't want one. The tools in the table drew a burst of attention each (Decimen has about 7,000 stars on GitHub and a headline in [Tom's Hardware](https://www.tomshardware.com/networking/streaming-qr-codes-at-60-fps-achieves-nearly-190-kb-s-data-rate-in-phone-to-phone-tests-browser-based-method-requires-no-app-no-networking-no-pairing-and-no-permissions-beyond-camera-access)), and the same replies every time: it already exists, how big and how fast, and it didn't work on my phone.
+
+**What 2 to 3 MB holds that 100 kB doesn't:** a signed report or a log, a PDF of a few dozen pages, a photo at full size, a quarter of an hour of speech, a set of keys or settings with room to spare.
+
+**What Bitzy could do that the file tools don't.**
+
+- A sender that is one small file with no outside parts, which blocks its own network access and can be read from top to bottom before it is trusted.
+- The file's fingerprint shown on both screens, so the person can see that what arrived is what was sent.
+- A reader that takes no outside packages and blocks the network for everything it opens.
+
+Ideas for showing it, none of them tried:
+
+- One take on video: a laptop with its Wi-Fi off, a phone in aeroplane mode with its status bar in view, a timer and a byte count on the screen, and at the end the file opens on the phone and the two fingerprints match.
+- The sender saved to a disk and opened on a computer that has never been online.
 - Playing the code from a recorded video or over a screen share. Video squeezes fine detail, so this needs testing before anyone is told it works.
 
 Not games. The owner has said moving codes aren't for games, and games stay ordinary nano apps under 2 KB.
@@ -171,6 +188,7 @@ Not games. The owner has said moving codes aren't for games, and games stay ordi
 - **Flashing.** A code that changes 10 to 60 times a second is inside the range that [the web's accessibility rule](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) and epilepsy charities warn about. The rule lets a flashing thing pass if it is small on the screen or if it is a fine, even pattern of very small squares, which a dense code on a laptop probably is and a big code on a projector probably isn't. Nobody has published a proper test of any moving code. Until Bitzy's has one: never play by itself, warn before starting, keep the frame's overall brightness steady, offer a slower setting, and respect the reduced-motion setting.
 - **It fails on somebody's phone.** A slower setting that always finishes is worth more in public than a fast one that sometimes doesn't.
 - **"This already exists."** It does. Name TXQR, libcimbar, Decimen and blastQR, and say what is different.
+- **It is a way out of an air gap.** That is the point of it and also what a security team will object to. Say plainly what it does, never sell it as a way round anybody's rules, and keep the fingerprint and the one-way limit in view.
 - **Distrust of codes.** People are being told not to scan unknown codes: [Microsoft counted 146% more phishing by QR code](https://www.techradar.com/pro/security/qr-code-phishing-surges-146-percent-as-microsoft-detects-and-analyzes-8-3-billion-phishing-threats-in-q1-2026-attackers-are-changing-tactics-to-bypass-security) over the first three months of 2026. The answer is the one Bitzy already has, said plainly: what arrives can't reach the network or the rest of the phone. The reader should also say what it got, and how big, before opening it.
 - **The App Store.** Receiving a plain file through the camera has a precedent there (blastQR's app). Receiving something and running it comes under [guideline 4.7](https://developer.apple.com/app-store/review/guidelines/), which asks for a way to filter and report what is offered, an index of it, and an age check. That would apply to Bitzy as it is, and a 3 MB app may be looked at harder than a 2 KB one. This is a reading of the rules, not legal advice.
 - **Heat and battery.** The reports of phones overheating are from transfers of 20 MB and more that ran for minutes. Nothing is known for Bitzy.
@@ -186,7 +204,7 @@ Not games. The owner has said moving codes aren't for games, and games stay ordi
 
 **Recommended: A first, as the first step of B.** They share everything except what a frame looks like, and the reader already takes either. Which kind of frame to use, colour or plain, should be settled by the phone and not by argument. Leave C until it is known how far Apple's QR finder can be pushed.
 
-What to send is a separate choice: a nano app that opens (today's reader can already do that, so the test below sends a picture that way), or any file, saved to the phone, which needs a new screen in the reader and a label in the code saying what the file is. The first is the shorter road to something to show.
+What to send was a separate choice, and the owner has made it: any file, for air-gapped transfer. That needs a new screen in the reader and a label in the code saying what the file is. The design is in `docs/moving-code-megabytes-design.md`.
 
 ## The test to run first
 
@@ -219,4 +237,4 @@ What it can't tell: how fast a better reader would be. It measures the reader as
 - Whether a moving code passes a flashing test.
 - Whether one survives a recorded video, a video call or a projector.
 - How far away it can be read, and how many phones can share one screen.
-- Whether anybody wants it. The interest so far is in the demonstration.
+- Whether the people who keep an air gap want it. The interest seen so far is in the demonstration.
