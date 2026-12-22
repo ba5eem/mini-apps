@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rogue Tactics</title><meta name=icon content=♞><meta name=theme-color content=#243><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#243;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#g{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:370px;margin:12px auto}#g button{aspect-ratio:1;padding:0;font-size:27px;border-radius:6px;position:relative;min-height:0}#g .w{background:#27c}#g .r{background:#b33}#g .o{box-shadow:inset 0 0 0 3px #fd4}#g small{position:absolute;right:3px;bottom:0;font-size:13px}</style><b id=t></b><div id=g></div><p id=m></p><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let P,hp,E,W,mv,ac,md=0,lv,sc,ov,hi=sv('roguetactics')||0
+let nb=i=>[[i-6,i>5],[i+6,i<30],[i-1,i%6],[i+1,i%6<5]].filter(q=>q[1]).map(q=>q[0])
+let at=i=>E.find(e=>e.i==i),ok=i=>i!=P&&!at(i)&&!W.includes(i)
+let reach=()=>{let d={[P]:0},q=[P];for(let i of q)if(d[i]<3)for(let j of nb(i))if(ok(j)&&d[j]==null){d[j]=d[i]+1;q.push(j)}return d}
+let hurt=(e,n)=>{e.h-=n;if(e.h<=0){E=E.filter(q=>q!=e);sc+=10;S(500)}}
+let aim=e=>{e.t=nb(e.i).includes(P)?P:-1}
+let push=e=>{let d=e.i-P,j=e.i+d;if(!nb(e.i).includes(j)){hurt(e,1);return}let o=at(j);if(o){hurt(e,1);hurt(o,1)}else if(W.includes(j)){e.i=j;hurt(e,99);m.textContent='Splash!'}else{e.i=j;if(e.t>=0)e.t=nb(j).includes(e.t+d)?e.t+d:-1}}
+let tap=i=>{if(ov)return;let e=at(i);if(e&&nb(P).includes(i)&&!ac){ac=1;S(200);m.textContent=md?'Pushed':'Hit for 2';md?push(e):hurt(e,2)}else if(!mv&&reach()[i]){P=i;mv=1;S(400,.05)}if(!E.length)room();else if(mv&&ac)foe();dr()}
+let foe=()=>{for(let e of[...E]){if(e.t<0||!E.includes(e))continue;if(e.t==P){hp--;S(110,.2);m.textContent='You were hit'}else{let o=at(e.t);if(o){hurt(o,2);m.textContent='They hit each other!'}}}
+if(hp<=0){ov=1;hi=M.max(hi,sc);sv('roguetactics',hi);m.textContent='You fell in room '+lv;return}
+let d={[P]:0},q=[P];for(let i of q)for(let j of nb(i))if(!W.includes(j)&&d[j]==null){d[j]=d[i]+1;q.push(j)}for(let e of E){for(let s=e.f?2:1;s--;){let n=nb(e.i).filter(ok).sort((a,b)=>d[a]-d[b])[0];if(d[e.i]>1&&d[n]<=d[e.i])e.i=n}aim(e)}mv=ac=0;if(!E.length)room()}
+let room=()=>{lv++;sc+=lv>1?20:0;hp=M.min(5,hp+1);E=[];mv=ac=0;let q;do{W=[];for(let i=5;i--;){let j=6+R(24);if(j!=P)W.push(j)}q=[P];for(let j of q)for(let k of nb(j))if(ok(k)&&!q.includes(k))q.push(k)}while(q.length<20)
+for(let n=M.min(7,1+lv);n--;){let i;do i=q[R(q.length)];while(!ok(i)||nb(P).includes(i));let f=R(3)<1;E.push({i,f,h:f?2:3+(lv>5),t:-1})}S(700,.2);m.textContent='Room '+lv+'. Red squares will be hit next.'}
+let dr=()=>{t.textContent='❤️'.repeat(M.max(0,hp))+'   Score '+sc+'   Best '+hi;g.replaceChildren();let r=mv||ov?{}:reach();for(let i=0;i<36;i++){let e=at(i);$(g,i==P?(ov?'🪦':'🧙'):e?(e.f?'🐺':'👹')+'<small>'+e.h+'</small>':W.includes(i)?'🌊':'',()=>tap(i),(W.includes(i)?'w ':'')+(E.some(q=>q.t==i)?'r ':'')+(r[i]||e&&!ac&&nb(P).includes(i)?'o':''))}
+a.replaceChildren();if(ov)return $(a,'New game',N);$(a,md?'Using: Push':'Using: Hit',()=>{md=!md;dr()});a.append(' ');$(a,'End turn',()=>{foe();dr()})}
+let N=()=>{P=32;hp=5;lv=sc=ov=0;W=[];E=[];room();m.textContent='Move up to three, then hit or push. Push them into water, or into each other.';dr()}
+N()</script>

@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tiny Farm</title><meta name=icon content=👩‍🌾><meta name=theme-color content=#473><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#473;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#g{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:360px;margin:12px auto}#g button{aspect-ratio:.9;padding:0;background:#642;font-size:34px;line-height:1.1}#g small{display:block;font-size:12px}#g .y{background:#357}#g .r{background:#a73}#a button{width:31%;margin:1%;font-size:14px}#a .s{background:#fd4;color:#241}p{min-height:22px;margin:4px}</style><b id=t></b><div id=g></div><p id=m></p><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let K=[['🥕','Carrot',2,5,20],['🌽','Corn',6,16,90],['🍓','Berry',15,42,300],['🎃','Pumpkin',50,150,1800],['🍇','Grape',160,520,7200]]
+let q=sv('tinyfarm')||{c:12,n:4,e:0,p:[]},k=0,now=()=>Date.now()/1e3
+let tm=s=>s>3599?(s/3600).toFixed(1)+' h':s>59?M.ceil(s/60)+' min':M.ceil(s)+' s'
+let left=o=>M.max(0,o.t-now())
+let tap=i=>{let o=q.p[i];if(i>=q.n){let c=20*2**(q.n-4);if(q.c>=c){q.c-=c;q.n++;S(700,.2);m.textContent='New plot!'}else m.textContent='A new plot costs '+c+' coins'}
+else if(!o){let c=K[k];if(q.c>=c[2]){q.c-=c[2];q.p[i]={k,t:now()+c[4],w:0};S(300);m.textContent='Planted. Tap it to water it.'}else{m.textContent='Not enough coins';S(130)}}
+else if(!left(o)){let v=K[o.k][3];q.c+=v;q.e+=v;q.p[i]=0;S(600,.1);m.textContent='Sold for '+v}
+else if(!o.w){o.w=1;o.t-=left(o)*.4;S(450);m.textContent='Watered. It will be ready sooner.'}else m.textContent='Ready in '+tm(left(o))
+if(q.c<2&&!q.p.some(o=>o))q.c=2;sv('tinyfarm',q);dr()}
+let ls='',dr=()=>{let h=JSON.stringify([q,k,q.p.map(o=>o&&tm(left(o)))]);if(h==ls)return;ls=h;t.textContent='🪙 '+q.c+'   Earned '+q.e;g.replaceChildren();for(let i=0;i<12;i++){let o=q.p[i],l=o&&left(o);$(g,i>=q.n?(i==q.n?'➕<small>'+20*2**(q.n-4)+'</small>':''):o?(l?l<K[o.k][4]*.5?'🌿':'🌱':K[o.k][0])+'<small>'+(l?tm(l)+(o.w?'':' 💧'):'Sell')+'</small>':'<small>Plant</small>',()=>tap(i),o?l?o.w?'y':'':'r':'')}
+a.replaceChildren();K.map((c,i)=>$(a,c[0]+' '+c[1]+'<br>'+c[2]+' → '+c[3]+' · '+tm(c[4]),()=>{k=i;dr()},i==k?'s':''))}
+m.textContent='Plant, water, sell. Crops keep growing while you’re away.'
+dr();setInterval(dr,500)</script>

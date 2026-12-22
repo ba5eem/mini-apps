@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Sand Lab</title><meta name=icon content=👨‍🔬><meta name=theme-color content=#223><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#223;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.sandlab||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.sandlab=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+z=5;w=W/z|0;h=(H-280)/z|0;if(g.length!=w*h){g=Array(w*h).fill(0)}
+if(P&&P[1]>168&&P[1]<170+h*z)for(let i=-2;i<3;i++)for(let j=-2;j<3;j++){let X=(P[0]/z|0)+i,Y=((P[1]-170)/z|0)+j;if(X>=0&&X<w&&Y>=0&&Y<h&&R()<(kd==1||kd==2||kd==6?.4:kd==4?.05:1)&&(!g[Y*w+X]||kd>4||!kd))g[Y*w+X]=kd}
+for(let r=2;r--;)st()
+g.map((c,i)=>c&&B(i%w*z,170+(i/w|0)*z,z,z,c==3?['#f93','#fd4','#f52'][R()*3|0]:KL[c]))
+x.strokeStyle='#fff3';x.strokeRect(0,170,W,h*z)
+NM.map((s,i)=>{let X=W/7*i;B(X+2,180+h*z,W/7-4,46,i==kd?'#fff':KL[i]);T(s,X+W/14,208+h*z,12,i==kd||i==1||i==3?'#000':'#fff')})
+let n0=q=>g.filter(c=>c==q).length,G0=[['Grow 150 squares of plant',n0(4)>149],['Burn it: 60 fires at once',n0(3)>59],['Melt 25 squares of glass',n0(7)>24],['Keep 200 water on glass or wall',n0(2)>199&&n0(5)+n0(7)>39],['Have all seven at once',[1,2,3,4,5,6,7].every(n0)]]
+if(lv<5&&G0[lv][1]){lv++;S(700,.4);try{localStorage.sandlab=lv}catch(e){}}
+T(lv<5?'Goal '+(lv+1)+' of 5: '+G0[lv][0]:'All five goals done. Play on!',W/2,148,16);T('Clear',W-30,250+h*z,14)}
+let g=[],w,h,kd=1,P,lv=hi,z,NM=['Rub','Sand','Water','Fire','Seed','Wall','Oil'],KL=['#445','#ec8','#48f','#fd4','#3b4','#99a','#a5a','#aef8']
+let st=()=>{for(let Y=h;Y--;){let f=R()<.5;for(let q=0;q<w;q++){let X=f?q:w-1-q,i=Y*w+X,c=g[i];if(!c||c==5||c==7)continue;let D=i+w,ok=Y<h-1,s=R()<.5?1:-1,sd=X+s>=0&&X+s<w,N4=[i-w,D,X?i-1:-1,X<w-1?i+1:-1]
+if(c==3){for(let j of N4){if(g[j]==4&&R()<.3||g[j]==6)g[j]=3;if(g[j]==2){g[j]=0;g[i]=0}if(g[j]==1&&R()<.15)g[j]=7}if(R()<.06)g[i]=0;else if(g[i]&&Y&&!g[i-w]&&R()<.5){g[i-w]=3;g[i]=0}continue}
+if(c==4){for(let j of N4)if(g[j]==2&&R()<.12)g[j]=4;if(ok&&!g[D]&&!N4.some(j=>g[j]==4||g[j]==1)){g[D]=4;g[i]=0}continue}
+let can=j=>!g[j]||c==1&&(g[j]==2||g[j]==6)||c==2&&g[j]==6,mv=j=>{g[i]=g[j];g[j]=c}
+if(ok&&can(D))mv(D);else if(ok&&sd&&can(D+s))mv(D+s);else if(c!=1&&sd&&!g[i+s])mv(i+s)}}}
+onpointerdown=e=>{let Y=e.clientY-170-h*z;P=[e.clientX,e.clientY];if(Y>8&&Y<58)kd=e.clientX/W*7|0;else if(Y>58&&e.clientX>W-70)g.fill(0)}
+onpointermove=e=>{if(P)P=[e.clientX,e.clientY]}
+onpointerup=onpointercancel=()=>P=0
+F(0)</script>

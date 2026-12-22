@@ -1,6 +1,6 @@
 # 500 ideas for new Plus games
 
-The ten marked ✅ are built and in the library, under Games. They came out first as Plus games in colour codes, but on 22 December 2026 the owner could open only Hill Rider on a phone, so each was rebuilt under 2 KB with an ordinary black-and-white code. All ten of those open. **Build new games that way first**: a colour code near 105 squares can't be counted on. The rest are ideas only. They were checked by hand against the names and descriptions of the games in `apps/catalog.json` in December 2026. Some share a theme with an existing game, but each plays differently.
+The 60 marked ✅ are built and in the library, under Games, Puzzles and Brain. The first ten came out as Plus games in colour codes, but on 22 December 2026 the owner could open only Hill Rider on a phone, so each was rebuilt under 2 KB with an ordinary black-and-white code. All ten of those open. The next 50 were made small from the start and have not been opened on a phone yet. Of the starred ideas, only Breath Balloon is left. **Build new games that way first**: a colour code near 105 squares can't be counted on. The rest are ideas only. They were checked by hand against the names and descriptions of the games in `apps/catalog.json` in December 2026. Some share a theme with an existing game, but each plays differently.
 
 - ★ marks the 61 to build first: rules people already know, and enough depth to come back to.
 - † marks the 43 most likely to go over the size limit, because of word lists, a computer opponent, real physics or many parts. A smaller version may still fit.
@@ -13,13 +13,13 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Arcade action
 
-1. ★ **Tomb Lizard**: Eat every dot in a tomb maze while the flood rises behind you.
+1. ★ **Tomb Lizard** ✅: Eat every dot in a tomb maze while the flood rises behind you.
 2. ★ **Rock Splitter** ✅: Spin and thrust among drifting rocks that break into smaller, faster ones.
-3. ★ **Bug Column**: A long bug winds down through the mushrooms. Each hit splits it in two.
+3. ★ **Bug Column** ✅: A long bug winds down through the mushrooms. Each hit splits it in two.
 4. **Beam Fence**: Draw lines to cut off the field without touching the bouncing sparks.
 5. **Tunnel Digger**: Dig through soil, drop boulders on the moles chasing you.
 6. **Barrel Tower**: Climb girders and ladders while barrels roll down at you.
-7. ★ **Swoop Birds**: Diving birds peel off in loops. Let one steal your ship, win it back, fly two at once.
+7. ★ **Swoop Birds** ✅: Diving birds peel off in loops. Let one steal your ship, win it back, fly two at once.
 8. **Tube Shooter**: Run round the rim of a well and shoot what climbs out.
 9. **Bubble Trap**: Trap monsters in bubbles, then pop them in one go for a chain.
 10. **Tank Yard**: Drive a tank through breakable walls and guard your flag.
@@ -33,7 +33,7 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 18. **Split Shot**: Bouncing balls halve each time you hit them. Clear the room.
 19. **Ghost Lamp**: Ghosts freeze in your lamp light and creep in the dark.
 20. **Magnet Tank**: Catch enemy shells on a magnet and fling them back.
-21. ★ **One Bullet**: A single bullet that bounces. Clear every bandit, then fetch it.
+21. ★ **One Bullet** ✅: A single bullet that bounces. Clear every bandit, then fetch it.
 22. **Parry**: Tap exactly as each arrow lands to send it home.
 23. **Last Light**: Survive a minute of growing swarms with a weapon that fires itself.
 24. **Hydra**: Every head you cut grows two unless you burn the neck in time.
@@ -41,8 +41,8 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Endless runners and climbers
 
-26. ★ **Four Walls**: Run inside a square tunnel and jump to any side of it.
-27. ★ **Rooftop Dash**: Jump, slide and roll across a skyline that crumbles behind you.
+26. ★ **Four Walls** ✅: Run inside a square tunnel and jump to any side of it.
+27. ★ **Rooftop Dash** ✅: Jump, slide and roll across a skyline that crumbles behind you.
 28. **Temple Turns**: Swipe left or right at each corner with the idol's guard at your back.
 29. **Mine Cart**: Lean, duck and jump a cart over broken rails.
 30. **Two Lanes, Two Cars**: Steer a car with each thumb. Take circles, miss squares.
@@ -54,7 +54,7 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 36. **Broom Flight**: Fly a broom between spires, dipping low for candles.
 37. **Shadow Runner**: Only your shadow can touch the platforms. The sun keeps moving.
 38. **Echo Runner**: Your last run chases you, so never take the same line twice.
-39. ★ **Loop Runner**: Run round a tiny planet that adds a new obstacle on every lap.
+39. ★ **Loop Runner** ✅: Run round a tiny planet that adds a new obstacle on every lap.
 40. **Tide Runner**: Dash down the beach between waves for shells.
 41. **Train Hopper**: Hop wagon to wagon and duck the tunnels.
 42. **Beanstalk**: Climb leaf by leaf while the giant shakes the stem.
@@ -70,7 +70,7 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 ## Falling, stacking and matching
 
 51. ★ **Gem Swap** ✅: Swap neighbors to match three, with chains and four-in-a-row bombs.
-52. ★ **Pair Drop**: Colored pairs fall into a well. Match four and set off chains.
+52. ★ **Pair Drop** ✅: Colored pairs fall into a well. Match four and set off chains.
 53. ★ **Fruit Merge** ✅: Drop fruit into a jar. Two the same become the next size up.
 54. ★ **Block Fit** ✅: Place three shapes at a time on an 8 by 8 board and clear lines.
 55. **Germ Well**: Drop two-color pills to line up with the germs and clear them.
@@ -97,8 +97,8 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Racing and driving
 
-76. ★ **Top-Down Grand Prix**: Three laps, skid marks, and a ghost of your best lap.
-77. ★ **Drift Circuit**: One button: hold to drift, let go to boost out of it.
+76. ★ **Top-Down Grand Prix** ✅: Three laps, skid marks, and a ghost of your best lap.
+77. ★ **Drift Circuit** ✅: One button: hold to drift, let go to boost out of it.
 78. **Micro Racers**: Tiny cars on a breakfast table, with crumbs and spilled milk.
 79. ★ **Hill Rider** ✅: Gas and brake over hills without flipping, before the fuel runs out.
 80. **Moto Trials**: Balance a bike over logs, ramps and tires.
@@ -125,13 +125,13 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Sports
 
-101. ★ **Penalty Shootout**: Swipe a curving shot, then dive to save the reply.
-102. ★ **Hoops**: Arc shots from moving spots, with streaks that set the net on fire.
+101. ★ **Penalty Shootout** ✅: Swipe a curving shot, then dive to save the reply.
+102. ★ **Hoops** ✅: Arc shots from moving spots, with streaks that set the net on fire.
 103. **Home Run Derby**: Read fast, slow and curve pitches and swing.
 104. **Tennis Rally**: Time your swing and place the ball where they aren't.
 105. **Water Polo**: Tread water, pass, and lob it over the keeper.
 106. **Golf Nine**: Nine holes with wind, clubs, sand and water.
-107. ★ **Eight-Ball** †: Pool against the phone, with a guide line and real angles.
+107. ★ **Eight-Ball** † ✅: Pool against the phone, with a guide line and real angles.
 108. **Snooker Break** †: Red, color, red, color. How big a break?
 109. **Boxing**: Read the shoulder, dodge left or right, then counter.
 110. **Sumo Stance**: Lean, push and sidestep at the ring's edge.
@@ -153,12 +153,12 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Strategy and defense
 
-126. ★ **Path Towers**: Tower defense where your towers shape the path the enemy takes.
-127. ★ **Lane Defense**: Plant five kinds of defenders in lanes and hold off the march.
-128. ★ **Island Kingdom**: Twenty turns to grow a village: farm, fish, build, defend.
+126. ★ **Path Towers** ✅: Tower defense where your towers shape the path the enemy takes.
+127. ★ **Lane Defense** ✅: Plant five kinds of defenders in lanes and hold off the march.
+128. ★ **Island Kingdom** ✅: Twenty turns to grow a village: farm, fish, build, defend.
 129. **Hex Conquest**: Take land hex by hex and cut rival kingdoms in two.
 130. **Dice Territory**: Roll your stack against the neighbor's and join your lands.
-131. ★ **Rogue Tactics**: Move, push and hit on a 6 by 6 board, seeing every enemy's next move.
+131. ★ **Rogue Tactics** ✅: Move, push and hit on a 6 by 6 board, seeing every enemy's next move.
 132. **Planet Swarm**: Send ships from planet to planet and overrun the galaxy.
 133. **Line Siege**: Push your army up a line, choosing which unit comes next.
 134. **Harbor Blockade**: Place ships to stop every smuggler's route.
@@ -182,9 +182,9 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 ## Roguelike and adventure
 
 151. ★ **Pocket Dungeon** ✅: New floors every time, swords, potions, and one life.
-152. ★ **Dungeon Cards**: Move a hero card on a 3 by 3 grid. Everything you touch, you fight or keep.
-153. ★ **Dice Knight**: Roll five dice, assign them to attack, block or heal.
-154. ★ **Deck Climber** †: Build a small deck fight by fight and climb to the boss.
+152. ★ **Dungeon Cards** ✅: Move a hero card on a 3 by 3 grid. Everything you touch, you fight or keep.
+153. ★ **Dice Knight** ✅: Roll five dice, assign them to attack, block or heal.
+154. ★ **Deck Climber** † ✅: Build a small deck fight by fight and climb to the boss.
 155. **Slime Quest**: A slime that takes the shape of what it eats.
 156. **Torch Bearer**: A cave where light is your health.
 157. **Four Keys**: Find four keys in the dark while something walks about.
@@ -209,7 +209,7 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Shoot, aim and throw
 
-176. ★ **Falling Forts** †: Fling stones at forts that really fall down.
+176. ★ **Falling Forts** † ✅: Fling stones at forts that really fall down.
 177. **Worm Squad** †: Teams of four take turns with wind, craters and odd weapons.
 178. **Sniper's Breath**: Hold your breath, allow for wind, one shot.
 179. ★ **Peg Shot** ✅: Fire a ball through pegs and clear all the orange ones.
@@ -237,7 +237,7 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Logic puzzles
 
-201. ★ **Jigsaw Sudoku**: Nine crooked boxes instead of squares, with pencil marks and a saved game.
+201. ★ **Jigsaw Sudoku** ✅: Nine crooked boxes instead of squares, with pencil marks and a saved game.
 202. **Killer Cages**: Sudoku with sums: every cage must add up.
 203. **Statue Park**: Place a set of shapes so none touch and the rest stays joined.
 204. **Rail Loop**: Lay one track from A to B with the right count in each row.
@@ -257,7 +257,7 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 218. **Yin Yang**: Two colors, both joined, no solid squares.
 219. **Castle Wall**: Draw one loop. Arrows count the lines beyond them.
 220. **Truth Tellers**: Knights never lie, knaves always do. Name them all.
-221. ★ **Color Nonogram**: Picture logic with three colors and bigger drawings.
+221. ★ **Color Nonogram** ✅: Picture logic with three colors and bigger drawings.
 222. **Hex Mines**: Minesweeping on hexagons, where no guess is ever needed.
 223. **L Shapes**: Cut the whole grid into L shapes with their corners on the circles.
 224. **Arrow Sums**: The arrow's digits add up to its circle.
@@ -265,10 +265,10 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Move and space puzzles
 
-226. ★ **Crate Puller**: Pull crates as well as push them, if you have room to back up.
-227. ★ **Prism Lab**: Slide mirrors, splitters and colored glass to light every target.
+226. ★ **Crate Puller** ✅: Pull crates as well as push them, if you have room to back up.
+227. ★ **Prism Lab** ✅: Slide mirrors, splitters and colored glass to light every target.
 228. **Magnet Boots**: Walk on walls and ceilings, and switch off to fall.
-229. ★ **Portal Rooms**: Two portals, one box, and doors that need weight.
+229. ★ **Portal Rooms** ✅: Two portals, one box, and doors that need weight.
 230. **Echo Self**: Record a run, then work with your past self to open doors.
 231. **Rolling Block**: Tip a two-cube block over a floor with holes.
 232. **Paint Cube**: Roll a cube and stamp each face where it belongs.
@@ -293,10 +293,10 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Word games
 
-251. ★ **Word Hive** †: Seven letters, one required. How many words can you find?
-252. ★ **Letter Wheel** †: Swipe letters in a wheel to fill a small crossword.
-253. ★ **Mini Crossword** †: A 5 by 5 crossword with new grids from a packed word list.
-254. ★ **Word Groups** †: Sixteen words, four hidden groups.
+251. ★ **Word Hive** † ✅: Seven letters, one required. How many words can you find?
+252. ★ **Letter Wheel** † ✅: Swipe letters in a wheel to fill a small crossword.
+253. ★ **Mini Crossword** † ✅: A 5 by 5 crossword with new grids from a packed word list.
+254. ★ **Word Groups** † ✅: Sixteen words, four hidden groups.
 255. **Word Tower** †: Build words on top of words. Longer ones hold more weight.
 256. **Anagram Sprint** †: Sixty seconds, six letters, every word counts.
 257. **Letter Swap** †: Swap tiles until every row and column is a word.
@@ -322,8 +322,8 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 ## Cards, dice and casino-style
 
 276. ★ **Klondike** ✅: The solitaire everyone knows, with undo.
-277. ★ **FreeCell** †: Every card face up. Nearly every deal can be won.
-278. ★ **Spider** †: One or two suits, eight runs to clear.
+277. ★ **FreeCell** † ✅: Every card face up. Nearly every deal can be won.
+278. ★ **Spider** † ✅: One or two suits, eight runs to clear.
 279. **Pyramid**: Pair cards that add to thirteen and clear the pyramid.
 280. **Peak Run**: Clear three peaks, one up or one down, and build streaks.
 281. **Golf Cards**: Seven columns, one waste pile, lowest score wins.
@@ -349,9 +349,9 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Board games against the phone
 
-301. ★ **Chess** †: A full game with three levels, legal move hints and undo.
-302. ★ **Checkers**: Forced jumps, kings, and three levels of rival.
-303. ★ **Backgammon** †: The oldest race, with the doubling cube.
+301. ★ **Chess** † ✅: A full game with three levels, legal move hints and undo.
+302. ★ **Checkers** ✅: Forced jumps, kings, and three levels of rival.
+303. ★ **Backgammon** † ✅: The oldest race, with the doubling cube.
 304. ★ **Sungka** ✅: The Filipino shell game: sow round the board and take big houses.
 305. **Go Nine** †: Go on a small 9 by 9 board against a gentle rival.
 306. **Gomoku**: Five in a row on a big board. The phone sees threats.
@@ -377,10 +377,10 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Building and running things
 
-326. ★ **Tiny Farm**: Plant, water, sell. Crops keep growing while you're away.
-327. ★ **Coffee Rush**: Orders stack up. Pull, steam, pour and serve in order.
-328. ★ **Idle Mine**: Dig, hire, upgrade, and come back to a full cart.
-329. ★ **Pocket City** †: Place homes, shops and parks. Traffic is the boss.
+326. ★ **Tiny Farm** ✅: Plant, water, sell. Crops keep growing while you're away.
+327. ★ **Coffee Rush** ✅: Orders stack up. Pull, steam, pour and serve in order.
+328. ★ **Idle Mine** ✅: Dig, hire, upgrade, and come back to a full cart.
+329. ★ **Pocket City** † ✅: Place homes, shops and parks. Traffic is the boss.
 330. **Lemonade Stand**: Set the price and the recipe by the weather.
 331. **Burger Line**: Stack each burger to the ticket, faster every hour.
 332. **Sari-Sari Store**: Stock the shelves, count change, decide who gets credit.
@@ -405,8 +405,8 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Timing, rhythm and music
 
-351. ★ **Four Lane Beat**: Notes fall in four lanes to a tune made as you play.
-352. ★ **Slide Piano**: Hold, slide and flick notes along the strings as the tune builds.
+351. ★ **Four Lane Beat** ✅: Notes fall in four lanes to a tune made as you play.
+352. ★ **Slide Piano** ✅: Hold, slide and flick notes along the strings as the tune builds.
 353. **Drum Circle**: Copy the pattern, then add one hit of your own.
 354. **Conductor**: Swipe the beat and bring each section in on time.
 355. **One Beat Dungeon**: Everything moves on the beat, and so must you.
@@ -433,7 +433,7 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Memory, speed and brain
 
-376. ★ **Brain Decathlon** †: Ten tiny brain games in a row for one score.
+376. ★ **Brain Decathlon** † ✅: Ten tiny brain games in a row for one score.
 377. **Sum Swipe**: Swipe through neighbors that add up to the target.
 378. **Card Flash**: See the tray for three seconds, then find what's gone.
 379. **Waiter**: Remember who ordered what as people swap seats.
@@ -461,9 +461,9 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Physics toys and skill
 
-401. ★ **Rope Cutter**: Cut ropes in the right order to feed the frog.
-402. ★ **Ragdoll Fall** †: Tumble down a hill and score every bump.
-403. ★ **Sand Lab**: Sand, water, fire, seeds. See what happens, then solve levels.
+401. ★ **Rope Cutter** ✅: Cut ropes in the right order to feed the frog.
+402. ★ **Ragdoll Fall** † ✅: Tumble down a hill and score every bump.
+403. ★ **Sand Lab** ✅: Sand, water, fire, seeds. See what happens, then solve levels.
 404. **Demolition Charge** †: Place three charges so the tower falls away from the house.
 405. **Marble Machine**: Place ramps and funnels so the marble rings each bell.
 406. **Trebuchet**: Set the weight, sling and release, and break your own record.
@@ -489,7 +489,7 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Two players on one phone
 
-426. ★ **Table Soccer**: Flick discs from both ends of the phone, first to three.
+426. ★ **Table Soccer** ✅: Flick discs from both ends of the phone, first to three.
 427. **Tug of War**: Tap in rhythm, not fast. A mistimed pull slips.
 428. **Snap Duel**: Two halves of the screen, one matching pair. Hit it first.
 429. **Tank Duet**: Two tanks, two thumbs each, one small arena.
@@ -518,8 +518,8 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 ## Uses the phone itself
 
 451. ★ **Breath Balloon**: Blow into the microphone to fly a balloon over the hills.
-452. ★ **Shake the Safe**: Turn the phone and feel for the click that opens the lock.
-453. ★ **Tilt Maze Deep**: A rolling-ball maze with floors, holes, keys and doors.
+452. ★ **Shake the Safe** ✅: Turn the phone and feel for the click that opens the lock.
+453. ★ **Tilt Maze Deep** ✅: A rolling-ball maze with floors, holes, keys and doors.
 454. **Compass Treasure**: Turn on the spot to find the bearing, then dig.
 455. **Whisper Monster**: Stay quiet or it wakes. It hears you through the microphone.
 456. **Shout Jump**: A runner that jumps as high as you are loud.
@@ -545,8 +545,8 @@ The ten marked ✅ are built and in the library, under Games. They came out firs
 
 ## Short stories, mystery and odd ones
 
-476. ★ **Case Machine**: A new crime every time: five suspects, three clues, one liar.
-477. ★ **Fog Signals**: Ships call in the fog. Guide them with a few words.
+476. ★ **Case Machine** ✅: A new crime every time: five suspects, three clues, one liar.
+477. ★ **Fog Signals** ✅: Ships call in the fog. Guide them with a few words.
 478. **You Are the Boss**: Play the final boss and lose convincingly.
 479. **Reverse Invaders**: You are the invaders. Get past the cannon.
 480. **Pet Rock Olympics**: Three events. Your rock is not good at any of them.
