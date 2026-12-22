@@ -54,18 +54,17 @@ async function loadApp({ file, kind, category, about, uses }, { files = true } =
 // The Plus games: apps/color/<id>-plus.html, bigger versions of apps/<id>.html, listed in apps/plus.json. They are too big
 // for the promises made about nano apps (under 2 KB, an ordinary QR code), so they are kept out of the catalog and its
 // counts, and each gets a colour code: site/color/<id>-plus.png, one pixel to a square with `margin` around it.
-// No code for a Plus game is wider than this: a real iPhone didn't read a colour code of 177 squares. A game that
-// would need a wider one gets a dense code of this width instead, one still picture at 6 bits a cell.
-const { WIDEST, denseFor } = require('./plus-code');
+// The widest a Plus game's colour code may be: a real iPhone didn't read one of 177 squares. It leaves room for about 2.9 KB.
+const WIDEST = 105;
 function loadPluses(apps, margin = 2) {
   return JSON.parse(read('apps/plus.json')).map(({ file, about, uses }) => {
     const id = path.basename(file, '.html'), from = apps.find(x => `${x.id}-plus` === id), html = read('apps/color', file).trim();
     if (!from) throw new Error(`apps/color/${file} has no smaller version in the catalog`);
-    const link = packColor(html), still = color.layers(link), solid = still.n > WIDEST ? denseFor(html) : null, code = solid ? { n: solid.T } : still, find = re => esc(html.match(re)[1]), theme = find(/name=theme-color content=(#[0-9a-f]+)/i);
-    write(`color/${id}.png`, solid ? dense.png(solid, { scale: 1, margin: 4 }) : color.png(code, { margin }));
-    write(`library/a/${id}.json`, JSON.stringify({ link, n: code.n, png: `../color/${id}.png`, ...(solid ? { edge: 4 } : {}) }));
+    const link = packColor(html), code = color.layers(link), find = re => esc(html.match(re)[1]), theme = find(/name=theme-color content=(#[0-9a-f]+)/i);
+    write(`color/${id}.png`, color.png(code, { margin }));
+    write(`library/a/${id}.json`, JSON.stringify({ link, n: code.n, png: `../color/${id}.png` }));
     copy(`apps/previews/${id}.jpg`, `previews/${id}.jpg`);
-    return { id, from, link, code, solid, about, uses, category: 'plus', plus: true, color: theme, ink: ink(theme), title: find(/<title>([^<]+)/), icon: find(/name=icon content=([^ >]+)/), bytes: size(link), kb: (size(link) / 1000).toFixed(1) };
+    return { id, from, link, code, about, uses, category: 'plus', plus: true, color: theme, ink: ink(theme), title: find(/<title>([^<]+)/), icon: find(/name=icon content=([^ >]+)/), bytes: size(link), kb: (size(link) / 1000).toFixed(1) };
   });
 }
 
@@ -164,12 +163,10 @@ function colorPage(apps, pluses) {
   says0(small.n < o.modules, 'the colour code for Orbit is smaller than its black-and-white one');
   // A bigger Orbit that uses the room: its colour code must be no wider than Orbit's black-and-white one.
   const plusOrbit = pluses.find(x => x.id === 'orbit-plus'), plusLink = plusOrbit.link, plus = plusOrbit.code;
-  const plusBW = QR.create(plusLink, { errorCorrectionLevel: 'L' }).modules.size;
-  const solids = pluses.filter(x => x.solid), others = pluses.filter(x => !x.solid);
-  says0(solids.length === 1 && pluses.every(x => x.code.n <= WIDEST), `one Plus game has a dense code and none is wider than ${WIDEST} squares`);
-  const solid = solids[0];
+  const plusBW = QR.create(plusLink, { errorCorrectionLevel: 'L' }).modules.size, widest = Math.max(...pluses.map(x => x.code.n));
+  says0(widest <= WIDEST && WIDEST <= o.modules, `no Plus game's colour code is wider than ${WIDEST} squares, or than Orbit's black-and-white one`);
   // One code shows at a time, so the camera has a single code in view.
-  const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary>${x.solid ? `<figure><div class="qr"><img src="${x.id}.png" width="${x.code.n + 8}" height="${x.code.n + 8}" style="--n:${x.code.n + 8};width:${(x.code.n + 8) * 4}px" alt="Dense code for ${x.title}" loading="lazy"></div><figcaption class="mono">A dense code, ${x.code.n} squares across. If pointing at it does nothing, press the button with three circles. The original ${x.from.title} is ${x.from.kb} KB.</figcaption></figure>` : `<figure><div class="qr"><img src="${x.id}.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across. The original ${x.from.title} is ${x.from.kb} KB.</figcaption></figure>`}</details>`).join('\n');
+  const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary><figure><div class="qr"><img src="${x.id}.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across. The original ${x.from.title} is ${x.from.kb} KB.</figcaption></figure></details>`).join('\n');
   // An animated code: every Plus game in one nano app, too big for any single code, as frames in one picture.
   const arcadePage = arcade();
   fs.mkdirSync(path.join(root, 'apps/beam'), { recursive: true });
@@ -229,8 +226,7 @@ function colorPage(apps, pluses) {
     D_SHARE: 16, D_LAST: denses.length, D_WIDE: denses[0].wide,
     D_ORBIT: plusOrbit.title, D_ORBIT_KB: (orbitBytes.length / 1000).toFixed(1), D_T1: denses[0].code.T, D_T2: denses[1].code.T, D_T3: denses[2].code.T,
     D_PAIR: pair.title, D_PAIR_KB: (pair.bytes.length / 1000).toFixed(1), D_TRIO: trio.title, D_TRIO_KB: (trio.bytes.length / 1000).toFixed(1), D_TRIO_COLOR: trioColor,
-    P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: Math.max(...others.map(x => x.code.n)), P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...others.map(x => x.bytes)) / 1000).toFixed(1),
-    P_REST: others.length, P_BIG: solid.title, P_BIG_KB: solid.kb, P_BIG_N: solid.code.n, P_MAX_N: WIDEST,
+    P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: widest, P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...pluses.map(x => x.bytes)) / 1000).toFixed(1),
     P_KB: (size(plusLink) / 1000).toFixed(1), P_N: plus.n, P_SIDE: plus.n + margin * 2, P_TIMES: (size(plusLink) / o.bytes).toFixed(1), P_BW_N: plusBW,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),
     C_NARROWER: Math.round((1 - code.n / a.modules) * 100), COLOR_LIMIT: num(COLOR_LIMIT),

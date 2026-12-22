@@ -27,9 +27,9 @@ $('#q').oninput = e => { query = e.target.value.trim().toLowerCase(); filter(); 
 // Draws a QR code from its squares, four to a letter. Every square is a whole number of screen dots wide,
 // so the code stays crisp enough to scan.
 // A Plus game's colour code comes as a picture instead, one pixel to a square with the same edge around it.
-function draw({ n, bits, edge = 2 }, picture) {
-  const canvas = $('#qr'), cells = n + edge * 2, dots = devicePixelRatio || 1;
-  const room = Math.min(edge > 2 ? 460 : 420, innerWidth - 100, innerHeight - 200), px = Math.max(1, Math.floor(room * dots / cells));
+function draw({ n, bits }, picture) {
+  const canvas = $('#qr'), edge = 2, cells = n + edge * 2, dots = devicePixelRatio || 1;
+  const room = Math.min(420, innerWidth - 100, innerHeight - 200), px = Math.max(1, Math.floor(room * dots / cells));
   canvas.width = canvas.height = px * cells;
   canvas.style.width = canvas.style.height = `${px * cells / dots}px`;
   const g = canvas.getContext('2d');
@@ -51,7 +51,7 @@ function fill(a) {
   $('#sheet-size').textContent = `${a.kb} KB, all of it in the code`;
   $('#sheet-uses').innerHTML = a.u ? `Uses: ${a.u}` : '';
   $('#pos').textContent = `${list.indexOf(a.id) + 1} of ${list.length}`;
-  $('#sheet-plus').hidden = !a.plus; $('#sheet-dense').hidden = true;
+  $('#sheet-plus').hidden = !a.plus;
   const shot = $('#sheet-shot'); shot.src = `../previews/${a.id}.jpg`; shot.alt = `${$('#sheet-title').textContent} on a phone`;
   const canvas = $('#qr'); canvas.width = canvas.height = 0; canvas.ariaLabel = `${a.plus ? 'Colour' : 'QR'} code for ${$('#sheet-title').textContent}`;
   add.removeAttribute('href'); copy.disabled = true; copy.textContent = 'Copy';
@@ -61,7 +61,7 @@ function fill(a) {
     add.href = d.link; copy.disabled = false;
     let picture;
     if (d.png) { picture = new Image(); picture.src = d.png; await picture.decode(); if (current !== a.id) return; }
-    draw(d, picture); $('#sheet-dense').hidden = !d.edge;
+    draw(d, picture);
   }).catch(() => { if (current === a.id) $('#sheet-size').textContent += '. Its code couldn’t be loaded. Check your connection.'; });
 }
 function open(id) {
