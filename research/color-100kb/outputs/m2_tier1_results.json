@@ -1,0 +1,609 @@
+{
+  "tx_meta": {
+    "profile": "M2_50KB_32ARY",
+    "grid_n": 384,
+    "image_px": 800,
+    "total_mods_with_quiet": 400,
+    "data_modules": 122147,
+    "available_coded_bits": 610735,
+    "encode_ms": 293.8,
+    "payload_bytes": 50000,
+    "container_bytes": 50044,
+    "rs_bytes": 53550,
+    "ldpc_blocks": 186,
+    "coded_bits": 571392,
+    "overall_code_rate": 0.7,
+    "sha256": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542"
+  },
+  "scenarios": [
+    {
+      "scenario": "1_raw_nominal",
+      "tier": "Tier-1 Simulated",
+      "sim_params": {
+        "mode": "bayer_raw",
+        "frame_size": 3410,
+        "code_cam_px": 2200,
+        "cam_px_per_mod": 5.5,
+        "tilt_deg": 8.0,
+        "rot_deg": 4.0,
+        "psf_sigma_mod": 0.35,
+        "motion_px": 0.0,
+        "ev_shift": 0.0,
+        "glare_strength": 0.06,
+        "noise_iso_scale": 1.0,
+        "obstruction_frac": 0.0
+      },
+      "sha256_match": true,
+      "exact_byte_pct": 100.0,
+      "metrics": {
+        "profile": "M2_50KB_32ARY",
+        "quadrant_blend": true,
+        "decode_ms": 2087.5,
+        "mesh_stats": {
+          "pilots_locked": 224,
+          "pilots_total": 224
+        },
+        "cal_sigma_rgb": [
+          0.0558,
+          0.0436,
+          0.0761
+        ],
+        "cal_snr_db_rgb": [
+          13.56,
+          15.69,
+          10.86
+        ],
+        "ldpc_blocks_total": 186,
+        "ldpc_blocks_converged": 186,
+        "ldpc_iters_used": 2,
+        "rs_blocks_total": 210,
+        "rs_blocks_ok": 210,
+        "rs_blocks_failed": 0,
+        "rs_bytes_corrected": 0,
+        "profile_id": 2,
+        "flags": 0,
+        "payload_len": 50000,
+        "sha256_expected": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_actual": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_match": true
+      }
+    },
+    {
+      "scenario": "2_isp_jpeg444_q95",
+      "tier": "Tier-1 Simulated",
+      "sim_params": {
+        "mode": "isp_jpeg444",
+        "frame_size": 3410,
+        "code_cam_px": 2200,
+        "cam_px_per_mod": 5.5,
+        "tilt_deg": 8.0,
+        "rot_deg": 4.0,
+        "psf_sigma_mod": 0.35,
+        "motion_px": 0.0,
+        "ev_shift": 0.0,
+        "glare_strength": 0.06,
+        "noise_iso_scale": 1.0,
+        "obstruction_frac": 0.0
+      },
+      "sha256_match": true,
+      "exact_byte_pct": 100.0,
+      "metrics": {
+        "profile": "M2_50KB_32ARY",
+        "quadrant_blend": true,
+        "decode_ms": 1551.0,
+        "mesh_stats": {
+          "pilots_locked": 224,
+          "pilots_total": 224
+        },
+        "cal_sigma_rgb": [
+          0.0628,
+          0.0496,
+          0.0851
+        ],
+        "cal_snr_db_rgb": [
+          12.52,
+          14.57,
+          9.89
+        ],
+        "ldpc_blocks_total": 186,
+        "ldpc_blocks_converged": 186,
+        "ldpc_iters_used": 2,
+        "rs_blocks_total": 210,
+        "rs_blocks_ok": 210,
+        "rs_blocks_failed": 0,
+        "rs_bytes_corrected": 0,
+        "profile_id": 2,
+        "flags": 0,
+        "payload_len": 50000,
+        "sha256_expected": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_actual": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_match": true
+      }
+    },
+    {
+      "scenario": "3_isp_jpeg420_q85",
+      "tier": "Tier-1 Simulated",
+      "sim_params": {
+        "mode": "isp_jpeg420",
+        "frame_size": 3410,
+        "code_cam_px": 2200,
+        "cam_px_per_mod": 5.5,
+        "tilt_deg": 8.0,
+        "rot_deg": 4.0,
+        "psf_sigma_mod": 0.35,
+        "motion_px": 0.0,
+        "ev_shift": 0.0,
+        "glare_strength": 0.06,
+        "noise_iso_scale": 1.0,
+        "obstruction_frac": 0.0
+      },
+      "sha256_match": true,
+      "exact_byte_pct": 100.0,
+      "metrics": {
+        "profile": "M2_50KB_32ARY",
+        "quadrant_blend": true,
+        "decode_ms": 2512.1,
+        "mesh_stats": {
+          "pilots_locked": 224,
+          "pilots_total": 224
+        },
+        "cal_sigma_rgb": [
+          0.1101,
+          0.0811,
+          0.1438
+        ],
+        "cal_snr_db_rgb": [
+          7.65,
+          10.31,
+          5.33
+        ],
+        "ldpc_blocks_total": 186,
+        "ldpc_blocks_converged": 174,
+        "ldpc_iters_used": 25,
+        "rs_blocks_total": 210,
+        "rs_blocks_ok": 210,
+        "rs_blocks_failed": 0,
+        "rs_bytes_corrected": 177,
+        "profile_id": 2,
+        "flags": 0,
+        "payload_len": 50000,
+        "sha256_expected": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_actual": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_match": true
+      }
+    },
+    {
+      "scenario": "4_raw_blur_045",
+      "tier": "Tier-1 Simulated",
+      "sim_params": {
+        "mode": "bayer_raw",
+        "frame_size": 3410,
+        "code_cam_px": 2200,
+        "cam_px_per_mod": 5.5,
+        "tilt_deg": 8.0,
+        "rot_deg": 4.0,
+        "psf_sigma_mod": 0.45,
+        "motion_px": 0.0,
+        "ev_shift": 0.0,
+        "glare_strength": 0.06,
+        "noise_iso_scale": 1.0,
+        "obstruction_frac": 0.0
+      },
+      "sha256_match": true,
+      "exact_byte_pct": 100.0,
+      "metrics": {
+        "profile": "M2_50KB_32ARY",
+        "quadrant_blend": true,
+        "decode_ms": 1747.0,
+        "mesh_stats": {
+          "pilots_locked": 224,
+          "pilots_total": 224
+        },
+        "cal_sigma_rgb": [
+          0.0917,
+          0.0732,
+          0.1254
+        ],
+        "cal_snr_db_rgb": [
+          9.23,
+          11.19,
+          6.52
+        ],
+        "ldpc_blocks_total": 186,
+        "ldpc_blocks_converged": 186,
+        "ldpc_iters_used": 8,
+        "rs_blocks_total": 210,
+        "rs_blocks_ok": 210,
+        "rs_blocks_failed": 0,
+        "rs_bytes_corrected": 0,
+        "profile_id": 2,
+        "flags": 0,
+        "payload_len": 50000,
+        "sha256_expected": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_actual": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_match": true
+      }
+    },
+    {
+      "scenario": "5_raw_blur_055",
+      "tier": "Tier-1 Simulated",
+      "sim_params": {
+        "mode": "bayer_raw",
+        "frame_size": 3410,
+        "code_cam_px": 2200,
+        "cam_px_per_mod": 5.5,
+        "tilt_deg": 8.0,
+        "rot_deg": 4.0,
+        "psf_sigma_mod": 0.55,
+        "motion_px": 0.0,
+        "ev_shift": 0.0,
+        "glare_strength": 0.06,
+        "noise_iso_scale": 1.0,
+        "obstruction_frac": 0.0
+      },
+      "sha256_match": false,
+      "exact_byte_pct": 0.0,
+      "metrics": {
+        "profile": "M2_50KB_32ARY",
+        "quadrant_blend": true,
+        "decode_ms": 3249.2,
+        "mesh_stats": {
+          "pilots_locked": 224,
+          "pilots_total": 224
+        },
+        "cal_sigma_rgb": [
+          0.1341,
+          0.1109,
+          0.1782
+        ],
+        "cal_snr_db_rgb": [
+          5.93,
+          7.58,
+          3.47
+        ],
+        "ldpc_blocks_total": 186,
+        "ldpc_blocks_converged": 0,
+        "ldpc_iters_used": 25,
+        "rs_blocks_total": 210,
+        "rs_blocks_ok": 1,
+        "rs_blocks_failed": 209,
+        "rs_bytes_corrected": 8,
+        "sha256_match": false,
+        "error": "Invalid payload length 148048 for container size 50044."
+      }
+    },
+    {
+      "scenario": "6_raw_tilt15_rot97",
+      "tier": "Tier-1 Simulated",
+      "sim_params": {
+        "mode": "bayer_raw",
+        "frame_size": 3410,
+        "code_cam_px": 2200,
+        "cam_px_per_mod": 5.5,
+        "tilt_deg": 15.0,
+        "rot_deg": 97.0,
+        "psf_sigma_mod": 0.35,
+        "motion_px": 0.0,
+        "ev_shift": 0.0,
+        "glare_strength": 0.06,
+        "noise_iso_scale": 1.0,
+        "obstruction_frac": 0.0
+      },
+      "sha256_match": true,
+      "exact_byte_pct": 100.0,
+      "metrics": {
+        "profile": "M2_50KB_32ARY",
+        "quadrant_blend": true,
+        "decode_ms": 1530.6,
+        "mesh_stats": {
+          "pilots_locked": 224,
+          "pilots_total": 224
+        },
+        "cal_sigma_rgb": [
+          0.0586,
+          0.0463,
+          0.0796
+        ],
+        "cal_snr_db_rgb": [
+          13.12,
+          15.17,
+          10.46
+        ],
+        "ldpc_blocks_total": 186,
+        "ldpc_blocks_converged": 186,
+        "ldpc_iters_used": 2,
+        "rs_blocks_total": 210,
+        "rs_blocks_ok": 210,
+        "rs_blocks_failed": 0,
+        "rs_bytes_corrected": 0,
+        "profile_id": 2,
+        "flags": 0,
+        "payload_len": 50000,
+        "sha256_expected": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_actual": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_match": true
+      }
+    },
+    {
+      "scenario": "7_raw_glare_ev",
+      "tier": "Tier-1 Simulated",
+      "sim_params": {
+        "mode": "bayer_raw",
+        "frame_size": 3410,
+        "code_cam_px": 2200,
+        "cam_px_per_mod": 5.5,
+        "tilt_deg": 10.0,
+        "rot_deg": -6.0,
+        "psf_sigma_mod": 0.35,
+        "motion_px": 0.0,
+        "ev_shift": -0.5,
+        "glare_strength": 0.2,
+        "noise_iso_scale": 1.0,
+        "obstruction_frac": 0.0
+      },
+      "sha256_match": true,
+      "exact_byte_pct": 100.0,
+      "metrics": {
+        "profile": "M2_50KB_32ARY",
+        "quadrant_blend": true,
+        "decode_ms": 1621.3,
+        "mesh_stats": {
+          "pilots_locked": 224,
+          "pilots_total": 224
+        },
+        "cal_sigma_rgb": [
+          0.0614,
+          0.0497,
+          0.0821
+        ],
+        "cal_snr_db_rgb": [
+          12.72,
+          14.56,
+          10.2
+        ],
+        "ldpc_blocks_total": 186,
+        "ldpc_blocks_converged": 186,
+        "ldpc_iters_used": 2,
+        "rs_blocks_total": 210,
+        "rs_blocks_ok": 210,
+        "rs_blocks_failed": 0,
+        "rs_bytes_corrected": 0,
+        "profile_id": 2,
+        "flags": 0,
+        "payload_len": 50000,
+        "sha256_expected": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_actual": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_match": true
+      }
+    },
+    {
+      "scenario": "8_raw_iso400",
+      "tier": "Tier-1 Simulated",
+      "sim_params": {
+        "mode": "bayer_raw",
+        "frame_size": 3410,
+        "code_cam_px": 2200,
+        "cam_px_per_mod": 5.5,
+        "tilt_deg": 8.0,
+        "rot_deg": 4.0,
+        "psf_sigma_mod": 0.35,
+        "motion_px": 0.0,
+        "ev_shift": 0.0,
+        "glare_strength": 0.06,
+        "noise_iso_scale": 4.0,
+        "obstruction_frac": 0.0
+      },
+      "sha256_match": true,
+      "exact_byte_pct": 100.0,
+      "metrics": {
+        "profile": "M2_50KB_32ARY",
+        "quadrant_blend": true,
+        "decode_ms": 26612.4,
+        "mesh_stats": {
+          "pilots_locked": 224,
+          "pilots_total": 224
+        },
+        "cal_sigma_rgb": [
+          0.0611,
+          0.048,
+          0.0819
+        ],
+        "cal_snr_db_rgb": [
+          12.76,
+          14.85,
+          10.22
+        ],
+        "ldpc_blocks_total": 186,
+        "ldpc_blocks_converged": 186,
+        "ldpc_iters_used": 2,
+        "rs_blocks_total": 210,
+        "rs_blocks_ok": 210,
+        "rs_blocks_failed": 0,
+        "rs_bytes_corrected": 0,
+        "profile_id": 2,
+        "flags": 0,
+        "payload_len": 50000,
+        "sha256_expected": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_actual": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_match": true
+      }
+    },
+    {
+      "scenario": "9_raw_far_1600px",
+      "tier": "Tier-1 Simulated",
+      "sim_params": {
+        "mode": "bayer_raw",
+        "frame_size": 2480,
+        "code_cam_px": 1600,
+        "cam_px_per_mod": 4.0,
+        "tilt_deg": 8.0,
+        "rot_deg": 4.0,
+        "psf_sigma_mod": 0.35,
+        "motion_px": 0.0,
+        "ev_shift": 0.0,
+        "glare_strength": 0.06,
+        "noise_iso_scale": 1.0,
+        "obstruction_frac": 0.0
+      },
+      "sha256_match": true,
+      "exact_byte_pct": 100.0,
+      "metrics": {
+        "profile": "M2_50KB_32ARY",
+        "quadrant_blend": true,
+        "decode_ms": 938.0,
+        "mesh_stats": {
+          "pilots_locked": 224,
+          "pilots_total": 224
+        },
+        "cal_sigma_rgb": [
+          0.0674,
+          0.0517,
+          0.0879
+        ],
+        "cal_snr_db_rgb": [
+          11.91,
+          14.22,
+          9.6
+        ],
+        "ldpc_blocks_total": 186,
+        "ldpc_blocks_converged": 186,
+        "ldpc_iters_used": 2,
+        "rs_blocks_total": 210,
+        "rs_blocks_ok": 210,
+        "rs_blocks_failed": 0,
+        "rs_bytes_corrected": 0,
+        "profile_id": 2,
+        "flags": 0,
+        "payload_len": 50000,
+        "sha256_expected": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_actual": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_match": true
+      }
+    },
+    {
+      "scenario": "10_raw_occl_4pct",
+      "tier": "Tier-1 Simulated",
+      "sim_params": {
+        "mode": "bayer_raw",
+        "frame_size": 3410,
+        "code_cam_px": 2200,
+        "cam_px_per_mod": 5.5,
+        "tilt_deg": 8.0,
+        "rot_deg": 4.0,
+        "psf_sigma_mod": 0.35,
+        "motion_px": 0.0,
+        "ev_shift": 0.0,
+        "glare_strength": 0.06,
+        "noise_iso_scale": 1.0,
+        "obstruction_frac": 0.04
+      },
+      "sha256_match": true,
+      "exact_byte_pct": 100.0,
+      "metrics": {
+        "profile": "M2_50KB_32ARY",
+        "quadrant_blend": true,
+        "decode_ms": 1633.1,
+        "mesh_stats": {
+          "pilots_locked": 211,
+          "pilots_total": 224
+        },
+        "cal_sigma_rgb": [
+          0.0564,
+          0.0443,
+          0.0766
+        ],
+        "cal_snr_db_rgb": [
+          13.46,
+          15.55,
+          10.79
+        ],
+        "ldpc_blocks_total": 186,
+        "ldpc_blocks_converged": 186,
+        "ldpc_iters_used": 7,
+        "rs_blocks_total": 210,
+        "rs_blocks_ok": 210,
+        "rs_blocks_failed": 0,
+        "rs_bytes_corrected": 0,
+        "profile_id": 2,
+        "flags": 0,
+        "payload_len": 50000,
+        "sha256_expected": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_actual": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_match": true
+      }
+    },
+    {
+      "scenario": "11_raw_motion_3px",
+      "tier": "Tier-1 Simulated",
+      "sim_params": {
+        "mode": "bayer_raw",
+        "frame_size": 3410,
+        "code_cam_px": 2200,
+        "cam_px_per_mod": 5.5,
+        "tilt_deg": 8.0,
+        "rot_deg": 4.0,
+        "psf_sigma_mod": 0.35,
+        "motion_px": 3.0,
+        "ev_shift": 0.0,
+        "glare_strength": 0.06,
+        "noise_iso_scale": 1.0,
+        "obstruction_frac": 0.0
+      },
+      "sha256_match": true,
+      "exact_byte_pct": 100.0,
+      "metrics": {
+        "profile": "M2_50KB_32ARY",
+        "quadrant_blend": true,
+        "decode_ms": 1493.3,
+        "mesh_stats": {
+          "pilots_locked": 224,
+          "pilots_total": 224
+        },
+        "cal_sigma_rgb": [
+          0.0612,
+          0.049,
+          0.0814
+        ],
+        "cal_snr_db_rgb": [
+          12.75,
+          14.68,
+          10.27
+        ],
+        "ldpc_blocks_total": 186,
+        "ldpc_blocks_converged": 186,
+        "ldpc_iters_used": 2,
+        "rs_blocks_total": 210,
+        "rs_blocks_ok": 210,
+        "rs_blocks_failed": 0,
+        "rs_bytes_corrected": 0,
+        "profile_id": 2,
+        "flags": 0,
+        "payload_len": 50000,
+        "sha256_expected": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_actual": "dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542",
+        "sha256_match": true
+      }
+    }
+  ],
+  "ablation": {
+    "scenario": "7_raw_glare_ev",
+    "global_mmse31": {
+      "snr_db_rgb": [
+        11.15,
+        12.58,
+        9.25
+      ],
+      "sha256_match": true,
+      "ldpc_ok": 186
+    },
+    "quadrant_mmse31": {
+      "snr_db_rgb": [
+        12.72,
+        14.56,
+        10.2
+      ],
+      "sha256_match": true,
+      "ldpc_ok": 186
+    }
+  }
+}

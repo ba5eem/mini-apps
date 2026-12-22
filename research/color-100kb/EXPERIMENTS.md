@@ -74,3 +74,45 @@
 | Capture ID | Screen & Physical Size | iPhone & Capture Mode | Distance / Angle | Pilots Locked | Exact Bytes | SHA-256 Match | Decode Time |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | *Awaiting real photo* | — | — | — | — | — | — | — |
+
+---
+
+## Milestone M2 — `50,000 Bytes` Bayer-Asymmetric 32-ary + Quadrant-Blended 2D MMSE (`384 × 384` Grid, `800 × 800 px`)
+
+**Target:** `targets/m2_50kb_800px.png` (`384 × 384` modules @ `2 × 2` screen px/mod + `8`-module quiet zone = `800 × 800 px`; pixel-locked viewer: `targets/m2_viewer.html`).  
+**Payload:** `50,000 bytes` incompressible random binary (`SHA-256: dc60ac7fa3e468220bc87bc59435303160df0caddd214d2f58fbd2260f5fa542`), overall code rate `0.70` (`186` QC-LDPC blocks + `210` interleaved `RS(255,239)` blocks, `571,392` coded bits mapped across `122,147` 32-ary data modules = `610,735` available bits).  
+**Key Upgrades Validated:**
+- **Bayer-asymmetric 32-ary constellation (`4R × 4G × 2B`):** 5 bits/module with Gray-coded 4-level Red & Green and binary Blue (matching the iPhone RGGB Bayer sensor's ~5–6 dB weaker Blue channel).
+- **4-edge calibration ring + Quadrant-Blended 31-feature 2D Spatial-Chromatic MMSE:** Fits 4 independent 31-feature equalizers (`TL`, `TR`, `BL`, `BR`) with saturated/occluded pixel rejection and bilinearly blends them across the grid.
+- **Standalone CLI Decoder:** `python3 research/color-100kb/src/bitzy_lattice.py decode <photo> M2_50KB_32ARY [out.bin]`.
+
+### Tier-1 Simulated Results (`2026-12-21`, `src/run_m2_bench.py`, `outputs/m2_tier1_results.json`)
+
+| Scenario | Mode & Distortion | Pilots Locked | LDPC Blocks | RS Blocks | Exact Bytes | SHA-256 Match | Cal SNR (R, G, B) dB | Decode Time |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `1_raw_nominal` | Bayer RAW, `2200 px`, `8°` tilt, `k1=-0.015`, `psf=0.35`, `6%` glare, ISO 100 | `224/224` | `186/186` | `210/210` | `100.00%` | **PASS** | `13.6, 15.7, 10.9` | `2088 ms` |
+| `2_isp_jpeg444_q95` | Post-ISP JPEG 4:4:4 `Q=95` | `224/224` | `186/186` | `210/210` | `100.00%` | **PASS** | `12.5, 14.6, 9.9` | `1551 ms` |
+| `3_isp_jpeg420_q85` | Post-ISP JPEG 4:2:0 `Q=85` (video chroma subsampling) | `224/224` | `174/186` | `210/210` *(177 B fixed)* | `100.00%` | **PASS** | `7.7, 10.3, 5.3` | `2512 ms` |
+| `4_raw_blur_045` | Bayer RAW, moderate defocus `psf=0.45 mod` | `224/224` | `186/186` | `210/210` | `100.00%` | **PASS** | `9.2, 11.2, 6.5` | `1747 ms` |
+| `5_raw_blur_055` | Bayer RAW, heavy defocus `psf=0.55 mod` | `224/224` | `0/186` | `1/210` | `0.00%` | **FAIL** | `5.9, 7.6, 3.5` | `3249 ms` |
+| `6_raw_tilt15_rot97` | Bayer RAW, `15°` tilt, `97°` rotation, `k1=-0.025` | `224/224` | `186/186` | `210/210` | `100.00%` | **PASS** | `13.1, 15.2, 10.5` | `1531 ms` |
+| `7_raw_glare_ev` | Bayer RAW, `20%` glare, `-0.5 EV`, `γ+0.15` | `224/224` | `186/186` | `210/210` | `100.00%` | **PASS** | `12.7, 14.6, 10.2` | `1621 ms` |
+| `8_raw_iso400` | Bayer RAW, ISO 400 (`4×` noise variance) | `224/224` | `186/186` | `210/210` | `100.00%` | **PASS** | `12.8, 14.9, 10.2` | `26612 ms` |
+| `9_raw_far_1600px` | Bayer RAW, far capture (`1600 px`, `4.0 px/mod`) | `224/224` | `186/186` | `210/210` | `100.00%` | **PASS** | `11.9, 14.2, 9.6` | `938 ms` |
+| `10_raw_occl_4pct` | Bayer RAW, `4%` solid bright specular obstruction | `211/224` | `186/186` | `210/210` | `100.00%` | **PASS** | `13.5, 15.6, 10.8` | `1633 ms` |
+| `11_raw_motion_3px` | Bayer RAW, `3 px` directional handheld motion blur | `224/224` | `186/186` | `210/210` | `100.00%` | **PASS** | `12.8, 14.7, 10.3` | `1493 ms` |
+
+#### Key Quantitative Findings from M2 Tier-1
+1. **10/11 Scenarios (`90.9%`) Passed Exact 50,000-Byte SHA-256 Recovery** — a **`5.83×` raw binary capacity increase** over the `8,578 B` Bitzy baseline inside an `800 × 800 px` code (`2×` M1's payload with only `1.14×` linear pixel growth).
+2. **Concatenated Soft QC-LDPC + Interleaved `RS(255,239)` Proved Essential:** Under `3_isp_jpeg420_q85` (4:2:0 chroma subsampling), 12 of 186 LDPC blocks failed to converge, yet the outer interleaved `RS(255,239)` corrected all 177 residual corrupted bytes across `210/210` blocks to achieve **100.00% exact SHA-256 PASS**.
+3. **Quadrant-Blended vs. Global 2D MMSE Ablation (`7_raw_glare_ev`):**
+   - Global 31-feature MMSE SNR: `R = 11.15 dB`, `G = 12.58 dB`, `B = 9.25 dB`
+   - Quadrant-Blended 31-feature MMSE SNR: **`R = 12.72 dB` (`+1.57 dB`)**, **`G = 14.56 dB` (`+1.98 dB`)**, **`B = 10.20 dB` (`+0.95 dB`)**
+4. **Defocus Operating Envelope (`5_raw_blur_055`):** At `psf = 0.55 mod`, all `224/224` pilots still locked cleanly, but 4-level Red/Green symbols fell below the 32-ary rate-0.70 decoding threshold (`R/G/B = 5.9 / 7.6 / 3.5 dB`). Sharp focus (`psf ≤ 0.45 mod`) or encoder pre-emphasis (planned for M4) is required for 32-ary density.
+
+### Tier-2 Real iPhone Camera Results (M2 `50,000 B` — Pending User Capture)
+
+| Capture ID | Screen & Physical Size | iPhone & Capture Mode | Distance / Angle | Pilots Locked | Exact Bytes | SHA-256 Match | Decode Time |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| *Awaiting real photo* | — | — | — | — | — | — | — |
+

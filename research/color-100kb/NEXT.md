@@ -1,9 +1,11 @@
 # NEXT.md — Next Concrete Task
 
-## Completed: Milestone M0 & Milestone M1 (Tier-1 Simulated)
+## Completed: Milestones M0, M1 & M2 (Tier-1 Simulated)
 - **M0:** Optical calibration target (`targets/m0_cal_target_992px.png`) & 31-feature 2D Spatial-Chromatic MMSE analyzer (`0.382%` 32-ary BER in Tier-1 sim).
-- **M1:** Full end-to-end **`25,000-byte` random binary** encoder/decoder (`src/fec_codec.py`, `src/bitzy_lattice.py`, `targets/m1_25kb_704px.png`) passed **10/11 Tier-1 distortion scenarios** with **100.00% exact SHA-256 recovery**.
+- **M1:** End-to-end **`25,000-byte` random binary** codec (`336×336` grid, `704×704 px`, 8-ary) passed **10/11 Tier-1 scenarios** with **100.00% exact SHA-256 recovery**.
+- **M2:** End-to-end **`50,000-byte` random binary** codec (`384×384` grid, `800×800 px`, Bayer-asymmetric `4R×4G×2B` 32-ary + 4-edge Quadrant-Blended 2D MMSE) passed **10/11 Tier-1 scenarios** with **100.00% exact SHA-256 recovery** (including `3_isp_jpeg420_q85` via outer RS cleanup; `+1.0 to +2.0 dB` SNR gain from quadrant blending under glare).
 
 ## Next Step (Awaiting User Approval)
-1. **Optional Tier-2 Real iPhone Validation of M0 / M1:** Open `targets/viewer.html` (M0) or `targets/m1_viewer.html` (M1 25 KB) on your `1920 × 1080` screen at 100% zoom, take a single handheld iPhone photo, and share or run `cal_analyze.py` / `bitzy_lattice.py` to record our first Tier-2 real-world data points.
-2. **Proceed to Milestone M2 (`50,000 bytes` raw binary):** Activate the `M2_50KB_32ARY` profile (`384 × 384` modules, `784 × 784 px`, Bayer-asymmetric `4R × 4G × 2B` 32-ary constellation, quadrant-adaptive 2D MMSE equalization, and full Tier-1 11-scenario SHA-256 benchmark).
+1. **Optional Tier-2 Real iPhone Validation of M0 / M1 / M2:** Open `targets/m2_viewer.html` (50 KB) on a `1920 × 1080` screen at 100% zoom, take a single handheld iPhone photo, and decode offline with:
+   `python3 research/color-100kb/src/bitzy_lattice.py decode <photo> M2_50KB_32ARY recovered.bin`
+2. **Proceed to Milestone M3 (`75,000 bytes` raw binary + `Bitzy-Walsh` comparison):** Implement Bayer-direct super-sampled module integration, scale to `M3_75KB_32ARY` (`456 × 456` modules = `944 × 944 px`), and run a head-to-head Tier-1 benchmark against an isolated `Bitzy-Walsh` (`src/bitzy_walsh.py`) orthogonal spatial-code implementation.

@@ -28,17 +28,16 @@ CANON_SCALE = 4
 CANON_PAD = 12
 
 PROFILES = {
-    "M1_25KB_8ARY":  dict(profile_id=1, grid_n=336, px_per_mod=2, quiet_mods=8, cal_rows=14, constellation="8ary",  target_bytes=25000),
-    "M2_50KB_32ARY": dict(profile_id=2, grid_n=384, px_per_mod=2, quiet_mods=8, cal_rows=18, constellation="32ary", target_bytes=50000),
-    "M3_75KB_32ARY": dict(profile_id=3, grid_n=456, px_per_mod=2, quiet_mods=8, cal_rows=20, constellation="32ary", target_bytes=75000),
-    "M4_100KB_32ARY": dict(profile_id=4, grid_n=504, px_per_mod=2, quiet_mods=8, cal_rows=22, constellation="32ary", target_bytes=100000),
+    "M1_25KB_8ARY":   dict(profile_id=1, grid_n=336, px_per_mod=2, quiet_mods=8, cal_ring=10, constellation="8ary",  target_bytes=25000),
+    "M2_50KB_32ARY":  dict(profile_id=2, grid_n=384, px_per_mod=2, quiet_mods=8, cal_ring=12, constellation="32ary", target_bytes=50000),
+    "M3_75KB_32ARY":  dict(profile_id=3, grid_n=456, px_per_mod=2, quiet_mods=8, cal_ring=12, constellation="32ary", target_bytes=75000),
+    "M4_100KB_32ARY": dict(profile_id=4, grid_n=504, px_per_mod=2, quiet_mods=8, cal_ring=12, constellation="32ary", target_bytes=100000),
 }
 
 
 def _pilot_centers(grid_n: int) -> list[tuple[int, int]]:
-    """Return top-left (r, c) of each 4x4 blur-proof interior pilot (centered at r+2, c+2)."""
+    """Return centers (r, c) of each 4x4 blur-proof interior pilot (stride 24)."""
     pts = []
-    # Place 4x4 pilots at stride 24: r0 = k*24 - 2 so center is exactly at k*24
     for r in range(PILOT_STRIDE, grid_n - PILOT_STRIDE + 1, PILOT_STRIDE):
         for c in range(PILOT_STRIDE, grid_n - PILOT_STRIDE + 1, PILOT_STRIDE):
             in_tl = r < FINDER_SIZE + 10 and c < FINDER_SIZE + 10
@@ -51,13 +50,13 @@ def _pilot_centers(grid_n: int) -> list[tuple[int, int]]:
 
 
 def _build_layout(profile_name: str):
-    """Build deterministic structural masks, calibration values, and payload module coordinates."""
+    """Build deterministic structural masks, 4-edge calibration ring, and payload module coordinates."""
     p = PROFILES[profile_name]
     N = p["grid_n"]
-    cal_rows = p["cal_rows"]
+    ring = p["cal_ring"]
     spec = CONSTELLATIONS[p["constellation"]]
 
-    # Zone codes: 0 = structural, 1 = calibration band, 2 = payload data
+    # Zone codes: 0 = structural, 1 = 4-edge calibration ring, 2 = payload data
     zones = np.full((N, N), 2, dtype=np.uint8)
     grid_struct = np.full((N, N, 3), 0.5, dtype=np.float32)
 
@@ -77,9 +76,11 @@ def _build_layout(profile_name: str):
     zones[:, :3] = 0
     zones[:, -3:] = 0
 
-    # Calibration bands (top and bottom interior strips)
-    zones[16:16 + cal_rows, 3:N - 3] = 1
-    zones[N - 16 - cal_rows:N - 16, 3:N - 3] = 1
+    # 4-edge calibration ring (top, bottom, left, right strips inside the border)
+    zones[16:16 + ring, 3:N - 3] = 1
+    zones[N - 16 - ring:N - 16, 3:N - 3] = 1
+    zones[16:N - 16, 3:3 + ring] = 1
+    zones[16:N - 16, N - 3 - ring:N - 3] = 1
 
     # 4 identical 14x14 corner bullseyes (2-module thick rings)
     for (r0, c0) in [(0, 0), (0, N - FINDER_SIZE), (N - FINDER_SIZE, N - FINDER_SIZE), (N - FINDER_SIZE, 0)]:
@@ -104,11 +105,10 @@ def _build_layout(profile_name: str):
         grid_struct[pr - 1:pr + 1, pc - 1:pc + 1, :] = 1.0
         zones[pr - 2:pr + 2, pc - 2:pc + 2] = 0
 
-    # Fill calibration band (zone 1) with deterministic 64-ary/constellation transitions
+    # Fill 4-edge calibration ring (zone 1) with deterministic rich 3x3-context transitions
     cal_mask = (zones == 1)
     rng_cal = np.random.default_rng(777000 + p["profile_id"])
     n_cal = int(cal_mask.sum())
-    # Use full 4-level transitions if constellation has 4 levels, else constellation's own levels
     cal_spec = CONSTELLATIONS["64ary"] if p["constellation"] != "8ary" else spec
     grid_struct[cal_mask, 0] = cal_spec["r"][rng_cal.integers(0, len(cal_spec["r"]), size=n_cal)]
     grid_struct[cal_mask, 1] = cal_spec["g"][rng_cal.integers(0, len(cal_spec["g"]), size=n_cal)]
@@ -455,8 +455,19 @@ def _extract_modules(canon_lin: np.ndarray, grid_n: int, dx_mod: np.ndarray, dy_
     return acc * 0.25
 
 
-def _mmse31_equalize(obs: np.ndarray, gt_cal: np.ndarray, cal_mask: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Fit 31-feature 2D Spatial-Chromatic MMSE equalizer on cal_mask and apply to full grid."""
+def _mmse31_equalize(
+    obs: np.ndarray,
+    gt_cal: np.ndarray,
+    cal_mask: np.ndarray,
+    quadrant_blend: bool = True,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Fit 31-feature 2D Spatial-Chromatic MMSE equalizer on cal_mask and apply to full grid.
+
+    When quadrant_blend=True, fits 4 quadrant-localized equalizers (TL, TR, BL, BR) on the
+    4-edge calibration ring (excluding severely clipped/occluded calibration modules) and
+    bilinearly blends them across the grid to cancel diagonal glare gradients, vignetting,
+    and off-axis viewing-angle colour/PSF drift.
+    """
     H, W, _ = obs.shape
     pad = np.pad(obs, ((1, 1), (1, 1), (0, 0)), mode="edge")
     feats = [np.ones((H, W, 1), dtype=np.float32)]
@@ -466,19 +477,56 @@ def _mmse31_equalize(obs: np.ndarray, gt_cal: np.ndarray, cal_mask: np.ndarray) 
     feats.append(obs * obs)
     F_mat = np.concatenate(feats, axis=-1)  # (H, W, 31)
 
-    X = F_mat[cal_mask].astype(np.float64)
-    Y = gt_cal[cal_mask].astype(np.float64)
-    reg = 1e-4 * X.shape[0] * np.eye(31, dtype=np.float64)
-    reg[0, 0] = 0.0
-    W_eq = np.linalg.solve(X.T @ X + reg, X.T @ Y).astype(np.float32)
+    # Reject saturated/occluded calibration pixels from fitting
+    clean_cal = cal_mask & ~((obs[:, :, 0] > 0.96) & (obs[:, :, 1] > 0.96) & (obs[:, :, 2] > 0.96))
+    if clean_cal.sum() < 200:
+        clean_cal = cal_mask
 
-    est = np.tensordot(F_mat, W_eq, axes=([2], [0])).astype(np.float32)
-    resid = est[cal_mask] - gt_cal[cal_mask]
-    sigma_rgb = np.std(resid, axis=0).astype(np.float32)
+    def fit_w(mask: np.ndarray) -> np.ndarray:
+        X = F_mat[mask].astype(np.float64)
+        Y = gt_cal[mask].astype(np.float64)
+        reg = 1e-4 * X.shape[0] * np.eye(31, dtype=np.float64)
+        reg[0, 0] = 0.0
+        return np.linalg.solve(X.T @ X + reg, X.T @ Y).astype(np.float32)
+
+    W_global = fit_w(clean_cal)
+    if not quadrant_blend:
+        est = np.tensordot(F_mat, W_global, axes=([2], [0])).astype(np.float32)
+        sigma_rgb = np.std(est[clean_cal] - gt_cal[clean_cal], axis=0).astype(np.float32)
+        return est, sigma_rgb
+
+    mid_r, mid_c = H // 2, W // 2
+    q_masks = [
+        clean_cal.copy(), clean_cal.copy(), clean_cal.copy(), clean_cal.copy(),
+    ]
+    q_masks[0][mid_r:, :] = False; q_masks[0][:, mid_c:] = False  # TL
+    q_masks[1][mid_r:, :] = False; q_masks[1][:, :mid_c] = False  # TR
+    q_masks[2][:mid_r, :] = False; q_masks[2][:, mid_c:] = False  # BL
+    q_masks[3][:mid_r, :] = False; q_masks[3][:, :mid_c] = False  # BR
+
+    W_q = [fit_w(m) if m.sum() >= 300 else W_global for m in q_masks]
+    est_q = [np.tensordot(F_mat, w, axes=([2], [0])).astype(np.float32) for w in W_q]
+
+    # Smooth bilinear spatial weights between quadrant centers (0.25..0.75 normalized)
+    ry = np.clip((np.linspace(0.0, 1.0, H, dtype=np.float32) - 0.25) / 0.5, 0.0, 1.0)[:, None, None]
+    rx = np.clip((np.linspace(0.0, 1.0, W, dtype=np.float32) - 0.25) / 0.5, 0.0, 1.0)[None, :, None]
+    est = (
+        (1.0 - ry) * (1.0 - rx) * est_q[0]
+        + (1.0 - ry) * rx * est_q[1]
+        + ry * (1.0 - rx) * est_q[2]
+        + ry * rx * est_q[3]
+    ).astype(np.float32)
+
+    sigma_rgb = np.std(est[clean_cal] - gt_cal[clean_cal], axis=0).astype(np.float32)
     return est, sigma_rgb
 
 
-def decode_image(img: np.ndarray, profile_name: str = "M1_25KB_8ARY", is_linear: bool = False) -> tuple[bytes, dict]:
+def decode_image(
+    img: np.ndarray,
+    profile_name: str = "M1_25KB_8ARY",
+    is_linear: bool = False,
+    quadrant_blend: bool = True,
+) -> tuple[bytes, dict]:
     """Full end-to-end offline optical decoder: photo -> verified raw binary payload + diagnostics."""
     t0 = time.perf_counter()
     p = PROFILES[profile_name]
@@ -514,7 +562,7 @@ def decode_image(img: np.ndarray, profile_name: str = "M1_25KB_8ARY", is_linear:
 
     cal_mask = (zones == 1)
     data_mask = (zones == 2)
-    est, sigma_rgb = _mmse31_equalize(obs, grid_struct, cal_mask)
+    est, sigma_rgb = _mmse31_equalize(obs, grid_struct, cal_mask, quadrant_blend=quadrant_blend)
 
     llrs = _linear_rgb_to_llrs(est[data_mask], obs[data_mask], sigma_rgb, spec)
     payload, fec_stats = decode_llrs_to_payload(llrs, p["target_bytes"])
@@ -524,9 +572,31 @@ def decode_image(img: np.ndarray, profile_name: str = "M1_25KB_8ARY", is_linear:
     snr_db = [round(float(10.0 * math.log10((A * A / 12.0) / max(1e-9, s * s))), 2) for s in sigma_rgb]
     return payload, {
         "profile": profile_name,
+        "quadrant_blend": quadrant_blend,
         "decode_ms": elapsed_ms,
         "mesh_stats": mesh_stats,
         "cal_sigma_rgb": [round(float(s), 4) for s in sigma_rgb],
         "cal_snr_db_rgb": snr_db,
         **fec_stats,
     }
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+    from PIL import Image
+    if len(sys.argv) < 3:
+        print("Usage: python3 bitzy_lattice.py decode <photo_path> [PROFILE_NAME] [out_file]")
+        print("Profiles:", ", ".join(PROFILES.keys()))
+        sys.exit(1)
+    cmd, photo_path = sys.argv[1], sys.argv[2]
+    profile = sys.argv[3] if len(sys.argv) > 3 else "M1_25KB_8ARY"
+    out_file = sys.argv[4] if len(sys.argv) > 4 else None
+    if cmd == "decode":
+        img = np.asarray(Image.open(photo_path).convert("RGB"))
+        payload, stats = decode_image(img, profile_name=profile, is_linear=False)
+        print(json.dumps(stats, indent=2))
+        if out_file and stats.get("sha256_match"):
+            with open(out_file, "wb") as f:
+                f.write(payload)
+            print(f"Wrote verified {len(payload)} bytes to {out_file}")
