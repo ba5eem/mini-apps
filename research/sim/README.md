@@ -25,6 +25,8 @@ Words used in the scripts and tables:
 
 Crosstalk between neighbouring pixels inside the screen, the sparkle of a matte coating, brightness changing with viewing angle, the computer re-scaling the picture, glare, flicker bands, lens distortion and colour fringes, focus changing across a tilted code, a moving hand, and Apple's photo processing.
 
+`../chart/pretend.py` is this model with some of that added, to test the photo checker: the picture seen at an angle, lens distortion, colour fringes, darker corners, flicker bands, a simple version of a phone's processing, and a guess at a Mac's re-scaling.
+
 ## The scripts
 
 | Script | What it asks | Results |
@@ -38,6 +40,7 @@ Crosstalk between neighbouring pixels inside the screen, the sparkle of a matte 
 | `sweep2.py` | A cell per real screen pixel on a 2× screen; a code taller than wide | `out_sweep2.json`, `sweep2.txt` |
 | `picture_as_file.py` | What survives when the picture is passed as a file and re-saved as JPEG | `picture_as_file.txt` |
 | `dictionary.py` | Would a shared dictionary in the reader make apps smaller? | `dictionary.txt` |
+| `reach.py` | How far should the reader look around a cell? | `reach.txt` |
 | `tables.py` | Prints the tables for the first five from the JSON | `tables.txt` |
 
 The files in `results/` are the runs of 22 December 2026, kept as they came out. The random seeds are fixed, so a rerun on the same versions (Python 3.13, NumPy 2.5, SciPy 1.18) gives the same numbers.
@@ -59,6 +62,7 @@ python3 ideas.py > results/ideas.txt
 python3 sweep2.py > results/sweep2.txt
 python3 picture_as_file.py > results/picture_as_file.txt
 python3 dictionary.py > results/dictionary.txt
+python3 reach.py > results/reach.txt
 node repo_facts.js > results/repo_facts.txt
 ```
 
@@ -67,3 +71,5 @@ Each sweep takes a few minutes on four cores; `sim375.py main` takes about ten.
 ## A trap to remember
 
 The first reader sampled a 5 × 5 patch around each cell. With that, the proposal's layout showed 24 to 38% colour errors in sharp focus, which looked like a flaw in the layout. It was the reader. With a 9 × 9 patch the errors went away, every layout was rerun, and the earlier numbers were thrown out. Any comparison of layouts is also a comparison of readers, so check the reader on an easy case first.
+
+The same trap came back smaller. In `sim375.py` and `ideas.py` the 9 × 9 patch reaches 1.5 cells each way, and in a soft photo a cell's light has spread further. `reach.py` shows a 13 × 13 patch reaching 2 cells reads 0.17 to 0.31 bits a cell more at 16 levels in soft photos, and 0.07 more in a sharp one. So the figures from those two scripts for soft photos (E6 to E8 in `../log.md`) are a little low. The first sweeps already reached 2 cells, and `sweep2.py` widened its patch with the blur. Nothing has been rerun: the photo checker in `../chart/` looks 2 cells each way, and real photos are the next step.

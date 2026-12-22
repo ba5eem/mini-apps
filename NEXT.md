@@ -11,6 +11,8 @@ Waiting on the owner for:
 
 5. **Build the three issue changes on the Mac** (written without a compiler, syntax checked only): the full-colour icon (issue 10), home screen first with a Scan button (issue 11), and the Explore tab (issue 13). Do rows H1 to H6 and E1 to E7 of `reader/TESTING.md` and send back any errors. The library inside the app is as new as the last `npm run build`.
 
+6. **Photos of the test picture.** The research into much bigger codes (`research/README.md`) now turns on one number that no simulation can give: how many levels of each colour a real iPhone can tell apart in one cell of a real screen. `research/chart/chart.html` is a picture made to measure that, and `research/chart/check.py` reads photos of it. It has only read pretend photos so far. Follow `research/photos/README.md`: six photos of the MacBook as it normally is give the first real number, and the photos must not say where they were taken, because the repository is public.
+
 Still to do on the website:
 
 - Scan the Room Guide code on the live home page with the real app.

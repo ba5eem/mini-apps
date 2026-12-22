@@ -16,10 +16,13 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 | Colour code, full size | 8,578 | Pretend photos only |
 | Picture code, 375 × 375, 512 colours per pixel | 95,000 to 124,000 | Simulation only |
 | Picture code, 375 × 667, 64 colours per pixel | 107,000 to 147,000 | Simulation only |
-| The same picture opened as a file, 64 colours | 105,000 | Arithmetic and a file test. No reader exists. |
+| Picture code, 375 × 375, on a 13-inch MacBook Air at its usual display setting, which re-scales what a page draws | 89,000 to 96,000 | Simulation only, with a guess at how a Mac re-scales (E16 in `log.md`). At the setting that doesn't re-scale: 137,000 to 144,000. |
+| A 375 × 375 picture opened as a file instead of photographed, 64 colours | 105,000 | Arithmetic and a file test. No reader exists. |
 | How many levels of each colour a real iPhone can tell apart at one pixel per cell | not known | The test picture in `chart/` measures it |
 
 The last row decides the rest. See `notes/2026-12-22-100kb-in-375-pixels.md` for the reasoning and `log.md` for every experiment.
+
+The tool that measures the last row is built: a test picture and a script that reads photos of it, in `chart/`. So far the script has read pretend photos only, and on those it agrees with the simulation within 0.12 bits a cell. The next step is real photos: `photos/README.md`.
 
 ## What is in here
 

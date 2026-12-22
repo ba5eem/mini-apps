@@ -38,6 +38,8 @@ Everything outside this repository that the research leans on, with what it was 
 |---|---|---|
 | [Measuring and Correcting MicroLED Display Uniformity](https://www.automate.org/vision/tech-papers/measuring-and-correcting-microled-display-uniformity) | Factories measure the brightness of each sub-pixel with a camera, using several camera pixels per screen pixel. | A vendor's paper. No accuracy figure was found. |
 | [IEC 62977-3-9:2023](https://www.vde-verlag.de/iec-standards/251949/iec-62977-3-9-2023.html) | A standard way to measure the sparkle of matte screen coatings. | No typical value was found, so sparkle is an open risk. |
+| [Apple Community: Scaling MacBook Air internal display without changing the resolution](https://discussions.apple.com/thread/256083056) | On a 13-inch MacBook Air (2,560 × 1,664 real pixels) the setting that "looks like 1470 × 956" is drawn 2,940 × 1,912 and scaled down to fit. Only 2,560 × 1,664 and "looks like 1280 × 832" put one drawn pixel on one real pixel. | Users' answers, as a search summarised them. The page itself was not read. Used for `chart/rescale.py` (log entry E16). |
+| [BetterDisplay wiki: MacOS scaling, HiDPI, LoDPI explanation](https://github.com/waydabber/BetterDisplay/wiki/MacOS-scaling,-HiDPI,-LoDPI-explanation) | The same: a Mac draws at twice the size it "looks like" and scales that to the screen's real pixels. | A developer's write-up, from a search summary. Two searches found nothing that names the blend a Mac uses when it scales, so `chart/pretend.py` guesses. |
 
 ## Needing fewer bytes
 
