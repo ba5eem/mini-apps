@@ -56,7 +56,7 @@ struct HomeView: View {
             .toolbar {
                 // The name stands where the title would be.
                 ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) }
-                ToolbarItem(placement: .topBarLeading) { Wordmark() }
+                wordmark
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if editor.isEditing {
                         Button("Done") { editor.done() }.bold()
@@ -90,6 +90,21 @@ struct HomeView: View {
             Text(editor.deleting.count == 1 ? "Its saved data goes too. You’ll need its QR code to add it again."
                                             : "Their saved data goes too. You’ll need their QR codes to add them again.")
         }
+    }
+
+    /// The logo and name are not a button, so they go without the glass that iOS 26 puts behind everything
+    /// in a toolbar. That glass also left no room for the name, so it is held at its full width.
+    @ToolbarContentBuilder private var wordmark: some ToolbarContent {
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *) {
+            ToolbarItem(placement: .topBarLeading) { Wordmark().fixedSize() }
+                .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .topBarLeading) { Wordmark().fixedSize() }
+        }
+        #else
+        ToolbarItem(placement: .topBarLeading) { Wordmark().fixedSize() }
+        #endif
     }
 
     private var editMenu: some View {
