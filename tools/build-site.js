@@ -161,10 +161,11 @@ function colorPage(apps, pluses) {
   says0(small.n < o.modules, 'the colour code for Orbit is smaller than its black-and-white one');
   // A bigger Orbit that uses the room: its colour code must be no wider than Orbit's black-and-white one.
   const plusOrbit = pluses.find(x => x.id === 'orbit-plus'), plusLink = plusOrbit.link, plus = plusOrbit.code;
-  const plusBW = QR.create(plusLink, { errorCorrectionLevel: 'L' }).modules.size, widest = Math.max(...pluses.map(x => x.code.n));
-  says0(widest <= o.modules, "no Plus game's colour code is wider than Orbit's black-and-white one");
+  const plusBW = QR.create(plusLink, { errorCorrectionLevel: 'L' }).modules.size;
+  const biggest = pluses.reduce((x, y) => y.bytes > x.bytes ? y : x), others = pluses.filter(x => x !== biggest);
+  says0(plus.n <= o.modules && others.every(x => x.code.n <= o.modules), "only the biggest Plus game's colour code is wider than Orbit's black-and-white one");
   // One code shows at a time, so the camera has a single code in view.
-  const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary><figure><div class="qr"><img src="${x.id}.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across. ${x.from.title} is ${x.from.kb} KB.</figcaption></figure></details>`).join('\n');
+  const plusList = pluses.map((x, i) => `<details name="plus"${i ? '' : ' open'}><summary>${x.title} <span class="mono">${x.kb} KB</span></summary><figure><div class="qr"><img src="${x.id}.png" width="${x.code.n + margin * 2}" height="${x.code.n + margin * 2}" style="--n:${x.code.n + margin * 2}" alt="Colour code for ${x.title}" loading="lazy"></div><figcaption class="mono">${x.code.n} squares across. The original ${x.from.title} is ${x.from.kb} KB.</figcaption></figure></details>`).join('\n');
   // An animated code: every Plus game in one nano app, too big for any single code, as frames in one picture.
   const arcadePage = arcade();
   fs.mkdirSync(path.join(root, 'apps/beam'), { recursive: true });
@@ -224,7 +225,8 @@ function colorPage(apps, pluses) {
     D_SHARE: 16, D_LAST: denses.length, D_WIDE: denses[0].wide,
     D_ORBIT: plusOrbit.title, D_ORBIT_KB: (orbitBytes.length / 1000).toFixed(1), D_T1: denses[0].code.T, D_T2: denses[1].code.T, D_T3: denses[2].code.T,
     D_PAIR: pair.title, D_PAIR_KB: (pair.bytes.length / 1000).toFixed(1), D_TRIO: trio.title, D_TRIO_KB: (trio.bytes.length / 1000).toFixed(1), D_TRIO_COLOR: trioColor,
-    P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: widest, P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...pluses.map(x => x.bytes)) / 1000).toFixed(1),
+    P_LIST: plusList, P_COUNT: pluses.length, P_WIDEST: Math.max(...others.map(x => x.code.n)), P_MIN_KB: (Math.min(...pluses.map(x => x.bytes)) / 1000).toFixed(1), P_MAX_KB: (Math.max(...others.map(x => x.bytes)) / 1000).toFixed(1),
+    P_REST: others.length, P_BIG: biggest.title, P_BIG_KB: biggest.kb, P_BIG_N: biggest.code.n, P_BIG_FULL: Math.round(biggest.bytes / COLOR_LIMIT * 100),
     P_KB: (size(plusLink) / 1000).toFixed(1), P_N: plus.n, P_SIDE: plus.n + margin * 2, P_TIMES: (size(plusLink) / o.bytes).toFixed(1), P_BW_N: plusBW,
     O_NARROWER: Math.round((1 - small.n / o.modules) * 100), O_AREA: Math.round((1 - (small.n / o.modules) ** 2) * 100),
     C_NARROWER: Math.round((1 - code.n / a.modules) * 100), COLOR_LIMIT: num(COLOR_LIMIT),
