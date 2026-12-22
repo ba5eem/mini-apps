@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Rock Splitter</title><meta name=icon content=⛓️‍💥><meta name=theme-color content=#113><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#113;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,r=M.random,W,H,A,p,E=[],B=[],on=0,l=0,wt=0,sc=0,hi=0,hp,lv=0,sf,fr,d
+try{hi=+localStorage.rocks||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let rock=(X,Y,s)=>{let b=r()*7,v=(30+r()*30+lv*4)*(4-s)*.6;E.push({X,Y,s,u:M.cos(b)*v,v:M.sin(b)*v,r:s*14,a:b,g:[...Array(10)].map(()=>.75+r()*.35)})}
+let N=()=>{p={X:W/2,Y:H/2,u:0,v:0,a:-1.57};E=[];B=[];sc=lv=fr=d=0;hp=3;sf=2;on=1}
+let go=(o,e)=>{o.X=(o.X+o.u*e+W+80)%(W+80);o.Y=(o.Y+o.v*e+H+80)%(H+80)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let F=n=>{let e=M.min(.04,(n-l)/1e3),g=0;l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+x.translate(-40,-40);x.lineWidth=2.5
+if(on){sf-=e;fr-=e
+if(!E[0]){lv++;for(let i=M.min(8,2+lv);i--;){let b=r()*7;rock(p.X+M.cos(b)*W*.6,p.Y+M.sin(b)*H*.4,3)}}
+if(d){let a=d.X-d.x,b=d.Y-d.y,m=M.hypot(a,b);if(m>14){let t=M.atan2(b,a)-p.a;t-=M.round(t/6.283)*6.283;p.a+=M.sign(t)*M.min(M.abs(t),e*8);if(m>50){g=1;p.u+=M.cos(p.a)*320*e;p.v+=M.sin(p.a)*320*e}}
+if(fr<0){fr=.2;B.push({X:p.X,Y:p.Y,u:M.cos(p.a)*460+p.u,v:M.sin(p.a)*460+p.v,e:.8});S(700,.03)}}
+p.u*=.55**e;p.v*=.55**e;go(p,e)
+if(sf<0||n%200<120){x.save();x.translate(p.X,p.Y);x.rotate(p.a);x.strokeStyle='#6ef';x.beginPath();x.moveTo(16,0);x.lineTo(-11,10);x.lineTo(-11,-10);x.closePath();x.stroke();if(g)C(-16,0,3+r()*4,'#fa4');x.restore()}}
+B=B.filter(o=>{go(o,e);C(o.X,o.Y,3,'#fff');for(let a of E)if(!a.d&&M.hypot(a.X-o.X,a.Y-o.Y)<a.r+3){a.d=1;sc+=[0,100,50,20][a.s];S(80+a.s*30,.15);if(a.s>1){rock(a.X,a.Y,a.s-1);rock(a.X,a.Y,a.s-1)}return}return(o.e-=e)>0})
+E=E.filter(o=>!o.d)
+for(let o of E){go(o,e);x.strokeStyle='#dba';x.fillStyle='#435';x.beginPath();o.g.map((g,i)=>x.lineTo(o.X+M.cos(o.a+n/2e3+i*.628)*o.r*g,o.Y+M.sin(o.a+n/2e3+i*.628)*o.r*g));x.closePath();x.fill();x.stroke()
+if(on&&sf<0&&M.hypot(o.X-p.X,o.Y-p.Y)<o.r+8){sf=2.5;S(110,.6);if(!--hp){on=0;wt=n+900;hi=M.max(hi,sc);try{localStorage.rocks=hi}catch(e){}}}}
+x.translate(40,40)
+if(on){T(sc,W/2,146,30);T('Wave '+lv+'  '+'♥'.repeat(hp),W/2,170,16,'#f79')
+if(d){C(d.x,d.y,50,'#fff2');C(d.X,d.Y,20,'#fff3')}}
+else{x.fillStyle='#113b';x.fillRect(0,0,W,H);let y=H/2;T(lv?sc+' points':'Rock Splitter',W/2,y-60,32);T('Best '+hi,W/2,y-24);T('Drag to turn and fire.',W/2,y+12);T('Drag farther to fly.',W/2,y+38);T('Tap to play',W/2,y+90,20,'#6ef')}}
+onpointerdown=e=>{let X=e.clientX,Y=e.clientY;if(on)d={x:X,y:Y,X,Y};else if(l>wt)N()}
+onpointermove=e=>{if(d){d.X=e.clientX;d.Y=e.clientY}}
+onpointerup=onpointercancel=()=>d=0
+F(0)</script>

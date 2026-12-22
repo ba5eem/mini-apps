@@ -1145,5 +1145,15 @@
   { "file": "clockhand.html", "kind": "game", "category": "games", "about": "A hand sweeps the dial. Tap as it crosses each lit mark. Remembers your best score." },
   { "file": "bubblerise.html", "kind": "game", "category": "games", "about": "Hold to puff the bubble up between the spikes, let go to drift down. Remembers your best score." },
   { "file": "railswitch.html", "kind": "game", "category": "games", "about": "Flip the track switch so each cart reaches its own colored station. Remembers your best score." },
-  { "file": "dash.html", "kind": "game", "category": "games", "about": "A dot loops the track. Tap to dash through the gate before it closes. Remembers your best score." }
+  { "file": "dash.html", "kind": "game", "category": "games", "about": "A dot loops the track. Tap to dash through the gate before it closes. Remembers your best score." },
+  { "file": "fruitmerge.html", "kind": "game", "category": "games", "about": "Drop fruit into a jar. Two the same become the next size up, from strawberry to melon, until the jar is full." },
+  { "file": "blockfit.html", "kind": "game", "category": "games", "about": "Drag three pieces at a time onto an 8 by 8 board. Fill rows and columns to clear them and build a streak. Saves your game." },
+  { "file": "gemswap.html", "kind": "game", "category": "games", "about": "Swipe gems to line up three and reach the goal before the moves run out. Four in a line make a bomb." },
+  { "file": "klondike.html", "kind": "game", "category": "games", "about": "The solitaire everyone knows, drawing one card at a time. Drag or tap to move, undo as often as you like. Saves your game." },
+  { "file": "hillrider.html", "kind": "game", "category": "games", "about": "Hold the gas and brake to drive over hills that never end, without flipping or running out of fuel." },
+  { "file": "rocksplitter.html", "kind": "game", "category": "games", "about": "Turn, fly and blast rocks that split in two. Three lives, and more rocks every wave." },
+  { "file": "pocketdungeon.html", "kind": "game", "category": "games", "about": "Swipe through eight dungeon floors, new every time. Fight monsters, find better gear and bring back the crown." },
+  { "file": "pegshot.html", "kind": "game", "category": "games", "about": "Bounce a ball through the pegs to clear the orange ones. Four layouts and a bucket that gives the ball back." },
+  { "file": "fivedice.html", "kind": "game", "category": "games", "about": "Three rolls a turn, thirteen boxes to fill and a bonus. Saves your game and your best score." },
+  { "file": "sungka.html", "kind": "game", "category": "games", "about": "The Filipino shell game against the phone. Sow shells around the board, capture, and go again from your own house." }
 ]
