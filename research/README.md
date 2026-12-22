@@ -10,19 +10,40 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 
 | What | Bytes | How we know |
 |---|---|---|
+**Read by a real iPhone** (measured by other sessions on this repository; E1 and E17 in `log.md`):
+
+| What | Bytes | How we know |
+|---|---|---|
 | Black-and-white code | 2,854 | Phones read it |
-| Colour code, biggest a phone has read (Orbit Plus) | 2,556 | A real iPhone, from a screen, not every time |
+| Colour code, biggest a phone has read (Orbit Plus) | 2,556 | A real iPhone, from a screen |
 | Colour code at one screen pixel per square (Orbit) | 970 | A real iPhone, held close |
-| Colour code, full size | 8,578 | Pretend photos only |
+| Dense code, the densest a phone has read: Orbit Plus with 8 strengths of each colour, cells 3 page pixels wide, half the code spare, 258 page pixels wide | 2,556 | A real iPhone, from a MacBook's screen, at the third press of the picture button |
+| Dense code with cells 2 page pixels wide (Plus Arcade, 374 page pixels wide) | 16,751 | Tried once on a real iPhone. It did not open. |
+| Colour code, full size (177 squares) | 8,578 | Tried at 8.5 KB on a real iPhone. It read one of the three layers. |
+| A moving code (Plus Arcade) | 16,751 | A real iPhone, at the first attempt. Not a still picture, so not an answer to this question. |
+
+**Not read by any phone** (arithmetic and simulation):
+
+| What | Bytes | How we know |
+|---|---|---|
+| The densest dense code a phone has read, made 375 page pixels wide | 6,238 | Arithmetic (E17). 100 KB is 16 times this. |
 | Picture code, 375 × 375, 512 colours per pixel | 95,000 to 124,000 | Simulation only |
 | Picture code, 375 × 667, 64 colours per pixel | 107,000 to 147,000 | Simulation only |
-| Picture code, 375 × 375, on a 13-inch MacBook Air at its usual display setting, which re-scales what a page draws | 89,000 to 96,000 | Simulation only, with a guess at how a Mac re-scales (E16 in `log.md`). At the setting that doesn't re-scale: 137,000 to 144,000. |
+| Picture code, 375 × 375, on a 13-inch MacBook Air at its usual display setting, which re-scales what a page draws | 90,000 to 96,000 | Simulation only, from a pretend RAW photo, with a guess at how a Mac re-scales (E16, E18). At the setting that doesn't re-scale: 137,000 to 143,000. |
+| The same, from a pretend ordinary iPhone photo at 1×, at three distances | 63,000 to 93,000 | Simulation only (E18, `chart/results/v2/expect.txt`). At the setting that doesn't re-scale: 98,000 to 131,000. |
+| The same, if real photos are as soft as the phone's dense-code results suggest (blur 3.5 camera pixels where the rows above assume 1.5) | 23,000 to 26,000 with cells 2 page pixels wide, 13,000 to 17,000 with cells 1 wide | Simulation only, fitted to one real result (E19) |
 | A 375 × 375 picture opened as a file instead of photographed, 64 colours | 105,000 | Arithmetic and a file test. No reader exists. |
-| How many levels of each colour a real iPhone can tell apart at one pixel per cell | not known | The test picture in `chart/` measures it |
+| How many levels of each colour a real iPhone can tell apart in a cell one page pixel wide | not known | The test picture in `chart/` measures it |
 
 The last row decides the rest. See `notes/2026-12-22-100kb-in-375-pixels.md` for the reasoning and `log.md` for every experiment.
 
-The tool that measures the last row is built: a test picture and a script that reads photos of it, in `chart/`. So far the script has read pretend photos only, and on those it agrees with the simulation within 0.12 bits a cell. The next step is real photos: `photos/README.md`.
+Two things are certain without any model (E18). 100 KB in 375 × 375 page pixels needs cells about one page pixel wide: with cells 2 wide it would need 29 bits a cell, and a screen pixel has 24. And nothing a phone has read comes within a factor of 16.
+
+The simulations say a cell one page pixel wide carries 5 to 9.5 bits in an ordinary photo at 1×. The one place the model can be held against a real phone is the dense codes, and there the phone did much worse than the model expects. The project's own dense reader, run on this folder's pretend photos, opens every dense code in the first table every time (E19). So the stills the real phone read from were worse than the pretend photos, and the simulated figures above are too high for them.
+
+How much too high depends on one thing: how sharp the real photo is. What the phone did looks like a photo two to three times as soft as the model assumes, and at that softness the model gives 23 to 26 KB in 375 × 375 with cells 2 page pixels wide, and 13 to 17 with cells 1 wide (E19). That is fitted to one result, with the distance and the size of the app's still both guessed. The first real photo of the test picture measures the sharpness directly.
+
+The tool that settles it is built: a test picture and a script that reads photos of it, in `chart/`. It shows the dense codes' own cells, at the sizes a phone has tried, next to cells one page pixel wide, and says how many bits each carried. So far the script has read pretend photos only, and on those it agrees with the simulation within 0.17 bits a cell. The next step is real photos: `photos/README.md`.
 
 ## What is in here
 

@@ -2,7 +2,9 @@
 
 Real photos of `../chart/chart.html`, taken with a real iPhone from a real screen, and what `../chart/check.py` measured from each. This is the only place in `research/` where a number can be called **measured**.
 
-There are no photos yet. Everything the checker has read so far was a pretend photo (`../chart/results/selftest.txt`).
+There are no photos yet. Everything the checker has read so far was a pretend photo (`../chart/results/v2/selftest.txt`). What the model expects of rows 1 to 3 below was written down before any photo was taken, in `../chart/results/v2/expect.txt`.
+
+The first thing to look at in the first real result is its "Sharpness" line. The model has assumed a blur of 1.5 camera pixels. The one real result so far, a phone only just reading dense codes, looks more like 3.5, and that difference is worth a factor of three to five in what a picture holds (E19 in `../log.md`).
 
 ## What one session looks like
 
@@ -28,7 +30,7 @@ Photos are never edited, cropped, renamed or re-saved. A second look at the same
 
 1. On the page choose the shape and the cells (table below) and press **Show the picture**. It fills the screen on white.
 2. Dim the room, or turn so that no lamp or window reflects in the screen.
-3. Use the ordinary Camera app at **1×**. Flash off, Live Photo off. Hold the phone parallel to the screen, facing the picture square on, and move in until the picture is as big as it gets while still sharp: about a hand's length away, 15 to 20 cm. Keep the whole picture in the photo, with some of the white around it. If a small flower appears, the phone has switched to its close-up lens: tap the flower to switch that off, or back away a little.
+3. Use the ordinary Camera app at **1×**. Flash off, Live Photo off. Hold the phone parallel to the screen, facing the picture square on, and move in until the picture is as big as it gets while still sharp: about a hand's length away, 15 to 20 cm. Keep the whole picture in the photo, with some of the white around it. If a small flower appears, the phone has switched to its close-up lens: tap the flower to switch that off, or back away a little. The pictures with bigger cells (row 2) are twice as wide on the screen, so for those back away until the whole picture is in the photo.
 4. Tap the picture to focus. If the white looks washed out, drag the little sun beside the focus box down a bit.
 5. Take **three photos**. Then, if the Camera shows a **2×** button, three more at 2×. Don't use the zoom wheel in between.
 6. Press Esc on the computer to come back, choose the next row, and repeat.
@@ -39,20 +41,23 @@ The four corner marks in the picture tell the checker which picture it is, which
 
 | | Screen | On the page | Photos | What it answers |
 |---|---|---|---|---|
-| 1 | The Mac as it normally is | Square · One to a page pixel | 3 at 1×, 3 at 2× | The main question, for this Mac as most people have it |
-| 2 | The Mac at the exact setting the page names (System Settings › Displays) | Square · One to a page pixel | 3 + 3 | What the Mac's re-scaling costs. In the model it costs a third of what the screen can carry (`../chart/results/rescale.txt`), and the model guesses how a Mac does it. |
-| 3 | The Mac as it normally is | Tall · One to a page pixel | 3 + 3 | Whether a taller code needs as few colours as the simulation says |
-| 4 | The exact setting | Square · One to a real screen pixel | 3 at 2× | The finest this screen can show. Needs the sharpest photo the phone can take. |
-| 5 | Rows 1 and 2 again | The same | 3 RAW each | What the sensor saw before the phone tidied the picture |
-| 6 | Another screen: a desk monitor, a second phone | Square · One to a page pixel | 3 | Whether the answer is about this Mac or about screens |
+| 1 | The Mac as it normally is | Square · One to a page pixel | 3 at 1×, 3 at 2× | The main question, for this Mac as most people have it: what a picture 375 pixels wide holds when its cells are as small as a page normally draws |
+| 2 | The same | Square · Three page pixels to a cell, then Square · Two page pixels to a cell | 3 of each at 1× | What bigger cells carry. Three is the size at which a real iPhone has read a dense code at 8 strengths of each colour, and two the size at which it missed one (E17 in `../log.md`). The checker says how many bits such a cell really carried, so this shows how much the dense codes leave unused, and whether smaller cells with fewer colours hold more. |
+| 3 | The Mac at the exact setting the page names (System Settings › Displays) | Square · One to a page pixel | 3 + 3 | What the Mac's re-scaling costs. In the model it costs a third of what the screen can carry (`../chart/results/v2/rescale.txt`), and the model guesses how a Mac does it. |
+| 4 | The Mac as it normally is | Tall · One to a page pixel | 3 + 3 | Whether a taller code needs as few colours as the simulation says |
+| 5 | The exact setting | Square · One to a real screen pixel | 3 at 2× | The finest this screen can show. Needs the sharpest photo the phone can take. |
+| 6 | Rows 1 to 3 again | The same | 3 RAW each | What the sensor saw before the phone tidied the picture |
+| 7 | Another screen: a desk monitor, a second phone | Square · One to a page pixel | 3 | Whether the answer is about this Mac or about screens |
 
-**Row 1 alone gives the first real number.** Everything after it is worth having and none of it is needed to start.
+**Row 1 alone gives the first real number, and rows 1 and 2 together are the most useful half hour.** Everything after them is worth having and none of it is needed to start.
 
-Row 5 needs RAW files. On an iPhone Pro: Settings › Camera › Formats, turn on ProRAW (12 MP if it asks), then tap RAW in the Camera. On other iPhones a camera app that saves RAW (DNG) does it. The checker may not open a RAW file saved with JPEG XL compression. If it can't, it says so and the ordinary photo still counts.
+On a 13-inch laptop the two pictures of row 2 only fit as squares, and the page says so if one doesn't fit.
+
+Row 6 needs RAW files. On an iPhone Pro: Settings › Camera › Formats, turn on ProRAW (12 MP if it asks), then tap RAW in the Camera. On other iPhones a camera app that saves RAW (DNG) does it. The checker may not open a RAW file saved with JPEG XL compression. If it can't, it says so and the ordinary photo still counts.
 
 If the Camera offers 48 MP photos (HEIF Max), three of row 1 that way are worth having too. More camera pixels to a cell is the one thing the simulation says matters most.
 
-For row 6 with a second phone as the screen, the phone has to load the page from somewhere. From `research/chart/` on the Mac, run `python3 -m http.server 8000`, then on the phone open `http://<the Mac's name>.local:8000/chart.html` on the same Wi-Fi. The page has not been tried on a phone yet.
+For row 7 with a second phone as the screen, the phone has to load the page from somewhere. From `research/chart/` on the Mac, run `python3 -m http.server 8000`, then on the phone open `http://<the Mac's name>.local:8000/chart.html` on the same Wi-Fi. The page has not been tried on a phone yet.
 
 ## Getting them here whole
 
