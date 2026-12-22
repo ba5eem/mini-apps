@@ -19,6 +19,7 @@ python3 ldpc.py                 # the error-correcting code against plain noise
 python3 trial.py design 3.5 3.5 # the plan for a photo with 3.5 camera pixels a cell and a blur of 3.5
 python3 trial.py quick 3.5 3.5 3 0.8
 python3 trial.py run            # the table in results/trial.txt, about 50 minutes
+python3 trial.py ladder         # five fixed codes against 28 kinds of photo -> results/ladder.txt
 ```
 
 Needs `numpy` and `scipy`.
@@ -28,5 +29,4 @@ Needs `numpy` and `scipy`.
 - Finding the picture in a photo. The reader is told where the cells are, as in every simulation in `../sim/`.
 - An ordinary phone photo. So far only a raw sensor photo.
 - A Mac that re-scales what the page draws.
-- One code read from photos of different quality. So far each code is designed for the photo it is tried on.
 - A page that shows one. The picture exists only as numbers.

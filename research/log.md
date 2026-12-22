@@ -268,3 +268,89 @@ The day started from a 20-page proposal, written by another AI agent, for puttin
   3. It has met other people's iPhone photos and never the owner's. The instructions ask for one deliberate try with an old photo that does have a place, kept outside the repository, before the first real session.
 - **Not done.** A photo from the owner's phone. A real RAW file from an iPhone. A real Live Photo video (videos are not passed in any case). A run on a Mac. A camera maker's private notes are not read. Nothing looks at what a picture shows.
 - **Files.** `chart/place.py`, `chart/place-test.py`, `chart/results/place/` (`README.md`, `place-test.txt`, `place-test.json`, `before-the-second-read.txt`). Changed: `chart/check.py`, `chart/README.md`, `chart/requirements.txt`, `chart/results/v2/selftest-raw.check.json`, `photos/README.md`, `prior-art.md`, and outside this folder `.gitignore`, `CLAUDE.md` and `NEXT.md`.
+
+### E22. The most the modelled screen and camera could carry, whatever the reader (computed)
+
+- **Why.** Every figure in E2 to E19 came from one kind of reader: it weighs the samples round a cell and decides each cell by itself. Blur spills each cell into its neighbours, and that reader counts the spill as noise. But the spill is the neighbours' own data and the blur can be learnt. Information theory has a formula for what a blurred, noisy channel holds when the blur is treated as known (`prior-art.md`, "Blur as part of the channel").
+- **Method.** `sim/ceiling.py` works the formula out for the model of `sim/sim.py`: stripes, blur, colour mixing, one colour at each photosite, noise 2%, screen unevenness. Three ceilings. "Even": cells that use their levels evenly, as today's do. "Shaped": the same power spent on the waves that pay. "Hard": nothing held between black and white can beat it. Beside them, the cell-by-cell reader of `sim375.py` on the same screen and camera, with the best of 2 to 16 levels, looking 2 cells each way.
+- **Result (`sim/results/ceiling.txt`; the ceilings are computed, the reader column simulated).** KB for 375 × 375 cells, with 8% for marks and a code that keeps 85%, at 2% unevenness.
+
+  | Camera pixels a cell | Blur | Cell-by-cell reader | Ceiling, even | Shaped | Hard | Reader gets |
+  |---|---|---|---|---|---|---|
+  | 3.5 | 1.5 | 119 | 133 | 133 | 163 | 89% |
+  | 3.5 | 2.5 | 47 | 80 | 83 | 108 | 59% |
+  | 3.5 | 3.5 | 19 | 44 | 52 | 67 | 43% |
+  | 3.5 | 4.5 | 9 | 27 | 36 | 46 | 33% |
+  | 4.0 | 1.5 | 135 | 148 | 148 | 176 | 92% |
+  | 4.0 | 2.5 | 69 | 104 | 104 | 133 | 66% |
+  | 4.0 | 3.5 | 29 | 61 | 67 | 86 | 47% |
+  | 4.5 | 3.5 | 43 | 80 | 83 | 107 | 54% |
+  | 5.5 | 3.5 | 78 | 116 | 116 | 145 | 67% |
+
+- **What it means.** Three things, all inside the model.
+  1. **In a sharp photo the cell-by-cell reader is already near the ceiling** (about nine tenths). Nothing cleverer will find much more there.
+  2. **In a soft photo it gets a third to a half.** At a blur of 3.5 with 3.5 camera pixels a cell the photo holds 44 to 52 KB by this count and the reader gets 19. So better mathematics is worth about a factor of two in soft photos, not more.
+  3. **No reader gets 100 KB from a photo that soft.** At 3.5 camera pixels a cell even the hard ceiling is 67 KB at a blur of 3.5. The model says 100 KB needs a blur under about 2.2 at 3.5 camera pixels a cell, or under about 2.6 at 4. More camera pixels to a cell do as much as a sharper lens: at 5.5 the ceiling is 116 KB even at a blur of 3.5.
+- **Left out, all of which lowers a real ceiling.** The camera's sample grid folding fine detail back, the reader not knowing exactly where the cells are, an ordinary photo's processing, and everything `sim.py` leaves out.
+- **A wrong turn.** The first run gave double these ceilings. See E23.
+- **Files.** `sim/ceiling.py`, `sim/results/ceiling.txt` and `ceiling.json`.
+
+### E23. Data written as waves instead of cells: an estimate (simulated)
+
+- **Why.** The owner asked on 22 December 2026 for the research to go on without photos: build the code for blurry photos, and study the mathematics for a way to 100 KB. Every reader in this folder so far decides each cell by itself and counts what blur spills in from the neighbours as noise. The mathematics of blurred channels (E22, and `prior-art.md`, "Blur as part of the channel") says that throws information away, and that the standard cure is to write the data on separate frequencies. E13 and the note of 22 December dropped "waves instead of pixels" because they "add nothing once every pixel is resolved". That is true of a sharp photo and wrong for a soft one.
+- **Method.** `sim/waves.py`. A picture is made as a sum of waves up to a chosen fineness, with a bell-curve spread of brightness about mid grey, clipped at black and white, and a margin of 6 cells that repeats the far side. `sim.photo` photographs it (raw Bayer, noise 2%). The reader averages the photo over each cell, takes it apart into waves, fits how each camera colour saw each screen colour (a pattern 9 cells across for each pair), and counts everything left over as noise. Bits follow from each wave's strength over that noise. "As steps" takes 2 dB off first, for a real code that writes steps.
+- **Result (simulated; `sim/results/waves.txt`).** KB for a picture 375 cells wide, with the folder's usual 8% for marks and a code that keeps 85%. Screen unevenness 2%.
+
+  | Camera pixels a cell | Blur 1.5 | 2.5 | 3.5 | 4.5 | 6.0 |
+  |---|---|---|---|---|---|
+  | 3.0 | 80 (68 as steps) | 45 (39) | 29 (25) | 20 (18) | 13 (12) |
+  | 3.5 | 95 (83) | 60 (51) | 39 (34) | 27 (24) | 18 (16) |
+  | 4.0 | 104 (92) | 72 (62) | 48 (42) | 34 (29) | 22 (20) |
+  | 4.5 | 111 (99) | 85 (74) | 58 (50) | 42 (36) | 28 (25) |
+
+- **A wrong turn, kept.** The first run counted every wave twice and gave double these figures: 78 KB at a blur of 3.5, which looked like five times the cell-by-cell reader. A picture is made of real numbers, so a wave and its mirror image are one thing. It was caught an hour later, when the real code of E24 carried half of what this estimate promised. `sim/ceiling.py` had the same mistake. Neither wrong table was kept or reported.
+- **What it means.** At a blur of 3.5 and 3.5 camera pixels a cell, waves are estimated at 34 to 39 KB where E19 had cells one page pixel wide at 13 to 17 KB and cells 2 wide at 23 to 26 KB. Those cell figures were for an ordinary photo at the Mac's usual setting and these are for a raw photo of exact pixels, so the two are not yet like for like.
+- **Files.** `sim/waves.py`, `sim/results/waves.txt` and `waves.json`.
+
+### E24. A wave code that really decodes (simulated)
+
+- **Why.** E23 is an estimate, and estimates in this folder have been wrong before, E23's own first run included. A code that returns the bytes is not an estimate.
+- **Built.** `wave/`. `wave.py`: bytes and their SHA-256 go through an error-correcting code (`ldpc.py`, written for this, untuned) and are written as steps on each wave, from 2 steps each way on fine waves to as many as 128 on coarse ones. How many each ring of fineness gets ("the loading") is fixed when the code is designed, for a photo of a stated quality, with some safety taken off. One wave in thirteen is known to the reader. The reader averages the photo over each cell, learns from the known waves how the camera saw each wave and how noisy it was, makes a soft guess at every bit, and decodes. It accepts the result only if the SHA-256 matches.
+- **Method.** `wave/trial.py run`. For each photo quality a code is designed, then made and read twice with different bytes and noise, at smaller and smaller sizes until both come back whole. The photo is `sim.photo`: raw Bayer, noise 2%, unevenness 2%, cells drawn exactly, and the reader is told where the cells are. Picture 375 cells wide with a margin of 6.
+- **Result (simulated; `wave/results/trial.txt`).** The most bytes that came back whole, both times.
+
+  | Camera pixels a cell | Blur 1.5 | 2.5 | 3.5 | 4.5 |
+  |---|---|---|---|---|
+  | 3.0 | 73,448 | 42,253 | 27,339 | 18,049 |
+  | 3.5 | 89,072 | 56,189 | 36,203 | 25,512 |
+  | 4.0 | **101,887** | 69,317 | 45,644 | 32,481 |
+
+  The next size up failed both times in every case (sizes were about 5% apart). In every case the code with 3 dB of safety and four fifths data did as well as the one with 1 dB and less data, to within 4%.
+- **Found on the way.**
+  1. The error-correcting code by itself, against plain noise, decodes four-fifths data when the noise leaves 0.86 of a bit and not at 0.83. That is a code that keeps about 93% of what it is given, better than the 85% this folder has always assumed.
+  2. The first trials failed on some bytes and not others at every size. Twelve bits out of 720,000 were guessed wrong with great confidence, on waves the reader thought far cleaner than they were. The reader is now never surer of a bit than a fixed limit. With that, all of them decoded.
+  3. Where the code loses (`wave/diag.py`): the best waves come out only about 20 to 22 dB above the noise, however sharp the photo. That floor is at the screen: clipping at black and white, and the screen's own unevenness. Cells that use their levels evenly do not pay for clipping, so in a sharp photo cells should still be the better choice. This has not been tested with a cell code that really decodes.
+- **What it means.**
+  1. **In simulation a real code has now returned 101,887 bytes from one still picture 375 cells wide.** It needed 4 camera pixels to a cell and a blur of 1.5, a raw photo, exact pixels and a reader told where the cells are. No phone is in this.
+  2. **At the softness the phone's dense-code results suggested (3.5), a real code returned 27 to 46 KB**, depending on how many camera pixels a cell gets. The dense code a phone only just read held 2.6 KB, and the one it missed 16.8 KB.
+  3. The size a wave code can carry falls smoothly with blur, about a third for each step from 1.5 to 2.5 to 3.5. A cell code falls off a cliff (E19: 84, 39, 17 KB).
+- **Not done.** Everything in `wave/README.md` under "Not done": finding the picture, an ordinary photo, a Mac that re-scales, and a page to show one. E25 tests one code against photos it was not designed for.
+- **Files.** `wave/wave.py`, `ldpc.py`, `trial.py`, `diag.py`, `README.md`, `results/trial.txt` and `trial.json`.
+
+### E25. One wave code, photographed many ways (simulated)
+
+- **Why.** In E24 every code was designed for the photo it was tried on. A printed or shown code is designed once, and the photo is whatever the person takes.
+- **Method.** `wave/trial.py ladder`. Five codes, each designed for one photo quality with 3 dB of safety, then each read from 28 kinds of pretend photo (3 to 4.5 camera pixels a cell, blur 1 to 4.5), twice each.
+- **Result (simulated; `wave/results/ladder.txt`).**
+
+  | Code | Bytes | Designed for (camera pixels a cell / blur) | Read from |
+  |---|---|---|---|
+  | A | 23,916 | 3.5 / 4.5 | Everything tried but one: 3.0 / 4.5. One of two at 4.0 / 1.0. |
+  | B | 33,910 | 3.5 / 3.5 | Blur up to 3.5 at 3.5 camera pixels or more; up to 2.5 at 3.0 |
+  | C | 51,120 | 3.5 / 2.5 | Blur up to 2.5 at 3.5; up to 3.0 at 4.0; up to 3.5 at 4.5; up to 2.0 at 3.0 |
+  | D | 83,212 | 3.5 / 1.5 | Blur 1.5 at 3.5; up to 2.0 at 4.0 and 4.5 |
+  | E | 97,034 | 4.0 / 1.5 | Blur up to 1.5 at 4.0; up to 2.0 at 4.5; and 3.5 / 1.0 |
+
+- **What it means.** A code reads from any photo at least as good as the one it was designed for, with one exception below. So a ladder of sizes is a real thing to offer: a small code for a casual photo and a big one for a careful one.
+- **Not as expected.** A very sharp photo (blur 1.0) sometimes failed where a slightly softer one read: code D at 3.5 / 1.0 and at 3.0 / 1.0, code A once at 4.0 / 1.0. The likely cause is the reader, which averages the photo over each cell crudely and lets detail finer than a cell fold back as noise when nothing has blurred it away. Not looked into yet.
+- **Files.** `wave/trial.py`, `wave/results/ladder.txt` and `ladder.json`.

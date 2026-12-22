@@ -31,6 +31,8 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 | The same, from a pretend ordinary iPhone photo at 1×, at three distances | 63,000 to 93,000 | Simulation only (E18, `chart/results/v2/expect.txt`). At the setting that doesn't re-scale: 98,000 to 131,000. |
 | The same, if real photos are as soft as the phone's dense-code results suggest (blur 3.5 camera pixels where the rows above assume 1.5) | 23,000 to 26,000 with cells 2 page pixels wide, 13,000 to 17,000 with cells 1 wide | Simulation only, fitted to one real result (E19) |
 | A 375 × 375 picture opened as a file instead of photographed, 64 colours | 105,000 | Arithmetic and a file test. No reader exists. |
+| The most a photo could hold whatever the reader, at 3.5 camera pixels to a cell | 133,000 at a blur of 1.5; 80,000 at 2.5; 44,000 to 52,000 at 3.5 | Computed from the model (E22). The cell-by-cell reader behind the rows above gets nine tenths of this in a sharp photo and under half in a soft one. |
+| A wave code that really returned its bytes from a pretend raw photo (data written as waves, not cells) | 101,887 with 4 camera pixels to a cell and a blur of 1.5; 89,072 at 3.5 and 1.5; 36,203 at 3.5 and 3.5 | Simulation only, but decoded bytes checked by SHA-256, not an estimate (E24). The reader was told where the cells are. |
 | How many levels of each colour a real iPhone can tell apart in a cell one page pixel wide | not known | The test picture in `chart/` measures it |
 
 The last row decides the rest. See `notes/2026-12-22-100kb-in-375-pixels.md` for the reasoning and `log.md` for every experiment.
@@ -52,6 +54,7 @@ The tool that settles it is built: a test picture and a script that reads photos
 | `prior-art.md` | Every outside source, what it was used for and how far to trust it |
 | `sim/` | Pretend-photo simulations and their results (`sim/README.md`) |
 | `chart/` | The test picture for real screens and the script that reads photos of it (`chart/README.md`) |
+| `wave/` | Wave codes: data written as waves across the picture, with a maker and a reader that return real bytes in simulation (`wave/README.md`) |
 | `photos/` | Real photos of the test picture and what was measured from them (`photos/README.md`). The original photos are kept here, by the owner's choice, and each is checked before it is committed, because this repository is public. |
 
 ## Rules for this folder
