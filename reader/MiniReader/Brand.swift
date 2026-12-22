@@ -50,7 +50,7 @@ extension ButtonStyle where Self == InkButtonStyle {
     static func ink(fill: Color, text: Color) -> InkButtonStyle { InkButtonStyle(fill: fill, text: text) }
 }
 
-/// The small logo: the mosaic, the same picture as the app's icon, on a white tile.
+/// The small logo: the same picture as the app's icon, with color to every edge.
 /// The picture is Logo in the asset catalog, drawn by tools/make-art.js.
 struct BitzyMark: View {
     var size: CGFloat = 34

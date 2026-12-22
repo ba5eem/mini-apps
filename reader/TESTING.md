@@ -17,7 +17,7 @@ open reader/MiniReader.xcodeproj
 | # | Do this | Expect |
 |---|---|---|
 | 1 | Delete the app, install, open | The welcome screen once: mosaic, headline in Fraunces, "Get started", then the home screen. The camera question comes the first time you tap "Scan a code", not before. |
-| 2 | iPhone home screen | The name is Bitzy and the icon is the mosaic with every square in colour, none grey. |
+| 2 | iPhone home screen | The name is Bitzy and the icon is rainbow squares running off every edge, with thin black lines and three white corner marks. No white border. |
 | 3 | Point at a nano app code | A full screen in the app's colour with its name and size. Nothing runs yet. |
 | 4 | Tap Open | It plays. Close it. The same code, still in view, does not pop up again. |
 | 5 | Move away for a few seconds, point again | The found screen comes back, now saying "You already have". |
@@ -35,7 +35,7 @@ open reader/MiniReader.xcodeproj
 | 16a | Scan a code from the live library, made with the new packing | The found screen, with the same size the website shows. If it says the app is damaged, Brotli unpacking in `MiniApp.swift` is the first place to look. (Scanning confirmed on 20 December 2026.) |
 | 17 | Dark mode, and Larger Text in Settings | Everything reads; nothing is cut off. |
 | 18 | VoiceOver | The found screen, cards and bar are all read out and reachable. |
-| 19 | Look at the logo beside "bitzy" at the top of the home screen | The mosaic on a white tile, the same picture as the app icon. If it is blank, the Logo picture is missing from the asset catalog. |
+| 19 | Look at the logo beside "bitzy" at the top of the home screen | The same picture as the app icon: colour to every edge, no white border. If it is blank, the Logo picture is missing from the asset catalog. |
 | 20 | Open Pet Rock, tap Rename, type a name, OK | A box asks for the name; the rock shows it. Cancel leaves the old name. |
 | 21 | Open an app that asks before deleting (for example Acrostic Builder), delete something | A Cancel/OK question appears; Cancel keeps it, OK deletes it. |
 | H1 | Open Bitzy | The home screen, not the camera: "bitzy" top left, a black "Scan a code." card with an orange button, Paste under it, then your nano apps. Two tabs at the bottom, Home and Explore. |

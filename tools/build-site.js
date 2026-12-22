@@ -82,17 +82,29 @@ function mosaic(apps, link) {
   }
   return `<svg class="mosaic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"${link ? '' : ' role="img" aria-label="The Bitzy symbol"'}>${out}</svg>`;
 }
-// The small icon, for the browser tab, beside the name and on the iPhone's home screen: the mosaic at
-// 11 by 11 with all 94 of its squares in color, once around the rainbow. The apps' own colors leave
-// gaps (few are green), so here the squares are a picture; in the big mosaic each one is a real app.
-const ICON_SQUARES = 11 * 11 - 27;
-const iconApps = () => Array.from({ length: ICON_SQUARES }, (_, i) => {
-  const h = i * 350 / ICON_SQUARES, s = [.78, .68, .84, .72][i % 4], l = [.54, .62, .48, .58, .52][i % 5];
-  const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); };
-  return { color: `#${f(0)}${f(8)}${f(4)}` };
-});
-const icon = apps => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" rx="96" fill="#fff"/><g transform="translate(60 60)">${mosaic(iconApps(apps)).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/ style="--i:\d+"/g, '')}</g></svg>`;
-exports.mosaic = mosaic; exports.loadApp = loadApp; exports.iconApps = iconApps;
+// The icon, for the browser tab, beside the name and on the iPhone's home screen: a picture in the style of
+// the mosaic, not real apps. Color runs off all four sides, in rainbow rows with thin black lines, and the
+// three corner marks sit one square in so the iPhone's rounded corners don't cut them.
+// `round` rounds the tile itself. The iPhone rounds its own, so its picture stays square.
+const icon = ({ round = 0 } = {}) => {
+  const S = 1024, N = 11, gap = 12, over = 14, black = '#0b0c0e', cell = (S + 2 * over - (N - 1) * gap) / N;
+  const n = v => +v.toFixed(1), at = i => i * (cell + gap) - over, marks = [[1, 1], [1, N - 4], [N - 4, 1]];
+  const hex = (h, s, l) => '#' + [0, 8, 4].map(v => { const k = (v + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }).join('');
+  let out = `<rect width="${S}" height="${S}" fill="${black}"/>`, i = 0;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    if (marks.some(([y, x]) => r >= y && r < y + 3 && c >= x && c < x + 3)) continue;
+    const color = hex(i * 340 / (N * N - 27), [.8, .7, .86, .74][i % 4], [.54, .61, .49, .58, .52][i % 5]); i++;
+    out += `<rect x="${n(at(c))}" y="${n(at(r))}" width="${n(cell)}" height="${n(cell)}" rx="${n(cell * .16)}" fill="${color}"/>`;
+  }
+  marks.forEach(([r, c], j) => {
+    const w = cell * 3 + gap * 2, x = at(c), y = at(r);
+    out += `<rect x="${n(x + cell * .3)}" y="${n(y + cell * .3)}" width="${n(w - cell * .6)}" height="${n(w - cell * .6)}" rx="${n(cell * .25)}" fill="${black}" stroke="#fff" stroke-width="${n(cell * .6)}"/>`
+      + `<rect x="${n(x + w / 2 - cell * .38)}" y="${n(y + w / 2 - cell * .38)}" width="${n(cell * .76)}" height="${n(cell * .76)}" rx="${n(cell * .12)}" fill="${j ? '#fff' : '#ff4d1a'}"/>`;
+  });
+  const clip = round ? `<clipPath id="tile"><rect width="${S}" height="${S}" rx="${round}"/></clipPath>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}">${clip}<g${round ? ' clip-path="url(#tile)"' : ''}>${out}</g></svg>`;
+};
+exports.mosaic = mosaic; exports.loadApp = loadApp; exports.icon = icon;
 
 // The library is one big code. It is `wide` squares across, with three 3 by 3 corners taken, so it needs this many rows.
 const rowsFor = (count, wide) => Math.ceil((count + 27) / wide);
@@ -278,7 +290,7 @@ if (require.main === module) (async () => {
   page('privacy', 'privacy/', values);
   page('get', 'get/', values);
   for (const f of STATIC) copy(`tools/site/${f}`, f);
-  write('icon.svg', icon(apps));
+  write('icon.svg', icon({ round: 229 }));
   // Codes and previews of apps that are no longer in the catalog are removed.
   const ids = new Set(apps.map(x => x.id));
   for (const [dir, ext] of [['library/a', '.json'], ['previews', '.jpg']]) {
