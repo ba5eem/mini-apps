@@ -38,7 +38,7 @@ open reader/MiniReader.xcodeproj
 | 19 | Look at the logo beside "bitzy" at the top of the home screen | The same picture as the app icon: colour to every edge, no white border. If it is blank, the Logo picture is missing from the asset catalog. |
 | 20 | Open Pet Rock, tap Rename, type a name, OK | A box asks for the name; the rock shows it. Cancel leaves the old name. |
 | 21 | Open an app that asks before deleting (for example Acrostic Builder), delete something | A Cancel/OK question appears; Cancel keeps it, OK deletes it. |
-| H1 | Open Bitzy | The home screen, not the camera: "bitzy" top left, a black "Scan a code." card with an orange button, Paste under it, then your nano apps. Two tabs at the bottom, Home and Explore. |
+| H1 | Open Bitzy | The home screen, not the camera: the logo and the name "bitzy" top left with no grey shape behind them, a black "Scan a code." card with an orange button, Paste under it, then your nano apps. Two tabs at the bottom, Home and Explore. |
 | H2 | Tap the card | The camera slides up. X at the top left closes it. |
 | H3 | With no apps (fresh install) | A panel with the small mosaic, "Nothing here yet" and "Explore the library", which switches to the Explore tab. |
 | H4 | Hold an icon, drag it, drop it on another | Edit mode, moving and folders work as before, with the card hidden while editing. |
