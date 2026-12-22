@@ -71,15 +71,18 @@ function loadPluses(apps, margin = 2) {
 }
 
 // The Bitzy symbol: a square shaped like a QR code, where every other square is one nano app in its own
-// color, in rainbow order with the greys last. It grows by itself as apps are added to the catalog.
+// color, in rainbow order with the greys last. It grows with the catalog up to 500 apps, so the squares stay
+// big enough to press. Past that it shows apps picked evenly across the rainbow, as many as fill the square.
 // --i runs from 0 to 90 however many apps there are, so the squares always light up in about a second.
 const rainbow = apps => [...apps].sort((a, b) => {
   const A = hsl(a.color), B = hsl(b.color), ga = A[1] < .12, gb = B[1] < .12;
   return ga !== gb ? ga - gb : ga ? A[2] - B[2] : A[0] - B[0] || A[2] - B[2];
 });
+const MOST = 500;
 function mosaic(apps, link) {
-  const order = rainbow(apps);
-  let N = 11; while (N * N - 27 < order.length) N++; // three 3 by 3 corners are taken
+  const all = rainbow(apps), room = n => n * n - 27; // three 3 by 3 corners are taken
+  let N = 11; while (room(N) < all.length && room(N + 1) <= MOST) N++;
+  const shown = Math.min(all.length, room(N)), order = Array.from({ length: shown }, (_, i) => all[Math.floor(i * all.length / shown)]);
   const size = 520, gap = 7, cell = (size - gap * (N - 1)) / N, at = i => (i * (cell + gap)).toFixed(1), n = v => v.toFixed(1);
   const corners = [[0, 0], [0, N - 3], [N - 3, 0]];
   let out = '', i = 0;
@@ -279,8 +282,8 @@ function page(name, dir, values) {
 <link rel="stylesheet" href="${ROOT}style.css">${extra.filter(f => f.endsWith('.css')).map(f => `\n<link rel="stylesheet" href="${ROOT}${f}">`).join('')}
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="logo" href="${ROOT}"><img src="${ROOT}icon.svg" alt="">bitzy</a><nav aria-label="Main">${a('library/', `All ${values.WALL} nano apps`)}<a href="${ROOT}#places">For your business</a>${a('get/', 'Get Mini Reader', 'get-it')}</nav></header>
-${body}<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer">${FOOT.map(([to, label]) => a(to, label)).join('')}<a href="${ROOT}about/#support">Support</a><a href="${ROOT}about/#hire">Hire me</a><a href="${REPO}">GitHub</a></nav><p class="mono">{{WEIGHT}}</p></footer>
+<header class="bar"><a class="logo" href="${ROOT}"><img src="${ROOT}icon.svg" alt="">bitzy</a><nav aria-label="Main">${a('library/', `<span><span class="roomy">All </span>${values.MANY} <span class="roomy">nano </span>apps</span>`)}<a class="roomy" href="${ROOT}#places">For your business</a>${a('get/', 'Get Mini Reader', 'get-it')}</nav></header>
+${body}<footer><p>Designed and built by <a href="https://cyclebyte.dev">CycleByte</a></p><nav aria-label="Footer">${FOOT.map(([to, label]) => a(to, label)).join('')}<a href="${ROOT}#places">For your business</a><a href="${ROOT}about/#support">Support</a><a href="${ROOT}about/#hire">Hire me</a><a href="${REPO}">GitHub</a></nav><p class="mono">{{WEIGHT}}</p></footer>
 ${extra.filter(f => f.endsWith('.js')).map(f => `<script src="${ROOT}${f}" defer></script>\n`).join('')}</body>
 </html>
 `.replace(/\{\{(\w+)\}\}/g, (m, key) => {
@@ -294,7 +297,7 @@ ${extra.filter(f => f.endsWith('.js')).map(f => `<script src="${ROOT}${f}" defer
   // What a first visit downloads: this page, its styles and scripts and the two fonts. Pictures come on top.
   const shared = ['style.css', ...extra, ...later.filter(f => !/LICENSE$/.test(f)), 'fraunces.woff2', 'fraunces-italic.woff2'].reduce((n, f) => n + fs.statSync(path.join(root, 'tools/site', f)).size, 0);
   const kb = Math.round((Buffer.byteLength(named) + shared) / 1000);
-  write(`${dir}index.html`, named.replace('{{WEIGHT}}', `This page weighs ${kb} KB before pictures. All ${values.ALL} nano apps together weigh ${values.TOTAL_KB} KB.`));
+  write(`${dir}index.html`, named.replace('{{WEIGHT}}', `This page weighs ${kb} KB before pictures. All ${values.MANY} nano apps together weigh ${values.TOTAL_KB} KB.`));
   pages.push(url);
 }
 
@@ -302,7 +305,7 @@ if (require.main === module) (async () => {
   const apps = [];
   for (const entry of JSON.parse(read('apps/catalog.json'))) apps.push(await loadApp(entry));
   for (const a of apps) console.log(`${a.title}: ${a.kb} KB`);
-  const pluses = loadPluses(apps), shelf = libraryVersion === 3 ? pluses : [], wall = apps.length + shelf.length;
+  const pluses = loadPluses(apps), shelf = libraryVersion === 3 ? pluses : [];
   const count = kind => apps.filter(a => a.kind === kind).length;
   const app = id => { const a = apps.find(a => a.id === id); if (!a) throw new Error(`The home page shows ${id}, which isn't in the catalog`); return a; };
   // The small code for people who don't have the reader yet. It goes to a page here, so printed codes
@@ -318,7 +321,8 @@ if (require.main === module) (async () => {
   if (apps.some(a => a.bytes >= 2000)) throw new Error('A nano app is 2 KB or more. Change "under 2 KB" in tools/site/home.html.');
 
   const values = {
-    ALL: apps.length, WALL: wall, PLUS: pluses.length, GAMES: count('game'), UTILITIES: count('utility'), SAMPLES: count('sample'), HARDWARE: [...apps, ...shelf].filter(a => a.uses).length,
+    // How many apps there are, said roughly (1000+, then 1500+), because the library keeps growing.
+    MANY: `${Math.floor(apps.length / 500) * 500}+`, PLUS: pluses.length, GAMES: count('game'), UTILITIES: count('utility'), SAMPLES: count('sample'), HARDWARE: [...apps, ...shelf].filter(a => a.uses).length,
     BIGGEST: Math.max(...apps.map(a => a.kb)).toFixed(1), LIMIT: LIMIT.toLocaleString('en-US'),
     TOTAL_KB: Math.round(apps.reduce((n, a) => n + a.bytes, 0) / 1000),
     MAIL_IDEA: `mailto:${EMAIL}?subject=${encodeURIComponent('A nano app for my place')}&amp;body=${encodeURIComponent('My place:\n\nWhat people do while they wait:\n\nMy idea, if I have one:\n')}`,
