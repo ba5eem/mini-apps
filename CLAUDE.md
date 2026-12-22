@@ -37,7 +37,7 @@ npm run deploy
   - Version 3 (`tools/site/library3.html`, `library3.css`, `library3.js`, `library3d.js`): a 3D cube of small cubes, four per app, that scrolling turns into a wall of app tiles. It uses Three.js, copied into `tools/site/three/` with its licence; nothing is loaded from another site. Without WebGL the page falls back to the search and the list by name.
   - Version 2 (`library2.*`): one flat code, a square per app, made by `library()` in `tools/build-site.js`.
   - Both: each app's QR code is written to `site/library/a/<id>.json` and drawn only when the app is opened. Keep them working with a keyboard and with reduced motion.
-- The mosaic on the home page is drawn by `mosaic()` in `tools/build-site.js` from the catalog. After adding apps, run `node tools/make-art.js` to redraw the link preview picture (needs Playwright).
+- The mosaic on the home page is drawn by `mosaic()` in `tools/build-site.js` from the catalog. It shows at most 500 apps, so its squares stay big enough to press. The site says how many apps there are roughly (`{{MANY}}`, now 1000+), never the exact count. After adding apps, run `node tools/make-art.js` to redraw the link preview picture (needs Playwright).
 - Every number on the site comes from the build. Don't type sizes or counts into templates.
 - Keep the `miniapp:` prefix and the `/get/` page address. Printed codes depend on both.
 - The `/idea/` page sends nothing itself. It opens GitHub's own form (`.github/ISSUE_TEMPLATE/app-idea.yml`, label `app idea`) with the answers filled in; keep the field names in the page and the form the same. Anything that posts for the visitor would need a server and a secret, so ask first.
