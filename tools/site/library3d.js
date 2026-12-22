@@ -128,6 +128,13 @@ export default function start({ apps, calm, fits, open, isOpen }) {
   let cols, rows, fitD, visH, topM, overW = 0, overPx = 0, wallTop, yc0, sideways, vw = 1, vh = 1, dirty = true, started = false;
   // The frames stop while the wall is at rest. Anything that changes the picture calls this to start them again.
   function poke() { if (started && !running) { clock.getDelta(); frame(); } }
+  // The place each app has in the wall, counted from the top left, and the app in each place. Where the wall
+  // runs on down the page, the apps that match a search come first, or they would be out of sight.
+  let runsOn = false; const place = new Int32Array(NA), inPlace = new Int32Array(NA);
+  function arrange() {
+    const all = apps.map((_, j) => j), first = runsOn ? all.filter(j => fits(apps[j])) : all, rest = runsOn ? all.filter(j => !fits(apps[j])) : [];
+    first.concat(rest).forEach((j, k) => { place[j] = k; inPlace[k] = j; });
+  }
   function drawArt() {
     const cell = Math.min(64, Math.floor(4096 / Math.max(cols, rows)));
     art.width = cols * cell; art.height = rows * cell;
@@ -136,7 +143,7 @@ export default function start({ apps, calm, fits, open, isOpen }) {
     actx.font = `${Math.round(cell * .47)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
     apps.forEach((a, j) => {
       actx.globalAlpha = fits(a) ? 1 : .1;
-      actx.fillText(a.i, (j % cols + .5) * cell, (((j / cols) | 0) + .54) * cell);
+      actx.fillText(a.i, (place[j] % cols + .5) * cell, (((place[j] / cols) | 0) + .54) * cell);
     });
     artTex.needsUpdate = true; dirty = true; poke();
   }
@@ -148,7 +155,8 @@ export default function start({ apps, calm, fits, open, isOpen }) {
     camera.aspect = vw / vh; camera.updateProjectionMatrix();
     sideways = camera.aspect > 1;
     const t = Math.tan(camera.fov * Math.PI / 360), top = Math.min(.45, (pick.offsetHeight + 16) / vh), foot = 36 / vh;
-    if (vw < 700 || touch) {                               // for a finger: big tiles, and the wall runs on down the page
+    runsOn = vw < 700 || touch; arrange();
+    if (runsOn) {                               // for a finger: big tiles, and the wall runs on down the page
       cols = Math.max(8, Math.floor(vw / 40)); rows = Math.ceil(NA / cols);
       fitD = (cols * TP / 2 + .12) / (t * camera.aspect);
     } else {                                               // the whole wall fits the screen
@@ -162,7 +170,7 @@ export default function start({ apps, calm, fits, open, isOpen }) {
     show.style.height = `${(STORY + 1) * vh + overPx}px`;
     seed = 99;
     for (let j = 0; j < NA; j++) {
-      const c = j % cols, r = (j / cols) | 0;
+      const c = place[j] % cols, r = (place[j] / cols) | 0;
       const x = (c - (cols - 1) / 2) * TP, y = wallTop - (r + .5) * TP;
       D.set([x, y, 0], j * 3);
       const dy = Math.max(-visH * .7, Math.min(visH * .7, (y - yc0) * 1.25));
@@ -238,10 +246,10 @@ export default function start({ apps, calm, fits, open, isOpen }) {
     const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
     if (step) {
       e.preventDefault(); tip.style.opacity = 0;
-      let j = hover < 0 ? (step > 0 ? -1 : NA) : hover;
-      if (hover < 0 && Math.abs(step) > 1) j = step > 0 ? -step : NA - 1 - step;
-      do j += step; while (j >= 0 && j < NA && !fits(apps[j]));
-      if (j >= 0 && j < NA) { setHover(j); said.textContent = label(j); }
+      let k = hover < 0 ? (step > 0 ? -1 : NA) : place[hover];
+      if (hover < 0 && Math.abs(step) > 1) k = step > 0 ? -step : NA - 1 - step;
+      do k += step; while (k >= 0 && k < NA && !fits(apps[inPlace[k]]));
+      if (k >= 0 && k < NA) { setHover(inPlace[k]); said.textContent = label(inPlace[k]); }
     } else if ((e.key === 'Enter' || e.key === ' ') && hover >= 0) { e.preventDefault(); open(apps[hover].id); }
   });
   canvas.addEventListener('blur', () => setHover(-1));
@@ -337,7 +345,7 @@ export default function start({ apps, calm, fits, open, isOpen }) {
 
   return {
     // The search or a category button changed what is showing.
-    refresh() { if (hover >= 0 && !fits(apps[hover])) hover = -1; drawArt(); },
+    refresh() { if (hover >= 0 && !fits(apps[hover])) hover = -1; if (!runsOn) return drawArt(); layout(); if (live()) toWall(false); },
     // Light up a few tiles in turn, then call back.
     hop(ids, done) {
       let i = 0;
