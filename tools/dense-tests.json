@@ -1,5 +1,5 @@
 {
-  "about": "Simulated only: pretend photos from tools/dense-sim-photo.py, which is the camera of tools/color-sim.py. No real camera has seen a dense code. ok/photos: how many photos gave back exactly the bytes put in.",
+  "about": "Simulated only: pretend photos from tools/dense-sim-photo.py, which is the camera of tools/color-sim.py. What a real phone has read is in reader/TESTING.md. ok/photos: how many photos gave back exactly the bytes put in.",
   "levels": {
     "mild": {
       "ppc": 4,
@@ -68,6 +68,66 @@
       "quality": 95,
       "subsampling": 0,
       "mosaic": 1
+    },
+    "bowed": {
+      "ppc": 3,
+      "blur": 1,
+      "noise": 0.025,
+      "tilt": 0.04,
+      "turn": 8,
+      "dim": [
+        0.7,
+        0.9
+      ],
+      "quality": 95,
+      "subsampling": 0,
+      "bow": -0.015
+    },
+    "light": {
+      "ppc": 3,
+      "blur": 1,
+      "noise": 0.025,
+      "tilt": 0.04,
+      "turn": 8,
+      "dim": [
+        0.7,
+        0.9
+      ],
+      "quality": 95,
+      "subsampling": 0,
+      "light": 1
+    },
+    "glare": {
+      "ppc": 3,
+      "blur": 1,
+      "noise": 0.025,
+      "tilt": 0.04,
+      "turn": 8,
+      "dim": [
+        0.7,
+        0.9
+      ],
+      "quality": 95,
+      "subsampling": 0,
+      "light": 1,
+      "haze": 0.08
+    },
+    "together": {
+      "ppc": 4,
+      "blur": 1.2,
+      "noise": 0.015,
+      "tilt": 0.04,
+      "turn": 8,
+      "dim": [
+        0.7,
+        0.9
+      ],
+      "quality": 90,
+      "subsampling": 2,
+      "light": 1,
+      "haze": 0.05,
+      "bow": -0.01,
+      "mosaic": 1
     }
   },
   "level_notes": {
@@ -75,7 +135,11 @@
     "video": "medium, but JPEG 85 with colour at half resolution (color-sim.py video frame)",
     "sensor": "medium, plus a sensor that sees one colour per pixel (Bayer) and fills in the rest",
     "harsh": "2.5 pixels a cell, more blur, grain, tilt and colour mixing, and an unknown tone curve",
-    "mild": "4 pixels a cell, less of everything"
+    "mild": "4 pixels a cell, less of everything",
+    "bowed": "medium, and a lens that bows straight lines",
+    "light": "medium, but colours mix and blur as light does, not as pixel values do",
+    "glare": "light, and 8% of white shining on the glass, so that black is grey",
+    "together": "4 pixels a cell: bowed, blurred as light, 5% glare, one colour per sensor pixel, JPEG 90 with colour at half resolution"
   },
   "baseline": {
     "code": "colour code (3 QR codes)",
@@ -162,6 +226,22 @@
           "photos": 20
         },
         "sensor": {
+          "ok": 20,
+          "photos": 20
+        },
+        "bowed": {
+          "ok": 20,
+          "photos": 20
+        },
+        "light": {
+          "ok": 20,
+          "photos": 20
+        },
+        "glare": {
+          "ok": 20,
+          "photos": 20
+        },
+        "together": {
           "ok": 20,
           "photos": 20
         }
@@ -255,6 +335,22 @@
         "sensor": {
           "ok": 20,
           "photos": 20
+        },
+        "bowed": {
+          "ok": 20,
+          "photos": 20
+        },
+        "light": {
+          "ok": 20,
+          "photos": 20
+        },
+        "glare": {
+          "ok": 20,
+          "photos": 20
+        },
+        "together": {
+          "ok": 20,
+          "photos": 20
         }
       }
     },
@@ -314,6 +410,22 @@
           "photos": 20
         },
         "sensor": {
+          "ok": 20,
+          "photos": 20
+        },
+        "bowed": {
+          "ok": 20,
+          "photos": 20
+        },
+        "light": {
+          "ok": 20,
+          "photos": 20
+        },
+        "glare": {
+          "ok": 20,
+          "photos": 20
+        },
+        "together": {
           "ok": 20,
           "photos": 20
         }
@@ -406,6 +518,22 @@
         "sensor": {
           "ok": 20,
           "photos": 20
+        },
+        "bowed": {
+          "ok": 20,
+          "photos": 20
+        },
+        "light": {
+          "ok": 20,
+          "photos": 20
+        },
+        "glare": {
+          "ok": 20,
+          "photos": 20
+        },
+        "together": {
+          "ok": 18,
+          "photos": 20
         }
       }
     },
@@ -466,6 +594,22 @@
         "sensor": {
           "ok": 15,
           "photos": 20
+        },
+        "bowed": {
+          "ok": 20,
+          "photos": 20
+        },
+        "light": {
+          "ok": 8,
+          "photos": 20
+        },
+        "glare": {
+          "ok": 0,
+          "photos": 5
+        },
+        "together": {
+          "ok": 0,
+          "photos": 5
         }
       }
     },
@@ -616,6 +760,22 @@
         "sensor": {
           "ok": 20,
           "photos": 20
+        },
+        "bowed": {
+          "ok": 20,
+          "photos": 20
+        },
+        "light": {
+          "ok": 20,
+          "photos": 20
+        },
+        "glare": {
+          "ok": 20,
+          "photos": 20
+        },
+        "together": {
+          "ok": 20,
+          "photos": 20
         }
       }
     },
@@ -666,7 +826,7 @@
           "photos": 50
         },
         "harsh": {
-          "ok": 13,
+          "ok": 14,
           "photos": 20
         },
         "video": {
@@ -704,6 +864,22 @@
           "photos": 20
         },
         "sensor": {
+          "ok": 20,
+          "photos": 20
+        },
+        "bowed": {
+          "ok": 20,
+          "photos": 20
+        },
+        "light": {
+          "ok": 20,
+          "photos": 20
+        },
+        "glare": {
+          "ok": 20,
+          "photos": 20
+        },
+        "together": {
           "ok": 20,
           "photos": 20
         }
@@ -764,6 +940,22 @@
           "photos": 20
         },
         "sensor": {
+          "ok": 20,
+          "photos": 20
+        },
+        "bowed": {
+          "ok": 20,
+          "photos": 20
+        },
+        "light": {
+          "ok": 20,
+          "photos": 20
+        },
+        "glare": {
+          "ok": 20,
+          "photos": 20
+        },
+        "together": {
           "ok": 20,
           "photos": 20
         }
@@ -856,6 +1048,22 @@
         "sensor": {
           "ok": 20,
           "photos": 20
+        },
+        "bowed": {
+          "ok": 20,
+          "photos": 20
+        },
+        "light": {
+          "ok": 20,
+          "photos": 20
+        },
+        "glare": {
+          "ok": 20,
+          "photos": 20
+        },
+        "together": {
+          "ok": 20,
+          "photos": 20
         }
       }
     },
@@ -916,6 +1124,22 @@
         "sensor": {
           "ok": 16,
           "photos": 20
+        },
+        "bowed": {
+          "ok": 20,
+          "photos": 20
+        },
+        "light": {
+          "ok": 14,
+          "photos": 20
+        },
+        "glare": {
+          "ok": 9,
+          "photos": 20
+        },
+        "together": {
+          "ok": 0,
+          "photos": 5
         }
       }
     },
@@ -1116,7 +1340,7 @@
           "photos": 50
         },
         "harsh": {
-          "ok": 12,
+          "ok": 11,
           "photos": 20
         },
         "video": {
@@ -1903,7 +2127,7 @@
         "bytes": 38406,
         "pixels_per_cell": 2.0865,
         "result": {
-          "ok": 12,
+          "ok": 13,
           "photos": 20
         }
       },
@@ -2169,8 +2393,8 @@
   },
   "arcade": {
     "file": "apps/beam/arcade.html",
-    "page_bytes": 57255,
-    "packed_bytes": 16751,
+    "page_bytes": 56816,
+    "packed_bytes": 17355,
     "code": {
       "code": "dense",
       "cells": 177,
@@ -2200,8 +2424,24 @@
       "sensor": {
         "ok": 20,
         "photos": 20
+      },
+      "bowed": {
+        "ok": 20,
+        "photos": 20
+      },
+      "light": {
+        "ok": 20,
+        "photos": 20
+      },
+      "glare": {
+        "ok": 20,
+        "photos": 20
+      },
+      "together": {
+        "ok": 17,
+        "photos": 20
       }
     }
   },
-  "seconds": 2881
+  "seconds": 2494
 }

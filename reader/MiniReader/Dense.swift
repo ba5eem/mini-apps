@@ -75,37 +75,70 @@ nonisolated enum Dense {
     private static let seedScramble: UInt32 = 0xC2B2_AE35, seedLDPC: UInt32 = 0x27D4_EB2F
     /// How many dark shapes to try as the frame. A photo has other dark things in it.
     private static let candidates = 6
+    /// How dark counts as dark, as a share of the brightest part. Glare on a screen turns its black grey, and
+    /// the frame then breaks up at the first of these, so the higher ones are tried if nothing read.
+    private static let cuts = [0.4, 0.55, 0.7]
 
     /// The bytes a dense code in a picture holds. `pixels` is `width` x `height` pixels of `step` bytes
     /// each, red, green and blue first.
     static func read(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) throws(Miss) -> Data {
         guard width > 8, height > 8, step >= 3, pixels.count >= width * height * step else { throw .noCode }
-        let picture = Picture(pixels: pixels, w: width, h: height, step: step), shapes = shapes(picture)
+        let picture = Picture(pixels: pixels, w: width, h: height, step: step)
         var miss = Miss.noCode
-        for rank in 0..<min(candidates, shapes.blobs.count) {
-            guard let corners = locate(picture, shapes, rank: rank) else { continue }
-            let across = cellsAcross(picture, corners)
-            // The first frame found is the likeliest, so it is the one a miss reports.
-            if miss.stage == .noCode {
+        for cut in cuts {
+            let shapes = shapes(picture, cut: cut)
+            for rank in 0..<min(candidates, shapes.blobs.count) {
+                guard let corners = locate(picture, shapes, rank: rank) else { continue }
+                let across = cellsAcross(picture, corners)
                 let side = hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y)
-                miss = Miss(stage: .noHeader, across: across, pixels: across > 0 ? Int((side / Double(across)).rounded()) : 0)
+                // The first frame found is the likeliest, so it is the one a miss reports.
+                if miss.stage == .noCode {
+                    miss = Miss(stage: .noHeader, across: across, pixels: across > 0 ? Int((side / Double(across)).rounded()) : 0)
+                }
+                guard across > 2 * rings else { continue }
+                let raw = sample(picture, corners, across)
+                guard let head = header(raw, across) else { continue }
+                miss = Miss(stage: .unreadable, across: across, pixels: Int((side / Double(across)).rounded()), m: head.m, r: head.r)
+                let found = read(picture, corners, across, head, flat: raw)
+                if let data = found.data { return data }
+                miss.scatter = found.scatter
+                throw miss
             }
-            guard across > 2 * rings else { continue }
-            let raw = sample(picture, corners, across)
-            guard let head = header(raw, across) else { continue }
-            let side = hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y)
-            miss = Miss(stage: .unreadable, across: across, pixels: Int((side / Double(across)).rounded()), m: head.m, r: head.r)
-            var upright = [Float](repeating: 0, count: raw.count)
-            for cell in 0..<across * across {
-                let from = turned(cell, across, head.turn) * 3
-                upright[cell * 3] = raw[from]; upright[cell * 3 + 1] = raw[from + 1]; upright[cell * 3 + 2] = raw[from + 2]
-            }
-            let found = decode(upright, across, head)
-            if let data = found.data { return data }
-            miss.scatter = found.scatter
-            throw miss
         }
         throw miss
+    }
+
+    /// The bytes of a code whose corners and header are known. `flat` is the colour of every cell, taking
+    /// the picture to be flat.
+    ///
+    /// The known cells say whether the picture is clearer taken as flat or as bent (see `bending`), and then
+    /// whether it is clearer as pixel values or as light. Both of those are decoded if need be, the clearer
+    /// first; the CRC-32 has the last word.
+    private static func read(_ picture: Picture, _ corners: [Point], _ across: Int, _ head: Header, flat: [Float]) -> (data: Data?, scatter: [Int]) {
+        func upright(_ raw: [Float]) -> [Float] {
+            var out = [Float](repeating: 0, count: raw.count)
+            for cell in 0..<across * across {
+                let from = turned(cell, across, head.turn) * 3
+                out[cell * 3] = raw[from]; out[cell * 3 + 1] = raw[from + 1]; out[cell * 3 + 2] = raw[from + 2]
+            }
+            return out
+        }
+        var bend = bending(picture, corners, across, head)
+        var plain = upright(flat), doubt = decode(plain, across, head, measure: true).doubt
+        if let bent = bend {
+            let samples = upright(sample(picture, corners, across, bend: bent)), other = decode(samples, across, head, measure: true).doubt
+            if other < doubt { plain = samples; doubt = other } else { bend = nil }
+        }
+        let lit = upright(sample(picture, corners, across, bend: bend, light: true))
+        let litFirst = decode(lit, across, head, light: true, measure: true).doubt < doubt
+        var scatter: [Int] = []
+        for light in [litFirst, !litFirst] {
+            let found = decode(light ? lit : plain, across, head, light: light)
+            if let data = found.data { return (data, found.scatter) }
+            // The scatter is a share of the gap between strengths, which only pixel values have evenly spaced.
+            if !light { scatter = found.scatter }
+        }
+        return (nil, scatter)
     }
 
     /// A place in a picture, in pixels from its top left corner.
@@ -121,7 +154,7 @@ nonisolated enum Dense {
     /// first. A small copy of a photograph is enough to find them in.
     static func frames(_ pixels: [UInt8], width: Int, height: Int, step: Int = 3) -> [Box] {
         guard width > 8, height > 8, step >= 3, pixels.count >= width * height * step else { return [] }
-        let blobs = shapes(Picture(pixels: pixels, w: width, h: height, step: step)).blobs.prefix(candidates)
+        let picture = Picture(pixels: pixels, w: width, h: height, step: step)
         // A code is about square and whole. The dark edge of a laptop's screen, or a dark table, is
         // often the biggest shape in a photograph, and is neither.
         func likely(_ b: Blob) -> Bool {
@@ -129,9 +162,19 @@ nonisolated enum Dense {
             return shape > 0.75 && shape < 1.34 && b.x > 0 && b.y > 0 && b.x + b.width < width - 1 && b.y + b.height < height - 1
         }
         // Of the likely ones the smallest goes first: a code sits inside a screen, never round one.
-        return (blobs.filter(likely).reversed() + blobs.filter { !likely($0) }).map {
-            Box(x: Double($0.x), y: Double($0.y), width: Double($0.width), height: Double($0.height))
+        var boxes: [Box] = []
+        for cut in cuts {
+            let blobs = shapes(picture, cut: cut).blobs.prefix(candidates)
+            for b in blobs.filter(likely).reversed() + blobs.filter({ !likely($0) }) {
+                let box = Box(x: Double(b.x), y: Double(b.y), width: Double(b.width), height: Double(b.height))
+                // The same shape turns up at every cut, a pixel or two bigger each time.
+                let near = 0.05 * box.longer
+                if !boxes.contains(where: { abs($0.x - box.x) <= near && abs($0.y - box.y) <= near && abs($0.width - box.width) <= near && abs($0.height - box.height) <= near }) {
+                    boxes.append(box)
+                }
+            }
         }
+        return boxes
     }
 
     /// Reads the dense code in a photograph `width` by `height` pixels, a part at a time. `cut` gives the
@@ -400,17 +443,29 @@ nonisolated enum Dense {
         let pixels: [UInt8], w: Int, h: Int, step: Int
 
         /// The colour at a place between pixels, as red, green and blue.
-        func colour(_ x: Double, _ y: Double) -> (Double, Double, Double) {
+        /// `values` is what each value of a pixel counts as: itself, or an amount of light.
+        func colour(_ x: Double, _ y: Double, as values: [Double] = Dense.plain) -> (Double, Double, Double) {
             let px = min(Double(w) - 1.001, max(0, x)), py = min(Double(h) - 1.001, max(0, y))
             let xi = Int(px), yi = Int(py), fx = px - Double(xi), fy = py - Double(yi), i = (yi * w + xi) * step, down = w * step
             return pixels.withUnsafeBufferPointer { p in
-                func channel(_ c: Int) -> Double {
-                    (Double(p[i + c]) * (1 - fx) + Double(p[i + step + c]) * fx) * (1 - fy)
-                        + (Double(p[i + down + c]) * (1 - fx) + Double(p[i + down + step + c]) * fx) * fy
+                values.withUnsafeBufferPointer { values in
+                    func at(_ i: Int) -> Double { values[Int(p[i])] }
+                    func channel(_ c: Int) -> Double {
+                        (at(i + c) * (1 - fx) + at(i + step + c) * fx) * (1 - fy) + (at(i + down + c) * (1 - fx) + at(i + down + step + c) * fx) * fy
+                    }
+                    return (channel(0), channel(1), channel(2))
                 }
-                return (channel(0), channel(1), channel(2))
             }
         }
+    }
+
+    /// A pixel's value as it is.
+    private static let plain = (0..<256).map { Double($0) }
+    /// A pixel's value as an amount of light, 0 to 1. Pixel values are not light: a screen and a camera both
+    /// store it on a curve (this is the sRGB one, which a phone's photo is close to). A lens blurs light.
+    private static let light = (0..<256).map { value in
+        let v = Double(value) / 255
+        return Double(Float(v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4)))
     }
 
     /// The four corners of the frame's outer edge, clockwise, to a fraction of a pixel. `rank` picks
@@ -441,7 +496,7 @@ nonisolated enum Dense {
         var x: Int, y: Int, width: Int, height: Int
     }
 
-    private static func shapes(_ picture: Picture) -> Shapes {
+    private static func shapes(_ picture: Picture, cut: Double) -> Shapes {
         let w = picture.w, h = picture.h, step = picture.step, count = w * h
         var top = [UInt8](repeating: 0, count: count), grey = [Float](repeating: 0, count: count), histogram = [Int](repeating: 0, count: 256)
         picture.pixels.withUnsafeBufferPointer { p in
@@ -456,7 +511,7 @@ nonisolated enum Dense {
             if Double(seen) >= Double(count) * 0.1 { break }
             bright -= 1
         }
-        let dark = Double(bright) * 0.4
+        let dark = Double(bright) * cut
         var label = [Int32](repeating: 0, count: count), stack = [Int32](repeating: 0, count: count)
         var blobs: [Blob] = []
         var id: Int32 = 0
@@ -615,19 +670,21 @@ nonisolated enum Dense {
         return best
     }
 
-    /// The colour of the picture at each cell: the mean of 4 x 4 places spread over the cell.
-    private static func sample(_ picture: Picture, _ corners: [Point], _ across: Int) -> [Float] {
-        let H = homography(corners), sub = 4
+    /// The colour of the picture at each cell: the mean of 4 x 4 places spread over the cell. `bend` says
+    /// how far the picture is off at a place in the code; without it, the picture is taken to be flat.
+    private static func sample(_ picture: Picture, _ corners: [Point], _ across: Int, bend: Bend? = nil, light: Bool = false) -> [Float] {
+        let H = homography(corners), sub = 4, values = light ? Dense.light : plain
         var out = [Float](repeating: 0, count: across * across * 3)
         for y in 0..<across {
             for x in 0..<across {
                 var r = 0.0, g = 0.0, b = 0.0
+                let off = bend?.at(Double(x) + 0.5, Double(y) + 0.5) ?? Point(x: 0, y: 0)
                 for sy in 0..<sub {
                     for sx in 0..<sub {
-                        let u = (Double(x) + 0.5 + (Double(sx) + 0.5) / Double(sub) - 0.5) / Double(across)
-                        let v = (Double(y) + 0.5 + (Double(sy) + 0.5) / Double(sub) - 0.5) / Double(across)
+                        let u = (Double(x) + 0.5 + off.x + (Double(sx) + 0.5) / Double(sub) - 0.5) / Double(across)
+                        let v = (Double(y) + 0.5 + off.y + (Double(sy) + 0.5) / Double(sub) - 0.5) / Double(across)
                         let d = H[6] * u + H[7] * v + 1
-                        let c = picture.colour((H[0] * u + H[1] * v + H[2]) / d, (H[3] * u + H[4] * v + H[5]) / d)
+                        let c = picture.colour((H[0] * u + H[1] * v + H[2]) / d, (H[3] * u + H[4] * v + H[5]) / d, as: values)
                         r += c.0; g += c.1; b += c.2
                     }
                 }
@@ -636,6 +693,113 @@ nonisolated enum Dense {
             }
         }
         return out
+    }
+
+    // MARK: How the picture bends
+
+    /// How far, in cells, the picture is off from where the corners say, at each place in the code: a smooth
+    /// surface over the code, cubic, as a lens needs.
+    private struct Bend {
+        static let terms = 10
+        let across: Int
+        /// The weights of each term, for right and for down.
+        var weights = [Double](repeating: 0, count: terms * 2)
+
+        func basis(_ x: Double, _ y: Double) -> [Double] {
+            let u = x / Double(across) * 2 - 1, v = y / Double(across) * 2 - 1
+            return [1, u, v, u * u, u * v, v * v, u * u * u, u * u * v, u * v * v, v * v * v]
+        }
+
+        func at(_ x: Double, _ y: Double) -> Point {
+            let f = basis(x, y)
+            var a = 0.0, b = 0.0
+            for i in 0..<Self.terms { a += weights[i * 2] * f[i]; b += weights[i * 2 + 1] * f[i] }
+            return (a, b)
+        }
+    }
+
+    /// How the picture bends between the corners. A lens bows straight lines, so in a big code the cells far
+    /// from the corners are not quite where the corners say. The cells of known colour are spread all over
+    /// the code, so they show it: the code is cut into tiles, and each tile's known cells are looked for a
+    /// little to every side, in all three colours, until they match best. A smooth surface goes through what
+    /// the tiles say, trusting the ones that sit off it less. Done twice, the second time finer.
+    /// Nil when too few tiles matched.
+    private static func bending(_ picture: Picture, _ corners: [Point], _ across: Int, _ head: Header) -> Bend? {
+        let n = across - 2 * rings
+        guard n >= 8, !head.marker || n >= markMinimum else { return nil }
+        let H = homography(corners), plan = Plan(n: n, m: head.m, r: head.r, marker: head.marker)
+        let G = max(4, Int((Double(n) / 22).rounded())), terms = Bend.terms
+        func look(_ x: Double, _ y: Double) -> (Double, Double, Double) {
+            let u = x / Double(across), v = y / Double(across), d = H[6] * u + H[7] * v + 1
+            return picture.colour((H[0] * u + H[1] * v + H[2]) / d, (H[3] * u + H[4] * v + H[5]) / d)
+        }
+        var tiles = [[(x: Double, y: Double, pilot: Int)]](repeating: [], count: G * G)
+        for (i, cell) in plan.pilots.enumerated() {
+            let at = turned(cell, across, head.turn), x = at % across, y = at / across
+            func tile(_ k: Int) -> Int { min(G - 1, (k - rings) * G / n) }
+            tiles[tile(y) * G + tile(x)].append((Double(x) + 0.5, Double(y) + 0.5, i))
+        }
+        /// Where between three points a parabola peaks.
+        func top(_ a: Double, _ b: Double, _ c: Double) -> Double {
+            let d = a - 2 * b + c
+            return d < -1e-9 ? 0.5 * (a - c) / d : 0
+        }
+        var bend = Bend(across: across)
+        for (reach, step) in [(1.5, 0.25), (0.5, 0.125)] {
+            let R = Int((reach / step).rounded()), W = 2 * R + 1
+            var marks: [(x: Double, y: Double, right: Double, down: Double)] = []
+            for tile in tiles where tile.count >= 8 {
+                let N = Double(tile.count)
+                let from = tile.map { p -> Point in let d = bend.at(p.x, p.y); return (p.x + d.x, p.y + d.y) }
+                var score = [Double](repeating: 0, count: W * W)
+                for j in 0..<W {
+                    for i in 0..<W {
+                        // For each colour: sums of what is seen, what was sent, their squares and their product.
+                        var s = [Double](repeating: 0, count: 15)
+                        for (t, p) in tile.enumerated() {
+                            let seen = look(from[t].x + Double(i - R) * step, from[t].y + Double(j - R) * step)
+                            for c in 0..<3 {
+                                let a = c == 0 ? seen.0 : c == 1 ? seen.1 : seen.2, b = Double(plan.pilotLevels[p.pilot * 3 + c]), k = c * 5
+                                s[k] += a; s[k + 1] += b; s[k + 2] += a * a; s[k + 3] += b * b; s[k + 4] += a * b
+                            }
+                        }
+                        for k in stride(from: 0, to: 15, by: 5) {
+                            let seen = s[k + 2] - s[k] * s[k] / N, sent = s[k + 3] - s[k + 1] * s[k + 1] / N
+                            score[j * W + i] += (s[k + 4] - s[k] * s[k + 1] / N) / max(1e-9, seen * sent).squareRoot() / 3
+                        }
+                    }
+                }
+                var best = 0
+                for k in 1..<W * W where score[k] > score[best] { best = k }
+                let i = best % W, j = best / W
+                // No match, or one that may go on past where we looked.
+                if score[best] < 0.4 || i == 0 || j == 0 || i == W - 1 || j == W - 1 { continue }
+                var cx = 0.0, cy = 0.0
+                for p in tile { cx += p.x; cy += p.y }
+                cx /= N; cy /= N
+                let d = bend.at(cx, cy)
+                marks.append((cx, cy, d.x + (Double(i - R) + top(score[best - 1], score[best], score[best + 1])) * step,
+                              d.y + (Double(j - R) + top(score[best - W], score[best], score[best + W])) * step))
+            }
+            if marks.count < terms + 2 { return nil }
+            var trust = [Double](repeating: 1, count: marks.count)
+            for _ in 0..<4 {
+                var A = [Double](repeating: 0, count: terms * terms), B = [Double](repeating: 0, count: terms * 2)
+                for (k, m) in marks.enumerated() {
+                    let f = bend.basis(m.x, m.y)
+                    for i in 0..<terms {
+                        B[i * 2] += trust[k] * f[i] * m.right; B[i * 2 + 1] += trust[k] * f[i] * m.down
+                        for j in 0..<terms { A[i * terms + j] += trust[k] * f[i] * f[j] }
+                    }
+                }
+                for i in 0..<terms { A[i * terms + i] += 1e-3 }
+                bend.weights = solve(A, B, terms, columns: 2)
+                let off = marks.map { m in let d = bend.at(m.x, m.y); return hypot(d.x - m.right, d.y - m.down) }
+                let usual = max(0.02, off.sorted()[off.count >> 1])
+                trust = off.map { let t = 1 / max(1, $0 / (2 * usual)); return t * t }
+            }
+        }
+        return bend
     }
 
     // MARK: Reading
@@ -679,13 +843,15 @@ nonisolated enum Dense {
     }
 
     /// The bytes, from the colour of every cell the right way up. Nil when they can't be read without doubt.
-    /// `scatter` is what `Miss.scatter` describes, measured before any mending.
-    static func decode(_ S: [Float], _ across: Int, _ head: Header, taps: Int = 5, passes: Int = 2) -> (data: Data?, scatter: [Int]) {
+    /// `scatter` is what `Miss.scatter` describes, measured before any mending. `light` says that `S` is amounts
+    /// of light and not pixel values. `doubt` is how doubtful the known cells are, and is all that is worked out
+    /// if `measure` is true.
+    static func decode(_ S: [Float], _ across: Int, _ head: Header, light: Bool = false, measure: Bool = false, taps: Int = 5, passes: Int = 2) -> (data: Data?, scatter: [Int], doubt: Double) {
         let n = across - 2 * rings
-        guard n >= 8, S.count == across * across * 3, !head.marker || n >= markMinimum else { return (nil, []) }
+        guard n >= 8, S.count == across * across * 3, !head.marker || n >= markMinimum else { return (nil, [], .infinity) }
         let plan = Plan(n: n, m: head.m, r: head.r, marker: head.marker), levels = plan.levels, m = plan.m, N = plan.bits, K = plan.message
-        guard head.length <= plan.capacity, K > 0, N > K else { return (nil, []) }
-        var scatter: [Int] = []
+        guard head.length <= plan.capacity, K > 0, N > K else { return (nil, [], .infinity) }
+        var scatter: [Int] = [], doubt = Double.infinity
 
         // 1. Even out the light. The data is as good as random, so near any spot its mean and its spread
         //    tell the black level and the gain there. Both are fitted as smooth surfaces, per colour.
@@ -732,7 +898,10 @@ nonisolated enum Dense {
         var offsets: [Int] = []
         for dy in -half...half { for dx in -half...half { offsets.append((dy * across + dx) * 3) } }
         var row = [Double](repeating: 0, count: P)
-        func target(_ level: Int) -> Double { Double(level) / Double(levels - 1) - 0.5 }
+        func target(_ level: Int) -> Double {
+            let share = Double(level) / Double(levels - 1)
+            return (light ? Dense.light[Int((255 * share).rounded())] : share) - 0.5
+        }
         func features(_ cell: Int) {
             var k = 0
             Z.withUnsafeBufferPointer { Z in
@@ -746,7 +915,11 @@ nonisolated enum Dense {
                 }
             }
         }
-        let order = plan.order, flips = plan.flips, code = Code(bits: N, message: K), known = (head.length + 4) * 8
+        // Slow to make, and not needed when only measuring.
+        lazy var order = plan.order
+        lazy var flips = plan.flips
+        lazy var code = Code(bits: N, message: K)
+        let known = (head.length + 4) * 8
         var trainCells = plan.pilots, trainLevels = plan.pilotLevels
 
         for pass in 0..<passes {
@@ -805,6 +978,23 @@ nonisolated enum Dense {
             }
             if pass == 0 { scatter = noise.map { min(999, Int(($0.squareRoot() * Double(levels - 1) * 100).rounded())) } }
 
+            // How doubtful the known cells are: the mean of -log(how likely the right level looked). Unlike the
+            // scatter, it can be compared between pixel values and light, whose levels are spaced differently.
+            if measure {
+                doubt = 0
+                for (i, cell) in trainCells.enumerated() {
+                    let e = sent(cell), values = [e.0, e.1, e.2]
+                    for c in 0..<3 {
+                        func far(_ l: Int) -> Double { let d = values[c] - centre[c * levels + l]; return d * d / (2 * noise[c]) }
+                        let right = far(Int(trainLevels[i * 3 + c]))
+                        var all = 0.0
+                        for l in 0..<levels { all += exp(right - far(l)) }
+                        doubt += log(all)
+                    }
+                }
+                return (nil, scatter, doubt / Double(trainCells.count * 3))
+            }
+
             // 4. Soft decisions: for each bit, the log of how much likelier 0 is than 1.
             var like = [Double](repeating: 0, count: levels), slots = [Float](repeating: 0, count: N)
             let grays = (0..<levels).map { level(ofGray: $0) }
@@ -835,7 +1025,7 @@ nonisolated enum Dense {
                 var body = [UInt8](repeating: 0, count: head.length + 4)
                 for i in 0..<body.count * 8 where found.bits[i] != 0 { body[i >> 3] |= 128 >> UInt8(i & 7) }
                 let check = body[head.length...].reduce(UInt32(0)) { $0 << 8 | UInt32($1) }
-                if crc32(body[0..<head.length]) == check { return (Data(body[0..<head.length]), scatter) }
+                if crc32(body[0..<head.length]) == check { return (Data(body[0..<head.length]), scatter, doubt) }
             }
             if pass + 1 == passes { break }
             // Not yet. Train again on every cell, using this attempt's best guess at each: far more
@@ -852,6 +1042,6 @@ nonisolated enum Dense {
             }
             trainCells = plan.pilots + plan.cells; trainLevels = allLevels
         }
-        return (nil, scatter)
+        return (nil, scatter, doubt)
     }
 }

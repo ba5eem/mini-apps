@@ -104,6 +104,14 @@ for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) f
   for (let y = 0; y < marked.T * 3; y++) for (let x = 0; x < marked.T * 3; x++) Buffer.from(marked.rgb.buffer).copy(drawn, ((y + 12) * across * 3 + x + 12) * 3, (((y / 3) | 0) * marked.T + ((x / 3) | 0)) * 3, (((y / 3) | 0) * marked.T + ((x / 3) | 0)) * 3 + 3);
   let again; try { again = dense.decodePhoto(drawn, across * 3, across * 3); } catch (e) { again = null; }
   if (!again || !again.equals(bytes)) fail('beam/arcade.html', "doesn't come back whole from its dense code with a marker");
+  // And with that picture bowed as a lens bows it, and its black turned grey as glare does.
+  const wide = across * 3, half = wide / 2, bent = Buffer.alloc(wide * wide * 3);
+  for (let y = 0; y < wide; y++) for (let x = 0; x < wide; x++) {
+    const u = (x + .5 - half) / half, v = (y + .5 - half) / half, far = 1 - .01 * (u * u + v * v), from = (Math.floor((v * far + 1) * half) * wide + Math.floor((u * far + 1) * half)) * 3;
+    for (let c = 0; c < 3; c++) bent[(y * wide + x) * 3 + c] = 130 + drawn[from + c] * 110 / 255;
+  }
+  let third; try { third = dense.decodePhoto(bent, wide, wide); } catch (e) { third = null; }
+  if (!third || !third.equals(bytes)) fail('beam/arcade.html', "doesn't come back whole from a bent, grey picture of its dense code");
   if (!/^miniapp:\*[0-9A-F]{4}$/.test(dense.markerText(bytes))) fail('beam/arcade.html', 'has a marker the reader would not know');
 }
 
