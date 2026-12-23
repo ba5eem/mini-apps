@@ -12,6 +12,7 @@ To try it for real:
 
 1. Open `show.html` on another screen and press the blue button. The page says how to take the photo.
 2. `python3 crooked/read.py photo.heic out.bin`, with all the photos you took of it
+3. If it isn't read: `python3 explain/explain.py photo.heic --failed` says what it saw. Keep the photo either way.
 
 A phone needs the camera that focuses up close: 13 Pro, 14 Pro, 15 Pro, any 16 but the 16e, 17, 17 Pro or 18 Pro (E44).
 
@@ -57,6 +58,7 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 
 | `finer/` | Four times as many cells on the same 375 page pixels (E45) |
 | `crooked/` | The close-up reader to use: also for photos that the phone has not straightened evenly (E57) |
+| `explain/` | Says in words what went wrong with a photo of the page, when it can't be read (E56, E58) |
 | `rough/` | Troubles of real photos that the other pretend cameras leave out (E47), and the count at the time an iPhone picks by itself (E50, E53) |
 | `other-camera/` | A second pretend close-up camera, written without looking at the first, to see whether the reader depends on it (E51) |
 | `real/`, `real2x/`, `realnoise/` | How soft and how noisy real iPhone photos are, measured on photos others have published (E37 to E39) |

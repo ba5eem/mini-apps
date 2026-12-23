@@ -845,3 +845,13 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Caution.** One photo a line, no rate. What bend an iPhone leaves is not known, in size or in shape.
 - **What it changes.** `still/crooked/read.py` is now the one to use for a close-up.
 - **Files.** `still/crooked/results.txt`, `still/crooked/check/results.txt`.
+
+### E58. The tool that says what went wrong with a photo, second version (simulated)
+
+- **Why.** The first version measured well and advised badly (E56).
+- **What changed.** `still/explain/explain.py` now runs the reader's own finder first, names what lies in front of the code and where (a lamp, a finger, grease), tells a file made smaller by an app from a photo taken too far away, and says "something I can't name" when it can't. It never says that nothing needs changing once the reader has failed.
+- **By its maker,** on 15 new photos: the true fault was named in all, two of them with something else amiss.
+- **By a second checker,** on 17 photos with faults written down first. Of the ten that the reader could not read, seven got the right cause. One was called fine: a bend of 15 pixels, which the tool had measured and not used. Two would have wasted the next photo: a window mirrored over half the code, and a file saved again at low quality. There was no false alarm on six good or slightly spoilt photos.
+- **Afterwards** those three causes were added, and the same photos now get the right answer. The limits were set after seeing them, so this proves little about the next kind of fault.
+- **Caution.** Pretend light is smoother than real light. On a real screen the tool may see things that aren't there.
+- **Files.** `still/explain/results-2.txt`, `still/explain/check-2/results.txt`.
