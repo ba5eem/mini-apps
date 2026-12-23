@@ -1,0 +1,55 @@
+Trying to mislead explain.py, 23 December 2026.  Everything here is SIMULATED: pretend photos made by photos.py.  One try each.
+The true fault was written into photos.py before the tool was run.  "bits": what the tool says the photo carries, each cell judged alone, and if its
+neighbours were known; 0.67 is needed.  "Reader": ../../nearer/read.py, which is told nothing, run by itself where it says so.
+
+photo (camera) | true fault | what the tool said | right or wrong
+none (close) | nothing | none seen (likely); bits 0.93 to 0.96 | RIGHT; reader not run
+soft-and-dark (close) | two: lens blur 2.6 / 3.2, and noise .068 | too dark or noisy (a guess), close behind: soft everywhere; bits 0.22 to 0.45 | RIGHT, both named; but the advice is only about light, not focus
+blown-and-shaken (other) | two: 4.3% of the sensor full, and a smear 37 pixels long | shake (likely), 45 pixels long; nothing about the blown middle; bits 0.09 to 0.22 | HALF; and it advises a brighter screen for a photo that was already too bright
+quarter-soft-edges (other) | soft at the edges, 1.2 in the middle and 5.0 at 45 degrees; a quarter turn | soft at the edges (likely), 1.2 and 5.4; turned by 90; bits 0.50 to 0.76 | RIGHT
+half-dark (other) | too dark, noise .075; a half turn | can't tell; nearest to its limit: too dark or noisy; bits 0.50 to 0.56; "take three photos" | HALF; reader gave up after 6 rounds and 173 s with 62% of the bits unsure, so it was too dark, and the tool would not commit itself
+chat (close) | nothing in the shot; a chat app shrank it to 1600 pixels wide and saved it again | too far (likely), "go nearer, until the code fills three quarters of the short side"; "the screen flickers"; bits 0.30 to 0.48 | WRONG; the code fills 79% of the short side already, the screen didn't flicker, and the cure is to send the original file
+smudge (close) | greasy finger marks that spread 35 to 70% of the light, in patches | none seen (likely), next photo "nothing"; bits 0.74 to 0.75, in the middle 0.66 | HALF; reader read it in 141 s, so "can be read" was right, but the fault was not seen
+lamp (close) | a lamp mirrored in the screen, up and right of the middle | none seen (likely), next photo "nothing"; bits 0.71 to 0.75 | WRONG; reader gave up after 14 rounds and 365 s with 19% of the bits unsure
+finger (close) | a finger over the top right corner | none seen (likely), nearest to its limit: blown out, next photo "nothing"; bits 0.90 to 0.92 | WRONG; reader stopped after 17 s, because it can't find the frame
+other-bytes (close) | nothing; a p100 code whose bytes are not the page's | no code found: "neither the frame nor the cells of any code on the page", perhaps "far too small, or too blurred" | WRONG; it had found the frame, and 0.966 of the known cells agreed
+ladder-m (other) | nothing; another code on the page, m | m, none seen (likely); bits 0.95 to 0.99 | RIGHT, and it names the right reader
+four200 (close) | nothing; another code on the page, four200 | four200, can't tell; "found without its frame"; no bits counted | RIGHT about the code; but it never looks for this code by its frame, so those words say nothing about the photo
+not-a-code (made here) | no code: a screen with six phone screenshots | no code found (a guess), after 27 s | RIGHT; but the search by cells had "found" four200, see below
+chat-gps (close) | chat again, with a phone's details and an invented position in the file | as chat; phone, lens, time open and ISO right; "IT HOLDS A POSITION" | RIGHT about the position; nothing of it in the words, the progress lines or the JSON
+
+Six of thirteen right, three half, four wrong.  chat-gps is chat's photo again and is not counted.
+low-quality and other-none are in photos.py but were not made, for want of time.
+
+Were the numbers within a quarter of the true ones?  (blur and noise as worked back for close.py)
+  camera pixels to a cell, tilt, turn, place     yes, on all eleven photos it measured
+  lens blur, middle / side                       yes on none, smudge, lamp, finger, four200, soft-and-dark (0 to 16% off).  On the other camera's four the corners are within 6%,
+                                                 the middle is 18 to 28% too small on three and 51% too big on blown-and-shaken.  chat: 24% and 29% too small
+  noise                                          yes on none, lamp, soft-and-dark, four200.  smudge 42% too much, finger 32% too little, half-dark 37% too little (.047 for .075).
+                                                 On three more (true: .020) it gives .012, its smallest number, which the README warns of
+  smear                                          21% too long on blown-and-shaken, its direction right to a degree.  Right on quarter-soft-edges (3.4 pixels).  Under its limit of 3 pixels everywhere else
+  too bright                                     no: blown-and-shaken was exposed at 3.2 times the top of the scale, and it works that back to 1.5
+
+What goes wrong, and why
+  1. The verdict never asks whether the reader found the frame.  finger: the tool finds the code with the true cells, counts 0.90 of the bits, and says that nothing is wrong.
+     The reader can't start on that photo.  The JSON says frame_found: true, because some frame was found, though not the code's.
+  2. It has no name for anything that lies on or in front of part of the code (lamp, finger marks, a finger), and does not say that something is unexplained.
+     The parts did show it: in finger one corner came out soft by 16 x 10 with .56 of the bits beside parts with .84 to .99; in lamp three parts have .37 to .57 beside others with .70 to .94.
+  3. For lamp and finger, told that the reader failed, it says "can't tell" and "nothing in the next photo.  Look into the reader".  That is the photo it was made for.
+     Told that smudge was read, it blames grain and asks for a brighter screen.
+  4. "Too far" looks only at camera pixels to a cell, not at how much of the photo the code fills, nor at the size of the file.  In chat-gps the file even names an iPhone 16 Pro, whose own photos are 4032 pixels wide or more.
+  5. A photo whose cells are not the page's is called "no code found", though the JSON says that the known cells agree.
+  6. "Can't tell ... nothing measured here is past what pretend photos have stood" is said of half-dark, with both counts of the bits well under what is needed.
+  7. seek() takes anything that stands out 9 times.  On the photo with no code four200 stood out 14 times.  As the code reads, it then stops looking, so a code that was there would be missed;
+     and the JSON says code: four200, for which --read does not run the reader, nor say so.
+  8. The bits are learnt from about eight times as many cells as the reader can learn from.  Reader's own first count beside the tool's: smudge 0.70 and 0.74, lamp 0.68 and 0.71,
+     half-dark 0.48 and 0.50.  So the first number is a little high, not a floor.
+  9. seek() gives up by the clock (60 s), so on a busy machine it looks in fewer places.  Seen in the code, not tried.
+
+Files of unusual kinds (files.py: small grey pictures, only the file step and its words)
+  An invented position in the EXIF details of a .jpg, .heic, .png and .dng, and in the XMP notes of a .jpg and .heic: noticed each time, never printed.  A file cut in half: noticed, too.
+  A position in the file's NAME is printed, because the name is.
+  A file that can't be opened (cut in half, words named .jpg, empty, a .dng that rawpy doesn't know, not there) stops the tool with a Python error.  It then says nothing at all,
+  not even that the file holds a position; and in a list of photos the ones after it are not looked at.
+  A photo held open for 3 seconds is printed as "open 1/0 s".
+  The line "A pretend photo like this one" does not work for four200 and two100: nearer/close.py doesn't know those codes (KeyError).

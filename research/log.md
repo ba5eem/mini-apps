@@ -821,3 +821,14 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Overlooked by all until now.** Every recent Mac, iPhone and iPad has wider colours (Display P3) than an ordinary page, and mixes the page's red, green and blue a little before showing them. A page can draw in the screen's own colours instead. That is tried next.
 - **No leak.** The reader saw nothing but the photos, in nine traced runs.
 - **Files.** `still/nearer/verify/harsh.txt`, `geometry.txt`, `sources-checked.txt`; `still/final/verify/results.txt`.
+
+### E56. A tool that says what went wrong with a photo, first version (simulated)
+
+- **Why.** The first real photos will be few. If one can't be read, it has to say why. The page's bytes are known, so the true colour of every cell is known, and with that a photo can be measured even when it can't be read.
+- **What it does.** `still/explain/explain.py` finds the code, then works out in 25 places which blur, mix of colours and grain turn the true cells into the photo. It takes about a minute. It says in words how soft, smeared, grainy and blown out the photo is, how many bits it carried, and what to change. It never claims that a photo can be read, unless the reader itself read it.
+- **It measures well.** On its maker's 16 pretend photos and a checker's 11, distance, tilt, turn and place came out within a quarter of the true values. The lens's softness was mostly within 16%; it was up to 51% off in the middle on the camera of E51.
+- **Its verdict misleads.** The checker wrote down the fault of 13 photos before running it: 6 right, 3 half right, 4 wrong. With a lamp mirrored in the screen, or a finger over a corner, it said that nothing was wrong, and the reader could read neither. A photo that a chat app had made smaller was told to go nearer. A code with other bytes than the page's was "not found".
+- **Why it misleads.** It never asks whether the reader itself can find the code, and it does not say when something is left unexplained. Its limits were set on the photos it was then tried on.
+- **Position.** An invented position in the details of a .jpg, .heic, .png and .dng file, and in the notes of a .jpg and .heic, was noticed each time and never printed. A file that can't be opened stops the tool before it can warn.
+- **Next.** The verdict is being mended and will be tried again on new photos. This version's results stay as they are.
+- **Files.** `still/explain/results.txt`, `still/explain/check/results.txt`.
