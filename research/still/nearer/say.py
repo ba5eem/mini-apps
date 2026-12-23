@@ -7,9 +7,8 @@ where = os.path.abspath(sys.argv.pop(1))
 assert os.path.exists(where + '/read.py'), where
 sys.path.insert(0, where)
 if os.path.basename(where) == "nearer":                                # that reader is ../focus with a few changes
-    sys.path.insert(1, os.path.join(where, "..", "focus"))
+    sys.path[1:1] = [os.path.join(where, "..", "mac")] * (os.environ.get("GLASS", "0") == "1") + [os.path.join(where, "..", "focus")]
 import read, talk                                                # noqa: E402
-real = talk.Talk.again
 
 
 def again(self, *a, **k):

@@ -1,0 +1,1 @@
+usual  crop_careful tilt 10 (  1.8   9.8) turned  2.5 off  4.1  0.1 m=6.0 nits=400 time=.025 speed=5: found, m 5.88, sides fit to 0.014 cells, code p100, known cells agree 0.96 | {'ok': True, 'say': 'the whole code is in the photo', 'm': 5.97, 'room': {'left': 164.1, 'right': 122.4, 'top': 58.3, 'bottom': 46.7}, 'sides': 0.87}

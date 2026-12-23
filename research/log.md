@@ -658,3 +658,22 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **What it means.** On a screen that draws the cells one to one, 100,000 bytes come back with a lot to spare, and nearly 200,000 can come back. On a Mac at its usual setting, 750 drawn pixels are squeezed into 653 real ones, and the cells run into each other. 653 cells in place of 750 didn't mend that (`results/usual.txt`). The code with 375 cells stays the one that works on every screen tried (E46).
 - **Caution.** Simulated. One try each. The picture file is 750 pixels wide, shown 375 page pixels wide. The trials on the usual Mac and with the main camera show that this code needs the close-up camera and the right screen.
 - **Files.** `still/finer/README.md`, `results/room.txt`, `results/first.jsonl`, `results/usual.txt`.
+
+### E46. 100,128 bytes from hand-held close-ups, counted (simulated; the light and the tilt computed)
+
+- **Why.** E44 read seven close-ups, all held the same way, and failed when the phone was tipped or the photo was noisy.
+- **Method.** `still/nearer/`. First, what those failures were. Then how much light there really is: noise worked out from the screen's brightness, the time the photo is open and the size of a photosite, and the smear from a hand that moves 2 to 8 mm a second (published figures for tremor). Then a count with settings fixed beforehand. The code has 375 × 375 cells and 100,128 bytes. One ordinary photo each, the "careful" lens, 4 to 6 cm away, tipped by up to 10 degrees, turned by up to 5, up to 5 cells off the middle, a screen of 300 to 500 nits, 1/40 of a second. All of it drawn at random for every photo.
+- **Result.**
+
+  | Screen | Read |
+  |---|---|
+  | A Mac at its usual setting | 5 of 5 |
+  | A Mac at its exact setting | 3 of 3 |
+  | Tablet | 3 of 3 |
+  | Another phone's screen | 3 of 3 |
+
+  Also read, one try each: 117,070 bytes on the exact Mac, and 100,128 on the usual Mac tipped by 15 degrees.
+- **The tilt failure was not the reader's.** A corner of the code was outside the photo, because the phone was too near. From 47 mm, only 46% of the ways to hold a phone tipped by 10 degrees keep the whole code in view; from 52 mm, all of them (computed, `tips.txt`). The reader now says which side is cut off.
+- **Light is what is short.** At 1/120 of a second a usual Mac gave back 100,128 bytes in 1 of 2 tries and 101,586 in 0 of 1. At 1/40 it was 5 of 5. The smear costs less than the light brings. So an app should hold the photo open for longer at a low ISO, and the screen should be bright.
+- **Caution.** Simulated. The lens, the noise and the phone's own processing are models. How an iPhone's ultra-wide camera behaves 5 cm from a screen has not been measured by anyone found.
+- **Files.** `still/nearer/`: `count.txt`, `count.jsonl`, `extra.txt`, `try-sturdy.txt`, `notes-count.txt`, `tips.txt`, `light.txt`, `budget.txt`, `stripes.txt`, `front.py` (the first part of the reader), `sources2.txt`.

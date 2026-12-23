@@ -1,0 +1,6 @@
+SIMULATION ONLY.  Pretend close-up photos (close.py), one line a trial, every one of them, read by a reader that was given the photo alone.
+carried: the share of the known cells' bits that the guesses carry when first judged, and at best; the last number is what the code needs.
+light: the darkest part of the code against the brightest, red green blue, as the reader found it.
+
+usual  wide_careful  heic f    101,586 bytes  not read carried 0.66 0.74 (needs 0.70)   58 mm away, m 5.40, corner 42 deg, blur 1.20 to 3.07, light [0.11, 0.08, 0.09], 5.5 MB, 434 s, noise 2.2%, tipped 9 deg, turned 0.3, off -2.6 -2.0 cells, smear 1.13 px  {'hold': '12', 'm': '5.4', 'nits': '400', 'time': '.0083', 'speed': '5'}
+usual  wide_careful  heic p100 100,128 bytes  YES      carried 0.67 0.77 (needs 0.67)   52 mm away, m 6.00, corner 45 deg, blur 1.20 to 3.06, light [0.07, 0.07, 0.06], 5.6 MB, 186 s, noise 2.2%, tipped 8 deg, turned -4.5, off 0.7 -2.0 cells, smear 1.26 px  {'hold': '10', 'm': '6.0', 'nits': '400', 'time': '.0083', 'speed': '5'}
