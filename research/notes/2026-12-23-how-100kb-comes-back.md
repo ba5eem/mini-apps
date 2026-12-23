@@ -6,7 +6,7 @@ Written 23 December 2026. It follows [the first note](2026-12-22-100kb-in-375-pi
 
 ## Verdict
 
-A square picture, 375 page pixels wide, holds 100,128 bytes. One ordinary photo, taken by hand from about 5 cm with an iPhone's 0.5× camera, is enough to get them all back. In simulation that worked for 14 of 14 fresh photos of four kinds of screen (E46). The picture is 375 × 375 coloured cells and looks like TV static. The reader is given the photo and nothing else.
+A square picture, 375 page pixels wide, holds 100,128 bytes. One ordinary photo, taken by hand from about 5 cm with an iPhone's 0.5× camera, is enough to get them all back. In simulation that worked for 14 of 14 fresh photos of four kinds of screen (E46), and for 8 of 8 from a second pretend camera that was written without looking at the first (E51). The picture is 375 × 375 coloured cells and looks like TV static. The reader is given the photo and nothing else.
 
 ## What made it possible
 
@@ -31,7 +31,8 @@ A square picture, 375 page pixels wide, holds 100,128 bytes. One ordinary photo,
 ## What is not known
 
 - Whether a real photo looks like the pretend ones. The pretend camera is set from Apple's published figures and from about 140 close-ups that others have published. None of those is of a screen from 5 cm.
-- How long an iPhone holds the photo open when it chooses by itself. At 1/120 of a second a Mac at its usual setting needed three photos (E47).
+- Whether the lens is sharp enough at the edge of the photo. It may be a little softer than in the real close-ups that were measured, and not much more (E51).
+- What the phone does by itself. It will probably hold the photo open for 1/120 of a second (E50, measured on other close-ups). Then one photo is enough for a tablet, a phone or an exact Mac, and a Mac at its usual setting needs three (E53). If it makes the middle of the photo plain white, the code can be lost (E51).
 - How fast this can be on a phone. The reader is a Python script that takes one to four minutes.
 
 One photo of `../still/show.html` answers the first question.

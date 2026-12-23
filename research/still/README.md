@@ -6,7 +6,7 @@ A still code is a square of 375 × 375 coloured cells, one page pixel each. A sc
 
 ## The best way found so far: a close-up
 
-A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographed by hand from about 5 cm with the iPhone's 0.5× camera, one ordinary photo. It came back from 14 of 14 fresh pretend photos of four kinds of screen (E46), and from most of the rougher ones that were tried after that (E47). From that near, every cell is six camera pixels wide, where the main camera at 20 cm gives two or three.
+A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographed by hand from about 5 cm with the iPhone's 0.5× camera, one ordinary photo. It came back from 14 of 14 fresh pretend photos of four kinds of screen (E46), from most of the rougher ones that were tried after that (E47), and from 8 of 8 made by a second pretend camera that was written from scratch (E51). What stops it first is a softer lens or a blown-out middle (E51). From that near, every cell is six camera pixels wide, where the main camera at 20 cm gives two or three.
 
 To try it for real:
 
@@ -56,10 +56,11 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `check/` | A separate check of all this, with harder pretend photos (E33), and the same for 2× photos (E36) |
 
 | `finer/` | Four times as many cells on the same 375 page pixels (E45) |
-| `rough/` | Troubles of real photos that the other pretend cameras leave out (E47) |
+| `rough/` | Troubles of real photos that the other pretend cameras leave out (E47), and the count at the time an iPhone picks by itself (E50, E53) |
+| `other-camera/` | A second pretend close-up camera, written without looking at the first, to see whether the reader depends on it (E51) |
 | `real/`, `real2x/`, `realnoise/` | How soft and how noisy real iPhone photos are, measured on photos others have published (E37 to E39) |
 | `realcam/` | The size table again, with cameras set by those photos (E43) |
-| `focus/`, `coding/`, `joined/`, `mac/`, `final/` | Better readers and codes, each built on the one before (E40, E41, E49) |
+| `focus/`, `coding/`, `joined/`, `mac/`, `final/` | Better readers and codes, each built on the one before (E40, E41, E49, E52) |
 | `check2/`, `check3/` | Two more separate checks (E37, E42) |
 
 The Python packages are those in `../chart/requirements.txt`.
