@@ -19,6 +19,7 @@ the phone's contrast curve, nor which size of code it is.  Steps:
   6 region    learn the fit again for each part of the picture by itself, so blur, brightness and colour may change
               across it.  A cell is never judged by a fit that was learnt from that same cell.
   7 bytes     soft guesses at every bit, the error-correcting code, and the SHA-256 that says whether it is right.
+              If the code does not hold, talk.py takes the neighbours' guesses out of each cell and tries again, in rounds.
 """
 import hashlib, os, sys, time
 for _v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS'):
@@ -272,36 +273,48 @@ class Guess:
         return np.exp(d - logsumexp(d, axis=1, keepdims=True))
 
 
-def correct(code, llr, passes):
+class Correct:
     """The error-correcting code of ../wave/ldpc.py by the exact rule (its own decoder uses a shortcut that costs about
-    1% of the size).  llr > 0 means the bit is more likely 0."""
-    llr = np.asarray(llr, np.float32)
-    back = np.zeros(len(code.chk), np.float32)
-    for it in range(1, passes + 1):
-        to = (llr + np.bincount(code.var, weights=back, minlength=code.n).astype(np.float32))[code.var] - back
-        neg = to < 0
-        sign = 1 - 2 * ((np.add.reduceat(neg.astype(np.int32), code.starts) & 1)[code.chk] ^ neg).astype(np.float32)
-        t = -np.log(np.tanh(np.clip(np.abs(to), 1e-4, 24) / 2))
-        rest = np.add.reduceat(t, code.starts)[code.chk] - t
-        back = (sign * -np.log(np.tanh(np.clip(rest, 1e-7, 12) / 2))).astype(np.float32)
-        bits = llr + np.bincount(code.var, weights=back, minlength=code.n) < 0
-        if not (np.add.reduceat(bits[code.var].astype(np.int32), code.starts) & 1).any():
-            return bits[:code.k].astype(np.uint8), True, it
-    return bits[:code.k].astype(np.uint8), False, passes
+    1% of the size).  It can be stopped, given better guesses, and go on from where it was."""
+
+    def __init__(self, code):
+        self.code, self.back, self.passes = code, np.zeros(len(code.chk), np.float32), 0
+
+    def run(self, llr, passes):
+        """llr > 0 means the bit is more likely 0.  -> data bits, whether every check holds, what the code adds."""
+        code, back = self.code, self.back
+        total = lambda: np.bincount(code.var, weights=back, minlength=code.n).astype(np.float32)
+        add, good = total(), False
+        for _ in range(passes):
+            self.passes += 1
+            to = (llr + add)[code.var] - back
+            neg = to < 0
+            sign = 1 - 2 * ((np.add.reduceat(neg.astype(np.int32), code.starts) & 1)[code.chk] ^ neg).astype(np.float32)
+            t = -np.log(np.tanh(np.clip(np.abs(to), 1e-4, 24) / 2))
+            rest = np.add.reduceat(t, code.starts)[code.chk] - t
+            back = (sign * -np.log(np.tanh(np.clip(rest, 1e-7, 12) / 2))).astype(np.float32)
+            add = total()
+            bits = llr + add < 0
+            good = not (np.add.reduceat(bits[code.var].astype(np.int32), code.starts) & 1).any()
+            if good:
+                break
+        self.back = back
+        return (llr + add < 0)[:code.k].astype(np.uint8), good, add
 
 
 # ------------------------------------------------------------------------------------------------ the reader
 
 class Reader:
     def __init__(self, path, log=None):
-        self.t0, self.log = time.time(), log or (lambda s: None)
+        self.t0, self.log = time.time(), log
         self.v, self.processed = open_photo(path)               # v: the numbers in the file, 0 to 1
         self.curve = None
         self.img = self.light(self.v)
         self.say(f'opened {self.v.shape[1]} x {self.v.shape[0]}, {"ordinary" if self.processed else "raw"} photo')
 
     def say(self, s):
-        self.log(f'  {time.time() - self.t0:5.1f} s  {s}')
+        if self.log:
+            self.log(f'  {time.time() - self.t0:5.1f} s  {s}')
 
     def light(self, v):
         """The numbers in the file -> light, as far as the reader knows the curve."""
@@ -466,7 +479,7 @@ class Reader:
         self.img = self.light(self.v)
         self.X = None
 
-    def read(self, rungs=None, turbo=2):
+    def read(self, rungs=None, rounds=14):
         rungs = rungs or list(cellcode.RUNGS)
         self.X = None
         best = (-1,)
@@ -490,8 +503,8 @@ class Reader:
         for c in range(3):
             T0[:, :, c] = lay.level[c][lay.known_sym[:, :, c]]
         s0 = lay.known.astype(float)
-        for order, rounds in ((2, 3), (3, 3), (4, 3)):
-            self.settle(lay, T0, s0, order, rounds, lam=1e-2)
+        for order in (2, 3, 4):
+            self.settle(lay, T0, s0, order, 3, lam=1e-2)
         Y = self.answers(lay, T0, s0)
         llr, T, sure, errs = self.judge(lay, Y)
         self.say(f'first guesses: known cells wrong {np.round(errs, 3).tolist()}')
@@ -502,24 +515,41 @@ class Reader:
                 self.bend(lay, T, sure)
             self.settle(lay, T, sure, 5 + step, 4)
             self.X = None
+            self.T = T
             Y = self.answers(lay, T, inside, blocks=1 + 2 * step)
             llr, T, sure, errs = self.judge(lay, Y)
             sure[lay.frame] = 0
             self.say(f'again: known cells wrong {np.round(errs, 3).tolist()}')
-        for r in range(turbo):
-            self.llr = llr
-            bits, ok, it = correct(lay.code, llr, 60 if r < turbo - 1 else 100)
+        self.llr = llr
+        data, passes, used = self.finish(lay, T, llr, rounds)
+        facts.update(errs=errs, passes=passes, rounds=used, seconds=round(time.time() - self.t0, 1))
+        return data, facts
+
+    def finish(self, lay, T, llr, rounds):
+        """Step 7.  First the plain way; then, if the code does not hold, talk.py.  -> bytes or None, passes, rounds"""
+        def whole(bits, good):
             raw = np.packbits(bits).tobytes()
-            good = ok and hashlib.sha256(raw[32:]).digest() == raw[:32]
-            self.say(f'error-correcting code: {"holds" if ok else "does not hold"} after {it} passes; SHA-256 {"matches" if good else "does not match"}')
-            if good or r == turbo - 1:
+            right = good and hashlib.sha256(raw[32:]).digest() == raw[:32]
+            self.say(f'error-correcting code: {"holds" if good else "does not hold"}; SHA-256 {"matches" if right else "does not match"}')
+            return raw[32:] if right else None
+        plain = Correct(lay.code)
+        bits, good, _ = plain.run(llr, 25)
+        data = whole(bits, good)
+        if data is not None or not rounds:
+            return data, plain.passes, 0
+        import talk
+        tk, dec, last = talk.Talk(self, lay, T, self.say), Correct(lay.code), []
+        cells = tk.again(tk.again(tk.first))
+        for r in range(1, rounds + 1):
+            bits, good, add = dec.run(tk.to_code(cells), 25)
+            data = whole(bits, good)
+            unsure = float(np.mean(np.abs(tk.to_code(cells) + add) < 3))
+            self.say(f'round {r}: {100 * unsure:.1f}% of the bits are still unsure')
+            last.append(unsure)
+            if data is not None or (r > 5 and min(last[-3:]) > 0.995 * min(last[:-3])):      # done, or getting nowhere
                 break
-            Y = self.answers(lay, T, inside, blocks=6)
-            llr, T, sure, errs = self.judge(lay, Y)
-            sure[lay.frame] = 0
-            self.say(f'again: known cells wrong {np.round(errs, 3).tolist()}')
-        facts.update(errs=errs, passes=it, seconds=round(time.time() - self.t0, 1))
-        return (raw[32:] if good else None), facts
+            cells = tk.again([a + b for a, b in zip(cells, tk.from_code(add))])
+        return data, plain.passes + dec.passes, r
 
 
 if __name__ == '__main__':

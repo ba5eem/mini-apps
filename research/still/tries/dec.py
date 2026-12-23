@@ -1,5 +1,5 @@
 import sys,numpy as np,time
-sys.path.insert(0,'/home/user/mini-apps/research/wave'); sys.path.insert(0,'/home/user/mini-apps/research/wave/x-peaks')
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','wave')); sys.path.insert(0,'/home/user/mini-apps/research/wave/x-peaks')
 import ldpc, wave3
 d=np.load(sys.argv[1]); llr,c=d['llr'],d['coded']; n=len(llr)
 l0=llr*(1-2.0*c)   # as if zeros were sent

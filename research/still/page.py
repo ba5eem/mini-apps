@@ -9,7 +9,7 @@ from PIL import Image
 import cellcode, shoot
 HERE = os.path.dirname(os.path.abspath(__file__))
 codes = []
-for r in cellcode.RUNGS:
+for r in sorted(cellcode.RUNGS, key=lambda r: cellcode.layout(r).nbytes):
     b = io.BytesIO()
     Image.fromarray(cellcode.make(r, shoot.data_for(r, 1))).save(b, 'PNG', optimize=True)
     codes.append(dict(rung=r, bytes=cellcode.layout(r).nbytes, png='data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()))

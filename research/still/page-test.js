@@ -10,7 +10,7 @@ const { chromium } = require('playwright'), { execFileSync } = require('child_pr
     const names = await page.$$eval('#sizes button', b => b.map(x => x.textContent));
     await page.click('#sizes button');
     for (let i = 0; i < names.length; i++) {
-      await page.waitForFunction(i => document.getElementById('caption').textContent.startsWith('size ' + 'abcdefghijklmnop'[i]), i);
+      await page.waitForFunction(i => document.getElementById('caption').textContent.startsWith('size ' + CODES[i].rung + ' '), i);
       const box = await page.$eval('#picture', c => { const b = c.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height }; });
       const shot = path.join(dir, `${scale}-${i}.png`);
       await page.screenshot({ path: shot, clip: box });
@@ -18,7 +18,7 @@ const { chromium } = require('playwright'), { execFileSync } = require('child_pr
 import sys; sys.path.insert(0, ${JSON.stringify(__dirname)})
 import numpy as np, cellcode, shoot
 from PIL import Image
-r = list(cellcode.RUNGS)[${i}]
+r = sorted(cellcode.RUNGS, key=lambda r: cellcode.layout(r).nbytes)[${i}]
 want = np.kron(cellcode.make(r, shoot.data_for(r, 1)), np.ones((${scale}, ${scale}, 1), np.uint8))
 got = np.asarray(Image.open(${JSON.stringify(shot)}).convert('RGB'))
 print(got.shape == want.shape and int((got != want).sum()))`]).toString().trim();

@@ -1,5 +1,5 @@
 import sys, os, numpy as np, time
-sys.path.insert(0,'/home/user/mini-apps/research/still')
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 import read, cellcode
 d=np.load(f'{os.environ["S"]}/F_{sys.argv[1]}.npz'); X,coded=d['X'],d['coded']; lay=cellcode.layout(str(d['rung']))
 sg=1-2.0*coded; sym=lay.symbols(coded)

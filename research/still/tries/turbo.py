@@ -1,5 +1,5 @@
 import sys, os, numpy as np, time
-sys.path.insert(0,'/home/user/mini-apps/research/still'); sys.path.insert(0,'/home/user/mini-apps/research/wave')
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','wave'))
 import read, cellcode, ldpc
 from cellcode import gray, SIDE
 name=sys.argv[1]; R=int(sys.argv[2]); ND=int(sys.argv[3]); rates=[float(x) for x in sys.argv[4].split(',')]; per=int(sys.argv[5]) if len(sys.argv)>5 else 15

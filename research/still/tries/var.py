@@ -1,5 +1,5 @@
 import sys, os, numpy as np, time
-sys.path.insert(0,'/home/user/mini-apps/research/still')
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 import read, shoot, cellcode
 rung, ext, seed = sys.argv[1], sys.argv[2], int(sys.argv[3]); opts=sys.argv[4:]
 path=f'{os.environ["S"]}/var{os.getpid()}.{ext}'

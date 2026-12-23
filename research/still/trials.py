@@ -42,13 +42,24 @@ def climb(tag, ext, rungs, options):
 
 
 def table(tags):
-    got = collections.OrderedDict()
+    """The biggest size read from every one of at least three photos, for each kind of photo, and how the next one up did."""
+    got = {}
     for t in tags:
         for l in open(os.path.join(RES, t + '.jsonl')):
             r = json.loads(l)
-            got.setdefault((r['options'], r['ext'], r['bytes'], r['rung']), []).append(r['read'])
-    for (o, e, b, g), v in sorted(got.items()):
-        print(f'{o:<60} {e:<5} {g} {b:7d} bytes  read {sum(v)} of {len(v)}')
+            got.setdefault((r['options'], r['ext']), {}).setdefault(r['bytes'], {})[r['seed']] = r['read']
+    print('SIMULATION ONLY: pretend photos, read from the file alone.  "setting": the Mac\'s exact display setting, or the usual one')
+    print('that shrinks what a page draws.  Blur is in camera pixels.  Three photos of each size; a size counts if all three read.\n')
+    print('setting  photo     blur |  biggest read | the next size up')
+    def key(k):
+        return ('rescale' in k[0], float(k[0].split('--blur ')[1].split()[0]), k[1])
+    for k in sorted(got, key=key):
+        sizes = got[k]
+        full = [b for b, v in sizes.items() if len(v) >= 3 and all(v.values())]
+        top = max(full, default=0)
+        up = sorted(b for b in sizes if b > top)
+        print(f"{'usual' if 'rescale' in k[0] else 'exact':<8} {'raw' if k[1] == 'dng' else k[1]:<8} {key(k)[1]:5.1f} | {f'{top:,}' if top else 'none':>13} | "
+              + (f'{up[0]:,}: {sum(sizes[up[0]].values())} of {len(sizes[up[0]])} read' if up else 'bigger sizes not tried'))
 
 
 if __name__ == '__main__':

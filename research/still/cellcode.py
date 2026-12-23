@@ -31,6 +31,9 @@ RUNGS = {
     'f': dict(M=(8, 8, 8), every=16, rate=0.70),
     'g': dict(M=(8, 8, 8), every=16, rate=0.76),
     'h': dict(M=(8, 16, 16), every=16, rate=0.66),
+    'i': dict(M=(8, 16, 16), every=16, rate=0.74),          # these three were added later, so the letters are out of order
+    'm': dict(M=(4, 4, 4), every=16, rate=0.70),
+    'n': dict(M=(4, 8, 8), every=16, rate=0.66),
 }
 
 

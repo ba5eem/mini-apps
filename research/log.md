@@ -392,3 +392,60 @@ The day started from a 20-page proposal, written by another AI agent, for puttin
   4. An ordinary HEIC file by itself is less of a problem than feared, if the phone's contrast curve can be undone. What a real iPhone does to a photo beyond that is not in any of this.
   5. A handful of bits that are wrong and sure of themselves decide whether a code reads, not the average quality of the bits. So only decoded bytes count from here on.
 - **Files.** `wave/review/`: `h.py` and `run.py`, the scripts of the check of the camera model, and their output. The other checks were short scripts that were not kept; the numbers they gave are the ones above.
+
+## 23 December 2026, later: a code read from the photo file alone
+
+### E27. Why the wave code sometimes failed in a very sharp photo (simulated)
+
+- **Why.** E25 found a wave code of 83,212 bytes that read in a soft photo and not in a sharper one, and guessed that the reader averages each cell too crudely.
+- **Method.** `wave/x-cells/sharp_where.py` looks at every wave of a photo that failed and asks which came out worse than expected. `moire_check.py` photographs a flat grey with no data and no noise and looks for ripples that should not be there.
+- **Result.** The guess was wrong. Nearly all the damage sat on a handful of waves, one of them 14,000 times worse than expected. The flat grey shows why: the red, green and blue stripes of the screen beat against the red, green and blue squares of the camera's sensor and leave one ripple across the photo (moiré), 2 to 5% of the grey high at a blur of 1.0 and a tenth of that at 1.5. Without the stripes, or without the sensor's colour pattern, it is gone. Leaving out the few waves it lands on made the code read 2 times in 2 where it had read 0 in 2 (`try_fix2.txt`).
+- **What it means.** Any code written as waves has to look for such ripples and drop those waves. A code made of plain cells shares the ripple over all its cells and hardly notices.
+
+### E28. Plain cells against waves, both really decoded (simulated)
+
+- **Why.** E24 compared bytes that came back from a wave code with an estimate for cells, which is not fair to either (E26).
+- **Method.** `wave/x-cells/`: a cell code with the same error-correcting code, through the same ideal raw photo, the reader told where the cells are. A size counts when two different sets of bytes came back whole. Twelve kinds of photo.
+- **Result, bytes.**
+
+  | Camera pixels a cell | Blur | Cells | Waves (E24) |
+  |---|---|---|---|
+  | 3.0 | 1.0 / 1.5 / 2.5 / 3.5 | 120,492 / 91,220 / 30,111 / none | not tried / 73,448 / 42,253 / 27,339 |
+  | 3.5 | 1.0 / 1.5 / 2.5 / 3.5 | 139,030 / 114,435 / 44,366 / none | not tried / 89,072 / 56,189 / 36,203 |
+  | 4.0 | 1.0 / 1.5 / 2.5 / 3.5 | 147,872 / 137,397 / 68,131 / 28,978 | not tried / 101,887 / 69,317 / 45,644 |
+
+- **What it means.** In a sharp photo plain cells beat waves by a quarter to a third. In a soft one waves beat cells by about the same or more. 100 KB needs a sharp photo either way (E22), so from here on the work is on cells.
+- **Files.** `wave/x-cells/results/cells.txt`, which prints the blank wave figures as 0.
+
+### E29. Loose ends on waves, kept as they are (simulated, some unfinished)
+
+Several of these were cut off part way. They are here because the ideas and the numbers are worth keeping.
+
+- **Finding the places from the code itself (`wave/x-register/`).** Extra marker waves got the reader no closer than 0.1 to 0.2 of a cell, which is not enough (E26). A second way needs no markers: if the reader looks slightly to one side, what is left over goes with how steeply the picture changes there, so the slip can be solved for. First with the known waves, then with the reader's own guesses. It got to 0.005 of a cell on average and 0.029 at worst, in one sharp photo (`results/own.txt`). E31 uses the same idea for cells. How much a slip costs is in `results/slip-4.0-1.5.log`: 0.02 of a cell nothing, 0.05 a fourteenth of the bytes, 0.10 more than a quarter, 0.20 everything.
+- **Ordinary photos (`wave/x-photo/`).** Told where the cells are and the phone's contrast curve, the reader got 84,322 bytes from a pretend HEIC at a blur of 1.5 (88,761 from raw), 54,530 at 2.5 (the same as raw) and 34,363 at 3.5 (36,173). JPG lost 10 to 15%.
+- **What limits a wave code (`wave/x-peaks/`).** Mostly the sensor's noise. After that, clipping (waves add up to peaks that a screen can't show) and the screen's own unevenness, about equally. Using empty waves to cancel the peaks helps only in soft codes, which have empty waves.
+
+### E30. Every route left, on one scale (computed)
+
+- **Method.** `wave/x-routes/`: the ceiling of E22 for each way of taking or drawing the picture, times 0.533, the share of that ceiling the wave code of E24 really got. A cell code gets more in sharp photos (E28), so read this for the order of the routes and not for their sizes.
+- **Result.** At a blur of 1.0, against one raw photo at a Mac's exact setting: half the noise 1.24 times as much, four photos averaged 1.23 times, cells one real screen pixel wide (750 across, still 375 page pixels) 1.8 times. At a blur of 3.5 the finer cells give 1.04 times, so nearly nothing. A camera's 48-megapixel or 2× mode gives nothing. A Mac's usual setting costs a tenth. Between a blur of 0.7 and 3.5 the same code loses two thirds.
+- **What it means.** The sharpness of the real photo matters more than any trick on the list.
+
+### E31. A still code read from the photo file and nothing else (simulated)
+
+- **Why.** Every reader so far was told where the cells are. E26 showed that is where the big codes break.
+- **Method.** `still/`. `cellcode.py` turns bytes into 375 × 375 coloured cells in eleven fixed sizes. `shoot.py` takes a pretend photo with `chart/pretend.py`: held at a tilt, a lens that bends and fringes, dark corners, noise, and for an ordinary photo the phone's contrast curve, sharpening and HEIC or JPG. `read.py` opens the file. It finds the dark frame, tries the four ways up, works out which size of code it is, solves for where each camera colour sees each cell (the idea in E29), finds the contrast curve, learns how the photo shows each level, and runs the error-correcting code. The bytes count only if their SHA-256, carried in the code, matches, and only if they are the bytes that went in.
+- **Result.** 101,586 bytes came back from a pretend HEIC photo at a blur of 1.0, also from a JPG with a laptop's black edge and a desk in the picture, and from a HEIC taken with the phone sideways (one photo each; `results/first.jsonl` has the first eight).
+- **Not as expected.** The reader first took the biggest dark shape for the code, which on a laptop is the edge of the screen. It now tries several and keeps the one whose known cells fit.
+- **What did not work at this stage.** At a blur of 1.5 the biggest that read from HEIC was 92,876 bytes. At a Mac's usual display setting it was 77,391. A blur of 2.5 or more read nothing.
+
+### E32. Judging each cell with its neighbours in view (simulated)
+
+- **Why.** Blur mixes each cell with those around it. The reader of E31 undoes that with one straight-line fit, which is close to the best such a fit can do.
+- **Method.** `still/talk.py`. Once there is a guess at every cell, a second fit is given the guesses at the 24 cells round about beside the photo. The error-correcting code improves the guesses, the fit runs again, and so on.
+- **Three things had to be right.**
+  1. **Who teaches.** Taught by its own guesses, the second fit learns to repeat them. It has to learn from the cells whose level is known beforehand (one in sixteen).
+  2. **Fair stand-ins.** The first version got worse from round to round. The known cells were not like the others: their neighbours had been judged with the truth beside them, and the code gave them no help. Now they are guessed at like the rest and given made-up help, as strong and as often right as the help the others got. After that the rounds help instead of hurt.
+  3. **The Mac's shrinking.** At its usual setting a Mac draws the page big and shrinks it, so what a cell looks like depends on where it falls on the screen's pixels. That repeats across the picture. The reader finds the repeat by itself (0.2585 cycles a cell, which is what the setting should give) and lets the fit follow it.
+- **A mistake, found by an independent check while the trials were running.** A name used twice in `read.py` stopped the rounds at 3 instead of 14. Photos already read were not affected. Those trials were stopped, kept as `results/v3-only-three-rounds.jsonl`, and done again.
+- **Tried and left out.** Learning how the cells make the photo and undoing that (`tries/gen.py`) carried about 1% more for a few rounds and then ran away. Teaching the first fit again with better guesses (`tries/talk_try4.py`) did not help.

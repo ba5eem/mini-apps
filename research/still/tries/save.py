@@ -1,6 +1,6 @@
 # keep a photo's features so ideas can be tried quickly
 import sys, os, numpy as np
-sys.path.insert(0,'/home/user/mini-apps/research/still')
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 import read, shoot, cellcode
 name, rung, ext, seed = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]); opts=sys.argv[5:]
 path=f'{os.environ["S"]}/sv{os.getpid()}.{ext}'

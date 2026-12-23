@@ -1,0 +1,82 @@
+usual
+   known 2 moved 0.0736 rms 0.0354 worst 0.1743
+   known 4 moved 0.0286 rms 0.0264 worst 0.1247
+   known 5 moved 0.0189 rms 0.0341 worst 0.1701
+   guess 5 moved 0.0161 rms 0.0192 worst 0.1055
+   guess 8 moved 0.0082 rms 0.0117 worst 0.0579
+   guess 8 moved 0.0045 rms 0.0081 worst 0.0421
+   guess 8 moved 0.0026 rms 0.0064 worst 0.0361
+   guess 8 moved 0.0015 rms 0.0057 worst 0.0326
+   guess 8 moved 0.0009 rms 0.0055 worst 0.0306
+   guess 8 moved 0.0005 rms 0.0054 worst 0.0295
+   guess 8 moved 0.0003 rms 0.0054 worst 0.0288
+   guess 8 moved 0.0002 rms 0.0054 worst 0.0288
+   guess 8 moved 0.0001 rms 0.0054 worst 0.0290
+   guess 7 moved 0.0001 rms 0.0054 worst 0.0287
+  mean [[-0.033, -0.066], [-0.029, -0.068], [-0.025, -0.07]]
+   order 1 rms by colour, across/down [[0.0019, 0.0021], [0.0005, 0.0007], [0.0023, 0.0015]]
+   order 2 rms by colour, across/down [[0.0006, 0.0027], [0.0009, 0.0007], [0.001, 0.0018]]
+   order 3 rms by colour, across/down [[0.0007, 0.0014], [0.0009, 0.0006], [0.0006, 0.0018]]
+   order 4 rms by colour, across/down [[0.0008, 0.0008], [0.0008, 0.0008], [0.0008, 0.0008]]
+   order 5 rms by colour, across/down [[0.0011, 0.0006], [0.0011, 0.0006], [0.0011, 0.0006]]
+   order 6 rms by colour, across/down [[0.0011, 0.0014], [0.0011, 0.0015], [0.0011, 0.0015]]
+   order 7 rms by colour, across/down [[0.0014, 0.0008], [0.0014, 0.0008], [0.0014, 0.0008]]
+   order 8 rms by colour, across/down [[0.0006, 0.0013], [0.0006, 0.0013], [0.0006, 0.0013]]
+   order 9 rms by colour, across/down [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
+   linear terms (down, across) per colour/axis x1000 [[[-1.7, -1.0], [0.1, 2.1]], [[-0.1, 0.5], [-0.4, 0.6]], [[2.0, 1.1], [-1.4, -0.7]]]
+no dark corners
+   known 2 moved 0.0661 rms 0.0265 worst 0.0862
+   known 4 moved 0.0228 rms 0.0265 worst 0.1068
+   known 5 moved 0.0168 rms 0.0352 worst 0.1694
+   guess 5 moved 0.0164 rms 0.0201 worst 0.1015
+   guess 8 moved 0.0085 rms 0.0123 worst 0.0559
+   guess 8 moved 0.0047 rms 0.0084 worst 0.0399
+   guess 8 moved 0.0027 rms 0.0065 worst 0.0337
+   guess 8 moved 0.0016 rms 0.0057 worst 0.0308
+   guess 8 moved 0.0009 rms 0.0055 worst 0.0292
+   guess 8 moved 0.0005 rms 0.0053 worst 0.0284
+   guess 8 moved 0.0003 rms 0.0053 worst 0.0285
+   guess 8 moved 0.0002 rms 0.0053 worst 0.0289
+   guess 8 moved 0.0001 rms 0.0053 worst 0.0292
+   guess 7 moved 0.0001 rms 0.0053 worst 0.0290
+  mean [[-0.031, -0.065], [-0.027, -0.067], [-0.023, -0.069]]
+   order 1 rms by colour, across/down [[0.0019, 0.002], [0.0005, 0.0007], [0.0023, 0.0016]]
+   order 2 rms by colour, across/down [[0.0005, 0.0026], [0.0009, 0.0006], [0.001, 0.0018]]
+   order 3 rms by colour, across/down [[0.0007, 0.0014], [0.0009, 0.0005], [0.0006, 0.0018]]
+   order 4 rms by colour, across/down [[0.0008, 0.0008], [0.0008, 0.0008], [0.0008, 0.0008]]
+   order 5 rms by colour, across/down [[0.0011, 0.0006], [0.0011, 0.0006], [0.0011, 0.0006]]
+   order 6 rms by colour, across/down [[0.001, 0.0014], [0.001, 0.0014], [0.001, 0.0014]]
+   order 7 rms by colour, across/down [[0.0013, 0.0007], [0.0013, 0.0007], [0.0013, 0.0007]]
+   order 8 rms by colour, across/down [[0.0006, 0.0013], [0.0006, 0.0013], [0.0006, 0.0013]]
+   order 9 rms by colour, across/down [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
+   linear terms (down, across) per colour/axis x1000 [[[-1.7, -1.0], [0.1, 2.0]], [[-0.2, 0.5], [-0.4, 0.5]], [[2.0, 1.1], [-1.4, -0.7]]]
+no fringe
+   known 2 moved 0.0405 rms 0.0273 worst 0.1282
+   known 4 moved 0.0249 rms 0.0254 worst 0.1137
+   known 5 moved 0.0176 rms 0.0343 worst 0.1718
+   guess 5 moved 0.0162 rms 0.0195 worst 0.1086
+   guess 8 moved 0.0082 rms 0.0121 worst 0.0611
+   guess 8 moved 0.0045 rms 0.0083 worst 0.0438
+   guess 8 moved 0.0026 rms 0.0066 worst 0.0374
+   guess 8 moved 0.0015 rms 0.0059 worst 0.0345
+   guess 8 moved 0.0009 rms 0.0057 worst 0.0330
+   guess 8 moved 0.0005 rms 0.0055 worst 0.0322
+   guess 8 moved 0.0003 rms 0.0055 worst 0.0318
+   guess 8 moved 0.0002 rms 0.0055 worst 0.0315
+   guess 8 moved 0.0001 rms 0.0055 worst 0.0314
+   guess 7 moved 0.0001 rms 0.0055 worst 0.0313
+  mean [[-0.036, -0.069], [-0.036, -0.069], [-0.036, -0.069]]
+   order 1 rms by colour, across/down [[0.0019, 0.0019], [0.0006, 0.0006], [0.0021, 0.0014]]
+   order 2 rms by colour, across/down [[0.0009, 0.0026], [0.0009, 0.0006], [0.0008, 0.0015]]
+   order 3 rms by colour, across/down [[0.0009, 0.0013], [0.0009, 0.0007], [0.0007, 0.0024]]
+   order 4 rms by colour, across/down [[0.0007, 0.0008], [0.0007, 0.0008], [0.0007, 0.0008]]
+   order 5 rms by colour, across/down [[0.0011, 0.0008], [0.0011, 0.0008], [0.0011, 0.0008]]
+   order 6 rms by colour, across/down [[0.001, 0.0014], [0.001, 0.0014], [0.001, 0.0014]]
+   order 7 rms by colour, across/down [[0.0014, 0.0008], [0.0014, 0.0008], [0.0014, 0.0008]]
+   order 8 rms by colour, across/down [[0.0005, 0.0015], [0.0005, 0.0015], [0.0005, 0.0015]]
+   order 9 rms by colour, across/down [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
+   linear terms (down, across) per colour/axis x1000 [[[-1.6, -1.0], [0.3, 1.9]], [[0.1, 0.6], [-0.4, 0.5]], [[1.8, 1.0], [-1.2, -0.6]]]
+
+real	1m16.672s
+user	1m13.967s
+sys	0m2.523s
