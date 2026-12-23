@@ -784,3 +784,24 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Result.** One photo: tablet 3 of 3, phone 3 of 3, exact Mac 3 of 3, a Mac's usual setting 1 of 2. Three photos of a Mac at its usual setting: 3 of 3.
 - **What it means.** With the ordinary Camera app one photo is enough for a tablet, a phone or an exact Mac. A Mac at its usual setting needs three.
 - **Files.** `still/rough/quick2.jobs`, `results/short.jsonl`.
+
+### E54. Too bright, too dark, and three photos of unlike brightness (simulated)
+
+- **Why.** E51 found that a blown-out middle can lose the code. From 5 cm that is a likely mistake for a phone, because the corners of the code are about ten times darker than its middle.
+- **Method.** The second pretend camera of E51, a laptop at its usual setting, all else at the middle of the careful range. "Brightness" is where white straight ahead lands: 1 is the top of the scale, and 0.86 is what E51 used. One trial each, all listed.
+
+  | What | Carried | Read? |
+  |---|---|---|
+  | One photo at 0.3 | 0.745 | yes |
+  | One photo at 0.5 | 0.753 | yes |
+  | One photo at 0.86 (E51) | 0.754 | yes |
+  | One photo at 1.35 (E51) and at 1.8 | 0.751, 0.725 | yes, both |
+  | One photo at 2.5, 14 rounds (E51) and 38 rounds | | **no**, neither |
+  | Three photos at 2.5, 1.2 and 0.5, each at 1/120 of a second | 0.793 | yes |
+  | Three photos at 2.5, each at 1/120 of a second | 0.732 | yes |
+
+- **What it means.** Too dark costs next to nothing, down to a third of the usual brightness. Too bright costs a lot. Three photos make up for it, and best if they are not alike. The test page now asks for one photo as the phone sets it and two darker ones.
+- **More rounds do not help.** The reader was allowed 60 rounds in place of 14. It stopped by itself after 38 on the blown-out photo with 1% of the bits unsure, and after 45 on the soft one of E51 (1.55 and 3.8) with 4%.
+- **Two ideas that failed.** (1) Trusting a cell by how bright the file is there, learnt from the photo: the known cells carried 0.654 where they carried 0.653 before (one photo). The bits are not wrong and sure of themselves, they are gone: in the middle of the blown-out photo green carried 0.19 of its bits, red and blue about 0.55. (2) More levels in the middle, where the photo is clean, and fewer at the corners: 0.8% more in total for a soft photo (102,662 bytes against 101,799; computed). It is not worth a new code.
+- **Caution.** One trial a line. In this camera a darker photo has as much light as a bright one and only a lower gain. A phone does that by lowering its ISO, as long as the ISO is above its lowest.
+- **Files.** `still/other-camera/results.jsonl` (from line 17), `longer.py`, `several.py`, `rings.py`.

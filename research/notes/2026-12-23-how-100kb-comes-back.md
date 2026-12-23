@@ -32,7 +32,7 @@ A square picture, 375 page pixels wide, holds 100,128 bytes. One ordinary photo,
 
 - Whether a real photo looks like the pretend ones. The pretend camera is set from Apple's published figures and from about 140 close-ups that others have published. None of those is of a screen from 5 cm.
 - Whether the lens is sharp enough at the edge of the photo. It may be a little softer than in the real close-ups that were measured, and not much more (E51).
-- What the phone does by itself. It will probably hold the photo open for 1/120 of a second (E50, measured on other close-ups). Then one photo is enough for a tablet, a phone or an exact Mac, and a Mac at its usual setting needs three (E53). If it makes the middle of the photo plain white, the code can be lost (E51).
+- What the phone does by itself. It will probably hold the photo open for 1/120 of a second (E50, measured on other close-ups). Then one photo is enough for a tablet, a phone or an exact Mac, and a Mac at its usual setting needs three (E53). If it makes the middle of the photo plain white, one photo can be too little (E51). Three photos of unlike brightness make up for that, and a photo that is too dark hardly matters (E54).
 - How fast this can be on a phone. The reader is a Python script that takes one to four minutes.
 
 One photo of `../still/show.html` answers the first question.
