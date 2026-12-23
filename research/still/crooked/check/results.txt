@@ -1,0 +1,90 @@
+SIMULATION ONLY.  A separate check of ../read.py ("crooked") against ../../nearer/read.py ("nearer"), on pretend photos with seeds and bends that its maker did not use.
+Every trial that was started, read or not, in one table.  trial.py makes the photos and says what each name puts in; results.jsonl has the same lines in full.
+100,128 bytes (p100, the code needs 0.67), one HEIC.  Both readers were given the same photo, in a folder with nothing else in it.  No reader ever gave wrong bytes and called them right.
+carried: the share of the known cells' bits, when first judged by the neighbours and at best.  They can tell to about 0.005.  wrong: known cells guessed wrong (red, green, blue).
+map: how far the places the reader looks at are from the true ones: cells, root mean square and at worst, green, a constant shift left out.  Worked out afterwards; no reader sees it.
+Other programs shared the computer, so the seconds are too long.  Each read was stopped after 420 seconds.
+
+seed  screen  put in                                reader   read  carried      rounds  seconds  wrong at first  wrong at the end  map: four sides  before a guess  at the end
+701   usual   one=12                                nearer   no    0.590 0.590  8       343      0.42 0.40 0.43  0.38 0.35 0.39    0.910 2.18       0.221 0.62      0.182 0.72
+701   usual   one=12                                crooked  yes   0.735 0.805  2       243      0.28 0.23 0.28  0.28 0.24 0.27    0.910 2.18       0.053 0.14      0.042 0.13
+702   usual   ripple=6                              nearer   no    -            0       8        -               -                 -                -               - no picture found
+702   usual   ripple=6                              crooked  no    0.463 0.463  6       402      0.54 0.50 0.53  0.48 0.43 0.46    0.762 1.38       0.676 5.67      0.577 5.65
+710   usual   ripple=3                              nearer   no    0.404 0.404  6       151      0.55 0.55 0.56  0.53 0.50 0.52    0.447 1.10       0.353 1.75      0.313 1.72
+710   usual   ripple=3                              crooked  yes   0.697 0.756  2       188      0.33 0.27 0.32  0.31 0.29 0.32    0.447 1.10       0.083 0.72      0.071 0.69
+703   usual   kink=12                               nearer   yes   0.762 0.796  1       113      0.27 0.24 0.28  0.26 0.23 0.27    0.379 0.94       0.061 0.21      0.059 0.23
+703   usual   kink=12                               crooked  yes   0.750 0.778  1       139      0.25 0.22 0.27  0.26 0.24 0.26    0.379 0.94       0.039 0.13      0.042 0.15
+707   usual   kink=12 tear=3                        nearer   yes   0.657 0.744  8       281      0.35 0.30 0.36  0.35 0.31 0.35    0.422 0.95       0.107 0.35      0.103 0.36
+707   usual   kink=12 tear=3                        crooked  yes   0.683 0.765  3       168      0.32 0.27 0.33  0.33 0.28 0.33    0.422 0.95       0.072 0.31      0.071 0.31
+704   usual   slip=5                                nearer   no    0.645 0.711  14      382      0.37 0.32 0.37  0.34 0.31 0.34    0.375 0.69       0.155 0.38      0.123 0.31
+704   usual   slip=5                                crooked  yes   0.705 0.774  2       183      0.31 0.26 0.31  0.31 0.27 0.30    0.375 0.69       0.072 0.20      0.061 0.17
+705   usual   nothing                               nearer   yes   0.747 0.757  1       121      0.27 0.23 0.26  0.27 0.24 0.27    0.073 0.18       0.025 0.14      0.033 0.14
+705   usual   nothing                               crooked  yes   0.746 0.757  1       119      0.27 0.23 0.26  0.27 0.24 0.27    0.073 0.18       0.030 0.13      0.039 0.19
+711   usual   nits=300 time=.0125                   nearer   yes   0.659 0.761  5       181      0.34 0.25 0.33  0.34 0.27 0.34    0.068 0.19       0.025 0.08      0.041 0.14
+711   usual   nits=300 time=.0125                   crooked  yes   0.667 0.753  5       193      0.34 0.25 0.33  0.34 0.27 0.34    0.068 0.19       0.035 0.12      0.048 0.17
+706   usual   nits=250 time=.0083                   nearer   no    0.597 0.624  14      371      0.39 0.30 0.38  0.39 0.32 0.39    0.071 0.22       0.023 0.11      0.036 0.11
+706   usual   nits=250 time=.0083                   crooked  no    0.596 0.622  13      421      0.38 0.30 0.38  0.39 0.32 0.39    0.071 0.22       0.033 0.20      0.043 0.17 stopped for time
+708   tablet  nits=150 time=.0083 mid=1.5 side=2.5  nearer   no    0.534 0.597  14      326      0.44 0.36 0.45  0.45 0.35 0.43    0.050 0.18       0.035 0.14      0.041 0.18
+708   tablet  nits=150 time=.0083 mid=1.5 side=2.5  crooked  no    0.535 0.592  13      354      0.44 0.36 0.44  0.45 0.35 0.43    0.050 0.18       0.043 0.33      0.051 0.26
+
+701  53 mm away, 5.88 camera pixels to a cell, noise 1.3%, tipped -3.0 and 0.7 degrees, hand 6.1 mm a second, smear 4.54 pixels
+702  51 mm away, 6.10 camera pixels to a cell, noise 1.3%, tipped -8.8 and 0.3 degrees, hand 7.3 mm a second, smear 5.63 pixels
+710  54 mm away, 5.78 camera pixels to a cell, noise 1.4%, tipped 4.2 and -7.2 degrees, hand 3.2 mm a second, smear 2.32 pixels
+703  52 mm away, 5.98 camera pixels to a cell, noise 1.2%, tipped 2.3 and -3.1 degrees, hand 4.7 mm a second, smear 3.52 pixels
+707  51 mm away, 6.13 camera pixels to a cell, noise 1.3%, tipped -6.3 and 4.3 degrees, hand 6.7 mm a second, smear 5.17 pixels
+704  52 mm away, 6.04 camera pixels to a cell, noise 1.3%, tipped -7.5 and 2.0 degrees, hand 4.7 mm a second, smear 3.58 pixels
+705  52 mm away, 6.05 camera pixels to a cell, noise 1.3%, tipped 4.6 and 2.4 degrees, hand 3.9 mm a second, smear 2.98 pixels
+711  54 mm away, 5.80 camera pixels to a cell, noise 2.4%, tipped -2.6 and -3.2 degrees, hand 4.3 mm a second, smear 1.56 pixels
+706  55 mm away, 5.69 camera pixels to a cell, noise 3.1%, tipped -3.7 and 6.5 degrees, hand 2.4 mm a second, smear 0.58 pixels
+708  54 mm away, 5.69 camera pixels to a cell, noise 3.3%, tipped 2.7 and 0.3 degrees, hand 4.7 mm a second, smear 1.15 pixels
+
+What this says
+  Ten photos, a new hold each.  The new reader read seven, the old one four.  No photo was read by the old one alone.
+    Three only by the new one: one half bent (one=12), rows that slid (slip=5), the weaker ripple (ripple=3).
+    Four by both: the seam, the seam with a jump of half a cell, and two ordinary photos, one of them darker (seed 711: a bit over a third of the usual light).
+    Three by neither: the stronger ripple (one cell in and out, twice over), and the two ordinary photos that were darker still (a fifth and an eighth of the usual light), one of them soft as well.
+  On the four ordinary photos the two readers carry the same share to within 0.008 at first and at best.  So the finer map does no harm there that shows, and does not help either.
+    Before the first guess it is a little further off than the old one's in all four (0.030 to 0.043 cells against 0.023 to 0.035): it follows some noise.  See the third part below.
+  At the seam without a jump the old reader carried a little more (0.762 and 0.796 against 0.750 and 0.778).  One photo; both read it in one round.
+  The rows of slip=5 slide faster than a hand moves, and the smear that would come with it was not drawn.
+  One photo a line is not a rate, and the sizes of all these bends were made up.  What an iPhone leaves behind is not known.
+
+1. How well a smooth surface could follow each bend at the very best (follow.py; COMPUTED).  Cells, root mean square and at worst.  The reader's surfaces go up to order 8.
+  bend              order 0      order 4      order 6      order 8      net
+  wave=12         1.457 2.03   0.237 1.48   0.023 0.21   0.001 0.01   0.000 0.00
+  one=12          0.718 1.53   0.240 0.73   0.118 0.25   0.063 0.12   0.008 0.02
+  ripple=6        0.726 1.02   0.686 1.19   0.574 2.81   0.494 1.39   0.006 0.01
+  ripple=3        0.363 0.51   0.343 0.60   0.287 1.40   0.247 0.70   0.003 0.01
+  kink=12         0.652 2.20   0.053 0.25   0.034 0.18   0.025 0.13   0.006 0.04
+  kink=12 tear=3  0.845 2.46   0.108 0.40   0.088 0.36   0.076 0.34   0.047 0.31
+  slip=5          0.788 1.07   0.148 0.33   0.089 0.19   0.060 0.14   0.006 0.02
+  This is why the ripple is hard: no surface up to order 8 can have two waves from the middle to the corner.  The net could follow them (last column), but it starts after
+  the surfaces, half a cell from the right place for ripple=6 and a quarter for ripple=3, and from half a cell away it did not get there: the map ended 0.58 off.
+
+2. Is it the reader's own guesses that hold the map in the wrong place?  (cause.py; seed 709, usual Mac, wave=12, one photo.)  ../../nearer/read.py as it is, until it was stuck.  Then:
+  where it got stuck:                   map off by 0.222 cells, 2.30 at worst | known cells wrong [0.408, 0.342, 0.407]
+  more of the same:                     map off by 0.220 cells, 2.28 at worst | known cells wrong [0.403, 0.342, 0.406]
+  guesses made again, four times over:  map off by 0.193 cells, 2.27 at worst | known cells wrong [0.384, 0.331, 0.403]
+  known cells alone, the same order:    map off by 0.030 cells, 0.28 at worst | known cells wrong [0.365, 0.311, 0.374]
+  From the same place, with surfaces of the same order: taught by its own guesses it stays, taught by the known cells alone it goes to where it should be.
+  So the cause given in ../README.md holds, on a hold and a photo its maker did not have.
+
+3. The check that is meant to keep the map from following noise never says no (gate.py).
+  ../read.py keeps the search, the orders above 6 and each step of the net only if "known cells that had no part in the fit" say it is better.  In the logs of all the reads here and
+  of its maker's own it was asked 100 times and said yes 100 times, on photos without a bend too.  The cells it asks had no part in the fit of the levels, but they had already
+  helped to move the map, so they are not fair judges of it.  Asked fairly (the map moved by three quarters of them, the last quarter asked), they say no where there is no bend:
+  708 tablet nits=150 time=.0083 mid=1.5 side=2.5
+    order 6: map off by 0.036, 0.32 at worst
+    order 7: map off by 0.040, 0.33 at worst | its own way: 0.1128 before, 0.1124 after (+3.9 sigma) | held back: 0.1168 before, 0.1172 after (-3.3 sigma)
+    order 8: map off by 0.043, 0.33 at worst | its own way: 0.1124 before, 0.1120 after (+3.5 sigma) | held back: 0.1168 before, 0.1170 after (-5.5 sigma)
+  705 usual nothing
+    order 6: map off by 0.027, 0.13 at worst
+    order 7: map off by 0.028, 0.13 at worst | its own way: 0.0588 before, 0.0588 after (+3.4 sigma) | held back: 0.0606 before, 0.0608 after (-5.3 sigma)
+    order 8: map off by 0.029, 0.13 at worst | its own way: 0.0588 before, 0.0587 after (+4.7 sigma) | held back: 0.0608 before, 0.0610 after (-3.4 sigma)
+  701 usual one=12
+    order 6: map off by 0.125, 0.25 at worst
+    order 7: map off by 0.095, 0.21 at worst | its own way: 0.0782 before, 0.0689 after (+22.7 sigma) | held back: 0.0806 before, 0.0727 after (+20.1 sigma)
+    order 8: map off by 0.080, 0.19 at worst | its own way: 0.0689 before, 0.0660 after (+17.4 sigma) | held back: 0.0691 before, 0.0686 after (+9.0 sigma)
+  The harm is small: orders 7 and 8 together leave the map 0.007 and 0.002 cells further off in those two photos.  With a bend that needs them they help, and both ways of asking say so.
+  The fair way is a little hard on the finer map, which has a quarter fewer cells to learn from there; the true places (map off by) say the same.
+  before and after: what is left over of the known cells, as ../read.py prints it.

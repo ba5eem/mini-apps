@@ -11,7 +11,7 @@ A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographe
 To try it for real:
 
 1. Open `show.html` on another screen and press the blue button. The page says how to take the photo.
-2. `python3 nearer/read.py photo.heic out.bin`
+2. `python3 crooked/read.py photo.heic out.bin`, with all the photos you took of it
 
 A phone needs the camera that focuses up close: 13 Pro, 14 Pro, 15 Pro, any 16 but the 16e, 17, 17 Pro or 18 Pro (E44).
 
@@ -56,6 +56,7 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `check/` | A separate check of all this, with harder pretend photos (E33), and the same for 2× photos (E36) |
 
 | `finer/` | Four times as many cells on the same 375 page pixels (E45) |
+| `crooked/` | The close-up reader to use: also for photos that the phone has not straightened evenly (E57) |
 | `rough/` | Troubles of real photos that the other pretend cameras leave out (E47), and the count at the time an iPhone picks by itself (E50, E53) |
 | `other-camera/` | A second pretend close-up camera, written without looking at the first, to see whether the reader depends on it (E51) |
 | `real/`, `real2x/`, `realnoise/` | How soft and how noisy real iPhone photos are, measured on photos others have published (E37 to E39) |

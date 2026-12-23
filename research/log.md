@@ -832,3 +832,16 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Position.** An invented position in the details of a .jpg, .heic, .png and .dng file, and in the notes of a .jpg and .heic, was noticed each time and never printed. A file that can't be opened stops the tool before it can warn.
 - **Next.** The verdict is being mended and will be tried again on new photos. This version's results stay as they are.
 - **Files.** `still/explain/results.txt`, `still/explain/check/results.txt`.
+
+### E57. Why a leftover lens bend stops the close-up reader, and the mend (simulated and computed)
+
+- **Why.** A phone straightens its wide-angle photos, perhaps not perfectly. With a bend of 12 camera pixels left in, in and out again from the middle to the corner, `still/nearer/read.py` failed (E55).
+- **The cause is the reader's map of where the cells are.** After the known cells had done their part the map was still 0.25 cells off, and 1.96 at worst. A surface of order 4, the highest used at that point, can't bend further: the best one misses by 0.24, and one of order 6 by only 0.016 (computed). The first guesses are then made in the wrong places. The later steps learn from those guesses, and a guess made in the wrong place agrees with the wrong place. So the map stays 0.14 off, against 0.03 without a bend.
+- **The mend.** `still/crooked/read.py` finishes the map with the known cells alone, before anything is guessed: it searches for them patch by patch, follows them with surfaces up to order 8, and lays what is left over on a net. Most of the gain comes from one line: orders up to 6 instead of 4 before the first guess. That alone read bends of 12 and 20 pixels, but not a dent.
+- **By its maker:** 16 of 16 pretend photos, with bends up to 40 pixels (1.6%), a dent, and the camera of E51. The old reader read 5 of the 14 it was given.
+- **By a checker, with ten new photos and bends of other shapes:** 7 read, against 4 by the old reader. None was read by the old one alone. Three were read only by the new one: a photo with one half bent, rows that slid, and a weak ripple. Neither read a strong ripple of two waves, nor two photos that were very dark, one of them soft as well.
+- **Photos without a bend** did the same as before: 6 photos, the bits carried within 0.008.
+- **Corrected.** The mend's own guard against following noise was said to ask known cells that had no part in the fit. They had helped to move the map, and the guard never once said no. Asked fairly, the cells vote against the highest orders on photos without a bend. The harm is 0.002 and 0.007 cells.
+- **Caution.** One photo a line, no rate. What bend an iPhone leaves is not known, in size or in shape.
+- **What it changes.** `still/crooked/read.py` is now the one to use for a close-up.
+- **Files.** `still/crooked/results.txt`, `still/crooked/check/results.txt`.
