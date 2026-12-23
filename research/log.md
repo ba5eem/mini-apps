@@ -605,3 +605,35 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Joined.** Started from the answers of E40, the chained code read a photo with softer corners that it could not read alone. It gains about 2% in size over the better reader with today's code.
 - **Still fails.** A photo sharp on one side (1.0) and soft on the other (2.0): 101,586 bytes not read by either reader. 85,133 at a Mac's usual setting at 1× with a disc blur of 1.0 and quality 60: not read by either.
 - **Files.** `still/check3/fresh.txt` first, then `rounds-compared.txt`, `join-replays.txt`, `again.txt`, `swing.txt`.
+
+### E43. 101,586 bytes from cameras set by real photos, with the readers of E35 and E40 (simulated; the noise partly measured)
+
+- **Why.** E37 and E38 showed that the size table of E35 was made with a kinder camera than a real one. So the goal had to be tried again with the settings that were measured.
+- **Method.** `still/realcam/`. Four cameras. "Likely": out of focus by 0.8 camera pixels. "Typical": 1.0 in the middle and 1.35 in the corners, the best guess after E38. "Careful": 1.2, with red and blue softer and the phone's own noise reduction. All saved as HEIC at quality 60, or raw. "Soft" (1.5) is there and was not run. The distances are the nearest a phone's main camera can focus: 20 cm, and 15 cm on a 13 Pro. One code of fresh random bytes for each line, one try each. Before that, `still/realnoise/even.py` measured how rough even parts of two real photos of screens are. In the middle bands of detail they match a pretend noise of 0.02 or a little less. In the finest band they are rougher, where the screen's own pixels show.
+- **Result.** For 101,586 bytes, one photo unless it says three:
+
+  | Screen | Likely | Typical | Careful |
+  |---|---|---|---|
+  | Exact | read | read | HEIC not read, raw read |
+  | Tablet | read | not read | raw not read |
+  | A Mac's usual setting | HEIC not read, raw read, three HEIC read | raw not read | not read, raw or not, one photo or three; 77,391 bytes not read either |
+  | The same from 15 cm | read | not tried | not read |
+  | A phone's screen | raw read, three HEIC read | raw not read | three raw not read; HEIC from 15 cm not read |
+
+- **What it means.** With an ordinary focused photo from the main camera, 100,000 bytes is on the edge: the exact screen has some room, the other three do not. Two things had to change, the reader or the number of camera pixels to a cell.
+- **Caution.** One try each. No photo of a code has been taken.
+- **Files.** `still/realcam/results/first.jsonl` and `second.jsonl`, `trial.py`, `make.py`; `still/realnoise/even.txt`.
+
+### E44. The close-up camera (simulated; its sharpness partly measured, its reach computed)
+
+- **Why.** The main camera can't focus nearer than 15 to 20 cm, so a cell gets only 2.3 to 3.3 camera pixels. Since the 13 Pro, many iPhones have a second, wider camera that focuses down to 2 cm.
+- **Method.** `still/nearer/`. The geometry worked out from Apple's published figures. The sharpness of about 140 published close-up photos measured, from the middle to the sides. Then a pretend close-up camera: softer and darker towards the corners, the screen seen slanted, a strong bend in raw photos, little depth of focus.
+- **Result.**
+  - From 5 to 9 cm a cell is 6.6 to 7.3 camera pixels wide, two to three times as many as before (computed).
+  - Real close-ups look as sharp in the middle as main-camera photos, and like a blur of about 0.75 to 1.1 where the code's corners would be (measured, on photos the phone had sharpened; none is of a screen, and none is raw).
+  - 101,586 bytes came back from one ordinary photo in 7 of 7 tries with the "careful" blur or better: a Mac's usual setting (3), an exact one (2), a tablet, a phone's screen (simulated). The main camera at the same blur carried 0.36 of the bits on the usual Mac, the close-up one 0.77 to 0.79. The code needs 0.70.
+  - The old reader found the frame in only 1 of 4 close-ups, because the page is several times darker at the sides. `nearer/read.py` evens out the light first.
+- **What fails.** With the phone tipped by 10 and 6 degrees the frame was not found (2 of 2). With noise of 0.035 where the screen is white, a usual Mac was not read (0.63 carried). On phones with a 48-megapixel wide camera, the middle of its picture can be too sharp: the screen's colour stripes and the sensor's colour pattern make false colours. The whole frame did not suffer from it.
+- **Which phones.** 13 Pro, 14 Pro, 15 Pro, 16, 16 Pro, 17, 17 Pro and 18 Pro. The plain 11 to 15 and the 12 Pro have a wide camera that can't focus near. The Air, 16e and 17e have none.
+- **Caution.** How sharp that camera is beyond 42 degrees off its axis is hardly covered by the real photos, and the code's corners lie at 48 to 52 with the whole frame. No raw file from it was found.
+- **Files.** `still/nearer/`: `reach.txt`, `edges.txt`, `sources.txt`, `results.txt`, `results-more.jsonl`, `close.py` (the pretend camera), `read.py`.

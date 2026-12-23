@@ -86,6 +86,34 @@ Worked out from these, not measured: at 20 cm a 12-megapixel photo gives about 1
 | [.kkrieger](https://en.wikipedia.org/wiki/.kkrieger) | A 3D shooter in 97,280 bytes, by generating its textures and models when it starts. | Encyclopaedia entry. |
 | [ts_zip](https://bellard.org/ts_zip/), Fabrice Bellard | A neural compressor: about 1.02 bits per byte on Linux source where xz gets 1.44. Needs a 169-million-parameter model and a graphics card. | The author's own figures. |
 
+## How sharp and how clean real iPhone photos are (E37 to E39, E43, E44)
+
+None of these photos is kept here. They are other people's.
+
+| Source | What it was used for | Trust |
+|---|---|---|
+| [UHDM](https://arxiv.org/abs/2207.09935), photos of screens with the pictures that were shown | 52 photos from an iPhone XR or 13: how soft a focused photo of a screen is, and how rough its even parts are | Good for softness: full camera size, not warped. Saved again as JPG, no camera data, taken on a gimbal, chosen because they show false stripes. |
+| [DCID](https://arxiv.org/abs/2506.08361), the same kind | 24 photos from an iPhone 14 Pro | The same, cropped. The shown picture was lined up by the authors, which may add a little softness. |
+| [raw.pixls.us](https://raw.pixls.us) | Untouched raw files of older iPhones: noise and edges | High as camera files. One a phone, not of screens. |
+| Zenodo [21805039](https://zenodo.org/records/21805039), [7627409](https://zenodo.org/records/7627409), [24024692](https://zenodo.org/records/24024692), [17640511](https://zenodo.org/records/17640511) | 14 Pro photos at 24 and 48 mm; raw files from the 7 to the 13 Pro; 48-megapixel raw from a 16 Pro Max; untouched HEIC files. Blur at 1× and 2×. | High as files. The subjects are rooms, streets, soil and plants. |
+| Zenodo [17196298](https://zenodo.org/records/17196298) (SapBark-64) | 44 close-ups of bark from an iPhone 16 Pro Max at about 10 cm: how sharp the close-up camera is, middle to sides | High as files. Bark is not flat. |
+| Public sets of labels, receipts, notes and leaves on Hugging Face (CC BY 4.0) | About 115 more close-ups, from a 13 Pro Max, 15 Pro, 16 Pro and 17 Pro Max | Medium. Most had been made smaller. |
+| Sample HEIC files straight from an iPhone X, 12 mini, 15 Pro and 17 Pro Max | How coarsely an iPhone saves: about the same as quality 60 here | Good. Whether any had been edited is not known. |
+| [A chart photographed with a 14 Pro](https://dprevived.com/t/full-field-mtf-of-the-48mp-camera-of-iphone-14-pro/2043), a forum member's test | The lens's own share of the blur | Medium to low: one phone, a home-made chart, over-sharpened by the author's own account. |
+
+## The close-up camera (E44)
+
+| Source | What it shows | Trust |
+|---|---|---|
+| Apple's specifications ([13 Pro](https://support.apple.com/en-us/111871), [17 Pro](https://support.apple.com/en-us/125090) and the pages beside them) | Which phones have a wide camera that focuses, its aperture and megapixels | High for what they state. |
+| [A WebKit bug report](https://bugs.webkit.org/show_bug.cgi?id=260327) | What an iPhone 13 Pro says of itself: the wide camera focuses from 2 cm, the main one from 15 cm. A plain 13's wide camera names no distance. | High. |
+| [Apple: AVCaptureDevice](https://developer.apple.com/documentation/avfoundation/avcapturedevice), [AVCapturePhotoOutput](https://developer.apple.com/documentation/avfoundation/avcapturephotooutput), [WWDC21, 10047](https://developer.apple.com/videos/play/wwdc2021/10047/) | How an app picks that camera, asks for near focus, for raw and for several photos in one go | High. Which raw sizes it offers has to be asked of a phone. |
+| DisplayMate's tests of [iPads](https://www.displaymate.com/iPad_Pro9_ShootOut_1.htm) and [iPhones](https://www.displaymate.com/iPhone_13Pro_ShootOut_1M.htm) | An LCD loses about half its light seen from 30 degrees to the side, an iPhone's screen about a quarter | Good laboratory numbers, some old. Nothing on MacBooks, nothing beyond 30 degrees. |
+
+## Reading a chain of codes (E41)
+
+Seen as search summaries after the code was built, and no number here rests on them: [spatially coupled codes on channels where neighbours mix](https://arxiv.org/abs/1107.3253), and [the same with simpler detectors](https://arxiv.org/abs/2404.10348). The second is worth reading in full.
+
 ## Inside this repository
 
 - `tools/color-sim.py` and `tools/site/color-tests.json`: the first colour-code tests on pretend photos.
