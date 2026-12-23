@@ -6,7 +6,7 @@ A still code is a square of 375 × 375 coloured cells, one page pixel each. A sc
 
 ## The best way found so far: a close-up
 
-A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographed by hand from about 5 cm with the iPhone's 0.5× camera, one ordinary photo. It came back from 14 of 14 fresh pretend photos of four kinds of screen (E46), from most of the rougher ones that were tried after that (E47), and from 8 of 8 made by a second pretend camera that was written from scratch (E51). What stops it first is a softer lens or a blown-out middle (E51). From that near, every cell is six camera pixels wide, where the main camera at 20 cm gives two or three.
+A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographed by hand from about 5 cm with the iPhone's 0.5× camera, one ordinary photo. It came back from 14 of 14 fresh pretend photos of four kinds of screen (E46), from most of the rougher ones that were tried after that (E47), and from 8 of 8 made by a second pretend camera that was written from scratch (E51). What stops it first is a softer lens, a blown-out middle (E51), or a Mac at its usual setting with every other flaw in the photo as well (E55). So a tablet or a phone is the screen to try first. From that near, every cell is six camera pixels wide, where the main camera at 20 cm gives two or three.
 
 To try it for real:
 
