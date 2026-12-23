@@ -1,0 +1,109 @@
+{
+ "blur": 3.5,
+ "m": 3.5,
+ "coded_bits": 362056,
+ "designed_for": 3.5,
+ "rows": [
+  {
+   "what": "the camera of ../trial.py (sim.py), exact light",
+   "share": 0.8490873408653953,
+   "kb": 38.42714578554519
+  },
+  {
+   "what": "the camera of ../trial.py (sim.py), drawn as numbers 0 to 255",
+   "share": 0.8486899930813834,
+   "kb": 38.409163016884165
+  },
+  {
+   "what": "pretend.py RAW, square on, a plain lens",
+   "share": 0.8493869819432694,
+   "kb": 38.44070664180654
+  },
+  {
+   "what": "pretend.py RAW, tipped, lens bends and darkens (its defaults); corners left dark",
+   "share": 0.8444921776653835,
+   "kb": 38.219182484602264
+  },
+  {
+   "what": "pretend.py RAW, its defaults; dark corners taken out  [= case (a)]",
+   "share": 0.8459998582067477,
+   "kb": 38.287415582862785
+  },
+  {
+   "what": "ordinary photo, no sharpening, no extra contrast, saved without loss (PNG), sRGB rule undone",
+   "share": 0.834727356999781,
+   "kb": 37.77725599573908
+  },
+  {
+   "what": "  + sharpening 0.6",
+   "share": 0.8308353328778836,
+   "kb": 37.60111466005438
+  },
+  {
+   "what": "  + contrast 0.8, curve told to the reader",
+   "share": 0.8309643514433186,
+   "kb": 37.60695365327027
+  },
+  {
+   "what": "  + contrast 0.8, curve learnt from the grey patches",
+   "share": 0.8307227441677872,
+   "kb": 37.596019232801545
+  },
+  {
+   "what": "  + contrast 0.8, curve not undone (sRGB rule only)",
+   "share": 0.8219234895391704,
+   "kb": 37.197791366074235
+  },
+  {
+   "what": "  saved as .heic quality 92 (8.7 MB), curve told",
+   "share": 0.8312764929842444,
+   "kb": 37.62108024298795
+  },
+  {
+   "what": "  saved as .heic quality 92 (8.7 MB), curve patches  [= case (b)]",
+   "share": 0.83099485050967,
+   "kb": 37.60833394951614
+  },
+  {
+   "what": "  saved as .heic quality 92 (8.7 MB), curve plain",
+   "share": 0.8224402517917745,
+   "kb": 37.22117847534034
+  },
+  {
+   "what": "  saved as .jpg quality 92 (2.0 MB), curve told",
+   "share": 0.8018742678395,
+   "kb": 36.29042373961225
+  },
+  {
+   "what": "  saved as .jpg quality 92 (2.0 MB), curve patches  [= case (b)]",
+   "share": 0.8013373313230749,
+   "kb": 36.2661236036884
+  },
+  {
+   "what": "  saved as .jpg quality 92 (2.0 MB), curve plain",
+   "share": 0.7940008383323918,
+   "kb": 35.93409594040905
+  },
+  {
+   "what": "pretend.py RAW, cells drawn 2 x 2 on exact pixels",
+   "share": 0.8464028344270642,
+   "kb": 38.305653077665646
+  },
+  {
+   "what": "pretend.py RAW, cells drawn 2 x 2, the Mac shrinks to 0.8707  [= case (c)]",
+   "share": 0.8029843726125234,
+   "kb": 36.340663751324975
+  },
+  {
+   "what": "  the same, saved as .heic (8.6 MB), curve learnt from the patches",
+   "share": 0.7888729328021166,
+   "kb": 35.70202231982539
+  },
+  {
+   "what": "  the same, saved as .jpg (2.0 MB), curve learnt from the patches",
+   "share": 0.7575566378397792,
+   "kb": 34.28474075871489
+  }
+ ],
+ "simulation": true
+}

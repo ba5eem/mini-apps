@@ -1,0 +1,12 @@
+4.0 1.5              none 0.00  carried 0.889  whole  101887 bytes (rate 0.84)
+4.0 1.5            smooth 0.02  carried 0.878  whole  101887 bytes (rate 0.84)
+4.0 1.5            smooth 0.05  carried 0.822  whole   94607 bytes (rate 0.78)
+4.0 1.5            smooth 0.10  carried 0.674  whole   72767 bytes (rate 0.6)
+4.0 1.5            smooth 0.20  carried 0.397  whole       0 bytes (rate 0)
+4.0 1.5            smooth 0.40  carried 0.138  whole       0 bytes (rate 0)
+4.0 1.5   same everywhere 0.20  carried 0.872  whole  101887 bytes (rate 0.84)
+4.0 1.5   same everywhere 0.50  carried 0.797  whole       0 bytes (rate 0)
+4.0 1.5           too big 0.05  carried 0.822  whole   94607 bytes (rate 0.78)
+4.0 1.5           too big 0.10  carried 0.676  whole   72767 bytes (rate 0.6)
+4.0 1.5           too big 0.20  carried 0.402  whole       0 bytes (rate 0)
+1545 s

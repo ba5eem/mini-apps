@@ -1,0 +1,45 @@
+{
+ "computed": true,
+ "rows": [
+  {
+   "m": 4.0,
+   "blur": 1.5,
+   "rate": 0.84,
+   "bits_plain": 970660,
+   "bits_framed": 949370,
+   "bits_marked": 943970,
+   "frame_bytes": 2235,
+   "wave_bytes": 567
+  },
+  {
+   "m": 3.5,
+   "blur": 1.5,
+   "rate": 0.8,
+   "bits_plain": 887938,
+   "bits_framed": 868496,
+   "bits_marked": 863096,
+   "frame_bytes": 1944,
+   "wave_bytes": 540
+  },
+  {
+   "m": 3.5,
+   "blur": 3.5,
+   "rate": 0.8,
+   "bits_plain": 362056,
+   "bits_framed": 354136,
+   "bits_marked": 347060,
+   "frame_bytes": 792,
+   "wave_bytes": 707
+  },
+  {
+   "m": 3.0,
+   "blur": 4.5,
+   "rate": 0.75,
+   "bits_plain": 192866,
+   "bits_framed": 188624,
+   "bits_marked": 182270,
+   "frame_bytes": 397,
+   "wave_bytes": 595
+  }
+ ]
+}

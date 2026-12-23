@@ -1,0 +1,16 @@
+made for 3.5/1.5, photo 3.5/1.0: coded bits 887938, code is 0.75 data, each soft guess carries 0.923 of a bit; 84 bits wrong and very sure; came back whole: False
+   waves with 1 bits each way:  20640   signal over noise really   9.7 dB, the reader thought   9.9 dB
+   waves with 2 bits each way:  58642   signal over noise really  14.0 dB, the reader thought  13.8 dB
+   waves with 3 bits each way: 102015   signal over noise really  16.2 dB, the reader thought  17.3 dB
+made for 3.5/1.5, photo 3.5/1.5: coded bits 887938, code is 0.75 data, each soft guess carries 0.870 of a bit; 22 bits wrong and very sure; came back whole: True
+   waves with 1 bits each way:  20640   signal over noise really   5.2 dB, the reader thought   5.1 dB
+   waves with 2 bits each way:  58642   signal over noise really  11.4 dB, the reader thought  11.3 dB
+   waves with 3 bits each way: 102015   signal over noise really  16.8 dB, the reader thought  16.4 dB
+made for 3.5/1.5, photo 4.0/1.0: coded bits 887938, code is 0.75 data, each soft guess carries 0.947 of a bit; 71 bits wrong and very sure; came back whole: True
+   waves with 1 bits each way:  20640   signal over noise really  11.9 dB, the reader thought  11.6 dB
+   waves with 2 bits each way:  58642   signal over noise really  15.2 dB, the reader thought  14.9 dB
+   waves with 3 bits each way: 102015   signal over noise really  18.6 dB, the reader thought  18.2 dB
+made for 3.5/1.5, photo 4.5/1.0: coded bits 887938, code is 0.75 data, each soft guess carries 0.950 of a bit; 193 bits wrong and very sure; came back whole: True
+   waves with 1 bits each way:  20640   signal over noise really  13.4 dB, the reader thought  12.7 dB
+   waves with 2 bits each way:  58642   signal over noise really  16.2 dB, the reader thought  15.8 dB
+   waves with 3 bits each way: 102015   signal over noise really  16.2 dB, the reader thought  17.9 dB

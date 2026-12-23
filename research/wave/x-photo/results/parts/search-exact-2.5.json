@@ -1,0 +1,126 @@
+{
+ "screen": "exact",
+ "blur": 2.5,
+ "m": 3.5,
+ "probes": {
+  "2.5": {
+   "raw": {
+    "share": 0.8571235102739311,
+    "kb": 58.45860905209049
+   },
+   "heic": {
+    "share": 0.839193595163496,
+    "kb": 57.235730569334706
+   },
+   "jpg": {
+    "share": 0.7793731073258054,
+    "kb": 53.15577888221874
+   },
+   "coded_bits": 545626
+  },
+  "3.0": {
+   "raw": {
+    "share": 0.9218751506211832,
+    "kb": 51.02440677415656
+   },
+   "heic": {
+    "share": 0.9129715887549059,
+    "kb": 50.53160798020091
+   },
+   "jpg": {
+    "share": 0.8909426186509785,
+    "kb": 49.31233752840368
+   },
+   "coded_bits": 442788
+  }
+ },
+ "trials": {
+  "2.5/0.8/1/raw": {
+   "whole": true,
+   "passes": 22,
+   "share": 0.8573094744951725,
+   "bytes": 54530
+  },
+  "2.5/0.8/2/raw": {
+   "whole": true,
+   "passes": 19,
+   "share": 0.8593384621117639,
+   "bytes": 54530
+  },
+  "2.5/0.84/1/raw": {
+   "whole": false,
+   "passes": 80,
+   "share": 0.8580095072545346,
+   "bytes": 57258
+  },
+  "2.5/0.8/1/heic": {
+   "whole": true,
+   "passes": 67,
+   "share": 0.840782308292473,
+   "bytes": 54530
+  },
+  "2.5/0.8/2/heic": {
+   "whole": true,
+   "passes": 46,
+   "share": 0.8425760531631898,
+   "bytes": 54530
+  },
+  "2.5/0.84/1/heic": {
+   "whole": false,
+   "passes": 80,
+   "share": 0.8414901403701607,
+   "bytes": 57258
+  },
+  "2.5/0.76/1/jpg": {
+   "whole": false,
+   "passes": 80,
+   "share": 0.7805090423791025,
+   "bytes": 51802
+  },
+  "2.5/0.72/1/jpg": {
+   "whole": true,
+   "passes": 30,
+   "share": 0.7805763829945066,
+   "bytes": 49074
+  },
+  "2.5/0.72/2/jpg": {
+   "whole": true,
+   "passes": 30,
+   "share": 0.7818999164813883,
+   "bytes": 49074
+  }
+ },
+ "simulation": true,
+ "chosen": {
+  "raw": {
+   "designed_for": 2.5,
+   "guesses_kb": 58.45860905209049
+  },
+  "heic": {
+   "designed_for": 2.5,
+   "guesses_kb": 57.235730569334706
+  },
+  "jpg": {
+   "designed_for": 2.5,
+   "guesses_kb": 53.15577888221874
+  }
+ },
+ "found": {
+  "raw": {
+   "designed_for": 2.5,
+   "rate": 0.8,
+   "bytes": 54530
+  },
+  "heic": {
+   "designed_for": 2.5,
+   "rate": 0.8,
+   "bytes": 54530
+  },
+  "jpg": {
+   "designed_for": 2.5,
+   "rate": 0.72,
+   "bytes": 49074
+  }
+ },
+ "done": true
+}

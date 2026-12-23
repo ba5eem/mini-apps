@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bitzy still codes, a test</title>
+<!-- Built from show.src.html by page.py. Edit that, not show.html. No network, no outside files. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: #1b1b1f; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .5rem; }
+  h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
+  p, ol { margin: .5rem 0; }
+  ol { padding-left: 1.3rem; }
+  li { margin: .25rem 0; }
+  .lead { color: #44444c; }
+  #sizes { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+  button { font: inherit; font-weight: 600; color: #fff; background: #1b1b1f; border: 0; border-radius: 10px; padding: .7rem 1.1rem; min-height: 44px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
+  .warn, .ok { padding: .6rem .9rem; margin: .6rem 0; border-left: 4px solid #c7791a; background: #fff6e6; }
+  .ok { border-color: #2c8a4b; background: #eefaf1; }
+  #stage { display: none; position: fixed; inset: 0; background: #fff; overflow: hidden; cursor: none; }
+  #stage canvas { position: absolute; image-rendering: pixelated; }
+  #caption { position: absolute; margin: 0; font-size: 12px; color: #6a6a73; white-space: nowrap; }
+  body.photo main { display: none; }
+  body.photo #stage { display: block; }
+</style>
+<body>
+<main>
+  <h1>Still codes, a test</h1>
+  <p class="lead">Each button shows one picture, 375 page pixels wide, that holds the number of bytes it says. A script (read.py) gets the bytes back from a photo. So far it has only done that with pretend photos. No phone app reads these.</p>
+  <div id="sizes"></div>
+  <p>The picture fills the screen on white. Left and right arrows change the size. Esc or a click comes back here.</p>
+  <h2>This screen</h2>
+  <div id="notes"></div>
+  <h2>Taking the photos</h2>
+  <ol>
+    <li>Turn the screen to full brightness. Turn off Night Shift and True Tone. Keep windows and lamps from reflecting in it.</li>
+    <li>Hold the iPhone flat to the screen, about 20 cm away, on the main camera at 1×. If the camera switches to macro (a flower shows), turn that off.</li>
+    <li>Tap the picture to focus. If the white looks washed out, drag the sun beside the focus box down a little.</li>
+    <li>Start with the smallest size and work up. Take three photos of each.</li>
+    <li>Send the original files. A chat app shrinks photos and spoils them.</li>
+  </ol>
+</main>
+<div id="stage"><canvas id="picture"></canvas><p id="caption"></p></div>
+<script>
+const CODES = /*CODES*/[];
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id), canvas = $('picture'), SIDE = 375;
+  const ratio = () => window.devicePixelRatio || 1;
+  // Settings at which a Mac shrinks what a page draws, and the one to pick instead (as in ../chart/).
+  const SCALED = { '1470x956': '1280 × 832', '1710x1107': '1440 × 932', '1710x1112': '1280 × 832', '1440x900': '1280 × 800 on a 13-inch MacBook', '1680x1050': '1280 × 800 on a 13-inch MacBook, or 1440 × 900 on a 15-inch one' };
+  let at = 0;
+
+  $('sizes').innerHTML = CODES.map((c, i) => `<button type="button" data-i="${i}">${c.bytes.toLocaleString('en')} bytes</button>`).join('');
+  $('sizes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+
+  function notes() {
+    const r = ratio(), say = [], size = `${screen.width}x${screen.height}`;
+    if (Math.abs(r - Math.round(r)) > 1e-6) say.push(['warn', `This page is zoomed or the screen uses a scale of ${+r.toFixed(3)}. Each cell can't be a whole number of screen pixels. Set the browser's zoom to 100%.`]);
+    if (/Mac/.test(navigator.platform) && SCALED[size]) say.push(['warn', `If this is the MacBook's own screen, it is at a setting that shrinks what a page draws. In System Settings, Displays, pick ${SCALED[size]} before photographing the two biggest sizes. The smaller sizes are worth trying at both settings.`]);
+    if (!say.length) say.push(['ok', `Each cell is ${Math.round(r)} × ${Math.round(r)} screen pixels, as far as a page can tell.`]);
+    $('notes').innerHTML = say.map(([k, t]) => `<p class="${k}">${t}</p>`).join('');
+  }
+
+  async function show(i) {
+    at = (i + CODES.length) % CODES.length;
+    const c = CODES[at], r = ratio(), k = Math.max(1, Math.round(r));
+    const img = new Image(); img.src = c.png; await img.decode();
+    canvas.width = canvas.height = SIDE * k;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, 0, 0, SIDE * k, SIDE * k);
+    canvas.style.width = canvas.style.height = SIDE * k / r + 'px';
+    canvas.style.left = Math.floor((innerWidth - SIDE) / 2) + 'px';
+    canvas.style.top = Math.max(24, Math.floor((innerHeight - SIDE) / 2)) + 'px';
+    const p = $('caption');
+    p.textContent = `size ${c.rung} · ${c.bytes.toLocaleString('en')} bytes · screen says ${screen.width} × ${screen.height} at ${+r.toFixed(3)}×`;
+    p.style.left = canvas.style.left; p.style.top = Math.min(innerHeight - 20, Math.max(24, Math.floor((innerHeight - SIDE) / 2)) + SIDE + 40) + 'px';
+    document.body.classList.add('photo');
+  }
+  const back = () => document.body.classList.remove('photo');
+  $('stage').addEventListener('click', back);
+  addEventListener('keydown', e => {
+    if (!document.body.classList.contains('photo')) return;
+    if (e.key === 'Escape') back();
+    if (e.key === 'ArrowRight') show(at + 1);
+    if (e.key === 'ArrowLeft') show(at - 1);
+  });
+  addEventListener('resize', () => { notes(); if (document.body.classList.contains('photo')) show(at); });
+  notes();
+}
+</script>
