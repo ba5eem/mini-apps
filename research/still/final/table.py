@@ -42,7 +42,7 @@ for s, name in SCREENS.items():
 print('''
 ## Every trial
 
-"Carried" is the share of the known cells' bits that the guesses carried when all pixels were first judged, and at best. The code needs 0.751 and a little more. A dash there: the first guesses were enough. The seconds are from a computer that did other work at the same time.
+"Carried" is the share of the known cells' bits that the guesses carried when all pixels were first judged, and at best. The code's rate is 0.751. Somewhat less can still be read, because the parts of the code that are finished help to judge the cells near them. A dash there: the first guesses were enough. The seconds are from a computer that did other work at the same time.
 ''')
 print(row(['Screen', 'Camera', 'Photos', 'Read', 'Carried', 'Seconds']))
 print(row(['---'] * 6))

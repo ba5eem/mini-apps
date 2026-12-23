@@ -738,4 +738,49 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Method.** `still/rough/exposure.py`. The time and the ISO that 160 published close-ups carry in their files (ultra-wide camera; iPhone 13, 15, 16 and 17 Pro models), sorted by how bright the scene was. A bright screen with a still code on it is at about 9 to 10 on that scale (computed).
 - **Result.** At 8 to 10 the phones chose 1/120 of a second in the middle, from 1/60 to 1/246, at ISO 64 to 200. None of the photos at that brightness was open longer than 1/60.
 - **What it means.** The Camera app will take these photos at about 1/120, with roughly three times less light than E46 had. At that time a tablet, a phone and an exact Mac read from one photo and a Mac at its usual setting from three (E47). So the page asks for three photos. An app of our own could set 1/40 itself.
-- **Files.** `still/rough/results/exposure.txt`. The count at 1/120 is running (`results/short.jsonl`).
+- **Files.** `still/rough/results/exposure.txt`. The count at 1/120 is E53.
+
+### E51. The close-up again, with a second pretend camera written from scratch (simulated)
+
+- **Why.** E46 to E48 all used one pretend camera, made by the same hands as the reader. The two could share a mistake.
+- **Method.** Another agent wrote a camera from physics and public facts, without opening the first camera or the reader (`still/other-camera/camera.py`). It differs in the screen's own colours, the shape of the blur, the bend of the lens, the shutter that runs down the photo, the way colours are filled in, the noise reduction, the lifting of dark parts and the sharpening. Then `nearer/read.py`, unchanged, on fresh random bytes (p100, 100,128 bytes).
+- **Result.** 8 of 8 photos within the range of E46 came back byte for byte: 3 of 3 of a tablet and 5 of 5 of a laptop at its usual setting. All 16 trials are kept, 13 were read. One thing changed at a time, one photo each:
+
+  | Changed | Read? |
+  |---|---|
+  | Open 1/120 of a second; a hand moving 11 mm a second; strong noise reduction; a quarter turn | yes, all four, on the laptop |
+  | Lens blur 1.35 in the middle and 3.3 at 45 degrees, laptop | yes, just (0.696 of the bits carried, 0.67 needed) |
+  | Lens blur 1.55 and 3.8, laptop | **no** |
+  | Lens blur 1.8 and 4.4, tablet | **no** |
+  | Exposed so high that 0.1% of the sensor's pixels were full, laptop | yes |
+  | Exposed so high that 2.2% were full, all in the bright middle, laptop | **no** |
+
+- **No leak.** `strace` on one trial: the reader opened the photo, its own code and system files, and no network.
+- **What it means.** The result does not hang on one pretend camera. It has three conditions: a lens about as sharp as in the measured close-ups (E44), a middle that is not blown out, and care with a laptop at its usual setting, where only 0.74 to 0.79 of the bits were carried against 0.80 to 0.83 on a tablet.
+- **Caution.** The quarter turn is one of the 8. The agent looked into the reader's code before the last few trials, and chose three of the harder settings after that. No phone's (OLED) screen and no exact laptop. One photo a line is not a rate.
+- **Files.** `still/other-camera/README.md`, `results.jsonl`.
+
+### E52. The one reader, mended and counted once through part of the list (simulated)
+
+- **Why.** E49 was written while the count ran. Holding the phone at random then showed two faults.
+- **The faults.** The tone curve could run away under even light, which spoilt 2 of 3 fresh photos of an exact Mac. The frame of a phone's screen was missed from 20 cm in 3 of 5 ways of holding it. Both are mended (`still/final/results/one-front.txt`). The eight ordinary-photo trials from before the mend are set aside in `counts-before-mend.jsonl` (four close-ups read, four from 20 cm not); the raw ones, which the mend does not touch, stay in the count.
+- **Result.** k100, 100,146 bytes, one trial in each of 12 boxes; 24 boxes are still empty.
+
+  | Photos | Read |
+  |---|---|
+  | Close-up, one ordinary photo, four kinds of screen | 4 of 4 |
+  | 20 cm, exact Mac, one ordinary photo (typical, careful) | 2 of 2 |
+  | 20 cm, tablet, three photos (typical; careful raw) | 2 of 2 |
+  | 20 cm, a Mac's usual setting, three raw photos (typical, careful) | 2 of 2 |
+  | 20 cm, a phone's screen, three photos (typical; careful raw) | **0 of 2** |
+
+- **What it means.** From 20 cm it works more often than E49 said, with little to spare: the careful photo of an exact Mac took 60 rounds. A phone's screen is out of reach from there, because its cells are too small in the photo.
+- **Files.** `still/final/results/table.md`, `counts.jsonl`.
+
+### E53. The close-up at the time an iPhone picks by itself, counted (simulated)
+
+- **Why.** E50: the Camera app will hold these photos open for about 1/120 of a second, not the 1/40 of E46.
+- **Method.** The camera and reader of E46, p100, at 1/120, held at random.
+- **Result.** One photo: tablet 3 of 3, phone 3 of 3, exact Mac 3 of 3, a Mac's usual setting 1 of 2. Three photos of a Mac at its usual setting: 3 of 3.
+- **What it means.** With the ordinary Camera app one photo is enough for a tablet, a phone or an exact Mac. A Mac at its usual setting needs three.
+- **Files.** `still/rough/quick2.jobs`, `results/short.jsonl`.

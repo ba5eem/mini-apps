@@ -12,3 +12,17 @@ The true share of the coded bits that the guesses carry when steps 1 to 6 are do
 So it costs up to 0.004 here, before the pixels are looked at, and nothing has to decide which way a photo is to go.  The older one is gone.
 Every pretend photo from 20 cm has dark corners (the lens), but not the falling light of a slanted screen.
 A photo with the top or the left side of the code cut away is not read, and the reader says at which edge it is cut off.
+
+Two faults came out as soon as tilt, turn and place were drawn at random.  All photos above were held in one and the same way.
+1. The tone curve.  Under even light nothing in a photo says where the curve's zero lies, and it could run away.  Of three fresh photos of an exact Mac
+   (typical), two were spoilt: 0.469 and 0.462 of the bits in place of 0.71.  Near photos were safe, because their light is uneven.
+   Mended by holding the curve's middle to where it was (PIN in read.py).  The same photos, after:
+     exact, typical, two photos            0.710, 0.712        (the older front on the first of them: 0.713)
+                                           the first of them was then read whole: round 7, carried 0.70 to 0.77, 189 s
+     close-up camera, usual                0.640               (before: 0.637)
+     usual at 15 cm, careful               0.634               (before: 0.632)
+2. The frame of a phone's screen from 20 cm.  Only 7 page pixels of white lie between the code and the black round the screen, and they were
+   smoothed away.  Of five ways to hold the phone three gave a wrong frame or none.  The older front smooths as much.
+   Mended by a last look with less smoothing, and by asking for at least half of every side (frame.py).  All that were tried again are found now (those three, the near ones, a Mac at 15 cm).
+The trials that the count had made before this are in counts-before-mend.jsonl, all but those of raw photos, which neither fault touches.
+Four of the eight there are close-ups, and all four were read.  The other four are ordinary photos from 20 cm, and none was.

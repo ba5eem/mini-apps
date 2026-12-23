@@ -4,11 +4,16 @@ A still code is a square of 375 x 375 coloured cells, one page pixel each. This 
 
 **Everything here is simulated.** The photos are pretend ones, with settings taken from real iPhone photos where there were any. No real phone has photographed one of these codes, and nothing on the site or in the app uses this.
 
-How many fresh photos were read: [results/table.md](results/table.md).
+How many fresh photos were read: [results/table.md](results/table.md). After the first part of the first round, one trial for each kind:
+
+- From 4 to 6 cm with the close-up camera, one ordinary photo was enough on all four screens.
+- From 20 cm with the main camera, one ordinary photo was enough on a Mac that draws the page exactly, and three on a tablet. For a Mac at its usual setting three raw ones were enough.
+- Three ordinary photos of a Mac at its usual setting from 20 cm were not enough the one time they were tried, before this count (`results/tries.txt`).
+- A phone's screen was not read from 20 cm, not with three photos either. Its cells are too small from there.
 
 ## Which code to use
 
-**`k100`: 100,146 bytes, 4 levels of red, 16 of green, 4 of blue, one cell in 32 known beforehand, a chained error-correcting code.** It is the smallest size over 100,000 bytes, so every bit that is left over is margin. A camera sees green best, and an ordinary photo is saved with less detail in its colours. Where red and blue are softer than green, this holds 6 to 7% more than 8 levels of each (`c100`), and where they are not, 2% less. It serves near and far photos alike. `p100` (8 levels each, not chained) is what the first count of close-ups used, in `../nearer/`.
+**`k100`: 100,146 bytes, 4 levels of red, 16 of green, 4 of blue, one cell in 32 known beforehand, a chained error-correcting code.** It is hardly over 100,000 bytes, so every bit that is left over is margin. A camera sees green best, and an ordinary photo is saved with less detail in its colours. Where red and blue are softer than green, this holds 6 to 7% more than 8 levels of each (`c100`), and where they are not, 2% less. It serves near and far photos alike. `p100` (8 levels each, not chained) is what the first count of close-ups used, in `../nearer/`.
 
 ## How to run it
 
@@ -41,13 +46,13 @@ It needs numpy, scipy, Pillow, pillow-heif and, for raw files, tifffile or rawpy
 
 The pretend cameras are elsewhere: `../nearer/close.py` for the close-up camera, `../check2/make.py` with the settings of `../realcam/trial.py` for the main one.
 
-Every photo goes the same way through all of it. Nothing decides whether it was taken from near or far (`results/one-front.txt`). If the first guesses are good enough for the error-correcting code, the pixels are not looked at, and a read takes seconds more than opening and lining up the photo.
+Every photo goes the same way through all of it. Nothing decides whether it was taken from near or far (`results/one-front.txt`, which also tells of two faults that the count brought to light, and how they were mended). If the first guesses are good enough for the error-correcting code, the pixels are not looked at, and a read takes seconds more than opening and lining up the photo.
 
 ## Not tried
 
 - A real photo.
 - Photos that mix distances or cameras, or more than three at once.
-- Close-ups that are raw, that are three at a time, from more than 6 cm, in poor light or with a short exposure. `../nearer/` has some of these with the reader before this one.
+- Close-ups that are raw, three at a time, from more than 6 cm, in poor light or with a short exposure. `../nearer/` has some of these with the reader before this one.
 - The main camera with a moving hand, or tipped so far that a corner goes out of focus. Its noise is the same in every trial.
 - A Mac that shrinks the page by another amount than 0.8707, or blends in a way that is not on the list in `glass.py`. The pretend Mac draws from the same list.
 - A whole read without a C compiler. The parts were compared (`results/same.txt`).

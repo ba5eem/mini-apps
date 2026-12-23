@@ -3,8 +3,8 @@
     python3 frame.py photo [photo ...]      says of each photo whether the whole code is in it, and if not at which edge it is cut off
 
   patches      four-sided dark patches on a bright page, in a small copy of the photo.  From very near the page is several times darker at the
-               photo's sides than in the middle (the screen is seen slanted, and the lens darkens its corners), so the search is made three
-               times: in the photo as it is, and with the shape of such a darkening taken out, for each of two lenses.
+               photo's sides than in the middle (the screen is seen slanted, and the lens darkens its corners), so the search is made in the
+               photo as it is, and with the shape of such a darkening taken out, for each of two lenses (TRIES).
   sides        walks along the four sides and finds the edge of the black ring at 240 places on each: a flat picture seen at an angle through a
                lens that bends lines.  A raw photo of an ultra-wide camera bends them by more than five cells, so the sides are walked
                three times, each time along the bent sides found before.
@@ -20,6 +20,12 @@ import numpy as np
 from scipy import ndimage as ndi
 from scipy.optimize import least_squares
 from cellcode import SIDE, decode_srgb
+
+
+# How the dark patch is looked for: the focal length of the lens whose darkening is taken out, against the photo's long side (0: none; as at 24 mm;
+# as at 13 mm), and how much the small copy is smoothed.  Less smoothing comes last: on a phone's screen only 7 page pixels of white lie between
+# the code and the black round the screen.
+TRIES = (0, 2.5), (2797 / 4032, 2.5), (1586 / 4032, 2.5), (0, 1.2)
 
 
 def homography(src, dst):
@@ -86,11 +92,11 @@ def middles(mask):
     return j + 0.5, i + 0.5
 
 
-def patches(small, step):
+def patches(small, step, soft=2.5):
     """The four-sided dark patches of a small grey copy -> [(area, corners)]."""
     found = []
     for share in (0.75, 0.65, 0.85, 0.55):
-        sm = ndi.gaussian_filter(small, 2.5)
+        sm = ndi.gaussian_filter(small, soft)
         lab, n = ndi.label(sm < share * np.percentile(sm, 97))
         for k, sl in enumerate(ndi.find_objects(lab), 1):
             h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
@@ -125,9 +131,9 @@ def find_frames(img):
     yy, xx = np.mgrid[0:small.shape[0], 0:small.shape[1]] * float(step)
     x, y = (xx - W / 2) / max(H, W), (yy - H / 2) / max(H, W)
     good, tried = [], []
-    for f in (0, 2797 / 4032, 1586 / 4032):                            # the focal length against the photo's long side: as at 24 mm, as at 13 mm
+    for f, soft in TRIES:
         flat = small if not f else small / page_light(small, x, y, f)
-        for area, P in sorted(patches(flat, step), key=lambda t: -t[0])[:8]:
+        for area, P in sorted(patches(flat, step, soft), key=lambda t: -t[0])[:8]:
             if any(np.abs(Q - P).max() < 0.01 * np.sqrt(area) for Q in tried):
                 continue
             tried.append(P)
@@ -192,7 +198,7 @@ def sides(lum, corners, reach):
                 pts.append(p + (s[i - 1] + (s[i] - s[i - 1]) * (line[i - 1] - level) / (line[i - 1] - line[i])) * out)
                 side.append(k)
         pts, side = np.array(pts), np.array(side)
-        if len(set(side.tolist())) < 4:
+        if np.bincount(side, minlength=4).min() < 120:                 # half of every side has to be there
             return None
         if pl is None:
             H0 = homography(np.stack(straight(corners[:, 0], corners[:, 1], 0.0), -1), want)
@@ -226,9 +232,9 @@ def where(photo, margin=3):
     yy, xx = np.mgrid[0:small.shape[0], 0:small.shape[1]] * float(step)
     x, y = (xx - W / 2) / max(H, W), (yy - H / 2) / max(H, W)
     cut = None
-    for f in (0, 2797 / 4032, 1586 / 4032):
+    for f, soft in TRIES:
         flat = small if not f else small / page_light(small, x, y, f)
-        whole = [P for a, P in sorted(patches(flat, step), key=lambda t: -t[0]) if a * step * step > .04 * H * W]
+        whole = [P for a, P in sorted(patches(flat, step, soft), key=lambda t: -t[0]) if a * step * step > .04 * H * W]
         for P in whole[:3]:
             m = np.sqrt(area(P)) / SIDE
             gap = dict(left=P[:, 0].min(), right=W - 1 - P[:, 0].max(), top=P[:, 1].min(), bottom=H - 1 - P[:, 1].max())

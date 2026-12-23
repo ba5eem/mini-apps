@@ -17,9 +17,10 @@ EFFECT: what ../check2/make.py and close.py know, and for the main camera also
   edge=1.4               the blur grows from the camera's own in the middle of the picture to 1.4 camera pixels at its corners
   rule=cubic-light-0.37  a Mac that shrinks its picture by another rule, and starts it elsewhere on its pixels (../mac/screen.py)
 NOTE=words is kept in the line, SAID=file keeps all that the reader said, LIMIT=seconds stops it (1500 if not given)."""
-import json, os, re, shutil, subprocess, sys, tempfile, time
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENV = {k: v for k, v in dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1').items() if k not in ('NOTE', 'SAID')}
+READER = 'read.py frame.py pixels.py pixels.c glass.py rounds.py cellcode.py'.split()
 CLOSE = 'wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1'.split()
 
 
@@ -76,6 +77,7 @@ def main():
     results, screen, camera, count, more = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5:]
     size = more.pop(0) if more and '=' not in more[0] else 'k100'
     work = tempfile.mkdtemp()
+    reader = hashlib.sha256(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in READER)).hexdigest()[:8]      # so that no two readers are added up
     try:
         ext = 'png' if camera.endswith('unsaved') else 'dng' if camera.endswith('raw') else 'heic'
         photos, truth, out, said = [f'{work}/{i}.{ext}' for i in range(count)], work + '/truth', work + '/out.bin', work + '/said'
@@ -102,7 +104,7 @@ def main():
         rounds, carried = re.search(r"'rounds': (\d+)", said), [float(c) for c in re.findall(r'carried: ([\d.]+)', said)]
         line = dict(screen=screen, camera=camera, photos=count, more=more, size=size, bytes=size_, verdict='read' if same else 'WRONG BYTES' if wrote else 'not read',
                     rounds=rounds and int(rounds[1]), carried=carried and [carried[0], max(carried)], seconds=round(took), file_mb=photo_mb,
-                    taken=[l.strip() for l in made.stdout.splitlines() if 'simulation' in l], note=os.environ.get('NOTE', ''))
+                    taken=[l.strip() for l in made.stdout.splitlines() if 'simulation' in l], reader=reader, note=os.environ.get('NOTE', ''))
         if not same:
             line['said'] = ('stopped after so long; ' if stopped else '') + said[-300:]
         print(json.dumps(line), flush=True)

@@ -98,6 +98,7 @@ def open_photo(path):
 # ------------------------------------------------------------------------------------------------ looking at cells
 
 REACH, K, SOFTEN = 1.5, 9, 0.8
+PIN = 0.1
 
 
 def around(img, pl, u, v, reach=REACH, K=K, slope=None):
@@ -372,7 +373,8 @@ class Reader:
     def bend(self, lay, T, sure):
         """Step 5: the curve from the numbers in the file to light.  Sought are a curve and weights of the neighbours' levels so that
         curve(number) / (light there) = weighted levels, as nearly as can be against how much both vary; that is an eigenvector.  The
-        light is mended from the same cells in between."""
+        light is mended from the same cells in between.  Under even light nothing says where the curve's zero lies, and then it is held to
+        where it was: that is `pin`, too weak to matter under uneven light."""
         inside = np.zeros((SIDE, SIDE), bool)
         inside[8:-8, 8:-8] = True
         pick = np.random.default_rng(3).permutation(np.flatnonzero(inside.ravel()))[:40000]
@@ -394,13 +396,15 @@ class Reader:
             fr = np.clip((v - kn[idx]) / (kn[1] - kn[0]), -0.5, 1.5)
             B = np.zeros((n, K_))
             B[np.arange(n), idx], B[np.arange(n), idx + 1] = 1 - fr, fr
+            middle = B.mean(0)
+            pin = middle - now.mean() / now.var() * ((B - middle).T @ (now - now.mean()) / n)        # times a curve: 0 if its middle, against its spread, is as it was
             for _ in range(12):
                 D = B / g[:, None]
                 AD = A.T @ D
                 left = D.T @ D - AD.T @ np.linalg.solve(AA, AD)
                 mean = D.mean(0)
                 all_ = D.T @ D - n * np.outer(mean, mean)
-                q = eigh(left + 1e-3 * np.trace(all_) / K_ * S.T @ S, all_ + 1e-6 * np.trace(all_) * np.eye(K_), subset_by_index=[0, 0])[1][:, 0]
+                q = eigh(left + 1e-3 * np.trace(all_) / K_ * S.T @ S + PIN * n * np.outer(pin, pin), all_ + 1e-6 * np.trace(all_) * np.eye(K_), subset_by_index=[0, 0])[1][:, 0]
                 q = q * np.sign(np.corrcoef(B @ q, now)[0, 1])
                 light = D @ q
                 fit = A @ np.linalg.solve(AA, A.T @ light)
