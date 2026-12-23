@@ -13,6 +13,7 @@ Why: blur spreads a cell over its neighbours, and a reader that decides each cel
 | `trial.py` | Makes codes, photographs them with the pretend camera of `../sim/sim.py`, reads them back |
 | `diag.py` | For one pretend photo, where the information went |
 | `results/` | What came out |
+| `review/` | The check of 23 December that found how fragile the big codes are (E26) |
 
 ```bash
 python3 ldpc.py                 # the error-correcting code against plain noise
@@ -24,8 +25,12 @@ python3 trial.py ladder         # five fixed codes against 28 kinds of photo -> 
 
 Needs `numpy` and `scipy`.
 
+**Read E26 before quoting a size.** The biggest codes read only an ideal photo. They fail with corners 6% darker, or with cells placed a twentieth of a cell wrong.
+
 ## Not done
 
+- Carrying the number of bytes and the loading in the picture. The reader is handed both.
+- Evening out the brightness before reading.
 - Finding the picture in a photo. The reader is told where the cells are, as in every simulation in `../sim/`.
 - An ordinary phone photo. So far only a raw sensor photo.
 - A Mac that re-scales what the page draws.
