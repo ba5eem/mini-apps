@@ -1,0 +1,11 @@
+SIMULATION ONLY. Pretend photos of rectangles, blur known. All in camera pixels. Two photos of each kind.
+blur    = what pretend.py was told; total = with the photosite's own width, which is what a raw edge shows
+file   blur  total noise edges | width 10% 25% 50% | sigma 10% 25% 50% | plain 10% 25% 50% | overshoot
+heic   0.30   0.42  0.02   554 |   0.46  0.47  0.51 |   0.60  0.62  0.66 |   0.43  0.44  0.48 | 0.06
+heic   0.50   0.58  0.02   551 |   0.49  0.50  0.54 |   0.61  0.63  0.68 |   0.46  0.47  0.51 | 0.04
+heic   0.70   0.76  0.02   539 |   0.60  0.62  0.67 |   0.67  0.70  0.75 |   0.58  0.60  0.65 | 0.02
+heic   1.00   1.04  0.02   529 |   0.87  0.90  0.96 |   0.94  1.00  1.07 |   0.85  0.88  0.94 | 0.01
+heic   1.30   1.33  0.02   522 |   1.12  1.15  1.21 |   1.20  1.26  1.35 |   1.10  1.13  1.20 | 0.00
+heic   1.60   1.63  0.02   522 |   1.36  1.39  1.47 |   1.40  1.49  1.58 |   1.35  1.38  1.46 | 0.00
+heic   2.00   2.02  0.02   520 |   1.70  1.74  1.83 |   1.68  1.78  1.89 |   1.70  1.73  1.83 | 0.00
+Rows for a noise of 0.04 and for blurs above 2.0 were not run: stopped to leave the computer free.

@@ -1,0 +1,5 @@
+MEASURED.  ../../real2x/pair.py run again on two pairs of the 14 Pro tray set (Zenodo 21805039), 1x from 23 to 24 cm, 2x from 48 to 49 cm (by the golf ball).
+cbf04e91c899/606ab9de76a0 is in ../../real2x/pair-14pro.txt and gave the same numbers.  The other pair is not in it.
+K is (blur at 2x)^2 - (blur at 1x)^2 in 1x pixels at the same scale; then the same from shared detail only; then 2x contrast over 1x at 0.076 and 0.15 cycles a pixel, and how well the two agree.
+('cbf04e91c899', '606ab9de76a0') {'scale': 1.0236919002204283, 'squares': 262, 'used': 169, 'all': (-0.029, 0.258, 1.045, 1.088, 0.845), 'sharpest': (-0.042, 0.163, 1.032, 1.092, 0.902)}
+('1da97a140ea5', 'ddd5516f9079') {'scale': 1.0184235990335613, 'squares': 261, 'used': 106, 'all': (-0.073, 0.298, 1.072, 1.114, 0.812), 'sharpest': (-0.073, 0.183, 1.041, 1.094, 0.873)}

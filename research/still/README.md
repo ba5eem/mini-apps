@@ -20,11 +20,13 @@ The biggest size read from all three of three pretend photos, each by itself, wi
 
 An empty box was not tried. Raw photos at 1× do about as well or one size better: 101,586 at the usual setting at blur 1.0. `python3 trials.py table v5 phone tablet close1` prints everything, with the next size up and how it did. 131,265 is the biggest size there is, so where it was read a bigger one might be too.
 
-"2×" is the camera's 2× button from the same place: twice as many camera pixels to a cell, each with twice the noise. Whether a real photo at 2× is softer, counted in camera pixels, than one at 1× isn't known. If it is exactly twice as soft, 2× gains little.
+**This table is for a kinder camera than a real one** (E37, E38). Its photos were saved more finely than an iPhone saves them, and its blur is a Gaussian where a lens out of focus makes a disc. With both put right, one photo each, the exact setting gave 110,296 at a blur of 1.0 and 85,133 at 1.5. Real iPhone photos of screens, in good focus, sit between the columns 1.0 and 1.5 (measured on photos others have published, E38), and none looked like 3.5.
+
+"2×" is the camera's 2× button from the same place: twice as many camera pixels to a cell, each with twice the noise. It is exactly twice as soft too if the blur comes from the lens, the focus or the hand (computed), and then 2× gains little. Real photos did not settle it (E39).
 
 Three photos of the same code, read together: 101,586 at the usual setting and blur 1.0, which one photo doesn't manage (three of three tries; two tries with earlier versions of the reader failed). At 2× and blur 3.5, 110,296 (one try). See E34 and E36.
 
-Three things decide the size: how sharp the photo is, how many camera pixels see each cell, and whether the screen draws the page exactly. A Mac at its usual setting does not: it draws the page big and shrinks it to fit. How sharp a real photo is, nobody has measured. The specifications of an iPhone in good focus suggest 0.5 to 1.3 at 1×.
+Three things decide the size: how sharp the photo is, how many camera pixels see each cell, and whether the screen draws the page exactly. A Mac at its usual setting does not: it draws the page big and shrinks it to fit. How many camera pixels see a cell comes down to how near the phone can focus (E39).
 
 ## What is here
 

@@ -1,0 +1,41 @@
+SIMULATED.  What was tried while field.py was being made, on the kept photo "edge1x" (states.sh: 101,586 bytes, blur 1.0 in the
+middle and 2.0 at the corners) unless another is named.  Numbers are the share of the coded bits that the guesses carry, before the
+error-correcting code has helped, worked out with the true bytes.  One photo.  Each block was a different state of the
+script, so only numbers in one block can be compared.  The old reader's talk.py starts from 0.6505 on this photo and, doing
+its second fit three times more without the code, ends at 0.6450.
+
+1. Where the loss is (an early field.py, no mending).  The model learnt from the TRUE levels, which no reader has:
+   order 0, 130 directions, reach 2, phase None: every neighbour known 0.7501; learnt from the truth, round by round [0.5838] spread off [0.9, 1.0, 0.9]   42 s
+   order 2, 130 directions, reach 2, phase None: every neighbour known 0.8309; learnt from the truth, round by round [0.6923, 0.7071, 0.7096, 0.71] spread off [1.0, 1.0, 1.0]  133 s
+   order 4, 130 directions, reach 2, phase None: every neighbour known 0.8472; learnt from the truth, round by round [0.7093] spread off [1.0, 0.9, 1.0]  181 s
+   order 2, 200 directions, reach 2, phase None: every neighbour known 0.8322; learnt from the truth, round by round [0.6989, 0.7128] spread off [1.0, 1.0, 1.0]  253 s
+   -> letting the model change over the picture (order 2 against 0) is worth 0.11, and the first round of the right model
+      already beats every round of the old reader.  So the loss is in learning the model, not in using it.
+
+2. The same model learnt from the reader's own guesses, judged round by round:
+   neighbours' errors taken as separate                                0.6512 0.6526 0.6511 0.6491 0.6465 0.6437
+   errors shared by neighbours counted                                 0.6512 0.6590 0.6602 0.6591 0.6573
+   ... and a cell that has settled no longer sharing, ring outside     0.6578 0.6645 0.6664 0.6664
+   Started from the true model it drifts away again by itself: 0.7218 -> 0.7186 0.7153 0.7121 0.7086.
+   The model learnt comes out about 7% too weak all over (known cells: slopes 1.06 to 1.08 in the middle).
+
+3. Mending the answers with a fit taught by the known cells alone, and giving the mended answers back to the learning:
+   answers and guesses at the neighbours                               0.6769 0.6802 0.6818 0.6826
+   ... with the answers of the old first fit too                       0.6753 at the third round: left out
+   ... with 100 directions of the photo too                            0.6907 0.7034
+   ... and a model term for softness that grows faster than r squared  0.6958 0.7113
+   ... and the photo and neighbours counting by distance from middle   0.6958 0.7260   (known cells left out say 0.7236)
+   Not worth it: 30, 50 or 130 directions, other smoothing (0.7111 to 0.7127), squares of the neighbours (0.7115).
+
+4. Finding the phone's contrast curve again from the better guesses, then the places, then looking at the photo again:
+   without 0.6802, 0.6818   with 0.6665 0.6668 0.6671: worse, left out.
+
+5. The spread of each cell's answer as the model gives it, cell by cell, against one spread for each level and place:
+   0.6733 and 0.6820.  What was missing was that a level's answers do not sit where the level is (up to 0.033 off, brightest
+   level, probably sharpening that runs into white).  With that put in: 0.6826 and 0.6817.
+
+6. Features for the mending where the screen repeats (try-features-nine2x.txt, photo "nine2x", one round):
+   photo 0.6421, with distance from the middle 0.6479, with the repeat as well 0.6519.  The known cells left out put them in the same order.
+
+7. The old first fit's answers as another input to the mending, photo "soft1x": 0.4405 0.4413 0.4435 0.4440, without 0.4404 0.4421 0.4443 0.4452.
+   Left out.

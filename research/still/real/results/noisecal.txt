@@ -1,0 +1,10 @@
+SIMULATED.  A plain picture with a slow ramp, screen grid included, photographed by pretend.py
+raw, noise put in 1% at white, screen perfectly even:  r0.01.dng: noise at white 1.02% measured  (9 brightness steps)
+raw, noise put in 2% at white, screen perfectly even:  r0.02.dng: noise at white 2.03% measured  (9 brightness steps)
+raw, noise put in 4% at white, screen perfectly even:  r0.04.dng: noise at white 4.07% measured  (9 brightness steps)
+HEIC, noise put in 1%, uneven 0.02, blur 1.0:  e0.01-0.02-1.0.heic                           63 even bright tiles: noise-like 1.95% a pixel, with moire and everything 2.08%
+HEIC, noise put in 2%, uneven 0.02, blur 1.0:  e0.02-0.02-1.0.heic                           63 even bright tiles: noise-like 3.45% a pixel, with moire and everything 3.51%
+HEIC, noise put in 4%, uneven 0.02, blur 1.0:  e0.04-0.02-1.0.heic                           63 even bright tiles: noise-like 6.67% a pixel, with moire and everything 6.72%
+HEIC, noise put in 2%, uneven 0, blur 1.0:  e0.02-0-1.0.heic                              63 even bright tiles: noise-like 3.32% a pixel, with moire and everything 3.36%
+HEIC, noise put in 2%, uneven 0.02, blur 0.7:  e0.02-0.02-0.7.heic                           63 even bright tiles: noise-like 3.65% a pixel, with moire and everything 3.72%
+HEIC, noise put in 2%, uneven 0.02, blur 1.5:  e0.02-0.02-1.5.heic                           63 even bright tiles: noise-like 3.33% a pixel, with moire and everything 3.39%

@@ -1,0 +1,45 @@
+What each idea gained or lost at three kinds of photo.  Bytes and shares are for one kept photo of each kind unless it says "3 photos".
+
+A = exact setting, 2x button, blur 3.5      B = a Mac's usual setting, 1x, blur 1.0      C = exact setting, 1x, blur 2.5      all HEIC
+
+Where the losses were (simulated, results/exit.jsonl)                                    A         B         C
+  the guesses carry, neighbours not known                                              0.641     0.730     0.442
+  the guesses carry, neighbours all known                                              0.833     0.783     0.953
+  the most a perfectly fitted code could hold with this fit (the area between)         0.727     0.756     0.634   of the coded bits
+    in bytes                                                                           105,433   97,495    61,355
+  today's code holds (last share that read / first that did not)                       0.68/0.69 0.72/-    0.50/0.55  (C: 0.53 read once the double counting was mended)
+    in bytes                                                                           98,682    92,876    48,357     (C: 51,261 mended)
+    on 3 fresh photos of kind B, 92,876 bytes read twice and failed once (results/whole.txt)
+
+Built                                                                                    A         B         C
+  a chained code, one known cell in 16 (simulated)                                     101,586   not tried 54,164     read; +3%, +6%
+  the same with one known cell in 32 and better teachers, 3 photos, from the file      103,473   95,306    56,970     read, 3 of 3 each
+  against the most today's code held on the one kept photo of that kind (C: mended)     +5%       +3%       +11%
+  against the biggest of today's sizes that reads (92,876, 85,133, 38,679)             +11%      +12%      +47%       much of this is only that there was no size between
+
+Parts of it
+  one known cell in 32 instead of 16: 3.3% more cells, but the known cells teach worse:
+    the area falls by (simulated)                                                      1.2%      2.7%      2.7%       so it only pays if finished cells teach too
+  taught by 40,000 finished cells instead of the known ones (simulated)                +0.6%     +0.7%     +0.5% to 1%    of what the guesses carry
+  told the hints about the cell's own other colours (simulated)                        +0.7%     +0.8%     +0.4%      of what the guesses carry, when most is known
+  a data bit in 4 sums instead of 3 (simulated)                                        not shown +0.01    not tried  share of data; B read 0.72 with 4 and not with 3.  A failed at 0.705 with both
+  the chain in 16 zones instead of 4, to share out the photo's bad corners             not shown to help: A at 0.705 and B at 0.725 failed both ways
+
+Not built, because they gain nothing or little
+  other numbers of levels (simulated; the most a fitted code could hold, against today's levels)
+    today's levels                                                                     8,8,8     4,8,8     4,4,4
+    fewer                                                                              4,8,4 -3% -         2,4,2 -11%
+    more                                                                               8,16,8 -2% 8,8,8 +1%  4,8,4 -4%
+                                                                                       -         8,16,8 0% -
+  a rate of its own for each colour or each bit (computed, results/design.txt)         0         0         0          one code over clear and unclear bits together loses nothing
+  stages, bit by bit, or judging a level as a whole (computed, levels-whole.txt)       0 to 1%   0 to 1%   0 to 1%    at the noise that matters
+  levels not evenly spaced (computed, levels.txt)                                      0 to 1%   0 to 1%   0 to 1%
+  levels not equally often (computed, levels.txt, "nothing better")                    0 to 4%   0 to 4%   0 to 2%    before the cost of making them so
+  a smoother picture (a precoder), at the very best (computed, shapes.txt)             0         0         +6%        no real one gets this
+  cells of 1.5 page pixels (computed, shapes.txt)                                      -35%      worse     -12%       they win only at 1x from a blur of about 3.5 up (+12%)
+  a code with light and heavy data bits, scattered (computed, results/design.txt)      +3%       +4%       +5%        the same sum promises chaining +6%, +5%, +19%
+
+Where it does worse (simulated, one photo each, results/harsh.txt)
+  blur from 2.5 in the middle to 4.0 at the corners, 2x: today's 92,876 and the new 95,306 read, the new 103,473 did not: the chain stopped near its start
+  all nine flaws at 2x, blur 3.5 to 4.0: the new 95,306 did not read; today's 85,133 did, in an earlier trial with other noise
+  time: 2 to 3 minutes a read, against 1 to 1.5

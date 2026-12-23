@@ -1,0 +1,18 @@
+SIMULATED.  edges.py on pretend photos; "should be" for raw is sqrt(blur^2 + 1/12 + screen 0.03)
+dng                 blur 0.5  should be 0.60  sigma 0.59 (tenth 0.55, nine tenths 0.63, 329 edges)  overshoot 1%  sharpening found 0.0
+dng                 blur 0.7  should be 0.78  sigma 0.76 (tenth 0.71, nine tenths 0.82, 331 edges)  overshoot 1%  sharpening found 0.0
+dng                 blur 1.0  should be 1.06  sigma 1.05 (tenth 0.97, nine tenths 1.11, 329 edges)  overshoot 1%  sharpening found 0.0
+dng                 blur 1.5  should be 1.54  sigma 1.53 (tenth 1.43, nine tenths 1.63, 325 edges)  overshoot 1%  sharpening found 0.0
+dng                 blur 2.5  should be 2.52  sigma 2.51 (tenth 2.36, nine tenths 2.69, 319 edges)  overshoot -0%  sharpening found 0.0
+heic sharpened 0.6  blur 0.5  sigma 0.81 (tenth 0.71, nine tenths 0.89, 186 edges)  overshoot 6%  sharpening found 0.8
+heic sharpened 0.6  blur 0.7  sigma 0.92 (tenth 0.82, nine tenths 1.01, 301 edges)  overshoot 4%  sharpening found 0.7
+heic sharpened 0.6  blur 1.0  sigma 1.13 (tenth 1.01, nine tenths 1.26, 324 edges)  overshoot 2%  sharpening found 0.7
+heic sharpened 0.6  blur 1.5  sigma 1.55 (tenth 1.37, nine tenths 1.75, 323 edges)  overshoot 1%  sharpening found 0.6
+heic sharpened 1.2 blur 0.5: 0 edges only
+heic sharpened 1.2  blur 0.7  sigma 0.94 (tenth 0.90, nine tenths 0.98, 6 edges)  overshoot 9%  sharpening found 1.3
+heic sharpened 1.2  blur 1.0  sigma 1.13 (tenth 1.02, nine tenths 1.21, 87 edges)  overshoot 5%  sharpening found 1.2
+heic sharpened 1.2  blur 1.5  sigma 1.51 (tenth 1.34, nine tenths 1.71, 155 edges)  overshoot 2%  sharpening found 1.0
+heic sharpened 2.0 blur 0.5: 0 edges only
+heic sharpened 2.0 blur 0.7: 0 edges only
+heic sharpened 2.0 blur 1.0: 0 edges only
+heic sharpened 2.0 blur 1.5: 0 edges only

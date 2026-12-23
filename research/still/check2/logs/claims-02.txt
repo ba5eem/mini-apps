@@ -1,0 +1,89 @@
+f  101586 .heic x3 identical rounds  3  carried first 0.7318 last 0.7737   8.90 MB  none | --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+
+The maker said:
+  f 101586 bytes, seed 3980094606, turned 1.50, tipped [4.0, -3.0], m 2.900, clipped 0.0000, file 8886343 bytes  (simulation)
+  f 101586 bytes, seed 3735587323, turned 1.12, tipped [4.47, -3.67], m 2.937, clipped 0.0000, file 8899134 bytes  (simulation)
+  f 101586 bytes, seed 347081959, turned 1.51, tipped [3.58, -2.6], m 2.932, clipped 0.0000, file 8899717 bytes  (simulation)
+
+The reader said:
+    2.2 s  opened 4032 x 3024, ordinary photo
+    5.9 s  frame: 2.90 camera pixels to a cell, sides fit to 0.014 cells: code f, 0 quarter turns, known cells agree 0.931
+    7.1 s  places, order 2: moved 0.0477 cells, left over [0.092, 0.069, 0.101]
+    8.0 s  places, order 2: moved 0.0081 cells, left over [0.088, 0.068, 0.091]
+    8.7 s  places, order 2: moved 0.0007 cells, left over [0.088, 0.068, 0.09]
+    9.5 s  places, order 3: moved 0.0048 cells, left over [0.088, 0.068, 0.09]
+   10.3 s  places, order 3: moved 0.0005 cells, left over [0.088, 0.068, 0.09]
+   11.2 s  places, order 4: moved 0.0035 cells, left over [0.088, 0.068, 0.09]
+   12.2 s  places, order 4: moved 0.0007 cells, left over [0.088, 0.068, 0.09]
+   17.1 s  first guesses: known cells wrong [0.339, 0.203, 0.342]
+   25.6 s  places, order 5: moved 0.0054 cells, left over [0.055, 0.043, 0.056]
+   29.3 s  places, order 5: moved 0.0009 cells, left over [0.055, 0.043, 0.056]
+   36.7 s  again: known cells wrong [0.36, 0.245, 0.363]
+   45.7 s  places, order 6: moved 0.0045 cells, left over [0.054, 0.041, 0.056]
+   50.2 s  places, order 6: moved 0.0009 cells, left over [0.054, 0.041, 0.056]
+   59.5 s  again: known cells wrong [0.379, 0.267, 0.381]
+    2.8 s  opened 4032 x 3024, ordinary photo
+    8.6 s  frame: 2.93 camera pixels to a cell, sides fit to 0.014 cells: code f, 0 quarter turns, known cells agree 0.931
+    9.7 s  places, order 2: moved 0.0479 cells, left over [0.091, 0.068, 0.1]
+   10.8 s  places, order 2: moved 0.0082 cells, left over [0.087, 0.067, 0.09]
+   11.8 s  places, order 2: moved 0.0008 cells, left over [0.087, 0.067, 0.09]
+   12.9 s  places, order 3: moved 0.0053 cells, left over [0.087, 0.067, 0.09]
+   14.1 s  places, order 3: moved 0.0007 cells, left over [0.087, 0.067, 0.09]
+   15.2 s  places, order 4: moved 0.0046 cells, left over [0.087, 0.067, 0.09]
+   16.4 s  places, order 4: moved 0.0010 cells, left over [0.087, 0.067, 0.09]
+   21.1 s  first guesses: known cells wrong [0.323, 0.195, 0.342]
+   29.7 s  places, order 5: moved 0.0055 cells, left over [0.055, 0.042, 0.056]
+   34.7 s  places, order 5: moved 0.0008 cells, left over [0.054, 0.042, 0.056]
+   39.7 s  again: known cells wrong [0.351, 0.241, 0.366]
+   50.5 s  places, order 6: moved 0.0048 cells, left over [0.054, 0.04, 0.056]
+   55.0 s  places, order 6: moved 0.0009 cells, left over [0.054, 0.04, 0.055]
+   63.2 s  again: known cells wrong [0.361, 0.265, 0.38]
+    3.0 s  opened 4032 x 3024, ordinary photo
+    8.7 s  frame: 2.93 camera pixels to a cell, sides fit to 0.013 cells: code f, 0 quarter turns, known cells agree 0.931
+    9.9 s  places, order 2: moved 0.0488 cells, left over [0.091, 0.069, 0.1]
+   11.0 s  places, order 2: moved 0.0077 cells, left over [0.087, 0.068, 0.089]
+   12.3 s  places, order 2: moved 0.0010 cells, left over [0.087, 0.068, 0.089]
+   13.8 s  places, order 3: moved 0.0050 cells, left over [0.087, 0.068, 0.089]
+   15.2 s  places, order 3: moved 0.0006 cells, left over [0.087, 0.068, 0.088]
+   16.8 s  places, order 4: moved 0.0040 cells, left over [0.087, 0.068, 0.088]
+   18.4 s  places, order 4: moved 0.0009 cells, left over [0.087, 0.068, 0.088]
+   24.3 s  first guesses: known cells wrong [0.328, 0.202, 0.337]
+   34.1 s  places, order 5: moved 0.0051 cells, left over [0.053, 0.042, 0.055]
+   39.5 s  places, order 5: moved 0.0007 cells, left over [0.053, 0.042, 0.055]
+   45.5 s  again: known cells wrong [0.352, 0.244, 0.355]
+   56.5 s  places, order 6: moved 0.0043 cells, left over [0.052, 0.04, 0.054]
+   61.9 s  places, order 6: moved 0.0007 cells, left over [0.052, 0.04, 0.054]
+   72.0 s  again: known cells wrong [0.368, 0.27, 0.37]
+  206.0 s  error-correcting code: does not hold; SHA-256 does not match
+  232.8 s  a repeat of 0.2585 cycles a cell stands out 8.6 times: used
+  233.7 s  a repeat of 0.2585 cycles a cell stands out 8.5 times: used
+  234.8 s  a repeat of 0.2585 cycles a cell stands out 8.9 times: used
+         carried: 0.7132 of the bits (the code needs a little more than 0.7)
+         carried: 0.7318 of the bits (the code needs a little more than 0.7)
+  299.6 s  error-correcting code: does not hold; SHA-256 does not match
+  299.6 s  round 1: 17.0% of the bits are still unsure
+         carried: 0.7550 of the bits (the code needs a little more than 0.7)
+  305.1 s  error-correcting code: does not hold; SHA-256 does not match
+  305.1 s  round 2: 7.3% of the bits are still unsure
+         carried: 0.7737 of the bits (the code needs a little more than 0.7)
+  310.4 s  error-correcting code: holds; SHA-256 matches
+  310.4 s  round 3: 0.0% of the bits are still unsure
+FACTS {'rung': 'f', 'errs': [0.30737037898163216, 0.22611020692862124, 0.31748430597535454], 'passes': 94, 'rounds': 3, 'photos': [{'m': 2.8953661365062646, 'rung': 'f', 'turns': 0, 'agree': 0.9308380120908685, 'errs': [0.37874912810974193, 0.26737967914438504, 0.38107416879795397]}, {'m': 2.9298486320300055, 'rung': 'f', 'turns': 0, 'agree': 0.9305535658020694, 'errs': [0.36084631481050916, 0.2652871425249942, 0.37967914438502676]}, {'m': 2.9275770885120704, 'rung': 'f', 'turns': 0, 'agree': 0.9307998645800245, 'errs': [0.3675889328063241, 0.2702859800046501, 0.3695652173913043]}], 'used': 3, 'seconds': 310.4}
+files opened outside the system folders:
+  ./inside.py
+  .
+  /home/user/mini-apps
+  .../truth
+  .../photos
+  ./still
+  ./still/read.py
+  still
+  ./still/cellcode.py
+  ./still/../wave
+  ./still/../wave/ldpc.py
+  ./still/talk.py
+  IMG_25639.heic
+  IMG_44421.heic
+  IMG_65226.heic
+  out.bin
+reader: read.py 9be64a9a, talk.py 91b484aa, cellcode.py a0671925, ldpc.py 7d2b9f4c

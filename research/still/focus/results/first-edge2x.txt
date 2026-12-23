@@ -1,0 +1,7 @@
+new edge2x   11 s a repeat of 0.3552 cycles a cell stands out 1.0 times: left alone
+new edge2x   27 s the known cells carry 0.678 of their bits, judged one by one
+new edge2x   47 s judged together: 0.720, spreads off by [1.0, 0.9, 0.9]
+new edge2x   69 s judged together: 0.732, spreads off by [1.0, 0.9, 1.0]
+new edge2x   70 s [0.7293]
+new edge2x   97 s 0.7942 after the code 0.4808
+new edge2x  101 s 101586 bytes at rate 0.7: READ in round 2 plain 0.5935 then [0.7293, 0.7942]

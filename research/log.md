@@ -497,3 +497,100 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **With the flaws of E33 added** (`still/check/results-2x.txt`, one photo each). All nine at the exact setting, with the blur going from 3.5 in the middle to 4.0 at the corners: 85,133 bytes came back exactly. All nine at the usual setting, blur 1.5 to 3.0: 92,876 did not. Only the blur, from 2.5 to 4.0: 101,586 did not.
 - **What it means.** At a blur of 3.5, 1× gives nothing and 2× gives 92,876 bytes from one photo and 110,296 from three. It also takes an ordinary photo of a Mac at its usual setting past 100,000 for the first time.
 - **Caution.** This only helps if a photo at 2× is less than twice as soft, counted in camera pixels, as one at 1×. If the lens is the limit it will be twice as soft, and then the two do about the same: 38,679 at 1× and a blur of 2.5, and 38,679 at 2× and 5.0. A pair of real photos from the same place, one at each, would tell. `photos/README.md` already asks for both.
+
+### E37. A separate check of E35 and E36, with a lens out of focus and files as small as a real phone's (simulated; the file sizes are measured)
+
+- **Why.** The reader and the pretend camera come from the same hands. E35 and E36 rest on a Gaussian blur and on photos saved at quality 92. A real lens out of focus makes a disc, which wipes some detail out for good, and a real phone saves smaller files.
+- **Method.** `still/check2/`. Fresh random bytes from the operating system. One program makes the photo, one reads a renamed copy, one compares. The repository, the truth and the network are out of the reader's reach, and `strace` lists every file it opens. First the claims as they stand, once each. Then harsher photos from `make.py`: a defocus disc with the same spread as the Gaussian (radius twice the blur), blur that differs by colour, photosites in blocks of 2 × 2 as behind a 2× button, noise reduction, an OLED phone's pixel layout, and saving as coarse as a real iPhone's.
+- **How coarse a real iPhone saves (measured).** Eight HEIC files from an iPhone X, 12 mini, 15 Pro and 17 Pro Max, put on the web by others as samples and not kept here. Every tile starts at quantiser 15 or 16, colour 2 higher, 4:2:0, 8 bits, and the files are 0.8 to 4.2 MB. `pretend.py` at quality 92 starts at quantiser 1 and gives 9 to 11.5 MB. Its quality 60 makes tiles as big as the phones do (52 to 65, from three tiles in each of seven photos).
+- **Result 1: the claims.** Nine of nine came back exactly, one trial each, the three photos read together among them. No leak. The sizes are counted honestly. The three photos differ in noise and position.
+- **Result 2: harsher photos.** One photo each, all at quality 60 with a disc in place of the Gaussian:
+
+  | Setting | Claimed | Read | Not read |
+  |---|---|---|---|
+  | Exact, 1×, blur 1.0 | 131,265 | 110,296 | 131,265 |
+  | Exact, 1×, blur 1.5 | 110,296 | 85,133 | 92,876 |
+  | Exact, 2×, blur 3.5 | 92,876 | 77,391 | 92,876 |
+  | Exact, 2×, blur 2.0, blocks of 2 × 2 | 131,265 | | 131,265 |
+  | Usual, 1×, blur 1.0 | 85,133 | | 85,133 |
+  | Usual, 2×, blur 1.5, blocks of 2 × 2 | 101,586 | | 101,586 and 92,876 |
+
+  An empty box was not tried. With colour blur and noise reduction added as well, 101,586 bytes were read at the exact setting at 1× and blur 1.0, and at 2× and blur 2.0 with the blocks of 2 × 2. On a phone's screen with an OLED layout and quality 60, but with the Gaussian blur, 101,586 at blur 1.0 was not read.
+- **Not as expected.** Saving as coarsely as a real phone did no harm at 2× and blur 3.5: 92,876 still read. The disc is what hurt there.
+- **What is right in `pretend.py`.** Noise twice as big at 2×, 8-bit rounding, 4:2:0 colour, and the red, green and blue stripes of a Mac's screen. Sharpening is a linear step after the noise, so it brings nothing back.
+- **About the reader.** It judges itself by the known cells. In one photo they carried 0.769 of their bits and the data cells 0.754. The corners of the picture carried 0.68 to 0.70 and the middle about 0.77 (`where.txt`).
+- **What it means.** More than 100,000 bytes stands for a sharp photo of a screen that draws the page exactly. For a Mac at its usual setting in one ordinary photo, and for another phone's screen, it does not stand in these harsher photos. The biggest sizes in the table of `still/README.md` are for a kinder camera than a real one.
+- **Caution.** One photo a line, so nothing here is a rate. The sizes of the flaws are guesses, except the saving quality. The disc and the quality were not tried apart at 1×. What does survive at the usual setting and on a phone's screen was not found. The disc was not tried at 2.0 or 2.5 at 1×, nor at 5.0 at 2×, where it should hurt most.
+- **Files.** `still/check2/claims.txt`, `harsher.txt`, `heic.txt`, `where.txt`, and what the reader said each time in `logs/`. `./jobs.sh trials.jobs` runs it all again.
+
+### E38. How soft and how noisy real iPhone photos of screens are (measured on photos others have published)
+
+- **Why.** The size of a still code hangs on how soft the photo is: 131,265 bytes at a blur of 1.0, nothing at 3.5. Every blur so far was a guess.
+- **Method.** Two published sets pair a phone's photo of a screen with the picture that was shown: one with an iPhone 14 Pro (24 photos), one with an iPhone XR and an iPhone 13 (52 photos, the files don't say which phone). Photo and picture are lined up tile by tile and the loss of detail is fitted with a Gaussian in camera pixels (`softness.py`). Raw files that are not of screens gave edges and noise (`edges.py`, `noise.py`). Every script was tried first on pretend photos of known blur, where it was right to about 0.1. A second agent then measured again on photos drawn at random and with methods of its own (`still/real/verify/`). What follows is what was left standing.
+- **Result, 1× in good focus.** A blur of about 0.7 to 1.3 in the middle of the picture, 1.0 the best single guess, and 1.0 to 1.6 in the corners. The 14 Pro is nearer 1.1 to 1.25. About one photo in six is softer than 1.5. The spread between readings comes from the phone's own sharpening, which can't be told apart from the blur: 1.2 in `pretend.py`'s terms fits best, and anything from 0.6 to 2 is possible.
+- **Result, raw files.** The sharpest spot has a blur of 0.5 to 0.9, a typical edge 1.0 to 1.2, the corners 1.1 to 1.6. Noise at white is at most 1.5 to 1.9% at ISO 20 to 25 (four older phones, one file each).
+- **Result, roughness.** Even bright parts of real screen photos vary by 5.3% a pixel (middle of 14 photos), against 3.5% in pretend ones. Most of that is finer than a code uses. At a code's own sizes of detail, even patches of sky in two of the photos were smoother than the pretend camera at noise 0.02: 4.6 to 6.5% against 6.7 to 8.7% (`still/realnoise/even.py`, green).
+- **What was taken back.** The first report said 0.8 with a range of 0.6 to 1.2, and called one reading the most cautious. The check found that its photos had been picked for fine detail, that the reading left out the sharpening that fits best, and that the screen's own pixels can't be used to cap the blur, because a disc out of focus still shows them.
+- **Seen on the way.** In several photos the phone filled in colours wrongly on fine patterns: pixels in pairs across the picture and not down. The pretend camera does nothing like it. A code of small coloured cells is the sort of pattern that sets it off, so it may matter.
+- **What it means.** A focused iPhone photo is nowhere near a blur of 3.5. The table in `still/README.md` should be read between its columns 1.0 and 1.5, and not at 1.0.
+- **Caution.** Nobody has photographed a still code. Both sets were made to study moire, which favours sharp photos, and one was shot on a gimbal. All were saved again as JPG and carry no camera notes. Hand-held photos at the closest focus will be worse, by an amount nobody has measured.
+- **Files.** `still/real/`, its `results/` and `verify/`, and `still/realnoise/`. The photos belong to others and are not kept; `fetch.py` says which were used. `realnoise/leftover-not-used.py` is a first try that failed.
+
+### E39. The 2× button, and how near each iPhone can focus (measured on photos others have published, and computed)
+
+- **Why.** E36 found that the 2× button helps only if a 2× photo is less than twice as soft as a 1× photo from the same place, counted in camera pixels.
+- **Method.** `still/real2x/`. Pairs of photos of the same thing at both zooms, with the phone's notes still in them, laid over each other and compared at the finest detail a code uses (`pair.py`), and a sum from the lens, the light and the pixel size (`optics.py`). Checked again by a second agent (`still/real/verify/`).
+- **Result, same place.** Not settled. In the one usable scene (iPhone 17 Pro Max, grass) the 2× photo showed about as much contrast as the 1× one at a code's finest detail. The first report made a ratio of 1.6 to 2.0 from that. The check showed that each photo is sharpened in its own pixels, which the method leaves out, and that the ratio could be anything from 1.0 to 2.5. Computed: for everything in front of the sensor it is exactly 2.0. So E36's hope is neither proved nor ruled out, and the sum speaks against it.
+- **Result, twice as far.** iPhone 14 Pro, 13 pairs: a 2× photo from about 48 cm shows a code's finest detail about as well as a 1× photo from about 24 cm (0.9 to 1.1 times the contrast). So 2× lets the phone stand farther back.
+- **Result, 48 megapixels.** Seven ProRAW photos, whose pixels are as fine as at 2×: the sharpest edges have a blur of 1.0 to 1.9.
+- **How near the main camera focuses.** 12 cm on the 12 Pro and 15 cm on the 12 Pro Max (Apple), 15 cm on the 13 Pro and 20 cm on the 14 Pro (read from the phones by the makers of a camera app), about 20 cm on the 15 Pro (one user). That is what limits the camera pixels to a cell: at 20 cm at most 3.3 on a MacBook at its exact setting, 2.9 at its usual one, 2.8 on an iPad and 2.4 on another iPhone; at 15 cm 4.8, 4.1, 4.0 and 3.5 (computed). At 24 cm a 14 Pro has only 2.7 on the first of these.
+- **What it means.** Distance decides more than the zoom button. A phone that focuses nearer gives each cell more pixels, and the 2× button does not stand in for that.
+- **What an app can ask for.** The wide camera itself, the photo preset, and a single 48-megapixel frame from the iPhone 14 Pro on, which is a request the phone may not grant (Apple, 2026). Raw from the sensor is said to stop at 12 megapixels (one developer, not checked).
+- **Caution.** None of these photos shows a screen or a code.
+- **Files.** `still/real2x/`: `summary.txt` first. `photos.txt` says where the photos came from. None is kept here.
+
+### E40. A reader that follows softness across the picture (simulated)
+
+- **Why.** The reader of E31 to E36 failed on three kinds of photo: blur that grows from the middle to the corners, nine mild flaws together at a Mac's usual setting at 2×, and soft photos in general.
+- **Where the loss was.** `still/focus/bound.py` and `results/tries.txt`. The old second fit goes from the photo to a cell with one set of weights for the whole picture. A model that goes the other way, from the 25 cells round a place to the photo, was taught the true levels to see what is possible. On a photo with blur from 1.0 to 2.0 the guesses then carry 0.58 of the bits with one model for the whole picture and 0.69 with one that changes smoothly over it. The old reader starts from 0.65. So the loss was in learning the model.
+- **Method.** `still/focus/field.py`, used by the `talk.py` and `read.py` in the same folder. In each round:
+  1. The model is learnt from the guesses at all the cells. Unsure guesses count as unsure, and so do errors that neighbours share.
+  2. Each cell is judged together with its 24 neighbours. A cell tells its neighbours only what follows from having one of a few levels and from the error-correcting code, never what the photo said.
+  3. A fit taught by the known cells alone corrects the answers. Each known cell is answered by a fit that left it out.
+- **The old trap, met again.** Without step 3 the model comes out about 7% too weak and the rounds get worse, even when started from the truth (0.722 falling to 0.709 in four rounds). With step 3 the corner-blur photo starts from 0.731 where the old reader started from 0.650. The held-out known cells gave nearly the same number as the true bytes did (0.724 against 0.726).
+- **Result, fresh photos.** Read whole from the file alone, HEIC, one of each kind (`results/whole.txt`):
+
+  | Photo | Bytes | Old reader | New reader |
+  |---|---|---|---|
+  | 1×, exact, blur 1.0 to 2.0 at the corners | 101,586 | not read | read, round 2 |
+  | 2×, exact, blur 2.5 to 4.0 | 101,586 | not read | read, round 2 |
+  | 2×, exact, blur 3.5 | 101,586 | not read | read, round 7 |
+  | 2×, usual, nine flaws, blur 1.5 to 3.0 | 85,133 | not read | read, round 4 |
+  | 1×, exact, blur 1.0 | 131,265 | read, round 3 | read, round 2 |
+  | 1×, usual, blur 1.0 | 101,586 | not read | not read |
+  | 1×, exact, blur 2.0 | 85,133 | not read | not read |
+
+- **Result, kept photos.** Eight others, from the last fit on (`results/before-after.txt`). The old reader read 2 and the new one 6. At the usual setting 92,876 bytes read at 1× and blur 1.0 (the old reader read that photo too, in round 9 and not 3) and at 2× and blur 2.5 (the old one did not). Still not read: the nine flaws at 92,876, and 58,035 at 1× and blur 2.5.
+- **What it means.** Uneven focus is no longer what stops the reader in these photos. What still fails seems to be short of information, not of a better reader of this kind. With the nine flaws the guesses would carry 0.758 even if the model were learnt from the truth and every neighbour were known, and a code of rate 0.72 needs about that much. At 1× and a blur of 2.5, learning from the truth gives 0.478 against 0.442, and the code there needs about 0.64.
+- **Tried and left out.** Finding the contrast curve again from better guesses (worse: 0.667 against 0.682). The old first fit's answers as another input. More directions of the photo. Squares of the neighbours.
+- **Caution.** One or two photos of each kind are not a rate; the table in `still/README.md` asks for three of three. The blur in the pretend photos grows with the square of the distance from the middle, and the model has a term of just that shape, so a real lens may be harder. Several photos read together and raw files were not tried with the new reader here. A photo that cannot be read takes longer (up to 521 seconds against about 150, on a busy computer), because the old way is tried as well. After the first six fresh photos `field.py` was tidied, with the same numbers before and after on two kept photos, and `talk.py` was made a little readier to use it.
+- **Files.** `still/focus/`: `read.py`, `talk.py`, `field.py`, `fast.c` (the slow step, compiled if there is a compiler), `state.py`, `states.sh`, `rate.py`, `bound.py`, `whole.py`, `whole.sh`, `results/`.
+
+### E41. A code that is read from one end to the other (simulated)
+
+- **Why.** The reader judges a cell better once its neighbours are known, and only the error-correcting code can make them known. Today's code is scattered over the whole picture, so it gains everywhere at once or nowhere. This asked how much is lost that way, and whether another code, other levels or other cells would get it back.
+- **Method.** Three kinds of pretend photo, all HEIC: the exact setting at the 2x button with a blur of 3.5, a Mac's usual setting at 1x with a blur of 1.0, and the exact setting at 1x with a blur of 2.5. First the losses: the code's hints were made up at a known strength, and the bits the reader's guesses then carried were counted (`exit.py`). The area under that curve is the most a perfectly fitted code could hold with this reader. Each idea was estimated cheaply (`design.py`, `levels.py`, `shapes.py`). One was built: a chained code. The picture is cut in 60 groups of cells, and each group's bits are tied only to its own group and the ones beside it. The first groups are strengthened so they come out first. Finished groups then teach the reader, so one known cell in 32 is enough in place of one in 16. Whole reads were made from fresh photos, from the file alone, and the bytes compared (`prove.py`).
+- **Result.** Fresh photos read, of those tried:
+
+  | Kind of photo | Today's code | The new code |
+  |---|---|---|
+  | 2x, blur 3.5 | 92,876 (3 of 3); 101,586 (0 of 1) | 103,473 (3 of 3); 104,973 (0 of 1) |
+  | Usual setting, blur 1.0 | 85,133 (3 of 3); 92,876 (2 of 3) | 95,306 (3 of 3) |
+  | 1x, blur 2.5 | 38,679 (3 of 3); 58,035 (0 of 1) | 56,970 (3 of 3) |
+
+  103,473 was chosen after 104,973 had failed. A perfectly fitted code could hold about 105,400, 97,500 and 61,400 bytes with this reader and one known cell in 16.
+- **A flaw found on the way.** Each round of today's reader starts from the last round's guesses at the neighbours. Those already hold what the code said about the cell itself, so it comes back as if it were news. Starting every round from the first guesses let today's code hold 51,261 bytes instead of 48,357 on one photo at 1x and a blur of 2.5. The first version of these measurements made the same mistake and is kept (`exit-counted-twice.jsonl`).
+- **What gained little or nothing.** Computed: a rate for each colour or bit, about 0; levels not evenly spaced, 0 to 1.6%; judging a level as a whole, 0 to 1.4%; levels not equally often, at most 4% before its cost; a smoother picture, at best 6% and only at 1x and 2.5; cells of 1.5 page pixels, a loss at all three. Simulated: other numbers of levels, from 11% worse to 1% better. A scattered code with light and heavy bits promised 3 to 5% (computed) and was not built. The whole list is in `results/ideas.txt`.
+- **What it means.** Against the most today's code held on one kept photo of each kind, the gain is about 5%, 3% and 11%. The bigger steps in the table are partly gaps between today's sizes. At the first two kinds of photo the code is now near the most this reader allows, so more has to come from a sharper photo or a better reader.
+- **Caution.** Simulated: no real photo has been tried. The new code is more fragile near its limit. With the blur going from 2.5 in the middle to 4.0 at the corners, 103,473 bytes did not come back, while 95,306 and today's 92,876 did. With all nine flaws of E33 at the 2x button, 95,306 did not; today's 85,133 had, in an earlier trial with other noise. Those are one photo each. A read takes 2 to 3 minutes against 1 to 1.5. How much softer a photo the same bytes would survive was not measured.
+- **Files.** `still/coding/`: `chaincode.py` (the code), `chaintalk.py` (the rounds), copies of `cellcode.py`, `read.py`, `talk.py` and `shoot.py` with the new sizes c95, c103, c105 and c57, `prove.py`, the scripts named above, and `results/`.

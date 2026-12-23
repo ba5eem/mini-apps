@@ -1,0 +1,54 @@
+SIMULATION.  Codes of any share of data laid over one kept photo of each kind (seed 11), with the reader's rounds run on it.
+Photos: p1f and p1f32 = exact setting, 2x, blur 3.5; p2e and p2e32 = usual setting, 1x, blur 1.0; p3c and p3c32 = exact setting, 1x, blur 2.5.  All HEIC.
+32: one known cell in 32 instead of 16.  Only the last line of each try is kept here.  In the order they were run; settings that were dropped later are named.
+
+== today's code and rounds (../tries/rate.py, 'half', 14 rounds at most)
+p1f rate 0.66: 95779 bytes READ after 3 rounds, 34 s [0.679, 0.735, 0.78]
+p1f rate 0.68: 98682 bytes READ after 6 rounds, 40 s [0.67, 0.71, 0.726, 0.745, 0.764, 0.79]
+p1f rate 0.7: 101586 bytes no after 13 rounds, 97 s [0.662, 0.688, 0.698, 0.708, 0.717, 0.725, 0.73, 0.734, 0.736, 0.737, 0.736, 0.736, 0.735, 0.734]
+p1f rate 0.72: 104489 bytes no after 13 rounds, 104 s [0.656, 0.674, 0.68, 0.686, 0.691, 0.695, 0.698, 0.7, 0.702, 0.702, 0.703, 0.703, 0.702, 0.701]
+p3c rate 0.5: 48357 bytes READ after 4 rounds, 21 s [0.493, 0.584, 0.655, 0.931]
+p3c rate 0.55: 53196 bytes no after 13 rounds, 63 s [0.47, 0.51, 0.528, 0.549, 0.57, 0.589, 0.604, 0.618, 0.628, 0.637, 0.645, 0.655, 0.669, 0.689]
+p3c rate 0.6: 58035 bytes no after 13 rounds, 77 s [0.456, 0.472, 0.48, 0.487, 0.493, 0.498, 0.502, 0.505, 0.508, 0.509, 0.51, 0.51, 0.509, 0.507]
+p2e rate 0.68: 87714 bytes READ after 1 rounds, 15 s [0.769]
+p2e rate 0.7: 90295 bytes READ after 2 rounds, 15 s [0.757, 0.782]
+p2e rate 0.72: 92876 bytes READ after 5 rounds, 30 s [0.75, 0.767, 0.772, 0.776, 0.779]
+
+== today's code, each round from the first guesses (plainrounds.py 'half fresh', 20 to 25 rounds at most)
+p3c rate 0.53: 51261 bytes READ after 10 rounds, 47 s [0.479, 0.501, 0.511, 0.521, 0.53, 0.541, 0.553, 0.57, 0.598, 0.679]
+p3c rate 0.56: 54164 bytes no after 24 rounds, 130 s [0.466, 0.476, 0.479, 0.481, 0.482, 0.483, 0.484, 0.485, 0.485, 0.485, 0.485, 0.486, 0.486, 0.486, 0.486, 0.486, 0.486, 0.486, 0.486, 0.486, 0.486, 0.486, 0.486, 0.486, 0.486]
+p1f rate 0.69: 100134 bytes no after 19 rounds, 184 s [0.666, 0.676, 0.68, 0.683, 0.685, 0.687, 0.689, 0.691, 0.693, 0.695, 0.697, 0.698, 0.7, 0.701, 0.702, 0.703, 0.704, 0.705, 0.706, 0.707]
+
+== chained, first version: the same hints used twice in a round, which counts a cell's own hint again.  Small patches, then 2 x 2 zones.
+p3c 0.66:seed=1,1.2,2,1.9,1.4: 63842 bytes no after 35 rounds, 60 s, 0.1588 of the bits wrong
+p3c 0.62:seed=1,1.1,1.8,1.6,1.2: 59971 bytes no after 27 rounds, 49 s, 0.1696 of the bits wrong
+
+== chained, that mistake mended.  40 groups in 2 x 2 zones, one known cell in 16
+p3c 0.56:seed=1,1,1.6,1.4,1.1: 54164 bytes READ after 52 rounds, 95 s, 0.0000 of the bits wrong
+p3c 0.6:seed=1,1.1,1.8,1.6,1.2: 58035 bytes no after 103 rounds, 72 s, 0.1248 of the bits wrong
+p1f 0.70:seed=.7,1,1.3,1.2,1.1: 101586 bytes READ after 244 rounds, 288 s, 0.0000 of the bits wrong
+
+== one known cell in 32, 60 groups in 2 x 2 zones, better teachers
+p3c32 0.59:groups=60:seed=1,1,1.5,1.5,1.4,1.2: 58970 bytes no after 81 rounds, 48 s, 0.1346 of the bits wrong
+p3c32 0.575:groups=60:seed=1,1,1.5,1.5,1.4,1.2: 57470 bytes READ after 212 rounds, 137 s, 0.0000 of the bits wrong
+p2e32 0.74:groups=60:seed=.7,1,1.2,1.2,1.1: 98639 bytes no after 14 rounds, 8 s, 0.0650 of the bits wrong
+p2e32 0.73:groups=60:seed=.7,1,1.2,1.2,1.1: 97306 bytes no after 14 rounds, 8 s, 0.0599 of the bits wrong
+p1f32 0.705:groups=60:seed=.8,1,1.3,1.3,1.2,1.1: 105723 bytes no after 248 rounds, 174 s, 0.0146 of the bits wrong
+p2e32 0.735:groups=60:seed=1,1.2,1.5,1.4,1.2,1.1:slope=.03: 97972 bytes no after 20 rounds, 25 s, 0.0575 of the bits wrong
+p2e32 0.725:groups=60:seed=1,1.2,1.5,1.4,1.2,1.1:slope=.03: 96639 bytes no after 40 rounds, 27 s, 0.0516 of the bits wrong
+p3c32 0.59:groups=60:seed=1,1,1.5,1.5,1.4,1.2:slope=.06: 58970 bytes no after 252 rounds, 111 s, 0.0493 of the bits wrong
+
+== more sums for groups near the picture's corners (dropped again)
+p1f32 0.71:seed=.9,1.1,1.4,1.3,1.2,1.1:slope=.02:corner=.1: 106473 bytes no after 188 rounds, 150 s, 0.0464 of the bits wrong
+p1f32 0.70:seed=.9,1.1,1.4,1.3,1.2,1.1:slope=.02:corner=.1: 104973 bytes no after 221 rounds, 176 s, 0.0120 of the bits wrong
+
+== 60 groups in 4 x 4 zones
+p1f32 0.705:seed=.9,1.1,1.4,1.3,1.2,1.1:slope=.02: 105723 bytes no after 217 rounds, 103 s, 0.0244 of the bits wrong
+p2e32 0.725:seed=1,1.2,1.5,1.5,1.4,1.2,1.1:slope=.02: 96639 bytes no after 63 rounds, 35 s, 0.0459 of the bits wrong
+p2e32 0.715:seed=1,1.2,1.5,1.5,1.4,1.2,1.1:slope=.02: 95306 bytes no after 27 rounds, 34 s, 0.0371 of the bits wrong
+p2e32 0.72:seed=1,1.2,1.5,1.5,1.4,1.2,1.1:slope=.02: 95972 bytes no after 145 rounds, 64 s, 0.0393 of the bits wrong
+
+== the same, every data bit in 4 sums instead of 3
+p2e32 0.73:q=4:seed=1,1.2,1.5,1.5,1.4,1.2,1.1:slope=.02: 97306 bytes no after 153 rounds, 71 s, 0.0508 of the bits wrong
+p2e32 0.72:q=4:seed=1,1.2,1.5,1.5,1.4,1.2,1.1:slope=.02: 95972 bytes READ after 300 rounds, 122 s, 0.0000 of the bits wrong
+p1f32 0.705:q=4:seed=1,1.2,1.5,1.4,1.3,1.1:slope=.02: 105723 bytes no after 291 rounds, 117 s, 0.0208 of the bits wrong

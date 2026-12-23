@@ -1,0 +1,21 @@
+SIMULATED.  where.py on a second photo of the kind that was not read in line 13 of harsher.txt (92,876 bytes, 2x button, usual setting, blur 1.5, disc=1 quad=1, quality 60).
+
+{'m': 5.988068658592651, 'rung': 'e', 'agree': 0.9479567183015075, 'errs': [0.07916763543362008, 0.2338990932341316, 0.3603813066728668]}
+  a repeat of 0.2585 cycles a cell stands out 15.2 times: used
+first fit: carried by the known cells 0.7590, by the data cells 0.7408; needed a little more than 0.72
+  red    known 0.9122  data 0.9082  each bit of a level, data: [0.947, 0.87]
+  green  known 0.7822  data 0.7636  each bit of a level, data: [0.907, 0.796, 0.588]
+  blue   known 0.6337  data 0.6064  each bit of a level, data: [0.818, 0.645, 0.356]
+second fit: carried by the known cells 0.7690, by the data cells 0.7539; needed a little more than 0.72
+  red    known 0.9270  data 0.9263  each bit of a level, data: [0.961, 0.891]
+  green  known 0.7881  data 0.7726  each bit of a level, data: [0.915, 0.804, 0.598]
+  blue   known 0.6445  data 0.6204  each bit of a level, data: [0.832, 0.659, 0.37]
+data cells, all colours together, 8 x 8 places over the picture:
+  0.694 0.744 0.767 0.750 0.752 0.758 0.739 0.683
+  0.748 0.759 0.775 0.769 0.773 0.770 0.753 0.718
+  0.752 0.773 0.757 0.768 0.771 0.772 0.757 0.744
+  0.755 0.765 0.770 0.774 0.771 0.766 0.765 0.747
+  0.745 0.756 0.768 0.764 0.760 0.767 0.768 0.744
+  0.747 0.765 0.760 0.767 0.757 0.771 0.756 0.745
+  0.746 0.759 0.767 0.768 0.766 0.760 0.756 0.735
+  0.702 0.747 0.740 0.747 0.746 0.751 0.741 0.684

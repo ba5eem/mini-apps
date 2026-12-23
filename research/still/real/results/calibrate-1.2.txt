@@ -1,0 +1,13 @@
+SIMULATED.  Pretend photos of known blur, measured by softness.py without being told.
+The last number before the first bar is what is left of the blur once the screen is taken off (see softness.py: off_the_screen).
+photo                    p  blur  total: middle  corner | with sharpening allowed: sigma, sharpening | H at .10 .15 .20 .25 .30  | screen grid: strength across, down, sigma at most
+dng                    1.2   0.7    0.84   0.86  (40 tiles, 0.82-0.90) screen off 0.79 | 0.86 0.0 | 0.88 0.73 0.57 0.42 0.28 | -
+dng                    1.2   1.0    1.10   1.12  (40 tiles, 1.08-1.16) screen off 1.05 | 1.10 0.0 | 0.81 0.60 0.39 0.23 0.12 | -
+dng                    1.2   1.5    1.58   1.59  (40 tiles, 1.54-1.62) screen off 1.54 | 1.58 0.0 | 0.66 0.36 0.15 0.05 0.01 | -
+dng                    1.2   2.5    2.56   2.53  (39 tiles, 2.46-2.60) screen off 2.52 | 2.56 0.1 | 0.35 0.07 0.01 0.00 0.00 | -
+dng                    1.2   3.5  no tile usable
+heic                   1.2   0.7    0.58   0.54  (40 tiles, 0.52-0.62) screen off 0.44 | 0.80 0.5 | 0.99 0.93 0.80 0.62 0.45 | -
+heic                   1.2   1.0    0.90   0.87  (40 tiles, 0.84-0.92) screen off 0.81 | 1.10 0.6 | 0.91 0.76 0.55 0.34 0.19 | -
+heic                   1.2   1.5    1.40   1.37  (40 tiles, 1.32-1.44) screen off 1.34 | 1.56 0.6 | 0.75 0.46 0.22 0.08 0.02 | -
+heic                   1.2   2.5    2.37   2.38  (33 tiles, 2.28-2.44) screen off 2.35 | 2.52 0.7 | 0.40 0.10 0.01 -0.00 0.00 | -
+heic                   1.2   3.5  no tile usable
