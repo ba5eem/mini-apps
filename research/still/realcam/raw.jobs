@@ -1,0 +1,9 @@
+results/first.jsonl usual careful_raw f 1 ../read.py ../focus/read.py
+results/first.jsonl usual likely_raw f 1 ../read.py ../focus/read.py
+results/first.jsonl exact careful_raw f 1 ../read.py ../focus/read.py
+results/first.jsonl usual careful_raw f 3 ../read.py ../focus/read.py
+results/first.jsonl phone likely_raw f 1 ../read.py ../focus/read.py
+results/first.jsonl phone careful_raw f 3 ../read.py ../focus/read.py
+results/first.jsonl tablet careful_raw f 1 ../read.py ../focus/read.py
+results/first.jsonl exact likely_raw i 1 ../read.py ../focus/read.py
+results/first.jsonl usual soft_raw f 3 ../read.py ../focus/read.py

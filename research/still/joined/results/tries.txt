@@ -1,0 +1,35 @@
+SIMULATED.  What was tried on the way to pixels.py, on kept pretend photos that were used for nothing else (seeds 301 to 305).
+"true" is the share of the coded bits that the guesses carried, worked out with the truth; one photo each, so none of this is a rate.
+
+tcr = tablet careful_raw, size f, seed 302.   ec = exact careful (HEIC), size f, seed 301.   tl = tablet likely (HEIC), f, 304.   plr = phone likely_raw, f, 303.
+
+Before (measured with the readers of ../focus on a photo of the tcr kind): 0.4635, 0.497 after its rounds, not read.
+
+pixels one by one, every cell judged with all others (tcr)
+  weights learnt from the truth, no known cells told                   0.543     (the reader's own places, so this is the best there is to get before the code helps)
+  same, half of the known cells told                                   0.554
+  weights learnt from the reader's own guesses, 2 looks                0.502
+  how far to look, one step with weights from the truth: 3 x 3 cells 0.346, 5 x 5 0.42 to 0.43, 7 x 7 0.466: so all cells are solved at once
+  a gain for each colour from the known cells                          no gain
+  weights from the known cells' own statistics instead of guesses      0.154
+  going 1.5 to 1.8 times as far as each look says                      gets there sooner, ends the same
+  quick looks at a patch of 125 x 125 cells first                      0.48 -> 0.52 on the patch after nine
+  how unsure each answer is, from 3 x 3 cells set right by 7 x 7       0.486 -> 0.521 on the patch, against windows of the first kind
+
+noise of neighbouring pixels taken off first (ec, middle patch, looks 1, 2, 3)
+  off                                     0.584  0.606  0.606       <- used
+  only between the three colours          0.583  0.601  0.598
+  2 pixels before, and colours            0.530  0.515  0.511
+  4 pixels before, and colours            0.548  0.537  0.525       (sinking further with every look)
+  The noise that is left does go together, but the weights learnt from unsure guesses then get worse, not better.  Why is not known.
+
+corners twice as soft as the middle (../focus's kept photo edge1x, blur 1.0 to 2.0)
+  weights of the middle used everywhere in the first look over all     0.404, then 0.542 and stuck near 0.60: not read
+  weights learnt over all from the first guesses instead               0.694
+  So the reader now tries the first, and takes the second when the known cells say it lost more than 0.08.
+
+most bytes a perfectly fitted code could hold (carried.py ... room: the area under the curve), one photo of each
+  exact careful (HEIC)        levels 8, 8, 8: 97,846    4, 16, 4: 103,656    8, 16, 4: 102,871
+  tablet careful_raw          levels 8, 8, 8: 90,931    4, 16, 4:  97,278
+  tablet careful_raw, 2 photos, 8, 8, 8: 108,932
+  The goal, 100,000 bytes, was asked of 4, 16, 4 from here on.

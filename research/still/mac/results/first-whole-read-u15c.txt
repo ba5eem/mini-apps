@@ -1,0 +1,42 @@
+    1.1 s  opened 4032 x 3024, ordinary photo
+    3.7 s  frame: 4.09 camera pixels to a cell, sides fit to 0.022 cells: code f, 0 quarter turns, known cells agree 0.900
+    3.7 s  taken close: averaging over 0.65 camera pixels
+    5.3 s  places, order 2: moved 0.0495 cells, left over [0.101, 0.062, 0.135]
+    5.9 s  places, order 2: moved 0.0045 cells, left over [0.096, 0.062, 0.127]
+    6.4 s  places, order 2: moved 0.0003 cells, left over [0.096, 0.062, 0.126]
+    7.0 s  places, order 3: moved 0.0053 cells, left over [0.096, 0.062, 0.126]
+    7.6 s  places, order 3: moved 0.0005 cells, left over [0.096, 0.062, 0.126]
+    8.2 s  places, order 4: moved 0.0045 cells, left over [0.096, 0.062, 0.126]
+    8.8 s  places, order 4: moved 0.0012 cells, left over [0.096, 0.062, 0.126]
+   11.4 s  first guesses: known cells wrong [0.381, 0.15, 0.496]
+   17.3 s  places, order 5: moved 0.0080 cells, left over [0.063, 0.043, 0.083]
+   20.0 s  places, order 5: moved 0.0015 cells, left over [0.063, 0.043, 0.083]
+   23.6 s  again: known cells wrong [0.401, 0.201, 0.502]
+   29.9 s  places, order 6: moved 0.0065 cells, left over [0.062, 0.04, 0.083]
+   32.7 s  places, order 6: moved 0.0014 cells, left over [0.062, 0.04, 0.083]
+   37.4 s  again: known cells wrong [0.412, 0.224, 0.508]
+   41.1 s  error-correcting code: does not hold; SHA-256 does not match
+   45.7 s  a repeat of 0.2585 cycles a cell stands out 9.8 times: used
+   58.2 s  the known cells carry 0.619 of their bits, judged one by one
+   85.9 s  grids tried: 1.7415 leaves -3.3042, 2.2585 leaves -3.2752, 1.2584 leaves -3.0968
+  120.4 s  the known cells say: 1.7414 carries 0.6138, 2.2586 carries 0.5603
+  158.1 s  rules: linear of numbers 0.6138, area of numbers 0.6029, cubic of numbers 0.5950, linear of light 0.5725, lanczos of numbers 0.5611
+  168.7 s  the screen: 1.74142 real pixels to a cell, starting 0.859 down and 0.855 across, linear of numbers
+  223.4 s  judged through the real pixels: 0.6657, spreads off by [0.9, 0.9, 1.0]
+  253.8 s  judged through the real pixels: 0.6771, spreads off by [0.9, 0.9, 1.0]
+  326.4 s  looked again: 1.74140 real pixels to a cell, starting 0.866 down and 0.861 across, linear of numbers 0.6289, 1.74142 real pixels to a cell, starting 0.859 down and 0.855 across, linear of numbers 0.6289, 1.74140 real pixels to a cell, starting 0.866 down and 0.861 across, area of numbers 0.6189
+  384.9 s  judged through the real pixels: 0.6842, spreads off by [0.9, 0.9, 1.0]
+  414.9 s  judged through the real pixels: 0.6900, spreads off by [0.9, 0.9, 0.9]
+  448.0 s  judged through the real pixels: 0.6927, spreads off by [0.9, 1.0, 0.9]
+  477.8 s  judged through the real pixels: 0.6942, spreads off by [0.9, 1.0, 0.9]
+  506.9 s  judged through the real pixels: 0.6949, spreads off by [0.9, 1.0, 0.9]
+  509.9 s  error-correcting code: does not hold; SHA-256 does not match
+  509.9 s  round 1: 28.9% of the bits are still unsure
+  543.2 s  error-correcting code: does not hold; SHA-256 does not match
+  543.2 s  round 2: 18.8% of the bits are still unsure
+  575.1 s  error-correcting code: does not hold; SHA-256 does not match
+  575.1 s  round 3: 0.5% of the bits are still unsure
+  609.6 s  error-correcting code: holds; SHA-256 matches
+  609.6 s  round 4: 0.0% of the bits are still unsure
+{'m': 4.092616822579451, 'rung': 'f', 'turns': 0, 'agree': 0.9002266720359359, 'errs': [0.41199720995117417, 0.2243664264124622, 0.5081376424087422], 'passes': 104, 'rounds': 4, 'seconds': 609.7}
+read 101586 bytes, SHA-256 matches

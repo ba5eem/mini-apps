@@ -1,0 +1,6 @@
+results/first.jsonl tablet careful_raw f 1 .. ../focus
+results/first.jsonl exact likely_raw i 1 .. ../focus
+results/first.jsonl usual careful_raw d 1 .. ../focus
+results/first.jsonl usual careful d 1 .. ../focus
+results/first.jsonl usual likely d 1 .. ../focus
+results/first.jsonl exact careful d 1 .. ../focus

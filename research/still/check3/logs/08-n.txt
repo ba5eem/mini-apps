@@ -1,0 +1,150 @@
+n     85133 .heic x1 old     NOT READ  rounds  14  53+112 s   3.32 MB  disc=1 -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 --quality 60
+n     85133 .heic x1 focus   NOT READ  rounds  14  53+460 s   3.32 MB  disc=1 -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 --quality 60
+
+The maker said:
+  n 85133 bytes, seed 1248152632, turned 1.50, tipped [4.0, -3.0], off centre [6.0, -4.0], m 2.900, file 3318973 bytes  (simulation)
+
+The reader said:
+    1.0 s  opened 4032 x 3024, ordinary photo
+    4.0 s  frame: 2.90 camera pixels to a cell, sides fit to 0.017 cells: code n, 0 quarter turns, known cells agree 0.903
+    5.0 s  places, order 2: moved 0.0479 cells, left over [0.121, 0.078, 0.124]
+    5.9 s  places, order 2: moved 0.0066 cells, left over [0.117, 0.077, 0.115]
+    6.8 s  places, order 2: moved 0.0007 cells, left over [0.117, 0.077, 0.115]
+    7.9 s  places, order 3: moved 0.0068 cells, left over [0.117, 0.077, 0.115]
+    8.9 s  places, order 3: moved 0.0009 cells, left over [0.117, 0.077, 0.114]
+   10.0 s  places, order 4: moved 0.0053 cells, left over [0.117, 0.077, 0.114]
+   11.2 s  places, order 4: moved 0.0012 cells, left over [0.117, 0.077, 0.114]
+   15.7 s  first guesses: known cells wrong [0.128, 0.277, 0.456]
+   23.6 s  places, order 5: moved 0.0057 cells, left over [0.079, 0.05, 0.068]
+   27.4 s  places, order 5: moved 0.0011 cells, left over [0.079, 0.05, 0.067]
+   32.6 s  again: known cells wrong [0.141, 0.313, 0.471]
+   41.9 s  places, order 6: moved 0.0045 cells, left over [0.078, 0.048, 0.067]
+   46.6 s  places, order 6: moved 0.0010 cells, left over [0.078, 0.048, 0.067]
+   52.5 s  again: known cells wrong [0.155, 0.333, 0.482]
+FACTS {'m': 2.8953432035306594, 'rung': 'n', 'turns': 0, 'agree': 0.9029858855111433, 'errs': [0.1549639618693327, 0.33271332248314345, 0.4815159265287143]}
+READER old
+   57.2 s  error-correcting code: does not hold; SHA-256 does not match
+   63.5 s  a repeat of 0.2585 cycles a cell stands out 8.2 times: used
+   81.9 s  error-correcting code: does not hold; SHA-256 does not match
+   82.0 s  round 1: 37.3% of the bits are still unsure
+   87.1 s  error-correcting code: does not hold; SHA-256 does not match
+   87.2 s  round 2: 35.1% of the bits are still unsure
+   92.1 s  error-correcting code: does not hold; SHA-256 does not match
+   92.2 s  round 3: 28.1% of the bits are still unsure
+   98.1 s  error-correcting code: does not hold; SHA-256 does not match
+   98.1 s  round 4: 27.1% of the bits are still unsure
+  104.1 s  error-correcting code: does not hold; SHA-256 does not match
+  104.1 s  round 5: 25.6% of the bits are still unsure
+  110.4 s  error-correcting code: does not hold; SHA-256 does not match
+  110.5 s  round 6: 24.2% of the bits are still unsure
+  116.8 s  error-correcting code: does not hold; SHA-256 does not match
+  116.8 s  round 7: 23.0% of the bits are still unsure
+  123.4 s  error-correcting code: does not hold; SHA-256 does not match
+  123.4 s  round 8: 21.9% of the bits are still unsure
+  129.9 s  error-correcting code: does not hold; SHA-256 does not match
+  129.9 s  round 9: 21.0% of the bits are still unsure
+  136.5 s  error-correcting code: does not hold; SHA-256 does not match
+  136.5 s  round 10: 20.2% of the bits are still unsure
+  143.3 s  error-correcting code: does not hold; SHA-256 does not match
+  143.3 s  round 11: 19.4% of the bits are still unsure
+  150.0 s  error-correcting code: does not hold; SHA-256 does not match
+  150.1 s  round 12: 18.7% of the bits are still unsure
+  156.7 s  error-correcting code: does not hold; SHA-256 does not match
+  156.7 s  round 13: 18.0% of the bits are still unsure
+  163.1 s  error-correcting code: does not hold; SHA-256 does not match
+  163.1 s  round 14: 17.5% of the bits are still unsure
+RESULT {"reader": "old", "code": "n", "gave_bytes": false, "rounds": 14, "look_s": 53, "rest_s": 112}
+READER focus
+  171.2 s  error-correcting code: does not hold; SHA-256 does not match
+  179.7 s  a repeat of 0.2585 cycles a cell stands out 8.2 times: used
+  200.2 s  the known cells carry 0.631 of their bits, judged one by one
+  231.7 s  judged together: 0.630, spreads off by [1.1, 0.9, 1.0]
+  262.7 s  judged together: 0.631, spreads off by [1.1, 1.0, 1.0]
+  267.3 s  error-correcting code: does not hold; SHA-256 does not match
+  267.3 s  round 1: 40.5% of the bits are still unsure
+  291.6 s  error-correcting code: does not hold; SHA-256 does not match
+  291.6 s  round 2: 33.4% of the bits are still unsure
+  311.3 s  error-correcting code: does not hold; SHA-256 does not match
+  311.4 s  round 3: 26.1% of the bits are still unsure
+  327.6 s  error-correcting code: does not hold; SHA-256 does not match
+  327.6 s  round 4: 21.9% of the bits are still unsure
+  343.5 s  error-correcting code: does not hold; SHA-256 does not match
+  343.5 s  round 5: 17.8% of the bits are still unsure
+  363.0 s  error-correcting code: does not hold; SHA-256 does not match
+  363.0 s  round 6: 15.5% of the bits are still unsure
+  381.7 s  error-correcting code: does not hold; SHA-256 does not match
+  381.7 s  round 7: 13.0% of the bits are still unsure
+  402.7 s  error-correcting code: does not hold; SHA-256 does not match
+  402.7 s  round 8: 11.2% of the bits are still unsure
+  422.3 s  error-correcting code: does not hold; SHA-256 does not match
+  422.4 s  round 9: 9.6% of the bits are still unsure
+  440.9 s  error-correcting code: does not hold; SHA-256 does not match
+  440.9 s  round 10: 7.9% of the bits are still unsure
+  466.2 s  error-correcting code: does not hold; SHA-256 does not match
+  466.2 s  round 11: 6.9% of the bits are still unsure
+  493.8 s  error-correcting code: does not hold; SHA-256 does not match
+  493.8 s  round 12: 5.9% of the bits are still unsure
+  520.5 s  error-correcting code: does not hold; SHA-256 does not match
+  520.5 s  round 13: 10.0% of the bits are still unsure
+  544.1 s  error-correcting code: does not hold; SHA-256 does not match
+  544.1 s  round 14: 5.0% of the bits are still unsure
+  563.6 s  once more, judging one by one
+  567.0 s  error-correcting code: does not hold; SHA-256 does not match
+  567.0 s  round 1: 37.3% of the bits are still unsure
+  572.5 s  error-correcting code: does not hold; SHA-256 does not match
+  572.5 s  round 2: 35.1% of the bits are still unsure
+  576.8 s  error-correcting code: does not hold; SHA-256 does not match
+  576.9 s  round 3: 28.0% of the bits are still unsure
+  580.8 s  error-correcting code: does not hold; SHA-256 does not match
+  580.8 s  round 4: 27.0% of the bits are still unsure
+  585.0 s  error-correcting code: does not hold; SHA-256 does not match
+  585.0 s  round 5: 25.6% of the bits are still unsure
+  589.2 s  error-correcting code: does not hold; SHA-256 does not match
+  589.2 s  round 6: 24.2% of the bits are still unsure
+  593.2 s  error-correcting code: does not hold; SHA-256 does not match
+  593.2 s  round 7: 23.0% of the bits are still unsure
+  598.4 s  error-correcting code: does not hold; SHA-256 does not match
+  598.4 s  round 8: 21.9% of the bits are still unsure
+  602.6 s  error-correcting code: does not hold; SHA-256 does not match
+  602.6 s  round 9: 20.9% of the bits are still unsure
+  607.4 s  error-correcting code: does not hold; SHA-256 does not match
+  607.5 s  round 10: 20.1% of the bits are still unsure
+  612.1 s  error-correcting code: does not hold; SHA-256 does not match
+  612.1 s  round 11: 19.3% of the bits are still unsure
+  615.4 s  error-correcting code: does not hold; SHA-256 does not match
+  615.4 s  round 12: 18.6% of the bits are still unsure
+  619.1 s  error-correcting code: does not hold; SHA-256 does not match
+  619.2 s  round 13: 17.9% of the bits are still unsure
+  623.9 s  error-correcting code: does not hold; SHA-256 does not match
+  623.9 s  round 14: 17.3% of the bits are still unsure
+RESULT {"reader": "focus", "code": "n", "gave_bytes": false, "rounds": 14, "look_s": 53, "rest_s": 460}
+files opened outside the system folders:
+  ./inside.py
+  .
+  /home/user/mini-apps
+  .../truth
+  .../photos
+  ./old
+  ./old/read.py
+  ./old/cellcode.py
+  ./old/../wave
+  ./old/../wave/ldpc.py
+  ./old/talk.py
+  IMG_3845.heic
+  ./focus
+  ./focus/read.py
+  ./focus/cellcode.py
+  ./focus/../wave
+  ./focus/../wave/ldpc.py
+  ./focus/talk.py
+  ./focus/field.py
+  ./tmp/ctdopnp5
+  ./focus/fast.c
+  ./tmp/ccSgZJHR.s
+  ./tmp/cc3lPw1p.o
+  ./tmp/ccTRi1DA.res
+  ./tmp/cc2JaFsR.cdtor.c
+  ./tmp/ccDPRway.cdtor.o
+  ./tmp/still-0-14fe055efb3a.so.4416
+  ./tmp/still-0-14fe055efb3a.so
+code: old/read.py 9be64a9a, old/talk.py 91b484aa, old/cellcode.py a0671925, focus/read.py c788bf1c, focus/talk.py 167a1cec, focus/field.py 2445201d, focus/fast.c 14fe055e, focus/cellcode.py a0671925

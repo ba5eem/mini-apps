@@ -1,0 +1,8 @@
+SIMULATED.  ../coding/plainrounds.py on its own kept photo p3c (1x, exact, blur 2.5): the rounds as they are (half) at the share that only the mended rounds (half fresh) had been tried at.
+p3c    7 s a repeat of 0.0320 cycles a cell stands out 1.2 times: left alone
+p3c   14 s to start with 0.437 the known cells say 0.436
+p3c rate 0.53: 51261 bytes READ after 6 rounds, 26 s [0.479, 0.535, 0.564, 0.6, 0.645, 0.715]
+p3c rate 0.54: 52228 bytes READ after 9 rounds, 34 s [0.474, 0.522, 0.544, 0.572, 0.601, 0.63, 0.663, 0.708, 0.886]
+p3c    5 s a repeat of 0.0320 cycles a cell stands out 1.2 times: left alone
+p3c   12 s to start with 0.437 the known cells say 0.436
+p3c rate 0.53: 51261 bytes READ after 10 rounds, 42 s [0.479, 0.501, 0.511, 0.521, 0.53, 0.541, 0.553, 0.57, 0.598, 0.679]

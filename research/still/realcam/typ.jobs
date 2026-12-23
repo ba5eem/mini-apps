@@ -1,0 +1,4 @@
+results/second.jsonl exact typical f 1 ../focus
+results/second.jsonl usual typical_raw f 1 ../focus
+results/second.jsonl tablet typical f 1 ../focus
+results/second.jsonl phone typical_raw f 1 ../focus

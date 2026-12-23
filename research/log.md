@@ -594,3 +594,14 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **What it means.** Against the most today's code held on one kept photo of each kind, the gain is about 5%, 3% and 11%. The bigger steps in the table are partly gaps between today's sizes. At the first two kinds of photo the code is now near the most this reader allows, so more has to come from a sharper photo or a better reader.
 - **Caution.** Simulated: no real photo has been tried. The new code is more fragile near its limit. With the blur going from 2.5 in the middle to 4.0 at the corners, 103,473 bytes did not come back, while 95,306 and today's 92,876 did. With all nine flaws of E33 at the 2x button, 95,306 did not; today's 85,133 had, in an earlier trial with other noise. Those are one photo each. A read takes 2 to 3 minutes against 1 to 1.5. How much softer a photo the same bytes would survive was not measured.
 - **Files.** `still/coding/`: `chaincode.py` (the code), `chaintalk.py` (the rounds), copies of `cellcode.py`, `read.py`, `talk.py` and `shoot.py` with the new sizes c95, c103, c105 and c57, `prove.py`, the scripts named above, and `results/`.
+
+### E42. What a sceptic made of E40 and E41 (simulated)
+
+- **Why.** Both were tried by whoever wrote them.
+- **Method.** `still/check3/`. Fresh bytes from the operating system, the phone held another way each time, the reader shut in with nothing but a renamed photo. Thirteen reads.
+- **Holds.** 101,586 bytes at 2× and a blur of 3.5 with the reader of E40: read again, so 3 of 3, where the old reader read none of the same three. No leak. The byte counts are honest. Nothing sharp got worse.
+- **Holds with a fault mended.** The chained code of E41 failed on the first fresh photo with 103,473 bytes. Every data byte was right, and the reader gave up over one wrong check bit. With that mended the photo read, and the count is 5 of 5.
+- **Taken back.** "Starting every round from the first guesses lets today's code hold 51,261 bytes instead of 48,357." Today's rounds had never been tried at 51,261. They read it, and 52,228 too. So the double counting has not been shown to do harm in today's reader, and the chained code's gain at 1× and a blur of 2.5 is about 9%, not 11%.
+- **Joined.** Started from the answers of E40, the chained code read a photo with softer corners that it could not read alone. It gains about 2% in size over the better reader with today's code.
+- **Still fails.** A photo sharp on one side (1.0) and soft on the other (2.0): 101,586 bytes not read by either reader. 85,133 at a Mac's usual setting at 1× with a disc blur of 1.0 and quality 60: not read by either.
+- **Files.** `still/check3/fresh.txt` first, then `rounds-compared.txt`, `join-replays.txt`, `again.txt`, `swing.txt`.
