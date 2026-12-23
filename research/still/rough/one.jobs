@@ -1,0 +1,8 @@
+nearer phone wide_careful p100 hold=8 m=5.9 nits=400 time=.025 speed=4 hz=240 dip=.1
+nearer usual wide_careful p100 hold=8 m=5.9 nits=400 time=.025 speed=4 hz=60 dip=.04
+nearer usual wide_careful p100 hold=8 m=5.9 nits=400 time=.025 speed=4 specks=300 smudge=.1
+nearer usual wide_careful p100 hold=8 m=5.9 nits=400 time=.025 speed=4 local=.4
+nearer tablet wide_careful p100 hold=8 m=5.9 nits=400 time=.025 speed=4 steps=6
+nearer usual wide_careful p100 hold=8 m=5.9 nits=400 time=.025 speed=4 hz=120 dip=.05 specks=300 smudge=.1 local=.3 steps=6
+nearer phone wide_careful p100 hold=8 m=5.9 nits=400 time=.0229 speed=4 hz=240 dip=.1
+nearer phone wide_careful p100 hold=8 m=5.9 nits=400 time=.0104 speed=4 hz=240 dip=.1

@@ -4,7 +4,18 @@ A still code is a square of 375 × 375 coloured cells, one page pixel each. A sc
 
 **Everything here is simulated.** The photos are pretend ones, made by `../chart/pretend.py`. No real phone has photographed one of these codes, the reader is a Python script that takes about a minute and has never run on a phone, and nothing on the site or in the app uses it.
 
-## What came back
+## The best way found so far: a close-up
+
+A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographed by hand from about 5 cm with the iPhone's 0.5× camera, one ordinary photo. It came back from 14 of 14 fresh pretend photos of four kinds of screen (E46), and from most of the rougher ones that were tried after that (E47). From that near, every cell is six camera pixels wide, where the main camera at 20 cm gives two or three.
+
+To try it for real:
+
+1. Open `show.html` on another screen and press the blue button. The page says how to take the photo.
+2. `python3 nearer/read.py photo.heic out.bin`
+
+A phone needs the camera that focuses up close: 13 Pro, 14 Pro, 15 Pro, any 16 but the 16e, 17, 17 Pro or 18 Pro (E44).
+
+## What came back from 20 cm, with the first reader
 
 The biggest size read from all three of three pretend photos, each by itself, with the reader told nothing. "Blur" is how soft the photo is, in camera pixels: 1 is a very sharp photo, 3.5 is what one real phone's trouble with dense codes looked like (E19 in `../log.md`).
 
@@ -35,6 +46,7 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `cellcode.py` | Bytes to picture. `python3 cellcode.py list` lists the sizes. |
 | `read.py` | Photo to bytes. `python3 read.py photo.heic out.bin` |
 | `talk.py` | The last part of the reader: judges each cell with its neighbours in view, in rounds with the error-correcting code |
+| `nearer/` | The close-up camera: its pretend version, the reader for it, and the counts (E44, E46) |
 | `show.html` | A page that shows the codes, to photograph from a real screen. One file, nothing to load. Built by `page.py` from `show.src.html`. |
 | `page-test.js` | Checks that a browser draws every screen pixel of every code right |
 | `shoot.py` | Draws a code and takes a pretend photo of it |
@@ -42,6 +54,13 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `results/` | Every photo tried, one line each, with what the reader said. Runs that were stopped are kept and say so in their names. |
 | `tries/` | Experiments on parts of the reader, and what they printed. As they were left. |
 | `check/` | A separate check of all this, with harder pretend photos (E33), and the same for 2× photos (E36) |
+
+| `finer/` | Four times as many cells on the same 375 page pixels (E45) |
+| `rough/` | Troubles of real photos that the other pretend cameras leave out (E47) |
+| `real/`, `real2x/`, `realnoise/` | How soft and how noisy real iPhone photos are, measured on photos others have published (E37 to E39) |
+| `realcam/` | The size table again, with cameras set by those photos (E43) |
+| `focus/`, `coding/`, `joined/`, `mac/`, `final/` | Better readers and codes, each built on the one before (E40, E41, E48) |
+| `check2/`, `check3/` | Two more separate checks (E37, E42) |
 
 The Python packages are those in `../chart/requirements.txt`.
 
@@ -64,4 +83,4 @@ The second is `talk.py`, described in E32 and E34. The third is for photos taken
 - A real photo. That comes before anything else here.
 - Any sort of speed. A phone would need this rewritten.
 - Photos at 1× softer than a blur of about 2.5.
-- Cells one real screen pixel wide, 750 across in the same 375 page pixels. In a sharp photo they could carry more (E30).
+- A real size for the format: the code should carry the true length of what is inside, and the app should set the camera itself (a longer time open, E46).

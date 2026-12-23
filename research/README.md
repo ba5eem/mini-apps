@@ -20,10 +20,12 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 | Colour code, full size (177 squares) | 8,578 | Tried at 8.5 KB on a real iPhone. It read one of the three layers. |
 | A moving code (Plus Arcade) | 16,751 | A real iPhone, at the first attempt. Not a still picture, so not an answer to this question. |
 
-**Not read by any phone** (arithmetic and simulation). In short: in simulation the goal is met, in more than one way, and no real photo has been tried.
+**Not read by any phone** (arithmetic and simulation). In short: in simulation the goal is met, and the surest way is a hand-held close-up with the iPhone's 0.5× camera. No real photo has been tried.
 
 | What | Bytes | How we know |
 |---|---|---|
+| **A still code of 375 × 375 plain colour cells, from one ordinary hand-held photo with the close-up camera, 4 to 6 cm away** | **100,128** | Simulation only: 14 of 14 fresh photos of four kinds of screen, a Mac at its usual setting among them, with the tilt, the place, the light and the shake drawn at random (E46). It also stood up to bands, dust, finger marks and a softer lens (E47). The pretend camera is set from published figures and other people's photos (E44). |
+| The same width on the page with 750 × 750 cells, each one real pixel of the screen | 100,192 and 197,396 | Simulation only, one try each (E45). Not on a Mac at its usual setting, and not with the main camera. The picture file is 750 pixels wide. |
 | The densest dense code a phone has read, made 375 page pixels wide | 6,238 | Arithmetic (E17). 100 KB is 16 times this. |
 | Picture code, 375 × 375, 512 colours per pixel | 95,000 to 124,000 | Simulation only |
 | Picture code, 375 × 667, 64 colours per pixel | 107,000 to 147,000 | Simulation only |
@@ -38,7 +40,7 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 | The same from three photos read together | 101,586 at a Mac's usual setting at 1×; 110,296 at 2× and a blur of 3.5 | Simulation only (E35, E36) |
 | How many levels of each colour a real iPhone can tell apart in a cell one page pixel wide | not known | The test picture in `chart/` measures it |
 
-The last row decides the rest. See `notes/2026-12-22-100kb-in-375-pixels.md` for the reasoning and `log.md` for every experiment.
+The first real photo decides the rest. See `notes/2026-12-22-100kb-in-375-pixels.md` for the first reasoning and `log.md` for every experiment.
 
 Two things are certain without any model. 100 KB in 375 × 375 page pixels needs cells about one page pixel wide: with cells 2 wide it would need 29 bits a cell, and a screen pixel has 24 (E18). And the biggest still code a phone has read holds 2,899 bytes, a thirty-fourth of 100 KB (E20).
 
@@ -46,7 +48,7 @@ The simulations say a cell one page pixel wide carries 5 to 9.5 bits in an ordin
 
 How much too high depends on one thing: how sharp the real photo is. What the phone did looks like a photo two to three times as soft as the model assumes, and at that softness the model gives 23 to 26 KB in 375 × 375 with cells 2 page pixels wide, and 13 to 17 with cells 1 wide (E19). That is fitted to one result, with the distance and the size of the app's still both guessed. The first real photo of the test picture measures the sharpness directly.
 
-The tool that settles it is built: a test picture and a script that reads photos of it, in `chart/`. It shows the dense codes' own cells, at the sizes a phone has tried, next to cells one page pixel wide, and says how many bits each carried. So far the script has read pretend photos only, and on those it agrees with the simulation within 0.17 bits a cell. The next step is real photos: `photos/README.md`.
+The tool that settles it is built: a test picture and a script that reads photos of it, in `chart/`. It shows the dense codes' own cells, at the sizes a phone has tried, next to cells one page pixel wide, and says how many bits each carried. So far the script has read pretend photos only, and on those it agrees with the simulation within 0.17 bits a cell. The next step is real photos: `photos/README.md`. A photo of a still code says more, and says it at once: open `still/show.html` on another screen, press the blue button, and photograph it as the page says.
 
 ## What is in here
 

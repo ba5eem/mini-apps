@@ -677,3 +677,29 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Light is what is short.** At 1/120 of a second a usual Mac gave back 100,128 bytes in 1 of 2 tries and 101,586 in 0 of 1. At 1/40 it was 5 of 5. The smear costs less than the light brings. So an app should hold the photo open for longer at a low ISO, and the screen should be bright.
 - **Caution.** Simulated. The lens, the noise and the phone's own processing are models. How an iPhone's ultra-wide camera behaves 5 cm from a screen has not been measured by anyone found.
 - **Files.** `still/nearer/`: `count.txt`, `count.jsonl`, `extra.txt`, `try-sturdy.txt`, `notes-count.txt`, `tips.txt`, `light.txt`, `budget.txt`, `stripes.txt`, `front.py` (the first part of the reader), `sources2.txt`.
+
+### E47. The same close-ups with troubles the pretend camera left out (simulated)
+
+- **Why.** E46 was read by a camera model that its own reader had grown up with. A real photo of a real screen has more wrong with it.
+- **Method.** `still/rough/`. The camera of E46 with these added: a screen that goes dark for a moment many times a second, so that the photo has bands; 300 specks of dust; finger marks that spread a tenth or more of the light; a phone that evens out bright and dark parts by itself; a panel with 64 steps of each colour; a softer lens; and a time open of 1/120 of a second, which a phone may choose by itself. The reader is the one of E46, unchanged. Fresh bytes each time, 100,128 of them, the phone tipped by up to 8 degrees, one ordinary photo unless it says three.
+- **Result.** One try each, 15 of 16 read:
+
+  | Trouble | Screen | Read |
+  |---|---|---|
+  | Bands of 2.8% | A Mac at its usual setting | yes |
+  | Bands of 2.0% and of 4.5% | Phone | yes, both |
+  | A flicker that fits the time open exactly, so no bands | Phone | yes |
+  | Dust and finger marks | Usual Mac | yes |
+  | The phone evens out the light | Usual Mac | yes |
+  | A panel with 64 steps | Tablet | yes |
+  | Dust, finger marks, evened light and 64 steps at once | Usual Mac | yes |
+  | Blur 1.6 in the middle, 2.6 at 35 degrees out | Usual Mac | yes |
+  | Blur 2.0 and 3.0 | Exact Mac | yes |
+  | Blur 2.5 and 3.5 | Exact Mac | **no** |
+  | 1/120 of a second | Tablet, phone, exact Mac | yes, all three |
+  | 1/120 of a second, three photos | Usual Mac | yes, 2 of 2 |
+
+  The finer cells of E45 (100,192 bytes) also came back at a blur of 2.0 and 3.0 on the exact Mac.
+- **What it means.** From up close there is room for things to be worse than the model says. The lens may be about twice as soft as in the real close-ups that were measured (E44) before the exact Mac fails. The usual Mac needs either a longer time open or three photos.
+- **Caution.** One try each, simulated. The flicker is a guess at how screens behave. Something nobody thought of is still the likeliest thing to go wrong.
+- **Files.** `still/rough/README.md`, `rough.py`, `results/one.jsonl`.
