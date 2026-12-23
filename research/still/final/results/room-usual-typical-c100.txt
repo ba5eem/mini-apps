@@ -1,0 +1,15 @@
+    8 s a repeat of 0.2585 cycles a cell stands out 4.7 times
+   29 s grids tried: 1.7415 leaves -2.6649, 2.2587 leaves -2.6642, 1.2588 leaves -2.6093
+   65 s the known cells say: cells 0.493; 1.7415, linear of numbers 0.571; 1.7415, area of numbers 0.562; 2.2587, linear of numbers 0.544; 1.7415, cubic of numbers 0.542; 1.7415, lanczos of numbers 0.525; 1.7415, linear of light 0.514
+   77 s patch, look 3: carried 0.599, left over -2.8103; spreads off by [1.11, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [1.03, 1.01, 1.01], 11 steps, unsure [0.133, 0.103, 0.135]
+  103 s the screen: 1.74145 real pixels to a cell, starting 0.830 down and 0.863 across, linear of numbers; linear 0.602, area 0.591, cubic 0.578, lanczos 0.554
+  116 s patch, look 6: carried 0.600, left over -2.8272; spreads off by [1.0, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [1.01, 1.0, 1.0], 9 steps, unsure [0.133, 0.103, 0.135]
+  140 s carried: 0.4845 (rate 0.6677) after look 1; spreads off by [1.0, 1.0, 1.0] and [0.038, 0.0, 0.021], levels by [0.9, 0.91, 0.93], 11 steps, unsure [0.119, 0.086, 0.12] | true: 0.4649, bits a cell [1.222, 1.745, 1.217]
+  173 s carried: 0.5224 (rate 0.6677) after look 1; spreads off by [1.0, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [1.05, 1.04, 1.05], 15 steps, unsure [0.111, 0.077, 0.112] | true: 0.5078, bits a cell [1.351, 1.89, 1.33]
+  204 s carried: 0.5335 (rate 0.6677) after look 2; spreads off by [1.11, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [1.01, 1.01, 1.01], 18 steps, unsure [0.112, 0.076, 0.111] | true: 0.5168, bits a cell [1.362, 1.936, 1.353]
+  235 s carried: 0.5313 (rate 0.6677) after look 3; spreads off by [1.11, 1.0, 1.0] and [0.013, 0.0, 0.0], levels by [0.98, 1.0, 0.99], 16 steps, unsure [0.113, 0.075, 0.111] | true: 0.5170, bits a cell [1.354, 1.948, 1.352]
+  242 s told 0.25: bits a cell [1.505, 2.068, 1.502]
+  248 s told 0.5: bits a cell [1.637, 2.164, 1.631]
+  253 s told 0.75: bits a cell [1.735, 2.237, 1.728]
+  257 s told 0.95: bits a cell [1.771, 2.255, 1.765]
+  257 s utc (8, 8, 8): 4.653 bits a cell told nothing, 5.814 told all, area 5.360; c100 wants 6.009; at most 89303 bytes

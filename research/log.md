@@ -711,3 +711,23 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Result.** 100,128 bytes, 4 of 4: a tablet, a phone, a laptop at its exact setting and one at its usual setting. All that were made are listed.
 - **Caution.** Simulated. Chromium, not Safari. The camera is the same pretend one.
 - **Files.** `still/rough/results/page.txt`.
+
+### E49. One reader for near and far photos, and what the main camera gives from 20 cm (simulated; the count goes on)
+
+- **Why.** E43 left 100,000 bytes on the edge for the main camera at 20 cm. There were by now several readers, each good at something else.
+- **Method.** First `still/joined/`: it goes back to every single camera pixel, says how that pixel mixes the cells round it, and judges each cell from all pixels at once, with the chained code of E41. Its code is k100, 100,146 bytes with 4, 16 and 4 levels. Then `still/final/`: the same, with a model of the Mac that shrinks its picture (`still/mac/`) and with the part of E46 that finds the picture and evens out the light. So one reader takes near and far photos, raw or not, one or several.
+- **Result, close-ups.** 100,146 bytes, held at random as in E46, one ordinary photo: 4 of 4, one on each kind of screen.
+- **Result, main camera at 20 cm.** Every trial so far, read of tried:
+
+  | Screen | Camera | One photo | Three photos |
+  |---|---|---|---|
+  | Exact Mac | likely, typical, careful | 1 of 1, 1 of 2, 2 of 2 | |
+  | Tablet | likely, typical, careful raw | 1 of 1, 0 of 2, 0 of 1 | typical 1 of 2, careful raw 1 of 1 |
+  | A Mac's usual setting | typical; careful raw | | 0 of 1; 2 of 2 |
+  | The same from 15 cm | typical | 2 of 2 | |
+  | Phone | likely raw; typical | 1 of 1 | 0 of 1 |
+
+- **What it means.** The better reader does not rescue the main camera. From 20 cm, 100,000 bytes stays on the edge. Getting closer does it. One typical photo of a Mac at its usual setting from 20 cm can hold 87,000 to 89,000 bytes at most with this reader (worked out from what its guesses carried).
+- **Also learnt.** Looking through the Mac's real screen pixels in place of cells raised what one look carries from 0.64 to 0.78 of the bits on the same photo. Which rule the Mac blends by can be told from the known cells, and not from what is left over of the photo.
+- **Caution.** Few trials in each box. The settings of the pretend cameras are those of E43 and E46. The trials of `joined/` and `final/` are added up in the table; the two readers are not the same.
+- **Files.** `still/final/README.md`, `results/table.md` (goes on growing), `results/fresh.jsonl`, `results/tries.txt`; `still/joined/results/counts.jsonl`; `still/mac/results/`.
