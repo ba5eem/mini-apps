@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Bitzy still codes, a test</title>
-<meta name="claude:search" content="A test page that shows square pictures of coloured noise, 375 pixels wide, each holding from 24,162 to 131,265 bytes. A person opens one full screen on white and photographs it with a phone, to find out whether a script can get the bytes back. Black buttons on a plain white page, one per size, with notes on setting the screen and taking the photos.">
+<meta name="claude:search" content="A test page that shows square pictures of coloured noise, 375 pixels wide, each holding from 24,162 to 197,396 bytes. The first holds 100,128. A person opens one full screen on white and photographs it with a phone, to find out whether a script can get the bytes back. One large blue button for the first picture and smaller black ones for the others, on a plain white page, with notes on setting the screen and taking the photos.">
 <!-- Built from show.src.html by page.py. Edit that, not show.html. No network, no outside files. -->
 <style>
   :root { color-scheme: light; }
@@ -17,7 +17,9 @@
   ol { padding-left: 1.3rem; }
   li { margin: .25rem 0; }
   .lead { color: #44444c; }
-  #sizes { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+  .sizes { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+  #near button { background: #2257c4; font-size: 1.2rem; padding: 1rem 1.6rem; }
+  button:disabled { background: #d9d9df; color: #5c5c66; cursor: default; }
   button { font: inherit; font-weight: 600; color: #fff; background: #1b1b1f; border: 0; border-radius: 10px; padding: .7rem 1.1rem; min-height: 44px; cursor: pointer; }
   button:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
   .warn, .ok { padding: .6rem .9rem; margin: .6rem 0; border-left: 4px solid #c7791a; background: #fff6e6; }
@@ -31,20 +33,30 @@
 <body>
 <main>
   <h1>Still codes, a test</h1>
-  <p class="lead">Each button shows one picture, 375 page pixels wide, that holds the number of bytes it says. A script (read.py) gets the bytes back from a photo. So far it has only done that with pretend photos. No phone app reads these.</p>
-  <div id="sizes"></div>
+  <p class="lead">The blue button shows one picture, 375 page pixels wide, that holds 100,128 bytes. A script gets the bytes back from a photo of it. So far it has only done that with pretend photos. No phone app reads these.</p>
+  <div id="near" class="sizes"></div>
   <p>The picture fills the screen on white. Left and right arrow keys change the size. Esc, a click or a tap comes back here.</p>
   <h2>This screen</h2>
   <div id="notes"></div>
-  <h2>Taking the photos</h2>
+  <h2>Taking the photo</h2>
+  <p>This needs an iPhone that focuses up close: 13 Pro, 14 Pro, 15 Pro, any 16 but the 16e, 17, 17 Pro or 18 Pro.</p>
   <ol>
-    <li>A tablet or a laptop is best. Another phone will do too: hold it upright, and photograph it with the iPhone.</li>
-    <li>Turn the screen to full brightness. Turn off Night Shift and True Tone. Keep windows and lamps from reflecting in it.</li>
-    <li>Hold the iPhone flat to the screen, about 20 cm away, on the main camera. If the camera switches to macro (a flower shows), turn that off.</li>
+    <li>Show the picture on another screen: a tablet, a laptop or a second phone.</li>
+    <li>Turn that screen to full brightness. Turn off Night Shift and True Tone. Keep windows and lamps from reflecting in it.</li>
+    <li>In the iPhone's camera, press 0.5×. Hold the phone flat to the screen, about 5 cm away, with the picture in the middle. It should fill about three quarters of the photo's short side: that matters more than the distance. The phone's shadow does no harm, because the screen makes its own light.</li>
     <li>Tap the picture to focus. If the white looks washed out, drag the sun beside the focus box down a little.</li>
-    <li>Start with the smallest size and work up. Take three photos of each at 1×. Then, if the camera has a 2× button, press it and take three more from the same place, as long as the whole picture fits. The 2× ones may well do better.</li>
+    <li>Hold still and take three photos.</li>
     <li>Send the original files. A chat app shrinks photos and spoils them.</li>
   </ol>
+  <h2>With any other iPhone</h2>
+  <p>Press 1× and hold it flat to the screen, about 20 cm away. This size was made for that camera, and it has less to spare. The smaller sizes below are more likely to come back.</p>
+  <div id="far" class="sizes"></div>
+  <h2>Finer cells</h2>
+  <p>The same width on the page, but every cell is one real pixel of a sharp screen, so there are four times as many. Up close, with 0.5×. <span id="fineNote"></span></p>
+  <div id="fine" class="sizes"></div>
+  <h2>The older sizes</h2>
+  <p>From about 20 cm, at 1×, and at 2× if the camera has that button and the whole picture fits.</p>
+  <div id="ladder" class="sizes"></div>
 </main>
 <div id="stage"><canvas id="picture"></canvas><p id="caption"></p></div>
 <script>
@@ -52,26 +64,32 @@ const CODES = /*CODES*/[];
 </script>
 <script>
 {
-  const $ = id => document.getElementById(id), canvas = $('picture'), SIDE = 375;
+  const $ = id => document.getElementById(id), canvas = $('picture'), SIDE = 375, GROUPS = ['near', 'far', 'fine', 'ladder'];
   const ratio = () => window.devicePixelRatio || 1;
   // Settings at which a Mac shrinks what a page draws, and the one to pick instead (as in ../chart/).
   const SCALED = { '1470x956': '1280 × 832', '1710x1107': '1440 × 932', '1710x1112': '1280 × 832', '1440x900': '1280 × 800 on a 13-inch MacBook', '1680x1050': '1280 × 800 on a 13-inch MacBook, or 1440 × 900 on a 15-inch one' };
   let at = 0;
 
-  $('sizes').innerHTML = CODES.map((c, i) => `<button type="button" data-i="${i}">${c.bytes.toLocaleString('en')} bytes</button>`).join('');
-  $('sizes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+  // A code with finer cells can only be drawn where its cells are whole screen pixels.
+  const fits = c => c.side === SIDE || Math.round(ratio()) * SIDE % c.side === 0;
+  function buttons() {
+    for (const g of GROUPS) $(g).innerHTML = CODES.map((c, i) => c.where !== g ? '' : `<button type="button" data-i="${i}"${fits(c) ? '' : ' disabled'}>${c.bytes.toLocaleString('en')} bytes</button>`).join('');
+    $('fineNote').textContent = CODES.every(fits) ? '' : 'This screen can\u2019t draw them: it needs exactly 2 real pixels to a page pixel, as a MacBook or an iPad has.';
+  }
+  for (const g of GROUPS) $(g).addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) show(+b.dataset.i); });
 
   function notes() {
     const r = ratio(), say = [], size = `${screen.width}x${screen.height}`;
     if (Math.abs(r - Math.round(r)) > 1e-6) say.push(['warn', `This page is zoomed or the screen uses a scale of ${+r.toFixed(3)}. Each cell can't be a whole number of screen pixels. Set the browser's zoom to 100%.`]);
     if (innerWidth < 385) say.push(['warn', 'This window is so narrow that there is almost no white beside the picture. The reader needs some.']);
-    if (/Mac/.test(navigator.platform) && SCALED[size]) say.push(['warn', `If this is the MacBook's own screen, it is at a setting that shrinks what a page draws. In System Settings, Displays, pick ${SCALED[size]} before photographing 92,876 bytes or more. The smaller sizes are worth trying at both settings.`]);
+    if (/Mac/.test(navigator.platform) && SCALED[size]) say.push(['warn', `If this is the MacBook's own screen, it is at a setting that shrinks what a page draws. In System Settings, Displays, pick ${SCALED[size]} if you can. The blue button is worth trying at both settings. The finer cells need the other one.`]);
     if (!say.length) say.push(['ok', `Each cell is ${Math.round(r)} × ${Math.round(r)} screen pixels, as far as a page can tell.`]);
     $('notes').innerHTML = say.map(([k, t]) => `<p class="${k}">${t}</p>`).join('');
   }
 
-  async function show(i) {
+  async function show(i, step = 1) {
     at = (i + CODES.length) % CODES.length;
+    while (!fits(CODES[at])) at = (at + step + CODES.length) % CODES.length;
     const c = CODES[at], r = ratio(), k = Math.max(1, Math.round(r));
     const img = new Image(); img.src = c.png; await img.decode();
     canvas.width = canvas.height = SIDE * k;
@@ -92,9 +110,10 @@ const CODES = /*CODES*/[];
     if (!document.body.classList.contains('photo')) return;
     if (e.key === 'Escape') back();
     if (e.key === 'ArrowRight') show(at + 1);
-    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowLeft') show(at - 1, -1);
   });
-  addEventListener('resize', () => { notes(); if (document.body.classList.contains('photo')) show(at); });
+  addEventListener('resize', () => { notes(); buttons(); if (document.body.classList.contains('photo')) show(at); });
   notes();
+  buttons();
 }
 </script>

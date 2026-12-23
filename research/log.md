@@ -637,3 +637,24 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Which phones.** 13 Pro, 14 Pro, 15 Pro, 16, 16 Pro, 17, 17 Pro and 18 Pro. The plain 11 to 15 and the 12 Pro have a wide camera that can't focus near. The Air, 16e and 17e have none.
 - **Caution.** How sharp that camera is beyond 42 degrees off its axis is hardly covered by the real photos, and the code's corners lie at 48 to 52 with the whole frame. No raw file from it was found.
 - **Files.** `still/nearer/`: `reach.txt`, `edges.txt`, `sources.txt`, `results.txt`, `results-more.jsonl`, `close.py` (the pretend camera), `read.py`.
+
+### E45. Four times as many cells on the same 375 page pixels (computed, then simulated)
+
+- **Why.** 100,000 bytes in 375 × 375 cells means 8 or more levels of each colour, and steps that small are easily lost. A MacBook or a tablet has four real pixels behind every page pixel. With 750 × 750 cells, each cell needs a quarter of the bits, and every colour can be just off or on.
+- **Method.** `still/finer/`. First `room.py` worked out how much more noise 100,000 bytes could stand with each number of cells and levels, if everything else were perfect. Then the code was built: 100,192 bytes in two levels with half of the bits spare, and 197,396 bytes in four levels. Fresh bytes, the pretend close-up camera of E44 with its "careful" blur, one ordinary photo (HEIC), and a reader that is given nothing but the photo. `quilt.py` judges the picture in 16 patches, because one model of 562,500 cells ran out of memory.
+- **Computed.** Up close, 750 cells with two levels could stand 28 dB more noise, and 375 cells with eight levels 20 dB. From 20 cm the figures are 17.5 and 12.
+- **Result.** One try each:
+
+  | Screen | Bytes | Photo | Read |
+  |---|---|---|---|
+  | Exact Mac | 100,192 | careful | yes, twice; once tipped by 5 and 4 degrees with noise at 0.035 |
+  | Exact Mac | 100,192 | careful, the middle of a 48-megapixel photo, noise 0.035 | yes |
+  | Tablet | 100,192 | careful | yes |
+  | Another phone's screen | 100,192 | careful; and the middle of a 48-megapixel photo | yes, both |
+  | Exact Mac | 197,396 | careful | yes, after 8 rounds |
+  | A Mac's usual setting | 100,192 | careful | no (2 of 2; one of them was stopped by the memory limit) |
+  | Exact Mac, main camera at 20 cm | 100,192 | careful | no |
+
+- **What it means.** On a screen that draws the cells one to one, 100,000 bytes come back with a lot to spare, and nearly 200,000 can come back. On a Mac at its usual setting, 750 drawn pixels are squeezed into 653 real ones, and the cells run into each other. 653 cells in place of 750 didn't mend that (`results/usual.txt`). The code with 375 cells stays the one that works on every screen tried (E46).
+- **Caution.** Simulated. One try each. The picture file is 750 pixels wide, shown 375 page pixels wide. The trials on the usual Mac and with the main camera show that this code needs the close-up camera and the right screen.
+- **Files.** `still/finer/README.md`, `results/room.txt`, `results/first.jsonl`, `results/usual.txt`.
