@@ -1,0 +1,75 @@
+The geometry and the light of a close-up, worked out again from scratch, without close.py, tips.py or light.py.  COMPUTED. 
+
+1. Focal length in pixels of a 12 MP photo: 2.22 mm / 1.4 um = 1586; from "13 mm" 1514; from "14 mm" 1631.  close.py has 1586.
+   120 degrees corner to corner in a straightened photo of 4032 x 3024 would be f = 1455.
+
+2. How the code is seen.  "corner" is the angle there; "room" the page left above and below it (cells) if it is dead centre.
+   exact Mac          cell 0.2268 mm, m 6.6: lens  54.5 mm away, code  85.0 mm wide, corner 47.8, side 38.0, room  41.6
+   exact Mac          cell 0.2268 mm, m 5.9: lens  61.0 mm away, code  85.0 mm wide, corner 44.6, side 34.9, room  68.8
+   exact Mac          cell 0.2268 mm, m 5.2: lens  69.2 mm away, code  85.0 mm wide, corner 41.0, side 31.6, room 103.3
+   exact Mac          cell 0.2268 mm, m 4.6: lens  78.2 mm away, code  85.0 mm wide, corner 37.6, side 28.5, room 141.2
+   usual Mac          cell 0.1975 mm, m 6.6: lens  47.5 mm away, code  74.1 mm wide, corner 47.8, side 38.0, room  41.6
+   usual Mac          cell 0.1975 mm, m 5.9: lens  53.1 mm away, code  74.1 mm wide, corner 44.6, side 34.9, room  68.8
+   usual Mac          cell 0.1975 mm, m 5.2: lens  60.2 mm away, code  74.1 mm wide, corner 41.0, side 31.6, room 103.3
+   usual Mac          cell 0.1975 mm, m 4.6: lens  68.1 mm away, code  74.1 mm wide, corner 37.6, side 28.5, room 141.2
+   exact MacBook Pro  cell 0.2000 mm, m 6.6: lens  48.1 mm away, code  75.0 mm wide, corner 47.8, side 38.0, room  41.6
+   exact MacBook Pro  cell 0.2000 mm, m 5.9: lens  53.8 mm away, code  75.0 mm wide, corner 44.6, side 34.9, room  68.8
+   exact MacBook Pro  cell 0.2000 mm, m 5.2: lens  61.0 mm away, code  75.0 mm wide, corner 41.0, side 31.6, room 103.3
+   exact MacBook Pro  cell 0.2000 mm, m 4.6: lens  69.0 mm away, code  75.0 mm wide, corner 37.6, side 28.5, room 141.2
+   iPad               cell 0.1924 mm, m 6.6: lens  46.2 mm away, code  72.2 mm wide, corner 47.8, side 38.0, room  41.6
+   iPad               cell 0.1924 mm, m 5.9: lens  51.7 mm away, code  72.2 mm wide, corner 44.6, side 34.9, room  68.8
+   iPad               cell 0.1924 mm, m 5.2: lens  58.7 mm away, code  72.2 mm wide, corner 41.0, side 31.6, room 103.3
+   iPad               cell 0.1924 mm, m 4.6: lens  66.3 mm away, code  72.2 mm wide, corner 37.6, side 28.5, room 141.2
+   iPhone             cell 0.1657 mm, m 6.6: lens  39.8 mm away, code  62.1 mm wide, corner 47.8, side 38.0, room  41.6
+   iPhone             cell 0.1657 mm, m 5.9: lens  44.5 mm away, code  62.1 mm wide, corner 44.6, side 34.9, room  68.8
+   iPhone             cell 0.1657 mm, m 5.2: lens  50.5 mm away, code  62.1 mm wide, corner 41.0, side 31.6, room 103.3
+   iPhone             cell 0.1657 mm, m 4.6: lens  57.1 mm away, code  62.1 mm wide, corner 37.6, side 28.5, room 141.2
+
+3. Light in the code's corner against its middle (m 5.9, whole photo).  Screen: cos^p; lens: cos^2.2 (close.py) or cos^4 (a plain lens).
+   LCD, cos^5 as in close.py                      screen 0.183   with the lens 0.087   with a plain lens 0.047
+   LCD, cos^5.5 (55% lost at 30 degrees)          screen 0.154   with the lens 0.073   with a plain lens 0.040
+   LCD, cos^7 (62% lost at 30: the worst iPad)    screen 0.102   with the lens 0.048   with a plain lens 0.026
+   LCD, cos^4.4 (47% lost at 30: the best iPad)   screen 0.223   with the lens 0.106   with a plain lens 0.057
+   OLED, cos^2                                    screen 0.507   with the lens 0.240   with a plain lens 0.130
+   Noise there, as a share of white THERE, for 1.3% in the middle: light 0.3: 2.4%, light 0.1: 4.1%, light 0.087: 4.4%, light 0.05: 5.8%
+
+4. Electrons and noise at white, 60% of the light meter's full scale or not.  400 nits, f/2.2, focused at 55 mm.
+   photosite 1.4 um: 1/120 s   2035 e, 2.2%   1/60 s   4070 e, 1.6%   1/40 s   6105 e, 1.3%   1/30 s   8140 e, 1.1%
+   photosite 0.7 um: 1/120 s    509 e, 4.4%   1/60 s   1017 e, 3.1%   1/40 s   1526 e, 2.6%   1/30 s   2035 e, 2.2%
+   A 1.4 um photosite holds about 6,000 to 10,000 electrons (usual figures).  If white may fill 60% of that, the least noise one short photo can have is 1.7% (6000), 1.4% (8000), 1.3% (10000).
+   close.py uses 1.4 um for CROP48 too, whose photosites are 0.7 um: with nits= its noise there is half of what it should be.
+
+5. How far off the plane of focus before the spot of light is one pixel in sigma (radius/2), 12 MP:
+   47 mm: 6.3 mm further or 4.9 mm nearer
+   55 mm: 8.8 mm further or 6.6 mm nearer
+   65 mm: 12.6 mm further or 9.1 mm nearer
+
+6. What 14 of 14 can say: with 95% sureness the true share read is above 0.81; 5 of 5: above 0.55; 3 of 3: above 0.37.  And only for photos like these pretend ones.
+
+7. Flicker of an OLED phone: light in 240 or 480 short pulses a second.  How uneven bands can be if the light is on for half the time and wholly off between:
+   240 pulses: 1/40 s 0%, 1/60 s 0%, 1/120 s 0%, 1/50 s 8%, 1/97 s 38%, 1/250 s 8%
+   480 pulses: 1/40 s 0%, 1/60 s 0%, 1/120 s 0%, 1/50 s 8%, 1/97 s 2%, 1/250 s 8%
+   So 1/40, 1/60 and 1/120 s are safe and a time the phone picks itself is not.  close.py has no flicker.
+
+8. How exactly must the phone be held?  Share of 20,000 ways in which the whole code and 3 cells of page are in the photo (12 MP, whole photo).
+   The tilt is anywhere up to the figure, not always as much; the code is off the middle by up to so many millimetres each way; turned by up to 5 or 10 degrees.
+   usual Mac               tilt up to 10, turn 5:  off 1 mm (as in the count)   5 mm   10 mm  | tilt up to 15, turn 10:  1 mm   5 mm   10 mm
+   lens 47 mm away (m 6.7)        76%        62%        42%     |        32%        30%        25%
+   lens 50 mm away (m 6.3)        98%        88%        67%     |        65%        60%        48%
+   lens 53 mm away (m 5.9)       100%        98%        85%     |        88%        82%        68%
+   lens 56 mm away (m 5.6)       100%       100%        96%     |        98%        94%        83%
+   lens 60 mm away (m 5.2)       100%       100%       100%     |       100%       100%        95%
+   lens 65 mm away (m 4.8)       100%       100%       100%     |       100%       100%       100%
+   lens 70 mm away (m 4.5)       100%       100%       100%     |       100%       100%       100%
+   lens 75 mm away (m 4.2)       100%       100%       100%     |       100%       100%       100%
+   In the count the usual Mac was 52 to 55 mm away and the code at most 1 mm off the middle (5 cells); a hand holding a phone wanders about 6 mm in 2 seconds.
+   Tipped by exactly 10 degrees, off by up to 1 mm, to set against ../tips.txt: 47.46 mm 48%, 52.2 mm 100%, 56 mm 100% (there 46%, 100%, 100%); by 15: 52.2 mm 70%, 56 mm 100% (there 65%, 99%).
+
+9. The phone against the laptop.  Its close-up lens is 15 to 35 mm from the top edge and the phone about 150 mm long.  Held upright and parallel to the screen it reaches
+   115 to 135 mm below the middle of the code.  The picture on a 13-inch MacBook Air is 179 to 189 mm high.  With the code in the middle of it the phone would end 20 to 45 mm
+   below the picture, 5 cm in front of the screen, where the keyboard is.  So it has to be held sideways (71 mm: fits) or upside down, or the code shown high up.
+
+10. Light the phone throws back: a phone 53 mm away is lit by the page and mirrored by the glass.
+   black back: glass that mirrors 2%: 0.4% of the white in the code's corner, glass that mirrors 4%: 1.1% of the white in the code's corner
+   light titanium or white back: glass that mirrors 2%: 3.7% of the white in the code's corner, glass that mirrors 4%: 11.1% of the white in the code's corner
+   close.py has a floor of 3% of the white, which gets darker with it.

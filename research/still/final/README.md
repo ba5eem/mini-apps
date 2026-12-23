@@ -11,6 +11,10 @@ How many fresh photos were read: [results/table.md](results/table.md). After the
 - Three ordinary photos of a Mac at its usual setting from 20 cm were not enough the one time they were tried, before this count (`results/tries.txt`).
 - A phone's screen was not read from 20 cm, not with three photos either. Its cells are too small from there.
 
+What the numbers leave out: eight earlier trials with ordinary photos are set aside in `results/counts-before-mend.jsonl`, because two faults were mended after them (four close-ups read, four from 20 cm not). Five of the twelve in the table ran before the last change to the reader. The main camera's hand is perfectly still in every trial.
+
+A separate check (`verify/results.txt`, E55 in `../../log.md`) read 5 of 5 fresh close-ups and 3 of 3 of an exact Mac or a tablet from 20 cm, all changed in ways the reader was not made with. Three raw photos of a Mac at its usual setting from 20 cm were **not** read, 0 of 2, once that Mac had wider colours and shrank the page by another amount. That screen should not be counted on from 20 cm.
+
 ## Which code to use
 
 **`k100`: 100,146 bytes, 4 levels of red, 16 of green, 4 of blue, one cell in 32 known beforehand, a chained error-correcting code.** It is hardly over 100,000 bytes, so every bit that is left over is margin. A camera sees green best, and an ordinary photo is saved with less detail in its colours. Where red and blue are softer than green, this holds 6 to 7% more than 8 levels of each (`c100`), and where they are not, 2% less. It serves near and far photos alike. `p100` (8 levels each, not chained) is what the first count of close-ups used, in `../nearer/`.

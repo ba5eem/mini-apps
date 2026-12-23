@@ -805,3 +805,19 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Two ideas that failed.** (1) Trusting a cell by how bright the file is there, learnt from the photo: the known cells carried 0.654 where they carried 0.653 before (one photo). The bits are not wrong and sure of themselves, they are gone: in the middle of the blown-out photo green carried 0.19 of its bits, red and blue about 0.55. (2) More levels in the middle, where the photo is clean, and fewer at the corners: 0.8% more in total for a soft photo (102,662 bytes against 101,799; computed). It is not worth a new code.
 - **Caution.** One trial a line. In this camera a darker photo has as much light as a bright one and only a lower gain. A phone does that by lowering its ISO, as long as the ISO is above its lowest.
 - **Files.** `still/other-camera/results.jsonl` (from line 17), `longer.py`, `several.py`, `rings.py`.
+
+### E55. Two checks of E44, E46, E49 and E52 by others (simulated, computed, and sources looked up again)
+
+- **Why.** Those who made the close-up camera and the readers also counted their successes. Two agents who had made neither tried to refute them.
+- **The close-up camera** (`still/nearer/verify/`). Most of its facts hold: the focus, the size of a cell, the noise worked out again from scratch, how screens darken aslant. It is kinder than a real phone in what the phone does to a photo and in how well it is held:
+  - "Careful" in `nearer/` is only the blur. The main camera's "careful" (E43) also has noise reduction and softer red and blue. With those, the first guesses for a Mac at its usual setting fell from 0.74 and 0.73 to 0.61 and 0.59. Both photos were still read, in 8 and 11 rounds in place of 3 and 4.
+  - Everything at once (noise reduction, softer red and blue, scattered light, a second tone curve, a leftover bend of 4 pixels): an exact Mac, a phone and a tablet were read, 3 of 3. **A Mac at its usual setting was not, 0 of 2** (one from 54 mm, one from 65 mm).
+  - A leftover bend of 12 pixels, in and out again from the middle to the corner, was not read. The same photo without it was. The cause is not known.
+  - The 14 photos of E46 were held within 2 mm of the best distance and 1 mm of the middle. A phone aimed loosely, up to 5 mm off and tipped up to 15 degrees, keeps the whole code in view in 82% of cases from 53 mm and in all of them from 60 mm (computed).
+  - An upright phone 5 cm from a laptop's screen gets in the way of the keyboard (computed). Hold it sideways, or show the code high up.
+  - It is harder than a real phone in two ways: red and blue are shifted apart by 0.7 pixels, where real close-ups show 0.05 to 0.3 (measured), and black is lighter than on a real screen.
+- **The one reader** (`still/final/verify/`). 5 of 5 fresh close-ups were read, among them a file of 0.97 MB, a JPEG, one side softer, Macs that shrink by another amount or blend in a way the reader does not know, and a photo by the camera of E51. From 20 cm an exact Mac was read 2 of 2 and a tablet with three photos 1 of 1. **Three raw photos of a Mac at its usual setting from 20 cm were not read, 0 of 2**, when the Mac had wider colours than the page and shrank it by another amount than in E52. So that result of E52 does not carry over.
+- **Refuted.** That the known cells always tell which way a Mac shrinks the page. They did for the ways on the reader's list. For others they chose the mirror image, 3 of 3. Close up that did no harm.
+- **Overlooked by all until now.** Every recent Mac, iPhone and iPad has wider colours (Display P3) than an ordinary page, and mixes the page's red, green and blue a little before showing them. A page can draw in the screen's own colours instead. That is tried next.
+- **No leak.** The reader saw nothing but the photos, in nine traced runs.
+- **Files.** `still/nearer/verify/harsh.txt`, `geometry.txt`, `sources-checked.txt`; `still/final/verify/results.txt`.

@@ -20,7 +20,7 @@ def box(*key):
 n = sum(map(len, boxes.values()))
 print(f'''# 100,146 bytes from fresh pretend photos
 
-**Simulated.** No real photo was read. Made by `table.py` from `counts.jsonl`: {n} trials, each a new code of random bytes and new photos, read from the files alone and compared byte by byte. A box says how many were read of how many were tried; "–" was not tried. One trial is one trial, not a rate.
+**Simulated.** No real photo was read. Made by `table.py` from `counts.jsonl`: {n} trials, each a new code of random bytes and new photos, read from the files alone and compared byte by byte. Eight earlier trials are not in it: they came before two faults were mended, four of them were not read, and they are in `counts-before-mend.jsonl`. A box says how many were read of how many were tried; "–" was not tried. One trial is one trial, not a rate.
 
 ## The close-up camera, 4 to 6 cm away, one ordinary photo
 

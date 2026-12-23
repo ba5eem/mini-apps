@@ -1,0 +1,21 @@
+6e4fa3947094 iPhone 16 Pro Max 2.22 mm, 24 mm in film terms, ISO 40 4032 x 3024, 6 edges
+4a0e088a9cfb iPhone 16 Pro Max 2.22 mm, 24 mm in film terms, ISO 40 4032 x 3024, 1 edges
+f9159a003f75 iPhone 16 Pro Max 2.22 mm, 24 mm in film terms, ISO 40 4032 x 3024, 7 edges
+6b3d03d9e5c7 iPhone 16 Pro Max 2.22 mm, 24 mm in film terms, ISO 40 4032 x 3024, 48 edges
+29ab99109ad2 iPhone 16 Pro Max 2.22 mm, 24 mm in film terms, ISO 40 4032 x 3024, 3 edges
+97c1fa0fec25 iPhone 16 Pro Max 2.22 mm, 24 mm in film terms, ISO 40 4032 x 3024, 15 edges
+6f8a907e9c3a iPhone 16 Pro Max 2.22 mm, 24 mm in film terms, ISO 40 4032 x 3024, 9 edges
+07481354b957 iPhone 16 Pro Max 2.22 mm, 24 mm in film terms, ISO 40 4032 x 3024, 3 edges
+
+angle from the middle   edges | softness (sigma, px, sharpening and photosite in it): sharpest tenth, half | red against green, blue against green, same edges, half | shift outwards of red, of blue (px; middle one, and a typical size)
+   12 to 20 degrees     17   |   0.51  0.62   |   0.92  1.05   |   -0.05 (0.05)   -0.02 (0.02)
+   20 to 28 degrees     20   |   0.67  0.86   |   0.93  1.01   |   -0.06 (0.06)   -0.05 (0.20)
+   28 to 36 degrees     43   |   0.51  0.87   |   0.92  1.03   |   -0.15 (0.15)   -0.27 (0.27)
+   36 to 42 degrees      8   |   0.72  0.81   |   0.94  1.05   |   -   -
+
+The photos: eight drawn at random (none of them one of the 44 in ../edges.jsonl) from SapBark-64, Zenodo record 17196298, CC BY 4.0: bark from about 10 cm.
+The 44 photos behind ../edges.txt are named there by checksum only, not by their place in the set, so they cannot be fetched again without
+taking the whole 10.9 GB; fresh ones were measured instead.  By ../bypart.py these eight gave: 12 to 20 degrees out 0.46, 20 to 28 0.61, 28 to 36 0.50,
+36 to 42 0.70 (sharpest tenth; 94 edges), against 0.46, 0.48, 0.64 and 0.67 there.
+What a perfect f/2.2 lens does alone: a spot of sigma 0.51 um, which is 0.64 px of this photo (0.79 um each), and 0.70 with the photosite.  The sharpest edges
+here are 0.51: sharper than a perfect lens.  So the phone's sharpening is in them, and they say how sharp the file is, not how sharp the lens is (COMPUTED).
