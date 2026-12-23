@@ -1,0 +1,4 @@
+usual_h    5 s a repeat of 0.2585 cycles a cell stands out 9.6 times: used
+usual_h   27 s second fit: one for the whole picture carries 0.655 of the known cells; 1 x 1 places, 0.655: used
+usual_h   29 s to start with 0.643 the known cells say 0.655
+usual_h rate 0.68: 98682 bytes no after 13 rounds, 56 s [0.656, 0.666, 0.669, 0.67, 0.671, 0.672, 0.672, 0.673, 0.673, 0.673, 0.673, 0.673, 0.673, 0.673]

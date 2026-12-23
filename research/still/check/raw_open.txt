@@ -1,0 +1,5 @@
+one colour a pixel, RGGB                                   opens, colours right  (512, 512, 3) [920, 2019, 1420]
+one colour a pixel, BGGR                                   opens, colours right  (512, 512, 3) [919, 2019, 1420]
+one colour a pixel, GRBG                                   opens, colours right  (512, 512, 3) [920, 2019, 1420]
+three colours already filled in, as Apple ProRAW is        opens, colours right  (512, 512, 3) [920, 2019, 1420]
+a small preview first, the raw picture second              opens, colours right  (512, 512, 3) [920, 2019, 1420]

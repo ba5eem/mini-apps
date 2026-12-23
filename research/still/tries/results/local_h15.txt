@@ -1,0 +1,9 @@
+h15   17 s a repeat of 0.4580 cycles a cell stands out 1.2 times: left alone
+h15   17 s first fit 0.7051
+h15   22 s first fit, blocks 1 0 0 0.7051
+h15   31 s first fit, blocks 4 0.001 60 0.7066
+h15   40 s first fit, blocks 4 0.01 60 0.7066
+h15   93 s first fit, blocks 4 0.001 130 0.7065
+h15  103 s first fit, blocks 6 0.001 60 0.7064
+h15  124 s second fit, blocks 1 0 0.7734
+h15  205 s second fit, blocks 3 0.01 0.7685

@@ -3,8 +3,8 @@ const { chromium } = require('playwright'), { execFileSync } = require('child_pr
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'still-')), browser = await chromium.launch();
   let bad = 0;
-  for (const scale of [1, 2]) {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: scale }), errors = [];
+  for (const scale of [1, 2, 3]) {                       // 3: a phone, 390 page pixels wide
+    const page = await browser.newPage({ viewport: scale === 3 ? { width: 390, height: 664 } : { width: 1280, height: 720 }, deviceScaleFactor: scale }), errors = [];
     page.on('pageerror', e => errors.push(String(e)));
     await page.goto('file://' + path.join(__dirname, 'show.html'));
     const names = await page.$$eval('#sizes button', b => b.map(x => x.textContent));
@@ -12,6 +12,7 @@ const { chromium } = require('playwright'), { execFileSync } = require('child_pr
     for (let i = 0; i < names.length; i++) {
       await page.waitForFunction(i => document.getElementById('caption').textContent.startsWith('size ' + CODES[i].rung + ' '), i);
       const box = await page.$eval('#picture', c => { const b = c.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height }; });
+      if (scale === 3 && i === 3) await page.screenshot({ path: path.join(dir, 'phone.png') });
       const shot = path.join(dir, `${scale}-${i}.png`);
       await page.screenshot({ path: shot, clip: box });
       const say = execFileSync('python3', ['-c', `
@@ -27,7 +28,7 @@ print(got.shape == want.shape and int((got != want).sum()))`]).toString().trim()
       await page.keyboard.press('ArrowRight');
     }
     if (errors.length) { console.log(errors); bad++; }
-    if (scale === 1) { await page.keyboard.press('Escape'); await page.screenshot({ path: path.join(dir, 'page.png') }); console.log(path.join(dir, 'page.png')); }
+    if (scale !== 2) { await page.keyboard.press('Escape'); await page.screenshot({ path: path.join(dir, `page${scale}.png`) }); console.log(path.join(dir, `page${scale}.png`)); }
   }
   await browser.close();
   process.exit(bad ? 1 : 0);

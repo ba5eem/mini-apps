@@ -27,11 +27,18 @@ Needs `numpy` and `scipy`.
 
 **Read E26 before quoting a size.** The biggest codes read only an ideal photo. They fail with corners 6% darker, or with cells placed a twentieth of a cell wrong.
 
+## Experiments that came after
+
+| Folder | What it is | State |
+|---|---|---|
+| `x-cells/` | A code of plain cells, really decoded, against the wave code. Also why waves failed in very sharp photos. | Done (E27, E28) |
+| `x-register/` | Finding where every cell is, first with marker waves, then from the code's own waves | The second way works in the one kind of photo it was tried on (E29). Not joined to the wave reader in `wave.py`. |
+| `x-photo/` | Wave codes through pretend HEIC and JPG photos | Done for an exact screen; the usual Mac setting was not reached (E29) |
+| `x-peaks/` | What limits a wave code, and a better reader | The first part is done (E29). The better reader, `wave3.py`, is unfinished. |
+| `x-routes/` | Every way left to get more into the picture, on one scale | Done, computed (E30) |
+
 ## Not done
 
 - Carrying the number of bytes and the loading in the picture. The reader is handed both.
-- Evening out the brightness before reading.
-- Finding the picture in a photo. The reader is told where the cells are, as in every simulation in `../sim/`.
-- An ordinary phone photo. So far only a raw sensor photo.
-- A Mac that re-scales what the page draws.
-- A page that shows one. The picture exists only as numbers.
+- Reading a wave code from a photo file with nothing else told. That was done for plain cells instead, in `../still/`, because they hold more in a sharp photo.
+- A real photo.

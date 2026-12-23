@@ -1,6 +1,7 @@
 """Reads a still code (cellcode.py) from a photo.  It is given the file and nothing else.
 
     python3 read.py photo.heic [out.bin]        .heic .jpg .png, or a raw .dng (Bayer)
+    python3 read.py 1.heic 2.heic [out.bin]     several photos of the same code, read together
 
 Nothing here knows how the photo was made: not where the picture is, how the phone was held, the lens, the blur,
 the phone's contrast curve, nor which size of code it is.  Steps:
@@ -52,6 +53,14 @@ def fill_in(raw):
 def open_photo(path):
     """-> (H, W, 3) float32 light, and whether it is an ordinary (processed) photo."""
     if path.lower().endswith('.dng'):
+        try:
+            import rawpy                                             # opens what phones write: packed, turned, or with the colours filled in
+            with rawpy.imread(path) as raw:
+                img = raw.postprocess(gamma=(1, 1), no_auto_bright=True, adjust_maximum_thr=0.0, output_bps=16, use_camera_wb=False, use_auto_wb=False,
+                                      user_wb=[1, 1, 1, 1], output_color=rawpy.ColorSpace.raw, demosaic_algorithm=rawpy.DemosaicAlgorithm.LINEAR, user_flip=0)
+            return img.astype(np.float32) / 65535, False
+        except ImportError:
+            pass                                                     # the plain way: an uncompressed RGGB file, as pretend.py writes
         import tifffile
         with tifffile.TiffFile(path) as t:
             page = t.pages[0]
@@ -480,6 +489,15 @@ class Reader:
         self.X = None
 
     def read(self, rungs=None, rounds=14):
+        facts = self.look(rungs)
+        if 'why' in facts:
+            return None, facts
+        data, passes, used = self.finish(self.lay, self.last, self.llr, rounds)
+        facts.update(passes=passes, rounds=used, seconds=round(time.time() - self.t0, 1))
+        return data, facts
+
+    def look(self, rungs=None):
+        """Steps 2 to 6.  Leaves the answers in self.Y, the levels taken in self.last and the soft guesses in self.llr."""
         rungs = rungs or list(cellcode.RUNGS)
         self.X = None
         best = (-1,)
@@ -492,11 +510,11 @@ class Reader:
             if q > 0.5:
                 break
         if best[0] < 0:
-            return None, dict(why='no picture found')
+            return dict(why='no picture found')
         q, k, r, self.frame, m = best
         facts = dict(m=m, rung=r, turns=k, agree=float(q))
         if q < 0.25:
-            return None, dict(facts, why='the known cells of no code are there')
+            return dict(facts, why='the known cells of no code are there')
         lay, self.pl = cellcode.layout(r), self.frame.turned(k)
         self.lay = lay
         T0 = np.zeros((SIDE, SIDE, 3))
@@ -520,12 +538,10 @@ class Reader:
             llr, T, sure, errs = self.judge(lay, Y)
             sure[lay.frame] = 0
             self.say(f'again: known cells wrong {np.round(errs, 3).tolist()}')
-        self.llr = llr
-        data, passes, used = self.finish(lay, T, llr, rounds)
-        facts.update(errs=errs, passes=passes, rounds=used, seconds=round(time.time() - self.t0, 1))
-        return data, facts
+        self.llr, self.last, self.Y = llr, T, Y
+        return dict(facts, errs=errs)
 
-    def finish(self, lay, T, llr, rounds):
+    def finish(self, lay, T, llr, rounds, photos=None):
         """Step 7.  First the plain way; then, if the code does not hold, talk.py.  -> bytes or None, passes, rounds"""
         def whole(bits, good):
             raw = np.packbits(bits).tobytes()
@@ -538,8 +554,8 @@ class Reader:
         if data is not None or not rounds:
             return data, plain.passes, 0
         import talk
-        tk, dec, last = talk.Talk(self, lay, T, self.say), Correct(lay.code), []
-        cells = tk.again(tk.again(tk.first))
+        tk, dec, last = talk.Talk(photos or [self], lay, T, self.say), Correct(lay.code), []
+        cells = tk.first
         for r in range(1, rounds + 1):
             bits, good, add = dec.run(tk.to_code(cells), 25)
             data = whole(bits, good)
@@ -548,16 +564,41 @@ class Reader:
             last.append(unsure)
             if data is not None or (r > 5 and min(last[-3:]) > 0.995 * min(last[:-3])):      # done, or getting nowhere
                 break
-            cells = tk.again([a + b for a, b in zip(cells, tk.from_code(add))])
+            new = tk.again([a + b for a, b in zip(cells, tk.from_code(add))])
+            cells = new if r < 3 else [(a + b) / 2 for a, b in zip(cells, new)]     # or it swings to and fro
         return data, plain.passes + dec.passes, r
 
 
+def read_several(paths, log=None, rounds=14):
+    """Several photos of the same code, each taken a little differently.  Every photo is looked at by itself; then the
+    answers are put together, weighed by how well each photo did on the known cells."""
+    readers, facts = [], []
+    for p in paths:
+        rd = Reader(p, log)
+        facts.append(rd.look())
+        if 'why' not in facts[-1]:
+            readers.append(rd)
+    if not readers:
+        return None, dict(why='no code in any of the photos', photos=facts)
+    lay = max(readers, key=lambda r: sum(o.lay.name == r.lay.name for o in readers)).lay
+    readers = [r for r in readers if r.lay.name == lay.name]
+    Y = np.empty((SIDE, SIDE, 3))
+    for c in range(3):
+        A = np.stack([r.Y[:, :, c] for r in readers], -1)
+        t = lay.level[c][lay.known_sym[:, :, c]][lay.known]
+        Y[:, :, c] = use(solve(A[lay.known], t[:, None]), A.reshape(-1, len(readers)))[:, 0].reshape(SIDE, SIDE)
+    llr, T, _, errs = readers[0].judge(lay, Y)
+    data, passes, used = readers[0].finish(lay, T, llr, rounds, readers)
+    return data, dict(rung=lay.name, errs=errs, passes=passes, rounds=used, photos=facts, used=len(readers),
+                      seconds=round(sum(time.time() - r.t0 for r in readers[:1]), 1))
+
+
 if __name__ == '__main__':
-    rd = Reader(sys.argv[1], log=print)
-    data, facts = rd.read()
+    out = sys.argv.pop() if len(sys.argv) > 2 and os.path.splitext(sys.argv[-1])[1].lower() not in ('.heic', '.heif', '.jpg', '.jpeg', '.png', '.dng') else None
+    data, facts = Reader(sys.argv[1], log=print).read() if len(sys.argv) == 2 else read_several(sys.argv[1:], log=print)
     print(facts)
     if data is None:
         sys.exit('not read')
     print(f'read {len(data)} bytes, SHA-256 matches')
-    if len(sys.argv) > 2:
-        open(sys.argv[2], 'wb').write(data)
+    if out:
+        open(out, 'wb').write(data)

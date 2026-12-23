@@ -1,6 +1,7 @@
 """Many pretend photos of still codes, each read by read.py from the file alone.  SIMULATION ONLY.
 
     python3 trials.py one TAG RUNG EXT SEED [pretend.py options]     one photo; adds a line to results/TAG.jsonl
+    python3 trials.py several TAG RUNG EXT SEED COUNT [options]      COUNT photos of one code, read together
     python3 trials.py climb TAG EXT RUNGS [pretend.py options]       from the biggest of RUNGS (as in "hgfe") down, until one is
                                                                      read from three photos out of three
     python3 trials.py table TAG [TAG ...]                            what came back, grouped -> printed
@@ -35,6 +36,22 @@ def one(tag, rung, ext, seed, options, show=False):
     return r
 
 
+def several(tag, rung, ext, seed, count, options):
+    """`count` photos of one code, read together."""
+    with tempfile.TemporaryDirectory() as d:
+        paths = [os.path.join(d, f'{i}.{ext}') for i in range(count)]
+        for i, p in enumerate(paths):
+            shoot.shoot(rung, p, seed, options, another=i)
+        lines = []
+        data, facts = read.read_several(paths, log=lines.append)
+    ok = data == shoot.data_for(rung, seed)
+    r = dict(simulation=True, tag=tag, rung=rung, bytes=cellcode.layout(rung).nbytes, ext=ext, seed=seed, photos=count, options=' '.join(options),
+             read=ok, wrong_bytes_accepted=bool(data is not None and not ok), facts=facts, log=lines)
+    with open(os.path.join(RES, tag + '.jsonl'), 'a') as f:
+        f.write(json.dumps(r) + '\n')
+    print(rung, r['bytes'], ext, seed, f'{count} photos', r['options'], '| READ' if ok else '| not read', facts.get('errs'), facts.get('passes'), facts.get('why', ''), flush=True)
+
+
 def climb(tag, ext, rungs, options):
     for g in rungs:
         if all(one(tag, g, ext, seed, options)['read'] for seed in (1, 2, 3)):
@@ -65,6 +82,8 @@ def table(tags):
 if __name__ == '__main__':
     if sys.argv[1] == 'one':
         one(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]), sys.argv[6:])
+    elif sys.argv[1] == 'several':
+        several(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]), int(sys.argv[6]), sys.argv[7:])
     elif sys.argv[1] == 'climb':
         climb(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:])
     else:

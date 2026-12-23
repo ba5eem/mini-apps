@@ -449,3 +449,20 @@ Several of these were cut off part way. They are here because the ideas and the 
   3. **The Mac's shrinking.** At its usual setting a Mac draws the page big and shrinks it, so what a cell looks like depends on where it falls on the screen's pixels. That repeats across the picture. The reader finds the repeat by itself (0.2585 cycles a cell, which is what the setting should give) and lets the fit follow it.
 - **A mistake, found by an independent check while the trials were running.** A name used twice in `read.py` stopped the rounds at 3 instead of 14. Photos already read were not affected. Those trials were stopped, kept as `results/v3-only-three-rounds.jsonl`, and done again.
 - **Tried and left out.** Learning how the cells make the photo and undoing that (`tries/gen.py`) carried about 1% more for a few rounds and then ran away. Teaching the first fit again with better guesses (`tries/talk_try4.py`) did not help.
+
+### E33. A separate check of E31 and E32 (simulated)
+
+- **Why.** The reader and the pretend photos were written side by side, which is how one fools oneself.
+- **Method.** A second agent was given the code and the claim, not the notes, and told to break it. It made codes from fresh random bytes, renamed the photos, hid the repository from the reader, logged every file the reader opened, and compared the bytes in a third program. Then it made harsher photos (`still/check/harsh.py`).
+- **Result.** No leak. The bytes came back exactly in all three settings it was asked to check. The sizes are counted honestly: 129,039 of the 140,625 cells carry data, and the 32-byte SHA-256 is taken off. 101,586 bytes is more than 100,000 and less than 102,400, which is what some people mean by 100 KB. A wrong byte with the right checks held did not get past the SHA-256.
+- **What broke it.** (1) The rounds stopping at 3 (E32). (2) Focus that goes from a blur of 1.0 in the middle to 2.0 at the corners: 101,586 and 92,876 bytes were not read, 77,391 was. (3) Nine mild flaws together (a desk, uneven light, a reflection, softer corners, a little shake, noise reduction, a contrast curve worked out from brightness, local contrast, HEIC at quality 80): 101,586 not read, 92,876 read. (4) A blur of 3.5: nothing read. (5) Real raw files would not have opened: only the plain kind that `pretend.py` writes did.
+- **What didn't.** Light falling off by a quarter, a window's reflection, 3 pixels of shake, a photo a third too bright, HEIC at quality 70, a different guess at how a Mac shrinks a page. One photo each.
+- **Files.** `still/check/results.txt` has every run.
+
+### E34. Following focus and light across the picture, and reading several photos together (simulated)
+
+- **Why.** Points 2, 3 and 5 of E33.
+- **What was changed in `still/talk.py` and `read.py`.** The first fit is made again for sixteen places when the known cells say that is better, and once more from better guesses. Each cell is trusted as much as the known cells near it deserve. After two rounds, each round starts from the mean of the last two, because the guesses had been swinging to and fro. Raw files are opened with `rawpy`, which handles the kinds a phone writes (`check/raw_open.txt`, made-up files).
+- **Result.** With the nine flaws together 101,586 bytes now read, in 9 rounds. With focus from 1.0 to 2.0, 92,876 now read and 101,586 still didn't (one photo each).
+- **Several photos of the same code.** The code is still one still picture. The reader looks at each photo by itself and then judges every cell from all of them. At a Mac's usual setting, 101,586 bytes did not read from one ordinary HEIC photo or from two, and did from three.
+- **Tried and left out.** Making the second fit by place too, and working out how far to trust the error-correcting code while it is unsettled (`tries/talk_honest.py`). Neither gained enough to keep.

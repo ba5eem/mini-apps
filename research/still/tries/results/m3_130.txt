@@ -1,0 +1,6 @@
+m31_0+m31_1+m31_2    1 s photos put together 0.657
+m31_0+m31_1+m31_2   14 s a repeat of 0.2585 cycles a cell stands out 9.4 times: used
+m31_0+m31_1+m31_2   15 s a repeat of 0.2588 cycles a cell stands out 8.1 times: used
+m31_0+m31_1+m31_2   15 s a repeat of 0.2585 cycles a cell stands out 9.3 times: used
+m31_0+m31_1+m31_2   53 s to start with 0.717 the known cells say 0.726
+m31_0+m31_1+m31_2 rate 0.7: 101586 bytes READ after 4 rounds, 18 s [0.739, 0.756, 0.762, 0.768]

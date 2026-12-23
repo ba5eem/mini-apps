@@ -1,0 +1,6 @@
+h15    4 s a repeat of 0.4580 cycles a cell stands out 1.2 times: left alone
+h15    5 s first fit 0.7051
+h15    8 s once 0.7732
+h15    9 s first fit taught again 0.7159
+h15   10 s blocks 4 1 0.0 0.779
+rate 0.82: 119006 bytes no after 11 rounds, 57 s [0.796, 0.815, 0.816, 0.827, 0.822, 0.829, 0.822, 0.826, 0.819, 0.824, 0.818, 0.823]

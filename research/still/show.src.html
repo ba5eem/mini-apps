@@ -4,8 +4,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Bitzy still codes, a test</title>
+<meta name="claude:search" content="A test page that shows square pictures of coloured noise, 375 pixels wide, each holding from 24,162 to 131,265 bytes. A person opens one full screen on white and photographs it with a phone, to find out whether a script can get the bytes back. Black buttons on a plain white page, one per size, with notes on setting the screen and taking the photos.">
 <!-- Built from show.src.html by page.py. Edit that, not show.html. No network, no outside files. -->
 <style>
+  :root { color-scheme: light; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #fff; color: #1b1b1f; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
@@ -31,11 +33,12 @@
   <h1>Still codes, a test</h1>
   <p class="lead">Each button shows one picture, 375 page pixels wide, that holds the number of bytes it says. A script (read.py) gets the bytes back from a photo. So far it has only done that with pretend photos. No phone app reads these.</p>
   <div id="sizes"></div>
-  <p>The picture fills the screen on white. Left and right arrows change the size. Esc or a click comes back here.</p>
+  <p>The picture fills the screen on white. Left and right arrow keys change the size. Esc, a click or a tap comes back here.</p>
   <h2>This screen</h2>
   <div id="notes"></div>
   <h2>Taking the photos</h2>
   <ol>
+    <li>A laptop's screen is best. Another phone or a tablet will do too: hold it upright, and photograph it with the iPhone.</li>
     <li>Turn the screen to full brightness. Turn off Night Shift and True Tone. Keep windows and lamps from reflecting in it.</li>
     <li>Hold the iPhone flat to the screen, about 20 cm away, on the main camera at 1×. If the camera switches to macro (a flower shows), turn that off.</li>
     <li>Tap the picture to focus. If the white looks washed out, drag the sun beside the focus box down a little.</li>
@@ -61,7 +64,8 @@ const CODES = /*CODES*/[];
   function notes() {
     const r = ratio(), say = [], size = `${screen.width}x${screen.height}`;
     if (Math.abs(r - Math.round(r)) > 1e-6) say.push(['warn', `This page is zoomed or the screen uses a scale of ${+r.toFixed(3)}. Each cell can't be a whole number of screen pixels. Set the browser's zoom to 100%.`]);
-    if (/Mac/.test(navigator.platform) && SCALED[size]) say.push(['warn', `If this is the MacBook's own screen, it is at a setting that shrinks what a page draws. In System Settings, Displays, pick ${SCALED[size]} before photographing the two biggest sizes. The smaller sizes are worth trying at both settings.`]);
+    if (innerWidth < 385) say.push(['warn', 'This window is so narrow that there is almost no white beside the picture. The reader needs some.']);
+    if (/Mac/.test(navigator.platform) && SCALED[size]) say.push(['warn', `If this is the MacBook's own screen, it is at a setting that shrinks what a page draws. In System Settings, Displays, pick ${SCALED[size]} before photographing 92,876 bytes or more. The smaller sizes are worth trying at both settings.`]);
     if (!say.length) say.push(['ok', `Each cell is ${Math.round(r)} × ${Math.round(r)} screen pixels, as far as a page can tell.`]);
     $('notes').innerHTML = say.map(([k, t]) => `<p class="${k}">${t}</p>`).join('');
   }
