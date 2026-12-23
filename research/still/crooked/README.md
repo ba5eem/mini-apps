@@ -35,7 +35,7 @@ The other suspects are cleared. The looks round a cell are spaced by the map's o
 
 ## What `read.py` does
 
-It finishes the map with the known cells alone, one cell in sixteen, before anything is guessed.
+It finishes the map with the known cells alone, one cell in 32, before anything is guessed.
 
 1. **Search.** The picture is cut into 15 × 15 patches. In each, the known cells are looked for up to four cells to every side of where they should be, and a smooth surface is laid through what was found. Following the slope of the picture only works from less than about half a cell away, and a big bend leaves the map further off than that.
 2. **Follow.** The old way of following the slope, up to order 8.

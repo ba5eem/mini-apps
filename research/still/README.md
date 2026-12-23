@@ -6,7 +6,7 @@ A still code is a square of 375 × 375 coloured cells, one page pixel each. A sc
 
 ## The best way found so far: a close-up
 
-A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographed by hand from about 5 cm with the iPhone's 0.5× camera, one ordinary photo. It came back from 14 of 14 fresh pretend photos of four kinds of screen (E46), from most of the rougher ones that were tried after that (E47), and from 8 of 8 made by a second pretend camera that was written from scratch (E51). What stops it first is a softer lens, a blown-out middle (E51), or a Mac at its usual setting with every other flaw in the photo as well (E55). So a tablet or a phone is the screen to try first. From that near, every cell is six camera pixels wide, where the main camera at 20 cm gives two or three.
+A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographed by hand from about 5 cm with the iPhone's 0.5× camera, one ordinary photo. It came back from 14 of 14 fresh pretend photos of four kinds of screen (E46), from most of the rougher ones that were tried after that (E47), and from 8 of 8 made by a second pretend camera that was written from scratch (E51). What stops it first is a softer lens, a blown-out middle (E51), or a Mac at its usual setting with every other flaw in the photo as well (E55); against that, six photos read together help, or raw ones (E59). So a tablet or a phone is the screen to try first. From that near, every cell is six camera pixels wide, where the main camera at 20 cm gives two or three.
 
 To try it for real:
 
@@ -59,6 +59,7 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `finer/` | Four times as many cells on the same 375 page pixels (E45) |
 | `crooked/` | The close-up reader to use: also for photos that the phone has not straightened evenly (E57) |
 | `explain/` | Says in words what went wrong with a photo of the page, when it can't be read (E56, E58) |
+| `worst/` | Every flaw at once, with one, three and six photos, and raw ones (E59) |
 | `rough/` | Troubles of real photos that the other pretend cameras leave out (E47), and the count at the time an iPhone picks by itself (E50, E53) |
 | `other-camera/` | A second pretend close-up camera, written without looking at the first, to see whether the reader depends on it (E51) |
 | `real/`, `real2x/`, `realnoise/` | How soft and how noisy real iPhone photos are, measured on photos others have published (E37 to E39) |
@@ -72,7 +73,7 @@ The Python packages are those in `../chart/requirements.txt`.
 
 - Two rings of black cells round the outside, for the reader to find.
 - Every cell inside shows one of 2, 4, 8 or 16 levels of red, of green and of blue, evenly spaced in light.
-- One cell in sixteen has a level the reader knows beforehand. Those teach it the camera.
+- One cell in sixteen (one in 32 in the bigger sizes, p100 and k100 among them) has a level the reader knows beforehand. Those teach it the camera.
 - The bytes and their SHA-256 (32 bytes, not counted in the sizes) go through an error-correcting code and are scattered over the whole picture. The bytes only come out if the SHA-256 matches.
 - There are fixed sizes, and the reader works out from the photo which one it is looking at. A real format would also carry the true length of what is inside.
 

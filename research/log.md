@@ -855,3 +855,27 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Afterwards** those three causes were added, and the same photos now get the right answer. The limits were set after seeing them, so this proves little about the next kind of fault.
 - **Caution.** Pretend light is smoother than real light. On a real screen the tool may see things that aren't there.
 - **Files.** `still/explain/results-2.txt`, `still/explain/check-2/results.txt`.
+
+### E59. Everything at once: more photos, raw photos, wider colours (simulated)
+
+- **Why.** With every flaw in one photo, a Mac at its usual setting was not read, 0 of 2 (E55). Could that be mended by how the photo is taken?
+- **Method.** `still/worst/trial.py`, 100,128 bytes (p100) from 5 cm. "Everything" is noise reduction, softer red and blue, a second tone curve, scattered light and a leftover bend of 4 pixels, all on top of a careful lens, a phone held at random and a moving hand. The same number means the same code, hold, light and noise. "First" is `still/nearer/read.py`, "mended" is `still/crooked/read.py` (E57).
+
+  | Screen | Photo open for | Photos read together | First | Mended |
+  |---|---|---|---|---|
+  | A Mac at its usual setting | 1/40 s | one | 0 of 2 (E55) | 0 of 1 |
+  | | | three | 3 of 3 | |
+  | | | one, raw | | 1 of 1 |
+  | | 1/120 s, what an iPhone picks (E50) | three | 0 of 2 | 4 of 5 |
+  | | | six | | 2 of 2 |
+  | | | one, raw | | 0 of 1 |
+  | | | three, raw | | 1 of 1 |
+  | A phone | 1/120 s | three | 1 of 1 | 2 of 2 |
+  | A tablet | 1/120 s | three | 1 of 1 | 1 of 1 |
+  | A Mac at its exact setting | 1/120 s | three | | 1 of 1 |
+
+- **What it means.** More photos make up for the flaws. The one hold that three photos did not get through (number 111) came through with six, and with three raw ones. An app could take six at a press, and can ask an iPhone for raw photos.
+- **The other code.** k100 (100,146 bytes, `still/final/read.py`) did no better there: not read from one photo, read from three after 34 rounds, where p100 took 3.
+- **Wider colours do no harm.** E55 wondered whether the page should draw in the screen's own colours, because a screen with wider ones mixes the page's red, green and blue. One photo with that mixing carried 0.754 of its bits and one without 0.742, and with everything at once and three photos both were read. The page stays as it is.
+- **Caution.** Few trials a line, each with one hold. The trials with six and with raw photos were made for the holds that had failed. Raw here means no processing at all, and the numbers straight from the sensor. One run was stopped because the computer had run out of memory. It is in `three.jsonl` as not read (number 113), and is not counted; it was run again.
+- **Files.** `still/worst/results/`: `one`, `two`, `three`, `four`, `five` and `six.jsonl`, in the order they were run.
