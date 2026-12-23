@@ -731,3 +731,11 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Also learnt.** Looking through the Mac's real screen pixels in place of cells raised what one look carries from 0.64 to 0.78 of the bits on the same photo. Which rule the Mac blends by can be told from the known cells, and not from what is left over of the photo.
 - **Caution.** Few trials in each box. The settings of the pretend cameras are those of E43 and E46. The trials of `joined/` and `final/` are added up in the table; the two readers are not the same.
 - **Files.** `still/final/README.md`, `results/table.md` (goes on growing), `results/fresh.jsonl`, `results/tries.txt`; `still/joined/results/counts.jsonl`; `still/mac/results/`.
+
+### E50. How long an iPhone holds a close-up open when it chooses by itself (measured on photos others have published)
+
+- **Why.** E46 counted at 1/40 of a second. A test with the phone's own Camera app gets whatever time the phone picks.
+- **Method.** `still/rough/exposure.py`. The time and the ISO that 160 published close-ups carry in their files (ultra-wide camera; iPhone 13, 15, 16 and 17 Pro models), sorted by how bright the scene was. A bright screen with a still code on it is at about 9 to 10 on that scale (computed).
+- **Result.** At 8 to 10 the phones chose 1/120 of a second in the middle, from 1/60 to 1/246, at ISO 64 to 200. None of the photos at that brightness was open longer than 1/60.
+- **What it means.** The Camera app will take these photos at about 1/120, with roughly three times less light than E46 had. At that time a tablet, a phone and an exact Mac read from one photo and a Mac at its usual setting from three (E47). So the page asks for three photos. An app of our own could set 1/40 itself.
+- **Files.** `still/rough/results/exposure.txt`. The count at 1/120 is running (`results/short.jsonl`).
