@@ -63,6 +63,7 @@ The four corner marks in the picture tell the checker which picture it is, which
 | 5 | The exact setting | Square · One to a real screen pixel | 3 at 2× | The finest this screen can show. Needs the sharpest photo the phone can take. |
 | 6 | Rows 1 to 3 again | The same | 3 RAW each | What the sensor saw before the phone tidied the picture |
 | 7 | Another screen: a desk monitor, a second phone | Square · One to a page pixel | 3 | Whether the answer is about this Mac or about screens |
+| 8 | A tablet, or any screen above | `../still/show.html`, starting with the smallest size | 3 at 1×, 3 at 2× | Whether a code that works in simulation works at all. These are real codes, not a test picture: `python3 ../still/read.py photo.heic` either gives the bytes back or doesn't. It also says how soft the photo was, by which sizes come back (`../still/README.md`). |
 
 **Row 1 alone gives the first real number, and rows 1 and 2 together are the most useful half hour.** Everything after them is worth having and none of it is needed to start.
 

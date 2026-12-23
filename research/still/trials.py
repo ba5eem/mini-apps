@@ -66,16 +66,16 @@ def table(tags):
             r = json.loads(l)
             got.setdefault((r['options'], r['ext']), {}).setdefault(r['bytes'], {})[r['seed']] = r['read']
     print('SIMULATION ONLY: pretend photos, read from the file alone.  "setting": the Mac\'s exact display setting, or the usual one')
-    print('that shrinks what a page draws.  Blur is in camera pixels.  Three photos of each size; a size counts if all three read.\n')
-    print('setting  photo     blur |  biggest read | the next size up')
+    print('that shrinks what a page draws, or the screen of another phone.  Blur is in camera pixels.  Three photos of each size; a size counts if all three read.\n')
+    print('setting  photo  pixels a cell  blur |  biggest read | the next size up')
     def key(k):
-        return ('rescale' in k[0], float(k[0].split('--blur ')[1].split()[0]), k[1])
+        return (2 * ('--phone' in k[0]) + ('rescale' in k[0]), float(k[0].split('--m ')[1].split()[0]), float(k[0].split('--blur ')[1].split()[0]), k[1])
     for k in sorted(got, key=key):
         sizes = got[k]
         full = [b for b, v in sizes.items() if len(v) >= 3 and all(v.values())]
         top = max(full, default=0)
         up = sorted(b for b in sizes if b > top)
-        print(f"{'usual' if 'rescale' in k[0] else 'exact':<8} {'raw' if k[1] == 'dng' else k[1]:<8} {key(k)[1]:5.1f} | {f'{top:,}' if top else 'none':>13} | "
+        print(f"{('exact', 'usual', 'phone')[key(k)[0]]:<8} {'raw' if k[1] == 'dng' else k[1]:<8} {key(k)[1]:9.1f} {key(k)[2]:7.1f} | {f'{top:,}' if top else 'none':>13} | "
               + (f'{up[0]:,}: {sum(sizes[up[0]].values())} of {len(sizes[up[0]])} read' if up else 'bigger sizes not tried'))
 
 

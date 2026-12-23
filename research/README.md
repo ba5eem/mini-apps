@@ -20,7 +20,7 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 | Colour code, full size (177 squares) | 8,578 | Tried at 8.5 KB on a real iPhone. It read one of the three layers. |
 | A moving code (Plus Arcade) | 16,751 | A real iPhone, at the first attempt. Not a still picture, so not an answer to this question. |
 
-**Not read by any phone** (arithmetic and simulation):
+**Not read by any phone** (arithmetic and simulation). In short: in simulation the goal is met, in more than one way, and no real photo has been tried.
 
 | What | Bytes | How we know |
 |---|---|---|
@@ -33,6 +33,9 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 | A 375 × 375 picture opened as a file instead of photographed, 64 colours | 105,000 | Arithmetic and a file test. No reader exists. |
 | Roughly the most a photo could hold with a better reader, at 3.5 camera pixels to a cell, for levels used evenly (and for the loosest estimate) | 133,000 (163,000) at a blur of 1.5; 80,000 (108,000) at 2.5; 44,000 (67,000) at 3.5 | Computed from the model, after an assumed 85% code (E22, corrected in E26). The cell-by-cell reader gets nine tenths of the first figure in a sharp photo and under half in a soft one. |
 | A wave code that really returned its bytes from a pretend raw photo (data written as waves, not cells) | 101,887 with 4 camera pixels to a cell and a blur of 1.5; 88,761 at 3.5 and 1.5; 36,203 at 3.5 and 3.5 | Simulation only, but decoded bytes checked by SHA-256, not an estimate (E24). An ideal photo: the reader was told exactly where the cells are, and the biggest codes fail with any one ordinary flaw, such as 6% darker corners or cells placed a twentieth of a cell wrong (E26). |
+| **A still code of plain colour cells, from one ordinary (HEIC) photo at 1×, the reader told nothing but the file** | **101,586 to 131,265** from a sharp photo of a screen that draws the page exactly; 85,133 at a Mac's usual setting; 24,162 at a blur of 3.0 and nothing at 3.5 | Simulation only. Decoded bytes checked by SHA-256, three of three photos each (E35), and checked separately (E33). |
+| The same with the camera's 2× button | 131,265 at a blur of 2.0; 92,876 at 3.5; at a Mac's usual setting 101,586 at 1.5 and 58,035 at 3.5 | Simulation only (E36). It gains nothing if 2× photos turn out to be exactly twice as soft. |
+| The same from three photos read together | 101,586 at a Mac's usual setting at 1×; 110,296 at 2× and a blur of 3.5 | Simulation only (E35, E36) |
 | How many levels of each colour a real iPhone can tell apart in a cell one page pixel wide | not known | The test picture in `chart/` measures it |
 
 The last row decides the rest. See `notes/2026-12-22-100kb-in-375-pixels.md` for the reasoning and `log.md` for every experiment.
@@ -55,6 +58,7 @@ The tool that settles it is built: a test picture and a script that reads photos
 | `sim/` | Pretend-photo simulations and their results (`sim/README.md`) |
 | `chart/` | The test picture for real screens and the script that reads photos of it (`chart/README.md`) |
 | `wave/` | Wave codes: data written as waves across the picture, with a maker and a reader that return real bytes in simulation (`wave/README.md`) |
+| `still/` | The furthest this has got: a code of plain colour cells, a reader that is given a photo file and nothing else, a page that shows the codes, and hundreds of trials on pretend photos (`still/README.md`) |
 | `photos/` | Real photos of the test picture and what was measured from them (`photos/README.md`). The original photos are kept here, by the owner's choice, and each is checked before it is committed, because this repository is public. |
 
 ## Rules for this folder

@@ -1,0 +1,9 @@
+climb phone heic fend --phone --sub 3 --m 2.5 --blur 1.0 --contrast 0.8
+climb phone heic dmc --phone --sub 3 --m 2.5 --blur 1.5 --contrast 0.8
+climb tablet heic gfe --sub 2 --m 2.9 --blur 1.0 --contrast 0.8
+climb tablet heic end --sub 2 --m 2.9 --blur 1.5 --contrast 0.8
+several soft3 a heic 121 3 --sub 2 --m 3.3 --blur 3.5 --contrast 0.8
+several soft3 a heic 122 3 --sub 2 --m 3.3 --blur 3.5 --contrast 0.8
+several soft3 b heic 121 3 --sub 2 --m 3.3 --blur 3.0 --contrast 0.8
+several soft3 c heic 121 3 --sub 2 --m 3.3 --blur 2.5 --contrast 0.8
+several soft3 c heic 122 3 --sub 2 --m 3.3 --blur 2.5 --contrast 0.8

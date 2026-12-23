@@ -466,3 +466,34 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Result.** With the nine flaws together 101,586 bytes now read, in 9 rounds. With focus from 1.0 to 2.0, 92,876 now read and 101,586 still didn't (one photo each).
 - **Several photos of the same code.** The code is still one still picture. The reader looks at each photo by itself and then judges every cell from all of them. At a Mac's usual setting, 101,586 bytes did not read from one ordinary HEIC photo or from two, and did from three.
 - **Tried and left out.** Making the second fit by place too, and working out how far to trust the error-correcting code while it is unsettled (`tries/talk_honest.py`). Neither gained enough to keep.
+
+### E35. The biggest code that comes back from each kind of photo (simulated)
+
+- **Why.** One number for each kind of photo, from a reader that is no longer changing.
+- **Method.** `still/final.jobs` and `still/extra.jobs`, run from a frozen copy of the reader. For each kind of pretend photo the sizes are tried from a big one down until one is read in all three of three photos, each with its own bytes, noise and screen. A photo is a file, and the reader is given nothing else.
+- **Result.** The table in `still/README.md`; every line in `still/results/v5-table.txt` and `v5.jsonl`. In short, for one ordinary HEIC photo at 1×:
+  - A Mac at its exact display setting: 131,265 bytes at a blur of 1.0, 110,296 at 1.5, 77,391 at 2.0, 38,679 at 2.5, 24,162 at 3.0, nothing at 3.5.
+  - A Mac at its usual setting: 85,133 at 1.0 and 77,391 at 1.5. A raw photo gives 101,586 at 1.0.
+  - A tablet, which draws a page exactly: 110,296 at 1.0 and 92,876 at 1.5.
+  - Another phone's screen: 101,586 at 1.0 and 67,713 at 1.5.
+- **The same size over and over.** 101,586 bytes: 6 of 6 fresh HEIC photos at the exact setting, 6 of 6 fresh raw ones at the usual setting, 6 of 6 with the laptop on a desk and the phone tipped, or the phone turned on its side. All at a blur of 1.0.
+- **Three photos read together.** 101,586 at the usual setting from three HEIC photos: 3 of 3. In softer photos three do better than one too: 24,162 at a blur of 3.5 (2 of 2), 38,679 at 3.0 (1 of 1), 58,035 at 2.5 (2 of 2).
+- **What it means.** Inside the model the goal is met: more than 100,000 bytes in one still picture 375 page pixels wide, from the photo file alone. It needs a sharp photo, and then either a screen that draws the page exactly, a raw photo, or three photos.
+
+### E36. Twice the camera pixels to a cell: the 2× button (simulated)
+
+- **Why.** The one real result suggests photos of a blur of 3.5 (E19), and at 1× nothing comes back from those. At the camera's 2× button each cell is seen by twice as many camera pixels each way. If the softness comes from how the phone makes or shrinks its picture, and not from the lens, that halves it as the cells see it.
+- **Method.** The same trials with 6.6 camera pixels to a cell at the exact setting, 6.0 at the usual one and 5.0 for a phone's screen, and twice the noise in each, since each gets a quarter of the light. `still/close.jobs`.
+- **First try.** 101,586 bytes at a blur of 3.5 was not read, and the photo carried less than it should have. The reader looks at 9 places in 3 cells. At 6.6 pixels to a cell those are 2.5 pixels apart, and the pixels between them went unused. Averaging over about 1.7 pixels first raised what the cells carried from 0.59 to 0.74 of their bits, in the same photo. The reader now does that whenever a cell is more than 3.5 pixels wide. Nothing changes for photos at 1×.
+- **Result.** One HEIC photo, three of three read:
+
+  | Blur in camera pixels | 1.5 | 2.0 | 2.5 | 3.5 | 5.0 |
+  |---|---|---|---|---|---|
+  | Exact setting | | 131,265 | 117,070 | 92,876 | 38,679 |
+  | Usual setting | 101,586 | 92,876 | 77,391 | 58,035 | |
+  | Another phone's screen | | 110,296 | | 38,679 | |
+
+  Three photos together (one try each): 110,296 at a blur of 3.5, 58,035 at 5.0 and 24,162 at 7.0 at the exact setting; 101,586 at 2.0 and 67,713 at 3.5 at the usual one.
+- **With the flaws of E33 added** (`still/check/results-2x.txt`, one photo each). All nine at the exact setting, with the blur going from 3.5 in the middle to 4.0 at the corners: 85,133 bytes came back exactly. All nine at the usual setting, blur 1.5 to 3.0: 92,876 did not. Only the blur, from 2.5 to 4.0: 101,586 did not.
+- **What it means.** At a blur of 3.5, 1× gives nothing and 2× gives 92,876 bytes from one photo and 110,296 from three. It also takes an ordinary photo of a Mac at its usual setting past 100,000 for the first time.
+- **Caution.** This only helps if a photo at 2× is less than twice as soft, counted in camera pixels, as one at 1×. If the lens is the limit it will be twice as soft, and then the two do about the same: 38,679 at 1× and a blur of 2.5, and 38,679 at 2× and 5.0. A pair of real photos from the same place, one at each, would tell. `photos/README.md` already asks for both.

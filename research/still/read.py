@@ -215,6 +215,7 @@ def sides(lum, corners):
 # ------------------------------------------------------------------------------------------------ looking at cells
 
 REACH, K = 1.5, 9
+SOFTEN = float(os.environ.get('SOFTEN', 0.8))
 
 
 def around(img, pl, u, v, reach=REACH, K=K, slope=None):
@@ -318,6 +319,7 @@ class Reader:
         self.t0, self.log = time.time(), log
         self.v, self.processed = open_photo(path)               # v: the numbers in the file, 0 to 1
         self.curve = None
+        self.soften = 0.0
         self.img = self.light(self.v)
         self.say(f'opened {self.v.shape[1]} x {self.v.shape[0]}, {"ordinary" if self.processed else "raw"} photo')
 
@@ -331,6 +333,8 @@ class Reader:
         if self.curve is not None:
             knots, val = self.curve
             x = np.stack([np.interp(v[:, :, p], knots, val[p]) for p in range(3)], -1).astype(np.float32)
+        if self.soften:                                         # after the curve, so that it is light that is averaged
+            x = np.stack([ndi.gaussian_filter(x[:, :, p], self.soften) for p in range(3)], -1)
         return x
 
     def which(self, rungs):
@@ -517,6 +521,12 @@ class Reader:
             return dict(facts, why='the known cells of no code are there')
         lay, self.pl = cellcode.layout(r), self.frame.turned(k)
         self.lay = lay
+        # the fits look at 9 places in 3 cells.  In a photo taken close those are several camera pixels apart, and what
+        # lies between them would go to waste
+        self.soften = SOFTEN * np.sqrt(max(0.0, (REACH * 2 / (K - 1) * m) ** 2 - 1.3 ** 2))
+        if self.soften:
+            self.say(f'taken close: averaging over {self.soften:.2f} camera pixels')
+            self.img = self.light(self.v)
         T0 = np.zeros((SIDE, SIDE, 3))
         for c in range(3):
             T0[:, :, c] = lay.level[c][lay.known_sym[:, :, c]]
