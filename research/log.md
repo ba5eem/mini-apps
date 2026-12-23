@@ -703,3 +703,11 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **What it means.** From up close there is room for things to be worse than the model says. The lens may be about twice as soft as in the real close-ups that were measured (E44) before the exact Mac fails. The usual Mac needs either a longer time open or three photos.
 - **Caution.** One try each, simulated. The flicker is a guess at how screens behave. Something nobody thought of is still the likeliest thing to go wrong.
 - **Files.** `still/rough/README.md`, `rough.py`, `results/one.jsonl`.
+
+### E48. The test page itself, drawn by a browser and photographed (simulated)
+
+- **Why.** All trials so far drew the code themselves. The owner will photograph a page in a browser, with its white, its caption and the edge of the screen round it.
+- **Method.** `still/rough/shots.js` opens `still/show.html` in Chromium as a tablet, a laptop and a phone, presses the blue button and keeps what the screen shows. `page.py` takes a close-up of that with the camera of E46, by hand, at 1/50 of a second. The reader gets the photo and nothing else.
+- **Result.** 100,128 bytes, 4 of 4: a tablet, a phone, a laptop at its exact setting and one at its usual setting. All that were made are listed.
+- **Caution.** Simulated. Chromium, not Safari. The camera is the same pretend one.
+- **Files.** `still/rough/results/page.txt`.

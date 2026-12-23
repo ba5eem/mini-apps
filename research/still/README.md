@@ -59,7 +59,7 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `rough/` | Troubles of real photos that the other pretend cameras leave out (E47) |
 | `real/`, `real2x/`, `realnoise/` | How soft and how noisy real iPhone photos are, measured on photos others have published (E37 to E39) |
 | `realcam/` | The size table again, with cameras set by those photos (E43) |
-| `focus/`, `coding/`, `joined/`, `mac/`, `final/` | Better readers and codes, each built on the one before (E40, E41, E48) |
+| `focus/`, `coding/`, `joined/`, `mac/`, `final/` | Better readers and codes, each built on the one before (E40, E41, E49) |
 | `check2/`, `check3/` | Two more separate checks (E37, E42) |
 
 The Python packages are those in `../chart/requirements.txt`.
