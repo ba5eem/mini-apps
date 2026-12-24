@@ -879,3 +879,34 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Wider colours do no harm.** E55 wondered whether the page should draw in the screen's own colours, because a screen with wider ones mixes the page's red, green and blue. One photo with that mixing carried 0.754 of its bits and one without 0.742, and with everything at once and three photos both were read. The page stays as it is.
 - **Caution.** Few trials a line, each with one hold. The trials with six and with raw photos were made for the holds that had failed. Raw here means no processing at all, and the numbers straight from the sensor. One run was stopped because the computer had run out of memory. It is in `three.jsonl` as not read (number 113), and is not counted; it was run again.
 - **Files.** `still/worst/results/`: `one`, `two`, `three`, `four`, `five` and `six.jsonl`, in the order they were run.
+
+### E60. One reader for both codes, near and far (simulated)
+
+- **Why.** The mended reader for close-ups (E57) could not read the other code, k100. The reader for both codes (E52) could not read a photo with a bend. A person with a photo should not have to choose.
+- **What changed.** `still/reader/read.py` is the reader of E52 with the map of cell places from E57, made again in four ways:
+  - The known cells that judge a new map no longer help to make it. In E57 they did, and never said no. Now they turned down every step finer than was needed on the photos without a bend.
+  - What the patches find may go straight on to a net of 15 × 15 points, which can have any shape. With a strong ripple the map was then off by 0.07 cells, where it was off by 0.58 at the end of E57.
+  - k100 has as many known cells as p100, one in 32. "One in sixteen", written in two places after E57, was wrong and is put right.
+  - A read of one photo takes about 1.25 GB of memory in place of 2 to 3.
+- **Result, by its maker.** 12 of 12 codes were read, one try each. Four of them could not be read before: k100 with a bend, the strong ripple of E57 and a fresh one, and number 111 of E59 (a Mac at its usual setting, everything at once, three photos).
+- **What it costs.** One photo of p100 takes 45 to 70 seconds longer, about three to four minutes in all on one core.
+- **Still weak.** k100 from 20 cm on a tablet only just comes through: 0.750 of the bits carried, 25 rounds.
+- **Caution.** One try a line is no rate. Three of the photos were used to work out the map and two were picked for being hard. An agent who did not make it is trying to break it; that will be an entry of its own.
+- **Files.** `still/reader/README.md`, `still/reader/results.txt`.
+
+### E61. A count that was written down first: 18 close-ups at the time an iPhone picks (simulated)
+
+- **Why.** Each kind of photo had been tried once or a few times, and hard ones were often tried again because they had failed. That gives no rate.
+- **Method.** The reader of E60, p100 (100,128 bytes), 5 cm, 1/120 of a second. The list was written before anything was run (`still/worst/count-a.jobs`, `count-b.jobs`), with holds never used before. Nothing was left out and nothing run again.
+
+  | Screen | Flaws in the photo | Photos read together | Read |
+  |---|---|---|---|
+  | A Mac at its usual setting | everything at once (E59) | three | 6 of 6 |
+  | A Mac at its usual setting | a careful lens and a hand, nothing else | one | 4 of 4 |
+  | A phone | everything at once | one | 4 of 4 |
+  | A tablet | everything at once, and a lens and a screen that get darker towards the edge | one | **0 of 4** |
+
+- **What it means.** Three photos of a Mac at its usual setting are now enough with every flaw in them. The first reader got none of two (E59), the mended one four of five.
+- **The tablet.** It had one flaw more than the others, the darker edge that a checker had measured out for most iPads (E55). It carried 0.59 to 0.65 of the bits and needs 0.668. Whether that flaw is the cause, and whether three photos mend it, is being tried with lists written down beforehand (`count-c.jobs`, `count-d.jobs`, `count-e.jobs`).
+- **Caution.** Four and six tries say little about a rate: with 6 of 6, the true one may be as low as 61% (at 95% confidence, computed).
+- **Files.** `still/worst/results/count-a.jsonl`, `count-b.jsonl`.
