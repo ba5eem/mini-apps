@@ -921,3 +921,23 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Refuted.** Two sentences of `still/reader/README.md`. The judging cells do have a say in the map underneath when the net is judged, so it nearly always hears no; the harm measured was 0.003 cells. And the net after the first guess was kept once here, and helped.
 - **What it means.** It replaces the reader of E52. For a p100 close-up that is not read, ask the reader of E57 (`still/crooked/`) as well. The trust by place is being built in and counted next.
 - **Files.** `still/reader/check/results.txt`.
+
+### E63. Why the tablet of E61 failed, and what mends it (simulated)
+
+- **Why.** In E61 a tablet with everything at once and a darker edge was not read from one photo, 0 of 4.
+- **Method.** Three more lists, each written down before it was run (`still/worst/count-c.jobs`, `count-d.jobs`, `count-e.jobs`). The reader of E60, p100, 5 cm, 1/120 of a second. "Darker edge" is `fall=4 lcdscale=1.2`: a lens that loses light as a plain one does, and a screen that darkens aslant as most iPads do.
+
+  | Screen | Flaws in the photo | Photos read together | Read |
+  |---|---|---|---|
+  | Tablet, the four holds of E61 | everything at once and the darker edge | one (E61) | 0 of 4 |
+  | | everything at once, no darker edge | one | 4 of 4 |
+  | | everything at once and the darker edge | three | 4 of 4 |
+  | Tablet, new holds | only the darker edge | one | 4 of 4 |
+  | | everything at once and the darker edge | two | 2 of 2 |
+  | A Mac at its usual setting, new holds | everything at once | two | 2 of 2 |
+  | A Mac at its usual setting, four holds of E61 | everything at once and the darker edge | three | 4 of 4 |
+
+- **What it means.** Neither the darker edge nor the other flaws stop the reader alone. Together they do, from one photo. Two or three photos were enough every time, on every screen that was tried. The page asks for six.
+- **Added up.** In the lists of E61 and E63, two or three photos read together came back 18 of 18, with every flaw in them. One photo came back 16 of 20.
+- **Caution.** Twelve of these 20 reads used holds of E61 again, on purpose. The 18 of 18 are 14 holds, four of them read twice, with and without the darker edge. All photos are by one pretend camera.
+- **Files.** `still/worst/results/count-c.jsonl`, `count-d.jsonl`, `count-e.jsonl`.
