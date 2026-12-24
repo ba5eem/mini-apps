@@ -981,3 +981,27 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **What it means.** 100,000 bytes from one photo of an ordinary monitor with an ordinary iPhone camera works in simulation, with two pretend cameras, as long as a cell is whole real pixels and at least about 0.27 mm. A 27-inch 1080p monitor is the surest; a phone that focuses from 15 cm does with 24 inches. Take three photos.
 - **Not known.** What a real iPhone does to such a pattern, as before. Nothing real was photographed.
 - **Files.** `still/desk/check/README.md`, `results.txt`, `page.txt`, `geometry.txt`.
+
+### E66. The one reader learns how far to trust its guesses place by place (simulated)
+
+- **Why.** E62 found that the one reader of E60 carries fewer bits than the older reader on screens that show the page pixel for pixel, and that it judged one of its own steps unfairly. E61 and E63 found one kind of photo it does not read alone: a tablet with every flaw and darker edges.
+- **Method.** `still/trust/`. First the reasons were looked for, one change at a time on kept photos (`lab/`). Then a list of 14 hard photos was written down before any was made (`count.jobs`), and both readers got the same files.
+- **The reasons.** Three, and none was the map of where the cells lie. Seen from 5 cm the corners are darker, the phone brightens them and their noise with them, and the reader had one noise curve and one trust number for the whole picture. Its weights were learnt from too few pixels. And weights learnt from guesses come out a little wrong, which the older reader put right with the known cells and this one did not.
+- **Result.** The share of the code's bits carried when the error-correcting code is first asked rose on every kept close-up: 0.573 to 0.632, 0.764 to 0.822, 0.577 to 0.670, 0.560 to 0.664. On the list of 14: the reader as it was read 5, the new one 11. No wrong bytes. Where both read a close-up, the new one took 2 to 4 slow rounds and the old one 10 to 75.
+
+  | Kind of photo (all hard on purpose) | Before | Now |
+  |---|---|---|
+  | Tablet, every flaw, darker edges, 5 cm | 0 of 4 | 3 of 4 |
+  | A Mac at its usual setting, every flaw, 5 cm | 2 of 4 | 4 of 4 |
+  | A Mac at its exact setting, every flaw, darker edges, 5 cm | 0 of 1 | 1 of 1 |
+  | A dim phone (60 nits), 5 cm | 0 of 1 | 0 of 1 |
+  | k100 from 5 cm, one photo and three | 2 of 2 | 2 of 2 |
+  | k100 from 20 cm | 1 of 1 | 1 of 1, but 111 rounds in place of 45 |
+  | p100 from 20 cm, raw | 0 of 1 | 0 of 1 |
+
+- **One change after the count.** From 20 cm the new steps did a little harm, so an ordinary photo with fewer than 5.2 camera pixels to a cell is judged as before. A second list of four fresh photos, written after that: 2 of 4 before, 3 of 4 now, and the photo from 20 cm back to its 45 rounds. That rule was drawn from one photo.
+- **Also mended.** The step with the net is judged by cells that had no say in the map underneath. The reader says "cut off at the top" when a corner is missing (58 of 64 cuts named exactly, 43 before). It deletes an older `out.bin` before it starts, so a failed read can't leave an old answer lying there.
+- **Tried and not kept.** Trust by eight rings or by 5 × 5 windows (a smooth surface of seven terms carried more), twelve times the pixels for the weights, more turns of judging. Each is in `results.txt`.
+- **Caution.** The list was the maker's own, and hard on purpose, so 11 of 14 is no rate. Another's check is E67.
+- **Files.** `still/trust/README.md`, `results.txt`, `results/count.jsonl`, `count2.jsonl`.
+

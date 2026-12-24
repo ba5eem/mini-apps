@@ -1,0 +1,7 @@
+# A SECOND LIST, written down before any of these photos was made or read, after count.jobs was done.
+# In count.jobs the k100 photo from 20 cm (3541) was read, but after 111 rounds where the reader before needed 45.  Since then judge.py leaves ordinary photos from
+# further away as they were judged before.  Nothing else changed.  Is that mended on fresh photos, and is nothing broken from near?
+3561 k100 exact careful 1
+3505 p100 tablet close 1 all time=.0083 fall=4 lcdscale=1.2
+3562 k100 usual typical 1
+3515 p100 usual close 1 all time=.0083
