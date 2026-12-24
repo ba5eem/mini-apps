@@ -1,0 +1,19 @@
+# A THIRD LIST, by the one who took this check over after it was cut off.  Written down before any of these photos was made or read.  No seed here was used by anyone before.
+# Known when it was written: the 41 lines of results.jsonl from before the computer was restarted.  Nothing of count2.jobs, and none of the lines of count.jobs that were still to run.
+# READERS KIND SEED SIZE SCREEN PHOTOS ENDING and what was put in, as in trial.py and take.py.  Every line of the outcome goes into results3.jsonl; nothing is left out.  LIMIT=800 seconds a read.
+# Aimed at where ../read.py might read LESS than ../../reader/ or ../../crooked/:
+# raw photos from 20 cm.  The new steps are on for raw photos from anywhere, they were worked out on photos from near, and the maker did not take them apart on a raw one
+reader,trust careful_raw 4071 k100 usual 1 dng
+reader,trust typical_raw 4072 p100 exact 1 dng
+# a hard raw close-up (of "all" only the softer red and blue, the glare and the bend reach a raw photo)
+reader,trust,crooked close 4073 p100 tablet 1 dng all time=.0083 fall=4 lcdscale=1.2
+# the other pretend camera on a tablet, dimmer and softer: on 4023 ../../crooked/ carried more than ../ (0.866 for 0.849)
+reader,trust,crooked other 4074 p100 tablet 1 heic nits=150 blur=1.3 blur_corner=3.3
+# a dim phone: the kind ../ did not read in its maker's count (3521, 60 nits).  A little brighter here, so that one of the three may read it
+reader,trust,crooked close 4075 p100 phone 1 heic nits=90 time=.0083
+# k100 on a phone from near, which nobody tried
+reader,trust close 4076 k100 phone 1 heic time=.0083
+# a screen with wider colours than the page
+reader,trust,crooked close 4077 p100 tablet 1 heic p3=1 time=.0083
+# one ordinary photo of a tablet from 20 cm: only the two votes about the map differ there, and k100 only just works on it
+reader,trust careful 4078 k100 tablet 1 heic

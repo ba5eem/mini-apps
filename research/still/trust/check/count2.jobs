@@ -1,0 +1,14 @@
+# A SECOND LIST, written down before any of these photos was made or read, while count.jobs was still running (its first 9 reads were known: 4001, 4011, 4045 and the first of 4046).  Aimed at what is new in ../judge.py:
+# a fit from the known cells ("mend") that has nothing to shield it from known cells that show something else altogether, and photos from near and far judged together.
+# (count.jobs had such a pair, 4045, but it was read at the first asking, so those steps were never reached.)
+# something dark lies on part of the code
+reader,trust,crooked close 4051 p100 tablet 1 heic cover=35 time=.0083
+# a lamp mirrored in the screen that washes out part of the code
+reader,trust,crooked close 4052 p100 exact 1 heic spot=1.2 time=.0083
+# one photo from near and one from 20 cm, both poor
+reader,trust mixed 4053 k100 tablet 2 heic all time=.0083 fall=4 lcdscale=1.2
+# added when ../../reader/ had failed on 4030 (4.9 camera pixels to a cell) and before the others were run on it: is the rule of 5.2 pixels right for the close-up camera held a little further away?
+nolimit close 4030 p100 exact 1 heic m=4.9 all time=.0083
+# written when trust had not read 4030 either (0.541 carried, where ../../crooked/ had 0.585) and nolimit had not been run yet: two more photos from there, on screens that show the page exactly
+trust,nolimit,crooked close 4061 p100 tablet 1 heic m=4.9 all time=.0083
+trust,nolimit,crooked close 4062 p100 phone 1 heic m=4.7 time=.0083

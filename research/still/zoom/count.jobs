@@ -1,0 +1,72 @@
+# What will be counted, written down before anything of it was run.  Every line is run once, and every line is reported, read or not.
+# A line that ends by signal 9 (the computer ran out of memory) is not a result and is run again; it stays in count.jsonl and says so.
+# SEED RUNG SCREEN CAMERA PHOTOS LENS words (trial.py says what they stand for).  Seeds from 6000 on, which no list here had before.
+# One SEED is one hold: the same bytes (for one RUNG), tip, turn, place, distance, light, hand and noise.  Lines with one SEED differ in nothing but what the line names.
+# Before this list was written, one hold was tried to see that trial.py works (try.jsonl, seed 5901).  It is not counted.
+
+# A. The 2x button of a Pro (14 Pro, 15 Pro, 16 Pro, 17 Pro), careful lens, all the camera's flaws.  On the laptop at 125% and on the monitor also the likely flaws of a cheap screen
+6001 p100 exact pro2 1 careful all
+6002 p100 exact pro2 1 careful all
+6011 p100 usual pro2 1 careful all
+6012 p100 usual pro2 1 careful all
+6013 p100 usual pro2 1 careful all
+6021 p100 tablet pro2 1 careful all
+6022 p100 tablet pro2 1 careful all
+6023 p100 tablet pro2 1 careful all
+6031 p100 phone pro2 1 careful all
+6032 p100 phone pro2 1 careful all
+6033 p100 phone pro2 1 careful all
+6041 p100 laptop pro2 1 careful all cheap
+6042 p100 laptop pro2 1 careful all cheap
+6051 p100 desk24 pro2 1 careful all cheap
+6052 p100 desk24 pro2 1 careful all cheap
+# B. Five of those holds with the same phone at 1x and 12 megapixels from the same place: its careful lens, all the camera's flaws
+#    (the laptop at 125% is left out: ../desk/check/ had it at 1x, 0 of 3)
+6001 p100 exact pro1 1 careful all
+6011 p100 usual pro1 1 careful all
+6021 p100 tablet pro1 1 careful all
+6031 p100 phone pro1 1 careful all
+6051 p100 desk24 pro1 1 careful all cheap
+# C. The first hold of each screen at 2x with the soft lens: about 1.5 times as soft in its own pixels as the careful 1x lens
+6001 p100 exact pro2 1 soft all
+6011 p100 usual pro2 1 soft all
+6021 p100 tablet pro2 1 soft all
+6031 p100 phone pro2 1 soft all
+6041 p100 laptop pro2 1 soft all cheap
+6051 p100 desk24 pro2 1 soft all cheap
+# D. The first hold of each screen at 2x with the likely lens and nothing else, and beside it the honest pattern on three screens
+6001 p100 exact pro2 1 likely
+6011 p100 usual pro2 1 likely
+6021 p100 tablet pro2 1 likely
+6031 p100 phone pro2 1 likely
+6041 p100 laptop pro2 1 likely
+6051 p100 desk24 pro2 1 likely
+6011 p100 usual pro2 1 honest
+6021 p100 tablet pro2 1 honest
+6031 p100 phone pro2 1 honest
+# E. The first hold of each screen at 2x with the bad lens and all the camera's flaws.  The bad lens also holds the phone loosely, so the hold is not the same as above
+6001 p100 exact pro2 1 bad all
+6011 p100 usual pro2 1 bad all
+6021 p100 tablet pro2 1 bad all
+6031 p100 phone pro2 1 bad all
+6041 p100 laptop pro2 1 bad all cheap
+6051 p100 desk24 pro2 1 bad all cheap
+# F. The 2x button of a 15, 16, 17 or Air, careful lens, all flaws, from 20 cm; one of them at 1x; and two from 15 cm, where it may or may not focus (a guess)
+6062 p100 usual plain2 1 careful all
+6063 p100 tablet plain2 1 careful all
+6064 p100 phone plain2 1 careful all
+6065 p100 laptop plain2 1 careful all cheap
+6062 p100 usual plain1 1 careful all
+6062 p100 usual plain2 1 careful all near=150
+6064 p100 phone plain2 1 careful all near=150
+# G. The other code of 100,000 bytes, k100 (100,146 bytes; its first look needs 0.751): a Pro at 2x, careful lens, all flaws
+6001 k100 exact pro2 1 careful all
+6011 k100 usual pro2 1 careful all
+6021 k100 tablet pro2 1 careful all
+6031 k100 phone pro2 1 careful all
+# H. Three photos read together.  The bad lens, which one photo is not expected to manage:
+6011 p100 usual pro2 3 bad all
+6021 p100 tablet pro2 3 bad all
+6031 p100 phone pro2 3 bad all
+#    And by a rule that is fixed here, before anything is run: every line of parts A, C and F above that is not read from its one photo is run again with 3 photos in place of 1.
+#    three.py makes that list from count.jsonl (count-three.jobs), by this rule and nothing else, and its results go to count-three.jsonl.

@@ -1,0 +1,55 @@
+# One thing at a time, to see what breaks the 2x photo first.  Written down before any line of it was run, and while count.jobs was still running:
+# of count.jobs only its first seven lines were known then (6001, 6002, 6011, 6012, 6021, 6022 read; 6013 not yet back).
+# SEED RUNG SCREEN CAMERA PHOTOS LENS words, as in count.jobs.  Every line is run once and every line is reported, read or not.
+# Each line is one hold of count.jobs part A (a Pro's 2x button, careful lens, all the camera's flaws) with ONE thing changed, which the line names last.
+# Two holds: 6021, a tablet (in the count: first look 0.74, read after one slow round) and 6001, a MacBook at its exact setting (0.82, read at once).
+# A name that comes later in a line replaces the same name earlier in it.  One try each, so a line says "this can break it" or "this did not", not how often.
+
+# 1. The lens alone, softer (blur as sigma in fine pixels, in the middle and 35 degrees out; careful is 1.0 and 1.8).  Nothing else of "soft" or "bad" is put in.
+#    2.4 and 3.6 is exactly twice the careful 1x lens of part B: the case of E36, where everything in front of the sensor is the limit.  That one on all four small screens.
+6021 p100 tablet pro2 1 careful all mid=1.5 side=2.25
+6021 p100 tablet pro2 1 careful all mid=2.0 side=3.0
+6021 p100 tablet pro2 1 careful all mid=2.4 side=3.6
+6001 p100 exact pro2 1 careful all mid=1.5 side=2.25
+6001 p100 exact pro2 1 careful all mid=2.0 side=3.0
+6001 p100 exact pro2 1 careful all mid=2.4 side=3.6
+6011 p100 usual pro2 1 careful all mid=2.4 side=3.6
+6031 p100 phone pro2 1 careful all mid=2.4 side=3.6
+# 2. Noise: a dimmer screen (the count has 200 nits, give or take a quarter; the noise of a photosite is 0.029 there, 0.041 at 100, 0.058 at 50, 0.082 at 25: computed)
+6021 p100 tablet pro2 1 careful all nits=100
+6021 p100 tablet pro2 1 careful all nits=50
+6021 p100 tablet pro2 1 careful all nits=25
+6001 p100 exact pro2 1 careful all nits=50
+6001 p100 exact pro2 1 careful all nits=25
+# 3. The filling-in of colours.  quad=0: the ordinary pattern, one photosite to a colour patch, which is kinder than the real sensor.  colour=0: no blur of the colour
+#    differences beyond what the filling-in does.  colour=3: twice the careful one.  And on a MacBook at its usual setting, which had least to spare in the count: what it gains
+#    from the kinder pattern, from no colour blur, and from a sharp lens
+6021 p100 tablet pro2 1 careful all quad=0
+6021 p100 tablet pro2 1 careful all colour=0
+6021 p100 tablet pro2 1 careful all colour=3
+6001 p100 exact pro2 1 careful all colour=3
+6011 p100 usual pro2 1 careful all quad=0
+6011 p100 usual pro2 1 careful all colour=0
+6011 p100 usual pro2 1 careful all mid=0.7 side=1.1
+# 4. The hand: so many times as fast as the 2 to 8 mm a second of the count.  At 2x the same hand smears twice as many pixels as at 1x
+6021 p100 tablet pro2 1 careful all shake=2
+6021 p100 tablet pro2 1 careful all shake=4
+6001 p100 exact pro2 1 careful all shake=4
+# 5. Farther away: 25 and 30 cm
+6021 p100 tablet pro2 1 careful all near=250
+6021 p100 tablet pro2 1 careful all near=300
+6001 p100 exact pro2 1 careful all near=250
+6001 p100 exact pro2 1 careful all near=300
+# 6. Out of focus: the lens focused 10 mm behind the screen (the phone 1 cm nearer than it focuses), 10 mm in front of it, and 15 mm behind.  On top of the count's
+#    chance of 5 mm either way
+6021 p100 tablet pro2 1 careful all miss=10
+6021 p100 tablet pro2 1 careful all miss=-10
+6001 p100 exact pro2 1 careful all miss=15
+# 7. Held loosely: tipped by up to 20 degrees, turned by up to 15, 60 cells off the middle, the hand 2.5 times as fast.  This draws the same hold, doubled
+6021 p100 tablet pro2 1 careful all loose=1
+# 8. What the phone does to the photo: strong sharpening (one tester found a 14 Pro's 2x file strongly sharpened), strong noise reduction, a smaller file
+6021 p100 tablet pro2 1 careful all sharpen=1.5
+6021 p100 tablet pro2 1 careful all nr=3
+6021 p100 tablet pro2 1 careful all quality=40
+# 9. The small sensor of a 16e or 17e (photosites of 0.7 um, opening 2.6 mm; noise 0.045: computed), put into the camera of a 15, 16, 17 on the hold 6063 of count.jobs part F
+6063 p100 tablet plain2 1 careful all site=.7 open=2.6
