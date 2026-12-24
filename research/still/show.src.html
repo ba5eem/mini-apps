@@ -48,7 +48,15 @@
     <li>Hold still and take six photos: two as the phone sets it, two with the sun beside the focus box dragged down a little, and two with it further down. They are read together. On a tablet or a phone one good photo should be enough; a laptop may need them all.</li>
     <li>Send the original files. A chat app shrinks photos and spoils them.</li>
   </ol>
-  <h2>With any other iPhone</h2>
+  <h2>On a desk monitor, with any iPhone</h2>
+  <p>A desk monitor's pixels are bigger than a laptop's, so the ordinary 1× camera can do it, from 15 to 20 cm. With pretend photos that worked about as well as the close-up. It needs a monitor of 1920 × 1080 that is 24 inches or bigger (27 is surer), or a 4K monitor or TV. An older TV of 1920 × 1080 did not work.</p>
+  <ol>
+    <li>Set the display's scale and the browser's zoom to 100%, or 200% on a 4K screen. The line under "This screen" should say that each cell is 1 × 1 or 2 × 2 screen pixels. Turn the brightness all the way up and press the blue button.</li>
+    <li>In the iPhone's camera, press 1×. Hold the phone flat to the screen and as near as it still focuses, about 15 to 20 cm, with white on all four sides of the picture.</li>
+    <li>Some iPhones change to their other camera by themselves when they come near: the view jumps and a small flower appears. Tap the flower to turn that off. If there is no flower, turn on Macro Control in Settings, Camera, and look again.</li>
+    <li>Tap the picture to focus, hold still, and take the six photos as described above.</li>
+  </ol>
+  <h2>With any other iPhone, at a laptop, a tablet or a phone</h2>
   <p>Press 1× and hold it flat to the screen, about 20 cm away. This size was made for that camera, and it has less to spare. The smaller sizes below are more likely to come back.</p>
   <div id="far" class="sizes"></div>
   <h2>Finer cells</h2>
@@ -80,7 +88,7 @@ const CODES = /*CODES*/[];
 
   function notes() {
     const r = ratio(), say = [], size = `${screen.width}x${screen.height}`;
-    if (Math.abs(r - Math.round(r)) > 1e-6) say.push(['warn', `This page is zoomed or the screen uses a scale of ${+r.toFixed(3)}. Each cell can't be a whole number of screen pixels. Set the browser's zoom to 100%.`]);
+    if (Math.abs(r - Math.round(r)) > 1e-6) say.push(['warn', `The display or the page is scaled by ${+r.toFixed(3)}. The picture is still drawn on whole screen pixels, ${Math.max(1, Math.round(r))} × ${Math.max(1, Math.round(r))} to a cell, so it is ${Math.round(SIDE * Math.max(1, Math.round(r)) / r)} page pixels wide in place of ${SIDE}. For ${SIDE}, set the browser's zoom so that the scale is a whole number: 80% where the display is at 125%, 67% where it is at 150%.`]);
     if (innerWidth < 385) say.push(['warn', 'This window is so narrow that there is almost no white beside the picture. The reader needs some.']);
     if (/Mac/.test(navigator.platform) && SCALED[size]) say.push(['warn', `If this is the MacBook's own screen, it is at a setting that shrinks what a page draws. In System Settings, Displays, pick ${SCALED[size]} if you can. The blue button is worth trying at both settings. The finer cells need the other one.`]);
     if (!say.length) say.push(['ok', `Each cell is ${Math.round(r)} × ${Math.round(r)} screen pixels, as far as a page can tell.`]);

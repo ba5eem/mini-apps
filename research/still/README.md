@@ -11,10 +11,16 @@ A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographe
 To try it for real:
 
 1. Open `show.html` on another screen and press the blue button. The page says how to take the photo.
-2. `python3 crooked/read.py photo.heic out.bin`, with all the photos you took of it
+2. `python3 crooked/read.py photo.heic out.bin`, with all the photos you took of it. If that doesn't read it, try `python3 reader/read.py` with the same photos: it reads some that the first can't, a laptop's screen above all (E62).
 3. If it isn't read: `python3 explain/explain.py photo.heic --failed` says what it saw. Keep the photo either way.
 
 A phone needs the camera that focuses up close: 13 Pro, 14 Pro, 15 Pro, any 16 but the 16e, 17, 17 Pro or 18 Pro (E44).
+
+## The second way: a desk monitor and the ordinary camera
+
+The same code, p100, on a desk monitor of 1920 × 1080 that is 24 or 27 inches, photographed with the 1× camera that every iPhone has, from 15 to 20 cm. A monitor's pixels are 0.28 to 0.31 mm where a laptop's are 0.2, so that camera sees each cell with 3.6 to 6 of its own pixels. In simulation it came back from 29 of 29 photos with every likely flaw in them, and from 40 of 40 made by a checker with the second pretend camera (E64, E65). From 15 cm it has more to spare than the close-up. From 20 cm at 24 inches it has less, and a slightly soft lens stops it: take three photos, or use a 27-inch monitor.
+
+It did not work from an older TV of 1920 × 1080, from a laptop set to 125%, or with a backlight that flickers strongly. `desk/README.md` has the counts, what breaks it, and a reader with two mends for TVs and flicker (`desk/mended/read.py`). `show.html` says how to take the photo.
 
 ## What came back from 20 cm, with the first reader
 
@@ -59,7 +65,9 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `finer/` | Four times as many cells on the same 375 page pixels (E45) |
 | `crooked/` | The close-up reader to use: also for photos that the phone has not straightened evenly (E57) |
 | `explain/` | Says in words what went wrong with a photo of the page, when it can't be read (E56, E58) |
-| `worst/` | Every flaw at once, with one, three and six photos, and raw ones (E59) |
+| `worst/` | Every flaw at once, with one, three and six photos, and raw ones (E59), and counts written down before they were run (E61, E63) |
+| `reader/` | One reader for both codes, near and far, that also stands a bend (E60), and an attack on it (E62) |
+| `desk/` | A desk monitor or a TV with the ordinary 1× camera (E64), and an attack on that (E65) |
 | `rough/` | Troubles of real photos that the other pretend cameras leave out (E47), and the count at the time an iPhone picks by itself (E50, E53) |
 | `other-camera/` | A second pretend close-up camera, written without looking at the first, to see whether the reader depends on it (E51) |
 | `real/`, `real2x/`, `realnoise/` | How soft and how noisy real iPhone photos are, measured on photos others have published (E37 to E39) |
