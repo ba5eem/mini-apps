@@ -910,3 +910,14 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **The tablet.** It had one flaw more than the others, the darker edge that a checker had measured out for most iPads (E55). It carried 0.59 to 0.65 of the bits and needs 0.668. Whether that flaw is the cause, and whether three photos mend it, is being tried with lists written down beforehand (`count-c.jobs`, `count-d.jobs`, `count-e.jobs`).
 - **Caution.** Four and six tries say little about a rate: with 6 of 6, the true one may be as low as 61% (at 95% confidence, computed).
 - **Files.** `still/worst/results/count-a.jsonl`, `count-b.jsonl`.
+
+### E62. An attack on the one reader of E60 (simulated)
+
+- **Why.** Its maker had counted its successes. An agent who had no part in it tried to break it.
+- **Method.** Eleven fresh photos, one try each, read by the new reader and by the older one for that kind of photo. Every read ran where the folder with the true bytes and the whole repository were covered up. Five trick pictures besides: a code cut off at a side and at a corner, one in a mirror, one enlarged, and a page with no code.
+- **Result.** The new reader read 9 of 11, the older ones 7 of the same 11. Nothing that an older one read was lost. Two came through that had not: a picture with a tear in it, and k100 with rows that slid. No wrong bytes, and no way was found in which it could see the truth.
+- **Where it is worse.** On close-ups of screens that show the page pixel for pixel (a tablet, a phone, a Mac at its exact setting) it carried fewer bits than the reader of E57, 3 photos of 3: 0.764 for 0.827, 0.577 for 0.632, 0.573 for 0.617. The first was read by both, the others by neither.
+- **Part of the cause.** It works out from the known cells how far to trust its own guesses, with one number for the whole picture. In the corners the guesses are worse, and it does not know that. With one number for each of eight rings, one of the two unread photos was read. That change was made after looking at that photo. About half of the gap or more is not explained.
+- **Refuted.** Two sentences of `still/reader/README.md`. The judging cells do have a say in the map underneath when the net is judged, so it nearly always hears no; the harm measured was 0.003 cells. And the net after the first guess was kept once here, and helped.
+- **What it means.** It replaces the reader of E52. For a p100 close-up that is not read, ask the reader of E57 (`still/crooked/`) as well. The trust by place is being built in and counted next.
+- **Files.** `still/reader/check/results.txt`.

@@ -7,6 +7,8 @@ python3 read.py photo.heic out.bin              # .heic .jpg .png, or a raw .dng
 python3 read.py 1.heic 2.heic 3.heic out.bin    # several photos of the same code, read together
 ```
 
+**Checked by another since** (`check/results.txt`, E62 in `../../log.md`). It read 9 of 11 fresh photos, the readers before it 7, and nothing was lost. Three things below don't hold. On screens that show the page pixel for pixel it carries fewer bits than `../crooked/`, so "p100 close-ups did not get worse" is true of what was read and not of what was carried. The net step is not judged fairly: the judging cells had a say in the map underneath. And that step was kept once in the check, and helped. The text below is left as its maker wrote it.
+
 It reads both codes of 100,000 bytes (p100 and k100), from about 5 cm with the 0.5× camera or from 20 cm with the main one. It is given the photo files and nothing else. Which code it is, how far away the phone was, whether the screen shrinks the page and whether the photo is bent, it finds out from the photo. It needs numpy, scipy, Pillow and pillow-heif, and is quicker with a C compiler.
 
 **It read all twelve codes it was tried on.** That is one try a line, so it is no rate. Same photos for both readers; before is `../crooked/` for p100 and `../final/` for k100. The numbers are how much of the known cells came back when the error-correcting code was first asked, then the seconds. p100 needs 0.668 and k100 0.751; the rounds that follow can still make up for a little less.
