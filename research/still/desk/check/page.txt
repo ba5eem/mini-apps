@@ -1,0 +1,11 @@
+MEASURED in Chromium without a screen: the pixels it would send to the screen for p100, against the code
+  display scale 100%, window as it is: a cell is 1 x 1 real pixels, the code 375 page pixels wide; 100.00% of its pixels are exactly right
+  display scale 100%, window one pixel smaller: a cell is 1 x 1 real pixels, the code 375 page pixels wide; 100.00% of its pixels are exactly right
+  display scale 125%, window as it is: a cell is 1 x 1 real pixels, the code 300 page pixels wide; 99.73% of its pixels are exactly right
+  display scale 125%, window one pixel smaller: a cell is 1 x 1 real pixels, the code 300 page pixels wide; 99.73% of its pixels are exactly right
+  display scale 150%, window as it is: a cell is 2 x 2 real pixels, the code 500 page pixels wide; 99.48% of its pixels are exactly right
+  display scale 150%, window one pixel smaller: a cell is 2 x 2 real pixels, the code 500 page pixels wide; 99.47% of its pixels are exactly right
+  display scale 175%, window as it is: a cell is 2 x 2 real pixels, the code 429 page pixels wide; 99.34% of its pixels are exactly right
+  display scale 175%, window one pixel smaller: a cell is 2 x 2 real pixels, the code 429 page pixels wide; 99.32% of its pixels are exactly right
+  display scale 200%, window as it is: a cell is 2 x 2 real pixels, the code 375 page pixels wide; 100.00% of its pixels are exactly right
+  display scale 200%, window one pixel smaller: a cell is 2 x 2 real pixels, the code 375 page pixels wide; 100.00% of its pixels are exactly right

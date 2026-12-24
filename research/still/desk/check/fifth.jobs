@@ -1,0 +1,6 @@
+# Written down after part D and the fourth list were known, before any line of this one was run.  In part D the photo was open for longer than 1/120 s and the bands were shallow (.87 to 1.27 of the mean
+# in 5303), so that the reader without the mend read it too.  So here: 1/120 s, light that goes on and off as sharply as in ../flaws.py, on for 30% of the time, each hold with both readers.
+5311 desk24 plain15 fair 1 hz=200 lit=.3 soft_edge=.01 open=.0083
+5311 desk24 plain15 fair 1 hz=200 lit=.3 soft_edge=.01 open=.0083 reader=desk/mended
+5312 desk24 pro20 hard 1 hz=200 lit=.3 soft_edge=.01 open=.0083
+5312 desk24 pro20 hard 1 hz=200 lit=.3 soft_edge=.01 open=.0083 reader=desk/mended

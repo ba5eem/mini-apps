@@ -941,3 +941,43 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Added up.** In the lists of E61 and E63, two or three photos read together came back 18 of 18, with every flaw in them. One photo came back 16 of 20.
 - **Caution.** Twelve of these 20 reads used holds of E61 again, on purpose. The 18 of 18 are 14 holds, four of them read twice, with and without the darker edge. All photos are by one pretend camera.
 - **Files.** `still/worst/results/count-c.jsonl`, `count-d.jsonl`, `count-e.jsonl`.
+
+### E64. An ordinary desk monitor and the ordinary 1× camera (simulated; the screens' and phones' facts published by others)
+
+- **Why.** The close-up of E46 needs a phone whose 0.5× camera can focus, held 5 cm from the screen. It has to be that near because a laptop's pixels are small, 0.2 mm. A desk monitor's are bigger: 0.275 mm at 24 inches and 1080p, 0.311 mm at 27 (computed). The ordinary 1× camera, which every iPhone has, then sees each cell with 3.6 to 6 of its own pixels from the nearest it can focus, 15 to 20 cm. The corners of the code are 20 to 26 degrees off its axis and not 45.
+- **Method.** `still/desk/`. First the facts, from the web (`sources.txt`, each with its source and how far to trust it): how near each iPhone's 1× camera focuses, which screens people have, and sixteen things that monitors and TVs do wrong, each with a likely and a bad size. Many of those sizes are guesses and say so. Then those flaws were put into the pretend screen (`flaws.py`). The camera is that of E44 with another lens and sensor. The code is p100, 100,128 bytes, one photo, read by the reader of E60 unchanged. The list of 60 photos was written before any was taken (`count.jobs`).
+- **Result.** "All" is every flaw of the camera together (E59). "Cheap" is every likely flaw of a cheap monitor together.
+
+  | Screen | Flaws | Read |
+  |---|---|---|
+  | 24 and 27 inches, 1080p | a careful lens only | 8 of 8 |
+  | | all and cheap, four kinds of phone | 21 of 21 |
+  | | all, and every monitor flaw at its bad size | **0 of 6** (a light that flickers) |
+  | 27 inches, 1440p | all and cheap | 2 of 2 from 15 cm, **0 of 2** from 20 cm |
+  | 27 inches, 4K at 200% | all and cheap | 2 of 2 |
+  | A laptop at 125%, a 4K monitor at 150%, drawn 375 page pixels wide | all and cheap | **0 of 6** |
+  | 43-inch TV, 4K | all, as out of the shop or set up for a computer | 5 of 5 |
+  | 43-inch TV, 1080p | the same | **0 of 5** |
+  | 43-inch 4K TV that enlarges a 1080p picture itself | all | 1 of 1 if it repeats pixels, **0 of 2** if it blends them |
+
+- **How much is to spare.** The known cells say how much of the code a photo carries at the first look; 0.668 is needed. From 15 cm (an iPhone 13): 0.83 to 0.87 with all the flaws, read at once in about a minute. From 20 cm (14 Pro, 15 Pro) at 27 inches: 0.72 to 0.78. From 20 cm at 24 inches: 0.58 to 0.64, read after three to six slow rounds. The close-up from 5 cm, made again for comparison: 0.51 to 0.62 at first.
+- **What breaks it first** (one hold, one try each, 20 cm at 24 inches): a lens softer than 1.35 camera pixels (1.2 is "careful"), a backlight that flickers 200 times a second and is dark for 70% of the time, sparkle of the matt surface from 7%, a TV that draws edges too strong or sends colour at half, and fewer than about 3.5 camera pixels to a cell. Colours that change aslant, uneven light, a panel with 64 steps that flips, a dim screen and blue stripes first did not.
+- **Two mends, made afterwards** with failed photos at hand, so they prove less (`still/desk/mended/read.py`): a rule of its own for each kind of pixel where a TV makes every second one brighter, and bands of a flickering light measured on the white page and evened out. A 1080p TV set up for a computer went from 0 of 3 to 5 of 5 with two fresh photos. Flicker alone was read 4 of 4. Every bad flaw together 2 of 6.
+- **One catch.** The 13 Pro, 14 Pro, 15 Pro, 16 and 17 change to the 0.5× camera by themselves at 14 to 18 cm (published by others). That is just the distance wanted. Macro Control has to be switched off, or the phone held a little farther away.
+- **Caution.** One to four tries a line, so no rates. The nearest focus of the 15, 16, 17 and Air is a guess (15 cm). The pretend screen and its flaws were made by the same hands as the count.
+- **Files.** `still/desk/README.md`, `results.txt`, `sources.txt`, `sizes.txt`.
+
+### E65. An attack on E64 (simulated; the page measured in a browser)
+
+- **Why.** E64 was made and counted by the same hands.
+- **Method.** `still/desk/check/`. The second pretend camera of E51, whose writer had seen none of the first, was given a 1× lens and a monitor of its own with flaws E64 did not have. Lists written down first. The geometry and the light were worked out again. The reader was watched for anything it opens.
+- **Result.** Not refuted. 40 of 40 photos of the first list were read: the other camera on monitors 15 of 15 and on a 4K TV 1 of 1, the first camera with fresh holds 6 of 6, one thing worse than usual at a time 15 of 15, mild flicker with the mended reader 3 of 3. The geometry agrees within 1% and the light within 7%. The reader opened the photo and its own code and nothing else.
+- **What it found wrong or missing in E64.**
+  - Windows at 125% or 150%: the page of this project does not draw the code 375 page pixels wide there. It keeps every cell on whole real pixels (measured in Chromium: 99.3 to 100% of the pixels right at every scale). As the page draws it, a 27-inch 4K monitor at 150% was read 2 of 2, and a 15.6-inch laptop at 125% not, 0 of 3: its cells are 0.18 mm.
+  - A soft lens. From 20 cm at 24 inches a blur of 1.5 camera pixels was read 3 of 3 by the other camera and not by the first; 1.7 by neither. E38 measured that about one real photo of a screen in six is softer than 1.5. So some photos will fail there for the lens alone. Three photos together were read at 1.7 (one try).
+  - The 15, 16, 17 and Air save photos of 24 megapixels, and E64 made 12 for all. In a rough try 24 helped: a hold not read at 12 was read at 24.
+  - The pretend lens focused exactly and on a flat plane. With the focus 1 cm off, and on a bowl, the code was still read, 6 of 6.
+  - "4.3 camera pixels to a cell or more is read at the first look" holds for the first pretend camera only.
+- **What it means.** 100,000 bytes from one photo of an ordinary monitor with an ordinary iPhone camera works in simulation, with two pretend cameras, as long as a cell is whole real pixels and at least about 0.27 mm. A 27-inch 1080p monitor is the surest; a phone that focuses from 15 cm does with 24 inches. Take three photos.
+- **Not known.** What a real iPhone does to such a pattern, as before. Nothing real was photographed.
+- **Files.** `still/desk/check/README.md`, `results.txt`, `page.txt`, `geometry.txt`.

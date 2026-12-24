@@ -1,0 +1,107 @@
+Every trial of the check, read or not.  All SIMULATED: pretend photos of fresh random bytes, and the reader got nothing but the photo file.  Made by table.py from the .jsonl files.
+
+camera   other: the other pretend camera (camera.py here).  maker: ../trial.py as it is, with its own flaws
+first    the share of the known cells' bits that the first look carries (../read.py).  The code needs 0.668
+then     the same when the single pixels are first judged, and at its best.  Nothing there: the first look was enough
+rounds   slow rounds with the error-correcting code.   s: seconds the reader took on a busy computer
+px       camera pixels to a cell, and from how many mm the photo was taken
+soft     blur (sigma, camera pixels) in the middle / 24 degrees out, focus off by mm, bowl (1: the lens focuses on a ball round itself), tipped by degrees.  Only for "other"
+
+THE COUNT (count.jobs, written before it was run): 40 lines, 40 read, 0 with wrong bytes
+
+ seed camera screen    phone    kind   n  put in                                                                         read  first         then rounds    s    px, from     soft
+ 5001 other  desk24    pro20    fair   1  -                                                                              yes   0.846            -      0   35  3.83, 201 mm  0.84 / 1.42, -0.1 mm, bowl 0.20, 4 deg
+ 5002 other  desk24    pro20    hard   1  -                                                                              yes   0.649  0.857 0.857      1   88  3.75, 205 mm  1.31 / 1.79, +3.8 mm, bowl 0.21, 4 deg
+ 5003 other  desk24    plain15  hard   1  -                                                                              yes   0.846            -      0   42  5.18, 158 mm  1.29 / 1.64, -1.2 mm, bowl 0.22, 5 deg
+ 5004 other  desk27    pro20    hard   1  -                                                                              yes   0.757            -      0   41  4.25, 203 mm  1.11 / 1.58, -3.3 mm, bowl 0.13, 8 deg
+ 5005 other  desk24    pro20    hard   1  -                                                                              yes   0.661  0.899 0.899      1   89  3.7, 205 mm  1.13 / 1.77, +1.5 mm, bowl 0.29, 8 deg
+ 5006 other  desk24    pro20    fair   1  -                                                                              yes   0.826            -      0   35  3.67, 210 mm  0.98 / 1.07, -1.4 mm, bowl 0.14, 3 deg
+ 5007 other  desk27    plain15  hard   1  -                                                                              yes   0.720  0.835 0.835      2   95  6.1, 152 mm  1.27 / 1.77, -4.7 mm, bowl 0.38, 7 deg
+ 5008 other  desk27    pro20    fair   1  -                                                                              yes   0.871            -      0   36  4.04, 215 mm  0.81 / 1.44, -1.0 mm, bowl 0.15, 5 deg
+ 5009 other  desk24    pro20    hard   1  -                                                                              yes   0.640  0.848 0.848      1   72  3.61, 212 mm  1.30 / 1.60, -2.7 mm, bowl 0.13, 5 deg
+ 5010 other  desk24    plain15  fair   1  -                                                                              yes   0.961            -      0   42  5.09, 161 mm  1.10 / 1.10, +1.7 mm, bowl 0.20, 0 deg
+ 5011 other  desk24    pro20    hard   1  -                                                                              yes   0.662  0.881 0.881      1   91  3.65, 210 mm  1.14 / 1.80, +2.6 mm, bowl 0.36, 5 deg
+ 5012 other  desk24    plain15  hard   1  -                                                                              yes   0.868            -      0   44  5.32, 154 mm  1.34 / 1.45, -1.7 mm, bowl 0.20, 7 deg
+ 5013 other  desk27    pro20    hard   1  -                                                                              yes   0.799            -      0   42  4.23, 206 mm  1.29 / 1.52, -4.4 mm, bowl 0.18, 5 deg
+ 5014 other  desk24    big15    hard   1  -                                                                              yes   0.857            -      0   43  5.06, 160 mm  1.31 / 1.76, +4.8 mm, bowl 0.24, 7 deg
+ 5015 other  tv43x4    pro20    hard   1  -                                                                              yes   0.854            -      0   61  6.7, 205 mm  1.25 / 1.51, +3.7 mm, bowl 0.39, 6 deg
+ 5016 other  desk24    pro20    fair   1  -                                                                              yes   0.833            -      0   38  3.73, 205 mm  0.87 / 1.42, -0.5 mm, bowl 0.06, 5 deg
+ 5101 maker  desk24    main20          1  all cheap                                                                      yes   0.614  0.688 0.755      4  165  3.74, 205 mm  
+ 5102 maker  desk24    main20          1  all cheap                                                                      yes   0.576  0.678 0.781      6  185  3.55, 216 mm  
+ 5103 maker  desk27    main20          1  all cheap                                                                      yes   0.721  0.793 0.793      2   80  4.09, 213 mm  
+ 5104 maker  desk24    main20          1  all cheap                                                                      yes   0.615  0.714 0.747      3  157  3.71, 207 mm  
+ 5105 maker  desk24    main15          1  all cheap                                                                      yes   0.874            -      0   47  5.27, 158 mm  
+ 5106 maker  desk24    main20          1  all cheap                                                                      yes   0.602  0.711 0.772      4  169  3.71, 207 mm  
+ 5201 other  desk24    pro20    middle 1  -                                                                              yes   0.821            -      0   36  3.66, 210 mm  0.97 / 1.25, +0.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk24    pro20    middle 1  mm=190 focus_off=10                                                            yes   0.884            -      0   37  4.04, 190 mm  0.97 / 1.25, +10.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk24    plain15  middle 1  mm=142 focus_off=8                                                             yes   0.979            -      0   57  5.77, 142 mm  0.97 / 1.25, +8.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk24    pro20    middle 1  bowl=1                                                                         yes   0.770            -      0   39  3.66, 210 mm  0.97 / 1.25, +0.0 mm, bowl 1.00, 4 deg
+ 5201 other  desk27    plain15  middle 1  bowl=1                                                                         yes   0.816            -      0   56  5.9, 158 mm  0.97 / 1.25, +0.0 mm, bowl 1.00, 4 deg
+ 5201 other  desk24    pro20    middle 1  blur=1.5 blur_corner=1.9                                                       yes   0.593  0.832 0.832      1   96  3.66, 210 mm  1.50 / 1.90, +0.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk24    pro20    middle 1  blur=.6 blur_corner=.8                                                         yes   0.713  0.750 0.784      1   75  3.66, 210 mm  0.60 / 0.80, +0.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk27    plain15  middle 1  blur=.6 blur_corner=.8                                                         yes   0.772            -      0   59  5.9, 158 mm  0.60 / 0.80, +0.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk24    pro20    middle 1  quiet=2.5 quiet_colour=3                                                       yes   0.778            -      0   36  3.66, 210 mm  0.97 / 1.25, +0.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk24    pro20    middle 1  wide_colours=1                                                                 yes   0.781            -      0   39  3.66, 210 mm  0.97 / 1.25, +0.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk24    pro20    middle 1  evening=1                                                                      yes   0.781            -      0   36  3.66, 210 mm  0.97 / 1.25, +0.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk24    pro20    middle 1  crush=12                                                                       yes   0.777            -      0   37  3.66, 210 mm  0.97 / 1.25, +0.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk24    pro20    middle 1  polarity=.05                                                                   yes   0.797            -      0   34  3.66, 210 mm  0.97 / 1.25, +0.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk24    pro20    middle 1  open=.02 shake=8                                                               yes   0.808            -      0   34  3.66, 210 mm  0.97 / 1.25, +0.0 mm, bowl 0.10, 4 deg
+ 5201 other  desk24    pro20    middle 1  lift=.5 curve=.3 sharp=1.5                                                     yes   0.774            -      0   37  3.66, 210 mm  0.97 / 1.25, +0.0 mm, bowl 0.10, 4 deg
+ 5301 other  desk24    plain15  fair   1  hz=200 lit=.3 reader=desk/mended                                               yes   0.921            -      0   39  5.09, 160 mm  0.87 / 1.43, -1.1 mm, bowl 0.16, 6 deg
+ 5302 other  desk27    pro20    hard   1  hz=240 lit=.4 open=.0111 reader=desk/mended                                    yes   0.682  0.877 0.877      1  178  4.25, 202 mm  1.24 / 1.52, -1.7 mm, bowl 0.28, 10 deg
+ 5303 other  desk24    pro20    fair   1  hz=200 lit=.3 reader=desk/mended                                               yes   0.836            -      0   32  3.82, 201 mm  0.91 / 1.41, +0.5 mm, bowl 0.17, 5 deg
+
+THE SECOND LIST (more.jobs, written before it was run): 8 lines, 5 read, 0 with wrong bytes
+
+ seed camera screen    phone    kind   n  put in                                                                         read  first         then rounds    s    px, from     soft
+ 5401 maker  desk24    main15          1  all cheap cell=.1798                                                           no    0.561  0.644 0.712     38  407  3.45, 158 mm  
+ 5402 maker  desk24    main15          1  all cheap cell=.1798                                                           no    0.534  0.594 0.610      6  159  3.40, 160 mm  
+ 5403 maker  desk27x4  main20          1  all cheap                                                                      yes   0.639  0.775 0.795      2  113  4.06, 214 mm  
+ 5404 maker  desk27x4  main15          1  all cheap                                                                      yes   0.844            -      0   48  6.24, 151 mm  
+ 5405 maker  desk24    main20          1  all cheap cell=.1798                                                           no    0.229  0.360 0.367      6  177  2.38, 211 mm  
+ 3012 maker  desk24    main20          1  all cheap                                                                      yes   0.577  0.689 0.766      6  178  3.60, 214 mm  
+ 3033 maker  desk27    main20          1  all cheap                                                                      yes   0.754  0.808 0.808      2   76  4.24, 206 mm  
+ 5601 other  desk24    pro20    fair   1  -                                                                              yes   0.826            -      0   34  3.63, 212 mm  0.91 / 1.24, -0.2 mm, bowl 0.18, 1 deg
+
+THE THIRD LIST (third.jobs, written before it was run, after the first two were known): 20 lines, 18 read, 0 with wrong bytes
+
+ seed camera screen    phone    kind   n  put in                                                                         read  first         then rounds    s    px, from     soft
+ 5201 other  desk24    pro20    middle 1  f=3982 wide=5544 high=4032 photosite=1.722 blur=1.38 blur_corner=1.77          yes   0.968            -      0   41  5.18, 210 mm  1.38 / 1.77, +0.0 mm, bowl 0.10, 4 deg
+ 5701 other  desk24    pro20    hard   1  blur=1.5 blur_corner=1.9                                                       yes   0.436  0.700 0.769      8  214  3.56, 216 mm  1.50 / 1.90, -4.3 mm, bowl 0.35, 3 deg
+ 5702 other  desk24    pro20    hard   1  blur=1.5 blur_corner=1.9                                                       yes   0.486  0.716 0.747      3  178  3.59, 213 mm  1.50 / 1.90, +4.5 mm, bowl 0.17, 5 deg
+ 5703 other  desk24    pro20    hard   1  blur=1.7 blur_corner=2.1                                                       no    0.365  0.606 0.610      9  242  3.59, 213 mm  1.70 / 2.10, +0.3 mm, bowl 0.12, 6 deg
+ 5704 other  desk27    pro20    hard   1  blur=1.7 blur_corner=2.1                                                       yes   0.601  0.832 0.832      1   94  4.01, 217 mm  1.70 / 2.10, +5.0 mm, bowl 0.28, 4 deg
+ 5705 other  desk24    plain15  hard   1  blur=1.7 blur_corner=2.1                                                       yes   0.746  0.908 0.908      1   99  5.04, 162 mm  1.70 / 2.10, +0.6 mm, bowl 0.35, 5 deg
+ 5706 other  desk24    pro20    hard   1  bowl=1                                                                         yes   0.641  0.847 0.847      1   87  3.47, 220 mm  1.12 / 1.44, +4.5 mm, bowl 1.00, 9 deg
+ 5707 other  desk27    plain15  hard   1  bowl=1                                                                         yes   0.713  0.915 0.915      1   85  5.59, 165 mm  1.34 / 1.58, +2.8 mm, bowl 1.00, 10 deg
+ 5708 other  desk24    pro20    hard   1  blur=.6 blur_corner=.8                                                         yes   0.641  0.702 0.733      3  115  3.51, 216 mm  0.60 / 0.80, +1.7 mm, bowl 0.21, 7 deg
+ 5709 other  desk24    pro20    fair   1  blur=.6 blur_corner=.8                                                         yes   0.693  0.757 0.757      1   78  3.55, 216 mm  0.60 / 0.80, -0.6 mm, bowl 0.05, 6 deg
+ 5710 other  desk24    pro20    hard   1  quiet=2.5 quiet_colour=3 lift=.5 curve=.3 sharp=1.5                            yes   0.494  0.768 0.772     30  372  3.66, 207 mm  1.12 / 1.47, -4.7 mm, bowl 0.24, 10 deg
+ 5711 other  desk24    plain15  hard   1  quiet=2.5 quiet_colour=3 lift=.5 curve=.3 sharp=1.5                            yes   0.790            -      0   45  5.02, 162 mm  1.19 / 1.57, +0.5 mm, bowl 0.40, 8 deg
+ 5712 other  desk24    pro20    hard   1  paired=1                                                                       yes   0.601  0.854 0.854      1   99  3.65, 210 mm  1.31 / 1.45, -2.3 mm, bowl 0.30, 6 deg
+ 5713 other  desk24    pro20    hard   1  paired=2                                                                       yes   0.499  0.762 0.814      4  196  3.63, 208 mm  1.22 / 1.42, -4.0 mm, bowl 0.19, 11 deg
+ 5714 other  desk24    plain15  hard   1  paired=2                                                                       yes   0.883            -      0   44  5.19, 157 mm  1.14 / 1.72, +4.3 mm, bowl 0.20, 4 deg
+ 5715 other  desk24    pro20    hard   3  blur=1.7 blur_corner=2.1                                                       yes   0.425  0.779 0.862      3  358  3.47, 218 mm  1.70 / 2.10, +4.2 mm, bowl 0.29, 9 deg
+ 5721 maker  desk24    main20          1  all cheap mid=.7 side=1.0                                                      yes   0.796            -      0   44  3.56, 216 mm  
+ 5722 maker  desk24    main20          1  all cheap mid=1.35 side=2.0                                                    yes   0.556  0.658 0.761     13  237  3.78, 203 mm  
+ 5723 maker  desk24    main20          1  all cheap mid=1.5 side=2.25                                                    no    0.430  0.580 0.580      6  190  3.76, 204 mm  
+ 5724 maker  desk24    main15          1  all cheap mid=1.5 side=2.25                                                    yes   0.723  0.846 0.846      1  110  5.24, 159 mm  
+
+THE FOURTH LIST (fourth.jobs, written before it was run): 2 lines, 2 read, 0 with wrong bytes
+
+ seed camera screen    phone    kind   n  put in                                                                         read  first         then rounds    s    px, from     soft
+ 5303 other  desk24    pro20    fair   1  hz=200 lit=.3                                                                  yes   0.835            -      0   37  3.82, 201 mm  0.91 / 1.41, +0.5 mm, bowl 0.17, 5 deg
+ 5703 other  desk24    pro20    hard   1  f=3982 wide=5544 high=4032 photosite=1.722 blur=2.41 blur_corner=2.97          yes   0.457  0.666 0.760      5  247  5.09, 213 mm  2.41 / 2.97, +0.3 mm, bowl 0.12, 6 deg
+
+THE FIFTH LIST (fifth.jobs, written before it was run): 4 lines, 3 read, 0 with wrong bytes
+
+ seed camera screen    phone    kind   n  put in                                                                         read  first         then rounds    s    px, from     soft
+ 5311 other  desk24    plain15  fair   1  hz=200 lit=.3 soft_edge=.01 open=.0083                                         no        -            -      -    4  5.11, 161 mm  0.89 / 1.33, +1.5 mm, bowl 0.04, 1 deg
+ 5311 other  desk24    plain15  fair   1  hz=200 lit=.3 soft_edge=.01 open=.0083 reader=desk/mended                      yes   0.917            -      0   46  5.11, 161 mm  0.89 / 1.33, +1.5 mm, bowl 0.04, 1 deg
+ 5312 other  desk24    pro20    hard   1  hz=200 lit=.3 soft_edge=.01 open=.0083                                         yes   0.562  0.782 0.786      3  142  3.59, 213 mm  1.34 / 1.59, -0.9 mm, bowl 0.27, 6 deg
+ 5312 other  desk24    pro20    hard   1  hz=200 lit=.3 soft_edge=.01 open=.0083 reader=desk/mended                      yes   0.578  0.799 0.799      2  168  3.59, 213 mm  1.34 / 1.59, -0.9 mm, bowl 0.27, 6 deg
+
+TRIED FIRST, to see that the camera works; not counted: 1 lines, 1 read, 0 with wrong bytes
+
+ seed camera screen    phone    kind   n  put in                                                                         read  first         then rounds    s    px, from     soft
+    1 other  desk24    pro20    middle 1  -                                                                              yes   0.821            -      0   34  3.66, 210 mm  0.97 / 1.25, +0.0 mm, bowl 0.10, 4 deg
