@@ -111,6 +111,8 @@ def word(x):
     if x is None:
         return '–'
     a, r = asked(x), f"{x['rounds']} round{'' if x['rounds'] == 1 else 's'}"
+    if x['late']:                                                   # stopped by the limit: the reader had said neither "read" nor "not read"
+        return f"**stopped for time** after {x['seconds']} s, not ended ({a:.3f})"
     return f"{'yes' if x['read'] == 'yes' else '**no**' if x['read'] == 'no' else '**' + x['read'] + '**'}, " + ('at once' if a is None and not x['rounds'] else f'{a:.3f}, {r}' if a is not None else r) + f", {x['seconds']} s"
 
 
