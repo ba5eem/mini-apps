@@ -1,0 +1,196 @@
+What the facts in facts.md rest on.  Collected on 25 December 2026.
+
+PUBLISHED BY OTHERS unless a line says otherwise.  "Computed" means worked out here (falloff.py).  "Inferred" means that it follows from a rule, and nobody was found who says it of that phone.
+No phone was in our hands.  No raw photo of our code exists.  No photo of other people was kept.
+Trust: HIGH the maker says it about its own product.  MIDDLE one careful tester, or a maker of apps about the phone.  LOW a forum post, one user, or only the search engine's quotation ("excerpt") was seen.
+Plain raw = Apple's "Bayer RAW".
+
+
+1. PLAIN RAW FROM THE MAIN CAMERA, SINCE iOS 10
+
+  "Bayer RAW was introduced in iOS 10 and is supported on a wide range of devices.  Apple ProRAW was introduced in iOS 14.3 and is supported on iPhone 12 Pro and iPhone 12 Pro Max."   HIGH
+    Apple, talk 10160 of 2021   https://developer.apple.com/videos/play/wwdc2021/10160/
+  "RAW is only supported when using the photo format, the preset photo"; "anything with a 12-megapixel camera is where you can do RAW photos"; "It's a 10-bit sensor RAW packaged in 14 bits per pixel".   HIGH (2016; one tester finds 12 bits today, part 4)
+    Apple, talk 501 of 2016   https://developer.apple.com/videos/play/wwdc2016/501/
+  "Third, Bayer RAW photos.  RAW gives you minimally processed data straight from the sensor."   HIGH.  Note "minimally", not "un-".
+    Apple, talk 304 of 2026   https://developer.apple.com/videos/play/wwdc2026/304/
+  Plain raw "bypasses the advanced processing that the image-capture pipeline provides".   HIGH
+    https://developer.apple.com/documentation/avfoundation/capturing-photos-in-raw-and-apple-proraw-formats
+  "Every iPhone since the iPhone 6S supports Bayer RAW capture."   MIDDLE to HIGH, makers of Halide, on the iPhone Air   https://www.lux.camera/requiem-iphone-air/
+    (The makers of Bayer Cam say "back to the iPhone 4s".  It doesn't matter for the 12 and later.)
+
+
+2. THE RULES: ONE CAMERA, NO ZOOM, 12 MEGAPIXELS, NO PRO NEEDED
+
+  Only from a single camera: "Bayer RAW is only supported on single-camera AVCaptureDevices, like wide and tele.  Apple ProRAW is supported on all devices, including dual wide-, dual-, and triple-camera devices
+    that seamlessly switch".   HIGH   https://developer.apple.com/videos/play/wwdc2021/10160/
+  No zoom, and "speed" rather than quality: "the videoZoomFactor of the source device and the videoScaleAndCropFactor of the photo output's video connection must both be 1.0"; photoQualityPrioritization must be Speed.
+    MIDDLE to HIGH: Apple's own file AVCapturePhotoOutput.h (iOS 26.5 and 27.0), read in somebody's copy   https://github.com/xybp888/iOS-SDKs
+  Never straightened, never made better: "Bayer RAW photos may not be processed by definition"; same file.   MIDDLE to HIGH
+  12 megapixels also on the 48-megapixel cameras:
+    "We sadly cannot take 48 megapixel Process Zero photos due to system limitations"; "we do not get 48 raw sensor data from iOS".   MIDDLE to HIGH, makers of Halide   https://www.lux.camera/process-zero-manual/
+    "On quad-pixel 48MP cameras, the camera bins that Bayer RAW.  Apple says full sensor resolution is available as ProRAW, and it documents no 48MP Bayer route."   MIDDLE, maker of M-MODE, who quotes an Apple engineer's answer
+      https://m-mode.cam/resources/field-notes/raw-8-raw-9-proraw   (the answer itself, https://developer.apple.com/forums/thread/825883, refused our reader)
+    "RAW format is limited to 12MP and requires iPhone 6s or newer."   MIDDLE to HIGH, makers of Reeflex   https://apps.apple.com/us/app/pro-camera-reeflex/id1550960155
+    One developer asked an iPhone 15 for more and still got 12.   LOW, excerpt   https://developer.apple.com/forums/thread/715452
+  No Pro needed: "iPhones - pro or not - can also take 'Real' RAW files".   MIDDLE to HIGH   https://www.lux.camera/process-zero-manual/
+    "the Duo (and the rest of the non-Pro iPhones), only support native, Bayer RAWs".   MIDDLE to HIGH   https://www.lux.camera/iphone-duo-camera-review/
+  Which 0.5x cameras have 48 megapixels: 16 Pro, 17, 17 Pro, 18 Pro, Duo.  "the ultra wide camera on iPhone 17" (Apple, talk 304 of 2026); "48MP Fusion Ultra Wide" (Apple's lists).   HIGH
+    https://www.apple.com/iphone-17/specs/   https://www.apple.com/iphone-18-pro/specs/   https://www.apple.com/iphone-duo/specs/
+    The 16's has 12: "12MP Ultra Wide: 13 mm, f/2.2 aperture and 120 degree field of view, 100% Focus Pixels".   HIGH   https://www.apple.com/iphone-16/specs/
+
+
+3. PLAIN RAW FROM THE 0.5x CAMERA, SINCE iOS 15, iPHONE 12 ON
+
+  "On the iPhone 12, 12 mini, iPhone 12 Pro and 12 Pro Max, the standard (Bayer) RAW format is now available on all lenses - including the 0.5x Ultra Wide and the front-facing Selfie lens!"  For the 13, 13 mini,
+    13 Pro and 13 Pro Max "also available on all lenses".   MIDDLE to HIGH, makers of ProCamera, 2021
+    https://procamera-app.com/en/blog/whats-new-in-procamera-v15-0-raw-10-bit-heic-design-revamp/
+  "On iPhone 11 and earlier, RAW is not supported on the Ultra Wide camera."   MIDDLE to HIGH, makers of Reeflex   https://apps.apple.com/us/app/pro-camera-reeflex/id1550960155
+  Before iOS 15: "At this time, iOS does not support RAW on that camera" (iPhone 11 Pro, 2019).   MIDDLE to HIGH   https://9to5mac.com/2019/09/30/halide-camera-app-iphone-11-update/
+  Adobe's list of cameras whose .dng files it has set itself up for.  It has a line for the 0.5x ("Ultrawide") camera, extension DNG, of: 12, 12 mini, 12 Pro, 12 Pro Max, 13, 13 mini, 13 Pro, 13 Pro Max, 14, 14 Plus, 14 Pro,
+    14 Pro Max, 15 Plus, 15 Pro, 15 Pro Max, 16, 16 Plus, 16 Pro, 16 Pro Max, 17, 17 Pro, 17 Pro Max, 18 Pro, 18 Pro Max, Duo.  The plain 15 has no line (nor has its main camera, so the list has a hole there).   HIGH that such files exist
+    https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html
+    What it shows: phones without "Pro" cannot make ProRAW, so a .dng from their 0.5x camera must be plain raw, or put together by an app.  Inferred, MIDDLE to HIGH.  For the Pros the line may mean ProRAW only.
+  AGAINST IT.  Adobe: the ultrawide camera of the 12 Pro and 12 Pro Max can't take DNG in Lightroom, "caused by an underlying iOS camera system issue".   HIGH for Lightroom, conflicts with ProCamera
+    https://helpx.adobe.com/lightroom/mobile/troubleshoot/editing-and-preset-issues/ultrawide-lens-wont-capture-dng.html
+  Measured: 15 Pro, part 4.
+
+
+4. MEASURED BY ANOTHER APP MAKER ON ONE iPHONE 15 PRO (iOS 26.5.2, 71 files)   all MIDDLE: careful, one person, one phone
+
+  The open app RAWForge and its notes   https://github.com/tangericm/RAWForge   docs/capture-findings.md, docs/research/dng-writing.md, docs/research/ios-raw-viability.md, issue 14
+    "True Bayer RAW on all three rear sensors; 12 MP only, 48 MP structurally unavailable".  The file says "Color Filter Array", one number a photosite, 4224 x 3024 stored, 4032 of it picture ("192 padding columns to crop"; from column 96 on the 0.5x camera).
+    2x "cannot be captured in RAW at all.  Setting videoZoomFactor != 1.0 succeeds silently and then kills the process at capture".
+    Burst: "maxBracketedCapturePhotoCount is 8 on all three sensors".  Gap "max(33.4 ms, exposure)"; eight span 303 ms.  One by one: "233-500 ms per frame".  Changing the camera: "370-400 ms".
+    Lowest ISO "1x 55, 0.5x 32, tele 18"; useful to "8-9x each sensor's base ISO", above it "pure digital gain".  Time 1 s down to about 1/66,000 s, as the phone states it.
+    Colour order: "1x is BGGR while 0.5x and tele are RGGB".
+    Black "528, identical on all three sensors" (a dark photo gave 527.26).  White is declared as 4095 "but the wide sensor's mass saturation was measured at raw 3567".
+    White balance "is an annotation, not a transformation".
+    Still to be done by the reader, written in the file: FixVignetteRadial (dark corners) on each camera; WarpRectilinear2 (bend) on the 0.5x camera only.  "nothing has been applied to the payload".
+      k0..k4   1x  3.2396 -4.1549 11.2457 -14.1997 7.0304     0.5x  3.3654 4.7727 11.3054 -27.3820 14.3737     tele  0.2275 0.1811 0.4881 -1.4762 0.8269
+      bend, 0.5x   1.003484 0 0.115341 0 -0.659395 (the format has room for more numbers than the notes give, so we did not work the bend out)
+    "noise reduction applied" is 0/0 in plain raw, which the format's rules call "unknown", not "none".
+    Not measured there: anything near, focus photosites, sharpness.
+  COMPUTED from k0..k4 (falloff.txt): the corner of the photo is 7.4 (0.5x), 4.2 (1x), 1.25 (tele) times too dark; the corner of our code 3.9 or 2.1 at 0.5x.
+  A second read-out of a 15 Pro agrees on ISO 32 and 55, f/2.2 and 4032 x 3024, and says 1/71,000 s.   MIDDLE   ../nearer/sources2.txt
+
+
+5. WHICH 0.5x CAMERAS FOCUS NEAR, AND WHERE THE MAIN CAMERAS BEGIN
+
+  Apple's list "Models that support macro photography": 13 Pro, 13 Pro Max, 14 Pro, 14 Pro Max, 15 Pro, 15 Pro Max, 16, 16 Plus, 16 Pro, 16 Pro Max, 17, 17 Pro, 17 Pro Max, 18 Pro, 18 Pro Max, iPhone Duo.   HIGH
+    https://support.apple.com/en-us/guide/iphone/aside/iph8dc3af8c0/27/ios/27
+  "as close as 2 centimeters.  Camera will automatically switch to the Ultra Wide camera".   HIGH   https://support.apple.com/guide/iphone/take-macro-photos-and-videos-iphfaacf2eb0/ios
+  Main camera: 12 Pro 12 cm, 12 Pro Max 15 cm: "the Pro Max focusing at a minimum distance of 15 centimeters compared to 12 on the Pro".   HIGH, Apple, talk 10047 of 2021   https://developer.apple.com/videos/play/wwdc2021/10047/
+    13 Pro 15 cm, 14 Pro 20 cm.   MIDDLE to HIGH, makers of Halide   https://www.lux.camera/iphone-14-pro-camera-preview-the-hardware-changes/
+    15 Pro 20 cm; Air 5 cm nearer than the 17 Pro; others not found: ../zoom/sources.txt
+  An app reads it from the phone, in millimetres, -1 if unknown.   HIGH   https://developer.apple.com/documentation/avfoundation/avcapturedevice/minimumfocusdistance
+
+
+6. SEVERAL IN ONE PRESS
+
+  "we do support RAW brackets, so you can take a bracket of three RAW images".   HIGH   https://developer.apple.com/videos/play/wwdc2016/501/
+  The largest number depends on size and format, and Apple names none.   HIGH   https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/maxbracketedcapturephotocount
+  Raw bursts have their own call.   HIGH   https://developer.apple.com/documentation/avfoundation/avcapturephotobracketsettings
+  Each photo with its own time and ISO.   HIGH   https://developer.apple.com/documentation/avfoundation/avcapturemanualexposurebracketedstillimagesettings
+  Get ready beforehand, or the first press is slow.   HIGH   https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/setpreparedphotosettingsarray(_:completionhandler:)
+  15 Pro: eight, 33 ms apart.   MIDDLE   part 4
+  17 Pro Max, iOS 27: "Shutter press to frame 0.05s (0.27s for a 3-frame bracket)"; "In a bracket, they are 0.1 to 0.25s apart".   MIDDLE, maker of M-MODE, one phone   https://m-mode.cam/resources/field-notes/raw-8-raw-9-proraw
+  The two testers differ (0.03 s against 0.1 to 0.25 s).  Other phone, other settings.  Why: not found.
+
+
+7. HOLDING TIME, ISO, FOCUS AND CAMERA
+
+  setExposureModeCustom "locks exposure duration and ISO at explicit values"; for a photo to keep them the quality setting must be "speed".   HIGH
+    https://developer.apple.com/documentation/avfoundation/avcapturedevice/setexposuremodecustom(duration:iso:completionhandler:)
+  setFocusModeLocked: "Locks the lens position at the specified value".   HIGH   https://developer.apple.com/documentation/avfoundation/avcapturedevice/setfocusmodelocked(lensposition:completionhandler:)
+  The joined cameras can't do either, and what is locked "may change when the device switches from one camera to another".   HIGH
+    https://developer.apple.com/documentation/avfoundation/avcapturedevice/devicetype-swift.struct/builtintriplecamera
+  The 0.5x camera by itself, iOS 13 on.   HIGH   https://developer.apple.com/documentation/avfoundation/avcapturedevice/devicetype-swift.struct/builtinultrawidecamera
+  18 Pro: a call that sets the lens opening too (iOS 27).   MIDDLE to HIGH, Apple's file AVCaptureDevice.h in somebody's copy   https://github.com/xybp888/iOS-SDKs   and   https://www.lux.camera/halide-aperture-update/
+  That 1/40 s at low ISO is better for us than 1/120: ours, simulated, E46 in ../../log.md
+
+
+8. IN MEMORY ONLY
+
+  "If you requested photo capture in a RAW format ... you can use this property to access the underlying sample buffer".   HIGH   https://developer.apple.com/documentation/avfoundation/avcapturephoto/pixelbuffer
+  ".fileDataRepresentation ... Or optionally, get a pixel buffer with the RAW pixel data".   HIGH   https://developer.apple.com/videos/play/wwdc2021/10160/
+  fileDataRepresentation() on raw "returns the data in the industry-standard DNG file format"; Apple's example keeps it in a temporary file, and putting it in the library is a request of its own.   HIGH
+    https://developer.apple.com/documentation/avfoundation/capturing-photos-in-raw-and-apple-proraw-formats
+  A small open app writes the .dng to its own folder and "bypasses the system PHPhotoLibrary".   LOW to MIDDLE   https://github.com/scodes73/rawPipeline
+  25.5 MB a photo: COMPUTED, 4224 x 3024 numbers of 2 bytes.
+
+
+9. APPS, as their pages in the US App Store read on 25 December 2026   (what a maker says of its own app: HIGH that it says so, not tried by us)
+
+  Bayer Cam          "entirely dedicated to raw Bayer capture"; "The app is entirely free to use, with unlimited captures"; by default only the .dng is written; "camera switcher, focal length, f-stop, manual/auto ISO and shutter speed controls".
+                     Version 2.2 knows the Duo.   https://apps.apple.com/us/app/bayer-cam/id6741800805
+                     "Tap the focus control to lock focus at its current position.  Press and hold, and swipe up or down to finely adjust it."; "Typically, the Ultra-Wide camera has the shortest MFD [nearest focus]"; "a 12-bit DNG file"
+                     https://bayercam.com/app-fundamentals   https://bayercam.com/advanced-settings
+  Truly Simple RAW   "takes RAW photos and nothing else.  Each one is saved straight to your photo library as a DNG file, without the iPhone's usual smoothing, sharpening, and brightening".  Free, iOS 18.   https://apps.apple.com/app/id6773828027
+  Halide Mark III    paid ($19.99 a year or $69.99 once were listed), 7 days free; "RAW-Only" does "not save a JPEG"; Process Zero saves "both the raw sensor data and a Process Zero JPG or HEIC".
+                     https://apps.apple.com/us/app/id885697368   https://www.lux.camera/process-zero-manual/
+  M-MODE             $12.99, iOS 26.  "keeps the DNG exactly as shot"; "by default the untouched RAW stays in Files".   https://apps.apple.com/us/app/m-mode-street-photography/id6835585356
+  Reeflex            free with things to buy, iOS 18.   https://apps.apple.com/us/app/pro-camera-reeflex/id1550960155
+  ProCamera          "Free, In-App Purchases", 7 days of everything.   https://apps.apple.com/us/app/procamera-professional-camera/id694647259
+  Simple RAW Camera  free with advertising, $4.99 without; by mail or by cable.   https://apps.apple.com/us/app/simple-raw-camera/id1286921686
+  Project Indigo     free; up to 32 raw photos put together; its .dng is "stored before demosaicking, i.e. 1 color per pixel instead of 3", but "merged but still (nearly) raw"; the store page speaks of dark corners and noise treated.
+                     https://apps.apple.com/us/app/project-indigo/id6742591546   https://research.adobe.com/articles/indigo/indigo.html
+  RAWForge           free, but only as source code: needs a Mac.   https://github.com/tangericm/RAWForge
+  Others with "RAW" in the name (RawCam, f/64) were seen in the store and not opened.
+
+
+10. PLAIN RAW AND NEAR, TOGETHER: THE WEAK SPOT
+
+  FOR.  Halide's makers on the 13 Pro: Macro Mode picks the camera that focuses nearest and holds the focus at its nearest point; "RAW files are ... left untouched and unprocessed.  That means that shooting in pure RAW will just give you the
+    extra control of Macro Mode".   MIDDLE   https://www.lux.camera/iphone-macro-camera-a-big-day-for-small-things/
+    Indigo: "Enable Macro from the viewfinder" and "Macro mode can be enabled explicitly from the viewfinder"; the app's photos are built from raw ones.  That its .dng can be had in Macro is inferred.   MIDDLE   https://apps.apple.com/us/app/project-indigo/id6742591546
+    Apple's rules name no nearest distance for plain raw.
+  AGAINST.  A 13 Pro owner on Lightroom's camera: "Whenever I try to take a macro wide shot using the wide lens it doesn't save at all when I'm in DNG mode but as soon as focus further back it does work".  Adobe: "The lack of Macro functionality in the
+    UW lens in Lightroom Mobile's camera is a platform issue".   LOW to MIDDLE, 2022 to 2024
+    https://community.adobe.com/t5/lightroom-ecosystem-cloud-based-bugs/p-iphone-ultra-wide-macro-capture-issues-with-lr-mobile-in-app-camera/idi-p/12629191
+
+
+11. ProRAW: FILLED IN, PUT TOGETHER, CLEANED
+
+  "may be generated from multiple demosaiced exposures combined with image fusion"; "Because they are low noise and already demosaiced".   HIGH   https://developer.apple.com/videos/play/wwdc2021/10160/
+  "Compared to photos taken in Bayer RAW format, the system demosaics and partially processes Apple ProRAW photos."   HIGH   https://developer.apple.com/documentation/avfoundation/avcapturephotooutput/isappleprorawenabled
+  Pro phones only, iOS 14.3; "Only photos that you take with the main camera at 1x can be saved 48 MP.  Ultra Wide, Telephoto, Night mode, flash, and macro photos can only be saved at 12 MP."   HIGH, page of April 2024, older than the 16 Pro   https://support.apple.com/en-us/119916
+  A ProRAW file of a 12 Pro Max: "Photometric Interpretation: Linear Raw", "Noise Reduction Applied: 0.9499999881".   MIDDLE, one file   https://gist.github.com/robin-francois/9f69e1c6a13e05659141f3b225bac087
+    What the scale means (0 none, 1 the ideal amount, 0/0 unknown) is from the format's own rules, as RAWForge quotes them in part.   MIDDLE
+  "ProRAWs store pixel values after the demosaic step"; the noise cleaning of Deep Fusion can't be taken out later; plain raw "still captures more detail at times, but at the expense of a bit of noise"; 25 MB against 12 MB.   MIDDLE to HIGH, 2020   https://www.lux.camera/understanding-proraw/
+  "there is a baseline level of processing and noise reduction you can't control".   MIDDLE to HIGH, 2026   https://www.lux.camera/iphone-18-pro-review/
+  17 Pro Max, dark room, ISO 2499, flat grey: plain raw 0.0127, ProRAW 0.0013.  ProRAW used "10 to 27 times the set exposure time" in dim light in other runs.   MIDDLE, one phone, brightness and colour not told apart   https://m-mode.cam/resources/field-notes/raw-8-raw-9-proraw
+  How much finer colour detail goes: NOT FOUND.
+
+
+12. THE FILE, OUT OF THE PHONE
+
+  "You can share the original unedited ProRAW photo, which has the .dng file extension.  And if you edit the photo in the Photos app, you can also share the edited version, which has the .jpg file extension"; "The Mail app automatically converts the ProRAW file to a
+    smaller JPG file"; AirDrop: "Tap on Options and turn on All Photos Data before you share"; "use Image Capture on Mac or the Windows Photos app"; "File > Export > Export Unmodified Original".   HIGH for ProRAW, inferred for plain raw   https://support.apple.com/en-us/119916
+  "tap Current to prevent a file format conversion, or tap Most Compatible and files may convert to JPEG"; "Turn on All Photos Data to share the original file ... (available with AirDrop only)".   HIGH   https://support.apple.com/guide/iphone/share-iphf28f17237/ios
+  "Import your images directly to a folder on your Mac with Image Capture."   HIGH   https://support.apple.com/en-us/120267
+  The traps gathered on one page, checked by its author on 10 December 2026.   MIDDLE, sells a transfer app   https://getgreyspace.com/en/guides/iphone-raw-photos-to-mac/
+  A user: All Photos Data "will transfer the DNG, the sidecar file and the JPEG to your Mac".   LOW, excerpt   https://discussions.apple.com/thread/254101385
+  "Transfer to Mac or PC", Keep Originals.   LOW, excerpt
+  Whatever draws a raw photo changes it: "The colorNoiseReductionAmount property now has no effect, because the CoreML model handles color noise reduction automatically" (RAW 9, which an app must choose; iOS 27).   HIGH   https://developer.apple.com/videos/play/wwdc2026/305/
+
+
+13. OTHER TRAPS
+
+  Colour tint at the sides of the 17 Pro Max's telephoto photos in plain raw: "Not corrected, 1.5x red and blue over green".   MIDDLE   https://m-mode.cam/resources/field-notes/raw-8-raw-9-proraw
+  A light band: "all telephoto images shot in native RAW have this light band artifact on the left side of the frame" (17 Pro, iOS 26).   MIDDLE   https://www.lux.camera/iphone-17-pro-camera-review-rule-of-three/
+  "I dug into old RAWs shot in iOS 26 and compared them to ones shot on iOS 27, and it seems Apple has fine tuned its anti-vignetting."   MIDDLE   https://www.lux.camera/iphone-18-pro-review/
+  "In native raw captures, we see more color fringing than years ago; it's just very well processed out of your shot" (16 Pro).   MIDDLE   https://www.lux.camera/the-iphone-16-pro-camera-review-control/
+  Focus photosites.  14 Pro main: "The Masked PDAF includes a new double metal pattern for each 2x2 pixel group" and two light-catchers in each photosite "across the entire array".  0.5x camera: 14 Pro "12MP, 1.4 um pixel size ... Masked PDAF plus full array dual
+    photodiode", 13 Pro "12MP, 1.0 um pixel size and Masked PDAF".   MIDDLE to HIGH, a laboratory that opens chips   https://www.techinsights.com/blog/apple-iphone-14-image-sensor-preliminary-analysis
+    ("Masked PDAF" = photosites partly covered by metal to measure focus.)
+  18 Pro Max main: "four shared pixels, each with dual photodiodes", "a Quad Bayer color filter", "gapless on-chip lenses".   MIDDLE to HIGH, same laboratory   https://www.techinsights.com/blog/iphone-18-pro-max-sony-imx905-sensor-technology
+    One lens over four photosites is not said there in so many words.
+  Apple's lists: 0.5x camera of the 16 "100% Focus Pixels"; of the 17, 18 Pro and Duo "Hybrid Focus Pixels".   HIGH   pages of part 2
+  Sensor pictures as video, 17 Pro Max: "12-bit packed Bayer frames of 4224x3024 (12MP, binned), 16.7ms apart at 60fps", with "temporal noise reduction and white balance applied"; "softer".   MIDDLE   https://m-mode.cam/resources/field-notes/raw-8-raw-9-proraw
+    ProCamera records them on the 17 Pro and 18 Pro, on an outside drive only.   HIGH   https://apps.apple.com/us/app/procamera-professional-camera/id694647259
+
+
+14. LEFT ALONE BECAUSE THEY REFUSED AN AUTOMATIC READER
+
+  Apple's developer forum (threads 715452, 658076, 769268, 825877, 825883, 853978), help pages of ProCamera, dpreview.com, a page on Medium, and support.apple.com/102468 and /120534.  What is quoted from the forum above comes from the search engine's excerpts or from others who quote it.

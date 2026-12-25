@@ -11,7 +11,7 @@ A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographe
 To try it for real:
 
 1. Open `show.html` on another screen and press the blue button. The page says how to take the photo.
-2. `python3 crooked/read.py photo.heic out.bin`, with all the photos you took of it. If that doesn't read it, try `python3 reader/read.py` with the same photos: it reads some that the first can't, a laptop's screen above all (E62).
+2. `python3 trust/read.py photo.heic out.bin`, with all the photos you took of it. It is the one reader for close-ups, for a desk monitor and for photos from 20 cm. In simulation it read all that the readers before it read (E68, E72). Only a flickering backlight and some older TVs need `desk/mended/read.py` in its place.
 3. If it isn't read: `python3 explain/explain.py photo.heic --failed` says what it saw. Keep the photo either way.
 
 A phone needs the camera that focuses up close: 13 Pro, 14 Pro, 15 Pro, any 16 but the 16e, 17, 17 Pro or 18 Pro (E44).
@@ -63,11 +63,14 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `check/` | A separate check of all this, with harder pretend photos (E33), and the same for 2× photos (E36) |
 
 | `finer/` | Four times as many cells on the same 375 page pixels (E45) |
-| `crooked/` | The close-up reader to use: also for photos that the phone has not straightened evenly (E57) |
+| `trust/` | **The reader to use**, near and far: it learns place by place how far to trust its guesses (E66 to E68, E72) |
+| `crooked/` | The close-up reader before it: also for photos that the phone has not straightened evenly (E57) |
 | `explain/` | Says in words what went wrong with a photo of the page, when it can't be read (E56, E58) |
 | `worst/` | Every flaw at once, with one, three and six photos, and raw ones (E59), and counts written down before they were run (E61, E63) |
 | `reader/` | One reader for both codes, near and far, that also stands a bend (E60), and an attack on it (E62) |
 | `desk/` | A desk monitor or a TV with the ordinary 1× camera (E64), and an attack on that (E65) |
+| `zoom/` | The 2× button from 20 cm (E70), and an attack on that (E71) |
+| `shape/` | Two ideas for photos with soft colour, worked out and put away (E69) |
 | `rough/` | Troubles of real photos that the other pretend cameras leave out (E47), and the count at the time an iPhone picks by itself (E50, E53) |
 | `other-camera/` | A second pretend close-up camera, written without looking at the first, to see whether the reader depends on it (E51) |
 | `real/`, `real2x/`, `realnoise/` | How soft and how noisy real iPhone photos are, measured on photos others have published (E37 to E39) |

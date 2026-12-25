@@ -21,7 +21,7 @@ It is not safe yet, for four reasons.
 
 The flicker, and the TV that is set up, could be mended afterwards. See "Two small mends" below.
 
-**To try it for real:** a 24 or better a 27-inch 1080p monitor, turned up bright, with Windows and the browser at 100%. Show p100 with `../show.html`. If the view jumps and a small flower appears when you come near, tap the flower, so that the phone stays with its 1× camera. If it jumps and there is no flower, turn Macro Control on in Settings, Camera, and look again. (This page used to say "turn Macro Control off". That was wrong: it takes the flower away.) Go as near as it focuses sharply, with the whole code and some white round it in the photo. Then `python3 mended/read.py photo.heic out.bin`. Keep the photo, read or not.
+**To try it for real:** a 24 or better a 27-inch 1080p monitor, turned up bright, with Windows and the browser at 100%. Show p100 with `../show.html`. If the view jumps and a small flower appears when you come near, tap the flower, so that the phone stays with its 1× camera. If it jumps and there is no flower, turn Macro Control on in Settings, Camera, and look again. (This page used to say "turn Macro Control off". That was wrong: it takes the flower away.) Go as near as it focuses sharply, with the whole code and some white round it in the photo. Then `python3 ../trust/read.py photo.heic out.bin`, the newest reader, which reads what the reader of this count reads (`../trust/other/`). If it fails on a TV or with a flickering backlight, try `python3 mended/read.py`. Keep the photo, read or not.
 
 ## The count
 

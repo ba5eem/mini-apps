@@ -1,0 +1,10 @@
+SIMULATED.  Noise that was put in and that table.py finds, amplitude for each cycle a pixel, % of white x pixel, at 0.05 0.07 0.1 0.125 0.15 0.2
+iphone_3_0011_gt.jpg c3.0        Y    put in 1.00 1.00 1.00 1.00 1.00 1.00   found 1.43 1.39 1.36 1.32 1.25 1.20
+iphone_3_0011_gt.jpg c3.0        R-Y  put in 1.48 0.97 0.40 0.15 0.05 0.00   found 3.15 2.45 1.90 2.44 2.62 2.88
+iphone_3_0011_gt.jpg c3.0        B-Y  put in 1.48 0.97 0.40 0.15 0.05 0.00   found 3.32 2.50 1.82 2.21 2.38 2.61
+iphone_3_0011_gt.jpg c3.0-noisy  Y    put in 3.00 3.00 3.00 3.00 3.00 3.00   found 3.54 3.44 3.49 3.42 3.37 3.35
+iphone_3_0011_gt.jpg c3.0-noisy  R-Y  put in 3.70 2.43 1.00 0.38 0.11 0.01   found 5.95 4.35 2.61 2.29 2.37 2.60
+iphone_3_0011_gt.jpg c3.0-noisy  B-Y  put in 3.70 2.43 1.00 0.38 0.11 0.01   found 6.02 4.40 2.41 2.01 2.08 2.29
+rain_pair_17_0051_gt.jpg c3.0        Y    put in 1.00 1.00 1.00 1.00 1.00 1.00   found 1.37 1.36 1.37 1.35 1.29 1.24
+rain_pair_17_0051_gt.jpg c3.0        R-Y  put in 1.48 0.97 0.40 0.15 0.05 0.00   found 3.81 2.96 2.06 2.31 2.48 2.73
+rain_pair_17_0051_gt.jpg c3.0        B-Y  put in 1.48 0.97 0.40 0.15 0.05 0.00   found 2.97 2.29 1.41 1.18 1.20 1.32

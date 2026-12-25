@@ -1094,3 +1094,13 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **What it means.** 2× is worth trying with a Mac at its exact setting or a 24-inch monitor. It is not a way to be counted on for a tablet, a phone or a Mac at its usual setting. There the close-up did better, also when its colour was made as soft (one photo 3 of 4 screens, the phone's from three). The first look of one real photo at 2×, and one at 1× from the same place, would settle most of it.
 - **Caution.** One to three tries a line. Two pretend cameras that rest on the same few published photos. The width of colour edges in a real 2× photo is not known, and it could be worse than "likely". The fair race was run with the first camera only, one try a line, and its seven lines were chosen after everything else was known.
 - **Files.** `still/zoom/check/README.md`, `results.txt`, `numbers.txt`, `sources.txt`; `still/zoom/glass.jobs`, `glass.jsonl`, `colour-1x.txt`; `still/zoom/README.md`, "What was put right".
+
+### E72. The mended reader on desk monitors and TVs (simulated)
+
+- **Why.** The reader of E68 had been counted on close-ups. The desk monitor of E64 had been counted with the reader of E60. One reader for everything would be simpler, if nothing is lost.
+- **Method.** `still/trust/other/`. A list of 22 photos or sets, written before it was run: seventeen of E64, among them the eight that took the reader of E60 the most work from 20 cm and four that it could not read, and five fresh ones for both readers. The same files for both.
+- **Result.** Each read 18 of 22, and the same 18. No wrong bytes. First looks and slow rounds are the same but for two TV photos that neither reads. Most of these photos have 3.5 to 4.6 camera pixels to a cell, and under 5.2 the newer reader judges an ordinary photo the old way, so this was to be expected.
+- **The limit of 5.2.** The check in E67 thought it too strict. Moved to 3.4 on five of these photos (trials, no count) it changed nothing that matters: the same four read, with 14 slow rounds in all for 13. On four photos with the 2× button it had raised the first look by about 0.05. It stays until a count says otherwise.
+- **What it means.** `still/trust/read.py` is now the one reader, for close-ups, monitors and 20 cm. The mends for a flickering backlight and older TVs (`still/desk/mended/`) are not in it.
+- **Caution.** The colour in these photos is sharper than in published iPhone photos (E71).
+- **Files.** `still/trust/other/README.md`, `results.txt`, `desk.jobs`, `desk.jsonl`, `limit.jsonl`.

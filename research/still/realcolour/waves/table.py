@@ -17,7 +17,7 @@ def load(name):
 V, K = load('waves'), load('ceiling')
 ST = V.ST
 # what waves.py finds for a colour blur that was put in (sigma, results/test.txt); filled from there
-FOUND, PUT = np.array([0, 1.13, 1.56, 2.0, 2.9, 3.55, 9.55]), np.array([0, .90, 1.5, 2.0, 3.0, 3.6, 9.6])
+FOUND, PUT = np.array([0, 1.10, 1.64, 2.0, 2.88, 3.42, 9.42]), np.array([0, .90, 1.5, 2.0, 3.0, 3.6, 9.6])
 F = np.array([.02, .03, .05, .07, .10, .125, .15, .175, .20, .25, .30])
 STEP = np.clip(np.round(ST.BASE * .1), 1, 255).reshape(64)
 g = V.gauss

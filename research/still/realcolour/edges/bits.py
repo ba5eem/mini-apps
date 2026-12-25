@@ -19,6 +19,9 @@ two pictures, which is no fault of the camera).  "growing": over a photo's tiles
 .2 cycles, none of them below 0, and the code's own detail is put in.  Growing is the harsher sum, even the kinder.  Growing is mostly the fault of the measuring: made-up photos with a plain blur and
 plain noise lose half and more of their bits to it too (results/bits-made-up.txt).  So it is no floor for the phone; only what the real photos lose beyond the made-up ones could be the phone's.
 
+"colour noise as before the saving": the sets were saved once more with the colour at half size, which takes half and more of the colour noise beyond .15 cycles (noise-check.txt); here it is
+put back.
+
 What both leave out: clipping, bends, glare.  The photos were chosen for their moire: 1x, one screen pixel to two camera pixels.  A close-up has less moire.
 A payload of 100,128 bytes in 375 x 375 cells is 5.70 bits a cell, before any error correction.
 """
@@ -76,6 +79,14 @@ def growth(tiles):
     return out
 
 
+TAKEN = np.interp(FB, [.05, .10, .16, .20, .25], [1, .79, .52, .44, .35])                # noise-check.txt: how much of the colour noise the saving leaves
+
+
+def whole(noise):
+    """The colour noise as it was before the sets' last saving took its fine part."""
+    return [np.array(noise[0]), np.array(noise[1]) / TAKEN, np.array(noise[2]) / TAKEN]
+
+
 gauss = lambda s: (lambda f: np.exp(-2 * (np.pi * s * f) ** 2))
 C3 = ('Y', 'RY', 'BY')
 fine = lambda q: q['sure'] is not None and q['sure'] <= .6 and .5 < q['gain'] < 1.6 and q['left'] < .97
@@ -105,11 +116,11 @@ if __name__ == '__main__':
                 co = [F[n]['together'][k] for k in ('Y RY', 'Y BY', 'RY BY')]
                 g = growth(F[n]['by_tile'])
                 gr.append(g)
-                b = [[bits(w, [gauss(np.sqrt(s * s + add)) for s in sg], no, co, SPREAD[c], q) for w in CELLS] for add, q in ((0, None), (.67, None), (0, g), (.67, g))]
+                b = [[bits(w, [gauss(np.sqrt(s * s + add)) for s in sg], r, co, SPREAD[c], q) for w in CELLS] for add, r, q in ((0, no, None), (.67, no, None), (0, no, g), (.67, no, g), (.67, whole(no), None))]
                 rows.append(b)
                 print(f"  {n:<20} sigma " + ' '.join(f"{s:.2f}{' ' if o else '*'}" for s, o in zip(sg, own)) + '  even ' + ' '.join(f'{v:5.2f}' for v in b[0]) + '   growing ' + ' '.join(f'{v:5.2f}' for v in b[2]))
             v = np.array(rows)
-            for i, t in enumerate(('even', 'even, .67 px^2 more blur', 'growing', 'growing, .67 px^2 more blur')):
+            for i, t in enumerate(('even', 'even, .67 px^2 more blur', 'growing', 'growing, .67 px^2 more blur', 'even, .67 px^2 more blur, colour noise as before the saving')):
                 print(f'  {st}, {len(M)} photos, {t}: middle (a tenth below to a tenth above)  ' + '   '.join(f'{w}: {np.median(q):.2f} ({np.percentile(q, 10):.2f} to {np.percentile(q, 90):.2f})' for w, q in zip(CELLS, v[:, i].T)))
             g = np.median(gr, 0)
             print(f'  {st}, share of the shown strength that turns up as leftover (root of g), at .05 / .1 / .16 / .2: ' + ';  '.join(f"in {a} from {b}: " + ' '.join(f'{np.sqrt(v):.2f}' for v in g[:, i, j]) for i, a in enumerate(C3) for j, b in enumerate(C3) if np.sqrt(g[:, i, j]).max() > .03))
