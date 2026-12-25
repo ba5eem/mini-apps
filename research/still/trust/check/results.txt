@@ -1,44 +1,192 @@
 A CHECK OF THE READER WITH TRUST BY PLACE (../read.py), BY OTHERS.  All of it is SIMULATED: pretend photos, no real one.
 
-Two did this, and neither made ../.  The first wrote trial.py, take.py, cut.py, vote.py, count.jobs and count2.jobs, ran 41 reads of count.jobs and was cut off; the
-computer was restarted.  The second read those programs again, ran every line that had no result, wrote count3.jobs and table.py, and wrote this.  No list was changed
-after it was written.  No line of a result file was changed, left out or run a second time.
+Four did this, and none of them made ../.
+  The first wrote trial.py, take.py, cut.py, vote.py, count.jobs and count2.jobs, ran 41 reads of count.jobs and was cut off.  The computer was restarted.
+  The second read those programs again, went on with the lines that had no result, wrote count3.jobs, count4.jobs and table.py, and was cut off when two thirds were done.
+  A plain script then ran every line that was left, in the order the second had written down, and added no line of its own.
+  The third read all of it again, checked trial.py, wrote count5.jobs (four reads) and sums.py, drafted most of what stands below, and was cut off before it was written out.
+  The fourth read the programs and the maker's code again, wrote count6.jobs (the two reads of the fifth list that had been stopped for time, once more with three
+  times as long), checked the third's draft against the result files and the kept notes, and wrote this file and README.md afresh from all the lines.
+  Where a part below rests on work of an earlier checker that the fourth did not do again, it says so.
+No list was changed after it was written.  No line of a result file was changed or left out.  Nothing outside this folder was changed.
 
 reader = ../../reader/read.py (version e02e65).  trust = ../read.py (version 6faccc, the one the maker ended with).  crooked = ../../crooked/read.py (72c6cc), which reads
 p100 from near only.  nolimit = ../read.py with ../lab/judge-count.py (a457ff): the version of the maker's count, which has the new steps for every photo, also under 5.2
-camera pixels to a cell.  A version is the first six letters of the SHA-256 of the reader's own files, taken at every read: no reader changed while this ran.
+camera pixels to a cell.  trust-band, trust-settled = trust with one of its steps left out (OFF="band", OFF="settled" in its environment; the maker put those switches in).
+A version is the first six letters of the SHA-256 of the reader's own files, taken at every read: no reader changed while this ran.
 
 How a read is run (trial.py): the reader is a program of its own in a file system of its own.  An empty disk lies over the whole repository and over the folder with
 the true bytes.  It finds a copy of the code, the photo files and a folder to write in.  Its environment is empty.  strace lists every file it opens, every program it
-starts and every connection.  LIMIT=800 seconds.  watch.py runs the reader as it is and keeps its guesses each time the error-correcting code is asked.
+starts and every connection.  LIMIT=800 seconds a read (2400 in the sixth list).  watch.py runs the reader as it is and keeps its guesses each time
+the error-correcting code is asked.
 What is worked out afterwards, with the true bytes:
-  yes / NO     every byte came out right / the reader said "not read".  WRONG BYTES would be written out; it did not happen.
+  yes / NO     every byte came out right / the reader said "not read".  WRONG BYTES would be written out; it did not happen in any read here.
   the number   the share of ALL the code's bits that the guesses carried when the code was first asked after the step on single pixels.  "at once": read before that step.
                p100 needs 0.668 and k100 0.751 on paper; the rounds with the code can make up for a little less.
   r, s         how often the code was asked, and the seconds.  The seconds are rough: one core of a computer that others used, with two to four reads going at a time.
+  *            stopped by the limit of time before the reader had said "read" or "not read".  That is NO RESULT.  It happened twice, in the fifth list; both reads were
+               written down again in the sixth list and run with LIMIT=2400.
 "all": nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4.  time=.0083: a short exposure.  fall=4 lcdscale=1.2: darker edges.  m=4.9: so many camera pixels to a cell
 (the usual close-up has about 5.9).  Words of take.py here: softside, darkside, spot (a lamp mirrored in the screen), cover (something dark lies on the code).
-Every line is ONE try of one photo.  None of this is a rate.
+Every line is ONE try of one photo or one set of photos.  None of this is a rate.
+Said of every number below: SIMULATED = a reader on pretend photos; COMPUTED = worked out from the result files or the kept notes; MEASURED = done on this computer
+with real files (only the deleted file, part 11).
 
 
-1. THE MAKER'S OWN COUNT, LOOKED AT  (computed from its files; nothing was run for this part)
+1. WHAT IT COMES TO
 
-  The lists and the results.  ../count.jobs has 14 lines and ../results/count.jsonl has 28, each job for reader and trust, in the order of the list.  ../count2.jobs has 4
-      lines and ../results/count2.jsonl has 8.  Nothing is missing and nothing is there twice.  Every read ended by "read" or "not read" (exit 0 or 1), none late.
-  The numbers.  The two tables of ../README.md were compared with those files by a program: 36 cells (read or not, the share to two places, rounds, seconds), 0 different.
-      Read: reader 5 of 14 and trust 11 of 14 in the count, 2 of 4 and 3 of 4 in the second list, as it says.
-  Which version was counted.  The trust lines of the count carry version a457ff.  That is the SHA-256 of ../read.py, ../lab/judge-count.py and ../maps.py with reader/'s
-      three files as they are now.  So the counted version is kept, and read.py and maps.py have not changed since.  judge.py now differs from judge-count.py by far()
-      and the four places that ask it, nothing else (diff).  The second list carries 6faccc, the present files.
-  Written first?  ../count.jobs was last saved at 03:51:26 and the first photo of the count was made at 03:54:13.  ../count2.jobs was saved at 06:27:58, its first photo
-      at 06:32:00.  judge.py was saved a last time at 06:28:59, a minute after count2.jobs and three minutes before that photo.  File times, on this computer, 24 December.
-      That one line of count.jobs was changed (soft_raw to careful_raw) before the count began is the maker's own word; the file times do not gainsay it.
-  Not shut in.  ../trial.py runs a reader in the folder of the photos, with the true bytes one folder up, and lists nothing that it opens.  Here it is shut in and
-      listed (WHAT THE READERS OPENED, below), and two photos of that count were read again that way (THE MAKER'S OWN PHOTOS READ AGAIN, below).
+In short (every number is simulated, one try a photo; the parts below have the lines):
 
-2. THE FIRST LIST, count.jobs
+  One photo, or several from the same distance: 29 photos or sets went to both.  trust read 24, reader/ 22.  reader/ read none that trust did not.  trust carried
+      at least as much at the first asking on every one (0.000 to 0.124 more, 0.057 in the middle of 25).  Where both read, trust asked the code 101 times and reader/ 300.
+  Against crooked/ (p100 from near): 22 photos.  trust read 18, crooked/ 14.  crooked/ read none that trust did not.  crooked/ carried more on 6 of 20, by 0.017 to 0.045.
+  No reader gave wrong bytes: not in the 99 reads of the six lists and not in the 9 others.
 
-Written by the first checker before any of its photos was made.  20 photos; p100 close-ups also go to crooked/.  41 of its 54 reads were done before the restart, 13 after.
+  FAULT 1.  A photo from near and one from 20 cm given together (k100).  Five pairs.  reader/ read all five.  trust read two and said "not read" to three
+      (4053 and 4081 on a tablet, 4091 on a usual Mac), though on the first two it had carried more than reader/ when the code was first asked.
+      With its step "band" left out trust read all three of them, in 4, 3 and 6 rounds, where reader/ needed 89, 37 and 149.  Parts 9 and 10.
+  FAULT 2.  read.py deletes the file named last if it does not know its ending: a photo saved as .tif, or any other file.  Measured three times.  Part 11.
+  Smaller.  The limit of 5.2 camera pixels to a cell switches the new steps off for a close-up held one or two centimetres further away, and costs about 0.05 there
+      on 3 of 3 photos (part 12).  The vote on the guesses' moves of the map is not cast "by cells that had no part in it" (part 13).  The words "cut off at the ..."
+      were right on 37 of 48 cuts, and came for a white page with no code on it too, as they do from reader/ (part 17).
+
+On which kinds trust is better than reader/ and crooked/: p100 and k100 from near, one photo or three, on every screen tried, most of all on a tablet or a Mac with
+    everything put in at once and darker edges (read where reader/ did not: 4011, 4073; where crooked/ did not: 4011, 4012, 4022, 4027), also with a bend, a coarse
+    JPEG, the other pretend camera, a photo soft or dark on one side, a raw photo.
+On which it is the same: an ordinary photo from 15 or 20 cm, which it judges as reader/ does (4042, 4046: the same to three places; three photos, 4044: 0.743
+    for 0.739), and easy photos, which take 3 to 10 seconds longer.  A raw photo from 20 cm gets the new steps and carried 0.008 and 0.024 more (4043, 4071);
+    that changed no outcome.
+On which it is worse: a photo from near and one from 20 cm together, if the pair is poor enough to need a third look at the pixels: 3 of 3 lost that reader/ read.
+    Why: the step "band" counts the near photo's pixels as noisier and leaves the far photo's as they were (part 10).
+Against crooked/ it carries 0.040 to 0.045 less on close-ups held a little further away (the limit of 5.2), but lost no read by that here.
+
+So: beside ../../reader/, not yet in place of it.  For one photo or several from the same distance trust is the better reader, and better than crooked/ too.
+For a near and a far photo together reader/ is, until "band" is mended.  And the deleting has to be mended before the owner is told to use it.
+trust/read.py should be the one reader named in the instructions ONLY AFTER those two mends, and after the mended program has read the pairs again.
+Both mends are small; neither was made or tried here.
+
+
+2. ARE THE LISTS WHOLE, AND THE FIRST FOUR TOGETHER  (python3 sums.py; COMPUTED from the lists and the result files, which are SIMULATED reads)
+
+count.jobs: 54 reads asked for, 54 lines in results.jsonl; with no result 0, with more than one 0, lines the list did not ask for 0; ended another way than by the reader's own word 0; wrong bytes 0; most memory 4430 MB, longest 635 s
+    versions: crooked 72c6cc, reader e02e65, trust 6faccc
+count2.jobs: 15 reads asked for, 15 lines in results2.jsonl; with no result 0, with more than one 0, lines the list did not ask for 0; ended another way than by the reader's own word 0; wrong bytes 0; most memory 2594 MB, longest 668 s
+    versions: crooked 72c6cc, nolimit a457ff, reader e02e65, trust 6faccc
+count3.jobs: 20 reads asked for, 20 lines in results3.jsonl; with no result 0, with more than one 0, lines the list did not ask for 0; ended another way than by the reader's own word 0; wrong bytes 0; most memory 2555 MB, longest 500 s
+    versions: crooked 72c6cc, reader e02e65, trust 6faccc
+count4.jobs: 4 reads asked for, 4 lines in results4.jsonl; with no result 0, with more than one 0, lines the list did not ask for 0; ended another way than by the reader's own word 0; wrong bytes 0; most memory 1422 MB, longest 748 s
+    versions: reader e02e65, trust 6faccc
+count5.jobs: 4 reads asked for, 4 lines in results5.jsonl; with no result 0, with more than one 0, lines the list did not ask for 0; ended another way than by the reader's own word 2; wrong bytes 0; most memory 1651 MB, longest 800 s
+    versions: reader e02e65, trust 6faccc
+count6.jobs: 2 reads asked for, 2 lines in results6.jsonl; with no result 0, with more than one 0, lines the list did not ask for 0; ended another way than by the reader's own word 0; wrong bytes 0; most memory 1627 MB, longest 1235 s
+    versions: reader e02e65, trust 6faccc
+
+So every line of every list has exactly one result.  No read ended by a signal before its limit, and none gave wrong bytes.  Two reads of the fifth list (4091,
+reader/ and trust) were stopped by the limit of 800 seconds: those are the 2 that "ended another way than by the reader's own word".  They are no result.  The
+sixth list has the same two reads again with 2400 seconds.  Nothing else was run twice.
+
+
+seed  code  screen   taken                      put in                                 reader                   trust                    nolimit                  crooked                 
+4001  p100  phone    5 cm                       nothing                                yes at once 0r 46s       yes at once 0r 50s       -                        yes at once 0r 55s      
+4011  p100  tablet   5 cm                       all time=.0083 fall=4 lcdscale=1.2     NO 0.550 9r 163s         yes 0.645 8r 187s        -                        NO 0.604 14r 257s       
+4045  k100  exact    5 cm and 20 cm             nothing                                yes at once 0r 92s       yes at once 0r 97s       -                        -                       
+4046  k100  usual15  15 cm careful              nothing                                yes 0.782 4r 347s        yes 0.782 4r 354s        -                        -                       
+4012  p100  usual    5 cm                       all time=.0083                         yes 0.608 28r 425s       yes 0.674 3r 240s        -                        NO 0.580 13r 293s       
+4022  p100  usual    5 cm                       ripple=5 time=.0083                    yes 0.679 4r 211s        yes 0.744 1r 188s        -                        NO 0.528 6r 228s        
+4021  p100  exact    5 cm, jpg                  turn=1 quality=75 wave=10 time=.0083   yes 0.675 3r 104s        yes 0.736 2r 101s        -                        yes 0.733 2r 100s       
+4023  p100  tablet   5 cm, other camera         nothing                                yes 0.771 1r 97s         yes 0.849 1r 108s        -                        yes 0.866 1r 90s        
+4030  p100  exact    5 cm                       m=4.9 all time=.0083                   NO 0.538 6r 220s         NO 0.541 6r 224s         NO 0.590 7r 325s         NO 0.585 14r 258s       
+4024  p100  laptop   5 cm, other camera         blur=1.35 blur_corner=3.3              yes 0.658 4r 262s        yes 0.700 2r 197s        -                        yes 0.658 4r 161s       
+4029  p100  tablet   5 cm, raw                  time=.0083                             yes at once 0r 46s       yes at once 0r 50s       -                        yes at once 0r 45s      
+4025  p100  tablet   5 cm                       softside=.4 time=.0083                 yes 0.625 13r 156s       yes 0.710 2r 94s         -                        yes 0.705 2r 103s       
+4028  p100  usual    5 cm, 3 photos             all time=.0083                         yes 0.669 3r 404s        yes 0.707 2r 380s        -                        yes 0.627 7r 411s       
+4026  p100  exact    5 cm                       darkside=.6 time=.0083                 yes 0.675 5r 111s        yes 0.769 1r 95s         -                        yes 0.759 1r 91s        
+4027  p100  usual    5 cm                       spot=.25 time=.0083                    yes 0.664 23r 361s       yes 0.708 3r 324s        -                        NO 0.626 14r 475s       
+4044  k100  tablet   20 cm typical, 3 photos    nothing                                yes 0.739 28r 635s       yes 0.743 21r 557s       -                        -                       
+4041  k100  tablet   5 cm                       all time=.0083                         yes 0.712 121r 520s      yes 0.785 4r 273s        -                        -                       
+4042  k100  exact    20 cm careful              nothing                                yes 0.706 47r 449s       yes 0.706 47r 494s       -                        -                       
+4043  k100  exact    20 cm careful, raw         nothing                                yes 0.831 2r 136s        yes 0.839 2r 157s        -                        -                       
+4002  p100  usual    5 cm                       nothing                                yes 0.810 1r 221s        yes 0.869 1r 236s        -                        yes 0.761 1r 155s       
+4051  p100  tablet   5 cm                       cover=35 time=.0083                    NO 0.305 6r 246s         NO 0.325 6r 263s         -                        NO 0.345 6r 246s        
+4052  p100  exact    5 cm                       spot=1.2 time=.0083                    NO 0.485 6r 226s         NO 0.533 6r 263s         -                        NO 0.550 6r 211s        
+4053  k100  tablet   5 cm and 20 cm             all time=.0083 fall=4 lcdscale=1.2     yes 0.698 89r 607s       NO 0.753 30r 668s        -                        -                       
+4061  p100  tablet   5 cm                       m=4.9 all time=.0083                   -                        NO 0.540 6r 266s         NO 0.596 10r 408s        NO 0.586 14r 342s       
+4062  p100  phone    5 cm                       m=4.7 time=.0083                       -                        yes 0.714 2r 162s        yes 0.763 1r 157s        yes 0.754 1r 122s       
+4073  p100  tablet   5 cm, raw                  all time=.0083 fall=4 lcdscale=1.2     NO 0.550 7r 255s         yes 0.674 3r 222s        -                        yes 0.637 9r 236s       
+4074  p100  tablet   5 cm, other camera         nits=150 blur=1.3 blur_corner=3.3      yes 0.647 6r 209s        yes 0.705 2r 153s        -                        yes 0.699 2r 158s       
+4077  p100  tablet   5 cm                       p3=1 time=.0083                        yes 0.773 1r 118s        yes 0.851 1r 126s        -                        yes 0.843 1r 123s       
+4075  p100  phone    5 cm                       nits=90 time=.0083                     yes 0.665 6r 181s        yes 0.724 2r 144s        -                        yes 0.712 2r 153s       
+4076  k100  phone    5 cm                       time=.0083                             yes at once 0r 83s       yes at once 0r 86s       -                        -                       
+4072  p100  exact    20 cm typical, raw         nothing                                yes at once 0r 51s       yes at once 0r 61s       -                        -                       
+4071  k100  usual    20 cm careful, raw         nothing                                NO 0.506 13r 417s        NO 0.530 12r 500s        -                        -                       
+4078  k100  tablet   20 cm careful              nothing                                NO 0.454 10r 313s        NO 0.456 12r 333s        -                        -                       
+4081  k100  tablet   5 cm and 20 cm             all time=.0083 fall=4 lcdscale=1.2     yes 0.707 37r 519s       NO 0.757 56r 748s        -                        -                       
+4082  k100  exact    5 cm and 20 cm             all time=.0083 fall=4 lcdscale=1.2     yes 0.795 3r 313s        yes 0.835 2r 318s        -                        -                       
+
+reader: read 26 of 33
+trust: read 27 of 35
+nolimit: read 1 of 3
+crooked: read 14 of 22
+trust and reader both got 33 photos: reader read and trust did not on [4053, 4081]; trust read and reader did not on [4011, 4073]
+trust and crooked both got 22 photos: crooked read and trust did not on none; trust read and crooked did not on [4011, 4012, 4022, 4027]
+trust and nolimit both got 3 photos: nolimit read and trust did not on none; trust read and nolimit did not on none
+
+The first four lists: 35 photos or sets of photos, 93 reads
+
+trust against reader
+  all: 33 photos or sets; trust read 26, reader read 26; only reader: [4053, 4081]; only trust: [4011, 4073]
+      carried at the first asking, trust minus reader, where both went to the single pixels (28): least +0.000 (4042), middle +0.056, most +0.124 (4073); trust carried less on none
+      where both read (24): seconds 4883 against 5578, rounds 103 against 303; read before the single pixels by both: [(4001, 50, 46), (4045, 97, 92), (4029, 50, 46), (4076, 86, 83), (4072, 61, 51)]; trust slower by more than 10 s: [(4023, 108, 97), (4042, 494, 449), (4043, 157, 136), (4002, 236, 221)]
+      most memory: 1784 MB against 1539 MB
+  one photo, or several from the same distance: 29 photos or sets; trust read 24, reader read 22; only reader: none; only trust: [4011, 4073]
+      carried at the first asking, trust minus reader, where both went to the single pixels (25): least +0.000 (4042), middle +0.057, most +0.124 (4073); trust carried less on none
+      where both read (22): seconds 4468 against 5173, rounds 101 against 300; read before the single pixels by both: [(4001, 50, 46), (4029, 50, 46), (4076, 86, 83), (4072, 61, 51)]; trust slower by more than 10 s: [(4023, 108, 97), (4042, 494, 449), (4043, 157, 136), (4002, 236, 221)]
+      most memory: 1784 MB against 1539 MB
+  a photo from near and one from 20 cm together: 4 photos or sets; trust read 2, reader read 4; only reader: [4053, 4081]; only trust: none
+      carried at the first asking, trust minus reader, where both went to the single pixels (3): least +0.040 (4082), middle +0.050, most +0.056 (4053); trust carried less on none
+      where both read (2): seconds 415 against 405, rounds 2 against 3; read before the single pixels by both: [(4045, 97, 92)]; trust slower by more than 10 s: none
+      most memory: 1422 MB against 1311 MB
+  from near: 22 photos or sets; trust read 19, reader read 17; only reader: none; only trust: [4011, 4073]
+      carried at the first asking, trust minus reader, where both went to the single pixels (19): least +0.002 (4030), middle +0.061, most +0.124 (4073); trust carried less on none
+      where both read (17): seconds 2845 against 3555, rounds 27 against 219; read before the single pixels by both: [(4001, 50, 46), (4029, 50, 46), (4076, 86, 83)]; trust slower by more than 10 s: [(4023, 108, 97), (4002, 236, 221)]
+      most memory: 1784 MB against 1539 MB
+  from 15 or 20 cm: 7 photos or sets; trust read 5, reader read 5; only reader: none; only trust: none
+      carried at the first asking, trust minus reader, where both went to the single pixels (6): least +0.000 (4042), middle +0.004, most +0.024 (4071); trust carried less on none
+      where both read (5): seconds 1623 against 1618, rounds 74 against 81; read before the single pixels by both: [(4072, 61, 51)]; trust slower by more than 10 s: [(4042, 494, 449), (4043, 157, 136)]
+      most memory: 1480 MB against 1433 MB
+  p100: 21 photos or sets; trust read 18, reader read 16; only reader: none; only trust: [4011, 4073]
+      carried at the first asking, trust minus reader, where both went to the single pixels (18): least +0.002 (4030), middle +0.061, most +0.124 (4073); trust carried less on none
+      where both read (16): seconds 2547 against 3003, rounds 23 against 98; read before the single pixels by both: [(4001, 50, 46), (4029, 50, 46), (4072, 61, 51)]; trust slower by more than 10 s: [(4023, 108, 97), (4002, 236, 221)]
+      most memory: 1784 MB against 1539 MB
+  k100: 12 photos or sets; trust read 8, reader read 10; only reader: [4053, 4081]; only trust: none
+      carried at the first asking, trust minus reader, where both went to the single pixels (10): least +0.000 (4042), middle +0.024, most +0.074 (4041); trust carried less on none
+      where both read (8): seconds 2336 against 2575, rounds 80 against 205; read before the single pixels by both: [(4045, 97, 92), (4076, 86, 83)]; trust slower by more than 10 s: [(4042, 494, 449), (4043, 157, 136)]
+      most memory: 1480 MB against 1433 MB
+
+trust against crooked
+  all: 22 photos or sets; trust read 18, crooked read 14; only crooked: none; only trust: [4011, 4012, 4022, 4027]
+      carried at the first asking, trust minus crooked, where both went to the single pixels (20): least -0.045 (4061), middle +0.011, most +0.216 (4022); trust carried less on [(4061, '-0.045'), (4030, '-0.044'), (4062, '-0.040'), (4051, '-0.020'), (4023, '-0.017'), (4052, '-0.017')]
+      where both read (14): seconds 2118 against 2003, rounds 21 against 33; read before the single pixels by both: [(4001, 50, 55), (4029, 50, 45)]; trust slower by more than 10 s: [(4023, 108, 90), (4024, 197, 161), (4002, 236, 155), (4062, 162, 122)]
+      most memory: 1784 MB against 4430 MB
+
+nolimit against trust
+  all: 3 photos or sets; nolimit read 1, trust read 1; only trust: none; only nolimit: none
+      carried at the first asking, nolimit minus trust, where both went to the single pixels (3): least +0.048 (4062), middle +0.049, most +0.055 (4061); nolimit carried less on none
+      where both read (1): seconds 157 against 162, rounds 1 against 2; read before the single pixels by both: []; nolimit slower by more than 10 s: none
+      most memory: 1413 MB against 1415 MB
+
+nolimit against crooked
+  all: 3 photos or sets; nolimit read 1, crooked read 1; only crooked: none; only nolimit: none
+      carried at the first asking, nolimit minus crooked, where both went to the single pixels (3): least +0.005 (4030), middle +0.009, most +0.010 (4061); nolimit carried less on none
+      where both read (1): seconds 157 against 122, rounds 1 against 1; read before the single pixels by both: []; nolimit slower by more than 10 s: [(4062, 157, 122)]
+      most memory: 1413 MB against 2587 MB
+
+
+3. THE FIRST LIST, count.jobs  (results.jsonl; SIMULATED)
+
+Written by the first checker before any of its photos was made.  20 photos or sets; p100 close-ups also go to crooked/.  41 of its 54 reads were done before the restart,
+13 after.  Kinds the maker had not favoured are in it: three photos, k100, 20 cm, a bend, a JPEG, the other pretend camera, a photo that is soft or dark on one side,
+and easy photos.
 
 seed  code  screen   taken                      put in                                 reader                   trust                    crooked                 
 4001  p100  phone    5 cm                       nothing                                yes at once 0r 46s       yes at once 0r 50s       yes at once 0r 55s      
@@ -68,100 +216,246 @@ crooked: read 9 of 14
 trust and reader both got 20 photos: reader read and trust did not on none; trust read and reader did not on [4011]
 trust and crooked both got 14 photos: crooked read and trust did not on none; trust read and crooked did not on [4011, 4012, 4022, 4027]
 
-Every line of the list has its result.
 
-3. THE SECOND LIST, count2.jobs
+4. THE SECOND LIST, count2.jobs  (results2.jsonl; SIMULATED)
 
 Written by the first checker while count.jobs was running; what was known then stands in the file.  Run after the restart.  Aimed at the fit from the known cells
 (a cover, a lamp that washes out part of the code), at a photo from near and one from far judged together, and at the rule of 5.2 camera pixels to a cell.
-The first line of the table is one photo of count.jobs (4030), read once more by nolimit; its other three readers are in part 2.
+One row of the table is a photo of count.jobs (4030), read once more by nolimit; its other three readers are in part 3.
 
-seed  code  screen   taken                      put in                                 reader                   trust                    crooked                 
-4051  p100  tablet   5 cm                       cover=35 time=.0083                    NO 0.305 6r 246s         NO 0.325 6r 263s         NO 0.345 6r 246s        
-4052  p100  exact    5 cm                       spot=1.2 time=.0083                    NO 0.485 6r 226s         NO 0.533 6r 263s         NO 0.550 6r 211s        
-4053  k100  tablet   5 cm and 20 cm             all time=.0083 fall=4 lcdscale=1.2     yes 0.698 89r 607s       NO 0.753 30r 668s        -                       
+seed  code  screen   taken                      put in                                 reader                   trust                    nolimit                  crooked                 
+4051  p100  tablet   5 cm                       cover=35 time=.0083                    NO 0.305 6r 246s         NO 0.325 6r 263s         -                        NO 0.345 6r 246s        
+4052  p100  exact    5 cm                       spot=1.2 time=.0083                    NO 0.485 6r 226s         NO 0.533 6r 263s         -                        NO 0.550 6r 211s        
+4053  k100  tablet   5 cm and 20 cm             all time=.0083 fall=4 lcdscale=1.2     yes 0.698 89r 607s       NO 0.753 30r 668s        -                        -                       
+4030  p100  exact    5 cm                       m=4.9 all time=.0083                   -                        -                        NO 0.590 7r 325s         -                       
+4061  p100  tablet   5 cm                       m=4.9 all time=.0083                   -                        NO 0.540 6r 266s         NO 0.596 10r 408s        NO 0.586 14r 342s       
+4062  p100  phone    5 cm                       m=4.7 time=.0083                       -                        yes 0.714 2r 162s        yes 0.763 1r 157s        yes 0.754 1r 122s       
 
 reader: read 1 of 3
-trust: read 0 of 3
-crooked: read 0 of 2
+trust: read 1 of 5
+nolimit: read 1 of 3
+crooked: read 1 of 4
 trust and reader both got 3 photos: reader read and trust did not on [4053]; trust read and reader did not on none
-trust and crooked both got 2 photos: crooked read and trust did not on none; trust read and crooked did not on none
+trust and crooked both got 4 photos: crooked read and trust did not on none; trust read and crooked did not on none
+trust and nolimit both got 2 photos: nolimit read and trust did not on none; trust read and nolimit did not on none
 
-NOT RUN, 7 reads: nolimit close 4030 p100 exact 1 heic m=4.9 all time=.0083; trust close 4061 p100 tablet 1 heic m=4.9 all time=.0083; nolimit close 4061 p100 tablet 1 heic m=4.9 all time=.0083; crooked close 4061 p100 tablet 1 heic m=4.9 all time=.0083; trust close 4062 p100 phone 1 heic m=4.7 time=.0083; nolimit close 4062 p100 phone 1 heic m=4.7 time=.0083; crooked close 4062 p100 phone 1 heic m=4.7 time=.0083
 
-4. THE THIRD LIST, count3.jobs
+5. THE THIRD LIST, count3.jobs  (results3.jsonl; SIMULATED)
 
 Written by the second checker before any of its photos was made, knowing the 41 lines from before the restart and nothing else.  Aimed at where trust might read less
 than reader/ or crooked/: raw photos, the other pretend camera on a tablet, a dim phone, k100 on a phone, wider colours, one photo of a tablet from 20 cm.
 
-NOT RUN, 20 reads: reader careful_raw 4071 k100 usual 1 dng; trust careful_raw 4071 k100 usual 1 dng; reader typical_raw 4072 p100 exact 1 dng; trust typical_raw 4072 p100 exact 1 dng; reader close 4073 p100 tablet 1 dng all time=.0083 fall=4 lcdscale=1.2; trust close 4073 p100 tablet 1 dng all time=.0083 fall=4 lcdscale=1.2; crooked close 4073 p100 tablet 1 dng all time=.0083 fall=4 lcdscale=1.2; reader other 4074 p100 tablet 1 heic nits=150 blur=1.3 blur_corner=3.3; trust other 4074 p100 tablet 1 heic nits=150 blur=1.3 blur_corner=3.3; crooked other 4074 p100 tablet 1 heic nits=150 blur=1.3 blur_corner=3.3; reader close 4075 p100 phone 1 heic nits=90 time=.0083; trust close 4075 p100 phone 1 heic nits=90 time=.0083; crooked close 4075 p100 phone 1 heic nits=90 time=.0083; reader close 4076 k100 phone 1 heic time=.0083; trust close 4076 k100 phone 1 heic time=.0083; reader close 4077 p100 tablet 1 heic p3=1 time=.0083; trust close 4077 p100 tablet 1 heic p3=1 time=.0083; crooked close 4077 p100 tablet 1 heic p3=1 time=.0083; reader careful 4078 k100 tablet 1 heic; trust careful 4078 k100 tablet 1 heic
-
-5. THE FOURTH LIST, count4.jobs
-
-(not there: list4.txt)
-
-NOT RUN, 4 reads: reader mixed 4081 k100 tablet 2 heic all time=.0083 fall=4 lcdscale=1.2; trust mixed 4081 k100 tablet 2 heic all time=.0083 fall=4 lcdscale=1.2; reader mixed 4082 k100 exact 2 heic all time=.0083 fall=4 lcdscale=1.2; trust mixed 4082 k100 exact 2 heic all time=.0083 fall=4 lcdscale=1.2
-
-6. THE FOUR LISTS TOGETHER
-
 seed  code  screen   taken                      put in                                 reader                   trust                    crooked                 
-4001  p100  phone    5 cm                       nothing                                yes at once 0r 46s       yes at once 0r 50s       yes at once 0r 55s      
-4011  p100  tablet   5 cm                       all time=.0083 fall=4 lcdscale=1.2     NO 0.550 9r 163s         yes 0.645 8r 187s        NO 0.604 14r 257s       
-4045  k100  exact    5 cm and 20 cm             nothing                                yes at once 0r 92s       yes at once 0r 97s       -                       
-4046  k100  usual15  15 cm careful              nothing                                yes 0.782 4r 347s        yes 0.782 4r 354s        -                       
-4012  p100  usual    5 cm                       all time=.0083                         yes 0.608 28r 425s       yes 0.674 3r 240s        NO 0.580 13r 293s       
-4022  p100  usual    5 cm                       ripple=5 time=.0083                    yes 0.679 4r 211s        yes 0.744 1r 188s        NO 0.528 6r 228s        
-4021  p100  exact    5 cm, jpg                  turn=1 quality=75 wave=10 time=.0083   yes 0.675 3r 104s        yes 0.736 2r 101s        yes 0.733 2r 100s       
-4023  p100  tablet   5 cm, other camera         nothing                                yes 0.771 1r 97s         yes 0.849 1r 108s        yes 0.866 1r 90s        
-4030  p100  exact    5 cm                       m=4.9 all time=.0083                   NO 0.538 6r 220s         NO 0.541 6r 224s         NO 0.585 14r 258s       
-4024  p100  laptop   5 cm, other camera         blur=1.35 blur_corner=3.3              yes 0.658 4r 262s        yes 0.700 2r 197s        yes 0.658 4r 161s       
-4029  p100  tablet   5 cm, raw                  time=.0083                             yes at once 0r 46s       yes at once 0r 50s       yes at once 0r 45s      
-4025  p100  tablet   5 cm                       softside=.4 time=.0083                 yes 0.625 13r 156s       yes 0.710 2r 94s         yes 0.705 2r 103s       
-4028  p100  usual    5 cm, 3 photos             all time=.0083                         yes 0.669 3r 404s        yes 0.707 2r 380s        yes 0.627 7r 411s       
-4026  p100  exact    5 cm                       darkside=.6 time=.0083                 yes 0.675 5r 111s        yes 0.769 1r 95s         yes 0.759 1r 91s        
-4027  p100  usual    5 cm                       spot=.25 time=.0083                    yes 0.664 23r 361s       yes 0.708 3r 324s        NO 0.626 14r 475s       
-4044  k100  tablet   20 cm typical, 3 photos    nothing                                yes 0.739 28r 635s       yes 0.743 21r 557s       -                       
-4041  k100  tablet   5 cm                       all time=.0083                         yes 0.712 121r 520s      yes 0.785 4r 273s        -                       
-4042  k100  exact    20 cm careful              nothing                                yes 0.706 47r 449s       yes 0.706 47r 494s       -                       
-4043  k100  exact    20 cm careful, raw         nothing                                yes 0.831 2r 136s        yes 0.839 2r 157s        -                       
-4002  p100  usual    5 cm                       nothing                                yes 0.810 1r 221s        yes 0.869 1r 236s        yes 0.761 1r 155s       
-4051  p100  tablet   5 cm                       cover=35 time=.0083                    NO 0.305 6r 246s         NO 0.325 6r 263s         NO 0.345 6r 246s        
-4052  p100  exact    5 cm                       spot=1.2 time=.0083                    NO 0.485 6r 226s         NO 0.533 6r 263s         NO 0.550 6r 211s        
-4053  k100  tablet   5 cm and 20 cm             all time=.0083 fall=4 lcdscale=1.2     yes 0.698 89r 607s       NO 0.753 30r 668s        -                       
+4073  p100  tablet   5 cm, raw                  all time=.0083 fall=4 lcdscale=1.2     NO 0.550 7r 255s         yes 0.674 3r 222s        yes 0.637 9r 236s       
+4074  p100  tablet   5 cm, other camera         nits=150 blur=1.3 blur_corner=3.3      yes 0.647 6r 209s        yes 0.705 2r 153s        yes 0.699 2r 158s       
+4077  p100  tablet   5 cm                       p3=1 time=.0083                        yes 0.773 1r 118s        yes 0.851 1r 126s        yes 0.843 1r 123s       
+4075  p100  phone    5 cm                       nits=90 time=.0083                     yes 0.665 6r 181s        yes 0.724 2r 144s        yes 0.712 2r 153s       
+4076  k100  phone    5 cm                       time=.0083                             yes at once 0r 83s       yes at once 0r 86s       -                       
+4072  p100  exact    20 cm typical, raw         nothing                                yes at once 0r 51s       yes at once 0r 61s       -                       
+4071  k100  usual    20 cm careful, raw         nothing                                NO 0.506 13r 417s        NO 0.530 12r 500s        -                       
+4078  k100  tablet   20 cm careful              nothing                                NO 0.454 10r 313s        NO 0.456 12r 333s        -                       
 
-reader: read 19 of 23
-trust: read 19 of 23
-crooked: read 9 of 16
-trust and reader both got 23 photos: reader read and trust did not on [4053]; trust read and reader did not on [4011]
-trust and crooked both got 16 photos: crooked read and trust did not on none; trust read and crooked did not on [4011, 4012, 4022, 4027]
+reader: read 5 of 8
+trust: read 6 of 8
+crooked: read 4 of 4
+trust and reader both got 8 photos: reader read and trust did not on none; trust read and reader did not on [4073]
+trust and crooked both got 4 photos: crooked read and trust did not on none; trust read and crooked did not on none
 
-(not there: together.txt)
 
-7. THE PAIR THAT ../../reader/ READ AND TRUST DID NOT (4053), AND STEPS LEFT OUT  (steps.jsonl)
+6. THE FOURTH LIST, count4.jobs  (results4.jsonl; SIMULATED)
 
-(not there: pair.txt)
+Written by the second checker at 13:55, after 4053 of the second list: a pair of one photo from near and one from 20 cm that ../../reader/ read and trust did not.
+Before any of these photos was made.  Two more such pairs, fresh seeds: the same again, and on a Mac that shows the page exactly.
 
-(not there: steps.txt)
+seed  code  screen   taken                      put in                                 reader                   trust                   
+4081  k100  tablet   5 cm and 20 cm             all time=.0083 fall=4 lcdscale=1.2     yes 0.707 37r 519s       NO 0.757 56r 748s       
+4082  k100  exact    5 cm and 20 cm             all time=.0083 fall=4 lcdscale=1.2     yes 0.795 3r 313s        yes 0.835 2r 318s       
 
-8. THE MAKER'S OWN PHOTOS READ AGAIN, SHUT IN  (dev.jsonl)
+reader: read 2 of 2
+trust: read 1 of 2
+trust and reader both got 2 photos: reader read and trust did not on [4081]; trust read and reader did not on none
 
-Not fresh photos and not part of any list: photos the maker had kept, read once more by trust, shut in as above, to see whether its own numbers come again.
-2010, 2011 and 2012 are the photos the mends were worked out on (made again by the maker from their seeds).  3501 and 3504 are two photos of the maker's count.
 
-(not there: dev2.txt)
+7. THE FIFTH LIST, count5.jobs  (results5.jsonl; SIMULATED)
 
-9. READ BY read.py ITSELF, WITHOUT watch.py ROUND IT  (pure.jsonl)
+Written by the third checker at 18:33, when all four lists were done and before any of its reads was started.  Two questions.  Is "band" what loses the second pair
+too (the photos of 4081 again, as copies of the same files, with that step left out)?  And is it the kind, or only a tablet with darker edges (a fresh pair on a
+usual Mac, 4091, for reader/, trust and trust with "band" left out)?
+Two of its four reads, reader/ and trust on 4091, were stopped by the limit of 800 seconds before the reader had said "read" or "not read" (marked * below).
+They are kept as they came.  They are no result, and they are not counted as "not read" anywhere.  The sixth list has them again.
 
-In the lists watch.py runs the reader and writes the bytes out itself.  Here two photos of count.jobs (copies) were read by read.py as anyone would start it:
-    python3 read.py 0.jpg out.bin
-shut in as above, with strace, without watch.py.  So nothing is known of what was carried, only read or not, the rounds and the seconds.
+seed  code  screen   taken                      put in                                 reader                   trust                    trust-band              
+4081  k100  tablet   5 cm and 20 cm             all time=.0083 fall=4 lcdscale=1.2     -                        -                        yes 0.783 3r 335s       
+4091  k100  usual    5 cm and 20 cm             all time=.0083                         stopped 0.700 800s*      stopped 0.694 800s*      yes 0.754 6r 636s       
 
-10. THE TWO TIMES THAT GUESSES MOVE THE MAP, AND THE VOTE ON THEM
+reader: read 0 of 1, 1 stopped for time, 1 ended another way than by its own "read" or "not read"
+trust: read 0 of 1, 1 stopped for time, 1 ended another way than by its own "read" or "not read"
+trust-band: read 2 of 2
+trust and reader both got 1 photos: reader read and trust did not on none; trust read and reader did not on none
+
+
+8. THE SIXTH LIST, count6.jobs  (results6.jsonl; SIMULATED)
+
+Written by the fourth checker before either read was started (the file was saved at 00:32:48 on 25 December, the reads began at 00:32:54 and 00:32:56).  Its first
+line says "written down at 00:35": that was a guess at the clock and is three minutes out.  The file was left as it is.
+The two reads of the fifth list that had been stopped for time, once more: reader/ and trust on the pair 4091, on copies of the very photo files (SHA-256 of both
+compared), with LIMIT=2400 seconds in place of 800.  Nothing else was changed.  Two reads at a time; nobody else was using the computer when they began, and two reads of another check began two minutes later.
+What was written down beforehand as expected: reader/ reads it, trust does not.
+Both came out as expected: reader/ read it (149 rounds, 1235 s), trust said "not read" (17 rounds, 992 s).
+
+seed  code  screen   taken                      put in                                 reader                   trust                   
+4091  k100  usual    5 cm and 20 cm             all time=.0083                         yes 0.701 149r 1235s     NO 0.694 17r 992s       
+
+reader: read 1 of 1
+trust: read 0 of 1
+trust and reader both got 1 photos: reader read and trust did not on [4091]; trust read and reader did not on none
+
+
+9. A PHOTO FROM NEAR AND ONE FROM 20 CM, GIVEN TOGETHER: WHAT trust LOSES  (results, results2, results4, results5, results6, steps.jsonl)
+
+Five pairs were tried, all k100, each a photo from about 5 cm and a plain careful one from 20 cm.  SIMULATED, one try each.  "trust, band out" is trust with its
+step "band" left out (OFF="band").  The number is the true share carried when the code was first asked after the single pixels; k100 needs 0.751.
+
+  seed   screen      put in the near photo        reader/                        trust                          trust, band out
+  4045   exact Mac   nothing                      yes, at once, 92 s             yes, at once, 97 s             -
+  4082   exact Mac   everything, darker edges     yes 0.795   3 rounds   313 s   yes 0.835   2 rounds   318 s   -
+  4053   tablet      everything, darker edges     yes 0.698  89 rounds   607 s   NO  0.753  30 rounds   668 s   yes 0.777  4 rounds  434 s   (steps.jsonl)
+  4081   tablet      everything, darker edges     yes 0.707  37 rounds   519 s   NO  0.757  56 rounds   748 s   yes 0.783  3 rounds  335 s   (results5.jsonl)
+  4091   usual Mac   everything                   yes 0.701 149 rounds  1235 s   NO  0.694  17 rounds   992 s   yes 0.754  6 rounds  636 s   (results6.jsonl; band out: results5.jsonl)
+
+What reader/ read and trust did not: 4053, 4081 and 4091.  What trust read and reader/ did not: none.
+On 4053 and 4081 trust had carried MORE than reader/ when the code was first asked (0.753 for 0.698, 0.757 for 0.707), and enough on paper.  It then went
+backwards: see part 10.  With "band" left out, the same two pairs of files were read in 4 and 3 rounds, where reader/ needed 89 and 37.  So that one step is what
+loses them, and without it trust would be far the better reader of these two pairs.  When the code was first asked the step had already cost 0.024 and 0.026
+(0.753 for 0.777, 0.757 for 0.783), and 0.060 on 4091 (0.694 for 0.754).  4081 was read from copies of the very files the two other readers had
+(SHA-256 of both photos compared).
+
+4091, the fresh pair of the fifth list, on a Mac that re-scales the page.
+  In the fifth list two of its three reads were stopped by the limit of 800 seconds, which is neither "read" nor "not read".  Finding the grid of a re-scaled page
+      in two photos took long on a computer that three or four other reads shared: the first look at the pixels ended 361 s (reader/) and 371 s (trust) after the
+      reader's own start; on the tablet pairs it was 199 and 209 s.  When it was stopped, reader/ stood at round 65 with 9 of the code's 60 groups finished, and
+      climbing.  trust stood at round 10 with 1 group finished.
+  With "band" left out trust read it in 6 rounds and 636 s, inside the 800 (results5.jsonl).
+  In the sixth list, with 2400 seconds, both ended by their own word.  reader/ READ it, after 149 rounds and 1235 s: 2 of the code's 60 groups at round 35, 17 at
+      round 100, 52 at round 140.  trust said NOT READ after 17 rounds and 992 s.  Here trust looked twice with the surface in before the code was first asked (once on
+      the other two pairs), and carried LESS than reader/ at that asking (0.694 for 0.701), the only time in all the lists.  Its share by its own cells went 0.7453, 0.7529, then 0.7072; its note on the
+      coarse noise in the corners went 12.7 10.2 7.4 9.3, then 92.8 51.0 30.9 51.6, then 631.4 245.9 129.9 290.8 times.  After a further look it had none of the
+      60 groups (round 15), where it had had one (round 10).  That is the run-away of part 10 again, and stronger.
+      With "band" left out it had carried 0.754 at the first asking, which is 0.053 more than reader/, and needed 6 rounds where reader/ needed 149.
+  Both outcomes are what the fourth checker had written down as expected before the reads were started (count6.jobs).
+  The two reads of the sixth list did not repeat the stopped ones number for number: at the first asking 0.7009 for 0.6997 (reader/) and 0.6938 for 0.6942
+      (trust).  The photos were the same files.  So one read of a photo that is on the edge is not the last word on it.  trust was far from reading any of the
+      three pairs: it ended with 10, 4 and 0 of the code's 60 groups finished (4053, 4081, 4091).
+
+The two pairs trust read: 4045 is easy and was read before the single pixels.  On 4082 the second look carried plenty (0.8386 by its own cells), so trust looked no
+third time and the step never came in.  Neither says the step is harmless: it was not used.
+
+So of the five pairs: reader/ read 5; trust read 2 and said "not read" to 3.  In every pair where "band" came in (3 of 3), trust's share by its own cells fell at
+that look or the next, and trust lost a pair that reader/ read.  With "band" left out trust read all three, in 4, 3 and 6 rounds, where reader/ needed 89, 37 and 149.
+
+Pairs of a photo from near and one from 20 cm, all lists and steps.jsonl: 5 pairs
+  reader: 5 pairs; read [4045, 4053, 4081, 4082, 4091]; said not read none; no result (stopped for time or by a signal) none; stopped for time once and run again [4091]
+      4045: at once, 0 rounds, 92 s; 4053: 0.698, 89 rounds, 607 s; 4081: 0.707, 37 rounds, 519 s; 4082: 0.795, 3 rounds, 313 s; 4091: 0.701, 149 rounds, 1235 s
+  trust: 5 pairs; read [4045, 4082]; said not read [4053, 4081, 4091]; no result (stopped for time or by a signal) none; stopped for time once and run again [4091]
+      4045: at once, 0 rounds, 97 s; 4053: 0.753, 30 rounds, 668 s; 4081: 0.757, 56 rounds, 748 s; 4082: 0.835, 2 rounds, 318 s; 4091: 0.694, 17 rounds, 992 s
+  trust-band: 3 pairs; read [4053, 4081, 4091]; said not read none; no result (stopped for time or by a signal) none; stopped for time once and run again none
+      4053: 0.777, 4 rounds, 434 s; 4081: 0.783, 3 rounds, 335 s; 4091: 0.754, 6 rounds, 636 s
+
+
+10. WHY, AS FAR AS IT WAS FOUND
+
+From the code, and from the notes the reader prints.  The three reads with the step left out bear it out (part 9); nothing else was done to prove it.
+Found by the third checker.  The fourth read the code again (../judge.py, ../../reader/lean.py, ../../final/pixels.py) and looked the numbers up in the kept notes: they stand.
+
+What "band" is.  The known cells that are held back say that the answers are off by more than the single pixels' noise lets expect, more so in the corners.
+../judge.py turns that into a smooth surface over the picture (seven terms) and, at the next look, counts every pixel as that many times noisier (var() in Shot).
+It then asks the held back cells again, and adds what they still find to the surface (tune() in Joint: "for the next look").  With one photo that settles: once the
+pixels are counted as noisy as they are, the cells find nothing more.  On 4011, a single close-up, its note for one corner went 20.6, 14.8, 14.9, 13.7 ... 10.2.
+
+What goes wrong with a near and a far photo.  An ordinary photo with fewer than 5.2 camera pixels to a cell is judged as in reader/ (far() in ../judge.py): its
+pixels are added up by the old sums (gather() in ../../final/pixels.py), which know nothing of the surface.  So of two photos that are judged together, the surface
+makes the near one count less, and the far one counts as before.  But the far photo's noise is as coarse as the near one's, and what it says of a cell is trusted
+too much just the same.  The answers then lean on the far photo, the held back cells find them further off than expected, the surface is raised again, the near
+photo counts still less, and so on.  Nothing in the loop pulls back, because the photo that is to blame is the one that is not corrected.
+
+Where it came from, from the code and NOT run.  far() is the one change the maker made after its count (the limit of 5.2 camera pixels to a cell, part 12).  In the
+version that was counted (../lab/judge-count.py) every photo is judged the new way and the surface reaches all of them.  So the fault may well have come in with
+that change.  The maker tried the change on single photos only (its second list: 3505, 3515, 3561, 3562), where it cannot show.  The count's version ("nolimit"
+here) was never given a pair, so this is not known.
+
+What the notes show (trust's own words, from its held back cells; "in the corners" are the four corners, green):
+
+                    share by its own cells after each look     its note on the coarse noise at the last of those looks
+  4053  trust       0.7082   0.7675   0.7578                   3.8 times in the middle, 36.4 65.2 73.7 44.5 in the corners   (the look before: 1.8, and 8.5 12.4 11.1 8.7)
+        band out    0.7082   0.7675   0.7818
+  4081  trust       0.7131   0.7729   0.7613                   3.5 times in the middle, 25.0 37.0 35.6 44.7 in the corners   (the look before: 1.7, and 9.4 9.3 8.9 11.5)
+        band out    0.7131   0.7729   0.7871
+  4082  trust       0.7881   0.8386                            2.2 times in the middle, 5.5 5.4 4.9 7.6 in the corners
+  4091  trust       0.6647   0.7453   0.7529   0.7072          4.6 times in the middle, 631.4 245.9 129.9 290.8 in the corners   (the looks before: 12.7 10.2 7.4 9.3, then 92.8 51.0 30.9 51.6)
+        band out    0.6647   0.7453   0.7707
+  (4091: trust's line is the read of the sixth list.  The read of the fifth list that was stopped had 0.7538 and 0.7085 at the third and fourth look, and
+   88.6 48.9 29.8 50.0, then 577.6 225.1 116.8 271.4 in the corners.  So a second read of the very same files does not come out number for number.)
+
+  The first two looks are made before the surface is first used, and are the same with and without it.  At the third look it comes in: the share falls where it
+  rises without (4053, 4081) or rises less (4091, and falls at the fourth), and the note for the corners grows three- to sevenfold in one look.  On 4082 the second
+  look carried plenty (0.8386 by its own cells), so trust looked no third time and the surface was never used: that pair says nothing about the fault.
+  After that, 4053: round 25, 14 of the code's 60 groups finished and 38 in the middle at 2 to 13 in a hundred; trust looked at the pixels once more; round 30, 10
+  groups finished and those 38 at 0 in a hundred.  It gave up by its own rule.  4081: 6 groups finished at round 50, 4 at round 55, given up after 56.
+  reader/ went on steadily on both: all 60 groups after 89 rounds (4053) and after 37 (4081).
+
+How wide the fault is, from the code and not run: any set in which one photo is judged the new way (from near, or raw) and another the old way (an ordinary
+photo with fewer than 5.2 camera pixels to a cell), if it needs a third look at the pixels.  A good pair is read before that (4045 at once, 4082 after two looks).
+Photos that are all from near (4028, three photos) or all from far (4044, three photos) do not meet it: there every photo is judged the same way.
+
+A mend, not made here: leave the surface out when photos of both kinds are judged together, or put it into the old sums as well (or judge the far photo of such
+a set the new way, as the count's version did).  What the first of these would do is known from the lines there are: for a set of both kinds it is trust with
+OFF="band", and for every other set it is trust as it is.  So it would have read all five pairs here (COMPUTED from the result lines, not run as a mended program:
+4045 and 4082 as they were read, where the surface never came in, and 4053, 4081 and 4091 as with "band" left out).  Leaving "band" out for every photo is not a
+mend: the maker measured that it helps single close-ups (2010 0.594 to 0.598, 2011 0.776 to 0.786; not run again here).
+
+
+11. A FILE THAT IS DELETED
+
+MEASURED on this computer, three times: by the second checker, by the third and by the fourth, each in a scratch folder with files made for it.
+    python3 ../read.py 1.jpg 2.tif          2.tif was gone afterwards.
+    python3 ../read.py 3.jpg notes.txt      notes.txt was gone afterwards.
+read.py takes a last word with an ending it does not list (.heic .heif .jpg .jpeg .png .dng) for the file to write.  Since its mend "deletes an older out.bin before
+it starts", it deletes that file first.  The pictures held no code, so nothing was read and nothing was written: the file was simply lost.
+../../reader/read.py takes the same word for the file to write, but writes only after a read that worked: there the .tif was still there (measured, all three times).
+So a second photo saved as .tif, .tiff, .webp, .bmp or .avif and given last is deleted, and so is any other file named last by mistake.
+A mend, not made here: delete only a name that ends in .bin, or refuse a last word that is not one.
+No count sees this: in the lists watch.py stands in for the last lines of read.py.  The mend itself does what the maker says: an older out.bin is gone after a failed
+read (that part was measured by the second and third checkers, not again by the fourth).
+
+
+12. THE LIMIT OF 5.2 CAMERA PIXELS TO A CELL
+
+After its count the maker switched the new steps off for an ordinary photo with fewer than 5.2 camera pixels to a cell (far() in ../judge.py).  The reason was one
+photo from 20 cm, 3541, with 2.8 pixels to a cell: it had needed 111 rounds where reader/ needed 45.  5.2 is where ../../final/pixels.py stops averaging pixels; no
+photo between 2.8 and 5.2 was looked at for it.  What the lists here say (SIMULATED, one try each):
+
+  From 15 and 20 cm the mend holds.  4042 (k100, exact Mac, 20 cm) and 4046 (k100, usual Mac, 15 cm): trust and reader/ carried the same to three places and asked
+      the code as often (47 and 47 rounds, 4 and 4).  4044 (three photos of a tablet from 20 cm): 0.743 for 0.739, 21 rounds for 28.  4078: 0.456 for 0.454, neither read.
+  A close-up held a little further away falls under the limit.  Three photos with 4.7 to 4.9 camera pixels to a cell: 4062 from 54 mm of a phone, 4061 from 60 mm of
+      a tablet, 4030 from 75 mm of an exact Mac (the usual close-up is taken from 50 mm and has 5.9).  Their corners are as dark as from 5 cm.
+
+      seed   reader/   trust    nolimit (the count's version)   crooked/
+      4030   0.538     0.541    0.590                           0.585       nobody read it
+      4061   -         0.540    0.596                           0.586       nobody read it
+      4062   -         0.714    0.763                           0.754       all three read it: trust in 2 rounds, the other two in 1
+
+      So on 3 of 3 the limit took away 0.048 to 0.055 of what the count's version carried, and left trust 0.040 to 0.045 under crooked/.  No read was won or lost
+      by it in these three.
+  Where between 2.8 and 4.7 pixels to a cell the new steps stop helping, nobody looked.  Going by the kind of camera, or by how dark the corners are, in place of
+  the pixels to a cell, was not tried either.
+
+
+13. THE TWO VOTES ABOUT THE MAP
 
 After the first guess the map of the cells' places is moved twice by the guesses (settle() in ../../final/read.py).  reader/ always keeps the move.  trust lets the
 known cells vote (settled() in ../maps.py) and puts the map back if they say no.  Below: how far the map was from the true places at the three times the cells were
-read off, in cells, root mean square over 25 x 25 places, green, a constant shift left out.  Close-ups only: for them take.py keeps the true places.
-Simulated; the true places are never shown to a reader.
+read off, in cells, root mean square over 25 x 25 places, green, a constant shift left out.  Close-ups only: for them take.py keeps the true places (of a pair, the
+near photo).  SIMULATED; the true places are never shown to a reader.  The first four lists.
 
 seed  photo  reader/: off before, after the 1st move, after the 2nd     trust: the same                 its two votes (sigma, kept or not)
 4001  0      0.064  0.067  0.068                                 0.064  0.067  0.068             +6.6 kept    +5.0 kept
@@ -183,13 +477,32 @@ seed  photo  reader/: off before, after the 1st move, after the 2nd     trust: t
 4051  0      0.142  0.130  0.171                                 0.142  0.142  0.142             -0.7 TURNED DOWN    -1.6 TURNED DOWN
 4052  0      0.102  0.110  0.110                                 0.102  0.110  0.110             +2.5 kept    -0.8 TURNED DOWN
 4053  0      0.087  0.071  0.063                                 0.087  0.071  0.063             +7.7 kept    +5.3 kept
+4073  0      0.079  0.085  0.089                                 0.079  0.085  0.085             +1.7 kept    -2.9 TURNED DOWN
+4077  0      0.050  0.054  0.054                                 0.050  0.054  0.054            +11.3 kept    +9.4 kept
+4075  0      0.061  0.060  0.061                                 0.061  0.060  0.061             +9.4 kept    +5.9 kept
+4076  0      0.070  0.067  0.066                                 0.070  0.067  0.066             +9.2 kept    +7.6 kept
+4081  0      0.096  0.083  0.076                                 0.096  0.083  0.076             +8.8 kept    +6.3 kept
+4082  0      0.098  0.084  0.075                                 0.098  0.084  0.075             +9.0 kept    +6.2 kept
 
-Moves the vote kept: 5 brought the map nearer to the true places by more than 0.005 cells, 8 took it further away by more than that, 15 neither.
-Moves it turned down, where ../../reader/ made the same move from the same map: 3 would have taken it further away, 0 nearer, 3 neither.
+Moves the vote kept: 9 brought the map nearer to the true places by more than 0.005 cells, 9 took it further away by more than that, 21 neither.
+Moves it turned down, where ../../reader/ made the same move from the same map: 3 would have taken it further away, 0 nearer, 4 neither.
 
+So the vote did no harm to the map in these lists, and where it said no it was three times right and never wrong.  But it says yes to nearly everything: of the 39
+moves it kept, as many took the map further from the true places as nearer.
 
-The first checker's vote.py, on five photos the maker had kept (2002, 2003, 2004, 2010 and 140; run before the restart, outputs copied here).  ../read.py says its votes
-are cast "by cells that had no part in it".  For this vote that is not so: the step that moves the map is given every cell, the known ones too, with their true levels.
+One photo with the vote left out (steps.jsonl, 4028: three photos of a usual Mac, everything at once).  With the vote trust turned five of the six moves down, and its
+maps stayed nearer the true places (0.054, 0.048, 0.059 cells off at the end, for 0.082, 0.080, 0.074 without the vote).  Before the single pixels it carried 0.497 for
+0.488.  Yet after the single pixels it carried LESS with the vote: 0.707 for 0.727.  Both were read in 2 rounds.  One set of photos: it does not say that the vote is
+bad, only that a map nearer the true places by this measure did not carry more there.
+
+The net (the other vote, follow_net() in ../maps.py).  COMPUTED from the votes in the result lines of the first four lists.  reader/ kept a net 4 times of 79, on three
+photos with everything put in (4012, 4028, 4051).  trust kept one 2 times of 83: on 4022, the strong ripple, at +7.7 sigma, and on 4051 at +3.1.  On 4022 the map
+before the first guess was 0.046 cells off for trust and 0.056 for reader/; on 4051 there was no difference (0.142).  On 4012 and 4028, where
+reader/ kept a net, trust kept none.  So the fairer vote kept a net once where it helped.  That is too few to say which vote is better.
+
+The first checker's vote.py, on five photos the maker had kept (2002, 2003, 2004, 2010 and 140; run before the restart, its output copied here as it was).
+../read.py says its votes are cast "by cells that had no part in it".  For this vote that is not so: the step that moves the map is given every cell, the known ones
+too, with their true levels.  The map of before has to forget the judges first, and the new one has not.
 At each of the two moves:  before = the map before, as the vote sees it.  as it is = what the vote says.  same rule = the new map judged by the very rule the old one
 is judged by.  blind = the move made once more with no known cell in it, and then judged.  "off" is by the true places, green, in cells.
 
@@ -239,60 +552,254 @@ photo 140
     same rule  0.1334 -> 0.1346   -3.4 sigma   off 0.0905 in green
     blind      0.1334 -> 0.1323   +2.5 sigma   off 0.0894 in green
 
-11. CUT PHOTOS
+Read: "as it is" says yes by 4 to 17 sigma where "same rule" says nothing at all (2002, 2003, 2010), and where the true places say that the move brought nothing or
+did harm (2002: 0.019, then 0.020, then 0.027 cells off, both moves kept).  So the yes of this vote is worth little.  Its no was right on 2004.
+Added by the fourth checker, from the same lines: with no known cell in the move at all ("blind") the vote still says yes, by 8 to 19 sigma on those three photos,
+and the true places still say that nothing was gained (2003: 0.0908, then 0.0905 and 0.0910 cells off).  So it is not only that the judges had a part in the
+move.  What the known cells leave over can fall without the map coming nearer the true places.  (settle() in ../../final/read.py was read: it picks among all
+cells that are believed, and leaves no known cell out.)
+
+
+14. THE READER'S OWN WORD AGAINST THE TRUE SHARE
+
+trust fits its answers to the known cells that are held back (mend() and tune() in ../judge.py), and the same cells then say how much is carried.  That word
+decides when it stops looking.  If the fit followed those cells too closely, its own word would be too good.  Is it?
+COMPUTED by the third checker from the readers' kept notes (scratch folders, not in the repository) and the result lines of the first four lists: the reader's own
+word at its last look before the code was first asked, less the share by the true bits at that asking.
+
+  reader/   28 reads: own word higher by 0.0074 on average (from +0.0001 to +0.0184)
+  trust     30 reads: own word higher by 0.0067 on average (from -0.0017 to +0.0168)
+
+So trust's own word is no more flattering than reader/'s.  The held back cells are still fair judges of what is carried.
+(Both are a little high because the known cells are not quite like the others; that was so before.)
+
+
+15. THE MAKER'S OWN PHOTOS READ AGAIN, SHUT IN  (dev.jsonl; SIMULATED)
+
+Not fresh photos and not part of any list: photos the maker had kept, read once more by trust, shut in as above, to see whether its own numbers come again.
+2010, 2011 and 2012 are the photos the mends were worked out on (made again from their seeds).  3501 and 3504 are two photos of the maker's count.
+
+seed  code  screen   taken                      put in                                 trust                   
+2012  p100  tablet   5 cm                       all time=.0083 fall=4 lcdscale=1.2     yes 0.670 3r 226s       
+2011  p100  exact    5 cm, jpg                  turn=1 quality=80 one=14               yes 0.826 1r 161s       
+2010  p100  phone    5 cm                       nits=60 time=.0083                     NO 0.632 16r 333s       
+3501  p100  tablet   5 cm                       all time=.0083 fall=4 lcdscale=1.2     yes 0.685 3r 207s       
+3504  p100  tablet   5 cm                       all time=.0083 fall=4 lcdscale=1.2     NO 0.621 10r 302s       
+
+trust: read 3 of 5
+
+They come again.  2010: 0.632 at the first asking, 0.681 at best, not read, as the maker says.  2012: 0.670, read.  3501: 0.685, 3 rounds, read.  3504: 0.621,
+0.659 at best, 10 rounds, not read.  2011: 0.826 here, where the maker's table has 0.822 (that one is from its lab, which stops after a set number of looks; this
+is a whole read).  crooked/ had 0.827 on 2011, so trust is 0.001 short of it there, not 0.005.
+
+
+16. READ BY read.py ITSELF, WITHOUT watch.py ROUND IT  (pure.jsonl; SIMULATED)
+
+In the lists watch.py runs the reader and writes the bytes out itself.  Here one photo of count.jobs (4021, a copy) was read by read.py as anyone would start it:
+    python3 read.py 0.jpg out.bin
+shut in as above, with strace, without watch.py.  So nothing is known of what was carried, only read or not, the rounds and the seconds.
+Both readers read it, in as many rounds as under watch.py (trust 2, reader/ 3).  One photo: it shows that watch.py does not change the outcome there, no more.
+
+seed  code  screen   taken                      put in                                 reader                   trust                   
+4021  p100  exact    5 cm, jpg                  turn=1 quality=75 wave=10 time=.0083   yes at once 3r 164s      yes at once 2r 165s     
+
+reader: read 1 of 1
+trust: read 1 of 1
+trust and reader both got 1 photos: reader read and trust did not on none; trust read and reader did not on none
+
+
+17. CUT PHOTOS
 
 cut.py (the first checker's) takes fresh photos of count.jobs in which the code is whole, cuts each so that a corner or a side is missing, 12 cuts a photo, and looks
 at what say_where() in ../read.py says.  Right means "cut off at the" with the side that was cut and no other.  Then three pictures in which nothing is cut off: a thumb
-over a corner, a white page beside something dark, a dark photo.  Computed on pretend photos, run after the restart.  What it printed:
+over a corner, a white page beside something dark, a dark photo.  COMPUTED on pretend photos.  What it printed (it prints a cut only when the words were not right;
+the second word in each line is what ../../reader/ says of the same picture):
 
-(not there: cut.out)
+   top side a little: "no code found" (5.6 s), ../../reader/ says "no code found"
+   left side more: "cut off at the left, top" (4.3 s), ../../reader/ says "cut off at the left, top"
+   right side more: "no code found" (4.8 s), ../../reader/ says "no code found"
+   top side more: "no code found" (5.1 s), ../../reader/ says "no code found"
+close-4001-p100-phone-1: 8 of 12 cuts said with the right side and no other
+   a thumb over a corner, nothing cut off: ('no code found', 4.3, 'no code found')
+   a white page beside something dark, no code: ('cut off at the right, top', 3.9, 'cut off at the left, top, bottom')
+   a dark photo, no code: ('no code found', 4.0, 'no code found')
+close-4012-p100-usual-1-all-time=.0083: 12 of 12 cuts said with the right side and no other
+   a thumb over a corner, nothing cut off: ('cut off at the left, top', 4.3, 'cut off at the left, top')
+   a white page beside something dark, no code: ('cut off at the right, top', 4.0, 'cut off at the left, top, bottom')
+   a dark photo, no code: ('no code found', 3.9, 'no code found')
+   bottom one corner: "cut off at the left, top, bottom" (4.9 s), ../../reader/ says "cut off at the left, top, bottom"
+   left side a little: "cut off at the left, top, bottom" (4.2 s), ../../reader/ says "cut off at the left, top, bottom"
+   top side a little: "cut off at the top, bottom" (5.4 s), ../../reader/ says "cut off at the top, bottom"
+   bottom side a little: "cut off at the left, top, bottom" (4.8 s), ../../reader/ says "cut off at the left, top, bottom"
+   left side more: "cut off at the left, top, bottom" (4.2 s), ../../reader/ says "cut off at the left, top, bottom"
+   top side more: "cut off at the top, bottom" (5.0 s), ../../reader/ says "cut off at the top, bottom"
+   bottom side more: "cut off at the top, bottom" (8.0 s), ../../reader/ says "cut off at the top, bottom"
+close-4026-p100-exact-1-darkside=.6-time=.0083: 5 of 12 cuts said with the right side and no other
+   a thumb over a corner, nothing cut off: ('cut off at the left, top, bottom', 4.0, 'cut off at the left, top, bottom')
+   a white page beside something dark, no code: ('cut off at the right, top', 3.7, 'cut off at the left, top, bottom')
+   a dark photo, no code: ('no code found', 3.4, 'no code found')
+close-4022-p100-usual-1-ripple=5-time=.0083: 12 of 12 cuts said with the right side and no other
+   a thumb over a corner, nothing cut off: ('the whole code is in the photo', 4.6, 'the whole code is in the photo')
+   a white page beside something dark, no code: ('cut off at the right, top', 3.6, 'cut off at the left, top, bottom')
+   a dark photo, no code: ('no code found', 3.7, 'no code found')
 
-12. A PHOTO THAT IS DELETED
+Together 37 of 48 cuts were said with the right side and no other (8, 12, 5 and 12 of 12); the maker had 58 of 64 on its own four photos.  The 11 others: 3 times
+"no code found" (4001), 8 times "cut off" with a side too many (one on 4001, seven on 4026, a photo that is dark on one side).  In those 11 reader/ said the same words as trust; how many
+of the 37 reader/ would have got right was not counted.
+Where nothing is cut off: a white page beside something dark is called "cut off at the right, top" every time (4 of 4), though there is no code on it.  reader/ calls it
+cut off too, with other sides ("at the left, top, bottom", 4 of 4), so trust is no worse there than reader/.  The maker says that a white page still says
+"no code found"; a white page beside something dark does not.  A thumb over a
+corner is called "cut off" on two photos of four, "no code found" on one and "the whole code is in the photo" on one.  A dark photo: "no code found", 4 of 4.
 
-Measured on this computer, in a scratch folder with copies:
-    python3 ../read.py 1.jpg 2.tif
-2.tif was gone afterwards.  read.py takes a last word with an ending it does not list (.heic .heif .jpg .jpeg .png .dng) for the file to write, and since its mend
-"deletes an older out.bin before it starts" it deletes that file first.  1.jpg held no code, so nothing was read, and the photo 2.tif was lost.
-../../reader/read.py takes the same word for the file to write, but writes only after a read that worked: there 2.tif was still there.
-So: a second photo saved as .tif, .tiff, .webp or .bmp, given last, is deleted.  It should delete only what it would itself write, a name that ends in .bin, say, or
-refuse a last word that is a picture.
-The count does not see this: watch.py stands in for the last lines of read.py there.
 
-13. WHAT THE READERS OPENED
+18. WHAT THE READERS OPENED
 
-From strace, every read of every list.  "PHOTO" is the folder of one trial; READER... are the reader's own notes, its file of bytes and its own folder for temporary
-files (where the C compiler works: pixels.c is compiled at every start).  The photos are opened by their bare names, 0.heic and so on.
-No file with true bytes or true places, no other photo's folder, no connection.
-The photo files themselves carry nothing but the picture: four of them were opened and had no EXIF and no other notes (measured).
+From strace, every read of the six lists and of steps.jsonl, dev.jsonl and pure.jsonl.  "PHOTO" is the folder of one trial; READER... are the reader's own notes, its
+file of bytes and its own folder for temporary files (where the C compiler works: pixels.c is compiled at every start).  The photos are opened by their bare names.
+No file with true bytes or true places, no other photo's folder, no connection.  COMPUTED from the result lines.
+The table below writes READER for any reader's name, so it would not show a reader that opened the notes or the bytes of the reader before it; those lie one
+folder up from the photos and are not covered.  So the fourth checker went through every line once more with the line's own reader name: each of the 108 reads
+opened its own notes, its own file of bytes, its own folder for temporary files, the copy of the code and the photos by their bare names, and nothing else.
+The file "taken" (what the program that made the photo printed: the seed, the tilt, the blur) lies one folder up too.  No read opened it.
+The photo files themselves carry nothing but the picture: the second checker opened four, the third five more (two .heic of a pair, a .jpg, another .heic, a .dng).
+No EXIF and no notes; the .dng holds the words "Bitzy pretend.py (simulation)" and "Bitzy Pretend Camera", nothing of the code.  (Not looked at again by the fourth.)
+The code was read too, by the third and again by the fourth: ../read.py, ../judge.py and ../maps.py open no file themselves but the one they write (and the one
+they delete, part 11), and ask the environment only for OFF (which steps to leave out).  "truth" in ../judge.py is the levels of the known cells, which every
+reader knows from the code's layout; it is nothing of the hidden bytes.
 
-62 reads.  Opened, system files and the code itself left out (in how many reads):
-    47  /PHOTO/READER.bin
-    62  /PHOTO/READER.tmp/...
-    62  /PHOTO/READER/llr-N.npy
-    62  /PHOTO/READER/maps.json
-    62  /code
-    62  /code/still/coding/../../wave
-    46  /code/still/final
-    46  /code/still/final/../../wave
-    46  /code/still/final/../coding
-    16  /code/still/focus/..
-    16  /code/still/nearer
-    16  /code/still/nearer/../../wave
-    16  /code/still/nearer/../coding
-    16  /code/still/nearer/../focus
-     5  0.dng
-    54  0.heic
-     3  0.jpg
-     9  1.heic
-     5  2.heic
+108 reads.  Opened, system files and the code itself left out (in how many reads):
+    78  /PHOTO/READER.bin
+   108  /PHOTO/READER.tmp/...
+   106  /PHOTO/READER/llr-N.npy
+   104  /PHOTO/READER/maps.json
+   106  /code
+   108  /code/still/coding/../../wave
+    86  /code/still/final
+    86  /code/still/final/../../wave
+    86  /code/still/final/../coding
+    22  /code/still/focus/..
+    22  /code/still/nearer
+    22  /code/still/nearer/../../wave
+    22  /code/still/nearer/../coding
+    22  /code/still/nearer/../focus
+     1  /code/still/reader
+     1  /code/still/trust
+    12  0.dng
+    90  0.heic
+     6  0.jpg
+    21  1.heic
+     6  2.heic
 Started or connected to:
-    62  runs as
-    62  runs cc
-    62  runs cc1
-    62  runs collect2
-    62  runs ld
-    62  runs python3
+   108  runs as
+   108  runs cc
+   108  runs cc1
+   108  runs collect2
+   108  runs ld
+   108  runs python3
 
-14. NOT DONE, NOT CHECKED
 
-(not there: notdone.txt)
+19. THE MAKER'S OWN COUNT AND CLAIMS, LOOKED AT
+
+COMPUTED from the maker's files; nothing was run for this part.  Done by the second checker, done again with a program of its own by the third, and looked at once
+more by the fourth (the third's program run again, the 18 lines of the two lists held against the 36 result lines by eye, and six rows of the tables against them).
+
+  The lists and the results.  ../count.jobs has 14 lines and ../results/count.jsonl has 28, each job once for reader and once for trust, in the order of the list.
+      ../count2.jobs has 4 lines and ../results/count2.jsonl has 8.  Nothing is missing and nothing is there twice.  Every read ended by "read" or "not read" (exit 0 or
+      1), none was stopped for time, none gave wrong bytes.
+  The numbers.  The two tables of ../README.md were compared with those files by a program: 144 cells (read or not, the share to two places, rounds, seconds), 0
+      different.  Read: reader 5 of 14 and trust 11 of 14 in the count, 2 of 4 and 3 of 4 in the second list, as it says.  The table "Why the one reader carried less" has
+      the numbers of ../results.txt, part 2; those come from the maker's lab and have no result file to compare them with.
+  Which version was counted.  The trust lines of the count carry version a457ff.  That is the SHA-256 of ../read.py, ../lab/judge-count.py and ../maps.py with reader/'s
+      three files as they are now.  So the counted version is kept, and read.py and maps.py have not changed since.  judge.py now differs from judge-count.py by far()
+      and the four places that ask it, nothing else (diff).  The second list carries 6faccc, the present files.
+  Written first?  ../count.jobs was last saved at 03:51:26 and the first photo of the count was made at 03:54:13.  ../count2.jobs was saved at 06:27:58, its first photo
+      at 06:32:00.  judge.py was saved a last time at 06:28:59, a minute after count2.jobs and three minutes before that photo.  So "a second list, written after that
+      change" is a minute out by the file times; no photo of that list had been made by either time.  File times, on this computer, 24 December.  (The times of the
+      lists and of judge.py were looked at again by the fourth; the times of the first photos are the third's, from the maker's scratch folder.)
+      That one line of count.jobs was changed (soft_raw to careful_raw) before the count began is the maker's own word; the file times do not gainsay it.
+      One small thing: the read of 2901, which the maker gives as the reason, ended at 03:53:05 (its log in the maker's scratch folder), 99 seconds after the list
+      was last saved.  So the line was changed while that read was still going, on what it had shown by then.  No photo of the count had been made by either time.
+  Not shut in.  ../trial.py runs a reader in the folder of the photos, with the true bytes one folder up, and lists nothing that it opens.  Here it is shut in and
+      listed (part 18), and two photos of that count were read again that way (part 15): the same numbers.
+  What the count can and cannot say.  10 of its 14 photos are hard p100 close-ups of the kinds the mends were made for (a tablet or an exact Mac with everything
+      and darker edges, a usual Mac with everything, a dim phone).  There trust read 8 of 10 and reader/ 2 of 10: that is all of the gain.  On its other four photos
+      both read the same three.  The lists here have 4 fresh single photos of those kinds
+      (4011, 4012, 4073, 4075): trust 4 of 4, reader/ 2 of 4.  So the gain on those kinds came again.  On all other kinds here trust and reader/ read the very
+      same photos, but for the pairs of part 9, which reader/ read and trust did not.  So "5 of 14 became 11 of 14" is true of that list and says nothing of other kinds.
+  No set of a near and a far photo is in either of the maker's lists.  3551 is three photos, all from near.
+
+The maker's claims, one by one (S = simulated here on fresh photos, C = computed from files):
+  "5 of 14 before, 11 of 14 now, no wrong bytes"            holds (C).
+  "3541 mended by the limit; nothing broken from near"      holds from 15 and 20 cm on 4 fresh single photos (S).  But the limit costs about 0.05 on close-ups held
+                                                            a little further away, 3 of 3 (S, part 12).  And the same change is, from the code, what lets a near
+                                                            and a far photo together go wrong (part 10; not run).
+  "why the one reader carried less; 2010, 2011, 2012"       the end numbers come again shut in: 0.632, 0.826, 0.670 (S, part 15).  The single steps were not run again.
+  "it stays within 0.001 of what all cells would give"      not run again.  A near thing was looked at: its own word is no more flattering than reader/'s (C, part 14).
+  "the net judged by cells that had no say"                 so the code reads.  Kept 2 times of 83 here, helped on one (S, part 13).
+  "a vote on the two times that guesses move the map"       there, and it never did the map harm here.  But it is NOT cast by cells that had no part in the move
+                                                            (the first checker's vote.py, part 13), and it says yes to nearly everything.
+  "says cut off at the ... : 58 of 64"                      37 of 48 on four fresh photos (S, part 17).  And "a white page still says no code found" does not hold for a
+                                                            white page beside something dark: "cut off at the right, top", 4 of 4.
+  "deletes an older out.bin before it starts"               holds (MEASURED).  It also deletes any other file named last (part 11).
+  "it is given the photos and nothing else"                 holds: the code was read, and 108 reads opened nothing else (part 18).
+  Not said by the maker, and found here: a photo from near and one from 20 cm together (parts 9 and 10).
+
+
+20. trial.py, LOOKED AT
+
+Read by the third checker as if it were the maker's, and read again by the fourth.  What holds, and what is weak.
+
+Holds:
+  The same files for every reader.  A photo is made once (take.py), kept, and every reader of the line gets those files by the names 0.heic, 1.heic ...
+  The reader cannot see the truth.  It runs in its own mount space with an empty disk over the repository and over the folder with the true bytes and places, with an
+      empty environment.  What it opened is in every result line (part 18).
+  Read or not is by the bytes.  "yes" only if the file the reader wrote is byte for byte the truth.  The file is deleted before every read.
+  A read ended by signal 9 before the limit is run again (up to four times) and never written down as a result.  That did not happen.  A read stopped by the limit
+      of time is written down and marked ("late").  That happened twice, both in the fifth list (4091, reader and trust, at 800 seconds); both were run again in the
+      sixth list with 2400 seconds.  Every other read, 106 of 108, ended by the reader's own "read" (exit 0) or "not read" (exit 1).
+  A line that has a result is not run again (list mode), so nothing could be tried twice and the better one kept.  sums.py counts: no line twice, none missing.
+      The one pair of reads that was run twice is the stopped one, and it stands in two lists that say so.
+  What is carried is worked out after the reader has ended, from the guesses watch.py kept and the true bits.
+  The version of every reader is hashed at every read.
+
+Weak, and what was done about it:
+  watch.py stands in for the last lines of read.py.  So the lists never run what a person would start, and the file that is deleted (part 11) was invisible to them.
+      One photo was read by read.py itself for each reader (part 16): the same outcome and rounds.  One is few.
+  The folder the reader is started in carries the trial's name: the seed, the code and what was put in.  And what strace lists leaves out /proc, /sys, /dev and
+      the system's folders.  A reader that asked where it stands, or looked in /proc, would learn which code it is, and would not be seen.  The code of all three
+      readers was searched for it (by the third; the fourth searched the three files of ../ again): none asks for its folder, and /proc/self/statm (how much memory) is the only
+      file of that kind.
+  One folder up from the photos lie the file "taken" (what the photo's maker printed) and, for the second and third reader of a line, the notes and the bytes of
+      the reader before.  They are not covered.  Opening one would be listed.  None was, in 108 reads (part 18).
+  Only the folder of the trial's own truth is covered.  Truths of other trials in other scratch folders are not.  Opening one would be listed; none was.
+  The reader is root in its own mount space and could lift the cover.  Nothing in the code does.
+  The version is hashed from the repository after the read, and the copy that ran was made before it.  The files of ../ were last saved at 06:28 on 24 December,
+      before the first read here (07:41), so they are the same.
+  The seconds are from a computer that others used.  They are rough, and say nothing finer than "about as long".  The limit of 800 seconds was the checkers' own
+      and too short for one pair on a loaded computer (4091); nothing else came near it but 4081 (748 s).
+  softside, darkside, spot and cover are the first checker's own, put into ../../nearer/close.py as it is loaded.  Small pictures of three such photos were looked
+      at (by the second checker): the lamp, the dark side and the soft side are there.  How true to a real screen they are, nobody knows.
+  A pair ("mixed") puts everything into the near photo; the far one is always a plain "careful" photo from 20 cm.
+
+
+21. NOT DONE, NOT CHECKED
+
+- Any real photo.  The pretend cameras and all three readers come from the same hands and may share mistakes.
+- A mend for either fault.  Nothing of ../ was changed, and no mended copy was tried.  "band" left out is the maker's own switch, not a mend: with it left out the
+  near photos lose what that step is good for (the maker measured 2010 0.594 to 0.598, 2011 0.776 to 0.786 for it; not run again here).
+- The count's version ("nolimit") on a pair.  From the code it judges both photos the new way and should not meet the fault of part 10.  Not run: the verdict does
+  not hang on it.  It is the first thing a maker should try.
+- More pairs.  Five were tried, all k100, two screens that show the page exactly and one usual Mac.  No p100 pair, no pair with a raw photo (a raw photo is
+  judged the new way from any distance, so a raw and an ordinary photo from 20 cm together should meet the same fault: from the code, not run), no three photos
+  from mixed distances.
+- Where the new steps stop helping between 2.8 and 4.7 camera pixels to a cell (part 12).
+- Each mend of ../judge.py by itself on fresh photos.  Only "band" and "settled" were left out, on three pairs and one set.
+- The maker's lab numbers for the single steps (../results.txt, parts 2 and 3) were not run again; only the end state of 2010, 2011 and 2012 was (part 15).
+- 140 to 143, the photos the whole work started from, were not read again here.
+- How often reader/ says the right side of a cut photo (part 17 counts trust only).
+- k100 on a usual Mac from 20 cm (4071 raw, and the maker's 3562) and one photo of a tablet from 20 cm (4078) are read by nobody; trust carries 0.002 to 0.024
+  more there, which is not enough.  Nothing here is aimed at that.
+- The desk screens of ../../desk/, more than three photos, distances between 5 and 15 cm with the main camera.
+- The fourth checker did not run again: vote.py and cut.py (parts 13 and 17 are the first checker's programs, their output as the second and third kept it), and
+  the opening of the photo files for hidden notes (part 18).
+- No entry in research/log.md was made: only this folder was the checkers' to write in.  It needs one (see README.md).

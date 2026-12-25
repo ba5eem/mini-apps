@@ -9,7 +9,9 @@ than by the reader's own "read" or "not read" (a read ended by a signal is no re
 """
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-LISTS = [('count.jobs', 'results.jsonl'), ('count2.jobs', 'results2.jsonl'), ('count3.jobs', 'results3.jsonl'), ('count4.jobs', 'results4.jsonl'), ('count5.jobs', 'results5.jsonl')]
+LISTS = [('count.jobs', 'results.jsonl'), ('count2.jobs', 'results2.jsonl'), ('count3.jobs', 'results3.jsonl'), ('count4.jobs', 'results4.jsonl'), ('count5.jobs', 'results5.jsonl'),
+         ('count6.jobs', 'results6.jsonl')]
+LATER = ('results5.jsonl', 'results6.jsonl')                          # the fifth and sixth lists ask about pairs only, and the sixth repeats two reads of the fifth
 LISTS = [(j, r) for j, r in LISTS if os.path.exists(f'{HERE}/{r}')]
 MAIN = ('reader', 'trust', 'nolimit', 'crooked')
 SCREEN = dict(usual='usual Mac', exact='exact Mac', usual15='usual Mac', laptop='laptop')
@@ -87,9 +89,26 @@ def against(seen, a, b, pick=lambda k: True, name='all'):
     print(f"      most memory: {max(x['most_mb'] for _, x, _ in both)} MB against {max(y['most_mb'] for _, _, y in both)} MB")
 
 
+def pairs():
+    """Every pair of a near and a far photo, in all lists and steps.jsonl.  A read stopped for time is no result; if it was run again, the later line counts."""
+    seen = {}
+    for f in [r for _, r in LISTS] + ['steps.jsonl']:
+        for x in lines(f):
+            if x['kind'] == 'mixed':
+                seen.setdefault(x['seed'], {}).setdefault(x['reader'], []).append(x)
+    print(f"\nPairs of a photo from near and one from 20 cm, all lists and steps.jsonl: {len(seen)} pairs")
+    for r in ('reader', 'trust', 'trust-band'):
+        got = {s: v[r] for s, v in sorted(seen.items()) if r in v}
+        last = {s: v[-1] for s, v in got.items()}
+        print(f"  {r}: {len(got)} pairs; read {[s for s, x in last.items() if x['read'] == 'yes' and not odd(x)] or 'none'}; said not read {[s for s, x in last.items() if x['read'] == 'no' and not odd(x)] or 'none'}; "
+              f"no result (stopped for time or by a signal) {[s for s, x in last.items() if odd(x)] or 'none'}; stopped for time once and run again {[s for s, v in got.items() if len(v) > 1] or 'none'}")
+        print('      ' + '; '.join(f"{s}: " + (f"stopped after {x['seconds']} s ({asked(x):.3f} when the code was first asked)" if odd(x) else
+                                                  f"{'at once' if asked(x) is None else format(asked(x), '.3f')}, {x['rounds']} rounds, {x['seconds']} s") for s, x in last.items()))
+
+
 def sums():
     whole()
-    seen = rows([r for _, r in LISTS if r != 'results5.jsonl'])
+    seen = rows([r for _, r in LISTS if r not in LATER])
     print(f"\nThe first four lists: {len(seen)} photos or sets of photos, {sum(len(v) for v in seen.values())} reads")
     near, pair = lambda k: k[1] in ('close', 'other'), lambda k: k[1] == 'mixed'
     for a, b in (('trust', 'reader'), ('trust', 'crooked'), ('nolimit', 'trust'), ('nolimit', 'crooked')):
@@ -98,7 +117,8 @@ def sums():
             for name, pick in (('all', lambda k: True), ('one photo, or several from the same distance', lambda k: not pair(k)), ('a photo from near and one from 20 cm together', pair),
                                ('from near', near), ('from 15 or 20 cm', lambda k: not near(k) and not pair(k)), ('p100', lambda k: k[2] == 'p100'), ('k100', lambda k: k[2] == 'k100')):
                 against(seen, a, b, pick, name)
-    for f in ('results5.jsonl', 'steps.jsonl', 'dev.jsonl', 'pure.jsonl'):
+    pairs()
+    for f in ('results5.jsonl', 'results6.jsonl', 'steps.jsonl', 'dev.jsonl', 'pure.jsonl'):
         if os.path.exists(f'{HERE}/{f}'):
             print(f'\n{f}')
             for x in lines(f):
@@ -128,8 +148,8 @@ def md():
             print(f"| {seed} | {size}, {t} | {SCREEN.get(screen, screen)} | {put} | " + ' | '.join(word(v.get(r)) for r in who) + ' |')
     files = [r for _, r in LISTS] + ['steps.jsonl']
     seen = rows(files)
-    table({k: v for k, v in rows([r for _, r in LISTS if r != 'results5.jsonl']).items() if k[1] != 'mixed'}, ('reader', 'trust', 'crooked'), 'One photo, or several from the same distance (the first four lists)')
-    table({k: v for k, v in seen.items() if k[1] == 'mixed'}, ('reader', 'trust', 'trust-band'), 'A photo from near and one from 20 cm together (all five lists and steps.jsonl)')
+    table({k: v for k, v in rows([r for _, r in LISTS if r not in LATER]).items() if k[1] != 'mixed'}, ('reader', 'trust', 'crooked'), 'One photo, or several from the same distance (the first four lists)')
+    table({k: v for k, v in seen.items() if k[1] == 'mixed'}, ('reader', 'trust', 'trust-band'), 'A photo from near and one from 20 cm together (all six lists and steps.jsonl; of a read that was stopped for time and run again, the second)')
     table({k: v for k, v in seen.items() if 'nolimit' in v}, ('reader', 'trust', 'nolimit', 'crooked'), 'Close-ups held a little further away: under 5.2 camera pixels to a cell')
 
 

@@ -1,0 +1,6 @@
+# A SIXTH LIST, by a fourth checker, written down at 00:35 on 25 December (UTC), before either read was started.  SIMULATED photos, as all here.
+# What was known: in results5.jsonl the reads of the fresh pair 4091 (one photo from near and one from 20 cm of k100 on a usual Mac) by ../../reader/ and by trust
+# were stopped by the third checker's own limit of 800 seconds, before either reader had said "read" or "not read".  That is no result.
+# The same two reads again, on copies of the same photo files, with LIMIT=2400 seconds.  Nothing else is changed.  Both lines go into results6.jsonl, whatever they say.
+# What I expect, written before: reader/ reads it (it had 9 of 60 groups at 796 s and was gaining); trust does not (its share fell at its third look, 0.7538 to 0.7085).
+reader,trust mixed 4091 k100 usual 2 heic all time=.0083

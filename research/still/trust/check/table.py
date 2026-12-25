@@ -27,6 +27,8 @@ def word(x):
         return '-'
     c = x['carried'] or {}
     asked = 'at once' if c.get('asked') is None else f"{c['asked']:.3f}"
+    if x['late']:                                                   # stopped by the limit of time: neither read nor not read
+        return f"stopped {asked} {x['seconds']}s*"
     return f"{'yes' if x['read'] == 'yes' else 'NO' if x['read'] == 'no' else x['read']} {asked} {x['rounds']}r {x['seconds']}s" + ('*' if x['late'] else '')
 
 
