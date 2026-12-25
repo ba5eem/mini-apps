@@ -86,12 +86,15 @@ class Other:
         self.scramble = (turn[place] < 0).astype(np.uint8)                # so that the photo shows the word of all noughts
 
 
+NEW = float(os.environ.get('NEW', 0))                                    # look at all pixels again only when the code tells so much more than last time (0: every third round)
+
+
 def go(seed, code, place, passes=50, most=60, wait=5, least=.003, tell=say):
     lay, jt, bt, cells, turn = start(seed)
     other = Other(lay, code, place, turn)
     bt.lay = other
     dec, was = decoder.Decoder(code), []
-    first = true(cells, lay, turn)
+    first, looked = true(cells, lay, turn), 0.
     for r in range(1, most + 1):
         bits, good, add = dec.run(bt.to_code(cells), passes)
         told = float(np.mean(rounds.carried(add)))
@@ -104,7 +107,8 @@ def go(seed, code, place, passes=50, most=60, wait=5, least=.003, tell=say):
             break
         jt.give(bt.from_code(add))
         jt.pass_on()
-        if r % 3 == 2:
+        if r % 3 == 2 if not NEW else told > looked + NEW:
+            looked = told
             jt.together()
             jt.look(1.0)
         jt.judge()

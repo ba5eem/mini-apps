@@ -3,11 +3,11 @@
 It takes any code with k, n, chk, var, starts as ../../wave/ldpc.py has them.  run() gives the same three things as Correct.run().
 If there is no C compiler, Correct itself does the work.
 """
-import ctypes, os, shutil, subprocess, sys, tempfile
+import ctypes, os, shutil, subprocess, tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.append(os.path.join(HERE, '..', 'final'))
 W = 16
+Slow = None                                                               # ../final/read.py's Correct, for a computer without a C compiler
 
 
 def compiled():
@@ -58,7 +58,4 @@ class Fast:
 
 
 def Decoder(code):
-    if LIB is None:
-        import read
-        return read.Correct(code)
-    return Fast(code)
+    return Fast(code) if LIB is not None or Slow is None else Slow(code)

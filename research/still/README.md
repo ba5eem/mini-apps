@@ -82,7 +82,7 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `zoom/` | The 2× button from 20 cm (E70), and an attack on that (E71) |
 | `realcolour/` | How soft colour is in real iPhone photos of screens, measured on photos others have published (E73) |
 | `recount/` | The close-up and the monitor counted again with colour as soft as that (E74, E75) |
-| `raw/` | Raw photos, as an app can take them (being checked) |
+| `raw/` | Raw photos, as an app can take them, and an attack on that (E76). In simulation one is enough where ordinary ones take three. Whether a phone hands out a raw photo from 5 cm at all, nobody has shown |
 | `shared/` | Noise that neighbouring pixels share, and a reader with more patience: neither helps (E75) |
 | `stronger/`, `weights/` | A stronger error-correcting code, and a reader that learns its weights better (being worked on) |
 | `shape/` | Two ideas for photos with soft colour, worked out and put away (E69) |

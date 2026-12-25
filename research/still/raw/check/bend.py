@@ -30,3 +30,11 @@ for m in (5.9,):
     print(f'The corner of the code ({m} camera pixels a cell) lies at {s:.2f} in the straight picture and at {s / f(s):.2f} in the raw photo: {(s / f(s) - s) * half:+.0f} camera pixels, that is outwards.')
 print(f'But by these five numbers the straight picture\'s own corner would have to be fetched from {1 / f(1.):.2f} in the raw photo, far outside it.  No phone would write that.  So the five are hardly all there are,')
 print('and neither way round is surely what the lens does.  Until a file is opened, call all of these shapes guesses.')
+print('\nHow far the middle of a side of the code lies from the straight line between its two corners in the raw photo (the code in the middle of the photo, 5.9 camera pixels a cell; + is outwards, in cells).')
+print('../../final/frame.py looks up to 12 cells outwards and 5 inwards.')
+grid = np.linspace(0, 1, 4001)
+smooth = np.interp(grid, real, ideal)
+for name, straight in (('our own old guess, barrel=.12', grid * (1 + .12 * grid ** 2)), ('../camera.py, bendlike=15pro', grid * (1 - .115 * grid ** 2 + .67 * np.minimum(grid ** 2, .5) ** 2)),
+                       ('check2.jobs, barrel=.075 barrel4=-.46', grid * (1 + .075 * grid ** 2 - .46 * np.minimum(grid ** 2, .5) ** 2)), ('check4.jobs, asfile=1', smooth)):
+    corner, middle = np.interp([187.5 * 2 ** .5 * 5.9 / half, 187.5 * 5.9 / half], straight, grid)
+    print(f'{name:40s} {(middle - corner / 2 ** .5) * half / 5.9:+.1f}')

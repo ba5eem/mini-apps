@@ -242,3 +242,11 @@ main20   raw       likely   p100 1 photo  dead=0                                
 main20   raw       likely   p100 1 photo  dead=0 read4                             2 of 2
 main20   raw       likely   p100 3 photos                                          3 of 3
 main20   raw       likely   p100 3 photos dead=0                                   2 of 2
+
+==== Notes added by the checker, 25 December 2026.  Everything above is as table.py makes it from the four lists; no number was changed ====
+- Every raw line without dead=0 (all of count.jobs, part J of count2.jobs) has wrong photosites put in, one in 50,000.  Real iPhone raw files have none (dead-spots.txt).  Don't add them to the others.
+- bendlike=15pro is NOT the bend that a 15 Pro writes into its files.  Its numbers are used the wrong way round (check/bend.txt).  Call it a second, made-up shape of bend.
+- Raw at 1/40 s stands above beside ordinary photos at 1/120 s only.  For both at 1/40 s see part G of the checker's list.
+- white: the camera program never lets it pass 0.9, so a burned-out white can't be seen here.  The highest above is 0.58.
+- p100 needs 0.668: that is what a perfect error-correcting code would need.  The one in p100 needs about 0.725 without the slow rounds (log, E75).
+- The checker's own four lists, 37 lines, 18 read, no wrong bytes, all lines shown, are in check/results.txt.

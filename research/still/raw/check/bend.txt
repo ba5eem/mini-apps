@@ -7,3 +7,10 @@ the format's way in ../camera.py's words: barrel=0.075 barrel4=-0.460   1.002   
 The corner of the code (5.9 camera pixels a cell) lies at 0.62 in the straight picture and at 0.66 in the raw photo: +88 camera pixels, that is outwards.
 But by these five numbers the straight picture's own corner would have to be fetched from 2.18 in the raw photo, far outside it.  No phone would write that.  So the five are hardly all there are,
 and neither way round is surely what the lens does.  Until a file is opened, call all of these shapes guesses.
+
+How far the middle of a side of the code lies from the straight line between its two corners in the raw photo (the code in the middle of the photo, 5.9 camera pixels a cell; + is outwards, in cells).
+../../final/frame.py looks up to 12 cells outwards and 5 inwards.
+our own old guess, barrel=.12            +3.6
+../camera.py, bendlike=15pro             +7.3
+check2.jobs, barrel=.075 barrel4=-.46    -9.9
+check4.jobs, asfile=1                    -10.1

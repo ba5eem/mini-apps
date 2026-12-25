@@ -1167,3 +1167,31 @@ Several of these were cut off part way. They are here because the ideas and the 
   Both are being worked on.
 - **Caution.** Five sets of a kind are not a rate. The same pretend camera as E74, with its caution.
 - **Files.** `still/recount/` (`fresh.jobs`, `fresh-usual.jobs`, `fresh.jsonl`, `limit.jobs`, `limit.jsonl`), `still/shared/` (`look.py`, `patient.py`, `snap.py`, `results/`), `still/stronger/` (`threshold.py`, `threshold.txt`, `first.jobs`, `first.jsonl`).
+
+### E76. Raw photos taken by the app itself: do they carry the 100 KB code? (simulated; what phones hand out published by others; noise and wrong photosites measured on raw files others published)
+
+- **Why.** Colour decides whether the 100 KB code is read, and the phone's own cleaning smears it (E71, E73). A raw photo is the bare numbers of the sensor, before any of that. An app can ask for one. Does it carry the code where the ordinary photo doesn't?
+- **Method.** `still/raw/`. One worker collected what is published about raw photos on iPhones and measured the raw files others have put out. Another made a pretend raw camera from that (`camera.py`) and counted: four lists, 113 lines, each list written before it was run. A third, who had no part in it, tried to refute both, and ran 37 more lines on fresh holds (`check/`). "Likely" is the lens as sharp and the light as strong as real files speak for; "careful" is softer, dimmer and noisier at once.
+- **Result.** The count: 62 of 113 read, no wrong bytes. The check: 18 of 37, no wrong bytes. p100:
+
+  | Taken from | Screen | One raw, likely, 1/120 s | One ordinary photo of such moments, `colour=2.5` | Raw, careful, 1/120 s: one; three | Three raw, careful, longer |
+  |---|---|---|---|---|---|
+  | 0.5× from 5 cm | exact Mac, tablet, phone | 6 of 6 | 2 of 3 | 0 of 4; 2 of 3 | 1 of 1, and 2 of 2 in the check (1/40 s) |
+  | | Mac at its usual setting | 2 of 2 | 0 of 1 | 0 of 2; 0 of 1 | 2 of 3, and 0 of 1 in the check (1/40 s) |
+  | 1× from 15 cm | 24-inch monitor | 2 of 2 | 0 of 1 | 2 of 2; not tried | not tried |
+  | 1× from 20 cm | both Macs, tablet, phone | 6 of 6 (the phone after a mend) | 0 of 2 | 0 of 1; 1 of 2 | 0 of 2 (1/60 s) |
+
+  The code's known cells carry 0.70 to 0.80 of their bits in one likely raw close-up, and 0.49 to 0.61 in the ordinary photo of the same moment at `colour=2.5`. The gain is in red and blue. A second pretend camera, written by somebody else, was read in 4 of 4.
+- **Raw, or the longer time?** Both help. On one careful hold three raw photos at 1/40 s were read and three ordinary ones at 1/40 s were not. With the likely lens three ordinary ones at 1/40 s were enough for a usual Mac (one hold each).
+- **Where it stops,** by one try each: a lens a third softer than "careful"; careful together with colours as bad as in the outermost ring of the one real close-up lens we have files of; one photo that is 1 cm out of focus; from 20 cm the blur of the careful lens. The usual Mac with the careful lens is a coin toss, 2 of 4.
+- **Found on the way.**
+  1. Real iPhone raw files have no wrong photosites (220 files, measured). One in 50,000, put in as a guess, had spoilt the first list: 5 of 8 likely close-ups read instead of 8 of 8.
+  2. The reader could hang for ever on a sum that is no number, and could not find the code on a phone's screen from 20 cm. Both are mended in `still/raw/read3.py` and `read4.py`, **not yet in `still/trust/`**.
+  3. The reader looks for the sides of the code up to 12 cells outside the straight line between two corners, but only 5 cells inside. If the lens makes them bow inwards by 10 cells, it finds nothing: 0 of 8 tries. A trial mend (`check/inwards.py`) read 3 of 4 of these; in the fourth the code was partly outside the photo.
+- **Wrong in the first write-up.**
+  1. It said that an app gets raw photos from the 0.5× camera. From afar, yes. **From 5 cm nobody has shown it.** The makers of Halide wrote so of the 13 Pro in 2021, without a sample. A developer (14 Pro), two owners (13 Pro) and Adobe's staff report errors, the latest in 2024.
+  2. It called one shape of bend "the one that a 15 Pro writes into its files". The published numbers had been used the wrong way round, and they can hardly be all there are. Used the right way round they are what hides the code in point 3 above. So how a real 0.5× lens bends the picture is not known.
+  3. It set raw at 1/40 s beside ordinary photos at 1/120 s only, and its camera could not show white burning out. At 1/40 s a screen of about 660 nits fills the sensor's range (computed). One bright hold, 1000 nits, was tried since and was read.
+- **What it means.** If a phone gives a raw photo from near, and if its lens is about as good as we think, raw is worth building: one photo where E74 and E75 needed three. Until then it is a "perhaps". The first thing to do is to ask a phone: one raw photo with the 0.5× camera at 5 cm, taken with a free app (steps in `still/raw/facts.md`). Is anything saved, how sharp is it, and which bend does the file write down? If near raw fails, the 1× camera from 12 to 20 cm has no such reports. The reader should straighten a raw photo by the recipe in its own file, or look for sides that bow both ways.
+- **Caution.** No phone took a picture of the code. Two pretend cameras, told of the same few published numbers. One to eight tries a box, and most of the check's lines are single tries. The sharpness of the 0.5× camera near rests on ordinary close-ups and a Huawei's lens, and it decides between "likely" and "careful". The pretend noise is close to real files in red and blue and up to an eighth too low in green. The mends were tried on one to four photos. 0.668, the share of bits given as needed, is what a perfect error-correcting code would need (E75).
+- **Files.** `still/raw/README.md` (with "What was put right"), `facts.md`, `sources.txt`, `results.txt`, `count.jobs` to `count4.jobs` and their `.jsonl`, `camera.py`, `trial.py`, `table.py`, `read.py` to `read4.py`, `dead-spots.py`, `files/`; the check in `still/raw/check/`: `check.jobs` to `check4.jobs`, `results.txt`, `recount.py`, `harsher.py`, `second.py`, `inwards.py`, `bend.py`, `real-numbers.py`, `opened.py`; `inwards-first-try.py` is the first version of the trial mend, which read nothing.

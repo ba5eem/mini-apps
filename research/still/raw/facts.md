@@ -76,8 +76,8 @@ and say nothing of a nearest distance. Apple gives plain raw only from a single 
 **3. Several at once?** [4, 6] Yes. Apple gives no number and says to ask the phone. Measured by others: 15 Pro, eight in one press on each of the three cameras, 33 thousandths of a second apart (or as long as one photo is open, if longer), eight in 0.3 s; one after the other without a burst, 0.23 to 0.5 s each.
 17 Pro Max, another app: three in 0.27 s after the press, 0.1 to 0.25 s apart. So **six photos take somewhere between a fifth of a second and a second and a half.**
 
-**4. Lock time and focus, and stop the phone changing cameras?** [4, 7] Yes to all. Shortest time on the 15 Pro: 1/66,000 to 1/71,000 s; longest 1 s. For us the *shortest* is not wanted: light is what is short (E46). Lowest sensitivity and about 1/40 s is, as long as white does not burn out. Computed for 0.5x at 1/40 s: a screen of 500 nits fills three quarters of the range, one of about 660 all of it. Many phones and tablets go
-brighter than that, so the app must measure the light, or take different times in one press.
+**4. Lock time and focus, and stop the phone changing cameras?** [4, 7] Yes to all. Shortest time on the 15 Pro: 1/66,000 to 1/71,000 s; longest 1 s. For us the *shortest* is not wanted: light is what is short (E46). Lowest sensitivity and about 1/40 s is. White may burn out then. Computed for 0.5x at 1/40 s: a screen of 500 nits fills three quarters of the range, one of about 660 all of it. Many phones and tablets go
+brighter than that. In the one pretend hold tried with such a screen it did no harm ([`README.md`](README.md), simulated), but an app should measure the light, or take different times in one press.
 Each photo of a burst may have its own time. The app must ask for "speed" rather than "quality", or the phone may not keep the locked time. The phone changes cameras only behind a *joined* camera; an app that opens the 0.5x camera itself has none.
 
 **5. Never write a photo?** [8] Yes. The photo arrives in memory, as bare numbers or as the bytes of a `.dng`. 25.5 MB for one, 153 MB for six (computed), so read and drop them one by one if memory is short.
@@ -134,7 +134,7 @@ iOS 18, which Bitzy asks for already, has all of this. No special permission but
 5. `AVCapturePhotoBracketSettings` with that raw format and three to six `AVCaptureManualExposureBracketedStillImageSettings`, no more than `maxBracketedCapturePhotoCount`. Set `photoQualityPrioritization` to `.speed`. `setPreparedPhotoSettingsArray` beforehand, so that the first press isn't slow.
 6. Be ready for an error in place of a photo when the 0.5x camera is focused near. Others report error -11800 with -16415 inside. Fall back on the 1x camera from 12 to 20 cm, or on an ordinary close-up.
 7. In the callback read `photo.pixelBuffer`: bare numbers in memory. Or `fileDataRepresentation()`: the bytes of a `.dng`, to keep only when the user asks. Never call the photo library, and the app needs no permission for it.
-8. Tell the reader for each photo: which colour is first (it differs between cameras), the dark level, where the picture begins in the buffer, the time and the ISO.
+8. Tell the reader for each photo: which colour is first (it differs between cameras), the dark level, where the picture begins in the buffer, the time and the ISO, **and the file's recipe for the bend**. It is in the `.dng` bytes. Whether it also comes with the bare pixel buffer: not checked.
 
 **The smallest first step** is a screen that prints, for each camera of the phone: the raw formats, the nearest focus, the largest burst, the lowest ISO and the longest time, **and then takes one plain raw photo with the 0.5x camera focused at 5 cm.** It would replace most of the "middle" above by facts, phone by phone.
 
@@ -148,7 +148,8 @@ Measured by others on one 15 Pro unless said otherwise. [4, 13]
   At the corner of our code: 3.9 times when the code fills the photo, 2.1 from a little further back. Our pretend 0.5x camera takes 2.4 and 1.7. **So our pretend raw photos are too kind there: the noise in the code's corners should be about 1.3 and 1.1 times what we gave it.** Those numbers were written for photos of any distance; near ones may differ. Another app maker saw the correction change between iOS 26 and iOS 27.
 - **Colours tinted towards the sides.** On a 17 Pro Max red and blue were 1.5 times too strong against green at the sides of the telephoto photo, uncorrected. Not measured for 0.5x. The known cells must be used place by place, not once for the whole photo.
 - **The bend of the wide lens is left in.** Apple says raw is never straightened. The file carries a recipe for the 0.5x camera, but the published copy of it is not complete enough to work out how strong the bend is: by the five published numbers alone the photo's corner would lie far outside
-  the photo ([`check/bend.txt`](check/bend.txt), computed).
+  the photo ([`check/bend.txt`](check/bend.txt), computed). **It matters:** if the bend goes the way that these five say, the sides of the code bow inwards by about 10 cells, and our reader as it is did not find the code in any of eight tries (simulated). So straighten the picture first, by the whole recipe
+  in the phone's own file, or let the reader look both ways.
 - **Black isn't zero.** Dark is 528 on each camera, not 0. The file says that white is 4095, but the main camera stopped at 3567. A white that has burned out can't be told by the file's word.
 - **A rim of nothing.** The stored picture is 4224 wide with 4032 of real picture; on the 0.5x camera it starts at column 96. The rest is empty.
 - **The colour order differs.** The main camera begins with blue, the 0.5x and telephoto cameras with red.
@@ -187,5 +188,6 @@ Another person's check, the same day, 25 December 2026. The most important sourc
 - **The guess why Lightroom failed is struck.** The fault is also reported with the 0.5x camera opened by itself.
 - **The 12 Pro.** Adobe's help page speaks of "third-party camera apps like Lightroom", not of Lightroom alone. The 0.5x column says "in dispute" now.
 - **The 16 Pro.** We had said that nobody opened a plain raw file from its 0.5x camera. Somebody did.
-- **Full brightness and 1/40 s** do not go together on every screen. Computed; see question 4.
+- **Full brightness and 1/40 s** may burn out white on a bright screen. Computed; see question 4.
+- **The bend.** "Not complete enough to work out how strong" stood here, and yet the count called its shape the 15 Pro's own. It is not, and the shape decides whether the reader finds the code. See "Traps".
 - **What held:** plain raw from all three cameras of a 15 Pro, 12 megapixels only, eight in one press, lowest ISO 55, 32 and 18, 528 for black, the bend and the dark corners left to the reader; Apple's rules (single camera, no zoom); ProCamera's words on the 12 and 13 families.

@@ -1,0 +1,115 @@
+SIMULATED, every number here: no phone, no screen.  Made by table.py from the .jsonl files.
+read: yes means that all the bytes came back and are the right ones (p100 100,128 bytes, k100 100,146).  first look: the share of its bits that the known cells of the code carry
+before any slow round, one number for each photo; p100 needs 0.668 of them, k100 0.751, and the slow rounds can start from less.  (red green blue): the same by colour, first photo.
+best: the most that was carried in any round.  pixels a cell: camera pixels, as the reader finds them.  white: how much of the sensor's range the page's white fills (raw) in the
+middle of the photo.  put in: what differs from the usual settings of camera.py.
+
+==== check.jobs ====
+
+A. What the write-up tells an app to do: three raw close-ups in one press, 1/40 s, lowest ISO.  Careful lens, new holds
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8501  p100  tablet  close    raw       careful  3      time=.025 bendlike=15pro read4 yes   0.434 0.439 0.422       (0.324 0.710 0.268) 0.770 3      6.07 6.12 6.15 0.24   520
+8502  p100  exact   close    raw       careful  3      time=.025 bendlike=15pro read4 yes   0.454 0.460 0.455       (0.354 0.738 0.269) 0.773 2      5.77 5.77 5.76 0.35   442
+8503  p100  usual   close    raw       careful  3      time=.025 bendlike=15pro read4 no    0.433 0.436 0.432       (0.349 0.680 0.269) 0.705 11     5.92 5.92 5.88 0.32   936
+
+B. The same, and one thing harsher than careful: red and blue as soft, as far out and as tinted towards the corners as the worst ring of the one real 0.5x lens; focus missed by 1 cm;
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8501  p100  tablet  close    raw       careful  3      time=.025 bendlike=15pro red=1.5 blue=1.9 redout=1 blueout=1.5 tint=.5 split=.03 read4 no    0.397 0.395 0.379       (0.283 0.731 0.177) 0.628 7      6.07 6.12 6.15 0.24   598
+8502  p100  exact   close    raw       careful  3      time=.025 bendlike=15pro missed=10 read4 yes   0.397 0.397 0.392       (0.289 0.679 0.223) 0.770 7      5.77 5.77 5.76 0.35   782
+8501  p100  tablet  close    raw       careful  3      time=.025 bendlike=15pro mid=1.6 side=2.6 read4 no    0.275 0.286 0.263       (0.175 0.502 0.148) 0.444 6      6.07 6.12 6.15 0.24   813
+8504  p100  phone   close    raw       careful  3      time=.025 bendlike=15pro stop=1.8 site=1.0 read4 yes   0.443 0.446 0.438       (0.316 0.753 0.260) 0.887 3      5.76 5.76 5.76 0.41   612
+
+C. The headline, one likely close-up (8 of 8), and one thing harsher: 1 cm out of focus; the colours as in B; a phone's screen at full brightness (1000 nits) and the 1/40 s that is advised
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8505  p100  usual   close    raw       likely   1      bendlike=15pro missed=10 read4 no    0.485                   (0.458 0.655 0.343) 0.590 6      6.12           0.14   461
+8506  p100  exact   close    raw       likely   1      bendlike=15pro red=1.5 blue=1.9 redout=1 blueout=1.5 tint=.5 split=.03 read4 yes   0.684                   (0.644 0.883 0.525) 0.786 1      6.17           0.16   214
+8507  p100  phone   close    raw       likely   1      time=.025 bendlike=15pro bright=1000 burn=1 read4 no    code not found                              0.000 0                     1.19   28
+
+D. The second pretend camera, written by somebody else (laptop: a Mac at its usual setting).  mild is open for 1/50 s or so; careful has photosites of 1 micrometre
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8508  p100  tablet  second   raw       mild     1      read4             yes   0.827                   (0.796 0.901 0.784) 0.827 0      6.48           0.45   114
+8509  p100  laptop  second   raw       mild     1      read4             yes   0.770                   (0.764 0.780 0.767) 0.770 0      6.37           0.53   109
+8510  p100  tablet  second   raw       careful  3      open=.025 read4   yes   0.615 0.597 0.611       (0.627 0.602 0.616) 0.879 1      5.96 6.04 6.03 0.52   475
+8511  p100  laptop  second   raw       careful  3      open=.025 read4   yes   0.576 0.568 0.573       (0.547 0.624 0.556) 0.818 1      6.37 6.37 6.27 0.46   821
+
+E. The way "with the most to spare": 1x from 15 cm, a cheap 24-inch monitor.  1 cm out of focus; and the blur of a typical edge (not of the sharpest tenth) in the 13 Pro's 80 real photos
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8512  p100  desk24  main13p  raw       careful  1      missed=10 read4   no    0.498                   (0.376 0.721 0.396) 0.581 6      5.01           0.27   394
+8513  p100  desk24  main13p  raw       likely   1      mid=1.7 side=2.4 read4 yes   0.703                   (0.621 0.883 0.606) 0.780 1      5.38           0.52   158
+
+F. From 20 cm, a usual Mac: the likely light with the blur of the careful lens
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8514  p100  usual   main20   raw       likely   1      mid=1.2 side=1.8 read4 no    0.308                   (0.218 0.503 0.203) 0.439 6      2.56           0.47   514
+
+G. Is it raw, or is it the time?  Three ORDINARY photos at the same 1/40 s, of the holds 8501 and 8505
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8501  p100  tablet  close    ordinary  careful  3      time=.025 colour=2.5 read4 no    0.354 0.365 0.344       (0.240 0.632 0.191) 0.541 6      5.83 5.87 5.84 0.24   812
+8505  p100  usual   close    ordinary  likely   3      time=.025 colour=2.5 read4 yes   0.481 0.506 0.493       (0.400 0.711 0.333) 0.765 2      5.86 5.90 5.84 0.43   792
+
+==== check2.jobs ====
+
+H. Two holds of part A again, with nothing changed but the bend; and one likely close-up of the two other screens
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8501  p100  tablet  close    raw       careful  3      time=.025 barrel=.075 barrel4=-.46 read4 no    code not found                              0.000 0                     0.24   74
+8502  p100  exact   close    raw       careful  3      time=.025 barrel=.075 barrel4=-.46 read4 no    code not found                              0.000 0                     0.35   98
+8515  p100  usual   close    raw       likely   1      barrel=.075 barrel4=-.46 read4 no    code not found                              0.000 0                     0.18   33
+8516  p100  phone   close    raw       likely   1      barrel=.075 barrel4=-.46 read4 no    code not found                              0.000 0                     0.13   12
+
+==== check3.jobs ====
+
+I. The same two photos without the thing put in: in focus; and the bright screen at 1/120 s
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8505  p100  usual   close    raw       likely   1      bendlike=15pro read4 yes   0.625                   (0.589 0.748 0.538) 0.763 2      6.12           0.14   235
+8507  p100  phone   close    raw       likely   1      bendlike=15pro bright=1000 burn=1 read4 no    code not found                              0.000 0                     0.40   20
+
+==== check4.jobs ====
+
+J. The bend of check2.jobs drawn smoothly, the reader as it is
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8501  p100  tablet  close    raw       careful  3      time=.025 barrel=0 asfile=1 read4 no    code not found                              0.000 0                     0.24   60
+8502  p100  exact   close    raw       careful  3      time=.025 barrel=0 asfile=1 read4 no    code not found                              0.000 0                     0.35   75
+8515  p100  usual   close    raw       likely   1      barrel=0 asfile=1 read4 no    code not found                              0.000 0                     0.18   28
+8516  p100  phone   close    raw       likely   1      barrel=0 asfile=1 read4 no    code not found                              0.000 0                     0.13   14
+
+K. The same photos and the trial mend
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8501  p100  tablet  close    raw       careful  3      time=.025 barrel=0 asfile=1 inwards yes   0.452 0.457             (0.342 0.746 0.267) 0.808 4      5.71 5.74      0.24   581
+8502  p100  exact   close    raw       careful  3      time=.025 barrel=0 asfile=1 inwards yes   0.459 0.470 0.468       (0.359 0.743 0.275) 0.780 2      5.47 5.48 5.47 0.35   632
+8515  p100  usual   close    raw       likely   1      barrel=0 asfile=1 inwards yes   0.691                   (0.658 0.804 0.610) 0.784 1      5.59           0.18   359
+8516  p100  phone   close    raw       likely   1      barrel=0 asfile=1 inwards no    code not found                              0.000 0      5.49           0.13   19
+
+L. The bright phone's screen of 8507: our guess of the bend and the reader as it is; the other bend and the trial mend; each at 1/120 s and at 1/40 s
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8507  p100  phone   close    raw       likely   1      bright=1000 burn=1 read4 yes   0.850                   (0.812 0.986 0.753) 0.850 0      5.51           0.40   114
+8507  p100  phone   close    raw       likely   1      time=.025 bright=1000 burn=1 read4 yes   0.849                   (0.829 0.987 0.732) 0.849 0      5.51           1.19   97
+8507  p100  phone   close    raw       likely   1      bendlike=15pro bright=1000 burn=1 inwards yes   0.842                   (0.804 0.985 0.738) 0.842 0      5.51           0.40   124
+8507  p100  phone   close    raw       likely   1      time=.025 bendlike=15pro bright=1000 burn=1 inwards no    code not found                              0.000 0                     1.19   38
+
+==== Read, of tried ====
+close    ordinary  careful  p100 3 photos time=.025 colour=2.5 read4               0 of 1
+close    ordinary  likely   p100 3 photos time=.025 colour=2.5 read4               1 of 1
+close    raw       careful  p100 3 photos time=.025 barrel=.075 barrel4=-.46 read4 0 of 2
+close    raw       careful  p100 3 photos time=.025 barrel=0 asfile=1 inwards      2 of 2
+close    raw       careful  p100 3 photos time=.025 barrel=0 asfile=1 read4        0 of 2
+close    raw       careful  p100 3 photos time=.025 bendlike=15pro mid=1.6 side=2.6 read4 0 of 1
+close    raw       careful  p100 3 photos time=.025 bendlike=15pro missed=10 read4 1 of 1
+close    raw       careful  p100 3 photos time=.025 bendlike=15pro read4           2 of 3
+close    raw       careful  p100 3 photos time=.025 bendlike=15pro red=1.5 blue=1.9 redout=1 blueout=1.5 tint=.5 split=.03 read4 0 of 1
+close    raw       careful  p100 3 photos time=.025 bendlike=15pro stop=1.8 site=1.0 read4 1 of 1
+close    raw       likely   p100 1 photo  barrel=.075 barrel4=-.46 read4           0 of 2
+close    raw       likely   p100 1 photo  barrel=0 asfile=1 inwards                1 of 2
+close    raw       likely   p100 1 photo  barrel=0 asfile=1 read4                  0 of 2
+close    raw       likely   p100 1 photo  bendlike=15pro bright=1000 burn=1 inwards 1 of 1
+close    raw       likely   p100 1 photo  bendlike=15pro bright=1000 burn=1 read4  0 of 1
+close    raw       likely   p100 1 photo  bendlike=15pro missed=10 read4           0 of 1
+close    raw       likely   p100 1 photo  bendlike=15pro read4                     1 of 1
+close    raw       likely   p100 1 photo  bendlike=15pro red=1.5 blue=1.9 redout=1 blueout=1.5 tint=.5 split=.03 read4 1 of 1
+close    raw       likely   p100 1 photo  bright=1000 burn=1 read4                 1 of 1
+close    raw       likely   p100 1 photo  time=.025 bendlike=15pro bright=1000 burn=1 inwards 0 of 1
+close    raw       likely   p100 1 photo  time=.025 bendlike=15pro bright=1000 burn=1 read4 0 of 1
+close    raw       likely   p100 1 photo  time=.025 bright=1000 burn=1 read4       1 of 1
+main13p  raw       careful  p100 1 photo  missed=10 read4                          0 of 1
+main13p  raw       likely   p100 1 photo  mid=1.7 side=2.4 read4                   1 of 1
+main20   raw       likely   p100 1 photo  mid=1.2 side=1.8 read4                   0 of 1
+second   raw       careful  p100 3 photos open=.025 read4                          2 of 2
+second   raw       mild     p100 1 photo  read4                                    2 of 2
