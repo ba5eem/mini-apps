@@ -4,6 +4,8 @@
 
 **Put right on 25 December 2026.** Two others went over this folder and tried to break its claim (`check/`). The answer below is what the count and their attack say together. It is weaker than what stood here before. The list of changes is under "What was put right".
 
+**The columns are kinder than they say** (E73, later the same day). The softness of colour was measured on real photos of screens (`../realcolour/`). What is called the soft end here, `colour=1.5` in the second camera, turned out to be the middle of the real photos. The first camera would need `colour=2.5` to be as soft as that, and it was tried at 1.5. So read the last column as the usual case, and the third as a kind one. It makes the answer below weaker for the small screens, and leaves the desk monitor standing.
+
 ## The answer
 
 **In pretend photos it works from a MacBook at its exact setting and from a desk monitor, with two different pretend cameras. From a tablet, another phone or a MacBook Air at its usual setting, it works only if real 2× photos are sharper in colour than most published iPhone photos are. Whether 2× beats the ordinary 1× photo from the same place is open again.** One real photo would tell more than all the lists here.

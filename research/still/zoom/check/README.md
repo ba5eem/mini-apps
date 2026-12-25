@@ -1,5 +1,7 @@
 # An attack on the 2× button
 
+**Later the same day (E73):** `colour=1.5`, called the soft end of real photos here, is their middle (`../../realcolour/`, measured on photos of screens). About one real photo in ten is softer than 2.2. The text below is left as it was written.
+
 **Everything here is simulated.** The photos are pretend ones and so are the screens. No real phone was used, and no real photo of one of these codes exists. This was made by someone who made none of `../` and whose task was to break its claim.
 
 The claim (`../README.md`): from about 20 cm the 2× button gives twice as many camera pixels to a cell as 1×, and with a lens called "careful" one photo of a MacBook, a tablet, another phone or a monitor gives 100,128 bytes back. 1× from the same place gives nothing. With a softer lens it fails.

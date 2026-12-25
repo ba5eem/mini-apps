@@ -38,7 +38,9 @@ What I had expected was written at the head of the list: the monitor each time a
 
 Under 5.2 camera pixels to a cell the reader leaves its newest steps out (`../trust/README.md`). The phone's cells have 4.8 in these photos and the monitor's 5.0. With the limit at 4, six photos or sets of the count that had not been read were tried once more (`limit.jobs`; chosen because they had failed, so no count). After the same number of rounds all six carried more, by 0.01 to 0.16 of the bits, and one was read: the three photos of a phone. The limit had been drawn from photos with sharper colour. That did not hold up. A second list with ten fresh sets, written down before it was run, was read with both limits (`fresh.jobs`): the old limit read 9, the new one 8, and the one that parted them was a set of three photos of a phone at 2.2. So the limit makes no difference that can be seen, and it stays at 5.2.
 
-**The same list says something better: three ordinary photos are enough for a phone's screen.** With the old limit all five sets were read, three at 1.5 and two at 2.2. The first list had only one such set, and it was the one that failed.
+**The same list says something better: three ordinary photos are enough for a phone's screen.** With the old limit all five sets were read, three at 1.5 and two at 2.2. The first list had only one such set, and it was the one that failed. **And for a Mac at its usual setting:** five of five fresh sets (`fresh-usual.jobs`), three at 1.5 and two at 2.2, after one or two rounds with the code. (They were run with the limit at 4, but their photos have more than 5.2 camera pixels to a cell, so it changes nothing there.)
+
+So, with both lists together, three ordinary photos were enough on every kind of small screen: a Mac at its usual setting 6 of 6, a phone 5 of 6, a tablet and a Mac at its exact setting 1 of 1 each.
 
 ## Caution
 

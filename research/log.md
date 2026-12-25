@@ -1143,3 +1143,27 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **What it means.** One ordinary photo is enough for a tablet, a Mac at its exact setting and a desk monitor, from most holds. A Mac at its usual setting needs three. A phone's screen was not read at all, where E61 had 4 of 4: that count was wrong for a real phone's colour. It goes by the screen, not by chance.
 - **Caution.** One to four tries a line. Only the colour of this camera is set by real photos of screens. Real photos hold more in brightness that is not explained (E73), and only two lines tried more noise.
 - **Files.** `still/recount/README.md`, `results.txt`, `count.jobs`, `count.jsonl`, `trial.py`.
+
+### E75. Three ordinary photos are enough, and four things that did not help (simulated)
+
+- **Why.** In E74 one photo of a Mac at its usual setting or of a phone's screen was never enough. This asked how often three are, and whether the reader can get more out of one.
+- **Three photos.** `still/recount/fresh.jobs` and `fresh-usual.jobs`, written before they were run, holds never used before, the camera of E74:
+
+  | Three photos together of | `colour=1.5` | `colour=2.2` |
+  |---|---|---|
+  | A Mac at its usual setting | 3 of 3 | 2 of 2 |
+  | A phone's screen | 3 of 3 | 2 of 2 |
+  | A 24-inch monitor, 1× from 15 cm | not tried | 1 of 1 |
+
+  With E74 that is 6 of 6 for the usual Mac and 5 of 6 for the phone. The one failure was the only set of its kind in E74, and so E74 sounded worse than it was. One photo of the monitor: 2 of 2 at 1.5 and 1 of 2 at 2.2. No wrong bytes.
+- **What did not help.**
+  1. *Using the newer steps on photos with fewer camera pixels* (from 4 to a cell, not only from 5.2). On six photos that had failed it carried 0.01 to 0.16 more, and one set was read. On ten fresh sets it read 8 and the reader as it was 9. The six had been chosen because they had failed. The limit stays.
+  2. *More patience.* 300 rounds instead of 60, and waiting for 10 rounds without progress instead of 3. A Mac at its usual setting and the monitor photo that E74 had stopped at 60 rounds both levelled out and then fell.
+  3. *Noise that neighbouring pixels share.* A phone's cleaning smears the noise, and colour noise is strongly shared: 10 to 47 times as dense in coarse patterns as on average. Making it alike and independent before judging, with everything learnt from the true bytes, gained 0.003 to 0.014 of the bits on three photos and lost 0.01 to 0.03 on the phone's. With the newer steps on, the monitor's lost 0.02 too. Not worth building.
+  4. *The chained code of E41 at this size* (c100). Five photos that p100 had not carried: none read.
+- **Two things found on the way that may help.**
+  1. The error-correcting code in p100 is weaker than it was taken for. Alone it comes out when its hints carry 0.725 of the bits, with made-up hints (0.720 does not). A perfect one would need 0.668, the number that this log has given as "needed". The slow rounds have been making up for that (`still/stronger/`).
+  2. With weights learnt from the true bytes the first guesses carry 0.01 to 0.06 more. So the reader does not yet learn its weights as well as the photo allows.
+  Both are being worked on.
+- **Caution.** Five sets of a kind are not a rate. The same pretend camera as E74, with its caution.
+- **Files.** `still/recount/` (`fresh.jobs`, `fresh-usual.jobs`, `fresh.jsonl`, `limit.jobs`, `limit.jsonl`), `still/shared/` (`look.py`, `patient.py`, `snap.py`, `results/`), `still/stronger/` (`threshold.py`, `threshold.txt`, `first.jobs`, `first.jsonl`).

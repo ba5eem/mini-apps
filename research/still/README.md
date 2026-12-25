@@ -6,7 +6,18 @@ A still code is a square of 375 × 375 coloured cells, one page pixel each. A sc
 
 ## The best way found so far: a close-up
 
-A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographed by hand from about 5 cm with the iPhone's 0.5× camera, one ordinary photo. It came back from 14 of 14 fresh pretend photos of four kinds of screen (E46), from most of the rougher ones that were tried after that (E47), and from 8 of 8 made by a second pretend camera that was written from scratch (E51). What stops it first is a softer lens, a blown-out middle (E51), or a Mac at its usual setting with every other flaw in the photo as well (E55); against that, six photos read together help, or raw ones (E59). So a tablet or a phone is the screen to try first. From that near, every cell is six camera pixels wide, where the main camera at 20 cm gives two or three.
+A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographed by hand from about 5 cm with the iPhone's 0.5× camera. From that near, every cell is six camera pixels wide, where the main camera at 20 cm gives two or three.
+
+**Take three photos of it, not one.** In December 2026 the softness of colour in real iPhone photos of screens was measured (`realcolour/`, E73). Our pretend camera had been too kind, so the count was done again with colour as soft as the middle of the real photos, and as soft as the softest tenth of them (`recount/`, E74, E75):
+
+| Screen | One ordinary photo, middle | One, softest tenth | Three ordinary photos, both |
+|---|---|---|---|
+| A Mac at its exact display setting | 3 of 3 | 2 of 2 | 1 of 1 |
+| A tablet | 3 of 3 | 2 of 2 | 1 of 1 |
+| A Mac at its usual display setting | 0 of 3 | 0 of 2 | 6 of 6 |
+| Another phone's screen | 0 of 3 | 0 of 2 | 5 of 6 |
+
+The older counts said more: 14 of 14 with one photo (E46), 8 of 8 by a second camera (E51). They are kept, and they hold for a camera with colour sharper than most real ones. What else stops it: a softer lens, a blown-out middle (E51), a dim screen.
 
 To try it for real:
 
@@ -18,7 +29,7 @@ A phone needs the camera that focuses up close: 13 Pro, 14 Pro, 15 Pro, any 16 b
 
 ## The second way: a desk monitor and the ordinary camera
 
-The same code, p100, on a desk monitor of 1920 × 1080 that is 24 or 27 inches, photographed with the 1× camera that every iPhone has, from 15 to 20 cm. A monitor's pixels are 0.28 to 0.31 mm where a laptop's are 0.2, so that camera sees each cell with 3.6 to 6 of its own pixels. In simulation it came back from 29 of 29 photos with every likely flaw in them, and from 40 of 40 made by a checker with the second pretend camera (E64, E65). From 15 cm it has more to spare than the close-up. From 20 cm at 24 inches it has less, and a slightly soft lens stops it: take three photos, or use a 27-inch monitor.
+The same code, p100, on a desk monitor of 1920 × 1080 that is 24 or 27 inches, photographed with the 1× camera that every iPhone has, from 15 to 20 cm. A monitor's pixels are 0.28 to 0.31 mm where a laptop's are 0.2, so that camera sees each cell with 3.6 to 6 of its own pixels. In simulation it came back from 29 of 29 photos with every likely flaw in them, and from 40 of 40 made by a checker with the second pretend camera (E64, E65). With colour as soft as in real photos one photo from 15 cm was read 5 times of 6, and 4 of 6 at the softest tenth (E74, E75). From 15 cm it has more to spare than the close-up. From 20 cm at 24 inches it has less, and a slightly soft lens stops it: take three photos, or use a 27-inch monitor.
 
 It did not work from an older TV of 1920 × 1080, from a laptop set to 125%, or with a backlight that flickers strongly. `desk/README.md` has the counts, what breaks it, and a reader with two mends for TVs and flicker (`desk/mended/read.py`). `show.html` says how to take the photo.
 
@@ -61,7 +72,6 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `results/` | Every photo tried, one line each, with what the reader said. Runs that were stopped are kept and say so in their names. |
 | `tries/` | Experiments on parts of the reader, and what they printed. As they were left. |
 | `check/` | A separate check of all this, with harder pretend photos (E33), and the same for 2× photos (E36) |
-
 | `finer/` | Four times as many cells on the same 375 page pixels (E45) |
 | `trust/` | **The reader to use**, near and far: it learns place by place how far to trust its guesses (E66 to E68, E72) |
 | `crooked/` | The close-up reader before it: also for photos that the phone has not straightened evenly (E57) |
@@ -70,6 +80,11 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `reader/` | One reader for both codes, near and far, that also stands a bend (E60), and an attack on it (E62) |
 | `desk/` | A desk monitor or a TV with the ordinary 1× camera (E64), and an attack on that (E65) |
 | `zoom/` | The 2× button from 20 cm (E70), and an attack on that (E71) |
+| `realcolour/` | How soft colour is in real iPhone photos of screens, measured on photos others have published (E73) |
+| `recount/` | The close-up and the monitor counted again with colour as soft as that (E74, E75) |
+| `raw/` | Raw photos, as an app can take them (being checked) |
+| `shared/` | Noise that neighbouring pixels share, and a reader with more patience: neither helps (E75) |
+| `stronger/`, `weights/` | A stronger error-correcting code, and a reader that learns its weights better (being worked on) |
 | `shape/` | Two ideas for photos with soft colour, worked out and put away (E69) |
 | `rough/` | Troubles of real photos that the other pretend cameras leave out (E47), and the count at the time an iPhone picks by itself (E50, E53) |
 | `other-camera/` | A second pretend close-up camera, written without looking at the first, to see whether the reader depends on it (E51) |
