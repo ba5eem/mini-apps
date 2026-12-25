@@ -16,14 +16,23 @@ It changes ../reader/lean.py's (and so ../final/pixels.py's) step on single pixe
           the cell is from the middle: 35 numbers, for which 2,150 cells are plenty.  Then the answers are spread or pulled together, by the seven terms,
           until they are as far apart as the levels are.
   tune    how far the answers are to be trusted, by the same seven terms.
+  each    (since the check, check/results.txt part 10) the band belongs to a photo.  A photo from near and one from 20 cm read together are two kinds: the near
+          one is judged the new way and the far one the old way.  The band was found from the answers of both together and put into the pixels of the near
+          one alone.  But the far photo's own answers are off by more than its pixels let expect too (on pair 4053 by 1.2 to 6 times), and nothing was put
+          into its pixels.  So the cells kept finding the answers off, the near photo's band was raised again at every look, and the near photo was counted
+          out: on 4053 its own answers were then 2 to 10 times better than its pixels were given credit for.  Three pairs were lost by that.  Now, in a
+          set of both kinds, every photo's sums are added up by themselves first, all cells are judged once from them alone, and what the held back known
+          cells then find is that photo's own band.  It goes into that photo's pixels, into the old sums too.  A band for the near photo alone, the far one
+          left as it is, was tried and is worse than no band (results.txt part 9).  A set of one kind keeps one band for all its photos, as before.
 
-All that is for photos from near, 5.2 camera pixels to a cell or more, and for raw ones.  An ordinary photo from further away is judged as in ../reader/: its
+All that is for photos from near, 5.2 camera pixels to a cell or more, and for raw ones.  An ordinary photo from further away is judged as in ../reader/ (but
+for its own band, when it is read together with photos of the other kind): its
 corners are hardly darker, and on the one that was looked into each of these steps cost a little, mix the most (results.txt, 3541).  The likely reason for mix, not
 tested: colour is saved at half the sharpness, so how the colours of a single pixel go together says little about noise as coarse as a cell.
 
 OFF="mend band" in the environment leaves some of them out, to see what each is good for.
 """
-import os, sys
+import copy, os, sys
 import numpy as np
 from scipy import ndimage as ndi
 import pixels
@@ -35,6 +44,7 @@ I, J, N = pixels.I, pixels.J, pixels.N
 BLOCKS = 12                                                           # the map of the noise, each way
 FEW = 20                                                              # a block counts as if so many pixels more had been as noisy as the rest
 LEARN = 320000                                                        # pixels to learn the weights from, all classes of a photo together
+PLACES = [187 * SIDE + 187, 2 * SIDE + 2, 2 * SIDE + 372, 372 * SIDE + 2, 372 * SIDE + 372]      # the middle and the four corners, for the notes
 
 
 def bent(u, v):
@@ -74,6 +84,7 @@ def far(shot):
 
 class Shot(lean.Shot):
     band = None                                                         # set by Joint: (terms, colours)
+    alone = None                                                        # set by Joint: what is to be asked of this photo's own sums
 
     def noise(self, X, E, many=100000, chunk=15000):
         if far(self):
@@ -122,7 +133,7 @@ class Shot(lean.Shot):
     def var(self, p, at, c, put=None):
         """How far off each of these pixels may be, squared."""
         va = np.interp(p['Y'][at, :3] @ pixels.LIGHT if put is None else put, *p['seen'][c])
-        if len(p['where'][c]) > 1:
+        if 'where' in p and len(p['where'][c]) > 1:                     # a far photo has no map of its noise
             va = va * spot(p['where'][c], p['u'][at], p['v'][at])
         if self.band is not None:
             colour = c if p['many'] == 3 else next(k for k, q in enumerate(self.parts) if q is p)
@@ -130,7 +141,16 @@ class Shot(lean.Shot):
         return va
 
     def gather(self, G, z, chunk=15000):
-        if far(self):
+        if self.alone is None:
+            return self.add_up(G, z, chunk)
+        own, z_own = np.zeros_like(G), np.zeros_like(z)                 # this photo's sums by themselves first
+        self.add_up(own, z_own, chunk)
+        self.alone(self, own, z_own)
+        G += own
+        z += z_own
+
+    def add_up(self, G, z, chunk):
+        if far(self) and self.band is None:
             return super().gather(G, z, chunk)
         src = self.src
         for p in self.parts:
@@ -165,19 +185,50 @@ RINGS = [(_far == f).astype(float)[:, :, None] for f in np.unique(_far) if f]   
 
 class Joint(lean.Joint):
     band, used, far = None, None, False
+    bands, lacked = None, None                                          # photos of two kinds together: a band for each, and what each still lacks
 
     def look(self, eager=1.0, learn=True, most=80000):
-        self.far = all(far(s) for s in self.shots)
+        kinds = {far(s) for s in self.shots}
+        self.far = kinds == {True}
         whole = self.fixed.mean() < .5 and not self.far                 # not only the patch in the middle
         if whole and most == 80000 and 'learn' not in OFF:
             most = max(most, LEARN // len(self.shots[0].parts))
             eager = 1.0                                                 # going further than the weights learnt makes three times as much of their chance errors
-        if whole and self.band is None and 'band' not in OFF:
-            self.band = np.zeros((FLAT.shape[1], 3))
-        self.used = self.band
-        for s in self.shots:
-            s.band = self.band
+        if whole and 'band' not in OFF:
+            if len(kinds) == 2:                                         # one band for all would reach the pixels of some photos only, and run away
+                self.bands = self.bands or [np.zeros((FLAT.shape[1], 3)) for _ in self.shots]
+            elif self.band is None:
+                self.band = np.zeros((FLAT.shape[1], 3))
+        self.used, self.lacked = self.band, [None] * len(self.shots)
+        for i, s in enumerate(self.shots):
+            s.band, s.alone = (self.band, None) if self.bands is None else (self.bands[i], self.by_itself)
         super().look(eager, learn, most)
+        if self.bands is not None:
+            self.bands = [b + f for b, f in zip(self.bands, self.lacked)]         # for the next look
+            self.note = ', coarse noise in green, ' + '; '.join(f'photo {i + 1}: {self.times(b)}' for i, b in enumerate(self.bands))
+
+    @staticmethod
+    def times(band):
+        f = np.exp(FLAT[PLACES] @ band[:, 1])
+        return f'{f[0]:.1f} times in the middle, {" ".join(f"{x:.1f}" for x in f[1:])} in the corners'
+
+    def by_itself(self, shot, G, Z):
+        """The sums of one photo's pixels alone -> what the held back known cells say its answers lack: its own band grows by that at the next look.
+        All cells are judged once from these sums, with what is known of each cell apart from the pixels as it stands.  Nothing of self is changed."""
+        solo = copy.copy(self)
+        solo.G, solo.Z, solo.fix, solo.rng = G.view(lean.Wide), Z, None, np.random.default_rng(6)
+        pixels.Joint.judge(solo)
+        k = np.flatnonzero(self.held)
+        if 'mend' not in OFF:
+            solo.mend(k)
+        self.lacked[next(i for i, s in enumerate(self.shots) if s is shot)] = np.stack([solo.lacks(k, c) for c in range(3)], 1)
+
+    def lacks(self, k, c):
+        """How many times further off than expected the answers of the known cells k are in colour c: the logarithm of a surface of seven terms."""
+        w = 1 / self.s[k, c]
+        slope, at0 = np.polyfit(self.truth[k, c], self.c[k, c], 1, w=np.sqrt(w))
+        q = (self.c[k, c] - at0 - slope * self.truth[k, c]) ** 2 * w
+        return strength(np.minimum(q, 9 * max(1, np.median(q) / .45)), FLAT[k])
 
     def mend(self, k, lam=3e-3):
         """k: the known cells that were held back.  Puts right what they say is wrong with the answers, self.c."""
@@ -219,17 +270,13 @@ class Joint(lean.Joint):
             if self.used is not None:
                 self.band = self.used.copy()
             for c in range(3):
-                w = 1 / self.s[k, c]
-                slope, at0 = np.polyfit(self.truth[k, c], self.c[k, c], 1, w=np.sqrt(w))
-                q = (self.c[k, c] - at0 - slope * self.truth[k, c]) ** 2 * w
-                f = strength(np.minimum(q, 9 * max(1, np.median(q) / .45)), FLAT[k])
+                f = self.lacks(k, c)
                 if self.used is not None:
                     self.band[:, c] += f                                # for the next look
                 if 'tune' not in OFF:
                     self.s[:, c] *= np.exp(FLAT @ f)
             if self.used is not None:
-                f = np.exp(FLAT[[187 * SIDE + 187, 2 * SIDE + 2, 2 * SIDE + 372, 372 * SIDE + 2, 372 * SIDE + 372]] @ self.band[:, 1])
-                self.note = f', coarse noise in green {f[0]:.1f} times in the middle, {" ".join(f"{x:.1f}" for x in f[1:])} in the corners'
+                self.note = ', coarse noise in green ' + self.times(self.band)
         super().tune()
 
     note = ''

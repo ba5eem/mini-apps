@@ -301,3 +301,15 @@ A "colour patch" is the red, green or blue filter.  On these sensors one patch c
   Not tried: whole reads of pretend photos with these settings.  That is the next job in this folder, not this file's.
   Not tried: the star and the edges on a pretend photo of a SCREEN.  quad-test.py and quad-colour.py use a drawn star and drawn patches, with no screen in front.
   Not checked: star.py on a real photo whose blur is known some other way.  It was checked on drawn stars only.
+
+
+10. ADDED LATER, by the one who went over the count (nothing above was changed)
+
+  Part 9 says whole reads with these settings were not tried.  They have been: README.md and results.txt.
+  Part 8 says the colour edges of the three settings were reckoned and "chroma" was not run.  It has been run (colour-more.py; SIMULATED, drawn patches, no screen):
+    likely 1.8 fine pixels, careful 2.1 to 2.2 (2.2 to 2.3 with red and blue light blurred more, as "all" has it: colour-all.txt), bad wider than the measure finds (over 3).
+    So "about 1.9" and "about 2.2" were right.  "Soft", a setting that the count added between careful and bad (lens blur 1.5, colour blurred by 2.0 more): 2.7 to 2.9.
+  Part 8 says of CAREFUL: "colour softer than most".  That holds only if a 2x file has colour edges as wide IN ITS OWN PIXELS as the ten chart files have in theirs
+    (1.1 to 2.3, part 7): then 2.2 is at the soft end.  Counted in fine pixels the eight 24-megapixel files have 1.5 to 3.2, middle 2.6, and 11 of those 15 readings are
+    wider than 2.25.  By that reading careful is SHARPER in colour than most.  Which reading fits a 2x photo is not known.  more.jobs, part P, tries the second.
+  In the whole reads the first look of red and blue carried far less than that of green (colours.txt), so the colour is what decides at 2x, as part 5 expected by reasoning.

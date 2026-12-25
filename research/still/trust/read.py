@@ -3,13 +3,15 @@
 
     python3 read.py photo [photo ...] [out.bin]        .heic .jpg .png, or a raw .dng
 
-It is given the photo files and nothing else.  Everything goes as in ../reader/, but for:
+It is given the photo files and nothing else.  The file to write is the last word, and only if it ends in .bin.  No other file is ever written or deleted:
+a last word with another ending is taken for a photo, and the reader says so.  Everything goes as in ../reader/, but for:
 
   judge.py   the step on single pixels: how far each pixel and each answer is to be trusted now goes by its place, the weights are learnt from more pixels,
              and the known cells say what is wrong with the answers.
   maps.py    the votes on whether a finer map of the places, or one moved by guesses, is worth having: now by cells that had no part in it.
   cut off    if no whole code is found, but a part of one that runs out of the photo, it says so and at which side.
-  out.bin    is deleted before anything is read.  So whoever finds one there knows that it comes from this read.
+  out.bin    is deleted before anything is read.  So whoever finds one there knows that it comes from this read.  (Until 25 December the last word was
+             deleted whatever its ending, if it was not a photo's: "read.py 1.jpg 2.tif" deleted 2.tif.  Found by the check, check/results.txt part 11.)
 """
 import importlib.util, os, sys
 for _v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS'):
@@ -83,14 +85,47 @@ def say_where(photo, margin=3):
 
 one.where = say_where
 base, read_photos = one.base, one.read_photos
-if __name__ == '__main__':
-    out = sys.argv.pop() if len(sys.argv) > 2 and os.path.splitext(sys.argv[-1])[1].lower() not in ('.heic', '.heif', '.jpg', '.jpeg', '.png', '.dng') else None
-    if out and os.path.exists(out):
+PHOTOS = ('.heic', '.heif', '.jpg', '.jpeg', '.png', '.dng')
+
+
+def words(args):
+    """The words after the program's name -> the photos, the file to write or None, and what is to be said about them.
+    Only a last word that ends in .bin is a file to write.  Every other word is a photo, whatever its ending: it is opened and never written or deleted."""
+    args = list(args)
+    out = args.pop() if args and args[-1].lower().endswith('.bin') else None
+    said = [f'{a}: the name does not end in {" ".join(PHOTOS)}, so it is taken for a photo and only opened.  This reader deletes and writes one file only, '
+            'the last word if it ends in .bin' for a in args if not a.lower().endswith(PHOTOS)]
+    return args, out, said
+
+
+def main(args):
+    photos, out, said = words(args)
+    for s in said:
+        print(s, flush=True)
+    if not photos:
+        sys.exit('python3 read.py photo [photo ...] [out.bin]: no photo was named.  Nothing was deleted or written')
+    gone = [p for p in photos if not os.path.isfile(p)]
+    if gone:
+        sys.exit(f'{", ".join(gone)}: no such file.  Nothing was read, and nothing was deleted or written')
+    if out and os.path.isdir(out):
+        sys.exit(f'{out} is a folder.  Nothing was read, and nothing was deleted or written')
+    if out and os.path.lexists(out):                                  # so whoever finds one there knows that it comes from this read
         os.remove(out)
-    data, facts = read_photos(sys.argv[1:], log=lambda s: print(s, flush=True))
+        print(f'{out} was there already and is deleted', flush=True)
+    try:
+        data, facts = read_photos(photos, log=lambda s: print(s, flush=True))
+    except Exception as e:                                            # a file that is no picture.  Unknown endings only: a known one failing is the reader's own fault
+        if not said or not isinstance(e, (OSError, ValueError, SyntaxError)):
+            raise
+        sys.exit(f'not read: {e}.  No file was written' + ('' if out else ', and none was deleted'))
     print(facts)
     if data is None:
         sys.exit('not read')
     print(f'read {len(data)} bytes, SHA-256 matches')
     if out:
-        open(out, 'wb').write(data)
+        with open(out, 'wb') as f:
+            f.write(data)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
