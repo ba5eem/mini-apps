@@ -1,0 +1,26 @@
+# The second list.  Written down before any line of it was run, while count.jobs was running.  Every line is run once and reported, read or not.
+# Known when it was written: three lines of the count (7001 usual, 7002 usual and 7003 tablet, likely lens: none read) and one photo that is not counted (6900 tablet, likely: not read).
+# Not known: every other line of the count.  The widths of the edges named here are in edges.txt (simulated, fine pixels, measured as the published photos were).
+# The likely lens has edges between colours 2.6 wide and a blur in brightness of 0.96.
+
+# F. The tablet hold 7003 with one thing changed.  Colour smoothed less: edges 2.25, 2.05 and 1.7 wide in place of 2.6
+7003 p100 tablet pro2 1 likely colour=1.6
+7003 p100 tablet pro2 1 likely colour=1.2
+7003 p100 tablet pro2 1 likely colour=0
+#    As wide as before, but the colour differences are smoothed at the very end, in the numbers of the file, and not in the light
+7003 p100 tablet pro2 1 likely coded=1 colour=1.8
+#    As wide as before, but filled in plainly, as the maker's camera does it: no false colours.  Its brightness is softer then (1.5)
+7003 p100 tablet pro2 1 likely plain=1 colour=2.0
+#    Softer in brightness, sharper in colour
+7003 p100 tablet pro2 1 likely blur=1.4 colour=1.2
+# G. The two screens in doubt with sharper colour: 2.05 and 1.7
+7001 p100 usual pro2 1 likely colour=1.2
+7005 p100 phone pro2 1 likely colour=1.2
+7001 p100 usual pro2 1 likely colour=0
+7005 p100 phone pro2 1 likely colour=0
+# H. The other two ways, with the same flaws and the colour smoothed too (near.py): edges between colours 2.1 pixels wide in their own 12-megapixel photo, the soft end of the two published ones
+7003 p100 tablet close 1 near-close
+7001 p100 usual close 1 near-close
+7005 p100 phone close 1 near-close
+7008 p100 desk24 main15 1 near-main15
+7009 p100 desk24 main15 1 near-main15
