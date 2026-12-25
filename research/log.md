@@ -1124,3 +1124,22 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **What it means.** The counts of close-ups (E61 and after) and of desk monitors (E64) flatter in colour. The fair tries are those of E71 with `colour=1.5`: a 24-inch monitor 2 of 2, small screens from one close-up 3 of 4 (simulated). They are too few. Next is a count of both ways with `near.py` at 1.5 and 2.2 (`still/recount/`). 1× photos do smooth colour, so E71's fairer race between 1× and 2× is the one with colour smoothed in both.
 - **Caution.** Ordinary pictures at 1×, saved twice, from sets made for their moire, phones up to the 14 Pro. No close-up lens, no 2× button, no code. The strongest colours of the 40 photos came out sharper (like `colour=0` to 0.8), and small coloured marks beside strong steps in brightness lost half their colour or more in four photos, so 1.5 may be too soft or too kind for a code. Measured in light, real blue looks sharper than in the pretend photos. `colour=2.2` was run on four pictures and not on all twelve as planned.
 - **Files.** `still/realcolour/README.md`, `results.txt`, `sources.txt`, `rule.txt`, `cameras.py`, `run.sh`, `light.sh`, `compare.py`, `results/`; the two measurers' `waves/notes.md` and `edges/notes.md`.
+
+### E74. The close-up and the desk monitor counted again, with colour as soft as in real photos (simulated)
+
+- **Why.** E73 found that the camera of the big counts (E61, E64) keeps colour far too sharp.
+- **Method.** `still/recount/`. A list of 38 photos or sets, written before any of it was run, with holds never used before. The camera of E71 with `colour=1.5` (the middle of real photos) and 2.2 (about where the softest tenth begins). The one reader, `still/trust/read.py`.
+- **Result.** 21 of 38 read, no wrong bytes. p100, one photo unless it says three:
+
+  | Taken from | Screen | `colour=1.5` | `colour=2.2` | Three photos, 2.2 |
+  |---|---|---|---|---|
+  | 0.5× from 5 cm | A Mac at its exact setting | 3 of 3 | 2 of 2 | 1 of 1 |
+  | | A tablet | 3 of 3 | 2 of 2 | 1 of 1 |
+  | | A Mac at its usual setting | **0 of 3** | **0 of 2** | 1 of 1 |
+  | | Another phone | **0 of 3** | **0 of 2** | **0 of 1** |
+  | 1× from 15 cm | A 24-inch monitor | 3 of 4 | 3 of 4 | not tried |
+
+  The monitor at 3.0: 1 of 2. With a quarter of the light: the monitor read, a Mac at its exact setting not. The code k100: 0 of 2.
+- **What it means.** One ordinary photo is enough for a tablet, a Mac at its exact setting and a desk monitor, from most holds. A Mac at its usual setting needs three. A phone's screen was not read at all, where E61 had 4 of 4: that count was wrong for a real phone's colour. It goes by the screen, not by chance.
+- **Caution.** One to four tries a line. Only the colour of this camera is set by real photos of screens. Real photos hold more in brightness that is not explained (E73), and only two lines tried more noise.
+- **Files.** `still/recount/README.md`, `results.txt`, `count.jobs`, `count.jsonl`, `trial.py`.
