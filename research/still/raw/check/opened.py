@@ -14,7 +14,7 @@ for path in sys.argv[1:]:
             full = name if name.startswith('/') else (cwd.group(1) + '/' + name if cwd else name)
             import os
             full = os.path.normpath(full)
-            if re.match(r'/(usr|lib|lib64|etc|proc|sys|bin|sbin|dev|opt)(/|$)', full):
+            if re.match(r'/(usr|lib|lib64|etc|proc|sys|bin|sbin|dev|opt|root/.local)(/|$)', full):
                 system += 1
                 continue
             how = 'written' if re.search(r'O_WRONLY|O_RDWR|O_CREAT', line) else 'opened' if 'open' in line and '= -1' not in line else 'asked about'
