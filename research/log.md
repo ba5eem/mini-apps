@@ -1025,3 +1025,12 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Verdict.** Nothing is known that the older readers read and this one does not, so it can take their place for close-ups and photos from 20 cm. It has not been tried on photos of a desk monitor or with the 2× button.
 - **Caution.** The list and the mend come from the same hands, with the check's findings in view. One try a line.
 - **Files.** `still/trust/README.md`, `results.txt` (parts 9 and 10), `count3.jobs`, `results/count3.jsonl`.
+
+### E69. Two ideas for photos with soft colour, worked out and put away (computed)
+
+- **Why.** The attack on the 2× button (E71) found that soft colour stops a code before anything else does. Could the reader or the code be better at it?
+- **Method.** `still/shape/`. One cell by itself with noise that is small along brightness and large along the two colour differences. First: does judging red, green and blue together, all 512 mixtures at once, know more than judging each by itself and passing on what was learnt? Second: what mixture of colours would be the best possible (worked out on a grid of the whole colour cube), and how far from it are p100 and k100?
+- **Result.** No to the first: 0.021 of the bits between the two at most in 16 cases, mostly under 0.005. The second: the best possible choice of colours is 0.1 to 0.5 bits a cell better than p100 and 0 to 0.3 better than k100, where 6.0 are needed. k100 is 0.1 to 0.2 better than p100 when colour is soft.
+- **What it means.** Neither the code nor the way the reader judges a cell leaves much behind. What is left to gain is in the photo: nearer, raw, or more than one.
+- **Caution.** No neighbours, no photo: a sum about one cell. The sums are rough to about 0.01.
+- **Files.** `still/shape/README.md`, `area.txt`, `shape.txt`.
