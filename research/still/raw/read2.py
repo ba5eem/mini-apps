@@ -4,8 +4,8 @@
     python3 read2.py photo [photo ...] [out.bin]
 
 Why: the fits that learn how the photo makes a cell are plain least squares.  One photosite with a number ten times too high spoils a few cells by many levels, and forty of those among the few
-thousand known cells make the whole fit cautious: in one pretend photo (seed 8003) red was off by a whole level typically, where a fit without them would be off by a quarter (README.md).
-An ordinary photo has no such spots, for the phone mends them; a raw one may.
+thousand known cells make the whole fit cautious: in one pretend photo (seed 8003) red was typically off by a whole level, and by a third to a half without the spots (why.txt).
+In 220 real raw photos of iPhones there was none (dead-spots.txt): the phone mends them before.  So this is a safety net, not something the count hangs on.
 
 What counts as wrong: a photosite that is more than 1.5 times the brightest, or less than half the darkest, of the 8 nearest photosites of its own colour, and stands apart from the 16 next ones
 too.  Cells are at least 2.7 camera pixels wide and blurred by a lens, so light can't do that, or so seldom that filling it in does no harm.  It is filled in with the middle one of the 8.

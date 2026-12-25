@@ -1,0 +1,9 @@
+COMPUTED.  straight place = photo place x ...
+photo place, 1 = the corner              0.200   0.300   0.400   0.500   0.600   0.700   0.750   0.800
+the format's way round                    1.004   1.005   1.002   0.989   0.965   0.930   0.911   0.890
+../camera.py, bendlike=15pro             0.996   0.995   0.999   1.013   1.045   1.105   1.103   1.094
+our own old guess, barrel=.12            1.005   1.011   1.019   1.030   1.043   1.059   1.067   1.077
+the format's way in ../camera.py's words: barrel=0.075 barrel4=-0.460   1.002   1.003   1.000   0.990   0.967   0.926   0.927   0.933
+The corner of the code (5.9 camera pixels a cell) lies at 0.62 in the straight picture and at 0.66 in the raw photo: +88 camera pixels, that is outwards.
+But by these five numbers the straight picture's own corner would have to be fetched from 2.18 in the raw photo, far outside it.  No phone would write that.  So the five are hardly all there are,
+and neither way round is surely what the lens does.  Until a file is opened, call all of these shapes guesses.

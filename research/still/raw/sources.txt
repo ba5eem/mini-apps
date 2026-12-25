@@ -1,4 +1,4 @@
-What the facts in facts.md rest on.  Collected on 25 December 2026.
+What the facts in facts.md rest on.  Collected on 25 December 2026.  Lines marked (check) were added or changed by another person who opened the most important ones again the same day.
 
 PUBLISHED BY OTHERS unless a line says otherwise.  "Computed" means worked out here (falloff.py).  "Inferred" means that it follows from a rule, and nobody was found who says it of that phone.
 No phone was in our hands.  No raw photo of our code exists.  No photo of other people was kept.
@@ -24,6 +24,7 @@ Plain raw = Apple's "Bayer RAW".
 
   Only from a single camera: "Bayer RAW is only supported on single-camera AVCaptureDevices, like wide and tele.  Apple ProRAW is supported on all devices, including dual wide-, dual-, and triple-camera devices
     that seamlessly switch".   HIGH   https://developer.apple.com/videos/play/wwdc2021/10160/
+    (check) "like wide and tele" are examples.  The 0.5x camera is not named there, and no page of Apple's was found that names it for plain raw.  RAWForge's notes say the same of Apple's papers.
   No zoom, and "speed" rather than quality: "the videoZoomFactor of the source device and the videoScaleAndCropFactor of the photo output's video connection must both be 1.0"; photoQualityPrioritization must be Speed.
     MIDDLE to HIGH: Apple's own file AVCapturePhotoOutput.h (iOS 26.5 and 27.0), read in somebody's copy   https://github.com/xybp888/iOS-SDKs
   Never straightened, never made better: "Bayer RAW photos may not be processed by definition"; same file.   MIDDLE to HIGH
@@ -51,7 +52,8 @@ Plain raw = Apple's "Bayer RAW".
     14 Pro Max, 15 Plus, 15 Pro, 15 Pro Max, 16, 16 Plus, 16 Pro, 16 Pro Max, 17, 17 Pro, 17 Pro Max, 18 Pro, 18 Pro Max, Duo.  The plain 15 has no line (nor has its main camera, so the list has a hole there).   HIGH that such files exist
     https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html
     What it shows: phones without "Pro" cannot make ProRAW, so a .dng from their 0.5x camera must be plain raw, or put together by an app.  Inferred, MIDDLE to HIGH.  For the Pros the line may mean ProRAW only.
-  AGAINST IT.  Adobe: the ultrawide camera of the 12 Pro and 12 Pro Max can't take DNG in Lightroom, "caused by an underlying iOS camera system issue".   HIGH for Lightroom, conflicts with ProCamera
+  (check) 16 Pro: a programmer describes a plain raw file of its 0.5x camera that he opened, made with Halide: 4224 x 3024, 12 megapixels, red first, black 528, white 4095.  Not near; the file is not public.   MIDDLE   https://github.com/GabrielBG0/Genzo/pull/14
+  AGAINST IT.  Adobe: the ultrawide camera of the 12 Pro and 12 Pro Max can't take DNG "through third-party camera apps like Lightroom" (check: these are the words of the page), "caused by an underlying iOS camera system issue".   HIGH for Lightroom, conflicts with ProCamera
     https://helpx.adobe.com/lightroom/mobile/troubleshoot/editing-and-preset-issues/ultrawide-lens-wont-capture-dng.html
   Measured: 15 Pro, part 4.
 
@@ -69,6 +71,8 @@ Plain raw = Apple's "Bayer RAW".
     Still to be done by the reader, written in the file: FixVignetteRadial (dark corners) on each camera; WarpRectilinear2 (bend) on the 0.5x camera only.  "nothing has been applied to the payload".
       k0..k4   1x  3.2396 -4.1549 11.2457 -14.1997 7.0304     0.5x  3.3654 4.7727 11.3054 -27.3820 14.3737     tele  0.2275 0.1811 0.4881 -1.4762 0.8269
       bend, 0.5x   1.003484 0 0.115341 0 -0.659395 (the format has room for more numbers than the notes give, so we did not work the bend out)
+      (check) The camera of the count did use them (bendlike=15pro), and the wrong way round: the format says  place in the photo = place in the straight picture / f,  with f read at the straight place.   check/bend.txt
+        DNG specification 1.6.0.0, December 2021, pages 103 and 104, as kept at   https://paulbourke.net/dataformats/dng/dng_spec_1_6_0_0.pdf
     "noise reduction applied" is 0/0 in plain raw, which the format's rules call "unknown", not "none".
     Not measured there: anything near, focus photosites, sharpness.
   COMPUTED from k0..k4 (falloff.txt): the corner of the photo is 7.4 (0.5x), 4.2 (1x), 1.25 (tele) times too dark; the corner of our code 3.9 or 2.1 at 0.5x.
@@ -145,9 +149,16 @@ Plain raw = Apple's "Bayer RAW".
     extra control of Macro Mode".   MIDDLE   https://www.lux.camera/iphone-macro-camera-a-big-day-for-small-things/
     Indigo: "Enable Macro from the viewfinder" and "Macro mode can be enabled explicitly from the viewfinder"; the app's photos are built from raw ones.  That its .dng can be had in Macro is inferred.   MIDDLE   https://apps.apple.com/us/app/project-indigo/id6742591546
     Apple's rules name no nearest distance for plain raw.
-  AGAINST.  A 13 Pro owner on Lightroom's camera: "Whenever I try to take a macro wide shot using the wide lens it doesn't save at all when I'm in DNG mode but as soon as focus further back it does work".  Adobe: "The lack of Macro functionality in the
-    UW lens in Lightroom Mobile's camera is a platform issue".   LOW to MIDDLE, 2022 to 2024
-    https://community.adobe.com/t5/lightroom-ecosystem-cloud-based-bugs/p-iphone-ultra-wide-macro-capture-issues-with-lr-mobile-in-app-camera/idi-p/12629191
+  AGAINST.  (check: all of this part was looked up again)
+    A developer, 2022: "iPhone 14 Pro iOS 16.0.2 UltraWideCamera native raw lens position < 0.3 fails".  The photo ends in error -11800 with -16415 inside, on iOS 16.0 to 16.0.2 and 16.1, "in macro distance (around 2cm)".  ProRAW works.  "iPhone 13 Pro works fine".
+      No answer from Apple and no mend was seen.   LOW to MIDDLE, excerpts only, the forum refused our reader   https://developer.apple.com/forums/thread/715682
+    Adobe's staff, 15 September 2022: "We have a known bug where DNG capture with the ultra wide lens fails when capturing macro shots (very close up)."  18 October 2022: the app will "block UW DNG capture on devices where the current iOS APIs fail"; "This is a platform bug".
+      Users of a 12 Pro, 12 mini and 12 write there; one says on 1 April 2023 that it still fails.   MIDDLE to HIGH for Lightroom   https://community.adobe.com/bug-reports-679/p-camera-doesn-t-work-properly-when-using-ultra-wide-662687/index2.html
+    A 13 Pro owner on Lightroom's camera, January 2022: "Whenever I try to take a macro wide shot using the wide lens it doesn't save at all when I'm in DNG mode but as soon as focus further back it does work".  A second one, February 2022: "Dng + ultra wide lens + manual focus = doesn't save my shot";
+      JPG was saved.  Adobe, September 2024: "The lack of Macro functionality in the UW lens in Lightroom Mobile's camera is a platform issue", "not specific to the iPhone 16", "Apple doesn't always make their internal functionality available via public APIs".  Closed without a mend.   LOW to MIDDLE
+      https://community.adobe.com/t5/lightroom-ecosystem-cloud-based-bugs/p-iphone-ultra-wide-macro-capture-issues-with-lr-mobile-in-app-camera/idi-p/12629191
+  Nothing newer than September 2024 was found, neither for nor against.
+  A set of raw photos from phones, 0.5x ones among them, exists and asks for an account: iRAW, IEEE DataPort.  Not opened.   (check)
 
 
 11. ProRAW: FILLED IN, PUT TOGETHER, CLEANED
@@ -193,4 +204,4 @@ Plain raw = Apple's "Bayer RAW".
 
 14. LEFT ALONE BECAUSE THEY REFUSED AN AUTOMATIC READER
 
-  Apple's developer forum (threads 715452, 658076, 769268, 825877, 825883, 853978), help pages of ProCamera, dpreview.com, a page on Medium, and support.apple.com/102468 and /120534.  What is quoted from the forum above comes from the search engine's excerpts or from others who quote it.
+  Apple's developer forum (threads 715682, 715452, 658076, 769268, 825877, 825883, 853978), help pages of ProCamera, dpreview.com, a page on Medium, and support.apple.com/102468 and /120534.  What is quoted from the forum above comes from the search engine's excerpts or from others who quote it.

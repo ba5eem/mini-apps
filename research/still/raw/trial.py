@@ -3,7 +3,6 @@
 
     S=folder python3 trial.py list LIST.jobs OUT.jsonl        every line of a list, one after another.  Two such programs may work on one list: a line belongs to the one that takes it first
     S=folder python3 trial.py OUT.jsonl SEED SIZE SCREEN WAY FORMAT LENS PHOTOS [name=value ...]       one line.  camera.py says what the words mean
-    python3 trial.py table OUT.jsonl ...
 
 reader=read2 after the words takes another reader of this folder (read2.py) in place of read.py.  Lines that differ in nothing but the reader get the same files.
 
@@ -72,7 +71,7 @@ def trial(results, seed, size, screen, way, form, lens, count, *rest):
         end, seconds, most = run([sys.executable, f'{HERE}/{reader}.py', *names, out], stdout=f, stderr=f, cwd=f'{d}/given')
     said, made = open(notes).read(), [l.strip() for l in open(f'{d}/taken') if 'simulation' in l]
     same = os.path.exists(out) and open(out, 'rb').read() == open(f'{d}/truth', 'rb').read()
-    looks = re.findall(r'first look: the known cells carry ([\d.]+) of their bits; red, green, blue (\[.*?\])', said)
+    looks = re.findall(r'first look: the known cells carry (-?[\d.]+) of their bits; red, green, blue (\[.*?\])', said)
     carried = [float(x) for x in re.findall(r'(?:s|MB)  carried: ([\d.]+)', said)]
     line = dict(simulated=True, seed=int(seed), size=size, screen=screen, way=way, form=form, lens=lens, photos=int(count), changed=more, reader=reader,
                 version=hashlib.sha256(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in (f'{reader}.py', '../trust/read.py', '../trust/judge.py', '../trust/maps.py', '../reader/read.py', '../reader/places.py', '../reader/lean.py'))).hexdigest()[:6],
@@ -95,18 +94,8 @@ def key(x):
     return ' '.join([str(x['seed']), x['size'], x['screen'], x['way'], x['form'], x['lens'], str(x['photos'])] + x['changed'] + ([] if x['reader'] == 'read' else ['reader=' + x['reader']]))
 
 
-def table(files):
-    print('seed  size  screen  way      form      lens     photos  put in            reader  read   pixels a cell      first look          red    green  blue   best   rounds  seconds')
-    for x in (json.loads(l) for f in files for l in open(f)):
-        c = x['colours'][0] if x['colours'] else ['-'] * 3
-        print(f"{x['seed']:<5} {x['size']:<5} {x['screen']:<7} {x['way']:<8} {x['form']:<9} {x['lens']:<8} {x['photos']:<7} {' '.join(x['changed']) or 'nothing':<17} {x['reader']:<7} {x['read']:<6} "
-              f"{' '.join(f'{m:.2f}' for m in x['cells']):<18} {' '.join(f'{m:.3f}' for m in x['first']):<19} {'  '.join(str(v).ljust(5) for v in c)}  {max(x['carried'] + x['first'] or [0]):.3f}  {x['rounds']:<7} {x['seconds']}")
-
-
 if __name__ == '__main__':
-    if sys.argv[1] == 'table':
-        table(sys.argv[2:])
-    elif sys.argv[1] == 'list':
+    if sys.argv[1] == 'list':
         jobs, results = sys.argv[2:]
         for l in open(jobs):
             if l.strip() and not l.startswith('#'):

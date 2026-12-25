@@ -1,0 +1,11 @@
+# The fourth and last list, written down on 25 December 2026 before any line of it was run.
+# Why: from 20 cm the code on another phone's screen was not found at all (8017, third list).  The reason was found (read4.py) and mended.  This tries the mend, on that photo and on a new hold.
+# And a third hold of the hardest close-up, for it was read once in two.
+
+# P. Another phone's screen from 20 cm, with the reader that looks for the code once more
+8017 p100 phone main20 raw likely 1 dead=0 reader=read4
+8023 p100 phone main20 raw likely 1 dead=0 reader=read4
+8017 p100 phone main20 raw careful 3 dead=0 time=.0167 reader=read4
+8017 p100 phone main20 ordinary likely 1 colour=2.5 reader=read4
+# Q. A usual Mac, careful, three close-ups at 1/40 s
+8024 p100 usual close raw careful 3 dead=0 time=.025

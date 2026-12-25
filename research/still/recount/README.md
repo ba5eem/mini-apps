@@ -36,7 +36,9 @@ What I had expected was written at the head of the list: the monitor each time a
 
 ## The lower limit
 
-Under 5.2 camera pixels to a cell the reader leaves its newest steps out (`../trust/README.md`). The phone's cells have 4.8 in these photos and the monitor's 5.0. With the limit at 4, six photos or sets of the count that had not been read were tried once more (`limit.jobs`; chosen because they had failed, so no count). After the same number of rounds all six carried more, by 0.01 to 0.16 of the bits, and one was read: the three photos of a phone. The limit had been drawn from photos with sharper colour. A second list with fresh holds, each read with both limits, is being run (`fresh.jobs`, `fresh-usual.jobs`).
+Under 5.2 camera pixels to a cell the reader leaves its newest steps out (`../trust/README.md`). The phone's cells have 4.8 in these photos and the monitor's 5.0. With the limit at 4, six photos or sets of the count that had not been read were tried once more (`limit.jobs`; chosen because they had failed, so no count). After the same number of rounds all six carried more, by 0.01 to 0.16 of the bits, and one was read: the three photos of a phone. The limit had been drawn from photos with sharper colour. That did not hold up. A second list with ten fresh sets, written down before it was run, was read with both limits (`fresh.jobs`): the old limit read 9, the new one 8, and the one that parted them was a set of three photos of a phone at 2.2. So the limit makes no difference that can be seen, and it stays at 5.2.
+
+**The same list says something better: three ordinary photos are enough for a phone's screen.** With the old limit all five sets were read, three at 1.5 and two at 2.2. The first list had only one such set, and it was the one that failed.
 
 ## Caution
 

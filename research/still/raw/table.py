@@ -28,7 +28,7 @@ def show(jobs, results):
             print(l, '   NOT RUN')
             continue
         c = x['colours'][0] if x['colours'] else None
-        first = ' '.join(f'{v:.3f}' for v in x['first']) or ('not found' if x['photos'] == 1 else 'none found')
+        first = ' '.join(f'{v:.3f}' for v in x['first']) or ('below 0' if x['rounds'] else 'code not found')
         white = re.search(r'white fills ([\d.]+)', ' '.join(x['made']))
         best = max(x['carried'] + x['first'] + [0])
         print(f"{x['seed']:<5d} {x['size']:5s} {x['screen']:7s} {x['way']:8s} {x['form']:9s} {x['lens']:8s} {x['photos']:<6d} {' '.join(x['changed'] + ([] if x['reader'] == 'read' else [x['reader']])) or '-':17s} {x['read']:5s} "

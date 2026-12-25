@@ -20,7 +20,8 @@ sharpening, no cleaning, nothing filled in.  What was missing or too kind, and i
   greens mixed   a green photosite shares its noise with its four corner neighbours (.31), as on every iPhone from the 8 on.  Over a cell the noise is as big as without          M
   how full       the white of the page fills as much of the range as the light, the time and the lowest ISO give: about .15 at 0.5x, 1/120 s and 300 nits (C), not .6 always
   black          528 is what the file says; the true black is off by up to 2 of 4095 steps, for each colour another way (G; a dark photo gave 527.26, P)
-  dead spots     one photosite in 50,000 shows any number at all (G).  rows=: whole rows a little lighter or darker; 0, because none was found (M)
+  dead spots     one photosite in 50,000 shows any number at all.  This was a guess (G) and it was WRONG: in 220 real raw photos no photosite is wrong twice (M, dead-spots.txt).  It stays the
+                 setting that is taken if nothing is said, because count.jobs was run with it.  Give dead=0.  rows=: whole rows a little lighter or darker; 0, because none was found (M)
   the file       4224 numbers wide with 4032 of picture from column 96 on, and the rim is noise; the 1x camera of the 13, 14 and 15 Pro begins with blue, 0.5x with red            P, M
 
 Not put in, because it was looked for and not found: photosites for focusing that stand out (0.3% at most), stripes.  Not known, so not in: anything a phone does to raw photos from near.
@@ -30,12 +31,12 @@ WAY     close   the 0.5x camera (14 Pro and later), 5.9 camera pixels to a cell,
         main13p the 1x camera of a 13 Pro from 15 cm         main20  the 1x camera of a 14 or 15 Pro from 20 cm         main12p  the 1x camera of a 12 Pro from 12 cm
 FORMAT  raw       a .dng
         ordinary  a .heic of the same moment, as the phone makes it: straightened, corners brightened, colours filled in, noise taken out, sharpened, dark parts lifted, colour differences
-                  smoothed (colour=2.2 unless given: a pretend camera with that fits half the published photos, ../realcolour/waves/notes.md; ../zoom/check/near.py took 1.5), HEIC 60.
+                  smoothed (colour=2.2 unless given; 2.5 is the middle of the published photos for this camera, 1.2 to 3.2 their range: ../realcolour/README.md), HEIC 60.
                   A real phone may join several frames for it, which is not in here
 LENS    likely, careful: files/results/settings.txt.  Careful is also a dimmer screen (200 nits in place of 300)
 Every photo: held at random (tipped by up to 10 degrees, turned by up to 5), a hand moving at 2 to 8 mm a second, focus missed by up to 2 mm (1x: 5), light 25% more or less, 3% stray
 light, open for time= seconds (1/120 unless given).  A leftover bend of 4 pixels ("wave") in raw and ordinary alike.
-The same SEED, SIZE, SCREEN and WAY give the same bytes, hold, light, hand and noise, whatever the FORMAT and LENS.  Several photos: the hand has moved in between.
+The same SEED, SIZE, SCREEN and WAY give the same bytes, hold, light and hand, whatever the FORMAT and LENS.  Several photos: the hand has moved in between.
 PLACES=folder in the environment: where each 8th green photosite looks is written there, for looking into failures.  It never lies where the reader could see it.
 """
 import importlib.util, os, sys
