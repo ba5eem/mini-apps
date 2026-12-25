@@ -1015,3 +1015,13 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Verdict of the check.** Use it beside the reader of E60, not in place of it, until both faults are mended and the pairs are read again. That is E68.
 - **Still read by nobody.** Something dark lying on the code, a lamp that washes out a part of it, k100 from 20 cm on a tablet or as a raw photo of a Mac at its usual setting, and a hard close-up held a centimetre or two further away.
 - **Files.** `still/trust/check/README.md`, `results.txt`, `count.jobs` to `count6.jobs`, `results.jsonl` to `results6.jsonl`.
+
+### E68. The two faults of the reader of E66 mended, and counted again (simulated)
+
+- **What was changed.** `still/trust/judge.py`: when a photo from near and one from 20 cm are read together, each photo gets a noise map of its own, found from its own pixels, in place of one that reached the near photo alone. `still/trust/read.py`: it writes or deletes one file only, the last word if it ends in `.bin`.
+- **Method.** Five ways to treat such pairs were tried on kept states of the pairs that were lost. Then a third list was written down (18 photos or sets) and run with no file changed until the last read was done: the three lost pairs, six fresh sets from two distances (also three photos together, and a raw one with an ordinary one), and nine that the check had read. Each reader ran shut in, as in E67.
+- **Result.** 18 of 18 read, no wrong bytes. The three lost pairs were read after 4, 3 and 5 rounds with the error-correcting code; the reader of E60 had needed 89, 37 and 149. The six fresh sets were read by both readers, with 16 rounds in all for 160. The nine others came out as before, to the digit.
+- **Not better than the simple mend.** Leaving that step out for such pairs does as well (0.777, 0.783 and 0.754 of the bits at the first asking, for 0.773, 0.781 and 0.751). Kept is the way under which the photos' own notes come to rest.
+- **Verdict.** Nothing is known that the older readers read and this one does not, so it can take their place for close-ups and photos from 20 cm. It has not been tried on photos of a desk monitor or with the 2× button.
+- **Caution.** The list and the mend come from the same hands, with the check's findings in view. One try a line.
+- **Files.** `still/trust/README.md`, `results.txt` (parts 9 and 10), `count3.jobs`, `results/count3.jsonl`.

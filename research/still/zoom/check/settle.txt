@@ -1,0 +1,30 @@
+settle.py on pretend photos of patches.html.  SIMULATED.  What each lens is by the chart measure of edges.txt stands behind it
+Width of an edge in fine pixels: the sharpest tenth of the edges, then the middle one, and how many edges were found
+
+likely-tablet-colour=0      (by edges.txt: brightness 0.97, colour 1.7)
+    as it is   light 0.63, 0.93 (662 edges), blue 1.79, 2.29 (602 edges), red 1.89, 2.18 (599 edges)
+    half size  light 0.75, 0.99 (674 edges), blue 1.70, 2.43 (556 edges), red 1.78, 2.31 (548 edges)
+
+likely-tablet-colour=1.2      (by edges.txt: brightness 0.97, colour 2.05)
+    as it is   light 0.64, 0.94 (657 edges), blue 1.84, 2.42 (629 edges), red 1.99, 2.44 (687 edges)
+    half size  light 0.76, 1.01 (679 edges), blue 1.91, 2.73 (610 edges), red 2.04, 2.65 (587 edges)
+
+likely-tablet      (by edges.txt: brightness 0.96, colour 2.6)
+    as it is   light 0.64, 0.95 (650 edges), blue 1.95, 2.28 (231 edges), red 2.14, 2.42 (215 edges)
+    half size  light 0.78, 1.02 (680 edges), blue 2.25, 3.33 (670 edges), red 2.48, 3.27 (639 edges)
+
+likely-tablet-blur=1.4-colour=1.2      (by edges.txt: brightness 1.45, colour 2.45)
+    as it is   light 1.27, 1.46 (730 edges), blue 1.95, 2.29 (384 edges), red 2.04, 2.46 (471 edges)
+    half size  light 1.19, 1.44 (677 edges), blue 2.16, 3.06 (647 edges), red 2.25, 2.93 (620 edges)
+
+harsh-tablet      (by edges.txt: brightness 1.90, colour 3.3)
+    as it is   light 1.83, 2.09 (912 edges), blue 2.49, 2.67 (77 edges), red 2.63, 2.81 (37 edges)
+    half size  light 1.80, 2.09 (693 edges), blue 2.87, 4.11 (685 edges), red 3.17, 3.87 (658 edges)
+
+harsh-exact      (by edges.txt: brightness 1.90, colour 3.3)
+    as it is   light 1.83, 2.14 (1025 edges), blue 2.41, 2.69 (80 edges), red 2.47, 2.69 (58 edges)
+    half size  light 1.80, 2.14 (854 edges), blue 2.88, 4.06 (859 edges), red 3.09, 3.87 (794 edges)
+
+likely-usual-colour=1.2      (by edges.txt: brightness 0.97, colour 2.05)
+    as it is   light 1.06, 1.73 (293 edges), blue 2.04, 2.44 (438 edges), red 2.04, 2.48 (425 edges)
+    half size  light 0.91, 1.57 (661 edges), blue 2.21, 2.95 (655 edges), red 2.30, 2.88 (579 edges)

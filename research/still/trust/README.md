@@ -41,6 +41,29 @@ The numbers are the share of all the code's bits that the guesses carried when t
 | 3561 | k100, 20 cm | exact Mac | nothing | yes, 0.70, 65 rounds, 336 s | yes, 0.70, 65 rounds, 342 s |
 | 3562 | k100, 20 cm | usual Mac | nothing | **no**, 0.59, 20 rounds, 365 s | **no**, 0.60, 24 rounds, 375 s |
 
+## After the check by others: two faults mended
+
+Others checked this reader (`check/README.md`, E67). On one photo, or several from the same distance, it lost nothing that `../reader/` read. But of five pairs of one photo from near and one from 20 cm it lost three, and it deleted a file it should not have touched. Both are mended (25 December 2026).
+
+- **Pairs from two distances.** One step counted the near photo's pixels as noisier at every look and left the far photo's as they were, and that ran away. Now every photo in such a set has a noise map of its own, found from its own pixels. Leaving the step out for such sets would have done as well (`results.txt`, part 9).
+- **The deleted file.** Only a last word that ends in `.bin` is written or deleted. Any other is taken for a photo, and the reader says so.
+
+Then a third list was written down and run: the three lost pairs, six fresh sets from two distances, and nine photos or sets that the check had read, to see that nothing else changed. **18 of 18 read, no wrong bytes.** `../reader/` got the six fresh sets too, and read all six, but asked the error-correcting code 160 times where this reader asked 16 times. The nine others came out as in the check, to the digit.
+
+| Seed | Code, taken from | Screen | Put in | `../reader/` | Before the mend | Now |
+|---|---|---|---|---|---|---|
+| 4053 | k100, one from 5 cm, one from 20 cm | tablet | everything, darker edges | yes, 0.70, 89 rounds | **no**, 0.75, 30 rounds | yes, 0.77, 4 rounds |
+| 4081 | k100, one from 5 cm, one from 20 cm | tablet | everything, darker edges | yes, 0.71, 37 rounds | **no**, 0.76, 56 rounds | yes, 0.78, 3 rounds |
+| 4091 | k100, one from 5 cm, one from 20 cm | usual Mac | everything | yes, 0.70, 149 rounds | **no**, 0.69, 17 rounds | yes, 0.75, 5 rounds |
+| 3601 | k100, one from 5 cm, one from 20 cm | tablet | everything, darker edges | yes, 0.70, 61 rounds | – | yes, 0.78, 3 rounds |
+| 3602 | p100, one from 5 cm, one from 20 cm | tablet | everything, darker edges | yes, 0.64, 5 rounds | – | yes, 0.71, 2 rounds |
+| 3603 | k100, one from 5 cm, one from 20 cm | usual Mac | everything | yes, 0.71, 64 rounds | – | yes, 0.77, 4 rounds |
+| 3604 | p100, one from 5 cm, one from 20 cm | exact Mac | everything, darker edges | yes, 0.71, 2 rounds | – | yes, 0.75, 1 round |
+| 3605 | k100, two from 5 cm, one from 20 cm | tablet | everything, darker edges | yes, 0.72, 13 rounds | – | yes, 0.81, 3 rounds |
+| 3606 | k100, a raw one from 5 cm, one from 20 cm | tablet | everything, darker edges | yes, 0.72, 15 rounds | – | yes, 0.80, 3 rounds |
+
+So nothing is known any more that `../reader/` or `../crooked/` reads and this one does not. The list was the maker's own again, and every line is one try.
+
 ## Why the one reader carried less
 
 Measured one change at a time, from the same state, on kept photos. The numbers are the share of all the code's bits that the guesses carry when the error-correcting code is first asked. The mends were put in one after the other.
@@ -67,6 +90,8 @@ It was not the map: with the true places in place of the reader's own, photo 201
 | `maps.py` | Two fairer votes about the map. |
 | `read.py` | Puts them in. Says "cut off at the top" when a corner is missing. Deletes an older `out.bin` before it starts. |
 | `trial.py`, `count.jobs`, `count2.jobs`, `results/` | The trials. Both lists were written before any of their photos was made. |
+| `trial3.py`, `take.py`, `count3.jobs`, `sums3.py` | The list after the check, and its trials. |
+| `check/` | The check by others (E67). |
 | `lab/` | What was used to find the reasons, with what was tried and not kept. |
 | `results.txt` | Every trial. |
 

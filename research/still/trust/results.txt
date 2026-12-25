@@ -190,3 +190,80 @@ Not run as a whole read: 143, whose start failed on a mistake in trial.py; it wa
 count.jobs was changed once, before any of its photos was made: line 3542 said soft_raw and says careful_raw since 2901 had shown that p100 from a soft raw photo of a usual Mac carries 0.29 to 0.41,
 which no mend of this size can bring to 0.668.
 Some queues of lab runs were stopped by hand and started again with other settings.  On 3541 the runs with only noise, only band and only learn out were planned and not done.
+
+9. AFTER THE CHECK: WHAT TO DO WITH THE BAND WHEN A PHOTO FROM NEAR AND ONE FROM 20 CM ARE READ TOGETHER.  (lab/judge-try.py by lab/lab.py; SIMULATED.  25 December 2026)
+
+The check (check/README.md, fault 1) found that a set of both kinds could run away: the step "band" counted the near photo's pixels as noisier at every look and left the far photo's as they were.
+Tried on kept states of the pairs that were lost.  All are k100, one photo from 5 cm and one from 20 cm.  The true share of all the code's bits after the first, second and third look at the whole
+picture, then what came of it.  The code needs 0.7513.
+  asis      as the check found it: one band from the answers of both photos, put into the near photo's pixels only
+  unmixed   no band for such a set
+  shared    the one band is put into the pixels of both photos
+  each      every photo has a band of its own, found from its own pixels' answers to the held back known cells
+  eachnear  the same, but the far photo gets none
+
+pair   screen      band       1st look  2nd look  3rd look    what came of it
+4053   tablet      asis       0.7106    0.7619    0.7534      the lab run was stopped one look later, at 0.7087: it goes backwards.  (Whole read in the check: not read)
+4053   tablet      unmixed    0.7106    0.7619    0.7774      read, 4 rounds
+4053   tablet      shared     0.7106    0.7619    0.7772      read, 4 rounds
+4053   tablet      each       0.7106    0.7619    0.7735      read, 4 rounds
+4053   tablet      eachnear   0.7106    0.7619    0.7586      read, 12 rounds
+4081   tablet      each       0.7022    0.7666    0.7809      read, 3 rounds
+4081   tablet      eachnear   0.7022    0.7666    0.7643      read, 8 rounds
+4091   usual Mac   each       0.6484    0.7302    0.7506      read, 5 rounds
+
+Kept: each.  Not because it carries more: "unmixed" carried 0.004 more on 4053, and in the check's runs of whole reads with the step left out 4053, 4081 and 4091 carried 0.777, 0.783 and 0.754
+where "each" has 0.773, 0.781 and 0.751 (part 10).  The two are as good as each other on these.  "each" was kept because it is the only one under which the photos' own notes come to rest: with "asis"
+the pixels of the near photo were given 150 to 520 times the noise in the corners on 4053 while its own answers were by then two to ten times better than that allows, and with "each" both photos' answers are
+off by 0.8 to 1.7 times what their pixels let expect from the fourth look on.  Whoever wants the simplest reader can leave the band out for such sets.
+"unmixed" and "shared" were not tried on 4081 and 4091 in the lab.
+
+The deleted file (fault 2).  read.py now writes and deletes one file only: the last word, if it ends in .bin.  Any other word is taken for a photo and opened, and the reader says so.
+
+10. THE COUNT OF THE MENDED READER.  count3.jobs was written before any of its reads was started and before its fresh photos (3601 to 3606) were made, and no file was changed until the last read was
+done (SHA-256 of nine files compared).  (python3 sums3.py; SIMULATED)
+
+count3.jobs: 24 reads asked for, 24 lines in results/count3.jsonl; with no result 0, with more than one 0, lines the list did not ask for 0; stopped for time 0; ended another way than by the reader's own word 0; wrong bytes 0; most memory 1858 MB, longest 1086 s
+    versions: reader e02e65, trust c8717c
+
+Seed  Code, taken from                           Screen     Put in                                    `../reader/` now              trust now                     the check: `../reader/`         the check: trust              the check: trust, "band" left out
+4053  k100, one from 5 cm, one from 20 cm        tablet     everything, short exposure, darker edges  -                             yes, 0.773, 4 rounds, 767 s   yes, 0.698, 89 rounds, 607 s    NO, 0.753, 30 rounds, 668 s   yes, 0.777, 4 rounds, 434 s
+4081  k100, one from 5 cm, one from 20 cm        tablet     everything, short exposure, darker edges  -                             yes, 0.781, 3 rounds, 695 s   yes, 0.707, 37 rounds, 519 s    NO, 0.757, 56 rounds, 748 s   yes, 0.783, 3 rounds, 335 s
+4091  k100, one from 5 cm, one from 20 cm        usual Mac  everything, short exposure                -                             yes, 0.751, 5 rounds, 1086 s  yes, 0.701, 149 rounds, 1235 s  NO, 0.694, 17 rounds, 992 s   yes, 0.754, 6 rounds, 636 s
+3601  k100, one from 5 cm, one from 20 cm        tablet     everything, short exposure, darker edges  yes, 0.701, 61 rounds, 635 s  yes, 0.784, 3 rounds, 420 s   -                               -                             -
+3602  p100, one from 5 cm, one from 20 cm        tablet     everything, short exposure, darker edges  yes, 0.635, 5 rounds, 318 s   yes, 0.709, 2 rounds, 284 s   -                               -                             -
+3603  k100, one from 5 cm, one from 20 cm        usual Mac  everything, short exposure                yes, 0.712, 64 rounds, 860 s  yes, 0.773, 4 rounds, 786 s   -                               -                             -
+3604  p100, one from 5 cm, one from 20 cm        exact Mac  everything, short exposure, darker edges  yes, 0.705, 2 rounds, 292 s   yes, 0.745, 1 round, 310 s    -                               -                             -
+3605  k100, two from 5 cm, one from 20 cm        tablet     everything, short exposure, darker edges  yes, 0.724, 13 rounds, 591 s  yes, 0.810, 3 rounds, 550 s   -                               -                             -
+3606  k100, a raw one from 5 cm, one from 20 cm  tablet     everything, short exposure, darker edges  yes, 0.716, 15 rounds, 570 s  yes, 0.801, 3 rounds, 360 s   -                               -                             -
+4045  k100, one from 5 cm, one from 20 cm        exact Mac  nothing                                   -                             yes, at once, 139 s           yes, at once, 92 s              yes, at once, 97 s            -
+4082  k100, one from 5 cm, one from 20 cm        exact Mac  everything, short exposure, darker edges  -                             yes, 0.835, 2 rounds, 310 s   yes, 0.795, 3 rounds, 313 s     yes, 0.835, 2 rounds, 318 s   -
+4011  p100, 5 cm                                 tablet     everything, short exposure, darker edges  -                             yes, 0.645, 8 rounds, 281 s   NO, 0.550, 9 rounds, 163 s      yes, 0.645, 8 rounds, 187 s   -
+4073  p100, 5 cm, raw                            tablet     everything, short exposure, darker edges  -                             yes, 0.674, 3 rounds, 261 s   NO, 0.550, 7 rounds, 255 s      yes, 0.674, 3 rounds, 222 s   -
+4028  p100, 5 cm, 3 photos                       usual Mac  everything, short exposure                -                             yes, 0.707, 2 rounds, 540 s   yes, 0.669, 3 rounds, 404 s     yes, 0.707, 2 rounds, 380 s   -
+4042  k100, 20 cm                                exact Mac  nothing                                   -                             yes, 0.706, 47 rounds, 465 s  yes, 0.706, 47 rounds, 449 s    yes, 0.706, 47 rounds, 494 s  -
+4043  k100, 20 cm, raw                           exact Mac  nothing                                   -                             yes, 0.839, 2 rounds, 151 s   yes, 0.831, 2 rounds, 136 s     yes, 0.839, 2 rounds, 157 s   -
+4041  k100, 5 cm                                 tablet     everything, short exposure                -                             yes, 0.785, 4 rounds, 232 s   yes, 0.712, 121 rounds, 520 s   yes, 0.785, 4 rounds, 273 s   -
+4012  p100, 5 cm                                 usual Mac  everything, short exposure                -                             yes, 0.674, 3 rounds, 353 s   yes, 0.608, 28 rounds, 425 s    yes, 0.674, 3 rounds, 240 s   -
+
+trust now: read 18 of 18; ../reader/ now: read 6 of 6
+read by ../reader/ (now, or in the check) and not by trust now: none; read by trust now and not by ../reader/: [4011, 4073]
+trust now against trust in the check, the same files (seed, read now, read then, carried at the first asking now minus then, rounds now, rounds then):
+    4081 yes no 0.0238 3 56
+    4053 yes no 0.0201 4 30
+    4091 yes no 0.0568 5 17
+    4045 yes yes None 0 0
+    4082 yes yes 0.0 2 2
+    4011 yes yes 0.0 8 8
+    4073 yes yes 0.0 3 3
+    4028 yes yes 0.0 2 2
+    4042 yes yes 0.0 47 47
+    4043 yes yes 0.0 2 2
+    4041 yes yes 0.0 4 4
+    4012 yes yes 0.0 3 3
+
+As expected before it was run, all of it: the three lost pairs are read (part 1 of the list), trust reads every fresh set that ../reader/ reads (part 2), and the nine others came out as in the check, to
+the digit and to the round (part 3).  On the six fresh sets ../reader/ asked the code 160 times and trust 16 times.
+count3-pure.jobs: seed 4001 read by read.py itself, without the program that writes the shares down round it: read, 69 s (results/count3-pure.jsonl).
+In the list are no single photos that are new: for those the check's lists stand (part 3 shows that they come out the same).
+Every read opened its own notes, the copy of the code and the photos, and nothing else (the field "opened").
