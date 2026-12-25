@@ -14,7 +14,7 @@ Kinds:  brightness   Y changes by .08 of white or more and each colour differenc
         colour only  RY (or BY) changes by .05 or more and Y by under a quarter of that
         Edges where both change are left out: there the photo's colour edge is sharp because its brightness edge is (sim.py showed .9 to 1.3 for a true 2.5).
 And with no form asked of the edge ("one blur"): on every place found under 1, step or line, sharp or not, the photo's profile is fitted as a + d u + g x (the shown tile blurred by sigma, cut
-out the same way) + its slope (a shift), for 16 sigmas from 0 to 6.  g is held near 1 (spread .25).  The little brightness change of a colour edge, blurred by .9, and its slope may help as well, held near 0.  The sigma
+out the same way) + its slope (a shift), for 13 sigmas from 0 to 6.  g is held near 1 (spread .25).  The little brightness change of a colour edge, blurred by .9, and its slope may help as well, held near 0.  The sigma
 that suits all the places of a photo together (each with its own unknown noise) is the photo's figure; `sure` is how far it goes when each fifth of the tiles is left out.
 --coded before the other words: the same on coded values (the sRGB curve put back on) instead of light.
 10 to 90 percent: 2.563 x sigma for a Gaussian edge; `stack` is the same width read straight off the middle profile of all the photo's edges of that kind, with no form fitted.
@@ -97,7 +97,7 @@ def find(X, k, least, most=80):
     return y[i].astype(float), x[i].astype(float), dy[i], dx[i]
 
 
-SS = np.r_[0, np.exp(np.linspace(np.log(.45), np.log(6), 15))]
+SS = np.r_[0, np.exp(np.linspace(np.log(.5), np.log(6), 12))]
 
 
 def fitted(p, x, y=None):

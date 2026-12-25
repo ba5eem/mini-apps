@@ -67,11 +67,17 @@ THE COUNT.  The list was written down before anything of it was run (count.jobs)
  6021 p100 tablet  pro2    3      bad all                                  no     0.313   0.424 0.424      6   730  5.10, 211 mm
  6031 p100 phone   pro2    3      bad all                                  no     0.194   0.296 0.296      6   730  4.50, 206 mm
 
-THE COUNT, three photos read together for what one photo did not manage: made by the rule at the end of count.jobs (three.py, count-three.jobs): 2 lines
+THE COUNT, three photos read together for what one photo did not manage: made by the rule at the end of count.jobs (three.py, count-three.jobs): 8 lines
 
  seed code screen  camera  photos put in                                   read   first          then rounds     s  px, from
+ 6032 p100 phone   pro2    3      careful all                              yes    0.451   0.627 0.766     20   837  4.26, 218 mm
  6041 p100 laptop  pro2    3      careful all cheap                        yes    0.621   0.750 0.781      3   484  4.93, 204 mm
  6042 p100 laptop  pro2    3      careful all cheap                        yes    0.616   0.778 0.778      2   333  4.91, 205 mm
+ 6011 p100 usual   pro2    3      soft all                                 no     0.428   0.548 0.548      6   959  5.21, 212 mm
+ 6031 p100 phone   pro2    3      soft all                                 no     0.426   0.528 0.528      6   480  4.50, 206 mm
+ 6041 p100 laptop  pro2    3      soft all cheap                           no     0.450   0.595 0.595      6   534  4.93, 204 mm
+ 6065 p100 laptop  plain2  3      careful all cheap                        yes    0.711             -      0   154  5.20, 206 mm
+ 6062 p100 usual   plain2  3      careful all near=150                     yes    0.581   0.799 0.799      1   362  6.45, 183 mm
 
 ONE FLAW AT A TIME, one hold for all (break.jobs): 35 lines
 
@@ -128,6 +134,25 @@ ROUGH TRIES OF PHOTOS OF 24 AND 48 MEGAPIXELS (big.jobs): 13 lines
  6021 p100 tablet  pro2    1      careful all shrink=1 whole=24            yes    0.654   0.745 0.820      2   116  3.61, 211 mm
  6062 p100 usual   plain24 1      careful all                              no     0.489   0.637 0.658     24   808  3.79, 220 mm
  6063 p100 tablet  plain24 1      careful all                              yes    0.683   0.756 0.789      2   158  3.75, 216 mm
+
+TRIED AFTER THE COUNT (more.jobs): 4 lines
+
+ seed code screen  camera  photos put in                                   read   first          then rounds     s  px, from
+ 6021 p100 tablet  pro2    1      careful all colour=2.2                   yes    0.618   0.685 0.799      3   170  5.10, 211 mm
+ 6011 p100 usual   pro2    1      careful all colour=2.2                   no     0.466   0.559 0.559      6   490  5.21, 212 mm
+ 6031 p100 phone   pro2    1      careful all colour=2.2                   no     0.490   0.476 0.476      6   234  4.50, 206 mm
+ 6021 k100 tablet  pro2    1      careful all colour=3                     no     0.559   0.627 0.627     57   873  5.10, 211 mm
+
+THE 1x CAMERA AGAIN, THROUGH THE GLASS THAT THE 2x CAMERA HAD (glass.jobs, written after both checks): 7 lines
+
+ seed code screen  camera  photos put in                                   read   first          then rounds     s  px, from
+ 6001 p100 exact   pro1    1      careful all mid=0.5 side=0.9             yes    0.747   0.735 0.735      2   227  2.92, 217 mm
+ 6011 p100 usual   pro1    1      careful all mid=0.5 side=0.9             yes    0.511   0.678 0.760      9   802  2.61, 212 mm
+ 6021 p100 tablet  pro1    1      careful all mid=0.5 side=0.9             yes    0.646   0.704 0.804      3   318  2.55, 211 mm
+ 6031 p100 phone   pro1    1      careful all mid=0.5 side=0.9             no         -             -      -    16  2.25, 206 mm
+ 6051 p100 desk24  pro1    1      careful all cheap mid=0.5 side=0.9       no     0.663   0.499 0.558      6   356  3.40, 226 mm
+ 6001 p100 exact   pro1    1      careful all mid=0.5 side=0.9 colour=1.5  no     0.455   0.584 0.584      6   460  2.92, 217 mm
+ 6021 p100 tablet  pro1    1      careful all mid=0.5 side=0.9 colour=1.5  no     0.350   0.443 0.456      6   280  2.55, 211 mm
 
 TRIED FIRST, while trial.py was being written; not counted: 2 lines
 

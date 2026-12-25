@@ -17,7 +17,7 @@ def load(name):
 V, K = load('waves'), load('ceiling')
 ST = V.ST
 # what waves.py finds for a colour blur that was put in (sigma, results/test.txt); filled from there
-FOUND, PUT = np.array([0, 1.14, 9.14]), np.array([0, .90, 8.90])
+FOUND, PUT = np.array([0, 1.13, 1.56, 2.0, 2.9, 3.55, 9.55]), np.array([0, .90, 1.5, 2.0, 3.0, 3.6, 9.6])
 F = np.array([.02, .03, .05, .07, .10, .125, .15, .175, .20, .25, .30])
 STEP = np.clip(np.round(ST.BASE * .1), 1, 255).reshape(64)
 g = V.gauss
@@ -30,6 +30,36 @@ def true_sigma(s):
 def colour(q, name):
     """G for one colour difference: the Gaussian through the bands (height taken as 1), sigma put right by the tests."""
     return true_sigma(q['steps'][name]['sigma'])
+
+
+def works(q, name):
+    """Is the colour fit to be trusted?  The coarsest colour detail must come through at 0.4 to 1.4 times what the photo's own mix says.  (Made after the results were seen: rule 8.)"""
+    return .4 <= q['steps'][name]['height'] <= 1.4
+
+
+def share(q, name):
+    """What comes through of one colour difference at the bands' middles, against the coarsest band: no shape is taken for granted.  The coarsest itself has lost a little: the Gaussian says how much."""
+    h = np.array(q['steps'][name]['h'])
+    r = h / h[0]
+    s = 2.5
+    for _ in range(20):
+        s = halfway(r * g(ST.CENTRE[0], s))
+    return r * g(ST.CENTRE[0], s)
+
+
+def halfway(r):
+    """The Gaussian that is down to a half where r is."""
+    f = np.concatenate([[0], ST.CENTRE]); r = np.concatenate([[1], r])
+    k = int(np.argmax(r < .5)) if (r < .5).any() else len(r) - 1
+    at = f[k - 1] + (r[k - 1] - .5) / (r[k - 1] - r[k]) * (f[k] - f[k - 1])
+    return .18739 / at
+
+
+def through(q, name):
+    """The same as a curve for any fineness: straight lines between the bands (in logarithms), nothing below 0.003."""
+    r = np.maximum(share(q, name), .003)
+    x, y = np.concatenate([[0], ST.CENTRE, [.30, 3]]), np.log(np.concatenate([[1], r, [min(r[-1], .02), .003]]))
+    return lambda f: np.exp(np.interp(f, x, y))
 
 
 def bright(q, f):
@@ -86,8 +116,8 @@ def grows(q):
 
 
 def ceiling(q, w, sharp_colour=False, growing=False, no_colour=False):
-    a, b = (q['sigma']['Y'],) * 2 if sharp_colour else (colour(q, 'Cr'), colour(q, 'Cb'))
-    G = lambda f: np.stack([bright(q, f), bright(q, f) if sharp_colour else g(f, a), bright(q, f) if sharp_colour else g(f, b)], -1) * ([1, 1e-6, 1e-6] if no_colour else [1, 1, 1])
+    a, b = [through(q, n) for n in ('Cr', 'Cb')]
+    G = lambda f: np.stack([bright(q, f), bright(q, f) if sharp_colour else a(f), bright(q, f) if sharp_colour else b(f)], -1) * ([1, 1e-6, 1e-6] if no_colour else [1, 1, 1])
     N = noise(q)
     if growing:
         k = grows(q)
@@ -102,37 +132,50 @@ def rms(N, lo, hi):
     return [float(np.sqrt(np.trapezoid(np.exp(np.interp(f, V.MID, np.log(np.maximum(N[:, c, c], 1e-14)))) * 2 * np.pi * f, f))) for c in range(3)]
 
 
-mid = lambda v, d=2: f'{np.median(v):.{d}f} ({np.percentile(v, 10):.{d}f} to {np.percentile(v, 90):.{d}f})'
+def mid(v, d=2):
+    v = np.array(v, float); v = v[np.isfinite(v)]
+    return f'{np.median(v):.{d}f} ({np.percentile(v, 10):.{d}f} to {np.percentile(v, 90):.{d}f})'
+
+
 if __name__ == '__main__':
+    np.seterr(all='ignore')
     for path in sys.argv[1:]:
         every = [json.loads(l) for l in open(path)]
         Q = [q for q in every if q.get('tiles', 0) >= 12 and q.get('steps')]
-        print('=' * 60); print(path.split('/')[-1], f'{len(Q)} photos used of {len(every)}', '' if len(Q) == len(every) else ' left out: ' + ', '.join(q['photo'] for q in every if q not in Q))
-        print("sigma in camera pixels.  Y: brightness.  Cr (red minus brightness), Cb (blue minus brightness): the photo's own colour numbers, put right by the tests.  extra: what colour is smoothed more than brightness")
-        print(f"{'photo':<34} tiles |    Y    Cr    Cb | extra Cr  Cb | in light R-Y  B-Y | strong tiles Cr Cb  weak Cr Cb | not explained, % of white, .05-.10: Y R-Y B-Y  .10-.20: Y R-Y B-Y | bits a cell at 6  5  4.4  4 px")
-        rows = []
+        kind = 'SIMULATED (the pretend camera)' if 'pretend' in path else 'MEASURED'
+        print('=' * 60); print(kind, path.split('/')[-1], f'{len(Q)} photos used of {len(every)}')
+        print("sigma in camera pixels.  Y: brightness.  Cr (red minus brightness), Cb (blue minus brightness): the photo's own colour numbers, put right by the tests.  x: the colour fit failed (rule 8), left out below.")
+        print("half: the Gaussian that is down to a half where the measured curve is.  extra: what colour is smoothed more than brightness.  in light: the plain fit in light, for comparison (weak: see notes.md)")
+        print(f"{'photo':<34} tiles |    Y    Cr    Cb | half Cr  Cb | extra Cr  Cb | in light R-Y  B-Y | strong tiles Cr Cb  weak Cr Cb | across Cr Cb  down Cr Cb | not explained, % of white, .05-.10: Y R-Y B-Y  .10-.20: Y R-Y B-Y | bits a cell at 6  5  4.4  4 px")
+        rows, good = [], []
         for q in Q:
-            y, r, b = q['sigma']['Y'], colour(q, 'Cr'), colour(q, 'Cb')
-            t = [true_sigma(q['steps'][n]['thirds'][w]['sigma']) for w in ('strong', 'weak') for n in ('Cr', 'Cb')]
-            N = noise(q); n1, n2 = rms(N, .05, .10), rms(N, .10, .20)
-            c = [ceiling(q, w) for w in (6, 5, 4.4, 4)]
-            row = [y, r, b, max(0, r * r - y * y) ** .5, max(0, b * b - y * y) ** .5, q['sigma']['RY'], q['sigma']['BY']] + t + [100 * v for v in n1 + n2] + c
+            y = q['sigma']['Y']; ok = [works(q, n) for n in ('Cr', 'Cb')]
+            c_ = [colour(q, n) if o else np.nan for n, o in zip(('Cr', 'Cb'), ok)]
+            h_ = [halfway(share(q, n)) if o else np.nan for n, o in zip(('Cr', 'Cb'), ok)]
+            t = [true_sigma(q['steps'][n]['thirds'][w]['sigma']) if o else np.nan for w in ('strong', 'weak') for n, o in zip(('Cr', 'Cb'), ok)]
+            z = [true_sigma(q['steps'][n]['ways'][w]['sigma']) if o and 'ways' in q['steps'][n] else np.nan for w in ('across', 'down') for n, o in zip(('Cr', 'Cb'), ok)]
+            if all(ok):
+                good.append(q); N = noise(q); n = [100 * v for v in rms(N, .05, .10) + rms(N, .10, .20)]; c = [ceiling(q, w) for w in (6, 5, 4.4, 4)]
+            else:
+                n, c = [np.nan] * 6, [np.nan] * 4
+            row = [y] + c_ + h_ + [np.sqrt(np.maximum(v * v - y * y, 0)) for v in c_] + [q['sigma']['RY'], q['sigma']['BY']] + t + z + n + c
             rows.append(row)
-            print(f"{q['photo']:<34} {q['tiles']:4d}  | {y:4.2f}  {r:4.2f}  {b:4.2f} |  {row[3]:4.2f}  {row[4]:4.2f} |    {row[5]:4.2f}  {row[6]:4.2f}    |     {t[0]:4.2f} {t[1]:4.2f}    {t[2]:4.2f} {t[3]:4.2f}     |" +
-                  '   ' + ' '.join(f'{v:.2f}' for v in row[11:14]) + '    ' + ' '.join(f'{v:.2f}' for v in row[14:17]) + '  | ' + ' '.join(f'{v:5.1f}' for v in c))
+            w = lambda v, d=2, k=4: '   x' if not np.isfinite(v) else f'{v:{k}.{d}f}'
+            print(f"{q['photo']:<34} {q['tiles']:4d}  | {y:4.2f}  {w(row[1])}  {w(row[2])} | {w(row[3])} {w(row[4])}   |  {w(row[5])}  {w(row[6])} |    {row[7]:4.2f}  {row[8]:4.2f}    |     {w(t[0])} {w(t[1])}    {w(t[2])} {w(t[3])}     |  {w(z[0])} {w(z[1])}   {w(z[2])} {w(z[3])}  |" +
+                  '   ' + ' '.join(w(v) for v in n[:3]) + '    ' + ' '.join(w(v) for v in n[3:]) + '  | ' + ' '.join(w(v, 1, 5) for v in c))
         R = np.array(rows)
-        print('middle (a tenth below, a tenth above)')
-        for k, n in enumerate(('sigma Y', 'sigma Cr', 'sigma Cb', 'extra Cr', 'extra Cb', 'in light, R-Y', 'in light, B-Y', 'strong third Cr', 'strong third Cb', 'weak third Cr', 'weak third Cb', 'noise .05-.10 Y', '  R-Y', '  B-Y', 'noise .10-.20 Y', '  R-Y', '  B-Y')):
-            print(f'  {n:<18} {mid(R[:, k])}')
-        print('share that comes through, middle over photos (coarsest = 1), at', ' '.join(f'{f:.3f}' for f in F))
-        print('  Y          ', ' '.join(f'{np.median([bright(q, f) for q in Q]):.3f}' for f in F))
+        print('middle of the photos (a tenth below, a tenth above)')
+        for k, n in enumerate(('sigma Y', 'sigma Cr', 'sigma Cb', 'half Cr', 'half Cb', 'extra Cr', 'extra Cb', 'in light, R-Y', 'in light, B-Y', 'strong third Cr', 'strong third Cb', 'weak third Cr', 'weak third Cb', 'across Cr', 'across Cb', 'down Cr', 'down Cb',
+                               'noise .05-.10 Y', '  R-Y', '  B-Y', 'noise .10-.20 Y', '  R-Y', '  B-Y')):
+            if np.isfinite(R[:, k]).any():
+                print(f'  {n:<18} {mid(R[:, k])}   {int(np.isfinite(R[:, k]).sum())} photos')
+        print('share that comes through, middle over photos (a tenth below, a tenth above)')
+        print('  brightness at', '   '.join(f'{f:.3f}: {mid([bright(q, f) for q in Q])}' for f in (.05, .086, .10, .125, .15, .20, .25, .30)))
         for n in ('Cr', 'Cb'):
-            print(f'  {n} (fit)   ', ' '.join(f'{np.median([g(f, colour(q, n)) for q in Q]):.3f}' for f in F))
-        print('  bands, as found, at     ', ' '.join(f'{f:.3f}' for f in ST.CENTRE))
-        for n in ('Cr', 'Cb'):
-            H = np.array([np.array(q['steps'][n]['h']) / q['steps'][n]['height'] for q in Q])
-            print(f'    {n}, height taken out  ', ' '.join(f'{v:.3f}' for v in np.median(H, 0)))
-        print('not explained, power for each (cycle a pixel)^2 as an amplitude, % of white x pixel, at', ' '.join(f'{f:.3f}' for f in F))
+            H = np.array([share(q, n) for q in Q if works(q, n)])
+            print(f'  {n}         at', '   '.join(f'{f:.3f}: {mid(H[:, k])}' for k, f in enumerate(ST.CENTRE)))
+        Q = good
+        print('not explained, power for each (cycle a pixel)^2 as an amplitude, % of white x pixel, middle over photos, at', ' '.join(f'{f:.3f}' for f in F))
         NN = np.array([noise(q) for q in Q])
         for c, n in enumerate(('Y', 'R-Y', 'B-Y')):
             print(f'  {n:<4}', ' '.join(f'{100 * np.median([np.sqrt(np.exp(np.interp(f, V.MID, np.log(N[:, c, c])))) for N in NN]):.2f}' for f in F))
@@ -140,6 +183,6 @@ if __name__ == '__main__':
         GR = np.array([grows(q) for q in Q]); a, b = (V.MID > .05) & (V.MID < .10), (V.MID > .10) & (V.MID < .20)
         for c, n in enumerate(('Y', 'R-Y', 'B-Y')):
             print(f'  {n:<4} {mid(GR[:, a, c].mean(1), 3)}   {mid(GR[:, b, c].mean(1), 3)}')
-        print('COMPUTED ceiling, bits a cell, red green and blue together           cells of 6            5            4.4            4 camera pixels')
-        for n, kw in (('as measured', {}), ('if colour were as sharp as brightness', dict(sharp_colour=True)), ('brightness alone', dict(no_colour=True)), ('as measured, faults growing with the detail', dict(growing=True))):
+        print('COMPUTED ceiling, bits a cell, red green and blue together              cells of 6            5            4.4            4 camera pixels')
+        for n, kw in (('as measured', {}), ('brightness alone', dict(no_colour=True)), ('as measured, faults growing with the detail', dict(growing=True)), ('colour as sharp as brightness, same noise', dict(sharp_colour=True))):
             print(f'  {n:<45}', '   '.join(mid([ceiling(q, w, **kw) for q in Q], 1) for w in (6, 5, 4.4, 4)))

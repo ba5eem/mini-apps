@@ -21,7 +21,7 @@ It is not safe yet, for four reasons.
 
 The flicker, and the TV that is set up, could be mended afterwards. See "Two small mends" below.
 
-**To try it for real:** a 24 or better a 27-inch 1080p monitor, turned up bright, with Windows and the browser at 100%. Show p100 with `../show.html`. Turn Macro Control off, so that the phone stays with its 1× camera. Go as near as it focuses sharply, with the whole code and some white round it in the photo. Then `python3 mended/read.py photo.heic out.bin`. Keep the photo, read or not.
+**To try it for real:** a 24 or better a 27-inch 1080p monitor, turned up bright, with Windows and the browser at 100%. Show p100 with `../show.html`. If the view jumps and a small flower appears when you come near, tap the flower, so that the phone stays with its 1× camera. If it jumps and there is no flower, turn Macro Control on in Settings, Camera, and look again. (This page used to say "turn Macro Control off". That was wrong: it takes the flower away.) Go as near as it focuses sharply, with the whole code and some white round it in the photo. Then `python3 mended/read.py photo.heic out.bin`. Keep the photo, read or not.
 
 ## The count
 
@@ -139,7 +139,7 @@ The pretend screen was looked at by eye with each flaw by itself, and so were a 
 
 - **No real photo.** All of this is one pretend camera and one pretend screen, by people who also wrote the reader's tests. The first real photo can overturn any line.
 - **How near the phones focus.** 15 cm for the 13 and 20 cm for the 14 Pro have good sources. For the 15, 16, 17 and Air 15 cm is a guess, between reports of 10 and 20. For the 12 it is the 12 Pro's 12 cm. For the 11, 14, 16e and 17e nothing was found.
-- **Phones that change to the 0.5× camera by themselves when near.** The 13 Pro does it at about 14 cm and the 16 Pro at 15 to 18 cm (published by others). That is just this distance. Turn Macro Control off, or this isn't the 1× camera at all.
+- **Phones that change to the 0.5× camera by themselves when near.** The 13 Pro does it at about 14 cm and the 16 Pro at 15 to 18 cm (published by others). That is just this distance. Tap the flower that then appears, or this isn't the 1× camera at all.
 - **The sizes of the flaws.** Several are guesses: how strong a TV's bright and dark pixels are, how much a TV sharpens, how a TN panel changes from top to bottom. How much a matt screen sparkles was published for three panels, none of them a named monitor.
 - **Not tried:** screens with a fourth, white stripe, raw photos, other sizes than p100, TV and monitor flaws on more than one or two holds each, a photo in a bright room, reflections of the phone or of a lamp, a browser zoomed to something other than 100%.
 - `sources.txt` was written before the trials. Its last line, that none of the flaws had been tried, is no longer true.

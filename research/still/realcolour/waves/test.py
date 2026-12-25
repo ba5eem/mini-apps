@@ -21,13 +21,12 @@ J = V.J
 
 MIX = np.array([[.80, .18, .02], [.06, .84, .08], [.01, .12, .80]])
 BASE = dict(sy=.9, sr=2.0, sb=2.0, shrink=1.0, colour=1.0, beside=.67, wobble=.15, noise=.010, cnoise=.008, curve=1, mix=1, sub=2, q=95, turn=.01, moire=0, numbers=0, most_h=1700, most_w=2300)
+N = lambda c, **k: dict(dict(numbers=1, sr=c, sb=c), **k)                        # the phone smooths colour in its numbers; c: everything together
 CASES = {
+    'c0.9': N(.9), 'c1.5': N(1.5), 'c2.0': N(2.0), 'c2.5': N(2.5), 'c3.0': N(3.0), 'c3.6': N(3.6),
+    'c3.0-moire': N(3.0, moire=.03), 'c3.0-wobbly': N(3.0, wobble=.5), 'c3.0-noisy': N(3.0, noise=.03, cnoise=.02), 'c3.0-soft': N(3.0, sy=1.4), 'c1.5-moire': N(1.5, moire=.03),
+    'c1.5-noisy': N(1.5, noise=.03, cnoise=.02), 'c1.5-wobbly': N(1.5, wobble=.5), 'c1.5-light': dict(sr=1.5, sb=1.5), 'c3.0-light': dict(sr=3.0, sb=3.0), 'c2.0-light': dict(), 'c3.6-light': dict(sr=3.6, sb=3.6), 'c1.5-strong': N(1.5, colour=1.8), 'c3.0-strong': N(3.0, colour=1.8),
     'plain': dict(beside=0, wobble=0, noise=.001, cnoise=.001, curve=0, mix=0, sub=0, q=98, turn=0),
-    'same': dict(sr=.9, sb=.9), 'usual': {}, 'wide': dict(sr=3.0, sb=3.2), 'narrow': dict(sr=1.4, sb=1.6), 'soft': dict(sy=1.4, sr=2.4, sb=2.8),
-    'noisy': dict(noise=.03, cnoise=.02), 'wobbly': dict(wobble=.5), 'finer': dict(shrink=1.5), 'finer-same': dict(shrink=1.5, sr=.9, sb=.9),
-    'no-curve': dict(curve=0), 'no-beside': dict(beside=0), 'no-mix': dict(mix=0), 'no-half': dict(sub=0, q=98), 'no-noise': dict(noise=0, cnoise=0),      # to see which flaw does the harm
-    'numbers': dict(numbers=1), 'numbers-narrow': dict(numbers=1, sr=1.4, sb=1.6), 'numbers-wide': dict(numbers=1, sr=3.0, sb=3.0),
-    'moire': dict(moire=.03), 'finer-wide': dict(shrink=1.5, sr=3.0, sb=3.0), 'halfway': dict(sr=1.4, sb=1.4, sy=.7),
 }
 
 

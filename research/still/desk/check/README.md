@@ -76,7 +76,7 @@ In the trials here the reader ran in an empty folder with only the photo, and th
 
 ## What to tell people
 
-Use a 27-inch 1080p monitor with the display and the browser at 100%. A 24-inch one will do for a phone that focuses at 15 cm. A 4K monitor or a 4K TV at 200% will do too. Set it bright. Turn Macro Control off. Come as near as the 1× camera focuses and take three photos, because a soft one is likely now and then. Leave the photo at 24 megapixels if the phone makes such photos (tried twice, in a crude simulation). A laptop at 125% is not worth the try, and neither is a 1080p TV with the reader as it is.
+Use a 27-inch 1080p monitor with the display and the browser at 100%. A 24-inch one will do for a phone that focuses at 15 cm. A 4K monitor or a 4K TV at 200% will do too. Set it bright. Turn Macro Control off (wrong, put right later: leave it on and tap the small flower that appears). Come as near as the 1× camera focuses and take three photos, because a soft one is likely now and then. Leave the photo at 24 megapixels if the phone makes such photos (tried twice, in a crude simulation). A laptop at 125% is not worth the try, and neither is a 1080p TV with the reader as it is.
 
 ## Not tried
 

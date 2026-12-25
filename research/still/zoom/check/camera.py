@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STILL = os.path.join(HERE, '..', '..')
 OTHER = os.path.join(STILL, 'other-camera', 'camera.py')
 CORNER = .45                                     # tangent of the angle where blur_corner holds: the corner of a 2x photo, 24 degrees.  The code's corners are at .19 to .28
-CELL = dict(exact=.2268, usual=.1975, tablet=.1924, phone=.1657, desk24=.27445)      # mm, as in ../../nearer/screens.txt and ../../desk/check/
+CELL = dict(exact=.2268, usual=.1975, tablet=.1924, phone=.1657, desk24=.27445)      # mm, exact, usual and phone as in ../../explain/explain.py, tablet 264 pixels an inch, desk24 as in ../../desk/check/
 PHONES = dict(pro2=dict(f=5600, fnumber=1.78, photosite=1.22, near=200), plain2=dict(f=5960, fnumber=1.6, photosite=1.0, near=200))
 # blur: sigma of the lens in the middle, in pixels of the 2x photo.  colour: the smoothing of the colour differences.  Set by edges.py, before any whole read
 LENSES = dict(likely=dict(blur=.9, blur_corner=1.35, colour=2.2, quiet=.6, quiet_colour=1.0, sharp=.5, bowl=.3),

@@ -90,6 +90,8 @@ A "colour patch" is the red, green or blue filter.  On these sensors one patch c
     At what distance: 16 Pro about 15 to 18 cm (MIDDLE, the trade site above).  The others NOT FOUND.
     Does it happen at 2x too?  Apple does not say.  One tester took a 2x photo on a 16 Pro with the macro flower lit: it came out at 12 megapixels and "fuzzier" than the 1x one.   MIDDLE, one tester
       So yes, at least there.  The photo is then the middle of the 0.5x camera's picture, enlarged.
+      [Added 25 December 2026: the same page, in its own list of when the phone changes by itself, names "1x, 3x, or 5x zoom selected" and not 2x.  Its test photos do show a 2x photo
+      made with the 0.5x camera.  So whether it always happens at 2x is less sure than it reads here.]
       COMPUTED: on a 16 Pro or 17 Pro (0.5x camera with 48 megapixels, photosites about 0.7 um, lens about 2.1 mm) that is at best about 3.5 true pixels to a cell from 20 cm on a
       MacBook, no more than the 1x camera gives.  On a 14 Pro, 15 Pro or 16 (0.5x camera with 12 megapixels) about 1.7.  So the change must be off.
     Turning it off: Settings, Camera, Macro Control, then the flower button, and Preserve Settings to keep it off.   HIGH   https://support.apple.com/guide/iphone/take-macro-photos-and-videos-iphfaacf2eb0/ios
@@ -155,7 +157,9 @@ A "colour patch" is the red, green or blue filter.  On these sensors one patch c
   One careful tester, 14 Pro, charts and a program that measures sharpness over the field (April 2023).   MIDDLE   https://dprevived.com/t/full-field-mtf-of-the-48mp-camera-of-iphone-14-pro/2043/
     48-megapixel raw files "look reasonable" at 140 cycles a mm.  12-megapixel files "show massive sharpening effects".  The 2x photo: its contrast in the middle at 200 cycles a mm
     is above that of the 48-megapixel file at 140, "a tad beyond the diffraction limit from the f/1.78 aperture alone.  So clearly, a sharping method has been invoked".
-    The lens was not centred: one soft region shaped like a banana.  He gives pictures, not numbers.
+    The lens was not centred: one soft region shaped like a banana.
+    [Corrected 25 December 2026.  "He gives pictures, not numbers" stood here.  That was a misreading: the pictures are maps of the contrast that is left, with a scale that has numbers
+    on it, and one of them is of a real 2x photo.  What can be read off them is in part 11.]
     (200 cycles a mm is 0.24 cycles a fine pixel; 140 is 0.17.  Computed.)
   A trade site on sensors with four photosites to a patch.   MIDDLE   https://www.dpreview.com/articles/4088675984/quad-bayer-vs-quad-pixel-af-what-they-are-how-they-work-and-how-they-differ/
     Turning the blocks back into an ordinary pattern "is imperfect".  The full-size photo "won't be as detailed as an actual Bayer image with the same pixel count, but it still gives
@@ -221,6 +225,8 @@ A "colour patch" is the red, green or blue filter.  On these sensors one patch c
       On this chart: the eight are 1.6 to 2.6 times as soft in fine pixels as the 13 and 14 are in theirs, middle 1.9 (by the half; 1.7 to 2.3 by the tenth).  That is nearly the
       "exactly twice" that E36 feared.  But the eight were taken in far darker light, by other sensors, and a 24-megapixel file cannot hold what a 2x file can.  So this is the soft end.
       E38 and E39, raw photos: 1.0 to 1.9 fine pixels against 0.7 to 1.3, about 1.4 to 1.5 times.  A pair on a 14 Pro, as the phone saved them: edges 0.60 at 2x against 0.51 at 1x, 1.2 times.
+      [Added 25 December 2026: that pair was not taken from one place.  The 1x photos are from 22 to 25 cm and the 2x photos from 45 to 50 cm (../real2x/photos.txt).  The only pair
+      from one place was left out here: a 17 Pro Max, grass (E39).  After its check it allows anything from 1.0 to 2.5 times.]
       So: 1.5 times is likely, twice is careful.  Computed from measurements on different photos; no pair of a chart at 1x and 2x was found.
     A cell of 6.6 fine pixels repeats at 0.076 cycles a fine pixel.  The eight photos keep about 0.85 to 1.08 of the contrast there.  What ends at 0.25 is the sharpness of a cell's edges.
   What this is not
@@ -271,7 +277,7 @@ A "colour patch" is the red, green or blue filter.  On these sensors one patch c
                The ordinary pattern (quad=0) with mid=1.0, side=1.6, sharpening 0.6, quality 60, and the colour differences blurred by 1.4 fine pixels more (writer()'s "chroma", which
                close.py does not hand on today; red=1.5 blue=1.5 of ../nearer/verify/harsh.py is the nearest thing it has).  Gives half the contrast at 0.20 and colour edges about 1.9 wide.
                And beside it, as the honest pattern: quad=1 with mid=0.7, side=1.1.  Half the contrast at 0.16, colour edges 1.5.
-    CAREFUL    as soft in brightness as the softest of the ten real photos, colour softer than most.
+    CAREFUL    as soft in brightness as the softest of the ten real photos, colour softer than most.  [Not so by the reading that counts photosites: see part 10.]
                quad=1 with mid=1.0, side=1.8, sharpening 0.6, noise reduction on (nr=1), the colour differences blurred by 1.5 more, quality 60, and "all" of ../desk/trial.py.
                Gives half the contrast at 0.14 and colour edges about 2.2 wide.
     BAD        softer than anything measured in part 7; the softest of E39's raw photos (1.9), and E36's "twice as soft as 1x".
@@ -290,6 +296,7 @@ A "colour patch" is the red, green or blue filter.  On these sensors one patch c
 9. NOT FOUND, OR NOT TRIED
 
   No published number for the sharpness of an iPhone at 2x, 24 or 48 megapixels, or for any such sensor at 48 against 12.  Searched: test labs, reviews, forums of testers.
+    [Corrected 25 December 2026: there is one in brightness, for one 14 Pro at 2x and at 48 megapixels.  See part 11.  In colour there is still none.]
   No measured colour sharpness of a full-size photo from such a sensor.  Ours in part 7 is the only one, and it is weak.
   No full-size photo of a chart or a screen at 2x or at 48 megapixels that is free to download.  E39 has seven 48-megapixel raw photos of streets and rooms, and a tray at 2x.
   Whether a 2x photo is one frame or several joined.  What the trained 2x processing of the 17 Pro and 18 Pro does to fine coloured patterns.
@@ -313,3 +320,20 @@ A "colour patch" is the red, green or blue filter.  On these sensors one patch c
     (1.1 to 2.3, part 7): then 2.2 is at the soft end.  Counted in fine pixels the eight 24-megapixel files have 1.5 to 3.2, middle 2.6, and 11 of those 15 readings are
     wider than 2.25.  By that reading careful is SHARPER in colour than most.  Which reading fits a 2x photo is not known.  more.jobs, part P, tries the second.
   In the whole reads the first look of red and blue carried far less than that of green (colours.txt), so the colour is what decides at 2x, as part 5 expected by reasoning.
+
+
+11. PUT RIGHT ON 25 DECEMBER 2026, after two others had gone over this folder (check/).  The marks in square brackets above are from the same day; nothing else above was changed.
+
+  A real 2x photo HAS been measured in brightness.   MEASURED BY ITS AUTHOR, MIDDLE   https://dprevived.com/t/full-field-mtf-of-the-48mp-camera-of-iphone-14-pro/2043/ (24 April 2023)
+    A 14 Pro, a raw file of 12 megapixels from the 2x button, a big black and white test chart, the green part of the picture.  A map says how much contrast is left at 200 lines a mm of
+    the sensor, which is 0.244 cycles a fine pixel.  Read off its colour scale by eye, by two of us, to about 0.05:
+      0.65 to 0.75 over the middle, about 0.5 farther out, 0.2 to 0.35 in the softest corner.
+      As one blur that would do the same (COMPUTED): about 0.55 fine pixels in the middle and 1.1 in the softest corner.
+      The pretend lenses keep there (SIMULATED, quad-test.txt): likely 0.32, honest 0.11, careful 0.07, soft 0.02, bad 0.00.
+    A second map, of a 48-megapixel photo at 0.171 cycles a fine pixel: 0.65 to 0.70 in the middle, 0.15 to 0.25 in the softest band.  Careful keeps 0.34.
+    So in brightness that photo was sharper than the careful lens of trial.py, even in its softest corner.  This speaks for the 2x button.
+    Its limits: one phone, one tester.  The author says that the file was sharpened before he got it.  The distance is not given, but the chart is called huge, so not 20 cm.  Not a
+    screen, not the HEIC file that a phone saves by itself.  And it says nothing about colour, which is what stops the code.
+    (../real2x/optics.py had used the 48-megapixel map of this page already.  So this project knew that it holds numbers when this file said that it does not.)
+  Looked for by the checkers and not found: any measured sharpness in COLOUR of an iPhone at 2x or 48 megapixels, and any photo of a screen at 2x.
+  check/sources.txt has what they found besides: how such sensors fill in their colours and what goes wrong there, and why the iPhones seem to have a tiny lens over every photosite.

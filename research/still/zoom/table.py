@@ -8,6 +8,7 @@ LISTS = (('count.jsonl', 'THE COUNT.  The list was written down before anything 
          ('break2.jsonl', 'ONE FLAW AT A TIME, further (break2.jobs)'),
          ('big.jsonl', 'ROUGH TRIES OF PHOTOS OF 24 AND 48 MEGAPIXELS (big.jobs)'),
          ('more.jsonl', 'TRIED AFTER THE COUNT (more.jobs)'),
+         ('glass.jsonl', 'THE 1x CAMERA AGAIN, THROUGH THE GLASS THAT THE 2x CAMERA HAD (glass.jobs, written after both checks)'),
          ('try.jsonl', 'TRIED FIRST, while trial.py was being written; not counted'))
 print("""Every trial, read or not.  All SIMULATED: pretend photos, of fresh random bytes each time, and the reader got nothing but the photo file.  Made by table.py from the .jsonl files.
 

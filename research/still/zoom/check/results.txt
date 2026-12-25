@@ -1,0 +1,66 @@
+Every whole read of this check, read or not.  All SIMULATED: pretend photos, and the reader got nothing but the photo file.  Made by table.py from the .jsonl files.
+
+camera   pro2: the 2x button.  close: 0.5x from 5 cm.  main15: 1x from 15 cm.  "maker": made by ../trial.py, all others by camera.py here
+put in   the lens (camera.py, near.py) and what was changed.  All the count's flaws are in every line
+first    the share of the known cells' bits that the first look carries, and then that of red, green and blue.  p100 needs 0.668, k100 0.751; slow rounds can make up for what is missing
+best     the best number the reader said while it worked, some of them for one patch of the picture only, so more than the code needs does not mean read.  Nothing there: the first look was enough
+s        seconds the reader took, on a computer that did other work at the same time
+px       camera pixels of that photo to a cell, and from how many mm it was taken
+
+THE COUNT.  Written down before any line of it was run (count.jobs): 19 lines, 6 read, 0 wrong bytes
+
+ seed code screen  camera  photos put in                                         read  first  red  green blue    best   rounds     s  px, from
+ 7003 p100 tablet  pro2      1    likely                                         no    0.455  0.32 0.74 0.31     0.626       6   363  4.96, 214 mm
+ 7002 p100 usual   pro2      1    likely                                         no    0.423  0.31 0.66 0.30     0.406       6   374  5.28, 205 mm
+ 7001 p100 usual   pro2      1    likely                                         no    0.435  0.31 0.69 0.30     0.506       6   790  5.17, 211 mm
+ 7006 p100 phone   pro2      1    likely                                         no    0.417  0.22 0.84 0.19     0.446       6   446  4.25, 215 mm
+ 7005 p100 phone   pro2      1    likely                                         no    0.448  0.25 0.85 0.24     0.519       6   458  4.5, 203 mm
+ 7008 p100 desk24  pro2      1    likely                                         yes   0.786  0.72 0.92 0.72     -           0   101  6.83, 225 mm
+ 7004 p100 tablet  pro2      1    likely                                         yes   0.517  0.35 0.84 0.36     0.747       3   358  4.95, 217 mm
+ 7003 p100 tablet  pro2      1    harsh                                          no    0.278  0.16 0.54 0.13     0.372       6   434  4.96, 214 mm
+ 7007 p100 exact   pro2      1    likely                                         yes   0.619  0.50 0.84 0.52     0.764       3   233  5.88, 211 mm
+ 7007 p100 exact   pro2      1    harsh                                          no    0.387  0.30 0.61 0.25     0.577       6   306  5.88, 211 mm
+ 7001 p100 usual   pro2      1    harsh                                          no    0.294  0.18 0.55 0.15     0.379       6   644  5.17, 211 mm
+ 7001 k100 usual   pro2      1    likely                                         no    0.516  0.54 0.50 0.52     0.658      22   497  5.17, 211 mm
+ 7005 p100 phone   pro2      1    harsh                                          no    0.302  0.12 0.68 0.10     0.330       6   259  4.5, 203 mm
+ 7008 p100 desk24  pro2      1    harsh                                          yes   0.743  0.73 0.94 0.57     -           0    73  6.83, 225 mm
+ 7003 k100 tablet  pro2      1    likely                                         no    0.533  0.58 0.50 0.55     0.783      37   547  4.96, 214 mm
+ 7001 p100 usual   pro2      3    likely                                         no    0.499  0.32 0.70 0.31     0.596       6  1200  5.17, 211 mm
+ 7021 p100 tablet  pro2      1    maker: careful all                             yes   0.670  -                  0.835       2   197  4.96, 217 mm
+ 7005 p100 phone   pro2      3    likely                                         no    0.454  0.26 0.86 0.24     0.624       6   695  4.5, 203 mm
+ 7022 p100 usual   pro2      1    maker: careful all                             yes   0.574  -                  0.756       4   344  5.42, 204 mm
+
+THE SECOND LIST: where it stops, and why (more.jobs, written before it was run): 15 lines, 9 read, 0 wrong bytes
+
+ seed code screen  camera  photos put in                                         read  first  red  green blue    best   rounds     s  px, from
+ 7003 p100 tablet  pro2      1    likely colour=1.2                              yes   0.564  0.43 0.82 0.45     0.854       6   352  4.96, 214 mm
+ 7003 p100 tablet  pro2      1    likely coded=1 colour=1.8                      no    0.466  0.33 0.77 0.30     0.624       6   302  4.96, 214 mm
+ 7003 p100 tablet  pro2      1    likely blur=1.4 colour=1.2                     no    0.478  0.36 0.76 0.31     0.630       7   380  4.96, 214 mm
+ 7003 p100 tablet  pro2      1    likely colour=1.6                              no    0.525  0.38 0.80 0.40     0.697      19   474  4.96, 214 mm
+ 7005 p100 phone   pro2      1    likely colour=1.2                              no    0.524  0.34 0.91 0.33     0.615       9   310  4.5, 203 mm
+ 7003 p100 tablet  pro2      1    likely colour=0                                yes   0.614  0.50 0.84 0.50     0.806       3   266  4.96, 214 mm
+ 7003 p100 tablet  pro2      1    likely plain=1 colour=2.0                      yes   0.555  0.46 0.79 0.42     0.759       3   254  4.96, 214 mm
+ 7005 p100 phone   pro2      1    likely colour=0                                yes   0.556  0.39 0.92 0.35     0.771      59   962  4.5, 203 mm
+ 7001 p100 usual   pro2      1    likely colour=1.2                              no    0.543  0.43 0.76 0.44     0.655      17  1242  5.17, 211 mm
+ 7001 p100 usual   close     1    near-close                                     yes   0.530  0.50 0.69 0.40     0.778      13   905  5.88, 53 mm
+ 7008 p100 desk24  main15    1    near-main15                                    yes   0.841  0.85 0.96 0.72     -           0    98  5.28, 156 mm
+ 7001 p100 usual   pro2      1    likely colour=0                                yes   0.579  0.49 0.77 0.48     0.779       9  1450  5.17, 211 mm
+ 7003 p100 tablet  close     1    near-close                                     yes   0.551  0.49 0.75 0.41     0.834       6   234  5.63, 53 mm
+ 7005 p100 phone   close     1    near-close                                     no    0.467  0.39 0.70 0.31     0.769       6   445  5.12, 51 mm
+ 7009 p100 desk24  main15    1    near-main15                                    yes   0.753  0.72 0.92 0.62     0.907       1   189  5.2, 156 mm
+
+THE THIRD LIST: the MacBook at its exact setting (third.jobs, written before it was run): 5 lines, 4 read, 0 wrong bytes
+
+ seed code screen  camera  photos put in                                         read  first  red  green blue    best   rounds     s  px, from
+ 7010 p100 exact   pro2      1    likely                                         yes   0.670  0.54 0.92 0.55     0.835       3   228  5.99, 207 mm
+ 7007 p100 exact   pro2      1    likely blur=1.6                                yes   0.541  0.43 0.81 0.39     0.763       5   319  5.88, 211 mm
+ 7009 p100 exact   pro2      1    likely                                         yes   0.672  0.55 0.91 0.56     0.790       2   205  6.01, 208 mm
+ 7007 p100 exact   pro2      1    likely blur=1.3                                yes   0.584  0.48 0.83 0.44     0.794       3   203  5.88, 211 mm
+ 7007 p100 exact   pro2      1    likely colour=2.8                              no    0.550  0.43 0.80 0.42     0.691       7   312  5.88, 211 mm
+
+THE FOURTH LIST: the close-up (fourth.jobs, written before it was run): 3 lines, 2 read, 0 wrong bytes
+
+ seed code screen  camera  photos put in                                         read  first  red  green blue    best   rounds     s  px, from
+ 7005 p100 phone   close     1    near-close colour=0                            no    0.515  0.44 0.73 0.37     0.783      19   624  5.12, 51 mm
+ 7005 p100 phone   close     3    near-close                                     yes   0.469  0.36 0.70 0.31     0.837       9   968  5.12, 51 mm
+ 7007 p100 exact   close     1    near-close                                     yes   0.558  0.53 0.68 0.47     0.928       3   218  6.78, 53 mm

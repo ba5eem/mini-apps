@@ -109,29 +109,33 @@ def chance(a, z):
     return np.where(flip, -g, g), w, t, q
 
 
-def solve(Z, X, num, table, rounds=25, weight=None, start=None):
+def solve(Z, X, num, table, rounds=25, weight=None, start=None, pick=None, mask=None):
     """One colour difference.  Z: tiles x blocks x 64 x 3, X: tiles x blocks x 64 x K, num: tiles x blocks x 64.
     -> h of each band, its covariance, noise tiles x waves (before rounding, in levels), the waves."""
     step = table.reshape(64)
     use = np.arange(1, 64)
     use = use[np.hypot(use // 8, use % 8) <= 7.2]
+    if pick is not None:
+        use = use[pick(use // 8, use % 8)]
     Z = np.concatenate([Z, np.ones(Z.shape[:3] + (1,))], -1)[:, :, use].transpose(0, 2, 1, 3)                            # tiles x waves x blocks x 4
     Z = Z / np.maximum(np.sqrt((Z ** 2).mean(2, keepdims=True)), 1e-6)
     X = X[:, :, use].transpose(0, 2, 1, 3)
     nz, J = Z.shape[-1], np.concatenate([Z, X], -1)
+    keep = np.ones((len(Z), 1, Z.shape[2])) if mask is None else mask[:, None, :].astype(float)                         # mask: tiles x blocks, which blocks count
+    much = np.maximum(keep.sum(2), 1)
     d = step[use][None, :, None]
     c = num[:, :, use].transpose(0, 2, 1) * d
     lo, hi = c - d / 2, c + d / 2
     h = np.full(K, .7) if start is None else start.copy()
     n = np.zeros(J.shape[:2] + (nz,))
     r = c - X @ h
-    s = np.sqrt(np.maximum((r - r.mean(2, keepdims=True)) ** 2, 0).mean(2)).clip(.35 * d[..., 0])
+    s = np.sqrt(((r - r.mean(2, keepdims=True)) ** 2 * keep).sum(2) / much).clip(.35 * d[..., 0])
     w0 = np.ones(len(J)) if weight is None else weight
     floor = .12 * d[..., 0]
     for k in range(rounds):
         mu = np.einsum('twbi,twi->twb', Z, n) + X @ h
         g, w, _, _ = chance((lo - mu) / s[..., None], (hi - mu) / s[..., None])
-        g, w = g * (w0[:, None] / s)[..., None], w * (w0[:, None] / s ** 2)[..., None]
+        g, w = keep * g * (w0[:, None] / s)[..., None], keep * w * (w0[:, None] / s ** 2)[..., None]
         A = np.einsum('twbi,twbj->twij', J * w[..., None], J, optimize=True)
         b = np.einsum('twbi,twb->twi', J, g)
         Azz = A[..., :nz, :nz] + 1e-3 * np.eye(nz) * (np.trace(A[..., :nz, :nz], axis1=2, axis2=3) / nz + 1e-9)[..., None, None]
@@ -145,11 +149,11 @@ def solve(Z, X, num, table, rounds=25, weight=None, start=None):
         mu = np.einsum('twbi,twi->twb', Z, n) + X @ h
         for _ in range(2):
             _, _, t, q = chance((lo - mu) / s[..., None], (hi - mu) / s[..., None])
-            t, q = t.sum(2), q.sum(2)
-            s = np.maximum(s * np.exp(np.clip(t / np.maximum(q, .05 * J.shape[2]), -.4, .4)), floor)
+            t, q = (t * keep).sum(2), (q * keep).sum(2)
+            s = np.maximum(s * np.exp(np.clip(t / np.maximum(q, .05 * much), -.4, .4)), floor)
         if k > 5 and np.abs(dh).max() < 1e-3:
             break
-    return h, np.linalg.inv(S + 1e-9 * np.eye(K) * np.trace(S)), s * np.sqrt(J.shape[2] / (J.shape[2] - 4)), use
+    return h, np.linalg.inv(S + 1e-9 * np.eye(K) * np.trace(S)), s * np.sqrt(much / np.maximum(much - 4, 1)), use
 
 
 def smooth_box(f):
@@ -199,7 +203,11 @@ def run(tiles, q, unbend, M, table, n_boot=8, seed=0, quiet=()):
             ht, ct, _, _ = solve(Z[i], X[c][i], num[c][i], table, rounds=10, start=h0)
             third[word] = dict(own=float(np.median(own[i])), h=np.round(ht * box, 4).tolist(), sigma=gaussian_through(ht * box, ct * np.outer(box, box))[0])
         sq = np.median(solve(Zq, Xq[c], numq[c], table, rounds=12, start=h0)[2], 0) if len(quiet) > 4 else np.median(s, 0)
-        out[name] = dict(thirds=third, noise_middling=np.round(sq, 3).tolist(), h=[round(float(v), 4) for v in h], err=[round(float(v), 4) for v in np.sqrt(np.diag(cov))], sigma=sg, height=a,
+        ways = {}
+        for word, pick in (('across', lambda u, v: v > 2 * u), ('down', lambda u, v: u > 2 * v)):                         # the same from waves that run across the photo alone, and down
+            ht, ct, _, _ = solve(Z, X[c], num[c], table, rounds=10, start=h0, pick=pick)
+            ways[word] = dict(h=np.round(ht * box, 4).tolist(), sigma=gaussian_through(ht * box, ct * np.outer(box, box))[0])
+        out[name] = dict(ways=ways, thirds=third, noise_middling=np.round(sq, 3).tolist(), h=[round(float(v), 4) for v in h], err=[round(float(v), 4) for v in np.sqrt(np.diag(cov))], sigma=sg, height=a,
                          sigma_err=float(np.std([gaussian_through(m, cov)[0] for m in many])) if n_boot else None,
                          noise=np.round(np.median(s, 0), 3).tolist(), waves=use.tolist())
     return out

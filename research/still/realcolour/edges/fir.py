@@ -58,8 +58,10 @@ def normal(FX, FY, w):
     i4, i2 = np.arange(-2 * R, 2 * R + 1), np.arange(-R, R + 1)
     for i in range(3):
         for j in range(3):
-            q = np.fft.irfft2(w * np.conj(FX[i]) * FX[j], (T, T))           # sum over places of x_i(p) x_j(p + d)
-            a[i, j] = q[np.ix_(i4, i4)]
+            if j >= i:
+                q = np.fft.irfft2(w * np.conj(FX[i]) * FX[j], (T, T))       # sum over places of x_i(p) x_j(p + d)
+                a[i, j] = q[np.ix_(i4, i4)]
+                a[j, i] = a[i, j][::-1, ::-1]
             q = np.fft.irfft2(w * np.conj(FX[i]) * FY[j], (T, T))           # x_i(p) y_j(p + d): the tap of x_i at shift d
             b[i, j] = q[np.ix_(i2, i2)]
     c = np.array([(w * np.abs(FY[j]) ** 2 * TWICE).sum() / T ** 2 for j in range(3)])
@@ -187,10 +189,10 @@ def work(path):
     H, W = z['size']
     # round 1 finds how strong the leftover is at each fineness, round 2 weighs by it.  Tiles with much detail do not drown the others: each is divided by its own leftover.
     own = np.ones((len(kinds), 3))
-    for turn in range(3):
+    for turn in range(2):
         sums = {}
         for k in range(3):
-            sums[k] = [normal(*F[i][::-1], w[k] / own[i, k]) for i in range(len(kinds))]
+            sums[k] = {i: normal(*F[i][::-1], w[k] / own[i, k]) for i in fitting}
         total = {k: [sum(sums[k][i][j] for i in fitting) for j in range(3)] for k in range(3)}
         fit = {k: solve(total[k][0], total[k][1]) for k in range(3)}
         res = [[response(fit[k][0][i * N * N:(i + 1) * N * N, k]) for i in range(3)] for k in range(3)]

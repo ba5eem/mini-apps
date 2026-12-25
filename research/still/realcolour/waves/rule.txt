@@ -9,3 +9,9 @@ WRITTEN 25 December 2026, after looking at the shown pictures of the 14 Pro set 
 5. A photo with fewer than 12 usable tiles is reported and left out of the middle values.
 6. Noise: up to 30 tiles, drawn at random, whose shown brightness detail (rms, 0.06 to 0.20) is 0.02 to 0.08 of white.
 7. Photos whose screen pixels are more than 3 camera pixels wide (../../real/results/match.txt) are reported apart, as in ../../real/match.py.
+
+ADDED AFTER THE RESULTS WERE SEEN
+8. Where the coarsest colour detail came through at less than 0.4 or more than 1.4 times what the photo's own mix says, the colour fit of that photo and colour is counted as failed and left out
+   (iphone_1_0085 both, white snow under strong moire; iphone_2_0077 Cr; iphone_3_0070 Cb; pair_03_0031 Cr).  Their numbers stay in the .jsonl files.
+9. The rounding of the files turned out to spoil the plain fit in linear light above 0.1 cycles a pixel (test.txt).  steps.py was written for that while only two photos had been
+   looked at with the plain fit.  The whole run was done after it was finished.

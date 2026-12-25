@@ -7,11 +7,11 @@ print('''Every whole read of this check, read or not.  All SIMULATED: pretend ph
 camera   pro2: the 2x button.  close: 0.5x from 5 cm.  main15: 1x from 15 cm.  "maker": made by ../trial.py, all others by camera.py here
 put in   the lens (camera.py, near.py) and what was changed.  All the count's flaws are in every line
 first    the share of the known cells' bits that the first look carries, and then that of red, green and blue.  p100 needs 0.668, k100 0.751; slow rounds can make up for what is missing
-best     the best it came to in the slow rounds.  Nothing there: the first look was enough
+best     the best number the reader said while it worked, some of them for one patch of the picture only, so more than the code needs does not mean read.  Nothing there: the first look was enough
 s        seconds the reader took, on a computer that did other work at the same time
 px       camera pixels of that photo to a cell, and from how many mm it was taken''')
 NAMES = (('count', 'THE COUNT.  Written down before any line of it was run (count.jobs)'), ('more', 'THE SECOND LIST: where it stops, and why (more.jobs, written before it was run)'),
-         ('third', 'THE THIRD LIST (third.jobs, written before it was run)'), ('dev', 'MADE TO LOOK AT, before the count; not counted'))
+         ('third', 'THE THIRD LIST: the MacBook at its exact setting (third.jobs, written before it was run)'), ('fourth', 'THE FOURTH LIST: the close-up (fourth.jobs, written before it was run)'), ('dev', 'MADE TO LOOK AT, before the count; not counted'))
 for name, title in NAMES:
     path = os.path.join(HERE, name + '.jsonl')
     if not os.path.exists(path):

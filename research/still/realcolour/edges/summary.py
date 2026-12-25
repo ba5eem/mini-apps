@@ -81,7 +81,7 @@ for st in ('dcid', 'uhdm'):
         a, b, f, g, e, h = [D[k + E + c][n] for k in ('local', 'fir', 'edges') for c in ('', '-coded')]
         ee, hh = [[one(q, k) for k in ('Y', 'RY only', 'BY only')] for q in (e, h)]
         sh = lambda v: ' '.join((f'{o[0]:5.2f}' if o[1] else f'({o[0]:.2f})').replace('(nan)', '    -') + f'[{o[2]}]' for o in v)
-        print(f"{n:<20}{a['tiles']:3d} tiles | local, light " + ' '.join(mark(a[k], a[k]['sigma']) for k in C3) + ' | coded ' + ' '.join(mark(b[k], b[k]['sigma']) for k in C3) + ' +-' + ' '.join(f"{b[k]['sure'] or 9:.2f}" for k in C3) + ' size ' + ' '.join(f"{b[k]['gain']:.2f}" for k in C3) +
+        print(f"{n:<20}{a['tiles']:3d} tiles | local, light " + ' '.join(mark(a[k], a[k]['sigma']) for k in C3) + ' | coded ' + ' '.join(mark(b[k], b[k]['sigma']) for k in C3) + ' +-' + ' '.join(f"{9 if b[k]['sure'] is None else b[k]['sure']:.2f}" for k in C3) + ' size ' + ' '.join(f"{b[k]['gain']:.2f}" for k in C3) +
               ' | filter, light ' + ' '.join(f"{f[k]['sigma']:.2f}" for k in C3) + ' coded ' + ' '.join(f"{g[k]['sigma']:.2f}" for k in C3) + f' | edges, light {sh(ee)} coded {sh(hh)}')
         for c, q in (('light', a), ('coded', b)):
             for k in C3:

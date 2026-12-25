@@ -1034,3 +1034,63 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **What it means.** Neither the code nor the way the reader judges a cell leaves much behind. What is left to gain is in the photo: nearer, raw, or more than one.
 - **Caution.** No neighbours, no photo: a sum about one cell. The sums are rough to about 0.01.
 - **Files.** `still/shape/README.md`, `area.txt`, `shape.txt`.
+
+### E70. The 2× button from 20 cm, counted (simulated; the phones' facts published by others; the sharpness of chart photos measured on photos others published)
+
+- **Why.** The close-up of E46 needs a phone whose 0.5× camera can focus near. The 15, 15 Plus, 16e, 17e and Air have none. E36 and E39 left open whether the 2× button helps. It is on the 14 Pro and on every iPhone from the 15 on, and saves the middle of the main sensor, one photosite to a pixel (published by Apple). From 20 cm a cell is then 4.3 to 5.8 camera pixels wide on small screens, twice as many as at 1× (computed).
+- **Method.** `still/zoom/`. First the facts from the web (`sources.txt`), and the sharpness of ten published photos of a printed chart, measured here (`chart.txt`). Then a pretend 2× camera, that of E44 with the sensor's patches of 2 × 2 photosites of one colour, in front of the screens of E46 and E64. The code is p100, 100,128 bytes, one photo held by hand from 20 to 23 cm, read by the reader of E60 unchanged. The list of 55 lines was written before anything was run (`count.jobs`). Four more lists were each written before they were run: three photos for what one did not manage, one thing changed at a time, 24 and 48 megapixels, and softer colour.
+- **Result.** "Careful" is a lens with a blur of 1.0 pixels of a 2× photo and edges between colours of 2.1 to 2.3. Every flaw of the camera is in each photo. No wrong bytes in any list.
+
+  | Screen, all flaws, one photo | Careful lens | Soft lens (1.5) | Careful lens, colour edges of 2.7 |
+  |---|---|---|---|
+  | A Mac at its exact setting | 2 of 2 | 1 of 1 | not tried |
+  | A Mac at its usual setting | 3 of 3, after 5 to 7 slow rounds | **0 of 1** | **0 of 1** |
+  | A tablet | 3 of 3 | 1 of 1 | 1 of 1 |
+  | Another phone | 2 of 3 | **0 of 1** | **0 of 1** |
+  | A 15.6-inch laptop at 125% | **0 of 2** | **0 of 1** | not tried |
+  | A 24-inch monitor | 2 of 2 | 1 of 1 | not tried |
+
+  The camera of a 15, 16, 17 or Air at 2×, careful lens, from 20 cm: 3 of 4, the laptop not. With the worst lens 0 of 6, and 0 of 3 from three photos together.
+- **Three photos** mended all five photos with the careful lens that had failed, and none of the three with the worst one.
+- **What stops it first** (one hold, one try each): a lens blur of 2.0 on a tablet and of 2.4 on all four small screens tried; colour smoothed twice as much on a tablet; 26 cm or more on a tablet; a screen of 25 nits. A hand four times as fast, a phone tipped by up to 20 degrees and a focus missed by 1 cm did not. Red and blue carry least: on a tablet 0.57 to 0.66 and 0.48 to 0.58 of their bits, green 0.91 to 0.99.
+- **24 megapixels,** which the 15, 16 and 17 series and the Air save at 1× by themselves (published), did nearly as well in two rough stand-ins: 10 of 11.
+- **The real photos.** Eight published chart photos of 24 megapixels have a blur in brightness of 0.8 to 1.3 photosites (middle 0.95) and edges between colours of 1.5 to 3.3 (middle 2.6). So the careful lens is on the safe side in brightness and by this reading not in colour. The colour edges are few, 5 to 35 a photo.
+- **Taken back since.** The first write-up said that the 1× camera read nothing from the same place, 0 of 5, and that no measurement of a real 2× photo exists. The first was no fair race and the second is wrong for brightness. See E71.
+- **Caution.** One to three tries a line, so no rates. None of the photos measured here is a 2× photo or shows a screen. How near the 15, 16, 17 and Air focus is a guess.
+- **Files.** `still/zoom/README.md`, `results.txt`, `sources.txt`, `chart.txt`, `colours.txt`.
+
+### E71. An attack on the 2× button, and a fair race against 1× (simulated; one 2× photo of a chart measured by others)
+
+- **Why.** E70 was made and counted by the same hands. Its claim was: one 2× photo from 20 cm gives 100,128 bytes back from most small screens, where 1× from the same place gives nothing.
+- **Method.** Three pieces of work, by others who had made none of it. All lists were written down before they were run.
+  - The numbers (`still/zoom/check/numbers.txt`): every table worked out again from the result files, the geometry, light, noise and focus from published sizes, the sources opened again, and the reader watched for every file it opens.
+  - A second pretend 2× camera (`check/camera.py`). It fills in the colours along edges, as phones do, and so makes false colours. Before any read it was set to the middle of what published photos show ("likely": brightness 0.96, edges between colours 2.6 pixels of a 2× photo) or to their soft end ("harsh": 1.90 and 3.3). Four lists, 42 reads.
+  - A fair race against 1× (`glass.jobs`, seven lines), run when the write-up was corrected.
+- **Result of the second camera.** One photo of p100 with every flaw. No wrong bytes.
+
+  | Screen | Likely | Harsh |
+  |---|---|---|
+  | A Mac at its exact setting | 3 of 3 | **0 of 1** |
+  | A 24-inch monitor | 1 of 1 | 1 of 1 |
+  | A tablet | 1 of 3 | **0 of 1** |
+  | A Mac at its usual setting | **0 of 2** | **0 of 1** |
+  | Another phone | **0 of 2** | **0 of 1** |
+
+  One of the tablet's three was tried before the list and is not part of its count. Three photos together: 0 of 2. The code k100: 0 of 2. The first camera on fresh holds: 2 of 2, so its count can be repeated and the difference lies in the camera. The first camera with colour edges of 2.7 agrees: a tablet read, a Mac at its usual setting and a phone not.
+- **Colour decides.** With the second camera a tablet was read up to colour edges of 2.05 and not at 2.25, a Mac at its usual setting and a phone at 1.7 and not at 2.05, a Mac at its exact setting at 2.6, the monitor even at 3.3. With a plain way of filling in the colours, which makes no false ones, the same tablet was read at 2.6. One try each.
+- **The race against 1× had not been fair.** A phone has one lens for both, but the 1× camera had been given glass 2.4 times as soft. Through the same glass, on the same holds:
+
+  | | 1×, softer glass (the count) | 1×, the same glass as 2× | The same, colour smoothed by as many pixels as at 2× | 2× (the count) |
+  |---|---|---|---|---|
+  | A Mac at its exact setting | 0.33, not read | 0.75, read | 0.46, not read | 0.82, read |
+  | A Mac at its usual setting | 0.21, not read | 0.51, read | not tried | 0.56, read |
+  | A tablet | 0.25, not read | 0.65, read | 0.35, not read | 0.74, read |
+  | Another phone | not found | not found | not tried | 0.58, read |
+  | A 24-inch monitor | 0.54, not read | 0.66, not read | not tried | 0.86, read |
+
+  The numbers are the share of the bits at the first look; 0.668 is needed, and slow rounds can make up for some. So "1× reads nothing" is taken back. 2× is far ahead if the phone smooths colour by as many pixels in both photos, which is closest to the two published 12-megapixel chart photos. It is little ahead on these three screens if the phone does not.
+- **Wrong in the first write-up besides.** A real 2× photo has been measured, in brightness: a 14 Pro, a sharpened raw file of a chart, by its author. It has a blur of about 0.55 in the middle and 1.1 in the softest corner (computed from his map, read off by eye), sharper than the careful lens in the middle. That speaks for the button. In colour nothing was found. The advice to turn Macro Control off in the phone's settings was wrong too.
+- **What stands.** The main count, the geometry, light, noise and focus. The reader opened the photo and its own code and nothing else.
+- **What it means.** 2× is worth trying with a Mac at its exact setting or a 24-inch monitor. It is not a way to be counted on for a tablet, a phone or a Mac at its usual setting. There the close-up did better, also when its colour was made as soft (one photo 3 of 4 screens, the phone's from three). The first look of one real photo at 2×, and one at 1× from the same place, would settle most of it.
+- **Caution.** One to three tries a line. Two pretend cameras that rest on the same few published photos. The width of colour edges in a real 2× photo is not known, and it could be worse than "likely". The fair race was run with the first camera only, one try a line, and its seven lines were chosen after everything else was known.
+- **Files.** `still/zoom/check/README.md`, `results.txt`, `numbers.txt`, `sources.txt`; `still/zoom/glass.jobs`, `glass.jsonl`, `colour-1x.txt`; `still/zoom/README.md`, "What was put right".
