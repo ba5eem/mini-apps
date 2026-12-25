@@ -1,0 +1,18 @@
+MEASURED  iPhone13Pro-5.7: 80 photos.  Marked in one photo: too bright 1 (middle), 135 (most); too dark 0, 11
+          places marked in 2 photos 0, in 3 or more 0, most often in 1 photo(s).  By chance: 0 and 0
+          check: 100 wrong numbers put in at the same places of 10 photos: 98 of them found, that is, marked in 3 photos or more
+MEASURED  iPhone13Pro-9.0: 20 photos.  Marked in one photo: too bright 0 (middle), 4 (most); too dark 0, 0
+          places marked in 2 photos 0, in 3 or more 0, most often in 1 photo(s).  By chance: 0 and 0
+          check: 100 wrong numbers put in at the same places of 10 photos: 99 of them found, that is, marked in 3 photos or more
+MEASURED  iPhone13-5.1: 40 photos.  Marked in one photo: too bright 0 (middle), 55 (most); too dark 0, 1
+          places marked in 2 photos 0, in 3 or more 0, most often in 1 photo(s).  By chance: 0 and 0
+          check: 100 wrong numbers put in at the same places of 10 photos: 97 of them found, that is, marked in 3 photos or more
+MEASURED  iPhone11-4.25: 40 photos.  Marked in one photo: too bright 0 (middle), 591 (most); too dark 0, 1
+          places marked in 2 photos 0, in 3 or more 0, most often in 1 photo(s).  By chance: 0 and 0
+          check: 100 wrong numbers put in at the same places of 10 photos: 94 of them found, that is, marked in 3 photos or more
+MEASURED  iPhoneXR-4.25: 40 photos.  Marked in one photo: too bright 1 (middle), 38 (most); too dark 0, 2
+          places marked in 2 photos 0, in 3 or more 0, most often in 1 photo(s).  By chance: 0 and 0
+          check: 100 wrong numbers put in at the same places of 10 photos: 93 of them found, that is, marked in 3 photos or more
+MEASURED  mate30: 40 photos.  Marked in one photo: too bright 0 (middle), 15 (most); too dark 0, 0
+          places marked in 2 photos 0, in 3 or more 0, most often in 1 photo(s).  By chance: 0 and 0
+          check: 100 wrong numbers put in at the same places of 10 photos: 94 of them found, that is, marked in 3 photos or more

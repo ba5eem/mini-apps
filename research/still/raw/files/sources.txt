@@ -1,0 +1,33 @@
+WHERE RAW PHOTOS FROM iPHONES CAN BE FOUND, and where not.  Looked up on 25 December 2026.  No photo is kept in this repository.
+"Bare" = one number a photosite behind a colour pattern, nothing filled in (DNG photometric 32803).  "ProRAW" = three numbers at each place, filled in and cleaned by the phone (34892).
+
+BARE, from the main or the long camera
+  https://zenodo.org/records/7627409   (CC BY 4.0)  1,665 photos for a study that tells phones apart by their photos.  All 1,664 headings we could read: iPhone 13 Pro main (776) and
+        long camera (222), 13 (111), 11 (111), XR (111), 8 Plus main (111) and long (111), 7 (111).  4032 x 3024, ISO 50, 1/50 to 1/200 s.  NONE from a 0.5x camera.  One file, 54e29c1bfb.dng, was refused
+        by the server each time.
+  https://blur-fields.github.io   ("Learning Lens Blur Fields", arXiv 2310.11535)  iPhone 12 Pro main camera: a monitor with known discs at 15 focus steps.
+        Google Drive folder 1zf2p2Bj_Jxhq4-smq1AsnEwlRfKJH0qC, file unprocessed-iphone12prowide.npz, 1.9 GB.  The best lens test we found.
+        Their other phones (two 12 Pro, a 14 Pro) are there only as worked-out blurs, main camera only.
+  https://rawdb.dnglab.org and https://raw.pixls.us   (CC0)  6s Plus, 7 Plus, 8, SE, XS: measured before in ../../real/ (E38, E46), green only.
+  https://discuss.pixls.us/t/50470   one photo, iPhone 13 Pro Max long camera, app Halide.  Not measured.
+  https://doi.org/10.7910/DVN/SGHDCP   ("SNIC", arXiv 2512.15905)  iPhone 11 Pro main and long camera, made to measure noise.  The server refused us.  Their finding, PUBLISHED: even in bare raw files the
+        iPhone smooths even places, seen at ISO 1600, and the noise numbers it writes into the file are wrong.
+BARE, from an iPhone's 0.5x camera
+  https://doi.org/10.21227/pdr2-r313   ("iRAW", IEEE DataPort, CC BY)  3,203 bare photos from three 17 Pro Max, a 17 Pro and a 16 Pro Max, the 0.5x camera too, with even grey and detailed scenes.
+        EXACTLY WHAT IS NEEDED, 111 GB in one file, but it wants an account with IEEE DataPort.  Not downloaded.
+  https://github.com/GabrielBG0/Genzo/pull/14   somebody describes his own bare photo from a 16 Pro's 0.5x camera (app Halide): 4224 x 3024, 12 megapixels, red first.  The photo isn't public.
+BARE, from the 0.5x camera of other phones (stand-ins)
+  https://zenodo.org/records/7627647   (CC BY 4.0)  Huawei Mate 30: 2.26 mm f/2.2, 4608 x 3456, about 80 photos, whole pictures.
+  https://huggingface.co/datasets/andersoncotrim/raw-56-burst-super-resolution   (CC BY-NC 4.0)  Samsung S23 Ultra, only the middle 242 x 180 photosites.
+ProRAW
+  https://zenodo.org/records/24024692   (CC BY 4.0)  plants and weeds, iPhone 16 Pro Max main camera, 48 megapixels, as the phone wrote them.
+  https://rawdb.dnglab.org   15 Pro main (48 megapixels), 16 Pro Max long camera (app ProCam), 12 Pro main.
+  https://www.alexarmitage.com/blog/2025/10/8/iphone17pro-review-for-photography   17 Pro, 16 Pro, 14 Pro, saved again with loss by an Adobe program.
+  https://huggingface.co/datasets/YarnYang/YH_CUHKSZ_Apple_RAW_8K_Dataset   14 Pro Max main camera; 64 of its headings read, no 0.5x.  Not measured.
+  No ProRAW file from a 0.5x camera was found either.
+COLOURS OUT OF PLACE, published by others
+  https://github.com/lensfun/lensfun   (data/db/misc.xml)  iPhone XS main camera: red 1.0 and blue -0.3 parts in ten thousand further out than green (computed: 0.26 and -0.06 photosites at the photo's corner).
+RAW FROM NEARBY WITH THE 0.5x CAMERA
+  Users report that it fails or failed: Apple developer forum thread 715682 (iPhone 14 Pro, iOS 16.0.2, "native raw lens position < 0.3 fails"; only its title could be read, the forum asks for a check)
+  and Adobe's forum on Lightroom's own camera on the iPhone 13 Pro (2022).  App makers say it works; see ../facts.md.
+Pages that refused an automatic reader and were left alone: dpreview.com, forums.macrumors.com, photographyblog.com, markheathphotography.com, Apple's developer forum, dataverse.harvard.edu.

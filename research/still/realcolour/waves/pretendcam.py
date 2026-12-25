@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'chart'))
 _s = importlib.util.spec_from_file_location('test', os.path.join(HERE, 'test.py'))
 T = importlib.util.module_from_spec(_s); _s.loader.exec_module(T)
 V, J = T.V, T.J
-CAMERAS = {'plain': (1.0, .6, .02, 60, 0), 'colour': (1.0, .6, .02, 60, 2.2), 'colour3': (1.0, .6, .02, 60, 3.0)}
+CAMERAS = {'plain': (1.0, .6, .02, 60, 0), 'colour': (1.0, .6, .02, 60, 2.2)}
 
 
 def photo(folder, path, name, m=2.03, seed=1):

@@ -19,6 +19,9 @@ ST = V.ST
 # what waves.py finds for a colour blur that was put in (sigma, results/test.txt); filled from there
 FOUND, PUT = np.array([0, 1.10, 1.64, 2.0, 2.88, 3.42, 9.42]), np.array([0, .90, 1.5, 2.0, 3.0, 3.6, 9.6])
 F = np.array([.02, .03, .05, .07, .10, .125, .15, .175, .20, .25, .30])
+# what noise() finds on made-up photos beyond the noise that was put in (results/noisetest.txt, c3.0, middle of two pictures, taken apart as squares); amplitude, at F's finenesses
+FLOOR_F = np.array([.05, .07, .10, .125, .15, .20])
+FLOOR = np.array([[.96, .94, .93, .87, .78, .71], [3.15, 2.52, 1.94, 2.37, 2.55, 2.81], [2.77, 2.19, 1.56, 1.69, 1.79, 1.96]]) / 100
 STEP = np.clip(np.round(ST.BASE * .1), 1, 255).reshape(64)
 g = V.gauss
 
@@ -115,10 +118,13 @@ def grows(q):
     return np.median(N[i] / (S[i] * G2)[..., None], 0)                        # rings x 3
 
 
-def ceiling(q, w, sharp_colour=False, growing=False, no_colour=False):
+def ceiling(q, w, growing=False, no_colour=False, no_floor=False):
     a, b = [through(q, n) for n in ('Cr', 'Cb')]
-    G = lambda f: np.stack([bright(q, f), bright(q, f) if sharp_colour else a(f), bright(q, f) if sharp_colour else b(f)], -1) * ([1, 1e-6, 1e-6] if no_colour else [1, 1, 1])
+    G = lambda f: np.stack([bright(q, f), a(f), b(f)], -1) * ([1, 1e-6, 1e-6] if no_colour else [1, 1, 1])
     N = noise(q)
+    if no_floor:                                                              # the measure's own floor taken off, but never more than half of the amplitude
+        r = np.stack([np.sqrt(np.maximum(1 - np.interp(V.MID, FLOOR_F, FLOOR[c]) ** 2 / N[:, c, c], .25)) for c in range(3)], -1)
+        N = N * r[:, :, None] * r[:, None, :]
     if growing:
         k = grows(q)
         code = K.S[0, 0] * w * w * np.sinc(w * V.MID / 2 ** .5) ** 4                                      # the code's own brightness detail, taken on the slant
@@ -139,8 +145,14 @@ def mid(v, d=2):
 
 if __name__ == '__main__':
     np.seterr(all='ignore')
+    todo = []
     for path in sys.argv[1:]:
         every = [json.loads(l) for l in open(path)]
+        if 'pretend' in path:
+            todo += [(path + ' ' + n, [q for q in every if q['photo'].split()[1] == n]) for n in ('plain', 'colour')]
+        else:
+            todo.append((path, every))
+    for path, every in todo:
         Q = [q for q in every if q.get('tiles', 0) >= 12 and q.get('steps')]
         kind = 'SIMULATED (the pretend camera)' if 'pretend' in path else 'MEASURED'
         print('=' * 60); print(kind, path.split('/')[-1], f'{len(Q)} photos used of {len(every)}')
@@ -184,5 +196,5 @@ if __name__ == '__main__':
         for c, n in enumerate(('Y', 'R-Y', 'B-Y')):
             print(f'  {n:<4} {mid(GR[:, a, c].mean(1), 3)}   {mid(GR[:, b, c].mean(1), 3)}')
         print('COMPUTED ceiling, bits a cell, red green and blue together              cells of 6            5            4.4            4 camera pixels')
-        for n, kw in (('as measured', {}), ('brightness alone', dict(no_colour=True)), ('as measured, faults growing with the detail', dict(growing=True)), ('colour as sharp as brightness, same noise', dict(sharp_colour=True))):
+        for n, kw in (('as measured', {}), ("the noise measure's own floor taken off", dict(no_floor=True)), ('faults growing with the detail', dict(growing=True)), ('brightness alone, as measured', dict(no_colour=True))):
             print(f'  {n:<45}', '   '.join(mid([ceiling(q, w, **kw) for q in Q], 1) for w in (6, 5, 4.4, 4)))

@@ -1,0 +1,51 @@
+# Written down on 25 December 2026 before any line of it was run.  Every line is run once and reported, read or not.  A line ended by signal 9 (no memory) is not a result and is run again.
+# SEED CODE SCREEN CAMERA PHOTOS LENS [name=value ...]: ../zoom/check/trial.py says what the words mean.  Seeds from 9001 on, which no list had before.  One SEED is one hold, light, hand and screen.
+# Why: ../realcolour/ measured how far real iPhone photos smear colour.  The camera of the big counts (E61, E64) is far too sharp there.  near.py with colour=1.5 is the middle of the real photos and
+# colour=2.2 is about where the softest tenth begins.  Here the two ways that are left for an ordinary photo are counted again with both.
+# Known when it was written: with colour=1.5 and the older reader one close-up of a tablet, a usual Mac and an exact Mac was read and one of a phone was not; a monitor 2 of 2 (../zoom/check/results.txt).
+# The expectation, for later: at 1.5 the monitor is read each time and the close-up in about two of three; at 2.2 the monitor is still read, the close-up mostly not from one photo and partly from three.
+
+# A. The close-up (0.5x from 5 cm), one photo, the middle of the real photos.  Three holds for each screen
+9001 p100 usual close 1 near-close
+9002 p100 usual close 1 near-close
+9003 p100 usual close 1 near-close
+9004 p100 exact close 1 near-close
+9005 p100 exact close 1 near-close
+9006 p100 exact close 1 near-close
+9007 p100 tablet close 1 near-close
+9008 p100 tablet close 1 near-close
+9009 p100 tablet close 1 near-close
+9010 p100 phone close 1 near-close
+9011 p100 phone close 1 near-close
+9012 p100 phone close 1 near-close
+# D. The 1x camera from 15 cm in front of a cheap 24-inch monitor of 1920 x 1080.  Four holds, both settings, and the first two with colour=3
+9013 p100 desk24 main15 1 near-main15
+9014 p100 desk24 main15 1 near-main15
+9015 p100 desk24 main15 1 near-main15
+9016 p100 desk24 main15 1 near-main15
+9013 p100 desk24 main15 1 near-main15 colour=2.2
+9014 p100 desk24 main15 1 near-main15 colour=2.2
+9015 p100 desk24 main15 1 near-main15 colour=2.2
+9016 p100 desk24 main15 1 near-main15 colour=2.2
+9013 p100 desk24 main15 1 near-main15 colour=3.0
+9014 p100 desk24 main15 1 near-main15 colour=3.0
+# B. The first two holds of each screen of A, soft
+9001 p100 usual close 1 near-close colour=2.2
+9002 p100 usual close 1 near-close colour=2.2
+9004 p100 exact close 1 near-close colour=2.2
+9005 p100 exact close 1 near-close colour=2.2
+9007 p100 tablet close 1 near-close colour=2.2
+9008 p100 tablet close 1 near-close colour=2.2
+9010 p100 phone close 1 near-close colour=2.2
+9011 p100 phone close 1 near-close colour=2.2
+# C. Three photos together, soft
+9001 p100 usual close 3 near-close colour=2.2
+9004 p100 exact close 3 near-close colour=2.2
+9007 p100 tablet close 3 near-close colour=2.2
+9010 p100 phone close 3 near-close colour=2.2
+# E. The noise doubled besides (a quarter of the light).  Real photos hold 2 to 3 times as much in brightness that the shown picture does not explain; what of it is noise is not known
+9013 p100 desk24 main15 1 near-main15 nits=50
+9004 p100 exact close 1 near-close nits=50
+# F. The code that asks less of red and blue, soft
+9001 k100 usual close 1 near-close colour=2.2
+9013 k100 desk24 main15 1 near-main15 colour=2.2

@@ -1104,3 +1104,23 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **What it means.** `still/trust/read.py` is now the one reader, for close-ups, monitors and 20 cm. The mends for a flickering backlight and older TVs (`still/desk/mended/`) are not in it.
 - **Caution.** The colour in these photos is sharper than in published iPhone photos (E71).
 - **Files.** `still/trust/other/README.md`, `results.txt`, `desk.jobs`, `desk.jsonl`, `limit.jsonl`.
+
+### E73. Is colour in the pretend photos as sharp as in real ones? (measured on photos others have published; simulated where said)
+
+- **Why.** Colour decides whether the 100 KB code is read (E71). How far a phone smears it was known from a few chart edges only. The big counts were made with a pretend camera that does not smooth colour beyond its noise reduction.
+- **Method.** `still/realcolour/`. Two measurers worked apart on published 1× photos of screens by an iPhone 14 Pro and an iPhone XR or 13: `waves/` (28 photos, fineness by fineness) and `edges/` (40 photos, place by place). A third checked both, ran both measures on the same twelve real photos, and then on pretend photos of the same twelve pictures, saved in the same way. The rule for the pictures was written down first. A fault of a measure falls out, since real and pretend go through the same one.
+- **Result.** The blur of colour in pixels of the photo (sigma, as found), middle of the pictures:
+
+  | | Real (measured) | `near.py`, `colour=0` | `colour=1.5` | `colour=3` | The camera of the counts |
+  |---|---|---|---|---|---|
+  | `waves/`, red and blue minus brightness | 3.28, 3.08 | 2.11, 2.33 | 2.63, 2.98 | 3.64, 4.07 | 1.86, 2.10 |
+  | `edges/`, the same | 2.97, 3.21 | 2.38, 2.41 | 3.01, 3.20 | 4.47, 4.61 | 1.76, 1.57 |
+  | Brightness, by each | 1.00, 0.84 | 1.14, 1.22 | 1.18, 1.22 | 1.20, 1.22 | 1.38, 1.33 |
+
+- **The setting that fits.** `colour=1.5` in `still/zoom/check/near.py`: one figure a photo, middle 1.5, eleven of twelve photos from 0.8 to 2.2, the twelfth 0. E71 took it for the soft end; it is the middle. The camera of E61 and E64 needs about 2.5 of its own (1.2 to 3.2, fewer pretend photos). Brightness is sharper in real photos than in both cameras.
+- **Noise.** Real photos hold 2 to 3 times as much in brightness that the shown picture does not explain, and 1.3 to 2.5 times as much in colour as `near.py`, about as much as the other camera. Moire and faults of the measure are in that.
+- **Bits a cell** (computed). At 4.4 camera pixels a cell the real photos carry less than `near.py` at 1.5: by 3.3 in one sum and 0.8 in the other. The two sums differ by 3 to 4 bits on the same photos, so neither is a promise.
+- **Struck.** That the 14 Pro smooths colour more than the XR or 13; most likely the choice of pictures made it look so. That the 1× and close-up cameras of E71 are a little kind in colour. That phones are shown to smear colour on the coded numbers. That pretend cameras smear strong and weak colours alike. The bits of `edges/` were 0.76 too high.
+- **What it means.** The counts of close-ups (E61 and after) and of desk monitors (E64) flatter in colour. The fair tries are those of E71 with `colour=1.5`: a 24-inch monitor 2 of 2, small screens from one close-up 3 of 4 (simulated). They are too few. Next is a count of both ways with `near.py` at 1.5 and 2.2 (`still/recount/`). 1× photos do smooth colour, so E71's fairer race between 1× and 2× is the one with colour smoothed in both.
+- **Caution.** Ordinary pictures at 1×, saved twice, from sets made for their moire, phones up to the 14 Pro. No close-up lens, no 2× button, no code. The strongest colours of the 40 photos came out sharper (like `colour=0` to 0.8), and small coloured marks beside strong steps in brightness lost half their colour or more in four photos, so 1.5 may be too soft or too kind for a code. Measured in light, real blue looks sharper than in the pretend photos. `colour=2.2` was run on four pictures and not on all twelve as planned.
+- **Files.** `still/realcolour/README.md`, `results.txt`, `sources.txt`, `rule.txt`, `cameras.py`, `run.sh`, `light.sh`, `compare.py`, `results/`; the two measurers' `waves/notes.md` and `edges/notes.md`.

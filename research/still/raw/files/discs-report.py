@@ -42,3 +42,20 @@ for s in sorted(rows):
             res = sh[:, j] - A @ q
             k = np.abs(res) < 4 * np.median(np.abs(res[k])) + 1e-3
         print(f'{s:>10} {name:<5} {q[0] * 1e4:+6.2f} parts, {q[0] * half:+.2f} photosites at the corner; right {q[1]:+.2f}, down {q[2]:+.2f}, bright edge {q[3]:+.3f}; what is left {1.48 * np.median(np.abs(res[k])):.3f}')
+print()
+print('Best focus, COMPUTED from the table: width^2 = least + k x (step - best step)^2 through steps 10 to 13, ring by ring.  "least" is root(least), the blur between the steps, and holds')
+print('the softness of the picture ON the monitor, about 1.2 to 1.3 photosites, the same for all colours (see grid.txt: the lens itself is at about 0.4 in the middle, so of the 1.3 there nearly all is the picture on the monitor).')
+print('ring             ' + ''.join(c.center(42) for c in ('red', 'green', 'blue')))
+for lo, hi in RING:
+    line = f'{lo:.2f} to {min(hi, 1):.2f}  '
+    for p in range(3):
+        S, V = [], []
+        for s in (10, 11, 12, 13):
+            e = [x for x in rows.get(s, []) if lo <= x['r'] < hi]
+            if len(e) >= 8:
+                S.append(s); V.append(np.median([x['sig'][p] ** 2 - 1 / 12 for x in e]))
+        if len(S) == 4:
+            a, b, c = np.polyfit(S, V, 2)
+            line += f'best step {-b / 2 / a:.2f}, least {np.sqrt(max(0, c - b * b / 4 / a)):.2f}, k {a:.1f}'.center(42)
+    print(line)
+print('one focus step makes a blur of root(k), about 1.6.  Red and blue have their best focus about 0.1 of a step beside green\'s: that adds a blur of only 0.2 to them where green is sharp.')

@@ -37,7 +37,7 @@ def main():
                 continue
             v = (slice_of(z, name, i) - black) / np.maximum(white - black, 1)
             v = np.where(white - black > 50, v, 0)
-            e = edge3.measure(v, c, step=28, most=1400, top=1.3)
+            e = edge3.measure(v, c, step=28, most=700, top=1.3)
             with open(out, 'a') as f:
                 f.write(json.dumps(dict(step=i, shown=name, shape=[H, W], edges=[{k: ([round(q, 4) for q in x] if isinstance(x, list) else round(x, 5)) for k, x in r.items()} for r in e])) + '\n')
             print(i, name, len(e), 'clean edges', flush=True)

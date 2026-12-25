@@ -1,0 +1,27 @@
+MEASURED (results/noise.txt, red photosites, ISO 50): spread^2 = S x light.  The photosites' width is PUBLISHED by others.
+   13 Pro main  1.9 micrometres   S 1.09e-04   S x width^2 3.93e-4
+   13 main      1.7 micrometres   S 1.30e-04   S x width^2 3.76e-4
+   11 main      1.4 micrometres   S 2.10e-04   S x width^2 4.12e-4
+   XR main      1.4 micrometres   S 2.14e-04   S x width^2 4.19e-4
+   13 Pro long  1.0 micrometres   S 3.74e-04   S x width^2 3.74e-4
+So S x width^2 is the same for all, 3.95e-4 at ISO 50: noise is the graininess of light, and a full photosite holds 2533 electrons a square micrometre at ISO 50.
+Green: over a cell of our code its noise is that of root(1.18^2 to 1.29^2) x 1.31 = 1.62% where red has 1.35 x 1.03 = 1.39% (13 Pro), so 1.17 times red's at the same light.
+
+COMPUTED from that rule, no 0.5x camera of an iPhone was measured.  Noise of a white page on green, over a cell, as close.py's noise= counts it.  "fills": how much of the range white takes
+   0.5x of 14 Pro and later, 1.4 micrometres                  ISO 32: fills 0.6: 0.018, fills 0.45: 0.020, fills 0.3: 0.025, fills 0.15: 0.035
+   the same at ISO 50                                         ISO 50: fills 0.6: 0.022, fills 0.45: 0.025, fills 0.3: 0.031, fills 0.15: 0.044
+   0.5x of 13 Pro, 1.0 micrometre                             ISO 32: fills 0.6: 0.025, fills 0.45: 0.029, fills 0.3: 0.035, fills 0.15: 0.049
+   the same at ISO 50                                         ISO 50: fills 0.6: 0.031, fills 0.45: 0.036, fills 0.3: 0.044, fills 0.15: 0.062
+   main of 14 Pro and later, 2.44 micrometres (four joined)   ISO 55: fills 0.6: 0.013, fills 0.45: 0.015, fills 0.3: 0.019, fills 0.15: 0.027
+   main of 13 Pro, 1.9 micrometres                            ISO 50: fills 0.6: 0.016, fills 0.45: 0.019, fills 0.3: 0.023, fills 0.15: 0.033
+   main of 12 and 12 Pro, 1.4 micrometres                     ISO 32: fills 0.6: 0.018, fills 0.45: 0.020, fills 0.3: 0.025, fills 0.15: 0.035
+
+Against close.py's nits= and time= (noise_of), if white fills what the textbook says (78 / ISO, see ../falloff.txt), 300 nits:
+   0.5x, 1/40 s: by the rule 0.0204, noise_of 0.0147: the phone 1.39 times noisier.  To get it with nits= and time=, give 0.52 of the true nits
+   0.5x, 1/80 s: by the rule 0.0292, noise_of 0.0208: the phone 1.40 times noisier.  To get it with nits= and time=, give 0.51 of the true nits
+   0.5x, 1/125 s: by the rule 0.0366, noise_of 0.0260: the phone 1.41 times noisier.  To get it with nits= and time=, give 0.50 of the true nits
+
+Red and blue against green on the same white page.  A white monitor gave the bare 12 Pro photo red 0.43 and blue 0.55 of green (MEASURED).  Noise as a share of its own white, against green's:
+   red   1.31 times (close.py takes 1.6)
+   blue  1.21 times (close.py takes 1.5)
+In the dark: root(O) = 0.0006 of the range, 0.1% of a white that fills 0.6.  close.py takes a fifth of noise=, 0.4%.

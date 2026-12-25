@@ -14,3 +14,7 @@ python3 -I "$H/test.py" pretend $B c0.9 c2.0 c3.0 >> $R
 python3 "$H/pretendcam.py" pretend $B --out "$H/results/pretend.jsonl" plain colour >> "$H/results/pretend.txt"
 echo "shown picture A again, other flaws" >> $R
 python3 -I "$H/test.py" pretend $A c3.0-light c3.0-moire c3.0-wobbly c3.0-noisy c1.5-moire c3.0-strong >> $R
+# These two were run by hand after the lines above, in this order; here so that every results file can be made again.
+python3 -I "$H/noisetest.py" $A $C > "$H/results/noisetest.txt"
+for c in c3.0 c2.0; do python3 -I "$H/strength.py" --made $c uhdm/train_train_pair_02_0163_gt.jpg >> "$H/results/strength.txt"; done
+python3 -I "$H/strength.py" --made c3.0 dcid/iphone_2_0023_gt.jpg >> "$H/results/strength.txt"
