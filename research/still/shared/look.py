@@ -7,6 +7,9 @@
 2. One look with weights and noise learnt from the true levels: the best the reader's sums can do.
 3. What the photo shows less what the true cells explain is the noise.  How it goes together, from pixel to pixel and from colour to colour, is worked out as a spectrum.
 4. The photo goes through the filter that makes that noise alike and independent from pixel to pixel, and step 2 is done again.
+5. For both: what the guesses carry when the error-correcting code has told each bit something already (made up from the truth: 0.25, 0.5, 0.75, 0.9 of a bit).
+   This is what happens in the rounds.  The mean over the curve says how much a code made for it could carry.
+LIMIT=4 in the environment: as in ../trust/other/read.py.
 Every "TRUE" is the share of all the code's bits that the guesses carry, by the truth; then in eight rings from the middle outwards; then red, green, blue.
 """
 import importlib.util, os, pickle, sys, time
@@ -36,6 +39,8 @@ one_reader = load('one_reader', '../reader/read.py')
 judge = load('judge', '../trust/judge.py', [("p['Y'][picked, :3] @ pixels.LIGHT", "(p['B'][picked] if 'B' in p else p['Y'][picked, :3] @ pixels.LIGHT)"), ("p['Y'][at, :3] @ pixels.LIGHT", "(p['B'][at] if 'B' in p else p['Y'][at, :3] @ pixels.LIGHT)")])
 import cellcode, glass, pixels, rounds                                    # noqa: E402
 SIDE = cellcode.SIDE
+if os.environ.get('LIMIT'):
+    judge.far = lambda shot: not shot.raw and len(shot.parts) > 1 and sum(len(p['home']) for p in shot.parts) ** .5 / (SIDE + 2) < float(os.environ['LIMIT'])
 t0 = time.time()
 say = lambda *a: print(f'{time.time() - t0:5.0f} s', *a, flush=True)
 one = pickle.load(open(snap, 'rb'))
@@ -117,6 +122,34 @@ def best(name, looks=1):
     return new
 
 
+def told(share):
+    """The size of made-up hints that carry this much of a bit each."""
+    x = np.random.default_rng(1).normal(size=200000)
+    lo, hi = .01, 12.
+    for _ in range(40):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if 1 - np.logaddexp(0, -(m * m / 2 + m * x)).mean() / np.log(2) < share else (lo, m)
+    return lo
+
+
+def curve(new, name):
+    bt, rng, got = rounds.Bits(lay), np.random.default_rng(11), []
+    for share in (0, .25, .5, .75, .9):
+        if share:
+            s = told(share)
+            add = (1 - 2.0 * bits) * (s * s / 2) + s * rng.normal(size=len(bits))
+            new.give(bt.from_code(add.astype(np.float32)))
+        for _ in range(4):
+            new.pass_on()
+            new.judge()
+            new.tune()
+        l = np.concatenate([x[lay.data.ravel()].ravel() for x in new.out()])
+        l = (l[lay.perm] * (1 - 2.0 * lay.scramble)) * (1 - 2.0 * bits)
+        got.append(float(1 - np.logaddexp(0, -l).mean() / np.log(2)))
+    area = np.trapezoid(got + [got[-1] + (got[-1] - got[-2]) * .1 / .15], [0, .25, .5, .75, .9, 1])
+    say(f'{name}: told 0, .25, .5, .75, .9 the guesses carry ' + ' '.join(f'{x:.3f}' for x in got) + f', mean over the curve {area:.3f}')
+
+
 def leftover(s, X):
     """What the photo shows less what the true cells explain, as a picture, and how far off each pixel may be."""
     p0 = s.parts[0]
@@ -189,10 +222,12 @@ def through(s, taps, base):
 
 new = best('weights from the truth')
 X, _ = jt.src.show(new)
+R_V = [leftover(s, X) for s in shots]
+curve(new, 'as it is')
 images = [s.parts[0]['image'][..., :3].copy() for s in shots]
 for turn in range(2):
-    for s, image in zip(shots, images):
-        R, V = leftover(s, X)
+    for n, (s, image) in enumerate(zip(shots, images)):
+        R, V = leftover(s, X) if turn else R_V[n]
         S, k = spectrum(R, V)
         p = s.parts[0]
         px = float(np.sqrt(sum(len(q['home']) for q in s.parts)) / (SIDE + 2))
@@ -204,5 +239,6 @@ for turn in range(2):
     if turn == 0:
         new = best('the photo filtered so that its noise is alike and independent', 2)
         X, _ = jt.src.show(new)
+curve(new, 'filtered')
 if more:
     np.savez(more[0], S=first[0], taps=taps)

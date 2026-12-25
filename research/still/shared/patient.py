@@ -16,6 +16,8 @@ spec = importlib.util.spec_from_file_location('trust_reader', os.path.join(HERE,
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 import cellcode, glass, inspect, pixels, rounds                          # noqa: E402
+if os.environ.get('LIMIT'):                                             # as in ../trust/other/read.py
+    m.judge.far = lambda shot: not shot.raw and len(shot.parts) > 1 and sum(len(p['home']) for p in shot.parts) ** .5 / (cellcode.SIDE + 2) < float(os.environ['LIMIT'])
 text = inspect.getsource(rounds.plain)
 for a, b in (('r > 5 and max(was[-3:]) < max(was[:-3]) + 0.005', f'r > {wait + 2} and max(was[-{wait}:]) < max(was[:-{wait}]) + 0.005'), ("say(f'round {r}: the code tells {told:.3f}')", "say(f'round {r}: the code tells {told:.4f}')")):
     assert a in text

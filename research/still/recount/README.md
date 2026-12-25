@@ -36,7 +36,7 @@ What I had expected was written at the head of the list: the monitor each time a
 
 ## The lower limit
 
-Under 5.2 camera pixels to a cell the reader leaves its newest steps out (`../trust/README.md`). The phone's cells have 4.8 in these photos and the monitor's 5.0. Trials with the limit at 4 are being run (`limit.jobs`).
+Under 5.2 camera pixels to a cell the reader leaves its newest steps out (`../trust/README.md`). The phone's cells have 4.8 in these photos and the monitor's 5.0. With the limit at 4, six photos or sets of the count that had not been read were tried once more (`limit.jobs`; chosen because they had failed, so no count). All six carried more at the end, by 0.02 to 0.17 of the bits, and one was read: the three photos of a phone. The limit had been drawn from photos with sharper colour. A second list with fresh holds, each read with both limits, is being run (`fresh.jobs`, `fresh-usual.jobs`).
 
 ## Caution
 
