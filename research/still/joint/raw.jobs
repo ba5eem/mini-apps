@@ -1,0 +1,13 @@
+# Written down on 26 December 2026 before any line of it was run, after count.jobs and before its first result.  Run after the count.  Every line is reported.
+# SEED SIZE SCREEN WAY FORMAT LENS PHOTOS [name=value ...]: ../raw/trial.py says what the words mean.  One raw close-up at 1/120 s with the careful lens (softer, a dimmer screen, more colour noise).
+# reader=read4 with p100: the last reader of ../raw/.  reader=raw-read with z100: the same with the two new things put in.  A seed gives the same hold, light and hand for both sizes.
+# Known: today's reader read such photos 0 of 6 times (../raw/results.txt, part B2); at best they carried 0.37 to 0.55, far from what is needed.
+# What I expect: not read either way, 0 of 4 and 0 of 4.  The new way should carry more, 0.55 for 0.50 on the exact Mac.  If one is read it will be an exact Mac.
+9231 p100 exact close raw careful 1 dead=0 reader=read4
+9231 z100 exact close raw careful 1 dead=0 reader=raw-read
+9232 p100 usual close raw careful 1 dead=0 reader=read4
+9232 z100 usual close raw careful 1 dead=0 reader=raw-read
+9233 p100 exact close raw careful 1 dead=0 reader=read4
+9233 z100 exact close raw careful 1 dead=0 reader=raw-read
+9234 p100 usual close raw careful 1 dead=0 reader=read4
+9234 z100 usual close raw careful 1 dead=0 reader=raw-read

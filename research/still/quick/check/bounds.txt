@@ -1,0 +1,70 @@
+Do the C functions stay inside their arrays?  MEASURED, on SIMULATED photos.  gcc 13.3 -fsanitize=address,undefined,float-cast-overflow, put in the place of cc; every line with "runtime error" or "ERROR: Addr" would stand here.
+"asan": for this processor.  "asan3": -march=x86-64-v3, without numbers of 512 bits, so that the plain loops run.  About 120 s of each time are compiling.
+e: the easy photo; raw-usual: 8012; three: 9101; k100: 8001; bent: 8602; monitor: 9113; threads: e with THREADS=3; test: test.py on e, test-raw: on 8015 (both functions, old and quick, at some calls of each).
+Does the tool see anything at all?  spots() with an answer one number too short: asan3 ends with "heap-buffer-overflow, WRITE of size 4"; asan does not notice, because the store is a masked one of 512 bits.  That is what fence.c is for.
+pixels_of() and spots8(), called alone with one place that is no number or without end: signal 11 (photo.c lines 461, 479).  1e300: fine.
+== asan e
+exit 0 212 s
+63 functions are quick ones
+read 100128 bytes, SHA-256 matches
+== asan raw-usual
+exit 0 291 s
+63 functions are quick ones
+read 100128 bytes, SHA-256 matches
+== asan3 e
+exit 0 259 s
+63 functions are quick ones
+read 100128 bytes, SHA-256 matches
+== asan3 raw-usual
+exit 0 308 s
+63 functions are quick ones
+read 100128 bytes, SHA-256 matches
+== asan three
+exit 0 639 s
+63 functions are quick ones
+read 100128 bytes, SHA-256 matches
+== asan k100
+exit 0 354 s
+63 functions are quick ones
+read 100146 bytes, SHA-256 matches
+== asan bent
+exit 0 155 s
+63 functions are quick ones
+read 100128 bytes, SHA-256 matches
+== asan threads
+exit 0 188 s
+63 functions are quick ones
+read 100128 bytes, SHA-256 matches
+== asan test
+exit 1 502 s
+reader.judge          3 calls,   3 compared:    4.055 s, now   1.071 s
+== asan3 three
+exit 0 780 s
+63 functions are quick ones
+read 100128 bytes, SHA-256 matches
+== asan3 monitor
+exit 0 311 s
+63 functions are quick ones
+read 100128 bytes, SHA-256 matches
+== asan3 test
+exit 0 1250 s
+read 100128 bytes, SHA-256 matches
+reader.judge          3 calls,   3 compared:    3.775 s, now   1.205 s
+== asan3 test-raw (stopped for about 9 minutes in between, to let something else run alone)
+exit 0 2324 s
+read 100128 bytes, SHA-256 matches
+reader.judge          3 calls,   3 compared:    5.303 s, now   1.631 s
+(The first "test" was called with REST=new and no ONLY=, which test.py cannot do: window() of the old reader gets the quick sums.  My mistake in the call.  The two of asan3 are right.)
+
+alone.py, with the C as it is used (gcc, 512 bits):
+pixels_of None counted 1024 outside 0
+pixels (14, nan) ENDED BY SIGNAL 11
+pixels (14, inf) ENDED BY SIGNAL 11
+pixels_of (14, 1e+300) counted 400 outside 0
+spots nan 0.0
+spots inf 0.0
+spots 1e+300 0.0
+spots -1e+300 0.0
+s8 nan ENDED BY SIGNAL 11
+spots8 inf 0.0
+spots8 1e+300 0.0

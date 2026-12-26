@@ -73,6 +73,7 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `tries/` | Experiments on parts of the reader, and what they printed. As they were left. |
 | `check/` | A separate check of all this, with harder pretend photos (E33), and the same for 2× photos (E36) |
 | `finer/` | Four times as many cells on the same 375 page pixels (E45) |
+| `quick/` | The same reader, 4 to 8 times faster and with about half the memory, and what that says about an iPhone (E78), and an attack on it |
 | `anylens/` | **The reader to use**, near and far: `trust/` and a better way of finding the code, whatever smooth bend the lens has (E77), and an attack on it |
 | `trust/` | The reader it is built on: it learns place by place how far to trust its guesses (E66 to E68, E72) |
 | `crooked/` | The close-up reader before it: also for photos that the phone has not straightened evenly (E57) |

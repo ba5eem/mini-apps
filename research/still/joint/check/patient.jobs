@@ -1,0 +1,7 @@
+# Written down before any line of it was run, together with check.jobs.  No fresh photos: the p100 photo files of ../count.jobs and ../second.jobs that the joint reader did not read, while it read z100 of the same hold.
+# In that reader p100 has fewer rounds and an older, slower-gaining decoder than z100.  patient.py gives both the same.  The question: is it the code that made the difference on these four, or the rounds?
+# What I expect: none or one of the four is read.  If two or more are, "z100 four times and never the other way round" says nothing about the code.
+patient 9209 close usual colour=2.2
+patient 9215 close exact nits=50
+patient 9218 close usual colour=2.2
+patient 9220 close usual colour=2.2

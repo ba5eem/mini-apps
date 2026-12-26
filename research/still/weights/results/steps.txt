@@ -1931,14 +1931,6 @@ def run(name, start, n, **k):
 9015-4.ran
                total        used        free      shared  buff/cache   available
 Mem:              15           2          10           0           2          12
-USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
-root      1693 66.6  7.1 1410856 1178048 ?     Ss   19:04   2:42 python3 bench.py 9010 $S/cmd/9010-4
-root      2759 97.8  4.5 1133152 742692 ?      Rl   19:08   0:33 python3 ../still/anylens/poison.py pixels 0.dng
-root      2876 99.2  2.0 665284 345052 ?       R    19:08   0:02 /usr/local/bin/python3 ../still/stronger/trial.py make /tm
-root      2386 99.0  2.0 577796 338412 ?       R    19:07   1:41 python3 find-test.py 20001 20201 all
-root     22587  0.7  1.5 73217392 247332 ?     Sl   03:13   7:37 /opt/claude-code/bin/claude --preload /home/claude/.claude/remote/spare.sock
-root     22579  0.0  0.2 1807692 46168 ?       Sl   03:13   0:10 /usr/local/bin/environment-manager task-run --stdin --session cse_01CwuZvEUs5AxJtJcrr
-root      2875  2.7  0.1 123420 31184 ?        S    19:08   0:00 /usr/local/bin/python3 ../still/stronger/trial.py two.json
 
 ========================================================================================================================
 2026-12-25 19:10 UTC

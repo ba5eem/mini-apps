@@ -1,0 +1,7 @@
+# Lines of old.jobs once more, with the reader as it is now: the vote about the colours' step was put in after old.jobs had been run (README.md).  These are the lines where the known
+# cells might vote for it (little light, few rounds, three photos).  Old seeds, no count.  Outcome: old-vote.jsonl
+9004 p100 exact close 1 near-close nits=50
+9006 p100 exact close 1 near-close
+9009 p100 tablet close 1 near-close
+9005 p100 exact close 1 near-close colour=2.2
+9104 p100 phone close 3 near-close colour=2.2

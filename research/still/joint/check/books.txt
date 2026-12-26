@@ -1,0 +1,11 @@
+count.jobs and same.jobs: 51 lines asked for, 51 in count.jsonl; asked and not there []; there more than asked []; ended by a signal or for time []; wrong bytes []; readers [('joint', '39b86fa9', None), ('trust', None, '')]
+second.jobs: 12 lines asked for, 12 in second.jsonl; asked and not there []; there more than asked []; ended by a signal or for time []; wrong bytes []; readers [('joint', '39b86fa9', None)]
+check.jobs: 3 lines asked for, 3 in check.jsonl; asked and not there []; there more than asked []; ended by a signal or for time []; wrong bytes []; readers [('joint', '39b86fa9', None)]
+{'old': 5, 'new': 16, 'same': 14} of 17  old only, against new: []  old only, against same: []  new only: ['9201', '9202', '9203', '9204', '9205', '9206', '9207', '9209', '9210', '9215', '9217']
+  count.jsonl 9216, photo 2: not the same hold in ['pixels_a_cell', 'corners', 'matt_px', 'mm', 'tip', 'tip_way', 'turn', 'off_x', 'off_y', 'focus_off', 'shake', 'shake_way']
+  count.jsonl 9216, photo 3: not the same hold in ['pixels_a_cell', 'corners', 'matt_px', 'mm', 'tip', 'tip_way', 'turn', 'off_x', 'off_y', 'focus_off', 'shake', 'shake_way']
+  count.jsonl 9217, photo 2: not the same hold in ['pixels_a_cell', 'corners', 'matt_px', 'mm', 'tip', 'tip_way', 'turn', 'off_x', 'off_y', 'focus_off', 'shake', 'shake_way']
+  count.jsonl 9217, photo 3: not the same hold in ['pixels_a_cell', 'corners', 'matt_px', 'mm', 'tip', 'tip_way', 'turn', 'off_x', 'off_y', 'focus_off', 'shake', 'shake_way']
+count.jsonl: 17 holds, old and new laid beside each other
+second.jsonl: 6 holds, old and new laid beside each other
+all kept true bytes are 100,128 long, for both sizes

@@ -1,0 +1,33 @@
+What ../../anylens/check/nonsense.py says of ../read.py (READER=../quick/read.py).  How it ends is MEASURED; the photos are SIMULATED or made up.  Each time has about 8 s of compiling in it.
+MB is the most that any program up to that line took.  The same words for ../../anylens/read.py are in ../../anylens/check/nonsense.txt: every line has the same end, but the last.
+as it is                                   read           16 s    565 MB  exit 0  find.py not asked, longest silence 11 s |  | read 100128 bytes, SHA-256 matches
+a quarter turn                             read           19 s    565 MB  exit 0  find.py not asked, longest silence 12 s |  | read 100128 bytes, SHA-256 matches
+half a turn                                read           17 s    565 MB  exit 0  find.py not asked, longest silence 11 s |  | read 100128 bytes, SHA-256 matches
+three quarter turns                        read           19 s    566 MB  exit 0  find.py not asked, longest silence 13 s |  | read 100128 bytes, SHA-256 matches
+turned by 33 degrees                       read           17 s    572 MB  exit 0  find.py not asked, longest silence 11 s |  | read 100128 bytes, SHA-256 matches
+mirrored                                   no bytes       17 s    480 MB  exit 1  find.py asked, longest silence 11 s | the known cells of no code are there | not read
+cut, 1 cell of white left                  no bytes       17 s    820 MB  exit 1  find.py asked, longest silence 14 s | cut off at the left | not read
+cut, 3 cells lost                          no bytes       14 s    834 MB  exit 1  find.py asked, longest silence 11 s | cut off at the left | not read
+cut, 60 cells lost                         no bytes       14 s    834 MB  exit 1  find.py asked, longest silence 11 s | cut off at the left | not read
+cut in half                                no bytes       16 s    834 MB  exit 1  find.py asked, longest silence 11 s | cut off at the left | not read
+thumb on a corner, 25 cells                read           24 s    834 MB  exit 0  find.py asked, longest silence 13 s |  | read 100128 bytes, SHA-256 matches
+thumb on a side, 40 cells                  read           37 s    834 MB  exit 0  find.py not asked, longest silence 11 s |  | read 100128 bytes, SHA-256 matches
+thumb in the middle, 25 cells              read           83 s    834 MB  exit 0  find.py not asked, longest silence 12 s |  | read 100128 bytes, SHA-256 matches
+an ordinary QR code                        no bytes       21 s   1049 MB  exit 1  find.py asked, longest silence 11 s | the known cells of no code are there | not read
+a colour code of the tools                 no bytes       21 s   1049 MB  exit 1  find.py asked, longest silence 13 s | the known cells of no code are there | not read
+two codes in one photo                     read           17 s   1049 MB  exit 0  find.py not asked, longest silence 12 s |  | read 100128 bytes, SHA-256 matches
+the inside shuffled                        no bytes       64 s   1049 MB  exit 1  find.py asked, longest silence 12 s |  | not read
+1 cell in 3 painted over                   no bytes       69 s   1049 MB  exit 1  find.py asked, longest silence 11 s |  | not read
+far out of focus                           no bytes       91 s   1049 MB  exit 1  find.py not asked, longest silence 20 s |  | not read
+77 uneven patches                          no bytes       41 s   1049 MB  exit 1  find.py asked, longest silence 27 s | no code found | not read
+black                                      no bytes       18 s   1049 MB  exit 1  find.py asked, longest silence 16 s | no code found | not read
+one pixel                                  no bytes       15 s   1049 MB  exit 1  find.py asked, longest silence 15 s | no code found | not read
+3 x 4000 pixels                            no bytes       13 s   1049 MB  exit 1  find.py asked, longest silence 13 s | no code found | not read
+.dng, white level = black level            no bytes       58 s   1049 MB  exit 1  find.py not asked, longest silence 16 s |  | not read
+.dng, all dark                             no bytes       16 s   1049 MB  exit 1  find.py asked, longest silence 14 s | no code found | not read
+.dng, all full                             no bytes       15 s   1049 MB  exit 1  find.py asked, longest silence 12 s | no code found | not read
+48 megapixels                              read           25 s   1049 MB  exit 0  find.py not asked, longest silence 13 s |  | read 100128 bytes, SHA-256 matches
+the photo and a black one                  read           21 s   1049 MB  exit 0  find.py asked, longest silence 12 s | no code found | read 100128 bytes, SHA-256 matches
+the photo and one of a QR code             read           29 s   1066 MB  exit 0  find.py asked, longest silence 13 s | the known cells of no code are there | read 100128 bytes, SHA-256 matches
+the photo and the .dng of endless numbers  read           24 s   1066 MB  exit 0  find.py not asked, longest silence 11 s |  | read 100128 bytes, SHA-256 matches
+the photo and a text                       no bytes       17 s   1066 MB  exit 1  find.py not asked, longest silence 11 s |  | PIL.UnidentifiedImageError: cannot identify image file '1.jpg'

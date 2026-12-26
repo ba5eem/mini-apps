@@ -1,0 +1,5 @@
+   17 s patch, look 3: carried 0.772, left over -3.2634; spreads off by [1.11, 1.0, 1.0] and [0.021, 0.0, 0.053], levels by [0.99, 1.0, 1.01], 14 steps, unsure [0.085, 0.043, 0.113]
+   33 s patch, look 6: carried 0.770, left over -3.2694; spreads off by [1.11, 1.0, 1.0] and [0.021, 0.0, 0.049], levels by [0.98, 0.99, 0.99], 8 steps, unsure [0.085, 0.043, 0.113]
+   55 s carried: 0.6667 (rate 0.6677) after look 1; spreads off by [1.0, 1.0, 1.0] and [0.006, 0.005, 0.024], levels by [1.0, 1.0, 1.0], 16 steps, unsure [0.09, 0.066, 0.11], coarse noise in green 5.0 times in the middle, 9.4 29.3 9.2 6.8 in the corners | TRUE 0.6578 | 0.87 0.83 0.77 0.71 0.65 0.59 0.51 0.42 | 0.647 0.767 0.559
+  104 s carried: 0.7726 (rate 0.6677) after look 1; spreads off by [1.0, 0.91, 1.0] and [0.012, 0.0, 0.017], levels by [1.0, 1.0, 1.0], 32 steps, unsure [0.062, 0.042, 0.08], coarse noise in green 6.3 times in the middle, 9.0 17.3 11.4 8.1 in the corners | TRUE 0.7612 | 0.87 0.86 0.84 0.81 0.77 0.71 0.65 0.56 | 0.756 0.863 0.664
+  104 s best TRUE before the code 0.7612

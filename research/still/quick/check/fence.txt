@@ -1,0 +1,62 @@
+fence.c: a page that may not be touched right behind (and then right in front of) every array of 4 KB and more, while the quick reader reads.  The C as it is, with numbers of 512 bits.  A step outside would be signal 11.  SIMULATED photos.
+Does it see anything?  spots() with an answer one number too short: signal 11 with the page behind; an answer begun one number too early: signal 11 with the page in front.
+== a page nobody may touch behind every array: prof-e
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 65922 arrays with a page nobody may touch behind them
+the right bytes
+== a page nobody may touch behind every array: 8015
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 83367 arrays with a page nobody may touch behind them
+the right bytes
+== a page nobody may touch behind every array: 8012
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 101670 arrays with a page nobody may touch behind them
+the right bytes
+== a page nobody may touch behind every array: 9113
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 58660 arrays with a page nobody may touch behind them
+the right bytes
+== a page nobody may touch behind every array: 9101
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 159193 arrays with a page nobody may touch behind them
+the right bytes
+== a page nobody may touch behind every array: 8602
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 112553 arrays with a page nobody may touch behind them
+the right bytes
+== a page nobody may touch before every array: prof-e
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 65922 arrays with a page nobody may touch in front of them
+the right bytes
+== a page nobody may touch before every array: 8015
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 83367 arrays with a page nobody may touch in front of them
+the right bytes
+== a page nobody may touch before every array: 8012
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 101670 arrays with a page nobody may touch in front of them
+the right bytes
+== a page nobody may touch before every array: 9113
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 58660 arrays with a page nobody may touch in front of them
+the right bytes
+== a page nobody may touch before every array: 9101
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 159194 arrays with a page nobody may touch in front of them
+the right bytes
+== a page nobody may touch before every array: 8602
+exit 0
+read 100128 bytes, SHA-256 matches
+fence: 112553 arrays with a page nobody may touch in front of them
+the right bytes

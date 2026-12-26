@@ -1,0 +1,22 @@
+== prof-e: stage | seconds before | seconds now | MB before | MB now
+| open the photo | 1.1 | 0.8 | 241 | 206 |
+| find the code, its light | 2.5 | 0.6 | 391 | 383 |
+| place the cells | 62.1 | 4.8 | 714 | 568 |
+| the code, asked for the first time | 3.6 | 0.2 | 714 | 568 |
+| take out the pixels, look for a repeat | 7.6 | 0.8 | 903 | 568 |
+| learn and judge in the middle | 7.8 | 1.5 | 975 | 568 |
+| learn and judge the whole picture | 47.4 | 6.4 | 1264 | 605 |
+| the error-correcting code | 3.6 | 1.1 | 1264 | 612 |
+| judge again with what the code says | 2.3 | 0.4 | 1264 | 612 |
+| all | 138.0 | 16.6 | 1264 | 612 |
+== 8015: stage | seconds before | seconds now | MB before | MB now
+| open the photo | 0.6 | 0.5 | 562 | 412 |
+| find the code, its light | 2.2 | 0.6 | 562 | 493 |
+| place the cells | 61.8 | 4.2 | 788 | 582 |
+| the code, asked for the first time | 3.4 | 0.3 | 788 | 582 |
+| take out the pixels, look for a repeat | 9.2 | 0.9 | 1144 | 582 |
+| learn and judge in the middle | 10.6 | 2.0 | 1144 | 582 |
+| learn and judge the whole picture | 72.4 | 14.8 | 1397 | 612 |
+| the error-correcting code | 15.8 | 3.8 | 1408 | 643 |
+| judge again with what the code says | 42.7 | 9.1 | 1408 | 643 |
+| all | 218.7 | 36.2 | 1408 | 643 |

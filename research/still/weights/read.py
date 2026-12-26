@@ -9,11 +9,12 @@ It is given the photo files and nothing else.  Everything goes as in ../trust/, 
   levels   the eight levels are taken to be where the known cells show them, not evenly spaced as they were sent
   lean     the guesses that the weights are learnt from are put right first, by what they have in common with the guesses round them
   places   where on the picture each pixel lies is put right by what is left over
-  mix      taking the three colours of a pixel apart is left out
+  mix      taking the three colours of a pixel apart is left out, unless the known cells vote for it after the first looks
+  best     if the last of the first looks made it worse, as the known cells tell, it is taken back
   limit    an ordinary photo is judged place by place from 4 camera pixels to a cell on; before, from 5.2 on
 
-OFF="lean places levels" in the environment leaves some of them out, ON=mix puts the colours' step back.
-The error-correcting code is the old one and is not touched here: whoever has a better one can load this file and put it in.
+OFF="lean places levels" in the environment leaves some of them out (OFF=best the vote too), ON=mix does the colours' step always.
+The error-correcting code is the old one and is not touched here.  README.md says how to join the two.
 """
 import importlib.util, os, sys
 for _v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS'):

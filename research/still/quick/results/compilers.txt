@@ -1,0 +1,12 @@
+Other compilers and processors.  Seconds of the processor for the easy photo, whole program; the computer was busier than for after.jsonl (load 3.1)
+N: gcc 13.3, as it is now.  O: gcc, as it was for after.jsonl (the lanes of 16 numbers were turned with a word that only gcc knows).  C: clang 18.  All gave the right bytes
+N load 3.09  seconds 0m21.555s right
+O load 3.15  seconds 0m22.468s right
+C load 3.10  seconds 0m23.175s right
+N load 3.14  seconds 0m22.507s right
+O load 3.10  seconds 0m22.511s right
+C load 3.06  seconds 0m22.613s right
+
+gcc -march=x86-64, a processor with no instructions for numbers of 16 bits: the easy photo is read, right bytes, 7m21.762s of the processor.  The raw one of 8015 was stopped after some minutes: no result
+
+clang -target aarch64-linux-gnu -mcpu=apple-m1: all four files compile.  Lines with four or eight multiply-adds at once: photo 60, fits 117, cells 2977, code 128.  NOT RUN: there is no such processor here

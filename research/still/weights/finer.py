@@ -17,7 +17,7 @@ NF, TF, FT, OLD = pixels.NF, pixels.TF, pixels.FT, judge.Shot
 EVEN = NF * NF * 3
 OFF, ON = os.environ.get('OFF', '').split(), os.environ.get('ON', '').split()
 if 'mix' not in ON and 'mix' not in judge.OFF:
-    judge.OFF.append('mix')                                              # taking the three colours of a pixel apart costs a lot from close (README.md)
+    judge.OFF.append('mix')                                              # taking the three colours of a pixel apart costs a lot where colour is soft: see vote()
 SHAPES, MORE = int(os.environ.get('SHAPES', 27)), 2                    # so many times more pixels to learn from than ../trust/ takes, if they come in classes
 _x = np.linspace(-2.5, 2.5, 101)
 _B = TF[np.round((_x + 2.5) / 5 * pixels.STEPS).astype(int)]          # the bumps on a grid of 1/20 cell
@@ -350,15 +350,51 @@ def put_back(jt, kept):
             p.update({k: v for k, v in q.items() if k not in ('ku', 'kv')})
 
 
+def colours_apart(on, jt):
+    """The step 'mix' of ../trust/judge.py on or off, from the next look on."""
+    judge.OFF[:] = [o for o in judge.OFF if o != 'mix'] + ([] if on else ['mix'])
+    for p in (p for s in jt.shots for p in s.parts):
+        p.pop('mix', None)
+
+
+def vote(jt, bt, cells, now, full, say):
+    """Taking the three colours of a pixel apart costs a lot where colour is as soft as in real photos, and is worth something where the noise is mostly the pixels' own.  So it
+    is tried once, after the first looks and with the same weights, and the known cells say whether it stays."""
+    if 'mix' not in judge.OFF or now > jt.lay.rate + .04 or any(judge.far(s) or s.raw for s in jt.shots):
+        return cells
+    before, dice = keep(jt), [copy.deepcopy(s.rng) for s in jt.shots]
+    colours_apart(True, jt)
+    new, then = full(jt, LOOKS_DONE, learn=False)
+    say(f'the colours of a pixel taken apart: the known cells carry {then:.4f}, before {now:.4f}: {"kept" if then > now + BETTER else "not kept"}')
+    if then > now + BETTER:
+        return new
+    colours_apart(False, jt)
+    put_back(jt, before)
+    for s, d in zip(jt.shots, dice):                                    # so that all goes on as if it had not been tried
+        s.rng = d
+    return cells
+
+
+LOOKS_DONE, BETTER = 9, .002
+
+
 def _keep_the_best():
     """The first looks end when one brings hardly anything, and that last one is often a little worse than the one before.  The known cells say so: then that one is taken back."""
     text = inspect.getsource(rounds.begin)
     for a, b in (("        cells, now = full(jt, look, eager=1.0 if look < 2 else 1.5)\n", "        before = keep(jt), cells\n" + "        cells, now = full(jt, look, eager=1.0 if look < 2 else 1.5)\n"
-                  "        if now < was:\n            put_back(jt, before[0])\n            cells = before[1]\n            say('that look is taken back')\n            break\n"),):
+                  "        if now < was:\n            put_back(jt, before[0])\n            cells, now = before[1], was\n            say('that look is taken back')\n            break\n"),
+                 ("    return jt, bt, cells\n", "    cells = vote(jt, bt, cells, now, full, say)\n    return jt, bt, cells\n")):
         assert text.count(a) == 1
         text = text.replace(a, b)
-    rounds.keep, rounds.put_back = keep, put_back
+    rounds.keep, rounds.put_back, rounds.vote = keep, put_back, vote
     exec(compile(text, 'rounds.begin, the best look kept', 'exec'), rounds.__dict__)
+    begin = rounds.begin
+
+    def afresh(*a, **k):
+        if 'mix' not in ON and 'mix' not in judge.OFF:                   # the vote about another photo has put it back
+            judge.OFF.append('mix')
+        return begin(*a, **k)
+    rounds.begin = afresh
 
 
 if 'best' not in OFF:

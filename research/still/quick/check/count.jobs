@@ -1,0 +1,46 @@
+# THE CHECK'S LIST.  Written down on 26 December 2026 before any line of it was run.  Every line is run once with the old reader (../../anylens/read.py) and once with the quick one (../read.py), one straight after the
+# other on the same files, and reported, read or not.  The order of the two changes from line to line.  A read ended by signal 9 (no memory) is no result and is run again.
+# None of these photos was used by the builder of ../read.py (his are in ../results/before.jsonl).  A line is as for ../../anylens/trial.py: "raw" or "ordinary" as the fifth word means a photo of ../../anylens/bends.py
+# (wild= : of ../../anylens/check/bends.py), all else an ordinary photo of ../../zoom/check/trial.py.  Behind |: what earlier readers made of it, where that is known.
+#
+# Two kinds of lines.  OLD seeds near the limit: chosen because they were only just read (5 to 23 rounds), or only just not.  FRESH ones, 9301 to 9310, which no list had before, with settings where I expect about half to be
+# read: the builder took some of his limits from old logs, so old seeds alone would be too kind.
+# What I expect: the easy ones, the bent ones and those from 20 cm read by both.  Of the lines near the limit that only just were read, one or two lost, and one or two of the others won, by chance alone.
+# More lost than won by three or more would speak against the claim.  Finer than that: what the guesses are worth by the true bytes (see run.py); I would call -0.002 or less on average a loss.
+
+# A. Easy
+9006 p100 exact close 1 near-close                              | read, 2 rounds
+9016 p100 desk24 main15 1 near-main15                           | read, 0
+# B. Near the limit, ordinary, old seeds
+9210 p100 desk24 main15 1 near-main15 colour=2.2                | not read, 60 rounds, .738
+9007 p100 tablet close 1 near-close colour=2.2                  | read, 5
+9212 p100 desk24 main15 1 near-main15 colour=3.0                | read, 5
+9201 p100 usual close 1 near-close                              | not read, 17 rounds, .704
+9015 p100 desk24 main15 1 near-main15                           | not read, 10 to 60 rounds, .71 to .72
+# C. Near the limit, raw, old seeds
+8002 p100 usual close raw likely 1 dead=0                       | read, 13
+8014 p100 tablet close raw careful 1 dead=0 time=.025           | read, 6
+8007 p100 phone close raw careful 1 dead=0 time=.025            | read, 6
+# D. From 20 cm, raw
+8655 p100 phone main20 raw likely 1 dead=0                      | read, 14
+8013 p100 tablet main20 raw likely 1 dead=0                     | read, 2
+# E. Sides bent by the lens, raw
+8603 p100 usual close raw likely 1 barrel=0 bow=-15 mix=.3 midx=20 midy=40 dead=0          | read, 1
+8606 p100 exact close raw likely 1 barrel=0 bow=15 mix=.2 midx=-20 midy=-40 dead=0         | read, 1
+8653 p100 usual close raw likely 1 barrel=0 bow=0 wild=2 lot=1 from=-8 to=8 dead=0         | read, 2
+# F. Three photos together
+9105 p100 phone close 3 near-close colour=2.2                   | read, 5 and 13
+8003 p100 exact close raw careful 3 dead=0                      | not read, 11, .67
+8611 p100 phone close 3 near-close                              | read, 15
+8011 p100 exact main20 raw careful 3 dead=0                     | read, 16
+# G. Fresh ones
+9301 p100 phone main20 raw likely 1 dead=0
+9302 p100 phone main20 raw likely 1 dead=0
+9303 p100 usual close raw likely 1 dead=0
+9304 p100 exact close raw careful 1 dead=0 time=.02
+9305 p100 exact close raw careful 1 dead=0 time=.025
+9306 p100 desk24 main15 1 near-main15 colour=2.6
+9307 p100 desk24 main15 1 near-main15 colour=2.6
+9308 p100 tablet close 1 near-close colour=3.0
+9309 p100 exact close 1 near-close colour=3.0
+9310 p100 usual close raw careful 3 dead=0 time=.025
