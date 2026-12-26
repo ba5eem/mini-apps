@@ -1,0 +1,10 @@
+edge2   16 s a repeat of 0.4785 cycles a cell stands out 1.0 times: left alone
+edge2   17 s first fit 0.5651
+edge2   22 s first fit, blocks 1 0 0 0.5651
+edge2   30 s first fit, blocks 4 0.001 60 0.5793
+edge2   38 s first fit, blocks 4 0.01 60 0.5792
+edge2   90 s first fit, blocks 4 0.001 130 0.5901
+edge2  100 s first fit, blocks 6 0.001 60 0.5832
+edge2  117 s second fit, blocks 1 0 0.6325
+edge2  195 s second fit, blocks 3 0.01 0.6512
+edge2  278 s second fit, blocks 3 0.03 0.6518

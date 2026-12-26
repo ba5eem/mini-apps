@@ -1,0 +1,11 @@
+SIMULATION: pretend photos, read from the file alone, bytes compared.
+2x3.5       92,876 bytes  as before  size e    3 of 3 read (photos 31, 32, 33)
+2x3.5      101,586 bytes  as before  size f    0 of 1 read (photos 31)
+2x3.5      103,473 bytes  chained    size c103 3 of 3 read (photos 31, 32, 33)
+2x3.5      104,973 bytes  chained    size c105 0 of 1 read (photos 31)
+usual1.0    85,133 bytes  as before  size n    3 of 3 read (photos 31, 32, 33)
+usual1.0    92,876 bytes  as before  size e    2 of 3 read (photos 31, 32, 33)
+usual1.0    95,306 bytes  chained    size c95  3 of 3 read (photos 31, 32, 33)
+1x2.5       38,679 bytes  as before  size b    3 of 3 read (photos 31, 32, 33)
+1x2.5       56,970 bytes  chained    size c57  3 of 3 read (photos 31, 32, 33)
+1x2.5       58,035 bytes  as before  size c    0 of 1 read (photos 31)

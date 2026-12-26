@@ -1,0 +1,7 @@
+MEASURED: iPhone 12 Pro, main camera, bare raw, focus step 11
+red    108 discs.  Bend -0.0487 r^2 +0.0512 r^4: a place at 0.34 of the way to the corner is off by -4.2 photosites, at 0.7 by -20.4, at the corner +6.2; left over 0.81 photosites, without a bend 2.34
+       light against the middle: 0.87 at 0.2, 0.71 at 0.34, 0.52 at 0.5, 0.33 at 0.7, 0.19 at 0.9, 0.10 at 0.98
+green  108 discs.  Bend -0.0494 r^2 +0.0519 r^4: a place at 0.34 of the way to the corner is off by -4.3 photosites, at 0.7 by -20.7, at the corner +6.3; left over 0.82 photosites, without a bend 2.37
+       light against the middle: 0.87 at 0.2, 0.71 at 0.34, 0.52 at 0.5, 0.33 at 0.7, 0.19 at 0.9, 0.10 at 0.98
+blue   108 discs.  Bend -0.0502 r^2 +0.0527 r^4: a place at 0.34 of the way to the corner is off by -4.4 photosites, at 0.7 by -21.1, at the corner +6.3; left over 0.83 photosites, without a bend 2.40
+       light against the middle: 0.86 at 0.2, 0.70 at 0.34, 0.52 at 0.5, 0.32 at 0.7, 0.18 at 0.9, 0.10 at 0.98

@@ -1,0 +1,20 @@
+101 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1
+101 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 nr=1 red=1.2 blue=1.4
+101 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 wave=4
+101 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 glare=.03
+102 p100 usual crop_careful hold=8 m=6.0 nits=400 time=.025 speed=5 vary=1 site=.7
+102 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 nr=1 red=1.2 blue=1.4
+102 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 wave=12
+# stopped by hand after six rounds:
+#102 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 wave=12 reader=deeper
+102 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1
+104 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4
+105 p100 phone wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4
+103 p100 exact wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4
+101 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 local=.4
+101 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 fall=4 lcdscale=1.2
+101 p100 usual wide_careful hold=10 m=5.9 nits=400 time=.0083 speed=5 vary=1
+107 p100 tablet wide_careful hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4 fall=4 lcdscale=1.2
+106 p100 usual wide_careful hold=10 m=4.8 nits=400 time=.025 speed=5 vary=1 nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4
+# not run:
+#106 p100 usual wide_careful hold=10 m=5.9 nits=200 time=.025 speed=5 vary=1

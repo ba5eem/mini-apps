@@ -1,0 +1,322 @@
+[
+ {
+  "distance": "a 12-megapixel photo from close up",
+  "setting": "usual",
+  "camera_pixels_to_a_cell": 4.0,
+  "simulation": true,
+  "in_words": [
+   "usual-4.0.dng: 4032 x 3024, raw photo",
+   "Picture: 375 x 375 cells. The page drew each cell as 2 x 2 screen pixels, on a screen that said it was 1470 x 956 at 2 screen pixels to a page pixel. If that is a 13-inch MacBook Air at its usual setting, the Mac re-scaled what the page drew, so the cells were not exact on the glass.",
+   "In the photo: 3.99 camera pixels to a cell (3.85 to 4.22 across the picture). The picture fills 38% of the photo's width and 51% of its height.",
+   "Sharpness: blur of 1.9 to 2.2 camera pixels (0.48 to 0.56 of a cell); in the simulation's terms, blur 1.7 to 2.1. One-cell stripes keep 43% (across) and 42% (down) of their contrast.",
+   "Brightness: white is at 58% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 0.99.",
+   "Flicker bands: none found.",
+   "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+   "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+   "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+   "  64 colours                       5.77   5.61    6.0          79 KB      106 KB      141 KB",
+   "  64 colours, dark-weighted        5.86   5.75    6.0          80 KB      107 KB      143 KB",
+   "  64 colours, as dense codes       5.46   5.31    6.0          75 KB      100 KB      134 KB",
+   "  512 colours                      6.84   6.44    9.0          94 KB      125 KB      167 KB",
+   "  512 colours, dark-weighted       6.91   6.47    9.0          95 KB      127 KB      169 KB",
+   "  512 colours, as dense codes      6.70   6.27    9.0          92 KB      123 KB      164 KB",
+   "  4,096 colours                    6.94   6.47   12.0          95 KB      127 KB      170 KB",
+   "  4,096 colours, dark-weighted     6.99   6.54   12.0          96 KB      128 KB      171 KB",
+   "  4,096 colours, as dense codes    6.80   6.35   12.0          94 KB      125 KB      166 KB",
+   "Across the picture: a typical part was read to within 5.5% of the range from black to white, the best parts 5.1%, the worst 6.7%. Every kind of cell is spread over the whole picture.",
+   "Best: 4,096 colours, dark-weighted, 6.99 bits a cell; knowing few cells, 4,096 colours, dark-weighted, 6.54. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+  ],
+  "kinds": [
+   {
+    "name": "8 colours",
+    "half": 2.9999999999969096,
+    "few": 2.9999999985587498
+   },
+   {
+    "name": "64 colours",
+    "half": 5.771941327356421,
+    "few": 5.6057047674762135
+   },
+   {
+    "name": "64 colours, dark-weighted",
+    "half": 5.855580692949326,
+    "few": 5.749746832204769
+   },
+   {
+    "name": "64 colours, as dense codes",
+    "half": 5.460370987178892,
+    "few": 5.30941082451253
+   },
+   {
+    "name": "512 colours",
+    "half": 6.844488958128323,
+    "few": 6.436784080396661
+   },
+   {
+    "name": "512 colours, dark-weighted",
+    "half": 6.9087327048502,
+    "few": 6.468733786995503
+   },
+   {
+    "name": "512 colours, as dense codes",
+    "half": 6.702452334098857,
+    "few": 6.273112882684498
+   },
+   {
+    "name": "4,096 colours",
+    "half": 6.936252457369232,
+    "few": 6.4707378115265755
+   },
+   {
+    "name": "4,096 colours, dark-weighted",
+    "half": 6.988129552377799,
+    "few": 6.544951149806448
+   },
+   {
+    "name": "4,096 colours, as dense codes",
+    "half": 6.804356955368818,
+    "few": 6.347141777312213
+   }
+  ]
+ },
+ {
+  "distance": "a 12-megapixel photo from close up",
+  "setting": "exact",
+  "camera_pixels_to_a_cell": 4.59,
+  "simulation": true,
+  "in_words": [
+   "exact-4.59.dng: 4032 x 3024, raw photo",
+   "Picture: 375 x 375 cells. The page drew each cell as 2 x 2 screen pixels, on a screen that said it was 1280 x 832 at 2 screen pixels to a page pixel.",
+   "In the photo: 4.58 camera pixels to a cell (4.40 to 4.90 across the picture). The picture fills 44% of the photo's width and 59% of its height.",
+   "Sharpness: blur of 1.7 to 2.2 camera pixels (0.37 to 0.47 of a cell); in the simulation's terms, blur 1.5 to 2.0. One-cell stripes keep 64% (across) and 61% (down) of their contrast.",
+   "Brightness: white is at 58% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 0.99.",
+   "Flicker bands: none found.",
+   "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+   "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+   "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+   "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+   "  64 colours, dark-weighted        6.00   5.98    6.0          82 KB      110 KB      147 KB",
+   "  64 colours, as dense codes       5.95   5.85    6.0          82 KB      109 KB      146 KB",
+   "  512 colours                      8.93   8.85    9.0         123 KB      164 KB      218 KB",
+   "  512 colours, dark-weighted       8.66   8.49    9.0         119 KB      159 KB      212 KB",
+   "  512 colours, as dense codes      8.11   7.81    9.0         111 KB      149 KB      198 KB",
+   "  4,096 colours                   10.41   9.94   12.0         143 KB      191 KB      254 KB",
+   "  4,096 colours, dark-weighted    10.34   9.86   12.0         142 KB      190 KB      253 KB",
+   "  4,096 colours, as dense codes    9.71   9.28   12.0         134 KB      178 KB      238 KB",
+   "Across the picture: a typical part was read to within 1.8% of the range from black to white, the best parts 1.6%, the worst 2.0%. Every kind of cell is spread over the whole picture.",
+   "Best: 4,096 colours, 10.41 bits a cell; knowing few cells, 4,096 colours, 9.94. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+  ],
+  "kinds": [
+   {
+    "name": "8 colours",
+    "half": 3.0,
+    "few": 3.0
+   },
+   {
+    "name": "64 colours",
+    "half": 5.999999999912804,
+    "few": 5.999999984785819
+   },
+   {
+    "name": "64 colours, dark-weighted",
+    "half": 5.999805365024049,
+    "few": 5.982673732280195
+   },
+   {
+    "name": "64 colours, as dense codes",
+    "half": 5.951669405197448,
+    "few": 5.850088202509944
+   },
+   {
+    "name": "512 colours",
+    "half": 8.927596169408748,
+    "few": 8.846204215934716
+   },
+   {
+    "name": "512 colours, dark-weighted",
+    "half": 8.65740326912556,
+    "few": 8.490633685065008
+   },
+   {
+    "name": "512 colours, as dense codes",
+    "half": 8.108466445049654,
+    "few": 7.812771743567627
+   },
+   {
+    "name": "4,096 colours",
+    "half": 10.406615227293013,
+    "few": 9.935500806863635
+   },
+   {
+    "name": "4,096 colours, dark-weighted",
+    "half": 10.343671611467231,
+    "few": 9.864640793409745
+   },
+   {
+    "name": "4,096 colours, as dense codes",
+    "half": 9.713957325741678,
+    "few": 9.28267109334525
+   }
+  ]
+ },
+ {
+  "distance": "twice the camera pixels each way",
+  "setting": "usual",
+  "camera_pixels_to_a_cell": 8.0,
+  "simulation": true,
+  "in_words": [
+   "usual-8.0.dng: 8064 x 6048, raw photo",
+   "Picture: 375 x 375 cells. The page drew each cell as 2 x 2 screen pixels, on a screen that said it was 1470 x 956 at 2 screen pixels to a page pixel. If that is a 13-inch MacBook Air at its usual setting, the Mac re-scaled what the page drew, so the cells were not exact on the glass.",
+   "In the photo: 7.98 camera pixels to a cell (7.70 to 8.44 across the picture). The picture fills 38% of the photo's width and 51% of its height.",
+   "Sharpness: blur of 2.4 to 3.4 camera pixels (0.30 to 0.42 of a cell); in the simulation's terms, blur 2.2 to 3.2. One-cell stripes keep 81% (across) and 78% (down) of their contrast.",
+   "Brightness: white is at 59% of the most the photo can hold; nothing is blown out. Black is 3.2% of white. Tones: power 0.99.",
+   "Flicker bands: none found.",
+   "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+   "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+   "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+   "  64 colours                       5.99   5.97    6.0          82 KB      110 KB      147 KB",
+   "  64 colours, dark-weighted        6.00   5.99    6.0          82 KB      110 KB      147 KB",
+   "  64 colours, as dense codes       5.88   5.85    6.0          81 KB      108 KB      144 KB",
+   "  512 colours                      8.59   8.44    9.0         118 KB      157 KB      210 KB",
+   "  512 colours, dark-weighted       8.61   8.45    9.0         118 KB      158 KB      211 KB",
+   "  512 colours, as dense codes      7.99   7.91    9.0         110 KB      147 KB      195 KB",
+   "  4,096 colours                    9.65   9.25   12.0         133 KB      177 KB      236 KB",
+   "  4,096 colours, dark-weighted     9.66   9.34   12.0         133 KB      177 KB      236 KB",
+   "  4,096 colours, as dense codes    9.27   8.93   12.0         127 KB      170 KB      227 KB",
+   "Across the picture: a typical part was read to within 2.8% of the range from black to white, the best parts 2.6%, the worst 3.5%. Every kind of cell is spread over the whole picture.",
+   "Best: 4,096 colours, dark-weighted, 9.66 bits a cell; knowing few cells, 4,096 colours, dark-weighted, 9.34. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+  ],
+  "kinds": [
+   {
+    "name": "8 colours",
+    "half": 3.0,
+    "few": 3.0
+   },
+   {
+    "name": "64 colours",
+    "half": 5.993749795823626,
+    "few": 5.969824620474786
+   },
+   {
+    "name": "64 colours, dark-weighted",
+    "half": 5.996983893651375,
+    "few": 5.99474018498961
+   },
+   {
+    "name": "64 colours, as dense codes",
+    "half": 5.876543928926358,
+    "few": 5.8466202204335325
+   },
+   {
+    "name": "512 colours",
+    "half": 8.592515182061112,
+    "few": 8.443777426909513
+   },
+   {
+    "name": "512 colours, dark-weighted",
+    "half": 8.613695125997271,
+    "few": 8.449732113021449
+   },
+   {
+    "name": "512 colours, as dense codes",
+    "half": 7.993760439533265,
+    "few": 7.91406758048407
+   },
+   {
+    "name": "4,096 colours",
+    "half": 9.652926237531144,
+    "few": 9.24833806764644
+   },
+   {
+    "name": "4,096 colours, dark-weighted",
+    "half": 9.664952187745069,
+    "few": 9.33729666357003
+   },
+   {
+    "name": "4,096 colours, as dense codes",
+    "half": 9.26733557386903,
+    "few": 8.93248099013349
+   }
+  ]
+ },
+ {
+  "distance": "twice the camera pixels each way",
+  "setting": "exact",
+  "camera_pixels_to_a_cell": 9.19,
+  "simulation": true,
+  "in_words": [
+   "exact-9.19.dng: 8064 x 6048, raw photo",
+   "Picture: 375 x 375 cells. The page drew each cell as 2 x 2 screen pixels, on a screen that said it was 1280 x 832 at 2 screen pixels to a page pixel.",
+   "In the photo: 9.17 camera pixels to a cell (8.82 to 9.81 across the picture). The picture fills 44% of the photo's width and 59% of its height.",
+   "Sharpness: blur of 1.5 to 3.4 camera pixels (0.16 to 0.37 of a cell); in the simulation's terms, blur 1.2 to 3.3. One-cell stripes keep 99% (across) and 98% (down) of their contrast.",
+   "Brightness: white is at 58% of the most the photo can hold; nothing is blown out. Black is 3.2% of white. Tones: power 0.99.",
+   "Flicker bands: none found.",
+   "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+   "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+   "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+   "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+   "  64 colours, dark-weighted        6.00   6.00    6.0          82 KB      110 KB      147 KB",
+   "  64 colours, as dense codes       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+   "  512 colours                      9.00   9.00    9.0         124 KB      165 KB      220 KB",
+   "  512 colours, dark-weighted       9.00   9.00    9.0         124 KB      165 KB      220 KB",
+   "  512 colours, as dense codes      8.83   8.77    9.0         121 KB      162 KB      216 KB",
+   "  4,096 colours                   11.93  11.91   12.0         164 KB      219 KB      292 KB",
+   "  4,096 colours, dark-weighted    11.84  11.80   12.0         163 KB      217 KB      289 KB",
+   "  4,096 colours, as dense codes   11.35  11.28   12.0         156 KB      208 KB      278 KB",
+   "Across the picture: a typical part was read to within 0.7% of the range from black to white, the best parts 0.7%, the worst 0.8%. Every kind of cell is spread over the whole picture.",
+   "Best: 4,096 colours, 11.93 bits a cell; knowing few cells, 4,096 colours, 11.91. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+  ],
+  "kinds": [
+   {
+    "name": "8 colours",
+    "half": 3.0,
+    "few": 3.0
+   },
+   {
+    "name": "64 colours",
+    "half": 6.0,
+    "few": 6.0
+   },
+   {
+    "name": "64 colours, dark-weighted",
+    "half": 6.0,
+    "few": 6.0
+   },
+   {
+    "name": "64 colours, as dense codes",
+    "half": 6.0,
+    "few": 6.0
+   },
+   {
+    "name": "512 colours",
+    "half": 8.999999965152838,
+    "few": 8.99999873774127
+   },
+   {
+    "name": "512 colours, dark-weighted",
+    "half": 8.99852831100605,
+    "few": 8.998716566658997
+   },
+   {
+    "name": "512 colours, as dense codes",
+    "half": 8.83342274580021,
+    "few": 8.771110443725284
+   },
+   {
+    "name": "4,096 colours",
+    "half": 11.930445378113061,
+    "few": 11.910227338882104
+   },
+   {
+    "name": "4,096 colours, dark-weighted",
+    "half": 11.839022927532106,
+    "few": 11.802965779132377
+   },
+   {
+    "name": "4,096 colours, as dense codes",
+    "half": 11.350816167954184,
+    "few": 11.284752884171004
+   }
+  ]
+ }
+]

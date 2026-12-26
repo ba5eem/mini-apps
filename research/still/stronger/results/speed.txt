@@ -1,0 +1,5 @@
+cores busy with other things (load): 4.00537109375
+p100 from 0.735: the old decoder came out after 34 passes, 0.150 s each, 5.1 s
+p100 from 0.735: the new decoder came out after 20 passes, 0.057 s each, 1.1 s
+x100 from 0.725: the old decoder came out after 91 passes, 0.267 s each, 24.3 s
+x100 from 0.725: the new decoder came out after 50 passes, 0.083 s each, 4.2 s

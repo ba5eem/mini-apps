@@ -1,0 +1,10 @@
+SIMULATED.  The new sizes on pretend photos with the flaws of ../../check/harsh.py added, fresh random bytes each time, read from the
+file alone by this folder's read.py and compared by cmp.  One photo per line: nothing here is a rate.  At the 2x button, exact setting.
+To run one again: STILL=(this folder) PYTHONPATH=(../../chart) python3 ../check/harsh.py SIZE out.heic SEED EFFECTS -- OPTIONS, then read.py.
+
+size    bytes  result     rounds  effects | pretend.py options
+e       92876  identical      2   edge=4.0 | --sub 2 --m 6.6 --blur 2.5 --noise 0.04 --contrast 0.8 --seed 61                        (today's code)
+c95     95306  identical     25   the same
+c103   103473  NOT READ      39   the same: the chain stopped at group 3 of 60
+c95     95306  NOT READ      42   desk=1 uneven=0.15 window=0.03 shake=2.0 chroma=2.0 core=0.02 lumcurve=0.8 local=0.2 edge=4.0 | --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --quality 80 --seed 62
+(today's n, 85133 bytes, came back from that last kind of photo in ../../check/results-2x.txt, with other noise)

@@ -1,0 +1,100 @@
+How big a page pixel is on ordinary screens, how many camera pixels it gets, and how big each flaw of such a screen is.  COMPUTED from the published numbers in
+sources.txt and from the guesses named here.  Nothing is measured, and no photo, real or pretend, is made. 
+
+1. A code of 375 page pixels.  At the nearest focus, or from where the code fills 85% of the photo's short side (6.9 camera pixels to a cell), whichever is farther.
+                                   real pixel page pixel    code |        26 mm lens from 15 cm |        24 mm lens from 20 cm |        24 mm lens from 25 cm
+monitor 21.5 1080p, 100%            0.2479 mm  0.2479 mm   93 mm | 5.0 px, 15 cm, corner 24 deg | 3.5 px, 20 cm, corner 18 deg | 2.8 px, 25 cm, corner 15 deg
+monitor 23.8 1080p, 100%            0.2744 mm  0.2744 mm  103 mm | 5.5 px, 15 cm, corner 26 deg | 3.8 px, 20 cm, corner 20 deg | 3.1 px, 25 cm, corner 16 deg
+monitor 27 1080p, 100%              0.3113 mm  0.3113 mm  117 mm | 6.3 px, 15 cm, corner 29 deg | 4.4 px, 20 cm, corner 22 deg | 3.5 px, 25 cm, corner 18 deg
+monitor 27 1440p, 100%              0.2335 mm  0.2335 mm   88 mm | 4.7 px, 15 cm, corner 22 deg | 3.3 px, 20 cm, corner 17 deg | 2.6 px, 25 cm, corner 14 deg
+monitor 31.5 1440p, 100%            0.2724 mm  0.2724 mm  102 mm | 5.5 px, 15 cm, corner 26 deg | 3.8 px, 20 cm, corner 20 deg | 3.0 px, 25 cm, corner 16 deg
+monitor 27 4K, 150%                 0.1557 mm  0.2335 mm   88 mm | 4.7 px, 15 cm, corner 22 deg | 3.3 px, 20 cm, corner 17 deg | 2.6 px, 25 cm, corner 14 deg   NOT WHOLE: some cells wider than others, or smoothed
+monitor 27 4K, 200% or Mac 1920     0.1557 mm  0.3113 mm  117 mm | 6.3 px, 15 cm, corner 29 deg | 4.4 px, 20 cm, corner 22 deg | 3.5 px, 25 cm, corner 18 deg
+monitor 31.5 4K, 100%               0.1816 mm  0.1816 mm   68 mm | 3.7 px, 15 cm, corner 18 deg | 2.5 px, 20 cm, corner 14 deg | 2.0 px, 25 cm, corner 11 deg
+monitor 31.5 4K, 150%               0.1816 mm  0.2724 mm  102 mm | 5.5 px, 15 cm, corner 26 deg | 3.8 px, 20 cm, corner 20 deg | 3.0 px, 25 cm, corner 16 deg   NOT WHOLE: some cells wider than others, or smoothed
+monitor 31.5 4K, 200%               0.1816 mm  0.3632 mm  136 mm | 6.9 px, 16 cm, corner 31 deg | 5.1 px, 20 cm, corner 26 deg | 4.1 px, 25 cm, corner 21 deg
+laptop 15.6 1080p, 125%             0.1799 mm  0.2248 mm   84 mm | 4.5 px, 15 cm, corner 22 deg | 3.1 px, 20 cm, corner 17 deg | 2.5 px, 25 cm, corner 13 deg   NOT WHOLE: some cells wider than others, or smoothed
+laptop 14 1080p, 100%               0.1614 mm  0.1614 mm   61 mm | 3.3 px, 15 cm, corner 16 deg | 2.3 px, 20 cm, corner 12 deg | 1.8 px, 25 cm, corner 10 deg
+TV 32 1080p, 100%                   0.3632 mm  0.3632 mm  136 mm | 6.9 px, 16 cm, corner 31 deg | 5.1 px, 20 cm, corner 26 deg | 4.1 px, 25 cm, corner 21 deg
+TV 43 1080p, 100%                   0.4900 mm  0.4900 mm  184 mm | 6.9 px, 22 cm, corner 31 deg | 6.9 px, 20 cm, corner 33 deg | 5.5 px, 25 cm, corner 27 deg
+TV 43 1080p, 150%                   0.4900 mm  0.7351 mm  276 mm | 6.9 px, 32 cm, corner 31 deg | 6.9 px, 30 cm, corner 33 deg | 6.9 px, 30 cm, corner 33 deg   NOT WHOLE: some cells wider than others, or smoothed
+TV 43 4K, 200% or own browser       0.2450 mm  0.4900 mm  184 mm | 6.9 px, 22 cm, corner 31 deg | 6.9 px, 20 cm, corner 33 deg | 5.5 px, 25 cm, corner 27 deg
+TV 43 4K, 300%                      0.2450 mm  0.7351 mm  276 mm | 6.9 px, 32 cm, corner 31 deg | 6.9 px, 30 cm, corner 33 deg | 6.9 px, 30 cm, corner 33 deg
+TV 55 4K, 200% or own browser       0.3148 mm  0.6295 mm  236 mm | 6.9 px, 28 cm, corner 31 deg | 6.9 px, 26 cm, corner 33 deg | 6.9 px, 26 cm, corner 33 deg
+TV 65 4K, 200% or own browser       0.3718 mm  0.7437 mm  279 mm | 6.9 px, 33 cm, corner 31 deg | 6.9 px, 30 cm, corner 33 deg | 6.9 px, 30 cm, corner 33 deg
+
+2. How the light falls aslant, as a power n of the cosine, worked back from the published figures
+   RTINGS, VA monitor, "75% of its lightness" at 30 deg    0.48 left: n = 5.1
+   RTINGS, IPS monitor, the same at 45 deg                 0.48 left: n = 2.1
+   DisplayMate, IPS TV, 68% lost at 45 deg                 0.32 left: n = 3.3
+   DisplayMate, VA TV, 65% lost at 45 deg                  0.35 left: n = 3.0
+   Badano, medical IPS, white, sideways at 30 deg          0.81 left: n = 1.4
+   Badano, medical IPS, white, diagonal at 30 deg          0.78 left: n = 1.7
+   Badano, medical IPS, white, diagonal at 45 deg          0.47 left: n = 2.2
+   Tom's Hardware, VA, 30% lost at 45 deg                  0.70 left: n = 1.0
+   Tom's Hardware, VA, 50% lost at 45 deg                  0.50 left: n = 2.0
+   n = 2: at 20 deg 0.88, at 26 deg 0.81, at 36 deg (26 and a phone tipped by 10) 0.65
+   n = 3: at 20 deg 0.83, at 26 deg 0.73, at 36 deg (26 and a phone tipped by 10) 0.53
+   n = 5: at 20 deg 0.73, at 26 deg 0.59, at 36 deg (26 and a phone tipped by 10) 0.35
+
+3. The tone curve aslant.  The number in the file to the power of g straight on, g - x aslant.  How far the middle levels move, as a share of white (a step of p100 is 0.143)
+   x = 0.1: p100's levels 1 to 6 move by 0.013 0.017 0.017 0.015 0.011 0.006
+   x = 0.2: p100's levels 1 to 6 move by 0.028 0.034 0.034 0.030 0.022 0.012
+   x = 0.4: p100's levels 1 to 6 move by 0.061 0.073 0.071 0.061 0.045 0.024
+   x = 0.6: p100's levels 1 to 6 move by 0.100 0.116 0.111 0.094 0.069 0.037
+   a gamma distortion index of 4.25 (a plain VA panel at 30 deg, simulated by its authors) is what x = 0.11 would give
+   a gamma distortion index of 14.17 (a plain VA panel at 60 deg, simulated by its authors) is what x = 0.33 would give
+   DisplayMate, one VA TV: 2.36 straight on, 1.93 at 45 deg, so x = 0.43 there.  If x grows with the angle, 0.25 at 26 deg; if with its square, 0.14
+
+4. The matt surface.  Light that leaves a real pixel is bent by a small angle on its way through the surface, `gap` mm of glass above the pixels, and seems to come from beside it
+   haze 25% (that share is bent by more than 2.5 deg), one bell curve: 1.5 deg outside, gap 0.7 mm: a blur of 0.012 mm, 0.045 of a 23.8-inch cell, 0.025 of a 43-inch one
+   haze 25% (that share is bent by more than 2.5 deg), one bell curve: 1.5 deg outside, gap 1.0 mm: a blur of 0.017 mm, 0.064 of a 23.8-inch cell, 0.036 of a 43-inch one
+   haze 44% (that share is bent by more than 2.5 deg), one bell curve: 2.0 deg outside, gap 0.7 mm: a blur of 0.016 mm, 0.058 of a 23.8-inch cell, 0.032 of a 43-inch one
+   haze 44% (that share is bent by more than 2.5 deg), one bell curve: 2.0 deg outside, gap 1.0 mm: a blur of 0.023 mm, 0.083 of a 23.8-inch cell, 0.046 of a 43-inch one
+   25% of the light bent by 5 deg and the rest not, gap 1 mm: that part has a blur of 0.21 of a 23.8-inch cell; light next to dark keeps 0.95 of its contrast
+   50% of the light bent by 8 deg and the rest not, gap 1 mm: that part has a blur of 0.34 of a 23.8-inch cell; light next to dark keeps 0.78 of its contrast
+
+5. A panel with 64 steps that flips between two of them (FRC).  The error of one real pixel in a photo that catches one frame, root mean square, as a share of white
+   p100's eight levels are written as 0 106 146 175 199 220 238 255 ; errors 0.0000 0.0058 0.0086 0.0094 0.0111 0.0000 0.0163 0.0115; all together 0.0095
+   A photo open for two frames sees 0.71 of that at the most, for four frames nothing.  1/120 s is half a frame at 60 Hz
+
+6. A light that is switched on and off (PWM).  Bands in the photo: the farthest any row is from the mean, as a share of it, for a photo open 1/120 s, and how many rows a band is (3,024 rows in 20 ms, a guess)
+      120 Hz: on for 30% of the time   0.0%, for 60%   0.0%; a band every 1260 rows
+      180 Hz: on for 30% of the time  33.4%, for 60%  22.3%; a band every 840 rows
+      200 Hz: on for 30% of the time  40.1%, for 60%  20.1%; a band every 756 rows
+      240 Hz: on for 30% of the time   0.0%, for 60%   0.0%; a band every 630 rows
+      300 Hz: on for 30% of the time  20.1%, for 60%  13.4%; a band every 504 rows
+      420 Hz: on for 30% of the time  14.3%, for 60%   9.5%; a band every 360 rows
+     1000 Hz: on for 30% of the time   8.0%, for 60%   4.0%; a band every 151 rows
+    20000 Hz: on for 30% of the time   0.4%, for 60%   0.2%; a band every 8 rows
+
+7. Colour sent at half or a quarter (4:2:2, 4:2:0).  Random p100 cells: what is left of each colour's own differences when the screen gets brightness for every pixel and colour as the mean of 2 x 1 or 2 x 2
+   4:2:2: error of a cell, root mean square, as a share of white: red 0.276, green 0.104, blue 0.300 (a step is 0.143)
+   4:2:0: error of a cell, root mean square, as a share of white: red 0.322, green 0.120, blue 0.355 (a step is 0.143)
+   Sent as 16 to 235 and put right again by the screen: error 0.0017 of white.  Not put right: black at 0.0052 and white at 0.831 of the full light, or, the other way about, everything below 16 and above 235 lost
+
+8. The noise of a white page in one green photosite, 1/120 s (../nearer/close.py, noise_of), as a share of white
+   11: f/1.8, 1.4 um                   100 nits 0.0361, 150 nits 0.0295, 250 nits 0.0228, 350 nits 0.0193
+   12: f/1.6, 1.4 um                   100 nits 0.0321, 150 nits 0.0262, 250 nits 0.0203, 350 nits 0.0171
+   13: f/1.6, 1.7 um                   100 nits 0.0264, 150 nits 0.0216, 250 nits 0.0167, 350 nits 0.0141
+   14, 13 Pro: f/1.5, 1.9 um           100 nits 0.0222, 150 nits 0.0181, 250 nits 0.0140, 350 nits 0.0118
+   15, 16, 17, Air: f/1.6, 2.0 um      100 nits 0.0224, 150 nits 0.0183, 250 nits 0.0142, 350 nits 0.0120
+   16e, 17e: f/1.6, 1.4 um             100 nits 0.0321, 150 nits 0.0262, 250 nits 0.0203, 350 nits 0.0171
+   14 Pro to 17 Pro: f/1.78, 2.44 um   100 nits 0.0205, 150 nits 0.0167, 250 nits 0.0129, 350 nits 0.0109
+
+9. A sharpness setting that draws edges too strong: number + a x (number - its 1 2 1 blur both ways), then cut to 0..255.  Random p100 cells, one real pixel each
+   a = 0.1: error 0.023 of white, root mean square, and 25% of the cells' colours cut off
+   a = 0.3: error 0.065 of white, root mean square, and 30% of the cells' colours cut off
+   a = 0.6: error 0.107 of white, root mean square, and 38% of the cells' colours cut off
+   a = 1.0: error 0.145 of white, root mean square, and 45% of the cells' colours cut off
+
+10. A page pixel that is not a whole number of real ones, drawn hard (image-rendering: pixelated: each real pixel shows the cell its middle lies in)
+   1.25: cells are 1 or 2 real pixels wide, and their middles lie up to 0.20 of a cell from where they should
+   1.5: cells are 1 or 2 real pixels wide, and their middles lie up to 0.00 of a cell from where they should
+   1.75: cells are 1 or 2 real pixels wide, and their middles lie up to 0.14 of a cell from where they should
+   2.5: cells are 2 or 3 real pixels wide, and their middles lie up to 0.00 of a cell from where they should
+
+11. A TV that draws a 1080p picture larger, from pixel to pixel in a straight line.  How much of light next to dark is left, at the best and the worst places
+   overscan, 3% larger: 0.97 at the best places, 0.06 at the worst
+   overscan, 5% larger: 0.95 at the best places, 0.10 at the worst
+   1080p on a 4K panel: 0.50 at the best places, 0.50 at the worst

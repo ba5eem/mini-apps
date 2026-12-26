@@ -1,0 +1,70 @@
+SIMULATED.  A sceptic's check of the reader in the folder above (fingerprint 034e90f4, not changed).  No real photo was read.
+
+Ten fresh codes of 100,146 random bytes (k100), each with fresh photos, one try each.  8 were read, byte for byte, and 2 were not.
+  close-up camera, one ordinary photo              5 of 5   (phone, exact Mac, usual Mac three times)
+  main camera at 20 cm, exact Mac, one ordinary    2 of 2   (typical, careful)
+  main camera at 20 cm, tablet, three ordinary     1 of 1   (typical, one side softer)
+  main camera at 20 cm, usual Mac, three raw       0 of 2   (careful; see below)
+One try is one try, not a rate.  No bytes came back wrong.
+
+No leak was found.  The reader ran where an empty disk lay over the repository and over the folder with the truth.  Of what was not system
+files it opened its own code, the photos and its own temporary files (opened.py, on the traces of all finished runs), and it connected to nothing.
+
+What was changed that the reader had not been tried on: noise reduction, saving at quality 45 (0.97 MB) and as JPEG, a Gaussian blur in place of a disc,
+one side of the photo softer, Macs that shrink the page by 0.8421 and 0.8889, blends that are not on the reader's list, a screen with wider colours (P3)
+than the page, and a whole other pretend camera (../../other-camera/camera.py).
+
+Where it breaks: a usual Mac from 20 cm.  The count read three raw photos of it (carried 0.73 to 0.76).  With a Mac that turns the page's colours into its own
+wider ones, as real ones do, and shrinks by 0.8889, it was not read: 0.61 at best with a blend that is not on the list, 0.67 with one that is.
+Two things were changed at once there, so it is not known which did it.  glass.py works out each colour of a real pixel from that colour of the cells alone.
+On a P3 screen the red number also goes with the green level (computed: red level 0 is sent as 0 to 117 of 255 as green goes from dark to bright).
+Close up, that alone did no harm (near-usual-p3).
+
+The grid was the wrong one in 3 of the 5 tries where grids were compared: the mirror image (2.26, 2.32 or 2.22 real pixels to a cell in place of 1.74, 1.68 or 1.78),
+always with a blend that is not on the list.  Two of these three were close-ups, and they were read all the same.  In a fourth try, far-usual-raw, no grid was tried:
+the repeat was found at the right place, but stood out 1.7 times, and rounds.py asks for 1.8.
+
+--------------------------------------------------------------------------------------------------------------
+
+near-phone-clean: read, 100146 bytes, all the same.  near phone, 1 heic, -- clean=1 quality=45 disc=0 | carried 0.6390 to 0.8341 (rate 0.7513), 'rounds': 2, 119 s
+    saved at quality 45, 0.97 million bytes
+    k100 100146 bytes, phone, wide_careful, seed 1819273553: from 44 mm, m 6.03, code's corner at 45 degrees, blur 1.20 in the middle, 3.05 in the photo's corner, noise 0.0134, tilt 3.0 4.1, turn 2.8, off -1.3 0.8, hand 6.1 mm/s, smear 5.53 px, file 974597 bytes  (simulation)
+near-usual-air15: read, 100146 bytes, all the same.  near usual, 1 heic, kernel=mitchell-light p3=1 -- rescale=.8421 cell=.191 | carried 0.6562 to 0.8038 (rate 0.7513), 'rounds': 3, 236 s
+    blended by mitchell-light, starting 0.457 of a pixel in  (simulation)
+    saved at quality 60, 4.30 million bytes
+    k100 100146 bytes, usual, wide_careful, seed 3494781496: from 53 mm, m 5.69, code's corner at 44 degrees, blur 1.20 in the middle, 3.09 in the photo's corner, noise 0.0134, tilt 8.2 -1.5, turn -1.9, off -4.9 3.5, hand 2.7 mm/s, smear 2.00 px, file 4300390 bytes  (simulation)
+far-exact-typical: read, 100146 bytes, all the same.  main exact, 1 heic, camera=typical | carried 0.7038 to 0.7636 (rate 0.7513), 'rounds': 8, 192 s
+    saved at quality 60, 4.54 million bytes
+    k100 100146 bytes, seed 3188008214, turned -4.83, tipped [0.94, 0.72], m 3.300, clipped 0.0000, file 4538635 bytes  (simulation)
+far-exact-careful: read, 100146 bytes, all the same.  main exact, 1 heic, camera=careful | carried 0.6848 to 0.7194 (rate 0.7513), 'rounds': 51, 357 s
+    saved at quality 60, 1.61 million bytes
+    k100 100146 bytes, seed 3679679911, turned 3.71, tipped [7.92, 4.78], m 3.300, clipped 0.0000, file 1609223 bytes  (simulation)
+far-usual-raw: NOT READ.  main usual, 3 dng, camera=careful_raw kernel=mitchell-numbers p3=1 -- --rescale 0.8889 | carried 0.5884 to 0.6084 (rate 0.7513), 'rounds': 34, 454 s
+    blended by mitchell-numbers, starting 0.036 of a pixel in  (simulation)
+    k100 100146 bytes, seed 2393613584, turned 4.52, tipped [8.12, 3.48], m 2.900, clipped 0.0000, file 24386016 bytes  (simulation)
+    k100 100146 bytes, seed 2368733090, turned 5.46, tipped [7.85, 4.15], m 2.914, clipped 0.0000, file 24386016 bytes  (simulation)
+    k100 100146 bytes, seed 1250209526, turned 5.20, tipped [8.68, 2.65], m 2.852, clipped 0.0000, file 24386016 bytes  (simulation)
+near-exact-tilt: read, 100146 bytes, all the same.  near exact, 1 jpg, lop=1.5 -- quality=80 hold=16 | carried 0.5786 to 0.7704 (rate 0.7513), 'rounds': 6, 183 s
+    saved at quality 80, 2.02 million bytes
+    k100 100146 bytes, exact, wide_careful, seed 3767480795: from 63 mm, m 5.67, code's corner at 43 degrees, blur 1.20 in the middle, 3.39 in the photo's corner, noise 0.0117, tilt 2.6 -9.8, turn 2.1, off 4.0 4.1, hand 4.0 mm/s, smear 2.49 px, file 2022632 bytes  (simulation)
+far-tablet-lop: read, 100146 bytes, all the same.  main tablet, 3 heic, camera=typical lop=0.9 | carried 0.6790 to 0.7614 (rate 0.7513), 'rounds': 9, 476 s
+    saved at quality 60, 4.43 million bytes
+    k100 100146 bytes, seed 279139976, turned -4.67, tipped [0.08, 3.36], m 2.800, clipped 0.0000, file 4433370 bytes  (simulation)
+    saved at quality 60, 4.42 million bytes
+    k100 100146 bytes, seed 2287254394, turned -3.94, tipped [0.28, 2.7], m 2.779, clipped 0.0000, file 4424386 bytes  (simulation)
+    saved at quality 60, 4.44 million bytes
+    k100 100146 bytes, seed 1769874227, turned -4.34, tipped [0.16, 4.25], m 2.822, clipped 0.0000, file 4435789 bytes  (simulation)
+far-usual-raw-1.3: NOT READ, stopped by hand in round 5 or soon after, 550 s.  The photos of far-usual-raw again, by a copy of the reader that looks for a screen's real pixels when a repeat stands out 1.3 times, not 1.8 (rounds.py, which_screen) | carried 0.6159 to 0.6402 (rate 0.7513)
+    It then tried the true grid (1.778 real pixels to a cell, which left least of the photo over), but the known cells chose its mirror image, 2.222, by 0.385 to 0.379
+far-usual-raw-linear, first try: does not count.  The pretend screen's last row had no light at all (0 divided by 0 in ../../mac/screen.py at that start), so the photos were empty.  Mended in take.py and taken again below.
+near-other-laptop: read, 100146 bytes, all the same.  other laptop, 1 heic, camera=careful blend=cubic | carried 0.6582 to 0.7628 (rate 0.7513), 'rounds': 20, 414 s
+    k100 100146 bytes, {'white_electrons': 2942, 'clipped': 0.0, 'pixels_a_cell': 6.26, 'corners': [[605, 311], [3192, 153], [3138, 2457], [1032, 2657]], 'inside': True}, {'kind': 'careful', 'screen': 'laptop', 'blend': 'cubic', 'nits': 353.582, 'photosite': 1.0, 'open': 0.023, 'fnumber': 2.2, 'mm': 49.615, 'tip': 7.903, 'tip_way': 166.076, 'turn': 4.497, 'quarter': 0, 'off_x': 4.845, 'off_y': -1.691, 'blur': 1.187, 'blur_corner': 2.629, 'disc': 0.659, 'stretch': 0.067, 'coma': 0.557, 'halo': 0.031, 'glare': 0.018, 'focus_off': 0.362, 'fringe': 1.208, 'bend': 0.717, 'shake': 5.225, 'shake_way': 358.232, 'readout': 0.016, 'half_angle': 28.623, 'gamma_side': 0.06, 'gap_x': 0.25, 'gap_y': 0.12, 'panel_x': 0.894, 'panel_y': 0.752, 'peak': 0.85, 'read': 2.2, 'uneven': 0.006, 'shading_left': 0.134, 'white_off': 0.04, 'colour_left': 0.068, 'quiet': 1.16, 'quiet_colour': 1.3, 'lift': 0.203, 'curve': 0.166, 'sharp': 0.775, 'sharp_radius': 1.0, 'quality': 60}, file 3428415 bytes  (simulation)
+far-usual-raw-linear: NOT READ, stopped by hand in round 20 after 545 s, when nothing had moved for 10 rounds (1 of 60 groups).  main usual, 3 dng, camera=careful_raw kernel=linear-numbers p3=1 -- --rescale 0.8889 | carried 0.6532 to 0.6698 (rate 0.7513).  The right grid was chosen, 0.382 to 0.378
+    blended by linear-numbers, starting 0.313 of a pixel in  (simulation)
+    k100 100146 bytes, seed 2126286075, turned 1.81, tipped [-4.53, 3.57], m 2.900, clipped 0.0000, file 24386016 bytes  (simulation)
+    k100 100146 bytes, seed 1730880931, turned 2.21, tipped [-4.11, 3.97], m 2.885, clipped 0.0000, file 24386016 bytes  (simulation)
+    k100 100146 bytes, seed 726137180, turned 0.86, tipped [-5.66, 4.52], m 2.906, clipped 0.0000, file 24386016 bytes  (simulation)
+near-usual-p3: read, 100146 bytes, all the same.  near usual, 1 heic, kernel=linear-numbers p3=1 | carried 0.6316 to 0.7848 (rate 0.7513), 'rounds': 5, 261 s
+    blended by linear-numbers, starting 0.118 of a pixel in  (simulation)
+    saved at quality 60, 4.37 million bytes
+    k100 100146 bytes, usual, wide_careful, seed 724392227: from 53 mm, m 5.96, code's corner at 45 degrees, blur 1.20 in the middle, 3.27 in the photo's corner, noise 0.0142, tilt -6.3 -7.6, turn -2.7, off 1.0 -0.4, hand 4.2 mm/s, smear 3.15 px, file 4366865 bytes  (simulation)

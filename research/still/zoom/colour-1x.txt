@@ -1,0 +1,11 @@
+The 1x cameras of trial.py by the same measure (python3 colour-more.py FOLDER all NAME:LENS_BLUR:0:COLOUR ...), for glass.jobs.  Here every width is in pixels of the 1x photo, and one of
+them is two fine pixels wide.  To compare: the two published 12-megapixel photos of the chart (chart.txt) have brightness 0.30 to 0.33 and colour 1.4 to 2.1 in their own pixels.
+
+SIMULATED.  Width of an edge in pixels of the photo (photosites, "fine pixels"): the sharpest tenth, quarter and half.  n: edges found.
+Real photos (chart.txt, 24 megapixels at 1x, in fine pixels): brightness 0.55 to 0.81, colour 1.5 to 3.2 (the sharpest tenth)
+lens of trial.py                   | lens blur | patches | colour= | brightness                   | blue minus brightness        | red minus brightness
+In these rows the lens blurs red light 1.2 times and blue light 1.4 times as much as green ("all" of trial.py: red=1.2 blue=1.4).
+1x, glass of the 2x lens (part R)  |       0.5 | single  |     0.0 |  0.52  0.56  0.62  n 687     | too few            n 2       | too few            n 0      
+1x, the same, colour=1.5 (part S)  |       0.5 | single  |     1.5 |  0.47  0.57  0.59  n 612     |  1.68  1.73  1.80  n 708     |  1.62  1.66  1.69  n 494    
+1x careful (parts B and F)         |       1.2 | single  |     0.0 |  1.05  1.13  1.20  n 818     |  1.56  1.62  1.75  n 694     |  1.44  1.47  1.51  n 491    
+1x, glass of the 2x lens, colour=1 |       0.5 | single  |     1.0 |  0.46  0.57  0.60  n 627     |  1.33  1.36  1.42  n 593     |  1.27  1.30  1.33  n 478    

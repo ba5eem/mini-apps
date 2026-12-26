@@ -1,0 +1,11 @@
+black                         5 s  exit 1  not read  {'why': 'no code in any of the photos', 'photos': [{'why': 'no code found'}]}
+white                         6 s  exit 1  not read  {'why': 'no code in any of the photos', 'photos': [{'why': 'no code found'}]}
+noise                         6 s  exit 1  not read  {'why': 'no code in any of the photos', 'photos': [{'why': 'no code found'}]}
+soft blobs                    8 s  exit 1  not read  {'why': 'no code in any of the photos', 'photos': [{'why': 'no code found'}]}
+twelve frames                21 s  exit 1  not read  photos', 'photos': [{'m': 1.3946666667523118, 'rung': 'm', 'turns': 2, 'agree': 0.024600967589196433, 'why': 'the known cells of no code are there'}]}
+48 tiles                     94 s  exit 1  not read  {'why': 'no code in any of the photos', 'photos': [{'why': 'cut off at the right, top, bottom'}]}
+80 x 60 pixels                2 s  exit 1  not read  {'why': 'no code in any of the photos', 'photos': [{'why': 'no code found'}]}
+a text file named .jpg        1 s  exit 1  not read: UnidentifiedImageError, cannot identify image file '/a-text-file-named-jpg.jpg'  
+an empty file named .jpg      2 s  exit 1  not read: UnidentifiedImageError, cannot identify image file '/an-empty-file-named-jpg.jpg'  
+half a .png                   1 s  exit 1  not read: OSError, image file is truncated  
+noise named .dng              1 s  exit 1  not read: LibRawFileUnsupportedError, b'Unsupported file format or not RAW file'  

@@ -1,0 +1,27 @@
+MEASURED from real photos: 13 pairs, 13 laid over each other well enough.
+
+contrast at 2x divided by contrast at 1x, at each fineness in cycles a pixel of the 1x photo (middle pair; 1 at the coarse end)
+                                  0.030 0.040 0.050 0.060 0.076 0.090 0.110 0.130 0.150 0.175 0.200 0.225 0.250 0.300 0.350 0.400
+all squares        middle          0.99  1.00  1.01  1.03  1.05  1.07  1.09  1.10  1.10  1.10  1.06  1.02  0.97  0.84  0.71  0.58
+all squares        lowest tenth    0.98  1.00  1.00  1.00  1.00  1.02  1.03  1.04  1.04  1.03  1.00  0.96  0.91  0.78  0.65  0.52
+all squares        highest tenth   1.00  1.00  1.02  1.04  1.06  1.08  1.11  1.13  1.14  1.12  1.09  1.06  1.03  0.92  0.77  0.62
+                   agree           0.97  0.95  0.94  0.94  0.92  0.90  0.87  0.84  0.81  0.77  0.70  0.63  0.54  0.39  0.27  0.19
+sharpest squares   middle          0.99  1.00  1.01  1.01  1.03  1.05  1.05  1.06  1.06  1.06  1.01  0.99  0.95  0.82  0.68  0.55
+sharpest squares   lowest tenth    0.98  1.00  0.99  0.99  0.98  1.00  1.00  1.00  1.00  0.98  0.97  0.92  0.87  0.75  0.62  0.49
+sharpest squares   highest tenth   1.00  1.01  1.02  1.03  1.06  1.07  1.10  1.12  1.12  1.10  1.07  1.04  1.02  0.89  0.75  0.60
+                   agree           0.97  0.97  0.96  0.95  0.94  0.93  0.91  0.88  0.86  0.82  0.76  0.69  0.61  0.46  0.32  0.23
+
+K = (blur at 2x, in pixels of the 1x photo)^2 - (blur at 1x)^2, each pair.  'scale' is pixels of the 2x photo to a pixel of the 1x one.
+  04d8f07c4af6 3b880646587e  scale 1.363  squares   66  K all -0.04  sharpest quarter -0.01  (from shared detail only +1.07)
+  5dcf6f1aef65 b75a08de5324  scale 1.054  squares  136  K all -0.04  sharpest quarter +0.03  (from shared detail only +0.43)
+  f09ed72451ef 40af373dda44  scale 1.016  squares   99  K all +0.01  sharpest quarter +0.03  (from shared detail only +0.33)
+  e479e0361b9e 06b449e3b538  scale 1.008  squares  171  K all -0.08  sharpest quarter -0.06  (from shared detail only +0.14)
+  d18d12e662c5 cc3bde0e81a7  scale 1.016  squares  101  K all -0.09  sharpest quarter -0.06  (from shared detail only +0.25)
+  c43cd82f7671 37fc630821d4  scale 1.021  squares  112  K all -0.13  sharpest quarter -0.14  (from shared detail only +0.11)
+  1846b276ccd9 ff92b3e6f7cc  scale 0.997  squares  113  K all +0.04  sharpest quarter +0.05  (from shared detail only +0.23)
+  6ba1407baff6 81ddd5ac9579  scale 1.021  squares  159  K all -0.08  sharpest quarter -0.06  (from shared detail only +0.18)
+  2e170664d465 33ea47b22233  scale 1.053  squares  154  K all -0.09  sharpest quarter -0.08  (from shared detail only +0.07)
+  21449b1167d6 83479038f6fb  scale 1.013  squares  115  K all -0.07  sharpest quarter -0.03  (from shared detail only +0.69)
+  36a538de8bf8 b914074e09d4  scale 1.041  squares  128  K all -0.03  sharpest quarter -0.03  (from shared detail only +0.34)
+  cbf04e91c899 606ab9de76a0  scale 1.024  squares  169  K all -0.03  sharpest quarter -0.04  (from shared detail only +0.16)
+  39a772ea19d3 a8f3f26e0909  scale 0.995  squares  115  K all -0.05  sharpest quarter -0.01  (from shared detail only +0.35)

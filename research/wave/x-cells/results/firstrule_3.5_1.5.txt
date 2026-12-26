@@ -1,0 +1,15 @@
+photo: 3.5 camera pixels a cell, blur 1.5
+   sounding, 4 levels, reach 1.5: 5.870 bits a cell
+   sounding, 4 levels, reach 2.5: 5.826 bits a cell
+   sounding, 4 levels, reach 3.5: 5.782 bits a cell
+   sounding, 2 levels, steps 1.0: 3.000 bits a cell  (by colour [1.0, 1.0, 1.0]; level by level [np.float64(1.0), np.float64(1.0), np.float64(1.0)])
+   sounding, 4 levels, steps 1.5: 5.790 bits a cell  (by colour [1.8, 2.0, 1.99]; level by level [np.float64(1.81), np.float64(2.0), np.float64(1.99)])
+   sounding, 8 levels, steps 1.0: 7.533 bits a cell  (by colour [1.95, 2.93, 2.66]; level by level [np.float64(2.01), np.float64(2.93), np.float64(2.66)])
+   sounding, 8 levels, steps 1.5: 7.438 bits a cell  (by colour [1.94, 2.87, 2.63]; level by level [np.float64(2.01), np.float64(2.87), np.float64(2.64)])
+   sounding, 16 levels, steps 1.0: 7.594 bits a cell  (by colour [1.8, 3.18, 2.61]; level by level [np.float64(1.97), np.float64(3.19), np.float64(2.67)])
+   sounding, 16 levels, steps 1.5: 7.710 bits a cell  (by colour [1.84, 3.2, 2.67]; level by level [np.float64(2.0), np.float64(3.23), np.float64(2.71)])
+   (16, 16, 16) steps (1.5, 1.5, 1.5) reach 1.5: 113142 bytes, code is 0.58 data, whole 0 of 1, passes [80]
+   (16, 16, 16) steps (1.5, 1.5, 1.5) reach 1.5: 109411 bytes, code is 0.57 data, whole 2 of 2, passes [57, 59]
+   (8, 16, 16) steps (1.0, 1.5, 1.5) reach 1.5: 114590 bytes, code is 0.65 data, whole 2 of 2, passes [61, 57]
+   (8, 16, 16) steps (1.0, 1.5, 1.5) reach 1.5: 118369 bytes, code is 0.67 data, whole 0 of 1, passes [80]
+   337 s

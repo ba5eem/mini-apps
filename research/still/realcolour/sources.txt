@@ -1,0 +1,15 @@
+Where the photos, the shown pictures and the cameras come from.  Nothing was looked up on the web for this page but the photos themselves.  Fetched on 25 December 2026.
+
+PHOTOS (made and published by others; none is in this repository, and the copies used here were deleted)
+  DCID.  arxiv.org/abs/2506.08361.  Files: huggingface.co/datasets/Mrduckk/DCID, test part, folders iphone_1, iphone_2, iphone_3.  An iPhone 14 Pro at 1x, a photo of a screen and the picture shown.
+    Used: iphone_1 0040; iphone_2 0025; iphone_3 0011 0049 0090 0198.
+  UHDM.  Yu and others, "Towards Efficient and Scale-Robust Ultra-High-Definition Image Demoireing", 2022, arxiv.org/abs/2207.09935.  Files: huggingface.co/datasets/leegwang/uhdm, training part.
+    iPhone XR and iPhone 13 at 1x, which of the two is not said.  Used: pair_15 0020 0091; pair_16 0044; pair_18 0018; pair_19 0162; pair_22 0156.
+  Both sets were made to study moire.  The shown pictures were used also as what the pretend cameras photograph.
+  Fetched with waves/get.py's and edges/get.py's addresses, one file after another, with a plain browser name.
+
+FROM THIS PROJECT
+  waves/  rule.txt, notes.md, scripts and results of the first measurer.   edges/  the same of the second.   Neither was changed.
+  ../nearer/close.py, ../nearer/verify/harsh.py   the first pretend camera, "all".   ../desk/trial.py   its lens and light for the 1x camera of a desk monitor.   ../zoom/trial.py   its colour=.
+  ../zoom/check/camera.py, near.py, edges.txt     the second pretend camera and its settings.   ../zoom/check/results.txt, README.md   what was read with colour=1.5.
+  ../../log.md   E38 (what these sets say of brightness), E61, E64, E68, E71.

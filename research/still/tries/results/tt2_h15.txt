@@ -1,0 +1,11 @@
+h15    6 s a repeat of 0.4580 cycles a cell stands out 1.2 times: left alone
+h15    6 s first fit 0.7051
+h15    8 s neighbours 0.7794
+h15    9 s second time, plain 0.0003 0.6952
+h15   10 s    taught by the guesses themselves 0.7408
+h15   11 s second time, plain 0.001 0.7071
+h15   13 s    taught by the guesses themselves 0.746
+h15   14 s second time, guesses x place 0.0003 0.7017
+h15   16 s second time, guesses x place 0.001 0.7134
+h15   17 s second time, Y1 x place 0.0003 0.6993
+h15   18 s second time, Y1 x place 0.001 0.7135

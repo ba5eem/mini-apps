@@ -1,0 +1,18 @@
+Which real photos were measured.  None of them is kept here: they belong to other people.  Each is named in
+survey.jsonl, pair-14pro.jsonl and pair-17promax.jsonl by the first 12 letters of the SHA-256 of its file.
+Data sets on Hugging Face are given without the name of who published them.
+
+group in survey.jsonl            where from                                              licence        what the files are
+14 Pro tray, 1x and 2x           Zenodo 21805039, sediment photos, "24mm" and "48mm"     CC BY 4.0      JPEG as the phone wrote it (Apple's own notes still in the file); pebbles and sand in a tray, with a golf ball
+raw 12MP rooms and streets       Zenodo 7627409, "PhotoNecf_test_dataset_1"              CC BY 4.0      Bayer raw DNG, before any processing by the phone; rooms, streets
+17PM plants, grass               Hugging Face, a set of invasive plants, 2026             CC BY 4.0      JPEG, 12 megapixels, settings intact; whether re-saved isn't known
+17 Pro indoors, 13PM indoors     Zenodo 17640511, "edltauSCI"                            CC BY 4.0      HEIC, untouched
+buildings 24MP                   Hugging Face, a set for placing photos                  none stated    JPEG, 24 megapixels, settings intact
+48MP ordinary (14 Pro Max)       Hugging Face, an "Apple RAW 8K" set                     CC BY-NC-SA    JPEG and ProRAW, 48 megapixels
+48MP ordinary (16, 17 Pro Max)   sample files on a camera reviewer's site                all rights     JPEG, 48 megapixels; measured only
+48MP ProRAW (16 Pro Max)         Zenodo 24024692, canopy height photos                   CC BY 4.0      ProRAW DNG, 48 megapixels
+15PM close, enlarged 2x          Hugging Face, coffee-bean-grading-dataset               MIT            JPEG; the 2x crop enlarged 2.5 times by the camera app
+
+"14 Pro tray" was taken from 22 to 25 cm (1x) and 45 to 50 cm (2x), worked out from the golf ball by ball.py; the first two pairs from 34 to 37 cm and 53 to 69 cm.
+The "17PM grass, one place" pairs are one photo at 1x and two at 2x of the same grass, with neighbouring numbers, from the same place.
+"15PM markers 55 cm" (Zenodo 24681350, CC BY 4.0, re-saved JPEG) gave no usable edge: the markers lie too straight in the picture.

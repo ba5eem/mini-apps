@@ -1,0 +1,9 @@
+SIMULATED.  Kept photos of fresh.txt, read once more by other readers in the same way.  soft2x is the first line of fresh.txt, c103a the
+third, harsh1x the one with disc=1 at quality 60.  "old:60" is the old reader allowed 60 rounds in place of 14, and so on.
+Where focus did not read a photo, the rounds given are those of its fall-back, the old way; its own took all it was allowed (swing.txt).
+
+soft2x    101586 x1 old:60     NOT READ  rounds  43  231 s
+c103a     103473 x1 mended     identical rounds 168  142 s
+c103a     103473 x1 joined     identical rounds 111  161 s
+lean      101586 x1 focus:40   NOT READ  rounds  29  1073 s
+lean      101586 x1 steady:40  NOT READ  rounds  40  (the old reader's rounds that come after it were stopped by hand: they had failed on this photo already)

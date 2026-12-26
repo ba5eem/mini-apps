@@ -1,0 +1,25 @@
+with no effect, the lens is pretend.py's own Gaussian: biggest difference 6.3478946685791016e-06 of 0.08402213454246521
+{}                         light kept 1.0000, spread across 3.512, down 3.512 camera pixels, share of light more than 7.7 away 0.091
+{'disc': 1}                light kept 1.0000, spread across 3.512, down 3.512 camera pixels, share of light more than 7.7 away 0.000
+{'disc': 0.5}              light kept 1.0000, spread across 3.512, down 3.512 camera pixels, share of light more than 7.7 away 0.083
+{'disc': 1, 'red': 1.2}    light kept 1.0000, spread across 4.210, down 4.210 camera pixels, share of light more than 7.7 away 0.164
+{'shake': 4}               light kept 1.0000, spread across 3.651, down 3.559 camera pixels, share of light more than 7.7 away 0.103
+white on the diamond screen, mean of red, green, blue: [0.95 0.95 0.95] ; on the striped one: [0.95 0.95 0.95] ; samples to a cell 12
+light in one block of 2 x 2 real pixels, red:
+[[0.  0.  0.  0.  0.  0.  0.  0. ]
+ [0.  0.  0.  0.  0.  0.  0.  0. ]
+ [0.  0.  7.6 7.6 0.  0.  0.  0. ]
+ [0.  0.  7.6 7.6 0.  0.  0.  0. ]
+ [0.  0.  0.  0.  0.  0.  0.  0. ]
+ [0.  0.  0.  0.  0.  0.  0.  0. ]
+ [0.  0.  0.  0.  0.  0.  7.6 7.6]
+ [0.  0.  0.  0.  0.  0.  7.6 7.6]]
+green:
+[[3.8 3.8 0.  0.  3.8 3.8 0.  0. ]
+ [3.8 3.8 0.  0.  3.8 3.8 0.  0. ]
+ [0.  0.  0.  0.  0.  0.  0.  0. ]
+ [0.  0.  0.  0.  0.  0.  0.  0. ]
+ [3.8 3.8 0.  0.  3.8 3.8 0.  0. ]
+ [3.8 3.8 0.  0.  3.8 3.8 0.  0. ]
+ [0.  0.  0.  0.  0.  0.  0.  0. ]
+ [0.  0.  0.  0.  0.  0.  0.  0. ]]

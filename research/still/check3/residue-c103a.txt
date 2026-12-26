@@ -1,0 +1,5 @@
+SIMULATED.  c103, 103473 bytes, 168 rounds, sums do not all hold
+as the reader left it: 1 of 1200060 coded bits wrong, 0 of them data; 2 of 372020 sums odd; wrong bits in groups [59]
+  what the photo said of the wrong bits (above 0: right side): [-0.9]  in how many sums: [0, 0, 1]
+  10 passes more over everything: 0 of 1200060 coded bits wrong, 0 of them data; 0 of 372020 sums odd; wrong bits in groups []
+  the code started afresh from the last guesses, 100 passes: 0 of 1200060 coded bits wrong, 0 of them data; 0 of 372020 sums odd; wrong bits in groups []

@@ -1,0 +1,25 @@
+# Written down while count.jobs was running and before any line of this list was run.  Which single flaw breaks it first?
+# One hold (3201, never used before) for every line, so that two lines differ in nothing but the flaw.  The 24-inch monitor with the camera that has the fewest pixels to a
+# cell (main20), and all the camera's flaws in every line.  One try each.  Here every flaw has the size that sources.txt, part 5, calls bad (or the size of an ordinary TV);
+# break2.jobs goes up from there for what was read and down for what was not.
+3201 p100 desk24 main20 1 all
+3201 p100 desk24 main20 1 all cheap
+3201 p100 desk24 main20 1 all matt=.07
+3201 p100 desk24 main20 1 all haze=.2 share=.25
+3201 p100 desk24 main20 1 all gamma=.25
+3201 p100 desk24 main20 1 all tn=.4
+3201 p100 desk24 main20 1 all frc=1
+3201 p100 desk24 main20 1 all slow=.1
+3201 p100 desk24 main20 1 all rows=.02
+3201 p100 desk24 main20 1 all dim=.2
+3201 p100 desk24 main20 1 all hz=200
+3201 p100 desk24 main20 1 all nits=100
+3201 p100 desk24 main20 1 all bgr=1
+3201 p100 desk24 main20 1 all halves=1
+3201 p100 desk24 main20 1 all pairs=.3
+3201 p100 desk24 main20 1 all pairsall=1
+3201 p100 desk24 main20 1 all chroma=2
+3201 p100 desk24 main20 1 all sharp=.2
+3201 p100 desk24 main20 1 all over=1.03
+3201 p100 desk24 main20 1 all cut=1
+3201 p100 desk24 main20 1 all mid=1.5 side=2.25

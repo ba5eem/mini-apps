@@ -1,0 +1,24 @@
+SIMULATED.  Fresh pretend photos of fresh random bytes from the operating system, 23 December 2026.  photo.py made the photo, cage.py
+read a renamed copy with the repository and the truth covered up, trial.py compared the bytes: three programs.  Each kind of
+photo was tried once: nothing here is a rate.  Columns: size, bytes, kind of file, photos, reader, what came back, rounds,
+seconds (looking + the rest; the computer was shared, so they are rough), size of the photo, effects (photo.py) -- pretend.py's options.
+Readers: old = ../read.py; focus = ../focus; coding = ../coding; mended and joined = the folders here.  No trial was left out.
+The first joined read (edge=4.0) was made before the mend of the last round (mended/) was put into joined/; it did not need it.
+
+f    101586 .heic x1 old     NOT READ  rounds  14  49+98 s  11.36 MB  -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+f    101586 .heic x1 focus   identical rounds   7  49+202 s  11.36 MB  -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+c103 103473 .heic x1 coding  NOT READ  rounds 168  37+84 s  11.36 MB  -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+c103 103473 .heic x1 coding  NOT READ  rounds  44  41+34 s  11.39 MB  edge=4.0 -- --sub 2 --m 6.6 --blur 2.5 --noise 0.04 --contrast 0.8
+c103 103473 .heic x1 joined  identical rounds   7  41+62 s  11.39 MB  edge=4.0 -- --sub 2 --m 6.6 --blur 2.5 --noise 0.04 --contrast 0.8
+c103 103473 .heic x1 mended  identical rounds  56  59+137 s  11.38 MB  pose=1 -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+c103 103473 .heic x1 joined  identical rounds  41  59+136 s  11.38 MB  pose=1 -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+f    101586 .heic x1 old     identical rounds   3  35+23 s   8.96 MB  edge=2.0 ex=0.7 ey=-0.5 pose=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+f    101586 .heic x1 focus   identical rounds   2  35+59 s   8.96 MB  edge=2.0 ex=0.7 ey=-0.5 pose=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+n     85133 .heic x1 old     NOT READ  rounds  14  53+112 s   3.32 MB  disc=1 -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 --quality 60
+n     85133 .heic x1 focus   NOT READ  rounds  14  53+460 s   3.32 MB  disc=1 -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 --quality 60
+f    101586 .heic x1 old     NOT READ  rounds  14  61+73 s   8.88 MB  lean=2.0 pose=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+f    101586 .heic x1 focus   NOT READ  rounds  14  61+356 s   8.88 MB  lean=2.0 pose=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+c95   95306 .heic x1 mended  identical rounds  79  41+107 s   8.89 MB  pose=1 -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+c95   95306 .heic x1 joined  identical rounds  75  41+159 s   8.89 MB  pose=1 -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+i    131265 .heic x1 old     identical rounds   5  48+63 s   9.04 MB  pose=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+i    131265 .heic x1 focus   identical rounds   3  48+113 s   9.04 MB  pose=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8

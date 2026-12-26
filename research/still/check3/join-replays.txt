@@ -1,0 +1,44 @@
+SIMULATED.  The joined reader on the photo ../coding/results/replays.txt calls p1f32 (exact setting, 2x, blur 3.5, one known cell in 32), with
+codes of other shares laid over it.  ../coding's own reader did not read 0.705 of the same photo with the same code (0.0208 of the bits wrong).
+
+      4 s a repeat of 0.3669 cycles a cell stands out 1.2 times: left alone
+     11 s the known cells carry 0.631 of their bits, judged one by one
+     20 s judged together: 0.623, spreads off by [1.0, 1.0, 1.0]
+     30 s judged together: 0.627, spreads off by [1.0, 1.0, 1.0]
+     53 s round 10: 4 of 60 groups finished, the code tells 0.161, 1.00 1.00 1.00 1.00 0.99 0.90 0.61 0.29 .. 0.04 0.04 0.04 0.04 0.05 0.06 0.11 0.14 | guesses 0.676
+     63 s round 20: 7 of 60 groups finished, the code tells 0.219, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.04 0.04 0.04 0.04 0.05 0.06 0.11 0.14 | guesses 0.688
+     75 s round 30: 11 of 60 groups finished, the code tells 0.278, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.05 0.05 0.05 0.06 0.07 0.14 0.18 | guesses 0.701
+     83 s round 40: 14 of 60 groups finished, the code tells 0.322, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.05 0.05 0.05 0.06 0.07 0.14 0.18 | guesses 0.711
+     86 s round 50: 16 of 60 groups finished, the code tells 0.369, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.04 0.04 0.04 0.05 0.05 0.07 0.14 0.18 | guesses 0.720
+     94 s round 60: 19 of 60 groups finished, the code tells 0.409, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.04 0.04 0.04 0.05 0.05 0.07 0.14 0.18 | guesses 0.728
+     97 s round 70: 21 of 60 groups finished, the code tells 0.436, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.04 0.04 0.04 0.05 0.05 0.07 0.14 0.18 | guesses 0.734
+    101 s round 80: 23 of 60 groups finished, the code tells 0.471, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.05 0.05 0.05 0.06 0.07 0.14 0.18 | guesses 0.741
+    103 s round 90: 25 of 60 groups finished, the code tells 0.509, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.05 0.05 0.05 0.06 0.07 0.14 0.18 | guesses 0.748
+    114 s round 100: 28 of 60 groups finished, the code tells 0.543, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.04 0.04 0.04 0.04 0.05 0.06 0.12 0.15 | guesses 0.757
+    117 s round 110: 30 of 60 groups finished, the code tells 0.580, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.04 0.04 0.04 0.04 0.05 0.06 0.12 0.15 | guesses 0.764
+    119 s round 120: 33 of 60 groups finished, the code tells 0.615, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.04 0.04 0.04 0.04 0.05 0.06 0.12 0.15 | guesses 0.771
+    121 s round 130: 35 of 60 groups finished, the code tells 0.648, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.04 0.04 0.04 0.04 0.05 0.06 0.12 0.15 | guesses 0.778
+    123 s round 140: 37 of 60 groups finished, the code tells 0.688, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.04 0.04 0.04 0.04 0.05 0.06 0.12 0.15 | guesses 0.785
+    132 s round 150: 39 of 60 groups finished, the code tells 0.720, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.05 0.04 0.05 0.05 0.07 0.13 0.17 | guesses 0.791
+    135 s round 160: 41 of 60 groups finished, the code tells 0.749, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.05 0.04 0.05 0.05 0.07 0.13 0.17 | guesses 0.797
+    137 s round 170: 43 of 60 groups finished, the code tells 0.784, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.05 0.04 0.05 0.05 0.07 0.13 0.17 | guesses 0.804
+    140 s round 180: 44 of 60 groups finished, the code tells 0.804, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.05 0.04 0.05 0.05 0.07 0.13 0.17 | guesses 0.808
+    142 s round 190: 45 of 60 groups finished, the code tells 0.812, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.05 0.04 0.05 0.05 0.07 0.13 0.17 | guesses 0.810
+    146 s round 200: 46 of 60 groups finished, the code tells 0.838, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.07 0.06 0.05 0.05 0.05 0.07 0.13 0.17 | guesses 0.815
+    150 s round 210: 48 of 60 groups finished, the code tells 0.870, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.22 0.10 0.06 0.05 0.05 0.07 0.13 0.17 | guesses 0.821
+    154 s round 220: 50 of 60 groups finished, the code tells 0.903, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.85 0.55 0.24 0.11 0.07 0.07 0.13 0.17 | guesses 0.827
+    158 s round 230: 53 of 60 groups finished, the code tells 0.940, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 1.00 0.99 0.91 0.65 0.31 0.15 0.17 0.20 | guesses 0.835
+    169 s round 240: 55 of 60 groups finished, the code tells 0.994, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 1.00 1.00 1.00 1.00 0.98 0.94 0.88 0.84 | guesses 0.843
+    170 s round 250: every sum holds, 216 passes
+p1f32 0.705:q=4:seed=1,1.2,1.5,1.4,1.3,1.1:slope=.02: 105723 bytes READ after 250 rounds, 139 s, 0.0000 of the bits wrong
+    198 s round 10: 2 of 60 groups finished, the code tells 0.118, 1.00 1.00 1.00 0.98 0.84 0.48 0.17 0.07 .. 0.02 0.02 0.03 0.03 0.02 0.03 0.06 0.08 | guesses 0.663
+    214 s round 20: 3 of 60 groups finished, the code tells 0.133, 1.00 1.00 1.00 1.00 0.97 0.80 0.43 0.16 .. 0.02 0.02 0.03 0.03 0.02 0.03 0.06 0.08 | guesses 0.672
+    219 s round 30: 4 of 60 groups finished, the code tells 0.145, 1.00 1.00 1.00 1.00 1.00 0.95 0.74 0.37 .. 0.02 0.02 0.02 0.03 0.02 0.03 0.07 0.09 | guesses 0.674
+    223 s round 40: 5 of 60 groups finished, the code tells 0.162, 1.00 1.00 1.00 1.00 1.00 1.00 0.96 0.74 .. 0.02 0.02 0.02 0.03 0.02 0.03 0.07 0.09 | guesses 0.678
+    235 s round 50: 6 of 60 groups finished, the code tells 0.181, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.97 .. 0.02 0.02 0.02 0.02 0.02 0.03 0.08 0.11 | guesses 0.683
+    238 s round 60: 8 of 60 groups finished, the code tells 0.203, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.02 0.02 0.02 0.02 0.02 0.03 0.08 0.11 | guesses 0.687
+    250 s round 70: 9 of 60 groups finished, the code tells 0.224, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.02 0.02 0.02 0.02 0.02 0.03 0.08 0.11 | guesses 0.693
+    255 s round 80: 10 of 60 groups finished, the code tells 0.239, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.03 0.03 0.03 0.03 0.03 0.04 0.08 0.11 | guesses 0.695
+    256 s round 90: 10 of 60 groups finished, the code tells 0.242, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.03 0.03 0.03 0.03 0.03 0.04 0.08 0.11 | guesses 0.695
+    258 s round 100: 10 of 60 groups finished, the code tells 0.242, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.03 0.03 0.03 0.03 0.03 0.04 0.08 0.11 | guesses 0.695
+p1f32 0.725:q=4:seed=1,1.2,1.5,1.4,1.3,1.1:slope=.02: 108723 bytes no after 100 rounds, 86 s, 0.0805 of the bits wrong

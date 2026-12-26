@@ -1,0 +1,4 @@
+exact wide_careful two100 tiltx=5 tilty=4 noise=.035
+exact crop_careful two100 noise=.035
+phone crop_careful two100
+exact main_careful two100 m=3.2

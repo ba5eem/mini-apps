@@ -1,0 +1,31 @@
+# Written down before any line of it was run.  Every line is run once and reported, read or not.  A line that ends by a signal (out of memory) is not a result and is run again.
+# SEED RUNG SCREEN PHONE PHOTOS LENS : trial.py here, with the camera of camera.py.  "maker ..." : ../trial.py as it is.  Seeds from 7000 on, which no list in ../ had.
+# One SEED is one hold, one light and one screen.  Lines with one SEED differ in the lens or the code named (the bytes are fresh each time).
+# The two lenses were set by edges.py alone (edges.txt), to where the published photos are, before any whole read.  When this list was written, one photo had been made to look at it
+# (seed 6900, tablet, likely) and its read was running and not known; three more were being made to look at (6901 to 6903).  They are in dev.jsonl or dev.txt and not counted.
+# likely: brightness and colour in the middle of the published photos.  harsh: at the soft end of both.  All the count's flaws are in every line.
+
+# A. One photo, the likely lens
+7001 p100 usual pro2 1 likely
+7003 p100 tablet pro2 1 likely
+7005 p100 phone pro2 1 likely
+7002 p100 usual pro2 1 likely
+7004 p100 tablet pro2 1 likely
+7006 p100 phone pro2 1 likely
+7007 p100 exact pro2 1 likely
+7008 p100 desk24 pro2 1 likely
+# B. The first hold of each screen, the harsh lens
+7001 p100 usual pro2 1 harsh
+7003 p100 tablet pro2 1 harsh
+7005 p100 phone pro2 1 harsh
+7007 p100 exact pro2 1 harsh
+7008 p100 desk24 pro2 1 harsh
+# C. The other code, which asks less of red and blue
+7001 k100 usual pro2 1 likely
+7003 k100 tablet pro2 1 likely
+# D. Three photos read together
+7001 p100 usual pro2 3 likely
+7005 p100 phone pro2 3 likely
+# E. The maker's own camera and flaws, fresh seeds
+maker 7021 p100 tablet pro2 1 careful all
+maker 7022 p100 usual pro2 1 careful all

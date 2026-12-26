@@ -1,0 +1,8 @@
+SIMULATED.  Pretend close-ups of the test page itself (../show.html, the blue button), drawn by a browser (shots.js) and photographed by page.py:
+hold=8 m=5.9 nits=400 time=.02 speed=4, camera wide_careful, one HEIC each.  Read by ../nearer/read.py from the photo alone; the bytes compared with
+what page.py of the folder above put in (seed 1).  All that were made are here.
+
+tablet 820 x 1106 at 2x: read, the same bytes.  from 52 mm, tilt 4.9 0.9, turn -0.4, off -4.9 -0.3
+   from 45 mm, m 5.90, tilt -2.9 -4.4, turn -3.2, off -0.4 0.4, file 4593681 bytes  (simulation) -> phone: read, the same bytes
+   from 53 mm, m 5.90, tilt 0.1 -5.9, turn -1.2, off -1.2 2.6, file 4545807 bytes  (simulation) -> usual: read, the same bytes
+   from 61 mm, m 5.90, tilt 0.5 2.9, turn 2.6, off -3.5 4.5, file 4600578 bytes  (simulation) -> exact: read, the same bytes

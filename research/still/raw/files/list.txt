@@ -1,0 +1,37 @@
+WHAT WILL BE MEASURED.  Written down on 25 December 2026 before any real file was measured with edge3.py or noise3.py.  Everything on this list is reported, also where nothing comes out.
+Drawn at random with fixed seeds (pick.py), so nobody chose sharp ones.  No photo is kept in this repository.
+
+A. BARE RAW FROM iPHONES (one number a photosite, nothing filled in)
+  A1  iPhone 12 Pro, main camera: a screen (a 32-inch 4K monitor) with white discs on it, taken at 15 focus steps.  All 15.
+      Google Drive folder of "Learning Lens Blur Fields", https://blur-fields.github.io (file unprocessed-iphone12prowide.npz)
+  A2  iPhone 13 Pro, main camera, 5.7 mm f/1.5: 80 photos at random of 757
+  A3  iPhone 13, main camera, 5.1 mm f/1.6: 40 of 104
+  A4  iPhone 11, main camera, 4.25 mm f/1.8: 40 of 102
+  A5  iPhone XR, main camera, 4.25 mm f/1.8: 40 of 107
+  A6  iPhone 13 Pro, long camera, 9 mm f/2.8: 20 of 214, only to compare
+      A2 to A6: https://zenodo.org/records/7627409 (CC BY 4.0), 1,665 photos of rooms and streets, all at ISO 50 and 1/50 to 1/200 of a second
+B. BARE RAW FROM THE 0.5x CAMERA OF OTHER PHONES, as a stand-in.  No bare raw from an iPhone's 0.5x camera was found that can be had without an account.
+  B1  Huawei Mate 30 (TAS-AL00), 2.26 mm f/2.2, 4608 x 3456, whole photos: up to 40 at random.  https://zenodo.org/records/7627647 (CC BY 4.0)
+  B2  Samsung Galaxy S23 Ultra, 0.5x camera, only the middle of the photo is published: 30 scenes at random, the first photo of each burst.
+      https://huggingface.co/datasets/andersoncotrim/raw-56-burst-super-resolution (CC BY-NC 4.0)
+C. ProRAW (the phone has filled in the colours and cleaned them already).  Kept apart from the rest.
+  C1  iPhone 17 Pro (2), 16 Pro (2), 14 Pro (1), main camera, 48 megapixels, saved again by an Adobe program: the raw files a photographer offers with
+      https://www.alexarmitage.com/blog/2025/10/8/iphone17pro-review-for-photography
+      (looked at after this list was written, before measuring: these five were squeezed with loss when they were saved again, so C2 and C3 were added)
+  C2  iPhone 16 Pro Max, main camera, 48 megapixels, as the phone wrote them: 3 plant photos at random of 24 (Plant_7, Weed_2, Plant_9).
+      https://zenodo.org/records/24024692 (CC BY 4.0)
+  C3  iPhone 15 Pro, main camera, 48 megapixels (IMG of the raw database), and iPhone 16 Pro Max, long camera, 12 megapixels, taken with the app ProCam.
+      https://rawdb.dnglab.org (CC0)
+Not measured: a bare raw photo of an iPhone 13 Pro Max's long camera on https://discuss.pixls.us/t/50470 (one photo of a camera we do not use).
+
+What is measured: edges (edge3.py): width at the red, green and blue photosites, by the distance from the middle; how far red and blue lie from green.
+Noise (noise3.py): the spread at even places for each colour against brightness; neighbours alike or not; rows and columns.
+
+WHAT CAME OF EACH LINE (written afterwards)
+  A1  steps 9 to 14 only.  At 14 nearly no edge passed, and steps 0 to 8 are further out of focus still and were not measured.  results/discs.txt, grid.txt, bend.txt
+  A2 to A6, B1  all 260 photos measured, results/edges.txt, noise.txt, share.txt.  Photos without one clean edge: 13 Pro 10 of 80, 13 19 of 40, 11 none of 40, XR 1 of 40, 13 Pro long 9 of 20, Mate 30 1 of 40.
+      The names were drawn when 1,597 of the 1,664 headings had been read.
+  B2  only 3 clean edges in the 30 small pictures: says next to nothing.  results/few.txt
+  C1  0 to 1 edge a photo: says nothing.  C2, C3: results/proraw.txt
+  Added at the end: five old iPhones, one photo each, results/noise-old.txt and few.txt
+  edge3.py was changed once, after its test on pretend photos and before any real photo in A2 to B2 was measured: its limit for how sure a width must be threw away soft edges.

@@ -1,0 +1,78 @@
+c103 103473 .heic x1 coding  NOT READ  rounds  44  41+34 s  11.39 MB  edge=4.0 -- --sub 2 --m 6.6 --blur 2.5 --noise 0.04 --contrast 0.8
+c103 103473 .heic x1 joined  identical rounds   7  41+62 s  11.39 MB  edge=4.0 -- --sub 2 --m 6.6 --blur 2.5 --noise 0.04 --contrast 0.8
+
+The maker said:
+  c103 103473 bytes, seed 1603909644, turned 1.50, tipped [4.0, -3.0], off centre [6.0, -4.0], m 6.600, file 11388312 bytes  (simulation)
+
+The reader said:
+    1.7 s  opened 4032 x 3024, ordinary photo
+    4.0 s  frame: 6.59 camera pixels to a cell, sides fit to 0.021 cells: code c103, 0 quarter turns, known cells agree 0.902
+    4.0 s  taken close: averaging over 1.68 camera pixels
+    5.7 s  places, order 2: moved 0.0633 cells, left over [0.099, 0.079, 0.094]
+    6.3 s  places, order 2: moved 0.0138 cells, left over [0.091, 0.078, 0.088]
+    6.7 s  places, order 2: moved 0.0045 cells, left over [0.091, 0.078, 0.088]
+    7.1 s  places, order 3: moved 0.0110 cells, left over [0.09, 0.078, 0.088]
+    7.5 s  places, order 3: moved 0.0052 cells, left over [0.09, 0.078, 0.088]
+    8.0 s  places, order 3: moved 0.0034 cells, left over [0.09, 0.078, 0.088]
+    8.4 s  places, order 4: moved 0.0063 cells, left over [0.09, 0.078, 0.088]
+    8.9 s  places, order 4: moved 0.0032 cells, left over [0.09, 0.078, 0.088]
+    9.4 s  places, order 4: moved 0.0028 cells, left over [0.09, 0.077, 0.088]
+   12.8 s  first guesses: known cells wrong [0.367, 0.271, 0.341]
+   19.7 s  places, order 5: moved 0.0108 cells, left over [0.05, 0.044, 0.049]
+   22.7 s  places, order 5: moved 0.0025 cells, left over [0.05, 0.044, 0.049]
+   26.2 s  again: known cells wrong [0.373, 0.294, 0.358]
+   32.8 s  places, order 6: moved 0.0081 cells, left over [0.047, 0.04, 0.046]
+   35.9 s  places, order 6: moved 0.0018 cells, left over [0.047, 0.04, 0.046]
+   40.5 s  again: known cells wrong [0.382, 0.311, 0.371]
+FACTS {'m': 6.585182065827053, 'rung': 'c103', 'turns': 0, 'agree': 0.9023457671895153, 'errs': [0.38223668914206, 0.31085794001395023, 0.37084398976982097]}
+READER coding
+   44.8 s  a repeat of 0.0200 cycles a cell stands out 1.1 times: left alone
+   64.0 s  round 10: 3 of 60 groups finished, the code tells 0.187, 1.00 1.00 1.00 0.99 0.91 0.65 0.35 0.19 .. 0.08 0.08 0.08 0.08 0.09 0.11 0.17 0.21
+   70.7 s  round 20: 4 of 60 groups finished, the code tells 0.217, 1.00 1.00 1.00 1.00 1.00 0.96 0.79 0.52 .. 0.08 0.08 0.08 0.08 0.09 0.11 0.17 0.21
+   74.0 s  round 30: 4 of 60 groups finished, the code tells 0.235, 1.00 1.00 1.00 1.00 1.00 0.98 0.87 0.63 .. 0.10 0.10 0.10 0.10 0.11 0.13 0.20 0.25
+   74.7 s  round 40: 4 of 60 groups finished, the code tells 0.234, 1.00 1.00 1.00 1.00 1.00 0.98 0.87 0.62 .. 0.10 0.10 0.10 0.10 0.11 0.13 0.20 0.25
+   74.9 s  round 44: 4 of 60 groups finished, the code tells 0.235, 1.00 1.00 1.00 1.00 1.00 0.98 0.88 0.63 .. 0.10 0.10 0.10 0.10 0.11 0.13 0.20 0.25
+   74.9 s  error-correcting code: does not hold; SHA-256 does not match
+RESULT {"reader": "coding", "code": "c103", "gave_bytes": false, "rounds": 44, "look_s": 41, "rest_s": 34}
+READER joined
+   79.5 s  a repeat of 0.0200 cycles a cell stands out 1.1 times: left alone
+   86.4 s  the known cells carry 0.672 of their bits, judged one by one
+   95.6 s  judged together: 0.712, spreads off by [0.9, 0.9, 1.0]
+  105.7 s  judged together: 0.722, spreads off by [1.0, 0.9, 1.0]
+  137.4 s  round 7: every sum holds, 19 passes
+  137.4 s  error-correcting code: holds; SHA-256 matches
+RESULT {"reader": "joined", "code": "c103", "gave_bytes": true, "rounds": 7, "look_s": 41, "rest_s": 62}
+files opened outside the system folders:
+  ./inside.py
+  .
+  /home/user/mini-apps
+  .../truth
+  .../photos
+  ./coding
+  ./coding/read.py
+  ./coding/cellcode.py
+  ./coding/ldpc.py
+  ./coding/chaincode.py
+  ./coding/talk.py
+  IMG_13916.heic
+  ./coding/chaintalk.py
+  ./joined
+  ./joined/read.py
+  ./joined/cellcode.py
+  ./joined/ldpc.py
+  ./joined/chaincode.py
+  ./joined/talk.py
+  ./joined/field.py
+  ./tmp/pe3b4o2c
+  ./joined/fast.c
+  ./tmp/ccW0REAJ.s
+  ./tmp/ccUfgiKQ.o
+  ./tmp/ccrWNsSI.res
+  ./tmp/ccbtG4fQ.cdtor.c
+  ./tmp/ccESoiWg.cdtor.o
+  ./tmp/still-0-14fe055efb3a.so.31920
+  ./tmp/still-0-14fe055efb3a.so
+  ./joined/chaintalk.py
+  ./joined/chaintalk_base.py
+  out.joined
+code: coding/read.py 5d568710, coding/talk.py b885de50, coding/cellcode.py 6b10cc01, coding/chaincode.py b0696f23, coding/chaintalk.py 84767962, joined/read.py 5d568710, joined/talk.py 167a1cec, joined/field.py 2445201d, joined/fast.c 14fe055e, joined/cellcode.py 6b10cc01, joined/chaincode.py b0696f23, joined/chaintalk.py 35972389, joined/chaintalk_base.py 84767962

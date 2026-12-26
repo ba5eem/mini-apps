@@ -1,0 +1,12 @@
+What was done before the count, and what was changed while it ran.  SIMULATED.  None of this is counted.
+
+BEFORE count.jobs WAS RUN, with camera.py as the count used it
+  Seed 6900, p100, tablet, likely lens, one photo from 208 mm, 5.11 pixels to a cell: read by the reader, NOT read.  First look 0.481 (red 0.34, green 0.76, blue 0.34), at its best 0.561 in the
+    slow rounds, 6 rounds, 407 s.
+  Seeds 6901 to 6903, a phone with the harsh lens, a phone with the likely lens, an exact MacBook with the likely lens: made only to look at crops of them.  Not given to the reader.
+  The lenses were set with edges.py on drawn charts, not by what could be read.  All that was tried for them is in edges.txt.
+
+WHILE THE COUNT RAN
+  camera.py got two switches, coded=1 and plain=1, for the second list.  They are off unless a line of a list names them, and off they do nothing: coded=0 smooths by nought, which
+    gives the picture back as it is, and plain=0 takes the way there was before.  So the count was made with one and the same camera throughout.
+  near.py (the close-up and the 1x photo with the same treatment) and settle.py were written.

@@ -1,0 +1,17 @@
+WRITTEN 25 December 2026, after looking at the shown pictures of the 14 Pro set alone and before any photo was fetched or any result seen.
+
+1. Only photos listed in ../../real/results/match.txt.
+2. A tile (256 x 256, every 192 pixels) of a SHOWN picture "has fine colour detail" if the geometric middle of its own R-Y and own B-Y detail (rms, 0.06 to 0.20 cycles a pixel,
+   linear light, white = 1, what follows from the brightness taken off: choose.py) is 0.01 or more, and fewer than 1 in 10 of its pixels are above 0.97 in any colour.
+3. Of each set the 14 photos with the most such tiles are taken.
+4. In each photo the 60 tiles with the most own colour detail are tried.  Whether a tile is used is decided on brightness alone: the photo and the shown picture must agree there
+   (0.80 of the brightness detail between 0.03 and 0.11 explained, 0.20 between 0.11 and 0.21, as in ../../real/softness.py).  Colour agreement is never used to choose.
+5. A photo with fewer than 12 usable tiles is reported and left out of the middle values.
+6. Noise: up to 30 tiles, drawn at random, whose shown brightness detail (rms, 0.06 to 0.20) is 0.02 to 0.08 of white.
+7. Photos whose screen pixels are more than 3 camera pixels wide (../../real/results/match.txt) are reported apart, as in ../../real/match.py.
+
+ADDED AFTER THE RESULTS WERE SEEN
+8. Where the coarsest colour detail came through at less than 0.4 or more than 1.4 times what the photo's own mix says, the colour fit of that photo and colour is counted as failed and left out
+   (iphone_1_0085 both, white snow under strong moire; iphone_2_0077 Cr; iphone_3_0070 Cb; pair_03_0031 Cr).  Their numbers stay in the .jsonl files.
+9. The rounding of the files turned out to spoil the plain fit in linear light above 0.1 cycles a pixel (test.txt).  steps.py was written for that while only two photos had been
+   looked at with the plain fit.  The whole run was done after it was finished.

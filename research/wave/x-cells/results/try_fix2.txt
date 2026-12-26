@@ -1,0 +1,10 @@
+D 3.5/1.0 seed 1          was: accepted False, data bits wrong 0, passes 80, carried 0.9225, wrong and very sure 74 data 10 parity, ripples 0, loud 0
+D 3.5/1.0 seed 1    loud only: accepted True, data bits wrong 0, passes 16, carried 0.9229, wrong and very sure 46 data 4 parity, ripples 0, loud 21
+D 3.5/1.0 seed 1 ripples only: accepted True, data bits wrong 0, passes 9, carried 0.9239, wrong and very sure 16 data 5 parity, ripples 6, loud 0
+D 3.5/1.0 seed 1         both: accepted True, data bits wrong 0, passes 9, carried 0.9240, wrong and very sure 16 data 3 parity, ripples 6, loud 3
+D 3.5/1.0 seed 2          was: accepted False, data bits wrong 0, passes 80, carried 0.9237, wrong and very sure 70 data 10 parity, ripples 0, loud 0
+D 3.5/1.0 seed 2    loud only: accepted True, data bits wrong 0, passes 6, carried 0.9242, wrong and very sure 42 data 4 parity, ripples 0, loud 20
+D 3.5/1.0 seed 2 ripples only: accepted False, data bits wrong 0, passes 80, carried 0.9250, wrong and very sure 27 data 7 parity, ripples 5, loud 0
+D 3.5/1.0 seed 2         both: accepted True, data bits wrong 0, passes 6, carried 0.9251, wrong and very sure 23 data 3 parity, ripples 5, loud 4
+A 4.0/1.0 seed 1          was: accepted True, data bits wrong 0, passes 8, carried 0.9633, wrong and very sure 15 data 18 parity, ripples 0, loud 0
+A 4.0/1.0 seed 1    loud only: accepted True, data bits wrong 0, passes 8, carried 0.9636, wrong and very sure 8 data 18 parity, ripples 0, loud 11

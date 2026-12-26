@@ -1,0 +1,14 @@
+MEASURED from what real iPhones wrote in close-up photos that others have published (../nearer/edges.jsonl): the time and the ISO each chose, by how bright the scene was.
+
+160 photos, {'iPhone 16 Pro Max': 44, 'iPhone 16 Pro': 16, 'iPhone 17 Pro Max': 45, 'iPhone 15 Pro': 54, 'iPhone 13 Pro Max': 1}
+
+brightness  3 to  4:   4 photos, 1/34 s in the middle, from 1/28 to 1/40, ISO 1000 to 1600
+brightness  4 to  5:   1 photos, 1/60 s in the middle, from 1/60 to 1/60, ISO 1250 to 1250
+brightness  5 to  6:   1 photos, 1/60 s in the middle, from 1/60 to 1/60, ISO 400 to 400
+brightness  6 to  7:   7 photos, 1/60 s in the middle, from 1/60 to 1/68, ISO 320 to 400
+brightness  7 to  8:   8 photos, 1/110 s in the middle, from 1/60 to 1/146, ISO 200 to 500
+brightness  8 to  9:  33 photos, 1/120 s in the middle, from 1/60 to 1/121, ISO 80 to 200
+brightness  9 to 10:  41 photos, 1/120 s in the middle, from 1/99 to 1/246, ISO 64 to 125
+brightness 10 to 11:  21 photos, 1/121 s in the middle, from 1/47 to 1/166, ISO 16 to 50
+brightness 11 to 12:  19 photos, 1/258 s in the middle, from 1/184 to 1/336, ISO 40 to 40
+brightness 12 to 13:  25 photos, 1/429 s in the middle, from 1/340 to 1/654, ISO 40 to 40

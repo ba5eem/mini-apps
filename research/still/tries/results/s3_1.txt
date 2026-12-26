@@ -1,0 +1,8 @@
+h15 linear, known cells only: info 0.7144
+h15 linear 0.7124
+round 0: known cells teach 0.7731
+round 1: known cells teach 0.6679
+round 2: known cells teach 0.6874
+round 3: known cells teach 0.6198
+rate 0.72: 104489 bytes READ after 1 rounds, 5 s [0.868]
+rate 0.76: 110296 bytes READ after 1 rounds, 8 s [0.808]

@@ -1,0 +1,9 @@
+SIMULATED.  Pretend photos at the 2x button (E36), made by harsh.py from fresh random bytes (/dev/urandom), read by ../read.py in its
+own process and compared by `cmp`, 23 December 2026.  One photo per line: nothing here is a rate.  This was run by the author of the
+reader, not by the separate checker who wrote harsh.py.  Effects that are sizes in camera pixels are twice those in results.txt.
+
+rung   bytes file  result    rounds  effects | pretend.py options
+e      92876 .heic identical      2  none | --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8 --seed 52
+n      85133 .heic identical      5  desk=1 uneven=0.15 window=0.03 shake=2.0 chroma=2.0 core=0.02 lumcurve=0.8 local=0.2 edge=4.0 | --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --quality 80 --seed 51
+f     101586 .heic NOT READ      14  edge=4.0 | --sub 2 --m 6.6 --blur 2.5 --noise 0.04 --contrast 0.8 --seed 54
+e      92876 .heic NOT READ      14  desk=1 uneven=0.15 window=0.03 shake=2.0 chroma=2.0 core=0.02 lumcurve=0.8 local=0.2 edge=3.0 | --sub 2 --m 6.0 --blur 1.5 --noise 0.04 --rescale 0.8707 --quality 80 --seed 53

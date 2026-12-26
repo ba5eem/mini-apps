@@ -2,3 +2,9 @@ node_modules
 xcuserdata/
 DerivedData/
 .DS_Store
+__pycache__/
+.venv/
+# RAW photos of the test picture are 12 to 75 MB each. By the owner's choice they stay on the computer that has
+# them, and what was measured from them is committed (research/photos/README.md). Take this line out only if the
+# owner asks for them to be kept here too.
+research/photos/**/*.[dD][nN][gG]

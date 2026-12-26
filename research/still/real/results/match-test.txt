@@ -1,0 +1,10 @@
+SIMULATED photos (results/calibrate-sharpen.txt): what was put in, and what this finds
+  put in: blur 0.5 sharpening 0.6   found: blur 0.45 sharpening 0.4
+  put in: blur 0.7 sharpening 0.6   found: blur 0.70 sharpening 0.6
+  put in: blur 1.0 sharpening 0.6   found: blur 0.90 sharpening 0.4   (no grid seen)
+  put in: blur 0.5 sharpening 1.2   found: blur 0.45 sharpening 0.8
+  put in: blur 0.7 sharpening 1.2   found: blur 0.65 sharpening 1.0
+  put in: blur 1.0 sharpening 1.2   found: blur 0.95 sharpening 1.0   (no grid seen)
+  put in: blur 0.5 sharpening 2.0   found: blur 0.50 sharpening 1.4
+  put in: blur 0.7 sharpening 2.0   found: blur 0.65 sharpening 1.6
+  put in: blur 1.0 sharpening 2.0   found: blur 1.00 sharpening 2.0   (no grid seen)

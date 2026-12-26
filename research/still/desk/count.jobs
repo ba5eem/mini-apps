@@ -1,0 +1,73 @@
+# What will be counted, written down before anything of it was run.  Every line is run once, and every line is reported, read or not.
+# A line that ends by signal 9 (the computer ran out of memory) is not a result and is run again; it stays in count.jsonl and says so.
+# SEED RUNG SCREEN CAMERA PHOTOS words (trial.py says what they stand for).  Seeds that no list here had before.
+
+# A. A careful lens, a hand, and a screen without the flaws of flaws.py
+3001 p100 desk24 main20 1
+3002 p100 desk24 main20 1
+3003 p100 desk24 main15 1
+3004 p100 desk24 main15 1
+3005 p100 desk27 main20 1
+3006 p100 desk27 main20 1
+3007 p100 desk27 main15 1
+3008 p100 desk27 main15 1
+# B. All the camera's flaws together and all the likely flaws of a cheap monitor together
+3011 p100 desk24 main20 1 all cheap
+3021 p100 desk24 main15 1 all cheap
+3031 p100 desk27 main20 1 all cheap
+3041 p100 desk27 main15 1 all cheap
+3012 p100 desk24 main20 1 all cheap
+3022 p100 desk24 main15 1 all cheap
+3032 p100 desk27 main20 1 all cheap
+3042 p100 desk27 main15 1 all cheap
+3013 p100 desk24 main20 1 all cheap
+3023 p100 desk24 main15 1 all cheap
+3033 p100 desk27 main20 1 all cheap
+3043 p100 desk27 main15 1 all cheap
+3014 p100 desk24 main20 1 all cheap
+3024 p100 desk24 main15 1 all cheap
+3034 p100 desk27 main20 1 all cheap
+3044 p100 desk27 main15 1 all cheap
+# C. TVs.  Input set to PC, with one real pixel to a cell (an old 1080p set) and two each way (4K)
+3051 p100 tv43 main20 1 all tvpc
+3052 p100 tv43 main20 1 all tvpc
+3053 p100 tv43 main15 1 all tvpc
+3054 p100 tv43x4 main20 1 all tvpc
+3055 p100 tv43x4 main20 1 all tvpc
+3056 p100 tv43x4 main15 1 all tvpc
+#    As they come out of the shop: colour sent at half, edges drawn too strong, 3% cut off
+3057 p100 tv43 main20 1 all tv
+3058 p100 tv43 main15 1 all tv
+3059 p100 tv43x4 main20 1 all tv
+3060 p100 tv43x4 main15 1 all tv
+#    A 4K TV that enlarges a picture of 1920 x 1080 by itself, blended or plainly repeated, as in its own browser
+3061 p100 tv43 main20 1 all tvpc up=2
+3062 p100 tv43 main15 1 all tvpc up=2
+3063 p100 tv43 main20 1 all tvpc repeat=2
+# D. The bad sizes of every flaw of a monitor together
+3071 p100 desk24 main20 1 all bad
+3072 p100 desk24 main15 1 all bad
+3073 p100 desk24 main20 1 all bad
+3074 p100 desk24 main15 1 all bad
+3075 p100 desk27 main20 1 all bad
+3076 p100 desk27 main15 1 all bad
+# E. Other phones
+3081 p100 desk24 main16 1 all cheap
+3082 p100 desk24 main12 1 all cheap
+3083 p100 desk24 main13p 1 all cheap
+3084 p100 desk24 main16 1 all cheap
+3085 p100 desk24 main12 1 all cheap
+# F. Finer monitors: 27 inches at 1440p, and 4K at 200%
+3091 p100 desk27q main20 1 all cheap
+3092 p100 desk27q main15 1 all cheap
+3093 p100 desk27q main20 1 all cheap
+3094 p100 desk27q main15 1 all cheap
+3095 p100 desk27x4 main20 1 all cheap
+3096 p100 desk27x4 main15 1 all cheap
+# G. A cell that is not a whole number of real pixels: a laptop at 125%, a 27-inch 4K monitor at 150%; drawn hard, and blended
+3101 p100 laptop125 main15 1 all cheap zoom=1.25
+3102 p100 laptop125 main15 1 all cheap zoom=1.25
+3103 p100 laptop125 main15 1 all cheap soft=1.25
+3104 p100 desk27x15 main15 1 all cheap zoom=1.5
+3105 p100 desk27x15 main15 1 all cheap zoom=1.5
+3106 p100 desk27x15 main15 1 all cheap soft=1.5

@@ -1,0 +1,54 @@
+How the reader ends is MEASURED; the photo is SIMULATED (8015 p100 exact close raw careful 1 dead=0 time=.025; for "second" seed 8601 with wild=1 lot=99).  python3 poison2.py WAY photo out.bin; the last lines of what it said.
+none: nothing spoilt.  After each: how often a sum was spoilt, and whether the bytes that came out are the right ones.
+== none
+  302.5 s  error-correcting code: holds; SHA-256 matches
+  302.5 s  round 7: the code tells 1.000
+{'rung': 'p100', 'passes': 186, 'rounds': 7, 'photos': [{'m': 5.7780434147027915, 'rung': 'p100', 'turns': 3, 'agree': 0.7445844112135283, 'errs': [0.5549872122762148, 0.13508486398511974, 0.6082306440362706]}], 'used': 1, 'seconds': 302.5}
+read 100128 bytes, SHA-256 matches
+real	5m4.310s
+0
+the right bytes
+== one
+      poisoned: one look 2
+  169.8 s  carried: 0.0823 (rate 0.6677) after look 1; spreads off by [0.91, 1.0, 0.91] and [0.0, 0.0, 0.0], levels by [0.84, 0.43, 0.83], 80 steps, unsure [0.248, 0.296, 0.251], coarse noise in green 0.0 times in the middle, 0.0 0.0 0.0 0.0 in the corners, 140625 cells whose sums were no numbers
+{'why': 'the sums broke down: LinAlgError, Eigenvalues did not converge (_linalg.py, line 150)'}
+not read
+real	2m54.525s
+2
+== minus
+  212.4 s  error-correcting code: does not hold; SHA-256 does not match
+  212.5 s  round 2: the code tells -0.000
+{'why': 'the sums broke down: LinAlgError, Eigenvalues did not converge (_linalg.py, line 150)'}
+not read
+real	3m37.074s
+3
+== late
+  168.8 s  error-correcting code: does not hold; SHA-256 does not match
+  168.8 s  round 2: the code tells -0.000
+{'why': 'the sums broke down: LinAlgError, Eigenvalues did not converge (_linalg.py, line 150)'}
+not read
+real	2m52.803s
+1
+== told
+  d = np.logaddexp(d / 2, np.log(0.03) + d / 16 - 0.5 * np.log(8)) if tail else d / 2
+{'why': 'the sums broke down: IndexError, tuple index out of range (pixels.py, line 685)'}
+not read
+real	3m33.326s
+1
+== first
+      poisoned: first 
+    2.7 s  the usual way found 0 things with four sides and the known cells of no code surely in them; looking for bent sides of any shape: 0 more
+{'why': 'no code in any of the photos', 'photos': [{'why': 'no code found'}]}
+not read
+real	0m4.980s
+1
+== second
+  159.1 s  error-correcting code: holds; SHA-256 matches
+  159.1 s  round 1: the code tells 1.000
+{'rung': 'p100', 'passes': 36, 'rounds': 1, 'photos': [{'m': 5.674278730190931, 'rung': 'p100', 'turns': 3, 'agree': 0.8426550170543355, 'errs': [0.2452917926063706, 0.06835619623343409, 0.29132759823296905]}, {'why': 'the sums broke down: ValueError, cannot reshape array of size 0 into shape (0,newaxis) (read.py, line 123)'}], 'used': 1, 'seconds': 159.1}
+read 100128 bytes, SHA-256 matches
+
+real	2m40.602s
+user	2m35.990s
+sys	0m3.814s
+the right bytes

@@ -17,6 +17,7 @@ Tiny apps, under 2 KB each once packed, put whole into a QR code, plus the websi
 - `site/` built output, committed, deployed to GitHub Pages
 - `reader/` the iPhone app (Xcode project, SwiftUI, iOS 18, no packages). Needs a Mac to build. `reader/TESTING.md` is the phone checklist.
 - `docs/` research, positioning and the design direction
+- `research/` the work on much bigger codes (the goal: 100 KB in one still picture 375 pixels wide). Simulations, a test picture for real screens with a script that reads photos of it, real photos, notes, sources, and a numbered log. Start at `research/README.md`. None of it is built into the site or the app, and none of it is a claim about what Bitzy does today.
 
 ## Commands
 
@@ -43,6 +44,7 @@ npm run deploy
 - The `/idea/` page sends nothing itself. It opens GitHub's own form (`.github/ISSUE_TEMPLATE/app-idea.yml`, label `app idea`) with the answers filled in; keep the field names in the page and the form the same. Anything that posts for the visitor would need a server and a secret, so ask first.
 - Colour codes are research. Say so wherever they appear, and keep the `/color/` page's "Not known yet" list true.
 - Only claim what works today. See "What it must not claim yet" in `docs/research-and-positioning.md`.
+- Research is kept, all of it: scripts, results as they came out, dead ends and sources, in `research/`. Give every experiment a numbered entry in `research/log.md` and say whether each number is measured, simulated or computed. Don't overwrite an old result; add a new one. The original photos are kept in `research/photos/` too (the owner's choice), and they are public for good once pushed, so run `python3 research/chart/place.py` on them before committing: none may say where it was taken. RAW files (`.dng`) stay out of the repository, which is the owner's choice too and which `.gitignore` sees to: don't add one unless the owner asks.
 - No analytics, cookies, trackers or third-party scripts on the site.
 - iPhone app: Explore reads only the bundled `Explore.json`; it must not fetch anything. Keep the bundle identifier, the `miniapp:` address and the saved-data keys. Don't weaken the network block in `PlayerView.swift`. No outside packages.
 - Tiny apps: no network, no outside files, top 120 px left clear, `localStorage` wrapped in `try`/`catch`.

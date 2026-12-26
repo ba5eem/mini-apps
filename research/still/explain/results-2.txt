@@ -1,0 +1,69 @@
+The mended verdict of explain.py on new pretend photos, 23 December 2026.  Everything here is SIMULATED: photos made by photos2.py.  One try each.
+The true fault of each photo was written into photos2.py before the tool was run on it.  Lamps, fingers and grease lie in other places, and have other sizes and
+strengths, than those in check/.  "bits": what the tool says the photo carries, each cell judged alone, and if its neighbours were known; 0.67 is needed.
+"Reader": ../nearer/read.py, run by itself and told nothing, stopped after 420 s (grease-two after 280 s); "-": not run.  "close" is ../nearer/close.py, "other" is ../other-camera/camera.py.
+The first version's results are in results.txt and check/results.txt, and stay as they are.
+
+1. New photos, tried once, after the tool was written.  Right about the true fault: 15 of 15; two of those answers also had something amiss, and section 4 has two wrong answers
+photo (camera, screen) | true fault | what the tool said | right or wrong | reader
+none-mac (close, exact Mac) | nothing | none seen (likely); bits 0.83 to 0.93 | RIGHT | read, by --read
+none-other (other, tablet) | nothing | none seen (likely); bits 0.84 to 0.92 | RIGHT | -
+lamp-low-right (close, exact Mac) | a lamp mirrored down and right of the middle, 0.9 of white | a lamp or a window mirrored in the screen, at the right side, below its middle (likely); 3.1 times the light expected there; bits 0.76 to 0.85 | RIGHT, place too | read, after 240 s and 8 rounds (a good photo takes 1)
+lamp-tube (other, tablet) | a long lamp mirrored across the upper left, 1.2 of white | a lamp or a window mirrored in the screen, at the top edge, left of its middle (likely), about 255 by 90 cells; bits 0.69 to 0.76, "little or nothing to spare" | RIGHT, place too | -
+finger-top (close, exact Mac) | a finger over the top edge, left of its middle | something in front of the code, such as a finger, at the top edge, left of its middle (likely); bits 0.78 to 0.87 | RIGHT, place too | read, 136 s
+finger-corner-other (other, tablet) | a finger over the bottom right corner | the reader can't find the code (sure), because of something in front of it, such as a finger, at the bottom right corner; bits 0.81 to 0.88 | RIGHT, place too | not read, stopped after 3 s: it sees no frame
+finger-inside (close, exact Mac) | something dark on the middle of the code, touching no edge | something in front of the code, such as a finger, at the middle (likely); bits 0.70 to 0.79 | RIGHT, place too | -
+grease-two (close, exact Mac) | two greasy patches, up and right of the middle, and down at the left | finger marks or grease, at the bottom left corner (likely), and also up and right of the middle; bits 0.73 to 0.78 | RIGHT, both places | not read in 280 s: 5.5% of the bits still unsure after 12 rounds
+small-other (other, tablet) | nothing in the shot; an app made it 1280 pixels wide | the file was made smaller (likely): "send the original file"; the code fills 73% of the short side | RIGHT | -
+bright-shaken (other, tablet) | two: 2.3% of the sensor full, and a smear 19 pixels long | shake (a guess), 23 pixels long, and blown out in the middle; "leave the screen as bright as it is", and take the exposure down | RIGHT, both named | -
+dark (close, exact Mac) | too dark, noise .066 | too dark or noisy (likely), noise .062; bits 0.53 to 0.60 | RIGHT | -
+far (close, exact Mac) | too far: the code fills 30% of the short side of a full-size photo | too far (likely): "go nearer"; but also: soft everywhere, "wipe the lens" | RIGHT, with a false second cause (mended afterwards, see 3) | -
+bytes-sideways (close, exact Mac) | nothing; a p100 code whose bytes are not the page's, a quarter turn | other bytes than the page's (sure); 0.97 of the known cells agree | RIGHT | -
+usual-lamp (other, a Mac at its usual setting) | a screen that shrinks the page, and a lamp mirrored in the top right corner | a lamp or a window mirrored in the screen, at the top right corner (likely); bits 0.68 to 0.75; the screen is named in the report but not in the verdict | RIGHT about the lamp; the screen left out of the verdict (mended afterwards, see 3) | -
+no-code (made here) | no code: a wall of small coloured tiles | no code found (a guess).  four200 stood out 9 times on the way and was thrown out, because the cells round about didn't agree; the JSON names no code | RIGHT | -
+
+2. The photos used while the tool was being mended (so they prove little)
+try-none | nothing | none seen (likely); bits 0.92 to 0.95
+try-lamp-weak | a lamp, 0.35 of white, up and right of the middle | a lamp or a window mirrored in the screen, up and right of the middle (likely); bits 0.86 to 0.91
+try-lamp-strong | a lamp, 1.8 of white, up and left of the middle | the same, up and left of the middle (likely); bits 0.75 to 0.81.  Turned a quarter: down and left of the middle, as it then stands
+try-finger-corner | a finger over the bottom left corner | something in front of the code, at the bottom left corner (likely); bits 0.89 to 0.92
+try-finger-side | a finger over the middle of the right side | the same, at the middle of the right side (likely); bits 0.85 to 0.90
+try-grease | one greasy patch, down and left of the middle | finger marks or grease, down and left of the middle (likely); bits 0.79 to 0.81
+try-small | an app made it 1536 pixels wide | the file was made smaller (likely)
+try-bright-shaken | blown out (3.3% of the sensor full), and shaken | at first blown out only; after the rule that one hides the other: blown out, and shake (20 pixels)
+try-bright-wild | the same with a smear of about 50 pixels | the reader can't find the code (sure).  At first the reason given was "soft at the edges", wrongly, because places that are all white were taken for sharp; those are now left out.  Not run again
+try-bytes | a p100 code with other bytes | other bytes than the page's (sure)
+try-none with its top cut off | the code runs out at the top | the reader can't find the code (sure), because it is cut off at the top, 3% of its cells
+
+3. What section 1 showed to be amiss, and what was done.  The photos had then been seen, so the second answers prove little
+far | "soft everywhere" was named beside "too far", because the blur was measured against small cells | when a photo is too far, blur and shake are now judged as in a photo from near.  Run again with --failed: too far (likely) alone, "go nearer"
+usual-lamp | the screen was not in the verdict | it is now named beside anything else when there is little to spare.  Run again with --failed: the lamp, and also the screen shrinks the page
+memory | the tool kept each photo's data until it ended, and was stopped by the machine at 4.5 GB on the fifth photo of a list | it now lets go of each photo before the next (2.4 GB at most over three photos)
+
+4. Two photos made after that, to try answers that nothing above had called for
+grain-patch (close, exact Mac) | strong grain in one patch, down and left of the middle, and nowhere else; the tool has no name for that | first: finger marks or grease, down and left of the middle (likely), and "wipe the screen": WRONG about the cause, right about the place
+  Then a rule was added: grease spreads the light but adds nothing that can't be explained, so a patch with more than 1.35 times the usual leftover isn't called grease.  Again: something I can't name, down and left of the middle (a guess), 4.4 times the usual leftover.  grease-two was run again under the new rule and is still finger marks or grease, in both places
+four200 (made by check/photos.py) | nothing; another code of the page | the right code, but told that the reader had failed it said that the reader can't find the code: WRONG, because nearer/read.py doesn't know this code and its finder says nothing about it.  Mended: it now says so, and "can't tell", as no bits are counted for this code.
+  Only the words were made again from the measurements, not the photo.  No close.py command is printed for it
+
+5. Told that the reader had failed (--failed), when it had not: does it ever say that all is well?
+none-mac | something I can't name (not sure at all): "by every measure here this photo is good, and yet it was not read"; it names the part with the fewest bits and the nearest cause as a guess, and says to keep the photo and take three more
+The same question was put to the saved measurements of the photos above (the verdict alone was made again): it never said that nothing needs changing.
+--corners, each corner given about 11 pixels off: on finger-corner-other the code was found by them, and the finger was named as before.  On finger-top they were not needed, as the finder found the code
+--read was run on two photos: none-mac was read ("Nothing wrong with it"), and finger-corner-other was not (the finger is named)
+
+6. Files (small made-up ones): cut in half, empty, words named .jpg, a .dng that can't be opened, one that isn't there, and one with an invented position in its name
+Each of the first five gets its line and the next one is looked at.  The invented position inside the file that was cut in half was announced before the opening failed.  The one with a
+position in its name is called "photo 6", and neither the words nor the JSON hold the name.  A photo open for 3 seconds is printed as "open 3.0 s"
+
+Time: 24 to 64 s a photo in section 1 (8 s where the bytes were others), 84 s for the one with --corners, on a machine that was busy with other work; --read comes on top.
+
+What this does not show
+  Whether any of it holds for a real photo.  The blocks stand off so clearly because pretend light is smooth: where nothing was wrong the light of a block was within 2 to 4% of its surroundings with
+  the "close" camera.  With the "other" one it was up to 13% in the top right corner of none-other, small-other and bright-shaken: three blocks there were past the limit, which was 7%, and it takes four to be
+  reported.  So none-other was nearly a false alarm.  The limit is now 10%, which leaves one block there.
+  That is a limit chosen after seeing the photos.  A real screen and a real phone will be rougher.
+  The same hand made these photos and the tool, and the kinds of fault were known from check/results.txt.  Someone else should try to mislead it again.
+  How the last version does on all of section 1.  Rules, limits and words were changed after it (sections 3, 4 and the 10% above).  With the very last version only none-other, lamp-tube and try-lamp-weak were
+  run again, with the same answers, and finger-top and finger-corner-other with --corners.  far, usual-lamp, finger-corner-other, none-mac, grease-two and try-finger-side were run again with versions in between.  The others were not run again.
+  Not tried: a real .dng; m and two100 at all, and k100 since the rewrite; "a darker patch of the screen"; a thing that covers a third of the code or more; a finder that finds the code but whose known cells agree badly.

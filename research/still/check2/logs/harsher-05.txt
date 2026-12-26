@@ -1,0 +1,47 @@
+m   67713 .heic    identical rounds  1  carried first 0.7898 last 0.7898   4.85 MB  disc=1 | --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8 --quality 60
+
+The maker said:
+  saved at quality 60, 4.85 million bytes
+  m 67713 bytes, seed 1793381187, turned 1.50, tipped [4.0, -3.0], m 6.600, clipped 0.0000, file 4851342 bytes  (simulation)
+
+The reader said:
+    2.6 s  opened 4032 x 3024, ordinary photo
+    9.8 s  frame: 6.59 camera pixels to a cell, sides fit to 0.027 cells: code m, 0 quarter turns, known cells agree 0.739
+    9.8 s  taken close: averaging over 1.68 camera pixels
+   13.3 s  places, order 2: moved 0.0627 cells, left over [0.171, 0.131, 0.163]
+   15.4 s  places, order 2: moved 0.0069 cells, left over [0.159, 0.13, 0.158]
+   17.3 s  places, order 2: moved 0.0010 cells, left over [0.159, 0.13, 0.157]
+   19.6 s  places, order 3: moved 0.0044 cells, left over [0.159, 0.13, 0.157]
+   21.3 s  places, order 3: moved 0.0006 cells, left over [0.159, 0.13, 0.157]
+   22.7 s  places, order 4: moved 0.0045 cells, left over [0.159, 0.13, 0.157]
+   24.5 s  places, order 4: moved 0.0013 cells, left over [0.159, 0.13, 0.157]
+   29.2 s  first guesses: known cells wrong [0.248, 0.139, 0.234]
+   40.7 s  places, order 5: moved 0.0045 cells, left over [0.081, 0.068, 0.08]
+   47.5 s  places, order 5: moved 0.0006 cells, left over [0.081, 0.068, 0.08]
+   54.6 s  again: known cells wrong [0.255, 0.146, 0.237]
+   71.3 s  places, order 6: moved 0.0036 cells, left over [0.081, 0.068, 0.079]
+   79.6 s  places, order 6: moved 0.0005 cells, left over [0.081, 0.068, 0.079]
+   89.5 s  again: known cells wrong [0.258, 0.147, 0.241]
+   94.0 s  error-correcting code: does not hold; SHA-256 does not match
+  103.2 s  a repeat of 0.4700 cycles a cell stands out 1.3 times: left alone
+         carried: 0.7398 of the bits (the code needs a little more than 0.7)
+         carried: 0.7898 of the bits (the code needs a little more than 0.7)
+  119.3 s  error-correcting code: holds; SHA-256 matches
+  119.4 s  round 1: 0.0% of the bits are still unsure
+FACTS {'m': 6.585280791909222, 'rung': 'm', 'turns': 0, 'agree': 0.7392103726715399, 'errs': [0.25807951639153687, 0.14671006742617995, 0.24122297140199953], 'passes': 42, 'rounds': 1, 'seconds': 119.4}
+files opened outside the system folders:
+  ./inside.py
+  .
+  /home/user/mini-apps
+  .../truth
+  .../photos
+  ./still
+  ./still/read.py
+  still
+  ./still/cellcode.py
+  ./still/../wave
+  ./still/../wave/ldpc.py
+  ./still/talk.py
+  IMG_18942.heic
+  out.bin
+reader: read.py 9be64a9a, talk.py 91b484aa, cellcode.py a0671925, ldpc.py 7d2b9f4c

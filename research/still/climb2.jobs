@@ -1,0 +1,24 @@
+dng ihgf --sub 2 --m 3.3 --blur 1.0
+heic ihgf --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+dng hgfe --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707
+heic hgfe --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+dng hgfe --sub 2 --m 3.3 --blur 1.5
+heic gfe --sub 2 --m 3.3 --blur 1.5 --contrast 0.8
+dng gfedmc --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707
+heic fedmc --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 --contrast 0.8
+dng ihgf --sub 2 --m 3.3 --blur 0.7
+heic ihgf --sub 2 --m 3.3 --blur 0.7 --contrast 0.8
+dng ihgfe --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707
+heic ihgfe --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 --contrast 0.8
+dng fedmcb --sub 2 --m 3.3 --blur 2.0
+heic edmcb --sub 2 --m 3.3 --blur 2.0 --contrast 0.8
+dng dmcba --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707
+heic mcba --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 --contrast 0.8
+dng ihgfe --sub 2 --m 3.3 --blur 1.3
+heic hgfe --sub 2 --m 3.3 --blur 1.3 --contrast 0.8
+dng gfedm --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707
+heic fedm --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707 --contrast 0.8
+dng mcba --sub 2 --m 3.3 --blur 2.5
+heic cba --sub 2 --m 3.3 --blur 2.5 --contrast 0.8
+dng mcba --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707
+heic cba --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 --contrast 0.8

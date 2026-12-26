@@ -1,0 +1,17 @@
+What a Mac's re-scaling might cost.  SIMULATION ONLY, with a guess at how a Mac blends pixels.
+
+Bits a cell, read by check.py from pretend RAW photos (blur 1.5, noise 0.02) of a 375 x 375 picture, one cell to a
+page pixel.  "usual": the screen says 1470 x 956 and shrinks what the page drew to 0.8707 of its size.
+"exact": the screen says 1280 x 832 and every cell is 2 x 2 real pixels.  Each pair is from the same distance.
+The second pair is the same again as if the camera had twice the pixels each way, with the same blur and noise
+in each pixel, which no real camera quite has.  half and few are the two readers (see README.md).  KB is for a
+375 x 375 picture, by the usual formula.
+
+                                            setting   camera pixels         64    512  4,096    best    KB     few: best    KB
+                                                          to a cell
+a 12-megapixel photo from close up          usual              3.99       5.85   6.95   6.95    6.95    96          6.51    89
+                                            exact              4.58       6.00   8.93  10.48   10.48   144          9.97   137
+twice the camera pixels each way            usual              7.99       6.00   8.60   9.71    9.71   133          9.23   127
+                                            exact              9.17       6.00   9.00  11.94   11.94   164         11.92   164
+
+100 KB in a 375 x 375 picture needs 7.27 bits a cell.

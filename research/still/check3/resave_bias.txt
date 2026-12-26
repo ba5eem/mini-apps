@@ -1,0 +1,11 @@
+SIMULATED.  resave_bias.py on one pretend photo that was never saved with loss (1x, exact setting, blur 1.0).
+code             saved at quality 80:  232542 bytes, changed the numbers by 12.42 of 255 on average; found by the method: 79
+code             saved at quality 70:  187392 bytes, changed the numbers by 12.50 of 255 on average; found by the method: 70
+code             saved at quality 60:  142951 bytes, changed the numbers by 12.70 of 255 on average; found by the method: 60
+code             saved at quality 50:   93288 bytes, changed the numbers by 13.29 of 255 on average; found by the method: 51
+code             saved at quality 40:   55298 bytes, changed the numbers by 14.29 of 255 on average; found by the method: 40
+white beside it  saved at quality 80:  162182 bytes, changed the numbers by 2.01 of 255 on average; found by the method: 80
+white beside it  saved at quality 70:  114322 bytes, changed the numbers by 2.09 of 255 on average; found by the method: 70
+white beside it  saved at quality 60:   67368 bytes, changed the numbers by 2.27 of 255 on average; found by the method: 61
+white beside it  saved at quality 50:   22959 bytes, changed the numbers by 2.69 of 255 on average; found by the method: 52
+white beside it  saved at quality 40:    1402 bytes, changed the numbers by 2.95 of 255 on average; found by the method: 40

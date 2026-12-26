@@ -1,0 +1,216 @@
+============================================================
+MEASURED photos-14pro.jsonl 14 photos used of 14
+sigma in camera pixels.  Y: brightness.  Cr (red minus brightness), Cb (blue minus brightness): the photo's own colour numbers, put right by the tests.  x: the colour fit failed (rule 8), left out below.
+half: the Gaussian that is down to a half where the measured curve is.  extra: what colour is smoothed more than brightness.  in light: the plain fit in light, for comparison (weak: see notes.md)
+photo                              tiles |    Y    Cr    Cb | half Cr  Cb | extra Cr  Cb | in light R-Y  B-Y | strong tiles Cr Cb  weak Cr Cb | across Cr Cb  down Cr Cb | not explained, % of white, .05-.10: Y R-Y B-Y  .10-.20: Y R-Y B-Y | bits a cell at 6  5  4.4  4 px
+iphone_3_0011                        51  | 1.08  3.36  3.11 | 3.40 3.01   |  3.18  2.92 |    1.96  2.18    |     3.36 3.04    3.29 3.27     |     x    x      x    x  |   1.05 1.28 1.20    1.61 0.93 0.89  |   7.9   7.0   6.2   5.6
+iphone_1_0040                        51  | 1.00  3.80  3.31 | 3.45 2.95   |  3.67  3.16 |    2.44  2.38    |     3.56 3.13    3.88 3.56     |     x    x      x    x  |   1.17 1.70 1.15    1.39 1.08 1.05  |   7.3   6.1   5.3   4.7
+iphone_3_0049                        41  | 1.40  3.90  3.49 | 3.41 3.10   |  3.64  3.20 |    2.06  2.14    |     3.78 3.58    4.06 3.47     |     x    x      x    x  |   0.91 1.09 0.81    1.08 0.93 0.68  |   7.8   6.5   5.5   4.7
+iphone_2_0023                        50  | 0.82  3.13  3.53 | 2.50 3.05   |  3.02  3.44 |    0.96  1.10    |     3.11 3.33    3.40 3.72     |  3.31 3.44   2.95 3.64  |   1.47 1.87 1.04    1.74 1.07 0.74  |   7.8   6.7   5.7   5.0
+iphone_2_0077                        46  | 1.02     x  4.02 |    x 3.49   |     x  3.89 |    1.38  3.18    |        x 4.06       x 4.10     |     x 4.04      x 3.98  |      x    x    x       x    x    x  |    x    x    x    x
+iphone_3_0071                        58  | 1.14  3.11  3.53 | 2.85 3.24   |  2.89  3.34 |    1.42  2.70    |     2.98 3.44    3.36 3.70     |  3.29 3.74   2.98 3.33  |   0.82 0.61 0.81    1.27 0.50 0.69  |   9.7   8.4   7.3   6.5
+iphone_1_0016                        57  | 1.24  3.44  3.56 | 3.45 3.19   |  3.21  3.33 |    2.56  2.48    |     3.53 3.64    3.40 3.56     |  3.60 3.40   3.29 3.58  |   1.07 0.90 0.90    1.36 0.94 0.90  |   8.4   7.0   6.0   5.2
+iphone_1_0000                        53  | 1.18  3.09  3.16 | 3.11 2.89   |  2.85  2.93 |    2.40  2.98    |     3.27 3.24    2.93 3.07     |  3.18 3.13   3.00 3.09  |   1.17 0.99 0.87    1.48 0.94 0.79  |   8.9   7.8   6.9   6.2
+iphone_1_0015                        47  | 1.18  3.38  3.47 | 3.13 3.01   |  3.16  3.26 |    2.12  2.54    |     3.38 3.49    3.31 3.47     |  3.49 3.47   3.18 3.42  |   0.79 1.20 0.70    1.15 0.89 0.58  |   9.2   7.9   6.9   6.1
+iphone_2_0040                        48  | 0.84  4.62  4.46 | 3.57 4.19   |  4.54  4.38 |    2.24  3.34    |     4.30 5.10    4.90 4.24     |  4.90 4.20   4.26 4.54  |   1.00 1.62 0.88    1.39 1.56 0.88  |   6.2   5.0   4.3   3.9
+iphone_3_0070                        56  | 1.20  2.48     x | 2.41    x   |  2.17     x |    0.98  1.48    |     2.50    x    2.57    x     |  2.55    x   2.41    x  |      x    x    x       x    x    x  |    x    x    x    x
+iphone_1_0011                        37  | 1.16  3.78  2.84 | 4.07 2.53   |  3.60  2.59 |    3.36  1.48    |     3.96 2.75    3.22 3.18     |  4.26 3.24   3.82 2.52  |   0.99 0.80 0.78    1.49 0.96 0.65  |   9.7   8.4   7.4   6.7
+iphone_2_0008                        47  | 1.28  2.91  3.31 | 2.48 3.01   |  2.61  3.05 |    1.50  1.76    |     2.82 3.11    3.13 3.38     |  3.00 3.33   2.75 3.18  |   1.48 2.02 1.21    1.57 1.09 0.80  |   7.9   6.9   6.1   5.4
+iphone_1_0085                        47  | 1.04     x     x |    x    x   |     x     x |    1.70  1.98    |        x    x       x    x     |     x    x      x    x  |      x    x    x       x    x    x  |    x    x    x    x
+middle of the photos (a tenth below, a tenth above)
+  sigma Y            1.15 (0.89 to 1.27)   14 photos
+  sigma Cr           3.37 (2.93 to 3.89)   12 photos
+  sigma Cb           3.48 (3.12 to 3.97)   12 photos
+  half Cr            3.26 (2.49 to 3.56)   12 photos
+  half Cb            3.03 (2.90 to 3.46)   12 photos
+  extra Cr           3.17 (2.64 to 3.66)   12 photos
+  extra Cb           3.23 (2.92 to 3.84)   12 photos
+  in light, R-Y      2.01 (1.10 to 2.52)   14 photos
+  in light, B-Y      2.28 (1.48 to 3.12)   14 photos
+  strong third Cr    3.37 (2.83 to 3.94)   12 photos
+  strong third Cb    3.39 (3.05 to 4.02)   12 photos
+  weak third Cr      3.33 (2.95 to 4.04)   12 photos
+  weak third Cb      3.51 (3.19 to 4.06)   12 photos
+  across Cr          3.31 (2.91 to 4.39)   9 photos
+  across Cb          3.44 (3.22 to 4.07)   9 photos
+  down Cr            3.00 (2.68 to 3.91)   9 photos
+  down Cb            3.42 (2.98 to 4.09)   9 photos
+  noise .05-.10 Y    1.05 (0.82 to 1.47)   11 photos
+    R-Y              1.20 (0.80 to 1.87)   11 photos
+    B-Y              0.88 (0.78 to 1.20)   11 photos
+  noise .10-.20 Y    1.39 (1.15 to 1.61)   11 photos
+    R-Y              0.94 (0.89 to 1.09)   11 photos
+    B-Y              0.79 (0.65 to 0.90)   11 photos
+share that comes through, middle over photos (a tenth below, a tenth above)
+  brightness at 0.050: 1.06 (1.02 to 1.10)   0.086: 1.01 (0.91 to 1.08)   0.100: 0.96 (0.84 to 1.04)   0.125: 0.79 (0.69 to 0.93)   0.150: 0.60 (0.52 to 0.79)   0.200: 0.36 (0.26 to 0.53)   0.250: 0.20 (0.14 to 0.34)   0.300: 0.10 (0.06 to 0.19)
+  Cr         at 0.024: 0.89 (0.87 to 0.93)   0.046: 0.64 (0.60 to 0.77)   0.066: 0.40 (0.29 to 0.61)   0.086: 0.22 (0.12 to 0.39)   0.105: 0.10 (0.04 to 0.18)   0.125: 0.04 (0.00 to 0.08)   0.147: 0.02 (-0.03 to 0.06)   0.174: 0.00 (-0.07 to 0.03)   0.210: -0.01 (-0.06 to 0.01)
+  Cb         at 0.024: 0.90 (0.87 to 0.91)   0.046: 0.68 (0.61 to 0.71)   0.066: 0.45 (0.34 to 0.49)   0.086: 0.23 (0.13 to 0.27)   0.105: 0.09 (0.05 to 0.13)   0.125: 0.03 (0.01 to 0.07)   0.147: 0.01 (-0.00 to 0.04)   0.174: -0.00 (-0.02 to 0.02)   0.210: -0.00 (-0.08 to 0.01)
+not explained, power for each (cycle a pixel)^2 as an amplitude, % of white x pixel, middle over photos, at 0.020 0.030 0.050 0.070 0.100 0.125 0.150 0.175 0.200 0.250 0.300
+  Y    25.02 16.19 8.56 6.91 5.98 5.26 4.56 4.08 3.92 3.83 3.74
+  R-Y  45.77 24.71 12.00 8.29 4.59 2.95 2.96 3.09 3.26 3.70 4.39
+  B-Y  21.41 17.87 8.57 6.34 3.65 2.46 2.35 2.45 2.58 2.94 3.48
+share of the brightness detail that comes out as something else, in the third of the tiles with the most detail (power), .05-.10 and .10-.20:
+  Y    0.029 (0.023 to 0.035)   0.304 (0.217 to 0.535)
+  R-Y  0.030 (0.019 to 0.043)   0.064 (0.042 to 0.104)
+  B-Y  0.023 (0.015 to 0.031)   0.052 (0.038 to 0.212)
+COMPUTED ceiling, bits a cell, red green and blue together              cells of 6            5            4.4            4 camera pixels
+  as measured                                   7.9 (7.3 to 9.7)   7.0 (6.1 to 8.4)   6.1 (5.3 to 7.3)   5.4 (4.7 to 6.5)
+  the noise measure's own floor taken off       8.2 (7.4 to 10.0)   7.4 (6.3 to 8.8)   6.4 (5.5 to 7.9)   5.7 (4.9 to 7.2)
+  faults growing with the detail                5.4 (4.7 to 5.7)   4.3 (3.6 to 4.6)   3.5 (2.9 to 3.8)   3.0 (2.4 to 3.2)
+  brightness alone, as measured                 3.0 (2.9 to 3.5)   2.8 (2.7 to 3.3)   2.7 (2.5 to 3.1)   2.5 (2.4 to 2.9)
+============================================================
+MEASURED photos-xr13.jsonl 14 photos used of 14
+sigma in camera pixels.  Y: brightness.  Cr (red minus brightness), Cb (blue minus brightness): the photo's own colour numbers, put right by the tests.  x: the colour fit failed (rule 8), left out below.
+half: the Gaussian that is down to a half where the measured curve is.  extra: what colour is smoothed more than brightness.  in light: the plain fit in light, for comparison (weak: see notes.md)
+photo                              tiles |    Y    Cr    Cb | half Cr  Cb | extra Cr  Cb | in light R-Y  B-Y | strong tiles Cr Cb  weak Cr Cb | across Cr Cb  down Cr Cb | not explained, % of white, .05-.10: Y R-Y B-Y  .10-.20: Y R-Y B-Y | bits a cell at 6  5  4.4  4 px
+pair_19_0162                         52  | 0.74  3.53  3.58 | 3.48 3.39   |  3.45  3.50 |    3.80  3.92    |     3.51 3.64    3.51 3.56     |     x    x      x    x  |   1.04 0.41 0.37    1.99 0.55 0.53  |  11.3   9.8   8.7   7.8
+pair_15_0020                         49  | 0.74  3.62  3.80 | 3.30 3.69   |  3.54  3.73 |    3.60  3.82    |     3.64 3.86    3.62 3.72     |     x    x      x    x  |   1.07 1.07 1.22    1.75 1.00 0.98  |   7.6   6.5   5.6   5.0
+pair_03_0031                         57  | 0.70     x  3.58 |    x 3.16   |     x  3.51 |    3.26  3.96    |        x 3.76       x 3.53     |     x    x      x    x  |      x    x    x       x    x    x  |    x    x    x    x
+pair_15_0091                         59  | 1.06  2.36  2.68 | 3.07 3.06   |  2.11  2.46 |    1.76  3.90    |     2.39 2.75    2.30 2.57     |  2.52 2.84   2.11 2.45  |   0.71 0.51 0.74    1.20 0.52 0.83  |  11.5  10.6   9.8   9.2
+pair_02_0163                         55  | 0.64  1.58  2.41 | 2.52 3.07   |  1.45  2.32 |    3.44  1.84    |     1.43 2.02    2.11 2.45     |  1.89 2.30   1.50 2.16  |   0.75 0.45 0.94    1.01 0.50 0.91  |  11.9  11.1  10.5  10.1
+pair_15_0037                         52  | 0.72  2.41  2.05 | 2.78 2.44   |  2.30  1.91 |    1.60  1.86    |     2.25 2.09    2.45 2.05     |  2.64 2.20   2.11 1.81  |   0.72 0.42 0.52    1.12 0.48 0.64  |  12.4  11.4  10.7  10.1
+pair_01_0103                         54  | 0.64  2.57  2.91 | 3.11 3.04   |  2.49  2.84 |    2.28  3.20    |     2.68 2.84    2.77 2.91     |  2.48 3.00   2.91 3.00  |   0.56 0.56 0.38    0.85 0.67 0.46  |  13.2  12.4  11.6  10.9
+pair_17_0051                         58  | 0.58  2.20  1.78 | 2.65 2.56   |  2.13  1.68 |    1.80  2.06    |     2.07 1.92    2.23 1.61     |  2.50 2.02   1.83 1.53  |   0.63 0.76 0.65    0.98 0.78 0.79  |  12.3  11.4  10.8  10.2
+pair_00_0056                         55  | 0.72  2.27  2.11 | 2.98 2.65   |  2.16  1.99 |    2.34  2.46    |     2.11 2.07    2.18 2.14     |  2.48 2.25   1.89 2.00  |   0.67 0.96 0.61    1.02 0.89 0.55  |  11.3  10.5   9.9   9.4
+pair_04_0084                         44  | 0.84  2.45  3.31 | 3.09 3.48   |  2.31  3.20 |    2.16  1.60    |     2.27 3.36    2.41 3.18     |  1.92 3.51   2.77 3.29  |   0.98 1.44 0.78    1.40 1.00 0.56  |   9.4   8.6   7.8   7.3
+pair_19_0160                         57  | 0.66  2.09  2.41 | 2.45 2.63   |  1.98  2.32 |    1.76  1.68    |     2.11 2.39    2.11 2.48     |  2.11 2.43   2.14 2.43  |   0.71 0.57 0.63    1.03 0.64 0.69  |  11.9  11.0  10.4   9.8
+pair_17_0011                         54  | 0.80  2.89  2.82 | 3.13 2.89   |  2.77  2.70 |    1.22  1.62    |     2.84 2.84    2.95 2.80     |  2.73 2.80   2.91 2.80  |   0.83 1.19 0.70    1.33 0.89 0.75  |  10.1   9.2   8.5   7.8
+pair_25_0030                         53  | 0.90  1.67  2.25 | 1.94 2.45   |  1.40  2.06 |    1.86  1.86    |     1.72 2.34    1.69 2.32     |  1.78 2.43   1.50 2.11  |   0.91 0.63 0.77    1.30 0.66 0.72  |  11.9  11.1  10.4   9.8
+pair_21_0007                         51  | 1.40  2.61  2.84 | 2.76 2.63   |  2.21  2.47 |    2.18  3.12    |     2.61 2.77    2.57 2.82     |  2.80 3.13   2.57 2.82  |   0.79 0.34 0.48    1.13 0.39 0.47  |  12.4  11.1  10.1   9.2
+middle of the photos (a tenth below, a tenth above)
+  sigma Y            0.73 (0.64 to 1.01)   14 photos
+  sigma Cr           2.41 (1.75 to 3.40)   13 photos
+  sigma Cb           2.75 (2.07 to 3.58)   14 photos
+  half Cr            2.98 (2.47 to 3.27)   13 photos
+  half Cb            2.96 (2.48 to 3.45)   14 photos
+  extra Cr           2.21 (1.56 to 3.32)   13 photos
+  extra Cb           2.47 (1.94 to 3.51)   14 photos
+  in light, R-Y      2.17 (1.65 to 3.55)   14 photos
+  in light, B-Y      2.26 (1.64 to 3.91)   14 photos
+  strong third Cr    2.27 (1.79 to 3.38)   13 photos
+  strong third Cb    2.76 (2.04 to 3.72)   14 photos
+  weak third Cr      2.41 (2.11 to 3.40)   13 photos
+  weak third Cb      2.68 (2.07 to 3.55)   14 photos
+  across Cr          2.48 (1.89 to 2.73)   11 photos
+  across Cb          2.43 (2.20 to 3.13)   11 photos
+  down Cr            2.11 (1.50 to 2.91)   11 photos
+  down Cb            2.43 (1.81 to 3.00)   11 photos
+  noise .05-.10 Y    0.75 (0.64 to 1.03)   13 photos
+    R-Y              0.57 (0.41 to 1.17)   13 photos
+    B-Y              0.65 (0.40 to 0.91)   13 photos
+  noise .10-.20 Y    1.13 (0.99 to 1.68)   13 photos
+    R-Y              0.66 (0.49 to 0.98)   13 photos
+    B-Y              0.69 (0.48 to 0.89)   13 photos
+share that comes through, middle over photos (a tenth below, a tenth above)
+  brightness at 0.050: 1.06 (1.03 to 1.07)   0.086: 1.06 (1.02 to 1.09)   0.100: 1.04 (0.99 to 1.09)   0.125: 0.99 (0.91 to 1.06)   0.150: 0.92 (0.78 to 1.00)   0.200: 0.73 (0.47 to 0.82)   0.250: 0.49 (0.23 to 0.63)   0.300: 0.29 (0.07 to 0.43)
+  Cr         at 0.024: 0.90 (0.89 to 0.93)   0.046: 0.67 (0.65 to 0.75)   0.066: 0.47 (0.38 to 0.58)   0.086: 0.33 (0.20 to 0.42)   0.105: 0.22 (0.10 to 0.32)   0.125: 0.16 (0.06 to 0.27)   0.147: 0.12 (0.04 to 0.23)   0.174: 0.08 (0.01 to 0.16)   0.210: 0.04 (0.01 to 0.08)
+  Cb         at 0.024: 0.90 (0.87 to 0.93)   0.046: 0.69 (0.60 to 0.74)   0.066: 0.47 (0.36 to 0.57)   0.086: 0.31 (0.18 to 0.42)   0.105: 0.19 (0.09 to 0.32)   0.125: 0.12 (0.05 to 0.23)   0.147: 0.07 (0.02 to 0.16)   0.174: 0.04 (0.01 to 0.13)   0.210: 0.02 (-0.00 to 0.08)
+not explained, power for each (cycle a pixel)^2 as an amplitude, % of white x pixel, middle over photos, at 0.020 0.030 0.050 0.070 0.100 0.125 0.150 0.175 0.200 0.250 0.300
+  Y    13.44 10.30 5.79 5.02 4.25 4.19 3.69 3.46 3.39 3.00 2.91
+  R-Y  11.74 9.09 5.40 4.04 2.50 2.08 2.02 2.11 2.22 2.51 2.97
+  B-Y  11.44 9.85 6.01 4.48 3.13 2.22 2.16 1.97 1.98 2.23 2.65
+share of the brightness detail that comes out as something else, in the third of the tiles with the most detail (power), .05-.10 and .10-.20:
+  Y    0.014 (0.011 to 0.017)   0.071 (0.048 to 0.117)
+  R-Y  0.015 (0.008 to 0.025)   0.035 (0.013 to 0.056)
+  B-Y  0.018 (0.010 to 0.022)   0.029 (0.017 to 0.056)
+COMPUTED ceiling, bits a cell, red green and blue together              cells of 6            5            4.4            4 camera pixels
+  as measured                                   11.9 (9.6 to 12.4)   11.0 (8.7 to 11.4)   10.1 (8.0 to 10.7)   9.4 (7.4 to 10.2)
+  the noise measure's own floor taken off       12.7 (9.9 to 13.7)   11.8 (9.2 to 12.7)   11.3 (8.6 to 12.0)   10.8 (8.1 to 11.4)
+  faults growing with the detail                7.8 (6.5 to 8.5)   6.9 (5.4 to 7.5)   6.2 (4.7 to 6.6)   5.6 (4.2 to 6.1)
+  brightness alone, as measured                 3.7 (3.3 to 4.2)   3.5 (3.0 to 4.0)   3.3 (2.8 to 3.8)   3.2 (2.7 to 3.7)
+============================================================
+SIMULATED (the pretend camera) pretend.jsonl plain 2 photos used of 2
+sigma in camera pixels.  Y: brightness.  Cr (red minus brightness), Cb (blue minus brightness): the photo's own colour numbers, put right by the tests.  x: the colour fit failed (rule 8), left out below.
+half: the Gaussian that is down to a half where the measured curve is.  extra: what colour is smoothed more than brightness.  in light: the plain fit in light, for comparison (weak: see notes.md)
+photo                              tiles |    Y    Cr    Cb | half Cr  Cb | extra Cr  Cb | in light R-Y  B-Y | strong tiles Cr Cb  weak Cr Cb | across Cr Cb  down Cr Cb | not explained, % of white, .05-.10: Y R-Y B-Y  .10-.20: Y R-Y B-Y | bits a cell at 6  5  4.4  4 px
+pretend plain iphone_3_0011          44  | 0.72  0.85  0.85 | 1.06 1.08   |  0.45  0.45 |    1.30  1.14    |     0.88 0.90    0.83 0.88     |  0.92 0.99   0.79 0.74  |   0.35 0.90 1.04    0.73 1.93 2.08  |  13.6  12.6  11.8  11.2
+pretend plain rain_pair_15_0020      48  | 0.72  0.94  0.88 | 1.15 1.12   |  0.61  0.51 |    1.08  1.12    |     1.06 1.01    0.87 0.80     |  1.01 0.90   0.82 0.85  |   0.36 1.01 1.12    0.71 2.07 2.29  |  13.2  12.3  11.5  10.9
+middle of the photos (a tenth below, a tenth above)
+  sigma Y            0.72 (0.72 to 0.72)   2 photos
+  sigma Cr           0.90 (0.86 to 0.94)   2 photos
+  sigma Cb           0.87 (0.85 to 0.88)   2 photos
+  half Cr            1.10 (1.07 to 1.14)   2 photos
+  half Cb            1.10 (1.09 to 1.12)   2 photos
+  extra Cr           0.53 (0.47 to 0.60)   2 photos
+  extra Cb           0.48 (0.46 to 0.51)   2 photos
+  in light, R-Y      1.19 (1.10 to 1.28)   2 photos
+  in light, B-Y      1.13 (1.12 to 1.14)   2 photos
+  strong third Cr    0.97 (0.90 to 1.04)   2 photos
+  strong third Cb    0.96 (0.91 to 1.00)   2 photos
+  weak third Cr      0.85 (0.84 to 0.86)   2 photos
+  weak third Cb      0.84 (0.81 to 0.88)   2 photos
+  across Cr          0.97 (0.93 to 1.00)   2 photos
+  across Cb          0.94 (0.91 to 0.98)   2 photos
+  down Cr            0.80 (0.79 to 0.81)   2 photos
+  down Cb            0.79 (0.75 to 0.84)   2 photos
+  noise .05-.10 Y    0.36 (0.35 to 0.36)   2 photos
+    R-Y              0.95 (0.91 to 1.00)   2 photos
+    B-Y              1.08 (1.04 to 1.11)   2 photos
+  noise .10-.20 Y    0.72 (0.72 to 0.73)   2 photos
+    R-Y              2.00 (1.94 to 2.06)   2 photos
+    B-Y              2.18 (2.10 to 2.27)   2 photos
+share that comes through, middle over photos (a tenth below, a tenth above)
+  brightness at 0.050: 1.00 (1.00 to 1.00)   0.086: 0.99 (0.99 to 0.99)   0.100: 0.98 (0.98 to 0.98)   0.125: 0.95 (0.94 to 0.95)   0.150: 0.88 (0.87 to 0.89)   0.200: 0.70 (0.70 to 0.71)   0.250: 0.50 (0.50 to 0.50)   0.300: 0.33 (0.30 to 0.35)
+  Cr         at 0.024: 0.99 (0.99 to 0.99)   0.046: 0.98 (0.98 to 0.98)   0.066: 0.97 (0.97 to 0.98)   0.086: 0.94 (0.93 to 0.95)   0.105: 0.88 (0.86 to 0.90)   0.125: 0.77 (0.76 to 0.78)   0.147: 0.64 (0.62 to 0.66)   0.174: 0.47 (0.44 to 0.51)   0.210: 0.26 (0.23 to 0.28)
+  Cb         at 0.024: 0.99 (0.99 to 0.99)   0.046: 0.96 (0.95 to 0.98)   0.066: 0.95 (0.93 to 0.97)   0.086: 0.93 (0.92 to 0.94)   0.105: 0.87 (0.87 to 0.87)   0.125: 0.79 (0.78 to 0.79)   0.147: 0.65 (0.65 to 0.65)   0.174: 0.47 (0.45 to 0.49)   0.210: 0.23 (0.20 to 0.26)
+not explained, power for each (cycle a pixel)^2 as an amplitude, % of white x pixel, middle over photos, at 0.020 0.030 0.050 0.070 0.100 0.125 0.150 0.175 0.200 0.250 0.300
+  Y    2.88 2.52 2.41 2.31 2.31 2.36 2.36 2.34 2.30 2.10 1.85
+  R-Y  5.89 5.92 6.14 6.23 6.36 6.61 6.60 6.47 6.42 7.18 8.50
+  B-Y  6.55 6.58 6.76 6.96 7.20 7.22 7.18 7.05 7.02 7.86 9.31
+share of the brightness detail that comes out as something else, in the third of the tiles with the most detail (power), .05-.10 and .10-.20:
+  Y    0.003 (0.003 to 0.003)   0.035 (0.030 to 0.040)
+  R-Y  0.020 (0.019 to 0.021)   0.228 (0.199 to 0.257)
+  B-Y  0.021 (0.017 to 0.024)   0.251 (0.186 to 0.317)
+COMPUTED ceiling, bits a cell, red green and blue together              cells of 6            5            4.4            4 camera pixels
+  as measured                                   13.4 (13.3 to 13.6)   12.4 (12.3 to 12.6)   11.7 (11.5 to 11.8)   11.0 (10.9 to 11.2)
+  the noise measure's own floor taken off       13.8 (13.6 to 14.0)   12.8 (12.6 to 12.9)   12.0 (11.8 to 12.1)   11.4 (11.2 to 11.5)
+  faults growing with the detail                10.8 (10.6 to 11.1)   9.7 (9.5 to 10.0)   8.9 (8.7 to 9.1)   8.2 (8.0 to 8.5)
+  brightness alone, as measured                 4.7 (4.7 to 4.7)   4.4 (4.4 to 4.5)   4.2 (4.2 to 4.2)   4.0 (4.0 to 4.1)
+============================================================
+SIMULATED (the pretend camera) pretend.jsonl colour 2 photos used of 2
+sigma in camera pixels.  Y: brightness.  Cr (red minus brightness), Cb (blue minus brightness): the photo's own colour numbers, put right by the tests.  x: the colour fit failed (rule 8), left out below.
+half: the Gaussian that is down to a half where the measured curve is.  extra: what colour is smoothed more than brightness.  in light: the plain fit in light, for comparison (weak: see notes.md)
+photo                              tiles |    Y    Cr    Cb | half Cr  Cb | extra Cr  Cb | in light R-Y  B-Y | strong tiles Cr Cb  weak Cr Cb | across Cr Cb  down Cr Cb | not explained, % of white, .05-.10: Y R-Y B-Y  .10-.20: Y R-Y B-Y | bits a cell at 6  5  4.4  4 px
+pretend colour iphone_3_0011         44  | 0.70  2.48  2.73 | 2.19 2.47   |  2.38  2.64 |    2.20  2.22    |     2.36 2.86    2.59 2.82     |  2.50 2.73   2.59 3.07  |   0.35 0.60 0.68    0.73 0.74 0.85  |  12.9  11.5  10.2   9.2
+pretend colour rain_pair_15_0020     48  | 0.72  2.48  2.43 | 2.25 2.27   |  2.37  2.32 |    2.58  2.56    |     2.48 2.48    2.48 2.43     |  2.52 2.43   2.39 2.48  |   0.36 0.63 0.70    0.72 0.92 0.96  |  12.9  11.6  10.6   9.7
+middle of the photos (a tenth below, a tenth above)
+  sigma Y            0.71 (0.70 to 0.72)   2 photos
+  sigma Cr           2.48 (2.48 to 2.48)   2 photos
+  sigma Cb           2.58 (2.46 to 2.70)   2 photos
+  half Cr            2.22 (2.20 to 2.24)   2 photos
+  half Cb            2.37 (2.29 to 2.45)   2 photos
+  extra Cr           2.37 (2.37 to 2.38)   2 photos
+  extra Cb           2.48 (2.35 to 2.60)   2 photos
+  in light, R-Y      2.39 (2.24 to 2.54)   2 photos
+  in light, B-Y      2.39 (2.25 to 2.53)   2 photos
+  strong third Cr    2.42 (2.37 to 2.47)   2 photos
+  strong third Cb    2.67 (2.52 to 2.83)   2 photos
+  weak third Cr      2.53 (2.49 to 2.58)   2 photos
+  weak third Cb      2.62 (2.47 to 2.78)   2 photos
+  across Cr          2.51 (2.50 to 2.52)   2 photos
+  across Cb          2.58 (2.46 to 2.70)   2 photos
+  down Cr            2.49 (2.41 to 2.57)   2 photos
+  down Cb            2.77 (2.54 to 3.01)   2 photos
+  noise .05-.10 Y    0.36 (0.35 to 0.36)   2 photos
+    R-Y              0.61 (0.60 to 0.62)   2 photos
+    B-Y              0.69 (0.68 to 0.69)   2 photos
+  noise .10-.20 Y    0.73 (0.72 to 0.73)   2 photos
+    R-Y              0.83 (0.76 to 0.90)   2 photos
+    B-Y              0.90 (0.86 to 0.95)   2 photos
+share that comes through, middle over photos (a tenth below, a tenth above)
+  brightness at 0.050: 1.00 (1.00 to 1.00)   0.086: 0.99 (0.99 to 0.99)   0.100: 0.98 (0.98 to 0.98)   0.125: 0.94 (0.94 to 0.95)   0.150: 0.88 (0.87 to 0.89)   0.200: 0.71 (0.70 to 0.71)   0.250: 0.51 (0.50 to 0.52)   0.300: 0.35 (0.33 to 0.37)
+  Cr         at 0.024: 0.95 (0.94 to 0.95)   0.046: 0.82 (0.82 to 0.82)   0.066: 0.67 (0.66 to 0.67)   0.086: 0.49 (0.48 to 0.49)   0.105: 0.30 (0.30 to 0.30)   0.125: 0.15 (0.15 to 0.16)   0.147: 0.05 (0.04 to 0.06)   0.174: 0.00 (-0.02 to 0.03)   0.210: -0.00 (-0.02 to 0.02)
+  Cb         at 0.024: 0.94 (0.93 to 0.94)   0.046: 0.78 (0.78 to 0.79)   0.066: 0.62 (0.60 to 0.63)   0.086: 0.44 (0.41 to 0.47)   0.105: 0.25 (0.21 to 0.29)   0.125: 0.13 (0.09 to 0.16)   0.147: 0.04 (0.01 to 0.07)   0.174: -0.01 (-0.01 to -0.01)   0.210: 0.01 (-0.01 to 0.03)
+not explained, power for each (cycle a pixel)^2 as an amplitude, % of white x pixel, middle over photos, at 0.020 0.030 0.050 0.070 0.100 0.125 0.150 0.175 0.200 0.250 0.300
+  Y    2.80 2.49 2.42 2.34 2.32 2.40 2.40 2.34 2.31 2.13 1.95
+  R-Y  6.45 6.00 5.11 4.27 3.11 2.59 2.58 2.70 2.84 3.23 3.83
+  B-Y  7.34 7.04 5.65 4.76 3.50 2.98 2.92 2.87 2.87 3.22 3.82
+share of the brightness detail that comes out as something else, in the third of the tiles with the most detail (power), .05-.10 and .10-.20:
+  Y    0.003 (0.003 to 0.003)   0.035 (0.029 to 0.040)
+  R-Y  0.007 (0.007 to 0.008)   0.014 (0.013 to 0.016)
+  B-Y  0.009 (0.007 to 0.010)   0.027 (0.018 to 0.037)
+COMPUTED ceiling, bits a cell, red green and blue together              cells of 6            5            4.4            4 camera pixels
+  as measured                                   12.9 (12.9 to 12.9)   11.6 (11.5 to 11.6)   10.4 (10.3 to 10.5)   9.4 (9.3 to 9.6)
+  the noise measure's own floor taken off       13.5 (13.5 to 13.6)   12.3 (12.2 to 12.3)   11.2 (11.1 to 11.3)   10.3 (10.1 to 10.4)
+  faults growing with the detail                10.3 (10.2 to 10.4)   9.0 (9.0 to 9.0)   7.9 (7.8 to 8.0)   7.1 (6.9 to 7.2)
+  brightness alone, as measured                 4.7 (4.7 to 4.7)   4.4 (4.4 to 4.4)   4.2 (4.2 to 4.2)   4.0 (4.0 to 4.0)

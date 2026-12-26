@@ -1,0 +1,25 @@
+REAL iPhone 13 Pro, main camera, 1.9 micrometres, ISO 50: 12 photos
+   red    S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  1.04..1.12  1.05..1.14  1.15..1.29  1.36..1.83  1.88..3.05
+   green  S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  0.78..0.87  0.80..0.91  0.85..0.96  0.98..1.15  1.24..1.66
+   blue   S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  1.05..1.14  1.08..1.17  1.16..1.28  1.36..1.59  1.49..1.81
+   greens: how alike the second differences of corner neighbours are: 0.097
+REAL iPhone 13 Pro, long camera, 1.0 micrometres, ISO 50: 12 photos
+   red    S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  3.37..3.61  3.39..3.66  3.57..3.85  3.78..4.12  4.39..4.83
+   green  S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  2.98..3.20  2.92..3.14  2.99..3.23  3.32..3.61  3.59..3.90
+   blue   S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  2.90..3.13  2.88..3.13  3.18..3.48  3.41..3.71  4.10..4.66
+   greens: how alike the second differences of corner neighbours are: 0.095
+REAL iPhone 11, main camera, 1.4 micrometres, ISO as chosen for noise.txt: 12 photos
+   red    S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  1.79..1.92  1.81..1.94  1.92..2.07  2.18..2.41  2.89..3.89
+   green  S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  1.33..1.48  1.36..1.52  1.44..1.61  1.62..1.85  2.13..2.54
+   blue   S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  1.68..1.84  1.69..1.81  1.89..2.12  2.32..2.91  3.99..5.23
+   greens: how alike the second differences of corner neighbours are: 0.105
+PRETEND 13 Pro main camera, ISO 50, a grey slope through ../camera.py: 1 photos
+   red    S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  1.28..1.35  1.21..1.29  1.22..1.30  1.19..1.27       -   
+   green  S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  0.73..0.77  0.70..0.76  0.69..0.74  0.69..0.74  0.69..0.74
+   blue   S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  1.19..1.28  1.11..1.21  1.10..1.17  1.11..1.18       -   
+   greens: how alike the second differences of corner neighbours are: 0.099
+PRETEND 0.5x camera, 1.4 micrometres, ISO 32, a grey slope through ../camera.py: 1 photos
+   red    S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  1.39..1.49  1.30..1.41  1.29..1.38  1.31..1.39       -   
+   green  S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  0.85..0.90  0.83..0.89  0.81..0.87  0.82..0.87  0.81..0.87
+   blue   S x 10^4, the evenest tenth .. quarter of tiles, light .02-.05 .05-.1 .1-.2 .2-.4 .4-.8:  1.49..1.58  1.42..1.51  1.43..1.53  1.40..1.50       -   
+   greens: how alike the second differences of corner neighbours are: 0.1

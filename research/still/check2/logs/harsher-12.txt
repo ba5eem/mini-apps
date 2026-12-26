@@ -1,0 +1,61 @@
+n   85133 .heic    identical rounds  6  carried first 0.6029 last 0.7810   3.18 MB  disc=1 | --sub 2 --m 3.3 --contrast 0.8 --quality 60 --blur 1.5
+
+The maker said:
+  saved at quality 60, 3.18 million bytes
+  n 85133 bytes, seed 2755653060, turned 1.50, tipped [4.0, -3.0], m 3.300, clipped 0.0000, file 3178657 bytes  (simulation)
+
+The reader said:
+    3.2 s  opened 4032 x 3024, ordinary photo
+    9.2 s  frame: 3.29 camera pixels to a cell, sides fit to 0.015 cells: code n, 0 quarter turns, known cells agree 0.861
+   10.4 s  places, order 2: moved 0.0473 cells, left over [0.147, 0.095, 0.141]
+   12.1 s  places, order 2: moved 0.0065 cells, left over [0.139, 0.095, 0.135]
+   13.9 s  places, order 2: moved 0.0009 cells, left over [0.139, 0.095, 0.135]
+   15.4 s  places, order 3: moved 0.0047 cells, left over [0.139, 0.095, 0.135]
+   17.2 s  places, order 3: moved 0.0007 cells, left over [0.139, 0.095, 0.135]
+   19.4 s  places, order 4: moved 0.0045 cells, left over [0.139, 0.095, 0.135]
+   20.9 s  places, order 4: moved 0.0011 cells, left over [0.139, 0.095, 0.135]
+   26.7 s  first guesses: known cells wrong [0.192, 0.397, 0.551]
+   36.1 s  places, order 5: moved 0.0088 cells, left over [0.095, 0.064, 0.092]
+   41.5 s  places, order 5: moved 0.0016 cells, left over [0.094, 0.064, 0.092]
+   47.5 s  again: known cells wrong [0.199, 0.401, 0.552]
+   57.5 s  places, order 6: moved 0.0055 cells, left over [0.093, 0.062, 0.09]
+   63.2 s  places, order 6: moved 0.0015 cells, left over [0.092, 0.062, 0.09]
+   72.8 s  again: known cells wrong [0.204, 0.409, 0.556]
+   79.1 s  error-correcting code: does not hold; SHA-256 does not match
+   88.9 s  a repeat of 0.3298 cycles a cell stands out 1.2 times: left alone
+         carried: 0.5818 of the bits (the code needs a little more than 0.66)
+         carried: 0.6029 of the bits (the code needs a little more than 0.66)
+  107.4 s  error-correcting code: does not hold; SHA-256 does not match
+  107.5 s  round 1: 45.0% of the bits are still unsure
+         carried: 0.6358 of the bits (the code needs a little more than 0.66)
+  114.8 s  error-correcting code: does not hold; SHA-256 does not match
+  114.8 s  round 2: 35.6% of the bits are still unsure
+         carried: 0.6787 of the bits (the code needs a little more than 0.66)
+  120.9 s  error-correcting code: does not hold; SHA-256 does not match
+  120.9 s  round 3: 24.0% of the bits are still unsure
+         carried: 0.7044 of the bits (the code needs a little more than 0.66)
+  126.4 s  error-correcting code: does not hold; SHA-256 does not match
+  126.4 s  round 4: 19.4% of the bits are still unsure
+         carried: 0.7448 of the bits (the code needs a little more than 0.66)
+  132.3 s  error-correcting code: does not hold; SHA-256 does not match
+  132.3 s  round 5: 12.8% of the bits are still unsure
+         carried: 0.7810 of the bits (the code needs a little more than 0.66)
+  139.0 s  error-correcting code: holds; SHA-256 matches
+  139.0 s  round 6: 0.0% of the bits are still unsure
+FACTS {'m': 3.293922365521263, 'rung': 'n', 'turns': 0, 'agree': 0.8606299934907233, 'errs': [0.20425482445942805, 0.4093234131597303, 0.5560334805859103], 'passes': 174, 'rounds': 6, 'seconds': 139.0}
+files opened outside the system folders:
+  ./inside.py
+  .
+  /home/user/mini-apps
+  .../truth
+  .../photos
+  ./still
+  ./still/read.py
+  still
+  ./still/cellcode.py
+  ./still/../wave
+  ./still/../wave/ldpc.py
+  ./still/talk.py
+  IMG_18445.heic
+  out.bin
+reader: read.py 9be64a9a, talk.py 91b484aa, cellcode.py a0671925, ldpc.py 7d2b9f4c

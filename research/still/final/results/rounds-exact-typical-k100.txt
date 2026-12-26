@@ -1,0 +1,10 @@
+    9 s a repeat of 0.3357 cycles a cell stands out 1.1 times
+   23 s patch, look 3: carried 0.804, left over -2.7569; spreads off by [0.91, 0.91, 0.5] and [0.053, 0.031, 0.053], levels by [0.99, 1.02, 1.0], 6 steps, unsure [0.063, 0.058, 0.067]
+   37 s patch, look 6: carried 0.803, left over -2.7568; spreads off by [1.0, 0.91, 0.5] and [0.054, 0.033, 0.052], levels by [0.99, 1.01, 1.0], 7 steps, unsure [0.063, 0.058, 0.067]
+   58 s carried: 0.7156 (rate 0.7513) after look 1; spreads off by [1.22, 1.0, 1.0] and [0.066, 0.0, 0.0], levels by [0.9, 0.93, 0.91], 6 steps, unsure [0.078, 0.053, 0.077] | true: 0.7134, bits a cell [1.743, 2.256, 1.709]
+   84 s carried: 0.7728 (rate 0.7513) after look 1; spreads off by [1.0, 1.0, 0.82] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.01], 6 steps, unsure [0.049, 0.049, 0.047] | true: 0.7658, bits a cell [1.887, 2.366, 1.873]
+  110 s carried: 0.7792 (rate 0.7513) after look 2; spreads off by [1.0, 1.0, 0.74] and [0.012, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 6 steps, unsure [0.046, 0.048, 0.042] | true: 0.7728, bits a cell [1.906, 2.383, 1.893]
+  185 s round 5: 33 of 60 groups finished, the code tells 0.979, 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 99 98 96 93 89 87 86 87 88 90 92 94 95 95 96 97 97 98 99 99 100 100 100 100 100
+  210 s spreads off by [0.55, 1.0, 0.55] and [0.061, 0.0, 0.055], levels by [0.99, 1.0, 1.0], 5 steps, unsure [0.008, 0.004, 0.006] true: 0.8409, bits a cell [1.949, 2.836, 1.942]
+  210 s the right bits, and all sums hold
+  210 s et k100 100146 bytes: READ after 6 rounds

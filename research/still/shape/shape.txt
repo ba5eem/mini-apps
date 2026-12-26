@@ -1,0 +1,7 @@
+sy 0.03 sc 0.1: p100 5.92  k100 6.01  2,32,2 4.58  4,8,4 6.03 | best 5.98 bits; brightness spread 0.23 (p100 0.22), R-Y 0.34, weight on the 8 corners 0.03
+sy 0.03 sc 0.2: p100 4.48  k100 4.65  2,32,2 4.46  4,8,4 4.70 | best 4.76 bits; brightness spread 0.25 (p100 0.22), R-Y 0.37, weight on the 8 corners 0.04
+sy 0.03 sc 0.3: p100 3.83  k100 3.97  2,32,2 4.20  4,8,4 4.03 | best 4.20 bits; brightness spread 0.26 (p100 0.22), R-Y 0.38, weight on the 8 corners 0.04
+sy 0.05 sc 0.2: p100 3.79  k100 3.96  2,32,2 3.84  4,8,4 4.02 | best 4.13 bits; brightness spread 0.25 (p100 0.22), R-Y 0.37, weight on the 8 corners 0.03
+sy 0.05 sc 0.3: p100 3.13  k100 3.27  2,32,2 3.54  4,8,4 3.33 | best 3.58 bits; brightness spread 0.27 (p100 0.22), R-Y 0.39, weight on the 8 corners 0.05
+sy 0.015 sc 0.2: p100 5.45  k100 5.61  2,32,2 5.37  4,8,4 5.56 | best 5.68 bits; brightness spread 0.24 (p100 0.22), R-Y 0.36, weight on the 8 corners 0.03
+sy 0.015 sc 0.3: p100 4.81  k100 4.94  2,32,2 5.13  4,8,4 4.94 | best 5.14 bits; brightness spread 0.26 (p100 0.22), R-Y 0.37, weight on the 8 corners 0.04

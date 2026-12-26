@@ -1,0 +1,81 @@
+{"screen": "usual", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 1, "rule": "-", "reader": "mac", "verdict": "not read", "rounds": 6, "one_by_one": [0.6055], "together": [], "through_pixels": [0.6422, 0.6513, 0.6519, 0.6536, 0.6546, 0.6557, 0.6563], "seconds": 934, "photo": "tmpv9966x_g", "screen_found": "1.74140 real pixels to a cell, starting 0.833 down and 0.903 across, linear of numbers"}
+    1.5 s  opened 4032 x 3024, ordinary photo
+    4.9 s  frame: 2.90 camera pixels to a cell, sides fit to 0.023 cells: code f, 0 quarter turns, known cells agree 0.918
+    5.7 s  places, order 2: moved 0.0476 cells, left over [0.104, 0.069, 0.114]
+    6.3 s  places, order 2: moved 0.0084 cells, left over [0.1, 0.069, 0.104]
+    7.0 s  places, order 2: moved 0.0011 cells, left over [0.1, 0.069, 0.104]
+    7.9 s  places, order 3: moved 0.0043 cells, left over [0.1, 0.069, 0.104]
+    9.1 s  places, order 3: moved 0.0005 cells, left over [0.1, 0.069, 0.104]
+   10.1 s  places, order 4: moved 0.0043 cells, left over [0.1, 0.069, 0.104]
+   10.8 s  places, order 4: moved 0.0012 cells, left over [0.1, 0.069, 0.104]
+   14.2 s  first guesses: known cells wrong [0.415, 0.235, 0.415]
+   21.9 s  places, order 5: moved 0.0070 cells, left over [0.063, 0.043, 0.065]
+   25.3 s  places, order 5: moved 0.0013 cells, left over [0.063, 0.043, 0.065]
+   29.6 s  again: known cells wrong [0.422, 0.258, 0.423]
+   37.4 s  places, order 6: moved 0.0053 cells, left over [0.062, 0.041, 0.064]
+   41.5 s  places, order 6: moved 0.0009 cells, left over [0.062, 0.041, 0.064]
+   48.7 s  again: known cells wrong [0.428, 0.271, 0.432]
+   54.2 s  error-correcting code: does not hold; SHA-256 does not match
+   60.1 s  a repeat of 0.2588 cycles a cell stands out 7.9 times: used
+carried: 0.5916 (rate 0.7)
+carried: 0.6055 (rate 0.7)
+   76.7 s  the known cells carry 0.606 of their bits, judged one by one
+  113.3 s  grids tried: 1.7413 leaves -2.5453, 2.2583 leaves -2.5391, 1.2586 leaves -2.4218
+  152.7 s  the known cells say: 1.7414 carries 0.5507, 2.2587 carries 0.4975
+  188.7 s  rules: linear of numbers 0.5507, area of numbers 0.5444, cubic of numbers 0.5338, lanczos of numbers 0.5103, linear of light 0.5087
+  202.2 s  the screen: 1.74140 real pixels to a cell, starting 0.833 down and 0.903 across, linear of numbers
+  242.2 s  judged through the real pixels: 0.6422, spreads off by [0.9, 0.9, 0.9]
+  269.1 s  judged through the real pixels: 0.6513, spreads off by [0.9, 0.9, 0.9]
+  343.4 s  looked again: 1.74140 real pixels to a cell, starting 0.833 down and 0.903 across, linear of numbers 0.5637, 1.74139 real pixels to a cell, starting 0.835 down and 0.903 across, linear of numbers 0.5637, 1.74140 real pixels to a cell, starting 0.835 down and 0.902 across, area of numbers 0.5591
+  374.1 s  judged through the real pixels: 0.6519, spreads off by [0.9, 0.9, 0.9]
+  399.9 s  judged through the real pixels: 0.6536, spreads off by [0.9, 0.9, 0.9]
+  429.5 s  judged through the real pixels: 0.6546, spreads off by [0.9, 0.9, 0.9]
+  459.3 s  judged through the real pixels: 0.6557, spreads off by [0.9, 0.9, 0.9]
+  485.2 s  judged through the real pixels: 0.6563, spreads off by [0.9, 1.0, 0.9]
+  488.5 s  error-correcting code: does not hold; SHA-256 does not match
+  488.5 s  round 1: 37.4% of the bits are still unsure
+  521.3 s  error-correcting code: does not hold; SHA-256 does not match
+  521.3 s  round 2: 33.5% of the bits are still unsure
+  545.0 s  error-correcting code: does not hold; SHA-256 does not match
+  545.0 s  round 3: 30.2% of the bits are still unsure
+  570.6 s  error-correcting code: does not hold; SHA-256 does not match
+  570.7 s  round 4: 27.8% of the bits are still unsure
+  600.3 s  error-correcting code: does not hold; SHA-256 does not match
+  600.3 s  round 5: 25.9% of the bits are still unsure
+  624.2 s  error-correcting code: does not hold; SHA-256 does not match
+  624.2 s  round 6: 24.3% of the bits are still unsure
+  656.0 s  error-correcting code: does not hold; SHA-256 does not match
+  656.0 s  round 7: 22.4% of the bits are still unsure
+  688.0 s  error-correcting code: does not hold; SHA-256 does not match
+  688.0 s  round 8: 21.8% of the bits are still unsure
+  720.8 s  error-correcting code: does not hold; SHA-256 does not match
+  720.8 s  round 9: 20.7% of the bits are still unsure
+  752.4 s  error-correcting code: does not hold; SHA-256 does not match
+  752.4 s  round 10: 19.2% of the bits are still unsure
+  781.9 s  error-correcting code: does not hold; SHA-256 does not match
+  781.9 s  round 11: 18.3% of the bits are still unsure
+  812.6 s  error-correcting code: does not hold; SHA-256 does not match
+  812.6 s  round 12: 17.3% of the bits are still unsure
+  845.2 s  error-correcting code: does not hold; SHA-256 does not match
+  845.2 s  round 13: 16.3% of the bits are still unsure
+  873.9 s  error-correcting code: does not hold; SHA-256 does not match
+  873.9 s  round 14: 15.5% of the bits are still unsure
+  902.1 s  once more, judging one by one
+  905.7 s  error-correcting code: does not hold; SHA-256 does not match
+  905.8 s  round 1: 45.6% of the bits are still unsure
+carried: 0.6078 (rate 0.7)
+  912.3 s  error-correcting code: does not hold; SHA-256 does not match
+  912.3 s  round 2: 46.6% of the bits are still unsure
+carried: 0.6111 (rate 0.7)
+  917.8 s  error-correcting code: does not hold; SHA-256 does not match
+  917.8 s  round 3: 45.4% of the bits are still unsure
+carried: 0.6109 (rate 0.7)
+  923.2 s  error-correcting code: does not hold; SHA-256 does not match
+  923.3 s  round 4: 45.4% of the bits are still unsure
+carried: 0.6116 (rate 0.7)
+  928.2 s  error-correcting code: does not hold; SHA-256 does not match
+  928.3 s  round 5: 45.3% of the bits are still unsure
+carried: 0.6118 (rate 0.7)
+  933.4 s  error-correcting code: does not hold; SHA-256 does not match
+  933.4 s  round 6: 45.2% of the bits are still unsure
+{'m': 2.895294205644483, 'rung': 'f', 'turns': 0, 'agree': 0.9177899518233845, 'errs': [0.4280399906998372, 0.2712159962799349, 0.4316438037665659], 'passes': 525, 'rounds': 6, 'seconds': 933.4}

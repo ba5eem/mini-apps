@@ -1,0 +1,4 @@
+edge2    7 s a repeat of 0.4785 cycles a cell stands out 1.0 times: left alone
+edge2   19 s second fit: one for the whole picture carries 0.665 of the known cells; 1 x 1 places, 0.665: used
+edge2   20 s to start with 0.653 the known cells say 0.665
+edge2 rate 0.68: 98682 bytes no after 13 rounds, 60 s [0.674, 0.696, 0.698, 0.7, 0.695, 0.694, 0.69, 0.69, 0.687, 0.687, 0.684, 0.686, 0.682, 0.685]

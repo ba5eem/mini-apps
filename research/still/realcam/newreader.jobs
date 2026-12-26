@@ -1,0 +1,4 @@
+results/first.jsonl exact careful f 1 ../focus/read.py
+results/first.jsonl usual likely f 1 ../focus/read.py
+results/first.jsonl usual likely f 3 ../focus/read.py
+results/first.jsonl usual careful f 3 ../focus/read.py

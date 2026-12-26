@@ -1,0 +1,77 @@
+    1.3 s  opened 4032 x 3024, ordinary photo
+    4.0 s  light over the picture: the darkest part has [0.87, 0.91, 0.84] of the brightest
+    5.5 s  frame: 2.80 camera pixels to a cell, sides fit to 0.019 cells: code k100, 3 quarter turns, known cells agree 0.889
+    5.9 s  places, order 2: moved 0.0442 cells, left over [0.126, 0.082, 0.125]
+    6.2 s  places, order 2: moved 0.0087 cells, left over [0.119, 0.082, 0.119]
+    6.6 s  places, order 2: moved 0.0019 cells, left over [0.118, 0.082, 0.119]
+    7.0 s  places, order 3: moved 0.0068 cells, left over [0.118, 0.082, 0.119]
+    7.3 s  places, order 3: moved 0.0016 cells, left over [0.118, 0.082, 0.119]
+    7.7 s  places, order 4: moved 0.0068 cells, left over [0.118, 0.082, 0.119]
+    8.0 s  places, order 4: moved 0.0020 cells, left over [0.118, 0.082, 0.118]
+   11.2 s  first guesses: known cells wrong [0.129, 0.621, 0.137]
+   11.7 s  tone curve: what the levels do not explain [0.291, 0.207, 0.313] of how much the light varies
+   14.0 s  light over the picture: the darkest part has [0.88, 0.91, 0.84] of the brightest
+   18.5 s  places, order 5: moved 0.0151 cells, left over [0.078, 0.053, 0.078]
+   21.0 s  places, order 5: moved 0.0025 cells, left over [0.077, 0.053, 0.078]
+   24.4 s  again: known cells wrong [0.136, 0.632, 0.138]
+   24.9 s  tone curve: what the levels do not explain [0.279, 0.194, 0.304] of how much the light varies
+   27.2 s  light over the picture: the darkest part has [0.89, 0.91, 0.84] of the brightest
+   32.0 s  places, order 6: moved 0.0089 cells, left over [0.078, 0.053, 0.078]
+   35.1 s  places, order 6: moved 0.0020 cells, left over [0.077, 0.053, 0.078]
+   39.9 s  again: known cells wrong [0.144, 0.639, 0.146]
+    1.6 s  opened 4032 x 3024, ordinary photo
+    5.7 s  light over the picture: the darkest part has [0.88, 0.92, 0.85] of the brightest
+    6.7 s  frame: 2.78 camera pixels to a cell, sides fit to 0.019 cells: code k100, 3 quarter turns, known cells agree 0.882
+    7.1 s  places, order 2: moved 0.0457 cells, left over [0.125, 0.082, 0.126]
+    7.5 s  places, order 2: moved 0.0073 cells, left over [0.117, 0.082, 0.121]
+    7.8 s  places, order 2: moved 0.0016 cells, left over [0.117, 0.082, 0.12]
+    8.2 s  places, order 3: moved 0.0075 cells, left over [0.117, 0.082, 0.12]
+    8.6 s  places, order 3: moved 0.0017 cells, left over [0.117, 0.082, 0.12]
+    9.0 s  places, order 4: moved 0.0042 cells, left over [0.117, 0.082, 0.12]
+    9.4 s  places, order 4: moved 0.0017 cells, left over [0.117, 0.082, 0.12]
+   12.2 s  first guesses: known cells wrong [0.128, 0.608, 0.137]
+   12.8 s  tone curve: what the levels do not explain [0.283, 0.2, 0.314] of how much the light varies
+   15.3 s  light over the picture: the darkest part has [0.88, 0.92, 0.84] of the brightest
+   20.9 s  places, order 5: moved 0.0120 cells, left over [0.076, 0.052, 0.081]
+   24.0 s  places, order 5: moved 0.0032 cells, left over [0.076, 0.052, 0.081]
+   27.0 s  places, order 5: moved 0.0017 cells, left over [0.076, 0.052, 0.081]
+   30.7 s  again: known cells wrong [0.132, 0.616, 0.145]
+   31.1 s  tone curve: what the levels do not explain [0.273, 0.187, 0.301] of how much the light varies
+   33.5 s  light over the picture: the darkest part has [0.88, 0.92, 0.84] of the brightest
+   38.2 s  places, order 6: moved 0.0065 cells, left over [0.076, 0.052, 0.082]
+   41.0 s  places, order 6: moved 0.0018 cells, left over [0.076, 0.052, 0.081]
+   46.0 s  again: known cells wrong [0.138, 0.631, 0.155]
+    1.3 s  opened 4032 x 3024, ordinary photo
+    4.3 s  light over the picture: the darkest part has [0.87, 0.91, 0.83] of the brightest
+    5.9 s  frame: 2.81 camera pixels to a cell, sides fit to 0.018 cells: code k100, 0 quarter turns, known cells agree 0.888
+    6.5 s  places, order 2: moved 0.0458 cells, left over [0.122, 0.08, 0.123]
+    7.0 s  places, order 2: moved 0.0076 cells, left over [0.115, 0.08, 0.115]
+    7.4 s  places, order 2: moved 0.0016 cells, left over [0.114, 0.08, 0.115]
+    7.8 s  places, order 3: moved 0.0062 cells, left over [0.114, 0.08, 0.115]
+    8.1 s  places, order 3: moved 0.0014 cells, left over [0.114, 0.08, 0.115]
+    8.6 s  places, order 4: moved 0.0053 cells, left over [0.114, 0.08, 0.115]
+    9.0 s  places, order 4: moved 0.0019 cells, left over [0.114, 0.08, 0.115]
+   11.9 s  first guesses: known cells wrong [0.117, 0.607, 0.126]
+   12.3 s  tone curve: what the levels do not explain [0.285, 0.198, 0.313] of how much the light varies
+   14.7 s  light over the picture: the darkest part has [0.88, 0.92, 0.82] of the brightest
+   19.5 s  places, order 5: moved 0.0114 cells, left over [0.074, 0.05, 0.076]
+   22.2 s  places, order 5: moved 0.0022 cells, left over [0.073, 0.049, 0.075]
+   25.9 s  again: known cells wrong [0.124, 0.622, 0.13]
+   26.4 s  tone curve: what the levels do not explain [0.276, 0.186, 0.302] of how much the light varies
+   28.8 s  light over the picture: the darkest part has [0.88, 0.92, 0.82] of the brightest
+   33.8 s  places, order 6: moved 0.0074 cells, left over [0.073, 0.049, 0.075]
+   36.8 s  places, order 6: moved 0.0018 cells, left over [0.073, 0.049, 0.075]
+   42.0 s  again: known cells wrong [0.13, 0.628, 0.14]
+  134.8 s  error-correcting code: does not hold; SHA-256 does not match
+  134.8 s  pixels: 1115743 and 1099497 and 1132576 of them
+  145.2 s  a repeat of 0.3274 cycles a cell stands out 1.2 times
+  165.1 s  patch, look 3: carried 0.828, left over -2.7992; spreads off by [0.67, 0.91, 0.74] and [0.043, 0.037, 0.019], levels by [1.0, 1.02, 0.99], 7 steps, unsure [0.068, 0.076, 0.074]
+  184.7 s  patch, look 6: carried 0.826, left over -2.8006; spreads off by [0.67, 0.91, 0.74] and [0.043, 0.037, 0.02], levels by [0.99, 1.01, 0.99], 4 steps, unsure [0.068, 0.076, 0.074]
+  209.6 s  carried: 0.6790 (rate 0.7513) after look 1; spreads off by [1.35, 1.0, 1.22] and [0.0, 0.055, 0.0], levels by [0.92, 0.94, 0.91], 11 steps, unsure [0.082, 0.067, 0.078]
+  243.4 s  carried: 0.7379 (rate 0.7513) after look 1; spreads off by [1.49, 1.0, 1.49] and [0.0, 0.0, 0.0], levels by [1.0, 1.02, 1.02], 11 steps, unsure [0.061, 0.059, 0.06]
+  277.7 s  carried: 0.7559 (rate 0.7513) after look 2; spreads off by [1.49, 1.0, 1.35] and [0.0, 0.0, 0.0], levels by [1.0, 1.01, 1.0], 13 steps, unsure [0.051, 0.058, 0.049]
+  310.5 s  carried: 0.7614 (rate 0.7513) after look 3; spreads off by [1.35, 1.0, 1.35] and [0.0, 0.0, 0.0], levels by [0.98, 1.0, 0.99], 12 steps, unsure [0.046, 0.057, 0.045]
+  385.6 s  round 5: 8 of 60 groups finished, the code tells 0.497, 100 100 100 100 100 100 100 100 99 96 87 70 54 42 36 33 31 28 29 30 32 34 37 40 44 48 50 53 55 56 55 52 49 47 44 41 38 34 32 30 29 28 28 28 28 29 30 30 30 30 30 31 31 32 32 34 36 42 55 62
+  475.2 s  error-correcting code: holds; SHA-256 matches
+{'rung': 'k100', 'passes': 59, 'rounds': 9, 'photos': [{'m': 2.7999426042823927, 'rung': 'k100', 'turns': 3, 'agree': 0.8889278697175426, 'errs': [0.1439200186003255, 0.6389211811206696, 0.14624505928853754]}, {'m': 2.7785248111497456, 'rung': 'k100', 'turns': 3, 'agree': 0.8816296206267076, 'errs': [0.1378749128109742, 0.6310160427807486, 0.15531271797256452]}, {'m': 2.81246737574344, 'rung': 'k100', 'turns': 0, 'agree': 0.8877593554709652, 'errs': [0.12996977447105323, 0.6275284817484306, 0.13950244129272263]}], 'used': 3, 'seconds': 475.2}
+read 100146 bytes, SHA-256 matches

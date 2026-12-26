@@ -1,0 +1,40 @@
+    4 s ==== 9015 c1 limit 0
+  140 s first looks kept 623 MB
+  145 s round 1: TRUE 0.6221, the code tells 0.1598, wrong 0.0940
+  154 s round 2: TRUE 0.6302, the code tells 0.2229, wrong 0.0853
+  188 s round 3: TRUE 0.6421, the code tells 0.2841, wrong 0.0747
+  195 s round 4: TRUE 0.6470, the code tells 0.3110, wrong 0.0713
+  201 s round 5: TRUE 0.6495, the code tells 0.3271, wrong 0.0700
+  228 s round 6: TRUE 0.6585, the code tells 0.3751, wrong 0.0633
+  235 s round 7: TRUE 0.6617, the code tells 0.3962, wrong 0.0610
+  242 s round 8: TRUE 0.6637, the code tells 0.4092, wrong 0.0597
+  269 s round 9: TRUE 0.6722, the code tells 0.4673, wrong 0.0542
+  276 s round 10: TRUE 0.6761, the code tells 0.4940, wrong 0.0523
+  282 s round 11: TRUE 0.6783, the code tells 0.5121, wrong 0.0513
+  311 s round 12: TRUE 0.6879, the code tells 0.5668, wrong 0.0442
+  319 s round 13: TRUE 0.6917, the code tells 0.5921, wrong 0.0412
+  326 s round 14: TRUE 0.6946, the code tells 0.6211, wrong 0.0390
+  354 s round 15: TRUE 0.7062, the code tells 0.7081, wrong 0.0282
+  359 s round 16: TRUE 0.7132, the code tells 0.7997, wrong 0.0181
+  366 s round 17: TRUE 0.7195, the code tells 0.9988, wrong 0.0000
+  392 s round 18: TRUE 0.7521, the code tells 1.0000, wrong 0.0000
+  392 s every sum holds, WRONG bits
+  392 s ==== 9015 c1 (True, 18, np.float64(0.6221033898530451), 0.9999661643547175)
+  393 s ==== 9015 p100 limit 0
+  396 s round 1: TRUE 0.6221, the code tells 0.1866, wrong 0.0915
+  403 s round 2: TRUE 0.6310, the code tells 0.2096, wrong 0.0866
+  432 s round 3: TRUE 0.6407, the code tells 0.2279, wrong 0.0817
+  438 s round 4: TRUE 0.6430, the code tells 0.2343, wrong 0.0806
+  443 s round 5: TRUE 0.6436, the code tells 0.2388, wrong 0.0804
+  472 s round 6: TRUE 0.6457, the code tells 0.2446, wrong 0.0791
+  478 s round 7: TRUE 0.6466, the code tells 0.2475, wrong 0.0787
+  485 s round 8: TRUE 0.6467, the code tells 0.2481, wrong 0.0786
+  514 s round 9: TRUE 0.6478, the code tells 0.2509, wrong 0.0782
+  520 s round 10: TRUE 0.6480, the code tells 0.2533, wrong 0.0782
+  526 s round 11: TRUE 0.6484, the code tells 0.2555, wrong 0.0781
+  550 s round 12: TRUE 0.6490, the code tells 0.2562, wrong 0.0777
+  557 s round 13: TRUE 0.6490, the code tells 0.2569, wrong 0.0778
+  563 s round 14: TRUE 0.6490, the code tells 0.2577, wrong 0.0778
+  594 s round 15: TRUE 0.6477, the code tells 0.2553, wrong 0.0784
+  600 s round 16: TRUE 0.6473, the code tells 0.2541, wrong 0.0787
+  600 s ==== 9015 p100 (False, 16, np.float64(0.6221033898530451), 0.25770059581042)

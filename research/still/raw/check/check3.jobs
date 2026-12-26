@@ -1,0 +1,7 @@
+# The checker's third list, written down on 25 December 2026 before any line of it was run, after eleven lines of check.jobs.  Two lines there failed for a reason that needs a counter-proof:
+# 8505 was put 1 cm out of focus and not read, but nobody knew whether that hold is read in focus; and 8507 (a screen of 1000 nits at 1/40 s, white burned out) was not even found.
+# What I expect: both read.
+
+# I. The same two photos without the thing put in: in focus; and the bright screen at 1/120 s
+8505 p100 usual close raw likely 1 bendlike=15pro reader=read4
+8507 p100 phone close raw likely 1 bendlike=15pro bright=1000 burn=1 reader=read4

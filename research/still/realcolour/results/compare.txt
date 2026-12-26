@@ -1,0 +1,500 @@
+MEASURED: real photos.  SIMULATED: pretend photos.  COMPUTED: sums.  Made by compare.py.
+Colour sigmas are given as each measure finds them (nothing put right), for real and pretend alike, so a fault of the measure falls out of the comparison.
+"the colour= that fits": between the pretend photos of the same picture, sigma squared is taken as a straight line in colour= squared, and read off where the real photo's sigma lies.  0 means that even
+colour=0 is softer than the real photo.  Beyond the largest colour= tried the last line is carried on.
+A fit is left out where its measurer's own rule leaves it out (waves: table.py works(); edges: bits.py fine()).
+
+1. THE SAME PHOTO BY BOTH MEASURES (MEASURED).  Sigma as found.  brightness | red minus brightness | blue minus brightness
+photo                    waves               edges
+dcid_iphone_3_0011       1.08  3.20  2.98    0.94  3.89  3.41
+dcid_iphone_1_0040       1.00  3.62  3.16    0.86  2.54  2.74
+dcid_iphone_3_0049       1.40  3.72  3.32    1.30  2.96  2.56
+dcid_iphone_2_0025         x     x     x     0.60  1.53  2.74
+dcid_iphone_3_0198       1.34  3.14    x     0.81  2.97  3.35
+dcid_iphone_3_0090       0.98  3.16    x     0.66  2.21  2.23
+uhdm_pair_19_0162        0.74  3.36  3.40    0.88  3.82  3.63
+uhdm_pair_15_0020        0.74  3.44  3.62    0.82  3.79  4.12
+uhdm_pair_15_0091        1.06  2.32  2.60    1.01  2.69  3.07
+uhdm_pair_16_0044        0.72  2.96  2.02    0.20  3.27  3.36
+uhdm_pair_22_0156        1.12  3.38  3.08    1.17  3.40  3.46
+uhdm_pair_18_0018        0.94    x   2.80    0.77  2.64  2.16
+waves less edges, middle (a tenth below to a tenth above; photos): 0.14 (-0.08 to 0.52; 11)   -0.16 (-0.48 to 0.96; 10)   -0.38 (-0.67 to 0.67; 9)
+run again, dcid_iphone_3_0011: waves was 1.08 3.20 2.98, is 1.08 3.20 2.98
+run again, uhdm_pair_22_0156: edges was 1.17 3.40 3.46, is 1.17 3.40 3.46
+
+2. REAL AGAINST PRETEND, SAME PICTURES.  Sigma as found: real (MEASURED), then the pretend cameras (SIMULATED)
+
+waves, red minus brightness
+photo                    real | near,0 | near,1.5 | near,2.2 | near,3.0 | near,1.5,coded | near,3.0,coded | maker | maker,1.5 | maker,2.2 | maker,3.0 | colour= that fits (near.py)
+dcid_iphone_3_0011       3.20 | 2.36 2.84 3.32 3.96 2.92   x  1.90 2.40   x  3.62 | 2.04
+dcid_iphone_1_0040       3.62 | 2.10 2.64   x  3.70   x    x  1.94   x    x    x  | 2.90
+dcid_iphone_3_0049       3.72 | 2.08 2.56   x  3.36   x    x  1.98   x    x    x  | 3.55
+dcid_iphone_2_0025         x  |   x    x    x    x    x    x  1.66   x    x    x  |   x 
+dcid_iphone_3_0198       3.14 |   x    x    x    x    x    x    x    x    x    x  |   x 
+dcid_iphone_3_0090       3.16 | 2.12 2.62 3.02 3.50   x    x  1.86 2.32   x  3.34 | 2.45
+uhdm_pair_19_0162        3.36 | 2.24 2.78   x  4.08   x    x  1.84   x    x    x  | 2.22
+uhdm_pair_15_0020        3.44 | 2.28 2.90   x    x    x    x  1.96   x    x    x  | 2.16
+uhdm_pair_15_0091        2.32 | 2.08 2.58 3.08 3.72   x    x  1.82 2.30   x  3.50 | 1.01
+uhdm_pair_16_0044        2.96 | 2.12 2.56   x  3.58   x    x    x    x    x    x  | 2.15
+uhdm_pair_22_0156        3.38 | 1.98 2.46 2.92 3.58 2.52   x  1.86 2.26   x  3.40 | 2.77
+uhdm_pair_18_0018          x  | 1.84 2.64   x    x    x    x  1.70   x    x    x  |   x 
+middle                   3.28 | 2.11 2.63 3.05 3.64 2.72   x  1.86 2.31   x  3.45
+
+waves, blue minus brightness
+photo                    real | near,0 | near,1.5 | near,2.2 | near,3.0 | near,1.5,coded | near,3.0,coded | maker | maker,1.5 | maker,2.2 | maker,3.0 | colour= that fits (near.py)
+dcid_iphone_3_0011       2.98 | 2.48 3.14 3.78   x  2.98   x  2.06 2.42   x  3.48 | 1.29
+dcid_iphone_1_0040       3.16 | 2.34 2.92   x  3.98   x    x  2.22   x    x    x  | 1.90
+dcid_iphone_3_0049       3.32 |   x    x    x    x    x    x  2.14   x    x    x  |   x 
+dcid_iphone_2_0025         x  |   x    x    x    x    x    x  2.14   x    x    x  |   x 
+dcid_iphone_3_0198         x  | 2.10 2.24   x  2.00   x    x  1.40   x    x    x  |   x 
+dcid_iphone_3_0090         x  | 2.22 2.78 3.26 3.82   x    x  2.16 2.50   x  3.46 |   x 
+uhdm_pair_19_0162        3.40 | 2.36 3.02   x  4.70   x    x  2.06   x    x    x  | 1.88
+uhdm_pair_15_0020        3.62 | 2.32 2.98   x  4.44   x    x  2.10   x    x    x  | 2.21
+uhdm_pair_15_0091        2.60 | 2.24 2.96 3.58   x    x    x  1.90 2.26   x  3.34 | 1.02
+uhdm_pair_16_0044        2.02 | 2.40   x    x    x    x    x    x    x    x    x  |   x 
+uhdm_pair_22_0156        3.08 | 2.26 3.00 3.54 4.16 2.88   x  2.22 2.60   x  3.58 | 1.61
+uhdm_pair_18_0018        2.80 | 2.34 3.48   x    x    x    x  2.02   x    x    x  | 0.90
+middle                   3.08 | 2.33 2.98 3.56 4.07 2.93   x  2.10 2.46   x  3.47
+
+edges, red minus brightness
+photo                    real | near,0 | near,1.5 | near,2.2 | near,3.0 | near,1.5,coded | near,3.0,coded | maker | maker,1.5 | maker,2.2 | maker,3.0 | colour= that fits (near.py)
+dcid_iphone_3_0011       3.89 | 2.41 3.03 3.67 4.49 3.00   x  1.74 2.39   x  3.87 | 2.42
+dcid_iphone_1_0040       2.54 | 2.27 2.85   x  4.07   x    x  1.69   x    x    x  | 0.99
+dcid_iphone_3_0049       2.96 | 2.32 2.99   x  4.45   x    x  1.67   x    x    x  | 1.46
+dcid_iphone_2_0025       1.53 | 2.09 2.75   x  4.40   x    x  1.79   x    x    x  | 0.00
+dcid_iphone_3_0198       2.97 | 2.41 2.83   x  3.80   x    x  1.99   x    x    x  | 1.77
+dcid_iphone_3_0090       2.21 | 1.91 2.36 2.80 3.39   x    x  1.50 2.08   x  3.36 | 1.21
+uhdm_pair_19_0162        3.82 | 2.57 3.21   x  4.75   x    x  1.86   x    x    x  | 2.14
+uhdm_pair_15_0020        3.79 | 2.35 3.05   x  4.71   x    x  1.74   x    x    x  | 2.21
+uhdm_pair_15_0091        2.69 | 2.46 3.11 3.72 4.65   x    x  1.93 2.50   x  3.78 | 0.86
+uhdm_pair_16_0044        3.27 | 3.07 3.73   x  5.07   x    x  2.48   x    x    x  | 0.79
+uhdm_pair_22_0156        3.40 | 2.46 3.12 3.79 4.64 3.11   x  1.95 2.68   x  4.30 | 1.80
+uhdm_pair_18_0018        2.64 | 1.61 2.20   x  3.53   x    x  1.29   x    x    x  | 2.04
+middle                   2.97 | 2.38 3.01 3.69 4.47 3.05   x  1.76 2.44   x  3.82
+
+edges, blue minus brightness
+photo                    real | near,0 | near,1.5 | near,2.2 | near,3.0 | near,1.5,coded | near,3.0,coded | maker | maker,1.5 | maker,2.2 | maker,3.0 | colour= that fits (near.py)
+dcid_iphone_3_0011       3.41 | 2.63 3.62 4.29 5.10 3.19   x  1.41 2.36   x  3.92 | 1.31
+dcid_iphone_1_0040       2.74 | 2.42 3.05   x  4.31   x    x  1.93   x    x    x  | 1.03
+dcid_iphone_3_0049       2.56 | 2.20 3.22   x  4.96   x    x  1.22   x    x    x  | 0.83
+dcid_iphone_2_0025       2.74 | 3.23 3.89   x  5.39   x    x  2.62   x    x    x  | 0.00
+dcid_iphone_3_0198       3.35 | 1.84 2.45   x  3.73   x    x  1.41   x    x    x  | 2.59
+dcid_iphone_3_0090       2.23 | 2.25 2.82 3.31 4.01   x    x  1.61 2.23   x  3.61 | 0.00
+uhdm_pair_19_0162        3.63 | 2.37 3.18   x  5.03   x    x  1.54   x    x    x  | 1.90
+uhdm_pair_15_0020        4.12 | 2.55 3.17   x  4.61   x    x  2.08   x    x    x  | 2.53
+uhdm_pair_15_0091        3.07 | 2.40 3.25 3.84 4.62   x    x  1.32 2.23   x  3.61 | 1.30
+uhdm_pair_16_0044        3.36 | 3.55 3.86   x  4.42   x    x  3.01   x    x    x  | 0.00
+uhdm_pair_22_0156        3.46 | 2.70 3.42 4.04 4.89 3.29   x  1.92 2.57   x  4.01 | 1.55
+uhdm_pair_18_0018        2.16 | 1.74 2.42   x  4.14   x    x  1.23   x    x    x  | 1.14
+middle                   3.21 | 2.41 3.20 3.94 4.61 3.24   x  1.57 2.30   x  3.76
+
+brightness, sigma as found: real and pretend, middle over the pictures
+  waves: real 1.00   near,colour=0 1.14   near,colour=1.5 1.18   near,colour=2.2 1.14   near,colour=3.0 1.20   near,colour=1.5,coded=1 1.12   near,colour=3.0,coded=1 nan   maker 1.38   maker,colour=1.5 1.38   maker,colour=2.2 nan   maker,colour=3.0 1.37
+  edges: real 0.84   near,colour=0 1.22   near,colour=1.5 1.22   near,colour=2.2 1.20   near,colour=3.0 1.22   near,colour=1.5,coded=1 1.21   near,colour=3.0,coded=1 nan   maker 1.33   maker,colour=1.5 1.30   maker,colour=2.2 nan   maker,colour=3.0 1.27
+
+THE colour= OF near.py THAT FITS, middle over the photos (a tenth below to a tenth above; how many)
+  iPhone 14 Pro    waves: red 2.67 (2.16 to 3.36; 4)   blue 1.59 (1.35 to 1.84; 2)   both 2.24 (1.59 to 3.23; 6)
+  iPhone 14 Pro    edges: red 1.33 (0.49 to 2.10; 6)   blue 0.93 (0.00 to 1.95; 6)   both 1.12 (0.00 to 2.36; 12)
+  iPhone 14 Pro    both measures together: 1.38 (0.00 to 2.68; 18)
+  iPhone XR or 13  waves: red 2.16 (1.47 to 2.55; 5)   blue 1.61 (0.95 to 2.08; 5)   both 2.01 (1.00 to 2.28; 10)
+  iPhone XR or 13  edges: red 1.92 (0.83 to 2.18; 6)   blue 1.43 (0.57 to 2.22; 6)   both 1.68 (0.80 to 2.21; 12)
+  iPhone XR or 13  both measures together: 1.84 (0.86 to 2.22; 22)
+  all              waves: red 2.22 (1.83 to 3.03; 9)   blue 1.61 (0.97 to 2.02; 7)   both 2.09 (1.02 to 2.83; 16)
+  all              edges: red 1.62 (0.80 to 2.21; 12)   blue 1.22 (0.00 to 2.47; 12)   both 1.30 (0.00 to 2.36; 24)
+  all              both measures together: 1.69 (0.71 to 2.54; 40)
+  one figure a photo (the middle of its two to four): iphone_3_0011 1.67  iphone_1_0040 1.46  iphone_3_0049 1.46  iphone_2_0025 0.00  iphone_3_0198 2.18  iphone_3_0090 1.21  pair_19_0162 2.02  pair_15_0020 2.21  pair_15_0091 1.02  pair_16_0044 0.79  pair_22_0156 1.71  pair_18_0018 1.14      together 1.46 (0.81 to 2.17; 12), lowest 0.00, highest 2.21
+
+3. ALL 28 AND 40 REAL PHOTOS, by the middle of what the pretend photos of the twelve pictures gave (sigma found at each colour=; MEASURED against SIMULATED)
+  waves Cr dcid: sigma found 3.21 (2.82 to 3.71; 12)   colour= 2.43 (1.83 to 3.09; 12)      (pretend, as found: 0: 2.11 1.5: 2.63 2.2: 3.05 3.0: 3.64)
+  waves Cr uhdm: sigma found 2.36 (1.82 to 3.24; 13)   colour= 1.01 (0.00 to 2.46; 13)      (pretend, as found: 0: 2.11 1.5: 2.63 2.2: 3.05 3.0: 3.64)
+  waves Cb dcid: sigma found 3.31 (2.98 to 3.79; 12)   colour= 1.91 (1.51 to 2.59; 12)      (pretend, as found: 0: 2.33 1.5: 2.98 2.2: 3.56 3.0: 4.07)
+  waves Cb uhdm: sigma found 2.66 (2.06 to 3.40; 14)   colour= 1.03 (0.00 to 2.02; 14)      (pretend, as found: 0: 2.33 1.5: 2.98 2.2: 3.56 3.0: 4.07)
+  edges RY dcid: sigma found 2.81 (2.13 to 3.28; 18)   colour= 1.22 (0.00 to 1.79; 18)      (pretend, as found: 0: 2.38 1.5: 3.01 2.2: 3.69 3.0: 4.47)
+  edges RY uhdm: sigma found 2.92 (2.27 to 4.38; 16)   colour= 1.38 (0.00 to 2.90; 16)      (pretend, as found: 0: 2.38 1.5: 3.01 2.2: 3.69 3.0: 4.47)
+  edges BY dcid: sigma found 3.10 (2.10 to 3.74; 18)   colour= 1.38 (0.00 to 2.02; 18)      (pretend, as found: 0: 2.41 1.5: 3.20 2.2: 3.94 3.0: 4.61)
+  edges BY uhdm: sigma found 2.99 (2.16 to 4.54; 19)   colour= 1.26 (0.00 to 2.91; 19)      (pretend, as found: 0: 2.41 1.5: 3.20 2.2: 3.94 3.0: 4.61)
+
+   The maker's camera (../nearer/verify/harsh.py, "all"), its own colour= (../zoom/trial.py, on the numbers), read off for the twelve real photos by the middle of its pretend photos (colour=0 on all pictures, 1.5 and 3 on four)
+  waves Cr: colour= 2.80 (2.31 to 3.21; 10)      (pretend, as found: 1.86 2.31 3.45)
+  waves Cb: colour= 2.47 (1.40 to 2.97; 9)      (pretend, as found: 2.10 2.46 3.47)
+  edges RY: colour= 2.11 (1.22 to 2.99; 12)      (pretend, as found: 1.76 2.44 3.82)
+  edges BY: colour= 2.46 (1.46 to 2.86; 12)      (pretend, as found: 1.57 2.30 3.76)
+
+4. SHARE THAT COMES THROUGH, middle over the same pictures.  waves: in the bands of steps.py; edges: at the finenesses of local.py
+  waves Cr at  0.024  0.046  0.066  0.086  0.105  0.125  0.147  0.174  0.210
+    dcid REAL                      0.88   0.62   0.38   0.20   0.09   0.03   0.02  -0.02  -0.01   (5)
+    dcid near,colour=0             0.95   0.85   0.71   0.54   0.38   0.25   0.15   0.07   0.01   (4)
+    dcid near,colour=1.5           0.93   0.77   0.58   0.38   0.23   0.11   0.04  -0.01  -0.03   (4)
+    dcid near,colour=2.2           0.91   0.70   0.48   0.27   0.11   0.02  -0.00  -0.02  -0.02   (2)
+    dcid near,colour=3.0           0.86   0.58   0.31   0.15   0.04  -0.01  -0.01  -0.02  -0.03   (4)
+    dcid near,colour=1.5,coded=1   0.93   0.78   0.58   0.35   0.15   0.06   0.02   0.01  -0.00   (1)
+    dcid maker                     0.97   0.92   0.82   0.70   0.52   0.37   0.21   0.09  -0.03   (5)
+    dcid maker,colour=1.5          0.95   0.85   0.71   0.53   0.33   0.17   0.07   0.02   0.01   (2)
+    dcid maker,colour=3.0          0.89   0.66   0.40   0.19   0.06   0.02  -0.00   0.00   0.01   (2)
+    uhdm REAL                      0.88   0.65   0.37   0.19   0.09   0.05   0.03   0.03   0.01   (5)
+    uhdm near,colour=0             0.96   0.85   0.71   0.56   0.41   0.26   0.12   0.04  -0.01   (6)
+    uhdm near,colour=1.5           0.93   0.77   0.58   0.39   0.24   0.09   0.03  -0.02  -0.06   (6)
+    uhdm near,colour=2.2           0.90   0.68   0.43   0.30   0.13   0.07   0.01  -0.05  -0.06   (2)
+    uhdm near,colour=3.0           0.85   0.55   0.29   0.17   0.05  -0.01  -0.02  -0.07  -0.08   (4)
+    uhdm near,colour=1.5,coded=1   0.94   0.80   0.57   0.48   0.23   0.14   0.07   0.02  -0.12   (1)
+    uhdm maker                     0.97   0.91   0.81   0.70   0.54   0.38   0.23   0.08  -0.01   (5)
+    uhdm maker,colour=1.5          0.95   0.83   0.67   0.53   0.34   0.20   0.10   0.02   0.00   (2)
+    uhdm maker,colour=3.0          0.88   0.63   0.36   0.20   0.07   0.02   0.02   0.00   0.04   (2)
+  waves Cb at  0.024  0.046  0.066  0.086  0.105  0.125  0.147  0.174  0.210
+    dcid REAL                      0.90   0.67   0.46   0.24   0.10   0.04   0.01  -0.00  -0.02   (3)
+    dcid near,colour=0             0.95   0.81   0.67   0.48   0.30   0.19   0.12   0.01  -0.01   (4)
+    dcid near,colour=1.5           0.92   0.74   0.52   0.31   0.17   0.06   0.02  -0.01  -0.02   (4)
+    dcid near,colour=2.2           0.89   0.66   0.43   0.20   0.04  -0.02  -0.01  -0.03   0.00   (2)
+    dcid near,colour=3.0           0.86   0.57   0.30   0.13   0.02  -0.03  -0.00  -0.06  -0.02   (3)
+    dcid near,colour=1.5,coded=1   0.92   0.75   0.54   0.33   0.14   0.04   0.02  -0.02  -0.02   (1)
+    dcid maker                     0.96   0.89   0.78   0.63   0.45   0.28   0.12   0.00  -0.06   (6)
+    dcid maker,colour=1.5          0.95   0.82   0.67   0.49   0.30   0.15   0.04  -0.03  -0.03   (2)
+    dcid maker,colour=3.0          0.89   0.64   0.40   0.19   0.05   0.00   0.01   0.00  -0.02   (2)
+    uhdm REAL                      0.88   0.63   0.40   0.26   0.14   0.07   0.04   0.01   0.01   (6)
+    uhdm near,colour=0             0.95   0.83   0.67   0.49   0.34   0.20   0.10   0.01  -0.04   (6)
+    uhdm near,colour=1.5           0.92   0.75   0.53   0.31   0.14   0.04   0.01  -0.01  -0.02   (5)
+    uhdm near,colour=2.2           0.89   0.67   0.41   0.19   0.03  -0.01  -0.00  -0.02   0.05   (2)
+    uhdm near,colour=3.0           0.84   0.53   0.23   0.07   0.01   0.00  -0.00  -0.00   0.01   (3)
+    uhdm near,colour=1.5,coded=1   0.92   0.76   0.55   0.34   0.16   0.07   0.02  -0.01  -0.06   (1)
+    uhdm maker                     0.96   0.91   0.79   0.66   0.50   0.31   0.13  -0.02  -0.09   (5)
+    uhdm maker,colour=1.5          0.95   0.84   0.69   0.51   0.32   0.17   0.06   0.01  -0.06   (2)
+    uhdm maker,colour=3.0          0.89   0.65   0.40   0.19   0.06  -0.00   0.00   0.04  -0.01   (2)
+  edges RY at  0.020  0.035  0.050  0.070  0.090  0.110  0.135  0.160  0.190  0.220  0.260  0.300
+    dcid REAL                      0.94   0.83   0.68   0.49   0.30   0.19   0.09   0.12   0.07   0.14   0.05   0.03   (6)
+    dcid near,colour=0             0.96   0.88   0.78   0.60   0.42   0.25   0.09   0.19   0.14   0.23   0.09   0.05   (6)
+    dcid near,colour=1.5           0.94   0.81   0.67   0.47   0.28   0.13   0.06   0.16   0.11   0.19   0.08   0.04   (6)
+    dcid near,colour=2.2           0.92   0.76   0.60   0.38   0.24   0.16   0.03   0.15   0.11   0.17   0.07   0.04   (2)
+    dcid near,colour=3.0           0.87   0.64   0.44   0.20   0.10   0.04   0.04   0.08   0.08   0.13   0.05   0.03   (6)
+    dcid near,colour=1.5,coded=1   0.93   0.80   0.66   0.42   0.18   0.04   0.01   0.12   0.13   0.19   0.10   0.05   (1)
+    dcid maker                     0.97   0.94   0.88   0.77   0.62   0.35   0.06   0.06   0.04   0.04   0.01   0.00   (6)
+    dcid maker,colour=1.5          0.96   0.89   0.79   0.63   0.43   0.17   0.03   0.06   0.09   0.06   0.02   0.00   (2)
+    dcid maker,colour=3.0          0.90   0.72   0.54   0.28   0.11   0.02  -0.01   0.04   0.05   0.04   0.01   0.00   (2)
+    uhdm REAL                      0.93   0.77   0.58   0.30   0.15   0.12   0.03   0.04   0.05   0.03   0.02   0.01   (6)
+    uhdm near,colour=0             0.97   0.85   0.72   0.56   0.38   0.21   0.10   0.08   0.08   0.06   0.05   0.03   (6)
+    uhdm near,colour=1.5           0.95   0.77   0.61   0.39   0.21   0.09   0.07   0.05   0.07   0.04   0.03   0.01   (6)
+    uhdm near,colour=2.2           0.89   0.72   0.51   0.24   0.08  -0.02   0.02   0.02   0.02   0.05   0.02   0.02   (2)
+    uhdm near,colour=3.0           0.85   0.57   0.35   0.11   0.04   0.02   0.02   0.01   0.03   0.03   0.01   0.01   (6)
+    uhdm near,colour=1.5,coded=1   0.92   0.83   0.62   0.39   0.19  -0.01   0.00   0.10   0.12   0.13   0.05   0.04   (1)
+    uhdm maker                     0.97   0.92   0.83   0.72   0.59   0.41   0.22   0.07   0.01   0.04   0.01  -0.00   (6)
+    uhdm maker,colour=1.5          0.94   0.85   0.72   0.54   0.33   0.10   0.02  -0.03   0.02   0.04   0.02   0.01   (2)
+    uhdm maker,colour=3.0          0.87   0.68   0.47   0.20   0.02  -0.07  -0.04  -0.02   0.01   0.01   0.02   0.00   (2)
+  edges BY at  0.020  0.035  0.050  0.070  0.090  0.110  0.135  0.160  0.190  0.220  0.260  0.300
+    dcid REAL                      0.95   0.79   0.67   0.52   0.34   0.16   0.06   0.10   0.08   0.13   0.07   0.04   (6)
+    dcid near,colour=0             0.96   0.86   0.76   0.61   0.43   0.23   0.09   0.14   0.11   0.20   0.09   0.06   (6)
+    dcid near,colour=1.5           0.92   0.78   0.64   0.39   0.14   0.08   0.04   0.12   0.10   0.13   0.07   0.04   (6)
+    dcid near,colour=2.2           0.89   0.68   0.51   0.25  -0.01  -0.20  -0.18   0.03   0.10   0.09   0.04   0.03   (2)
+    dcid near,colour=3.0           0.84   0.59   0.37   0.07  -0.08  -0.02   0.00   0.08   0.06   0.08   0.03   0.03   (6)
+    dcid near,colour=1.5,coded=1   0.92   0.76   0.63   0.38   0.11  -0.10  -0.15  -0.07   0.11   0.19   0.12   0.07   (1)
+    dcid maker                     0.98   0.93   0.89   0.83   0.74   0.44   0.10   0.04   0.01   0.04   0.01   0.00   (6)
+    dcid maker,colour=1.5          0.96   0.86   0.78   0.63   0.44   0.21  -0.06   0.01   0.06   0.06   0.01  -0.03   (2)
+    dcid maker,colour=3.0          0.89   0.69   0.51   0.26   0.02  -0.11  -0.13  -0.01   0.04   0.04   0.01  -0.02   (2)
+    uhdm REAL                      0.92   0.74   0.56   0.32   0.14   0.07   0.03   0.02   0.03   0.02   0.03   0.01   (6)
+    uhdm near,colour=0             0.93   0.86   0.75   0.57   0.37   0.18   0.02   0.01   0.02   0.08   0.06   0.03   (6)
+    uhdm near,colour=1.5           0.90   0.76   0.62   0.37   0.13   0.02  -0.01   0.00   0.03   0.04   0.03   0.01   (6)
+    uhdm near,colour=2.2           0.86   0.66   0.48   0.19  -0.05  -0.17  -0.18  -0.09   0.01   0.03   0.01  -0.00   (2)
+    uhdm near,colour=3.0           0.83   0.58   0.36   0.05   0.00  -0.00  -0.01  -0.01   0.01   0.03   0.02   0.01   (6)
+    uhdm near,colour=1.5,coded=1   0.92   0.75   0.62   0.35   0.05  -0.06  -0.01   0.14   0.09   0.09   0.06   0.03   (1)
+    uhdm maker                     0.95   0.94   0.88   0.79   0.61   0.42   0.20   0.13   0.03   0.02   0.01  -0.00   (6)
+    uhdm maker,colour=1.5          0.95   0.85   0.76   0.59   0.35   0.16  -0.00  -0.06  -0.07   0.03   0.02  -0.02   (2)
+    uhdm maker,colour=3.0          0.88   0.68   0.51   0.24   0.03  -0.08  -0.09  -0.05  -0.04   0.02  -0.00  -0.01   (2)
+  edges Y at  0.020  0.035  0.050  0.070  0.090  0.110  0.135  0.160  0.190  0.220  0.260  0.300
+    dcid REAL                      0.93   1.00   1.04   1.05   1.01   0.92   0.79   0.65   0.49   0.34   0.20   0.09   (6)
+    dcid near,colour=0             0.99   0.96   0.93   0.86   0.80   0.72   0.60   0.47   0.33   0.21   0.07  -0.02   (6)
+    dcid near,colour=1.5           0.99   0.96   0.93   0.87   0.81   0.72   0.61   0.46   0.33   0.20   0.07  -0.02   (6)
+    dcid near,colour=2.2           0.99   0.96   0.93   0.88   0.81   0.73   0.62   0.49   0.35   0.21   0.08  -0.02   (2)
+    dcid near,colour=3.0           0.99   0.96   0.94   0.87   0.81   0.72   0.60   0.46   0.32   0.20   0.07  -0.01   (6)
+    dcid near,colour=1.5,coded=1   0.99   0.96   0.93   0.87   0.81   0.73   0.62   0.50   0.35   0.22   0.08  -0.02   (1)
+    dcid maker                     0.98   0.95   0.93   0.86   0.79   0.70   0.56   0.40   0.20   0.04  -0.12  -0.20   (6)
+    dcid maker,colour=1.5          0.97   0.95   0.93   0.88   0.81   0.72   0.58   0.43   0.24   0.05  -0.12  -0.23   (2)
+    dcid maker,colour=3.0          0.97   0.96   0.94   0.89   0.82   0.74   0.60   0.45   0.25   0.05  -0.12  -0.23   (2)
+    uhdm REAL                      0.92   0.95   0.97   0.97   0.94   0.91   0.85   0.76   0.62   0.46   0.27   0.12   (6)
+    uhdm near,colour=0             0.98   0.96   0.93   0.87   0.79   0.71   0.59   0.47   0.31   0.18   0.06  -0.02   (6)
+    uhdm near,colour=1.5           0.98   0.96   0.93   0.87   0.79   0.70   0.59   0.46   0.30   0.18   0.05  -0.02   (6)
+    uhdm near,colour=2.2           0.97   0.96   0.94   0.89   0.80   0.72   0.61   0.47   0.32   0.21   0.07  -0.02   (2)
+    uhdm near,colour=3.0           0.98   0.96   0.94   0.87   0.78   0.69   0.58   0.45   0.30   0.18   0.06  -0.02   (6)
+    uhdm near,colour=1.5,coded=1   0.98   0.97   0.94   0.87   0.78   0.69   0.60   0.47   0.31   0.21   0.06  -0.04   (1)
+    uhdm maker                     0.97   0.95   0.92   0.86   0.78   0.68   0.54   0.39   0.20   0.04  -0.12  -0.20   (6)
+    uhdm maker,colour=1.5          0.96   0.95   0.93   0.87   0.78   0.69   0.56   0.41   0.20   0.05  -0.14  -0.23   (2)
+    uhdm maker,colour=3.0          0.95   0.95   0.93   0.88   0.80   0.71   0.58   0.42   0.21   0.06  -0.14  -0.23   (2)
+
+5. NOT EXPLAINED BY THE SHOWN PICTURE, places of middling detail, amplitude for each cycle a pixel, % of white, middle over the same pictures
+  waves (in light; colour as before the last saving; its own floor for colour is 1.6 to 3.2, SIMULATED by its writer) at 0.030 0.050 0.070 0.100 0.125 0.150 0.200
+    dcid REAL                    Y 16.25  8.65  6.91  5.98  5.04  4.43  3.92 | R-Y 35.74 12.09  9.02  5.36  2.95  2.91  3.20 | B-Y 21.70 11.43  7.99  4.61  2.79  2.66  2.93
+    dcid near,colour=0           Y  4.74  4.79  2.60  2.51  2.23  1.99  1.77 | R-Y  6.01  6.04  4.54  3.44  2.96  3.00  3.30 | B-Y  6.60  6.09  4.67  3.39  2.87  2.90  3.19
+    dcid near,colour=1.5         Y  4.86  4.78  2.64  2.52  2.21  2.02  1.81 | R-Y  6.75  5.92  4.24  2.98  2.66  2.70  2.97 | B-Y  7.22  5.87  4.33  3.10  2.99  3.10  3.41
+    dcid near,colour=2.2         Y  4.74  4.57  2.49  2.50  2.13  1.91  1.75 | R-Y  6.22  5.30  3.82  2.59  2.57  2.69  2.96 | B-Y  6.55  5.00  3.77  2.84  2.61  2.62  2.59
+    dcid near,colour=3.0         Y  5.00  4.89  2.58  2.57  2.13  1.94  1.84 | R-Y  8.06  5.96  4.28  2.95  2.75  2.87  3.15 | B-Y  8.13  5.50  4.07  2.82  2.80  2.92  3.21
+    dcid near,colour=1.5,coded=1 Y  4.67  4.17  2.65  2.41  2.17  2.02  1.81 | R-Y  5.54  5.23  4.11  2.78  2.63  2.76  3.03 | B-Y  4.97  4.38  3.65  2.52  1.90  1.91  2.10
+    dcid maker                   Y  4.55  3.01  2.74  2.42  2.23  1.93  1.64 | R-Y  7.16  5.80  5.40  4.61  3.94  3.44  2.49 | B-Y  6.73  5.39  5.13  4.46  4.07  3.64  2.84
+    dcid maker,colour=1.5        Y  4.62  2.89  2.71  2.54  2.37  2.11  1.84 | R-Y  6.66  5.44  4.62  3.17  2.41  2.35  2.58 | B-Y  6.25  5.16  4.41  3.25  2.50  2.18  2.27
+    dcid maker,colour=3.0        Y  4.68  3.02  2.78  2.59  2.42  2.22  1.89 | R-Y  7.50  4.78  3.47  2.33  2.58  2.74  3.01 | B-Y  7.51  4.87  3.66  2.52  2.44  2.57  2.82
+    uhdm REAL                    Y 10.29  6.77  6.60  6.13  5.87  5.58  5.55 | R-Y  9.09  4.73  3.58  2.25  1.69  1.75  1.92 | B-Y  9.19  6.16  4.92  2.95  2.24  2.30  2.53
+    uhdm near,colour=0           Y  4.02  2.98  2.02  1.69  1.44  1.25  1.14 | R-Y  4.17  4.01  3.23  2.43  1.80  1.72  1.78 | B-Y  4.36  3.79  3.13  2.40  2.10  1.68  1.76
+    uhdm near,colour=1.5         Y  4.13  3.10  2.13  1.85  1.58  1.44  1.29 | R-Y  4.51  3.85  3.20  2.21  1.79  1.72  1.82 | B-Y  4.27  4.07  3.05  2.11  1.74  1.75  1.66
+    uhdm near,colour=2.2         Y  4.50  2.88  2.03  1.75  1.52  1.37  1.14 | R-Y  5.17  3.82  2.89  2.09  1.86  1.73  1.73 | B-Y  4.30  3.12  2.54  1.91  1.70  1.66  1.57
+    uhdm near,colour=3.0         Y  4.02  3.53  2.48  2.17  1.78  1.60  1.27 | R-Y  4.97  3.80  2.91  2.00  1.88  1.98  2.18 | B-Y  4.41  3.19  2.37  1.66  1.73  1.84  2.02
+    uhdm near,colour=1.5,coded=1 Y  3.80  2.17  1.28  1.23  1.06  0.96  0.94 | R-Y  5.04  3.58  2.61  1.78  1.70  1.78  1.96 | B-Y  3.88  2.52  1.95  1.39  1.43  1.50  1.65
+    uhdm maker                   Y  4.10  2.53  2.39  2.23  2.06  1.90  1.58 | R-Y  5.32  4.51  4.19  3.86  3.60  3.06  1.91 | B-Y  5.45  4.93  4.65  4.32  4.02  3.43  2.41
+    uhdm maker,colour=1.5        Y  3.96  2.40  2.21  2.03  1.91  1.72  1.48 | R-Y  5.37  4.11  3.49  2.50  1.75  1.64  1.78 | B-Y  4.90  4.00  3.41  2.50  1.96  1.55  1.53
+    uhdm maker,colour=3.0        Y  3.96  2.43  2.28  2.09  1.97  1.78  1.51 | R-Y  5.86  3.67  2.73  1.81  1.80  1.90  2.09 | B-Y  5.19  3.56  2.76  1.82  1.67  1.73  1.90
+  edges (coded values, after the last saving) at 0.030 0.050 0.070 0.100 0.125 0.150 0.200
+    dcid REAL                    Y 10.43  7.08  5.74  3.94  3.27  2.94  2.56 | R-Y 14.30  6.58  3.58  1.49  0.93  0.67  0.50 | B-Y 12.99  6.49  3.82  1.65  1.02  0.76  0.56   (6)
+    dcid near,colour=0           Y  3.63  3.49  2.85  2.25  1.93  1.75  1.64 | R-Y  4.33  3.88  2.71  1.59  1.11  0.69  0.40 | B-Y  4.89  4.05  3.21  1.87  1.22  0.86  0.54   (5)
+    dcid near,colour=1.5         Y  3.88  3.67  3.05  2.22  1.91  1.73  1.58 | R-Y  3.98  3.45  2.13  1.22  0.82  0.56  0.37 | B-Y  4.98  3.70  2.59  1.41  1.06  0.75  0.51   (5)
+    dcid near,colour=2.2         Y  3.57  2.35  1.92  1.59  1.62  1.60  1.58 | R-Y  3.86  2.55  1.65  0.83  0.55  0.44  0.31 | B-Y  3.95  2.94  1.75  0.86  0.66  0.51  0.36   (1)
+    dcid near,colour=3.0         Y  4.33  4.19  3.11  2.27  1.92  1.72  1.60 | R-Y  3.98  2.84  1.65  0.88  0.63  0.48  0.34 | B-Y  5.56  3.26  2.41  1.35  1.04  0.79  0.48   (5)
+    dcid maker                   Y  3.61  2.73  2.41  2.17  2.01  1.79  1.43 | R-Y  6.61  5.74  5.04  3.63  2.50  1.56  0.70 | B-Y  6.87  6.47  5.44  4.20  2.76  1.70  0.78   (4)
+    dcid maker,colour=1.5        Y  3.44  2.78  2.51  2.25  2.17  1.89  1.52 | R-Y  6.84  5.56  3.77  2.07  1.21  0.79  0.50 | B-Y  7.57  6.08  4.30  2.27  1.36  0.88  0.56   (1)
+    dcid maker,colour=3.0        Y  3.15  2.80  2.61  2.35  2.24  1.94  1.53 | R-Y  6.02  3.98  2.03  1.03  0.73  0.58  0.43 | B-Y  6.76  4.04  2.23  1.08  0.78  0.62  0.45   (1)
+    uhdm REAL                    Y 11.67  7.55  6.17  4.80  4.19  3.64  2.90 | R-Y  8.71  5.32  3.09  1.88  1.23  0.97  0.78 | B-Y  9.40  6.01  3.78  2.18  1.55  1.21  1.06   (4)
+    uhdm near,colour=0           Y  3.63  2.98  2.52  2.18  2.01  1.92  1.81 | R-Y  4.20  3.86  2.90  1.65  1.09  0.74  0.46 | B-Y  6.66  5.88  4.34  2.63  1.59  1.05  0.67   (3)
+    uhdm near,colour=1.5         Y  3.68  2.97  2.66  2.15  2.08  1.95  1.83 | R-Y  4.42  3.20  2.09  1.21  0.83  0.59  0.40 | B-Y  6.68  5.23  3.61  1.95  1.29  0.92  0.65   (3)
+    uhdm near,colour=2.2         Y  3.53  3.56  3.13  2.17  2.12  1.97  1.85 | R-Y  4.81  3.75  2.46  1.50  1.12  0.81  0.47 | B-Y  6.41  6.44  4.40  2.86  1.72  1.19  0.73   (1)
+    uhdm near,colour=3.0         Y  3.61  3.12  2.89  2.30  2.11  1.97  1.86 | R-Y  4.19  2.82  1.83  1.13  0.75  0.52  0.37 | B-Y  7.22  6.23  4.10  1.84  1.19  0.86  0.61   (3)
+    uhdm near,colour=1.5,coded=1 Y  3.64  3.42  3.00  2.22  2.06  1.94  1.86 | R-Y  4.98  4.27  2.53  1.50  1.04  0.77  0.47 | B-Y  6.60  5.43  3.69  2.16  1.46  1.09  0.61   (1)
+    uhdm maker                   Y  4.00  3.50  3.31  3.04  2.70  2.48  1.68 | R-Y  8.54  8.35  7.19  5.44  3.95  2.66  1.14 | B-Y 11.60 10.12  9.26  7.68  5.48  3.78  1.71   (3)
+    uhdm maker,colour=1.5        Y  4.15  3.42  3.32  3.05  2.85  2.61  2.09 | R-Y  7.03  5.46  4.39  2.51  1.64  1.13  0.71 | B-Y 10.96 10.02  7.38  4.59  2.84  2.01  1.33   (1)
+    uhdm maker,colour=3.0        Y  4.22  3.54  3.47  3.19  2.96  2.71  2.13 | R-Y  6.05  4.24  2.71  1.86  1.25  0.94  0.64 | B-Y  9.92  7.11  4.68  3.07  2.21  1.68  1.19   (1)
+
+   How many times as much is unexplained in the real photo as in the pretend photo of the same picture, middle over the pictures (lowest to highest), at .07 .10 .15 .20 cycles a pixel, in light
+    real / near,colour=1.5  waves Y   2.4 (1.7 to 5.9)   2.3 (1.5 to 6.4)   2.5 (1.4 to 10.1)   2.6 (1.2 to 15.4)   (11)
+    real / near,colour=1.5  waves R-Y 1.9 (0.7 to 3.0)   1.5 (0.8 to 3.0)   1.4 (0.8 to 4.9)   1.5 (0.9 to 11.3)   (11)
+    real / near,colour=1.5  waves B-Y 1.7 (0.7 to 2.6)   1.3 (0.7 to 3.1)   1.3 (0.7 to 6.5)   1.4 (0.6 to 11.0)   (11)
+    real / near,colour=1.5  edges Y   2.5 (0.8 to 5.0)   2.9 (0.7 to 5.1)   2.2 (0.7 to 5.8)   1.9 (0.7 to 7.0)   (12)
+    real / near,colour=1.5  edges R-Y 2.0 (0.9 to 7.7)   2.1 (0.8 to 8.4)   2.2 (0.5 to 10.9)   1.9 (0.4 to 13.0)   (12)
+    real / near,colour=1.5  edges B-Y 2.5 (0.5 to 6.0)   2.3 (0.5 to 5.4)   2.1 (0.4 to 4.5)   2.0 (0.3 to 6.9)   (12)
+    real / maker            waves Y   2.6 (1.6 to 4.6)   2.3 (1.4 to 5.2)   2.3 (1.4 to 7.7)   2.4 (1.4 to 12.4)   (10)
+    real / maker            waves R-Y 1.2 (0.5 to 1.8)   0.9 (0.4 to 1.7)   0.7 (0.3 to 2.8)   0.9 (0.5 to 7.7)   (10)
+    real / maker            waves B-Y 1.2 (0.5 to 1.6)   0.9 (0.3 to 1.3)   0.7 (0.2 to 2.4)   0.8 (0.3 to 5.7)   (10)
+    real / maker            edges Y   2.8 (0.8 to 4.8)   2.6 (0.7 to 5.1)   2.5 (0.7 to 6.1)   2.7 (0.9 to 7.1)   (12)
+    real / maker            edges R-Y 1.2 (0.5 to 3.9)   0.9 (0.3 to 3.0)   1.0 (0.3 to 3.7)   1.5 (0.4 to 7.3)   (12)
+    real / maker            edges B-Y 1.5 (0.5 to 3.0)   0.9 (0.3 to 2.3)   1.0 (0.2 to 2.3)   1.5 (0.3 to 6.0)   (12)
+
+6. COMPUTED: bits a cell, red green and blue together, perfect reader, cells of 6 / 5 / 4.4 / 4 camera pixels.  Middle over the same pictures.  The code needs 5.69
+  waves, as measured
+    dcid REAL                      7.8    6.5    5.5    4.7   at 4.4: 5.3 to 6.2   (3)
+    dcid near,colour=0            12.6   11.5   10.6    9.8   at 4.4: 10.1 to 10.8   (3)
+    dcid near,colour=1.5          12.0   10.6    9.3    8.3   at 4.4: 8.9 to 9.4   (3)
+    dcid near,colour=2.2          11.3    9.5    8.1    7.2   at 4.4: 7.9 to 8.4   (2)
+    dcid near,colour=3.0          10.1    8.2    6.9    6.1   at 4.4: 6.7 to 7.2   (2)
+    dcid near,colour=1.5,coded=1  12.5   11.0    9.7    8.7   at 4.4: 9.7 to 9.7   (1)
+    dcid maker                    12.7   11.6   10.6    9.8   at 4.4: 9.8 to 13.0   (5)
+    dcid maker,colour=1.5         12.6   11.4   10.3    9.4   at 4.4: 10.3 to 10.4   (2)
+    dcid maker,colour=3.0         11.1    9.3    7.9    6.9   at 4.4: 7.9 to 7.9   (2)
+    uhdm REAL                     11.3    9.8    8.7    7.8   at 4.4: 5.6 to 14.9   (5)
+    uhdm near,colour=0            14.1   13.1   12.2   11.5   at 4.4: 10.5 to 14.4   (6)
+    uhdm near,colour=1.5          13.1   11.6   10.3    9.3   at 4.4: 9.1 to 12.2   (5)
+    uhdm near,colour=2.2          12.9   11.1    9.7    8.8   at 4.4: 8.8 to 10.6   (2)
+    uhdm near,colour=3.0          11.1    9.1    7.7    6.9   at 4.4: 6.6 to 8.8   (2)
+    uhdm near,colour=1.5,coded=1  14.8   13.5   12.3   11.3   at 4.4: 12.3 to 12.3   (1)
+    uhdm maker                    13.3   12.2   11.3   10.4   at 4.4: 10.2 to 12.5   (5)
+    uhdm maker,colour=1.5         13.8   12.7   11.6   10.7   at 4.4: 11.1 to 12.2   (2)
+    uhdm maker,colour=3.0         12.4   10.6    9.2    8.1   at 4.4: 8.4 to 9.9   (2)
+  waves, the noise measure's floor taken off
+    dcid REAL                      8.1    6.8    5.7    5.0   at 4.4: 5.5 to 6.7   (3)
+    dcid near,colour=0            13.2   12.2   11.3   10.6   at 4.4: 10.6 to 11.7   (3)
+    dcid near,colour=1.5          12.6   11.4   10.2    9.2   at 4.4: 9.4 to 10.3   (3)
+    dcid near,colour=2.2          12.2   10.4    9.0    8.0   at 4.4: 8.7 to 9.2   (2)
+    dcid near,colour=3.0          10.7    8.8    7.5    6.6   at 4.4: 7.1 to 7.9   (2)
+    dcid near,colour=1.5,coded=1  13.4   12.0   10.8    9.8   at 4.4: 10.8 to 10.8   (1)
+    dcid maker                    13.2   12.1   11.1   10.2   at 4.4: 10.1 to 14.4   (5)
+    dcid maker,colour=1.5         13.3   12.2   11.2   10.3   at 4.4: 11.0 to 11.4   (2)
+    dcid maker,colour=3.0         12.1   10.3    8.9    7.8   at 4.4: 8.8 to 8.9   (2)
+    uhdm REAL                     12.3   11.5   10.5    9.5   at 4.4: 5.9 to 17.0   (5)
+    uhdm near,colour=0            15.6   14.7   13.9   13.2   at 4.4: 11.4 to 17.0   (6)
+    uhdm near,colour=1.5          14.5   13.1   11.8   10.8   at 4.4: 10.1 to 14.6   (5)
+    uhdm near,colour=2.2          14.7   12.9   11.5   10.5   at 4.4: 10.1 to 12.9   (2)
+    uhdm near,colour=3.0          12.9   10.8    9.1    8.2   at 4.4: 7.5 to 10.6   (2)
+    uhdm near,colour=1.5,coded=1  17.1   15.9   14.7   13.7   at 4.4: 14.7 to 14.7   (1)
+    uhdm maker                    13.9   12.8   11.9   11.1   at 4.4: 10.6 to 13.7   (5)
+    uhdm maker,colour=1.5         15.0   14.0   13.1   12.2   at 4.4: 12.2 to 13.9   (2)
+    uhdm maker,colour=3.0         13.9   12.2   10.8    9.6   at 4.4: 9.7 to 11.8   (2)
+  waves, faults growing with the detail
+    dcid REAL                      4.9    3.9    3.2    2.8   at 4.4: 2.9 to 3.8   (3)
+    dcid near,colour=0             9.8    8.5    7.4    6.6   at 4.4: 7.3 to 7.6   (3)
+    dcid near,colour=1.5           9.2    7.6    6.5    5.6   at 4.4: 6.4 to 6.5   (3)
+    dcid near,colour=2.2           8.5    6.8    5.7    4.9   at 4.4: 5.5 to 5.8   (2)
+    dcid near,colour=3.0           7.7    6.0    5.0    4.3   at 4.4: 4.9 to 5.1   (2)
+    dcid near,colour=1.5,coded=1   nan    nan    nan    nan   at 4.4: nan to nan   (1)
+    dcid maker                     9.7    8.3    7.2    6.3   at 4.4: 6.6 to 7.7   (5)
+    dcid maker,colour=1.5          9.6    8.3    7.1    6.2   at 4.4: 6.9 to 7.3   (2)
+    dcid maker,colour=3.0          8.2    6.5    5.4    4.6   at 4.4: 5.3 to 5.4   (2)
+    uhdm REAL                      7.0    6.1    5.3    4.7   at 4.4: 2.6 to 6.0   (5)
+    uhdm near,colour=0            10.0    8.9    7.9    7.1   at 4.4: 6.9 to 8.2   (6)
+    uhdm near,colour=1.5           9.5    8.0    6.8    6.0   at 4.4: 6.5 to 7.1   (5)
+    uhdm near,colour=2.2           8.4    6.9    5.7    5.0   at 4.4: 5.7 to 5.8   (2)
+    uhdm near,colour=3.0           7.4    6.0    4.8    4.2   at 4.4: 4.7 to 4.9   (2)
+    uhdm near,colour=1.5,coded=1   9.1    7.7    6.7    5.8   at 4.4: 6.7 to 6.7   (1)
+    uhdm maker                     9.9    8.8    7.7    6.8   at 4.4: 6.4 to 8.3   (5)
+    uhdm maker,colour=1.5          9.0    7.9    7.0    6.2   at 4.4: 6.4 to 7.5   (2)
+    uhdm maker,colour=3.0          7.7    6.3    5.3    4.6   at 4.4: 5.1 to 5.4   (2)
+  waves, brightness alone
+    dcid REAL                      3.0    2.8    2.6    2.5   at 4.4: 2.6 to 2.9   (3)
+    dcid near,colour=0             4.1    3.9    3.7    3.5   at 4.4: 3.6 to 4.0   (3)
+    dcid near,colour=1.5           4.1    3.9    3.7    3.5   at 4.4: 3.6 to 3.9   (3)
+    dcid near,colour=2.2           4.2    3.9    3.8    3.6   at 4.4: 3.7 to 3.9   (2)
+    dcid near,colour=3.0           4.0    3.8    3.6    3.5   at 4.4: 3.6 to 3.7   (2)
+    dcid near,colour=1.5,coded=1   4.4    4.2    4.1    3.9   at 4.4: 4.1 to 4.1   (1)
+    dcid maker                     4.3    4.0    3.8    3.6   at 4.4: 3.6 to 4.9   (5)
+    dcid maker,colour=1.5          4.3    4.0    3.8    3.6   at 4.4: 3.8 to 3.8   (2)
+    dcid maker,colour=3.0          4.2    4.0    3.7    3.6   at 4.4: 3.7 to 3.8   (2)
+    uhdm REAL                      3.5    3.2    3.0    2.9   at 4.4: 2.8 to 5.3   (5)
+    uhdm near,colour=0             4.6    4.4    4.2    4.1   at 4.4: 3.5 to 5.3   (6)
+    uhdm near,colour=1.5           4.5    4.2    4.1    3.9   at 4.4: 3.5 to 4.7   (5)
+    uhdm near,colour=2.2           4.7    4.5    4.3    4.2   at 4.4: 3.8 to 4.7   (2)
+    uhdm near,colour=3.0           4.5    4.3    4.1    4.0   at 4.4: 3.5 to 4.7   (2)
+    uhdm near,colour=1.5,coded=1   5.1    4.9    4.8    4.7   at 4.4: 4.8 to 4.8   (1)
+    uhdm maker                     4.4    4.1    3.8    3.6   at 4.4: 3.3 to 4.5   (5)
+    uhdm maker,colour=1.5          4.6    4.3    4.1    3.9   at 4.4: 3.7 to 4.5   (2)
+    uhdm maker,colour=3.0          4.6    4.3    4.1    3.9   at 4.4: 3.7 to 4.5   (2)
+  edges, even noise, less .76
+    dcid REAL                     10.3    9.6    9.0    8.4   at 4.4: 4.5 to 10.2   (6)
+    dcid near,colour=0            12.5   11.5   10.8   10.2   at 4.4: 9.4 to 12.4   (5)
+    dcid near,colour=1.5          11.6   10.3    9.2    8.3   at 4.4: 8.0 to 11.7   (5)
+    dcid near,colour=2.2          13.0   11.8   10.7    9.7   at 4.4: 10.7 to 10.7   (1)
+    dcid near,colour=3.0           8.8    7.0    5.9    5.2   at 4.4: 5.0 to 9.0   (5)
+    dcid maker                    12.2   11.4   10.9   10.4   at 4.4: 8.5 to 12.8   (4)
+    dcid maker,colour=1.5         12.1   11.3   10.7   10.1   at 4.4: 10.7 to 10.7   (1)
+    dcid maker,colour=3.0         11.2    9.7    8.5    7.5   at 4.4: 8.5 to 8.5   (1)
+    uhdm REAL                     10.0    8.7    7.7    7.0   at 4.4: 6.2 to 9.7   (4)
+    uhdm near,colour=0            11.9   10.4    9.5    8.7   at 4.4: 9.2 to 12.0   (3)
+    uhdm near,colour=1.5          11.5    9.8    8.4    7.4   at 4.4: 8.0 to 11.0   (3)
+    uhdm near,colour=2.2           9.3    7.6    6.4    5.6   at 4.4: 6.4 to 6.4   (1)
+    uhdm near,colour=3.0          10.0    8.0    6.8    6.0   at 4.4: 5.1 to 7.2   (3)
+    uhdm near,colour=1.5,coded=1  10.8    9.4    8.2    7.3   at 4.4: 8.2 to 8.2   (1)
+    uhdm maker                    10.1    9.1    8.4    7.8   at 4.4: 7.6 to 9.3   (3)
+    uhdm maker,colour=1.5         10.0    8.8    7.9    7.1   at 4.4: 7.9 to 7.9   (1)
+    uhdm maker,colour=3.0          8.2    6.5    5.4    4.7   at 4.4: 5.4 to 5.4   (1)
+  edges, colour noise put back, less .76
+    dcid REAL                     10.0    9.1    8.4    7.7   at 4.4: 4.3 to 9.6   (6)
+    dcid near,colour=0            12.2   11.1   10.2    9.5   at 4.4: 8.8 to 11.7   (5)
+    dcid near,colour=1.5          11.3    9.9    8.7    7.7   at 4.4: 7.6 to 11.1   (5)
+    dcid near,colour=2.2          12.7   11.4   10.2    9.2   at 4.4: 10.2 to 10.2   (1)
+    dcid near,colour=3.0           8.6    6.9    5.8    5.1   at 4.4: 4.9 to 8.6   (5)
+    dcid maker                    11.7   10.8   10.1    9.5   at 4.4: 7.9 to 11.9   (4)
+    dcid maker,colour=1.5         11.8   10.8   10.0    9.4   at 4.4: 10.0 to 10.0   (1)
+    dcid maker,colour=3.0         11.0    9.4    8.1    7.1   at 4.4: 8.1 to 8.1   (1)
+    uhdm REAL                      9.8    8.4    7.3    6.5   at 4.4: 5.8 to 9.1   (4)
+    uhdm near,colour=0            11.6   10.0    8.9    8.1   at 4.4: 8.7 to 11.2   (3)
+    uhdm near,colour=1.5          11.3    9.5    8.1    7.1   at 4.4: 7.6 to 10.4   (3)
+    uhdm near,colour=2.2           9.1    7.3    6.2    5.4   at 4.4: 6.2 to 6.2   (1)
+    uhdm near,colour=3.0           9.7    7.9    6.7    5.9   at 4.4: 5.0 to 6.9   (3)
+    uhdm near,colour=1.5,coded=1  10.5    9.0    7.8    6.9   at 4.4: 7.8 to 7.8   (1)
+    uhdm maker                     9.8    8.6    7.8    7.1   at 4.4: 7.1 to 8.4   (3)
+    uhdm maker,colour=1.5          9.7    8.4    7.4    6.6   at 4.4: 7.4 to 7.4   (1)
+    uhdm maker,colour=3.0          8.0    6.3    5.2    4.6   at 4.4: 5.2 to 5.2   (1)
+  edges, growing noise, less .76
+    dcid REAL                      1.7    1.0    0.6    0.4   at 4.4: 0.5 to 1.7   (6)
+    dcid near,colour=0             4.2    3.1    2.3    1.8   at 4.4: 1.6 to 3.3   (5)
+    dcid near,colour=1.5           3.6    2.4    1.7    1.3   at 4.4: 1.2 to 2.8   (5)
+    dcid near,colour=2.2           3.8    2.6    2.1    1.7   at 4.4: 2.1 to 2.1   (1)
+    dcid near,colour=3.0           3.4    2.2    1.6    1.2   at 4.4: 0.6 to 2.1   (5)
+    dcid maker                     5.2    3.8    2.8    2.2   at 4.4: 1.1 to 4.4   (4)
+    dcid maker,colour=1.5          6.3    4.6    3.5    2.8   at 4.4: 3.5 to 3.5   (1)
+    dcid maker,colour=3.0          5.2    3.7    2.8    2.2   at 4.4: 2.8 to 2.8   (1)
+    uhdm REAL                      2.7    2.1    1.7    1.5   at 4.4: 0.6 to 3.8   (4)
+    uhdm near,colour=0             5.5    4.3    3.4    2.9   at 4.4: 2.1 to 7.1   (3)
+    uhdm near,colour=1.5           3.4    2.4    1.7    1.3   at 4.4: 0.9 to 5.7   (3)
+    uhdm near,colour=2.2           3.0    2.1    1.5    1.1   at 4.4: 1.5 to 1.5   (1)
+    uhdm near,colour=3.0           2.5    1.8    1.3    0.9   at 4.4: 0.8 to 3.8   (3)
+    uhdm near,colour=1.5,coded=1   3.8    2.7    2.0    1.5   at 4.4: 2.0 to 2.0   (1)
+    uhdm maker                     4.0    3.0    2.2    1.7   at 4.4: 0.9 to 5.3   (3)
+    uhdm maker,colour=1.5          3.9    2.8    2.1    1.6   at 4.4: 2.1 to 2.1   (1)
+    uhdm maker,colour=3.0          2.5    1.7    1.2    0.9   at 4.4: 1.2 to 1.2   (1)
+
+   Real less pretend, bits a cell at 6 | 4.4 camera pixels, the same picture each time: middle (lowest to highest; pictures)
+    less near,colour=0      waves dcid  -5.0 (-5.1 to -4.8) |  -4.6 (-4.8 to -4.5)   (2)
+    less near,colour=0      waves uhdm  -2.2 (-6.1 to -0.6) |  -1.9 (-6.4 to 0.5)   (5)
+    less near,colour=0      waves all   -4.8 (-6.1 to -0.6) |  -4.5 (-6.4 to 0.5)   (7)
+    less near,colour=0      edges dcid  -1.9 (-3.5 to -0.6) |  -1.7 (-3.9 to -0.2)   (5)
+    less near,colour=0      edges uhdm  -2.0 (-2.3 to -0.6) |  -2.2 (-3.1 to -0.2)   (3)
+    less near,colour=0      edges all   -1.9 (-3.5 to -0.6) |  -2.0 (-3.9 to -0.2)   (8)
+    less near,colour=1.5    waves dcid  -4.3 (-4.5 to -4.2) |  -3.3 (-3.6 to -3.1)   (2)
+    less near,colour=1.5    waves uhdm  -3.4 (-5.5 to -0.7) |  -2.6 (-5.1 to -0.4)   (4)
+    less near,colour=1.5    waves all   -4.3 (-5.5 to -0.7) |  -3.3 (-5.1 to -0.4)   (6)
+    less near,colour=1.5    edges dcid  -1.0 (-3.2 to 0.1) |  -0.2 (-3.2 to 0.9)   (5)
+    less near,colour=1.5    edges uhdm  -1.5 (-1.6 to -0.3) |  -1.4 (-1.7 to 0.5)   (3)
+    less near,colour=1.5    edges all   -1.3 (-3.2 to 0.1) |  -0.8 (-3.2 to 0.9)   (8)
+    less near,colour=3.0    waves dcid  -2.5 (-2.5 to -2.5) |  -1.4 (-1.4 to -1.4)   (1)
+    less near,colour=3.0    waves uhdm  -0.7 (-3.0 to 1.5) |   0.2 (-1.8 to 2.1)   (2)
+    less near,colour=3.0    waves all   -2.5 (-3.0 to 1.5) |  -1.4 (-1.8 to 2.1)   (3)
+    less near,colour=3.0    edges dcid   1.7 (-1.6 to 2.2) |   2.7 (-0.5 to 3.4)   (5)
+    less near,colour=3.0    edges uhdm   1.2 (1.0 to 1.4) |   1.9 (0.8 to 2.2)   (3)
+    less near,colour=3.0    edges all    1.3 (-1.6 to 2.2) |   2.0 (-0.5 to 3.4)   (8)
+    less maker              waves dcid  -4.9 (-4.9 to -4.7) |  -4.5 (-5.2 to -4.4)   (3)
+    less maker              waves uhdm  -3.4 (-5.5 to -1.1) |  -3.4 (-5.3 to -1.5)   (4)
+    less maker              waves all   -4.9 (-5.5 to -1.1) |  -4.5 (-5.3 to -1.5)   (7)
+    less maker              edges dcid  -1.5 (-3.0 to -0.4) |  -1.5 (-3.4 to 0.4)   (4)
+    less maker              edges uhdm   0.8 (-1.0 to 1.2) |   0.7 (-1.9 to 1.4)   (3)
+    less maker              edges all   -0.8 (-3.0 to 1.2) |  -0.3 (-3.4 to 1.4)   (7)
+    less maker,colour=3.0   waves dcid  -3.1 (-3.1 to -3.1) |  -1.6 (-1.6 to -1.6)   (1)
+    less maker,colour=3.0   waves uhdm  -1.9 (-3.6 to -0.1) |  -0.7 (-2.8 to 1.4)   (2)
+    less maker,colour=3.0   waves all   -3.1 (-3.6 to -0.1) |  -1.6 (-2.8 to 1.4)   (3)
+    less maker,colour=3.0   edges dcid  -0.2 (-0.2 to -0.2) |   1.5 (1.5 to 1.5)   (1)
+    less maker,colour=3.0   edges uhdm   0.8 (0.8 to 0.8) |   0.6 (0.6 to 0.6)   (1)
+    less maker,colour=3.0   edges all    0.3 (-0.2 to 0.8) |   1.1 (0.6 to 1.5)   (2)
+
+7. IN LIGHT AND ON CODED VALUES.  The straight filter of edges/fir.py, sigma, middle over the pictures: brightness, R - Y, B - Y in light | the same on coded values
+    dcid REAL                     1.05  1.09  1.08  |  1.03  2.52  2.40   (6)
+    dcid near,colour=0            1.20  1.28  1.25  |  1.23  2.12  2.22   (6)
+    dcid near,colour=1.5          1.20  1.27  1.31  |  1.23  2.64  3.17   (6)
+    dcid near,colour=2.2          1.20  1.31  1.40  |  1.23  3.01  4.19   (2)
+    dcid near,colour=3.0          1.20  1.54  1.45  |  1.23  4.30  5.28   (6)
+    dcid near,colour=1.5,coded=1  1.19  1.24  1.19  |  1.23  3.04  3.23   (1)
+    dcid maker                    1.38  1.67  1.49  |  1.39  1.81  1.78   (6)
+    dcid maker,colour=1.5         1.36  1.54  1.56  |  1.37  2.27  2.33   (2)
+    dcid maker,colour=3.0         1.35  1.48  1.52  |  1.36  3.56  3.77   (2)
+    uhdm REAL                     0.91  0.95  1.14  |  0.92  3.14  3.12   (6)
+    uhdm near,colour=0            1.19  1.32  1.47  |  1.24  2.60  2.59   (6)
+    uhdm near,colour=1.5          1.19  2.05  1.61  |  1.25  3.25  3.35   (6)
+    uhdm near,colour=2.2          1.19  2.36  1.21  |  1.25  3.94  3.89   (2)
+    uhdm near,colour=3.0          1.18  3.07  2.12  |  1.27  4.68  4.67   (6)
+    uhdm near,colour=1.5,coded=1  1.16  1.03  1.23  |  1.21  3.13  3.19   (1)
+    uhdm maker                    1.44  1.78  1.43  |  1.44  1.92  1.86   (6)
+    uhdm maker,colour=1.5         1.37  1.52  1.58  |  1.41  2.59  2.42   (2)
+    uhdm maker,colour=3.0         1.35  1.42  1.57  |  1.40  4.16  3.63   (2)
+
+8. HOW WELL colour= CAN BE READ OFF.  Pretend photos of known colour=, read off as if they were real (SIMULATED)
+  waves, colour=0: by the same picture's other photos -   by the middle of the other pictures 0.12 (0.00 to 0.76; 20)
+  waves, colour=1.5: by the same picture's other photos 1.51 (1.46 to 1.66; 16)   by the middle of the other pictures 1.50 (1.21 to 1.92; 19)
+  waves, colour=2.2: by the same picture's other photos 2.22 (2.17 to 2.26; 8)   by the middle of the other pictures 2.21 (1.93 to 2.60; 8)
+  waves, colour=3.0: by the same picture's other photos -   by the middle of the other pictures 3.01 (2.56 to 3.73; 14)
+  edges, colour=0: by the same picture's other photos -   by the middle of the other pictures 0.11 (0.00 to 1.35; 24)
+  edges, colour=1.5: by the same picture's other photos 1.49 (1.43 to 1.60; 24)   by the middle of the other pictures 1.50 (0.08 to 2.08; 24)
+  edges, colour=2.2: by the same picture's other photos 2.21 (2.17 to 2.22; 8)   by the middle of the other pictures 2.21 (1.47 to 2.50; 8)
+  edges, colour=3.0: by the same picture's other photos -   by the middle of the other pictures 3.00 (2.08 to 3.46; 24)
+  cameras of another make, read off by the same picture's ladder of near.py
+    near,colour=1.5,coded=1  waves: 1.48 (1.31 to 1.62; 4)
+    near,colour=1.5,coded=1  edges: 1.40 (1.17 to 1.47; 4)
+    near,colour=3.0,coded=1  waves: -
+    near,colour=3.0,coded=1  edges: -
+    maker                    waves: 0.00 (0.00 to 0.00; 18)
+    maker                    edges: 0.00 (0.00 to 0.00; 24)
+    maker,colour=1.5         waves: 0.94 (0.16 to 1.06; 8)
+    maker,colour=1.5         edges: 0.00 (0.00 to 0.85; 8)
+    maker,colour=3.0         waves: 2.54 (1.93 to 2.76; 8)
+    maker,colour=3.0         edges: 2.33 (1.91 to 2.77; 8)
+
+9. WHERE THE GAP IN BITS COMES FROM (COMPUTED with waves' sum; cells of 6 / 5 / 4.4 / 4; middle over the same pictures).  Real and near,colour=1.5, parts exchanged
+    dcid  real                                7.6    6.6    5.8    5.2   (2)
+    dcid  softness real, the rest pretend    11.3    9.7    8.5    7.6   (2)
+    dcid  softness pretend, the rest real     8.2    7.1    6.3    5.6   (2)
+    dcid  pretend                            11.9   10.4    9.1    8.1   (2)
+    uhdm  real                               10.4    9.0    7.9    7.0   (4)
+    uhdm  softness real, the rest pretend    12.6   11.2   10.2    9.2   (4)
+    uhdm  softness pretend, the rest real    11.1    9.8    8.8    7.7   (4)
+    uhdm  pretend                            13.1   11.6   10.3    9.2   (4)
+    all   real                                8.7    7.6    6.7    5.9   (6)
+    all   softness real, the rest pretend    12.1   10.5    9.4    8.5   (6)
+    all   softness pretend, the rest real     9.5    8.3    7.3    6.5   (6)
+    all   pretend                            12.7   11.1    9.8    8.7   (6)
+
+10. WHY THE TWO MEASURERS' BITS DIFFER (COMPUTED from real photos both could use; edges' sum, less .76; sigmas and noise exchanged; cells of 6 / 5 / 4.4 / 4)
+    dcid edges' sigmas and noise        10.6    9.8    9.0    8.3   (3)
+    dcid edges' sigmas, waves' noise     8.2    7.3    6.6    5.9   (3)
+    dcid waves' sigmas and noise         7.3    6.1    5.2    4.5   (3)
+    dcid waves' sigmas, edges' noise     9.1    7.8    6.8    5.9   (3)
+    uhdm edges' sigmas and noise         9.1    7.5    6.5    5.8   (3)
+    uhdm edges' sigmas, waves' noise    11.0    9.8    8.8    7.9   (3)
+    uhdm waves' sigmas and noise        11.7   10.7    9.8    9.1   (3)
+    uhdm waves' sigmas, edges' noise     9.4    8.3    7.5    6.9   (3)

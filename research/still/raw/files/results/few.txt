@@ -1,0 +1,7 @@
+MEASURED, but on too few edges to say much.  Blur in photosites (red, green, blue), photosite's own width taken out.
+Samsung S23 Ultra, 0.5x camera, the middle 242 x 180 photosites of 30 photos: 3 clean edges in all: 0.66, 0.57, 0.63 | 1.11, 1.09, 1.22 | 0.53, 0.59, 0.69
+iPhone_6s_plus.dng: 1 edges, sharpest tenth 0.82, 0.62, 0.86, typical 0.82, 0.62, 0.86
+iPhone_7_plus.dng: no clean edge
+iPhone_8.dng: 28 edges, sharpest tenth 0.94, 0.96, 0.92, typical 1.56, 1.41, 1.49
+iPhone_SE.dng: no clean edge
+iPhone_XS.dng: 6 edges, sharpest tenth 0.67, 0.80, 0.72, typical 0.81, 0.87, 0.76

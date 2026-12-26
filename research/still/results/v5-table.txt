@@ -1,0 +1,32 @@
+SIMULATION ONLY: pretend photos, read from the file alone.  "setting": the Mac's exact display setting, or the usual one
+that shrinks what a page draws.  Blur is in camera pixels.  Three photos of each size; a size counts if all three read.
+
+setting  photo     blur |  biggest read | the next size up
+exact    raw        0.7 |       131,265 | bigger sizes not tried
+exact    heic       0.7 |       117,070 | 131,265: 0 of 1 read
+exact    raw        1.0 |       131,265 | bigger sizes not tried
+exact    heic       1.0 |       131,265 | bigger sizes not tried
+exact    raw        1.3 |       131,265 | bigger sizes not tried
+exact    heic       1.3 |       117,070 | 131,265: 0 of 1 read
+exact    raw        1.5 |       117,070 | 131,265: 0 of 1 read
+exact    heic       1.5 |       110,296 | 117,070: 0 of 1 read
+exact    raw        2.0 |        85,133 | 92,876: 0 of 1 read
+exact    heic       2.0 |        77,391 | 85,133: 0 of 1 read
+exact    raw        2.5 |        38,679 | 58,035: 0 of 1 read
+exact    heic       2.5 |        38,679 | 58,035: 0 of 1 read
+exact    raw        3.0 |        24,162 | 38,679: 0 of 1 read
+exact    heic       3.0 |        24,162 | 38,679: 0 of 1 read
+exact    raw        3.5 |        24,162 | bigger sizes not tried
+exact    heic       3.5 |          none | 24,162: 0 of 1 read
+usual    raw        0.7 |       101,586 | 110,296: 0 of 1 read
+usual    heic       0.7 |        85,133 | 92,876: 0 of 1 read
+usual    raw        1.0 |       101,586 | 110,296: 0 of 1 read
+usual    heic       1.0 |        85,133 | 92,876: 0 of 1 read
+usual    raw        1.3 |        92,876 | 101,586: 0 of 1 read
+usual    heic       1.3 |        85,133 | 92,876: 0 of 1 read
+usual    raw        1.5 |        77,391 | 85,133: 0 of 1 read
+usual    heic       1.5 |        77,391 | 85,133: 0 of 1 read
+usual    raw        2.0 |        38,679 | 58,035: 0 of 1 read
+usual    heic       2.0 |        38,679 | 58,035: 0 of 1 read
+usual    raw        2.5 |        24,162 | 38,679: 0 of 1 read
+usual    heic       2.5 |        24,162 | 38,679: 0 of 1 read

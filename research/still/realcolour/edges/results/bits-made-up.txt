@@ -1,0 +1,91 @@
+The code: square cells w camera pixels wide.  In each, red, green and blue are drawn on their own, evenly between .02 and 1 of white in light.  The camera: brightness Y and the colour
+differences R - Y and B - Y each pass as their own Gaussian, the same in all directions; noise that is not like the code is added, with the strength measured at each fineness and with the
+correlation measured between the three.  All detail of a cell's square is used, also what is folded over from beyond the cells' own limit.
+      bits = mean over the cells' own waves of 1/2 log2 det(1 + sum over the folds of S^.5 H N^-1 H S^.5),   S = spread^2 w^2 sinc^2 sinc^2
+This is Shannon's sum for signals of Gaussian spread.  Evenly spread levels carry up to .25 bit a colour less, a real reader and a real error code less again.
+
+Two sums.  "light": all of it in light, as asked.  "coded": the cells' values and the camera's blur and noise on coded values (the sRGB curve put back on), where the phone smears its
+colours; the noise there is that of the coded photo.  Coded is the more honest one for colour.
+
+Two kinds of noise.  "even": what is left in places of middling detail, the same whatever the picture.  A code is no middling place: its detail is ten times stronger, and what the
+straight filter leaves over grows with the detail (colours filled in wrongly, colour dropped from fine strokes, sharpening held back, and also what is left of the misfit between the set's
+two pictures, which is no fault of the camera).  "growing": over a photo's tiles, leftover^2 = even^2 + g1 (shown Y)^2 + g2 (shown R - Y)^2 + g3 (shown B - Y)^2 is fitted at .05, .1, .16 and
+.2 cycles, none of them below 0, and the code's own detail is put in.  Growing is the harsher sum, even the kinder.  Growing is mostly the fault of the measuring: made-up photos with a plain blur and
+plain noise lose half and more of their bits to it too (results/bits-made-up.txt).  So it is no floor for the phone; only what the real photos lose beyond the made-up ones could be the phone's.
+
+"colour noise as before the saving": the sets were saved once more with the colour at half size, which takes half and more of the colour noise beyond .15 cycles (noise-check.txt); here it is
+put back.
+
+What both leave out: clipping, bends, glare.  The photos were chosen for their moire: 1x, one screen pixel to two camera pixels.  A close-up has less moire.
+A payload of 100,128 bytes in 375 x 375 cells is 5.70 bits a cell, before any error correction.
+
+
+light, sim-: bits a cell at 6, 5, 4.4 and 4 pixels a cell.  * the set's middle sigma where the photo's own could not be counted
+  sim-a-dcid_iphone_1_0079 sigma 0.92  1.22  1.08   even 18.62 18.15 17.84 17.59   growing  9.64  8.78  8.15  7.63
+  sim-b-drawn          sigma 0.90  1.70  1.65   even 15.87 15.32 14.91 14.57   growing  8.19  7.20  6.44  5.85
+  sim-c-dcid_iphone_2_0025 sigma 0.96  2.45  2.47   even 14.86 14.09 13.43 12.83   growing  2.90  2.14  1.71  1.43
+  sim-c-drawn          sigma 0.90  2.62  2.58   even 14.20 13.35 12.63 11.99   growing  6.95  5.73  4.92  4.36
+  sim-d-uhdm_pair_18_0018 sigma 0.66  1.69  1.64   even 19.02 18.54 18.17 17.87   growing  4.86  4.13  3.59  3.19
+  sim-e-uhdm_pair_19_0038 sigma 1.31  1.71  1.41   even 19.05 18.36 17.87 17.47   growing 10.86 10.03  9.47  9.03
+  sim-gb-uhdm_pair_19_0038 sigma 0.90  1.18  1.13   even 19.56 19.08 18.77 18.54   growing 10.46  9.70  9.15  8.72
+  sim-gb-uhdm_pair_22_0118 sigma 0.92  1.10  1.04   even 17.47 17.06 16.77 16.52   growing  8.41  7.46  6.87  6.45
+  sim-gc-dcid_iphone_1_0079 sigma 0.93  2.10  1.87   even 16.88 16.29 15.82 15.41   growing  8.19  7.19  6.38  5.73
+  sim-gc-dcid_iphone_2_0025 sigma 0.94  1.78  2.20   even 15.83 15.25 14.79 14.39   growing  2.87  2.20  1.79  1.52
+  sim-gc-drawn         sigma 0.90  2.32  2.43   even 14.60 13.87 13.27 12.73   growing  7.23  6.06  5.21  4.59
+  sim-gc-uhdm_pair_25_0060 sigma 0.97  2.39  2.62   even 14.54 13.75 13.09 12.49   growing  2.56  1.84  1.45  1.20
+  sim-n-uhdm_pair_00_0091 sigma 1.44  2.04  3.22   even 10.97  9.79  8.90  8.20   growing  3.63  2.81  2.29  1.94
+  sim-sc-drawn         sigma 0.76  2.52  2.42   even 11.90 11.18 10.51 10.03   growing  4.97  3.78  3.02  2.53
+  sim-sc-uhdm_pair_19_0038 sigma 0.80  2.44  2.23   even 15.79 14.93 14.26 13.75   growing  6.98  5.96  5.16  4.56
+  sim-xg-dcid_iphone_2_0025 sigma 0.96  1.28  1.32   even 17.09 16.69 16.38 16.12   growing  5.49  4.66  4.09  3.66
+  sim-, 16 photos, even: middle (a tenth below to a tenth above)  6: 15.85 (13.05 to 19.03)   5: 15.29 (12.27 to 18.45)   4.4: 14.85 (11.57 to 18.02)   4: 14.48 (11.01 to 17.73)
+  sim-, 16 photos, even, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 15.28 (12.42 to 18.43)   5: 14.64 (11.56 to 17.76)   4.4: 14.12 (10.78 to 17.24)   4: 13.68 (10.16 to 16.81)
+  sim-, 16 photos, growing: middle (a tenth below to a tenth above)  6: 6.96 (2.89 to 10.05)   5: 5.85 (2.17 to 9.24)   4.4: 5.04 (1.75 to 8.65)   4: 4.46 (1.47 to 8.18)
+  sim-, 16 photos, growing, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 6.54 (2.66 to 9.39)   5: 5.38 (1.97 to 8.52)   4.4: 4.54 (1.56 to 7.87)   4: 3.95 (1.30 to 7.34)
+  sim-, 16 photos, even, .67 px^2 more blur, colour noise as before the saving: middle (a tenth below to a tenth above)  6: 14.86 (12.09 to 17.94)   5: 14.09 (11.08 to 17.20)   4.4: 13.46 (10.19 to 16.55)   4: 12.90 (9.49 to 16.00)
+  sim-, share of the shown strength that turns up as leftover (root of g), at .05 / .1 / .16 / .2: in Y from Y: 0.05 0.07 0.08 0.08;  in Y from BY: 0.07 0.14 0.29 0.28;  in RY from Y: 0.06 0.07 0.07 0.06;  in RY from RY: 0.11 0.15 0.28 0.28;  in RY from BY: 0.07 0.13 0.10 0.09;  in BY from Y: 0.07 0.07 0.08 0.06;  in BY from RY: 0.05 0.02 0.00 0.00;  in BY from BY: 0.07 0.21 0.26 0.31
+
+coded, sim-: bits a cell at 6, 5, 4.4 and 4 pixels a cell.  * the set's middle sigma where the photo's own could not be counted
+  sim-a-dcid_iphone_1_0079 sigma 0.94  1.57  1.50   even 15.01 14.52 14.15 13.83   growing  6.83  5.68  4.86  4.27
+  sim-b-drawn          sigma 0.94  1.93  1.88   even 14.02 13.39 12.91 12.51   growing  8.95  7.89  7.10  6.51
+  sim-c-dcid_iphone_2_0025 sigma 0.97  3.00  3.43   even 12.20 10.94  9.90  9.07   growing  8.09  6.81  6.00  5.46
+  sim-c-drawn          sigma 0.93  2.96  2.89   even 12.27 11.23 10.35  9.60   growing  6.35  5.13  4.34  3.80
+  sim-d-uhdm_pair_18_0018 sigma 0.72  2.04  1.72   even 14.52 13.95 13.51 13.14   growing  5.10  4.32  3.75  3.35
+  sim-e-uhdm_pair_19_0038 sigma 1.36  2.19  1.81   even 13.92 13.06 12.42 11.89   growing  8.26  7.12  6.31  5.71
+  sim-gb-uhdm_pair_19_0038 sigma 0.94  1.92  2.02   even 13.67 13.03 12.54 12.12   growing  8.86  7.68  6.85  6.25
+  sim-gb-uhdm_pair_22_0118 sigma 0.92  1.79  2.06   even 14.42 13.82 13.34 12.93   growing  5.09  3.87  3.11  2.61
+  sim-gc-dcid_iphone_1_0079 sigma 0.94  2.84  2.74   even 12.93 11.94 11.10 10.37   growing  6.01  4.76  3.96  3.42
+  sim-gc-dcid_iphone_2_0025 sigma 1.00  2.75  3.19   even 12.33 11.29 10.39  9.63   growing  7.47  6.25  5.44  4.91
+  sim-gc-drawn         sigma 0.93  2.62  2.72   even 12.80 11.91 11.15 10.49   growing  8.88  7.63  6.59  5.82
+  sim-gc-uhdm_pair_25_0060 sigma 0.98  2.71  3.03   even 12.77 11.74 10.86 10.10   growing  7.94  6.83  6.22  5.83
+  sim-n-uhdm_pair_00_0091 sigma 1.32  2.79  2.72*  even  9.36  8.15  7.20  6.46   growing  2.46  1.93  1.64  1.46
+  sim-sc-drawn         sigma 0.77  2.86  2.70   even 10.47  9.54  8.74  8.19   growing  4.99  3.81  3.07  2.59
+  sim-sc-uhdm_pair_19_0038 sigma 0.82  3.06  3.51   even 10.76  9.38  8.37  7.68   growing  5.91  5.06  4.54  4.20
+  sim-xg-dcid_iphone_2_0025 sigma 1.04  2.44  2.79   even 11.73 10.76  9.98  9.31   growing  6.24  5.02  4.25  3.73
+  sim-, 16 photos, even: middle (a tenth below to a tenth above)  6: 12.79 (10.61 to 14.47)   5: 11.82 (9.46 to 13.89)   4.4: 10.98 (8.56 to 13.43)   4: 10.23 (7.93 to 13.03)
+  sim-, 16 photos, even, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 12.36 (10.02 to 13.93)   5: 11.30 (8.82 to 13.26)   4.4: 10.38 (7.85 to 12.71)   4: 9.57 (7.20 to 12.24)
+  sim-, 16 photos, growing: middle (a tenth below to a tenth above)  6: 6.59 (5.04 to 8.87)   5: 5.41 (3.84 to 7.65)   4.4: 4.70 (3.09 to 6.72)   4: 4.24 (2.60 to 6.04)
+  sim-, 16 photos, growing, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 6.27 (4.64 to 8.46)   5: 5.05 (3.55 to 7.18)   4.4: 4.25 (2.81 to 6.23)   4: 3.77 (2.33 to 5.57)
+  sim-, 16 photos, even, .67 px^2 more blur, colour noise as before the saving: middle (a tenth below to a tenth above)  6: 12.08 (9.73 to 13.55)   5: 10.88 (8.42 to 12.73)   4.4: 9.85 (7.42 to 12.06)   4: 8.98 (6.77 to 11.47)
+  sim-, share of the shown strength that turns up as leftover (root of g), at .05 / .1 / .16 / .2: in Y from Y: 0.05 0.07 0.10 0.11;  in Y from RY: 0.05 0.00 0.00 0.00;  in RY from Y: 0.02 0.03 0.05 0.03;  in RY from RY: 0.06 0.22 0.45 0.37;  in RY from BY: 0.01 0.11 0.07 0.12;  in BY from Y: 0.02 0.04 0.07 0.06;  in BY from RY: 0.07 0.03 0.07 0.17;  in BY from BY: 0.06 0.21 0.32 0.28
+
+The same sum for other blurs, to set beside the pretend cameras.  Noise: the middle of the photos of a set.  Both colour differences get the same sigma.
+light, sim-, even: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0: 18.01 17.62 17.36 17.15 | colour 1.5: 16.79 16.35 16.02 15.74 | colour 2.0: 15.85 15.28 14.81 14.41 | colour 2.6: 14.85 14.01 13.29 12.65 | colour 3.3: 13.63 12.35 11.27 10.39
+   brightness 1.0 | colour 1.0: 17.77 17.36 17.08 16.85 | colour 1.5: 16.53 16.09 15.74 15.44 | colour 2.0: 15.59 15.01 14.53 14.11 | colour 2.6: 14.59 13.74 13.00 12.35 | colour 3.3: 13.37 12.08 10.98 10.09
+   brightness 1.3 | colour 1.0: 17.55 17.12 16.81 16.56 | colour 1.5: 16.31 15.85 15.47 15.14 | colour 2.0: 15.37 14.76 14.26 13.81 | colour 2.6: 14.36 13.49 12.73 12.05 | colour 3.3: 13.14 11.83 10.71  9.78
+   brightness 1.6 | colour 1.0: 17.35 16.88 16.53 16.24 | colour 1.5: 16.11 15.61 15.19 14.82 | colour 2.0: 15.17 14.52 13.97 13.49 | colour 2.6: 14.16 13.25 12.45 11.72 | colour 3.3: 12.94 11.59 10.43  9.46
+light, sim-, growing: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0:  8.82  7.96  7.33  6.85 | colour 1.5:  8.14  7.19  6.48  5.92 | colour 2.0:  7.53  6.46  5.65  5.05 | colour 2.6:  6.78  5.59  4.78  4.23 | colour 3.3:  5.91  4.78  4.08  3.63
+   brightness 1.0 | colour 1.0:  8.62  7.73  7.08  6.57 | colour 1.5:  7.94  6.96  6.22  5.64 | colour 2.0:  7.33  6.23  5.39  4.76 | colour 2.6:  6.57  5.36  4.52  3.94 | colour 3.3:  5.71  4.54  3.82  3.35
+   brightness 1.3 | colour 1.0:  8.46  7.55  6.86  6.34 | colour 1.5:  7.78  6.77  6.01  5.40 | colour 2.0:  7.17  6.04  5.18  4.53 | colour 2.6:  6.41  5.17  4.30  3.70 | colour 3.3:  5.55  4.35  3.61  3.11
+   brightness 1.6 | colour 1.0:  8.31  7.36  6.66  6.12 | colour 1.5:  7.63  6.59  5.80  5.18 | colour 2.0:  7.01  5.85  4.96  4.30 | colour 2.6:  6.26  4.98  4.09  3.46 | colour 3.3:  5.39  4.16  3.39  2.87
+coded, sim-, even: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0: 16.28 15.87 15.61 15.40 | colour 1.5: 15.03 14.59 14.26 13.97 | colour 2.0: 14.12 13.52 13.04 12.63 | colour 2.6: 13.13 12.25 11.52 10.87 | colour 3.3: 11.93 10.63  9.57  8.75
+   brightness 1.0 | colour 1.0: 16.04 15.62 15.34 15.12 | colour 1.5: 14.79 14.34 13.99 13.68 | colour 2.0: 13.87 13.26 12.77 12.34 | colour 2.6: 12.89 12.00 11.24 10.58 | colour 3.3: 11.68 10.37  9.30  8.46
+   brightness 1.3 | colour 1.0: 15.84 15.39 15.08 14.83 | colour 1.5: 14.58 14.10 13.72 13.39 | colour 2.0: 13.66 13.02 12.50 12.05 | colour 2.6: 12.68 11.76 10.98 10.29 | colour 3.3: 11.47 10.13  9.03  8.17
+   brightness 1.6 | colour 1.0: 15.65 15.16 14.81 14.52 | colour 1.5: 14.39 13.87 13.45 13.08 | colour 2.0: 13.47 12.79 12.22 11.73 | colour 2.6: 12.48 11.52 10.70  9.97 | colour 3.3: 11.27  9.89  8.75  7.85
+coded, sim-, growing: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0: 10.00  9.12  8.48  7.99 | colour 1.5:  9.44  8.43  7.69  7.13 | colour 2.0:  8.89  7.76  6.94  6.35 | colour 2.6:  8.18  6.96  6.17  5.65 | colour 3.3:  7.35  6.20  5.54  5.11
+   brightness 1.0 | colour 1.0:  9.72  8.82  8.17  7.67 | colour 1.5:  9.15  8.13  7.38  6.80 | colour 2.0:  8.61  7.46  6.63  6.03 | colour 2.6:  7.90  6.66  5.86  5.32 | colour 3.3:  7.07  5.90  5.23  4.79
+   brightness 1.3 | colour 1.0:  9.48  8.57  7.89  7.37 | colour 1.5:  8.91  7.87  7.10  6.50 | colour 2.0:  8.36  7.20  6.35  5.73 | colour 2.6:  7.65  6.40  5.58  5.02 | colour 3.3:  6.83  5.65  4.95  4.49
+   brightness 1.6 | colour 1.0:  9.27  8.32  7.62  7.06 | colour 1.5:  8.69  7.63  6.82  6.19 | colour 2.0:  8.14  6.95  6.07  5.41 | colour 2.6:  7.43  6.16  5.30  4.71 | colour 3.3:  6.61  5.40  4.67  4.18

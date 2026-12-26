@@ -1,0 +1,21 @@
+# Old photos that the reader of ../../trust/ has read (by way of ../../raw/read.py; rows of ../../raw/count2.jsonl and count3.jsonl with dead=0).  On which of them is the new way of finding asked at all, and on which is it taken?
+# Written down before it was run.  Expected: asked on 8002, 8005 and perhaps two or three more; whoever is taken then gets a whole read (lost.jobs), for only there can a photo be lost.
+8001 p100 usual close raw likely 1 dead=0
+8002 p100 usual close raw likely 1 dead=0
+8003 p100 exact close raw likely 1 dead=0
+8004 p100 exact close raw likely 1 dead=0
+8005 p100 tablet close raw likely 1 dead=0
+8006 p100 tablet close raw likely 1 dead=0
+8007 p100 phone close raw likely 1 dead=0
+8008 p100 phone close raw likely 1 dead=0
+8008 p100 phone close raw likely 1 bendlike=15pro dead=0
+8003 p100 exact close raw careful 1 dead=0 time=.025
+8007 p100 phone close raw careful 1 dead=0 time=.025
+8014 p100 tablet close raw careful 1 dead=0 time=.025
+8015 p100 exact close raw careful 1 dead=0 time=.025
+8001 p100 usual close raw careful 3 dead=0 time=.025
+8005 p100 tablet close raw careful 3 dead=0
+8007 p100 phone close raw careful 3 dead=0
+8024 p100 usual close raw careful 3 dead=0 time=.025
+8011 p100 exact main20 raw careful 3 dead=0
+8018 p100 usual main20 raw likely 1 dead=0

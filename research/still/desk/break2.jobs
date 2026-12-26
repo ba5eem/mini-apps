@@ -1,0 +1,19 @@
+# Written down when the first 11 lines of break.jobs were in and before any line of this list was run.  The same hold, 3201, and the same camera's flaws in every line.
+# matt=.07 and hz=200 had not been read: smaller ones.  The others had been: bigger ones, twice the bad size or more.  frc=1 can't get bigger.
+3201 p100 desk24 main20 1 all matt=.05
+3201 p100 desk24 main20 1 all hz=200 lit=.6
+3201 p100 desk24 main20 1 all hz=200 lit=.8
+3201 p100 desk24 main20 1 all hz=500
+3201 p100 desk24 main20 1 all haze=.1
+3201 p100 desk24 main20 1 all haze=.15
+3201 p100 desk24 main20 1 all gamma=.5
+3201 p100 desk24 main20 1 all tn=.8
+3201 p100 desk24 main20 1 all slow=.2
+3201 p100 desk24 main20 1 all rows=.05
+3201 p100 desk24 main20 1 all dim=.4
+# the same monitor with the camera that has more pixels to a cell: does what broke it above break it here too?
+3201 p100 desk24 main15 1 all
+3201 p100 desk24 main15 1 all matt=.07
+3201 p100 desk24 main15 1 all matt=.1
+3201 p100 desk24 main15 1 all haze=.15
+3201 p100 desk24 main15 1 all hz=200

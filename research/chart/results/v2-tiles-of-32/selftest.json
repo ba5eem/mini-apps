@@ -1,0 +1,1877 @@
+{
+ "simulation": true,
+ "cases": {
+  "raw": {
+   "words": "RAW, 5.5 camera pixels to a cell",
+   "pretended": {
+    "out": "raw.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 5.5,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    6.0,
+    6.0,
+    5.998632251052562,
+    8.985612715729207,
+    8.958795773252248,
+    8.60334339992273,
+    11.222266905647324,
+    11.342229528717786,
+    10.850643771008603
+   ],
+   "few": [
+    3.0,
+    6.0,
+    6.0,
+    5.998257039778587,
+    8.97969218475994,
+    8.929697263709407,
+    8.522696320285457,
+    11.125847818305596,
+    11.206564819367308,
+    10.702905145048305
+   ],
+   "in_words": [
+    "raw.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 5.49 camera pixels to a cell (5.25 to 5.97 across the picture). The picture fills 53% of the photo's width and 71% of its height.",
+    "Sharpness: blur of 1.5 to 1.8 camera pixels (0.28 to 0.32 of a cell); in the simulation's terms, blur 1.3 to 1.5. One-cell stripes keep 89% (across) and 80% (down) of their contrast.",
+    "Brightness: white is at 58% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 1.00.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, as dense codes       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  512 colours                      8.99   8.98    9.0         124 KB      165 KB      220 KB",
+    "  512 colours, dark-weighted       8.96   8.93    9.0         123 KB      164 KB      219 KB",
+    "  512 colours, as dense codes      8.60   8.52    9.0         118 KB      158 KB      210 KB",
+    "  4,096 colours                   11.22  11.13   12.0         154 KB      206 KB      274 KB",
+    "  4,096 colours, dark-weighted    11.34  11.21   12.0         156 KB      208 KB      277 KB",
+    "  4,096 colours, as dense codes   10.85  10.70   12.0         149 KB      199 KB      265 KB",
+    "Best: 4,096 colours, dark-weighted, 11.34 bits a cell; knowing few cells, 4,096 colours, dark-weighted, 11.21. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ],
+   "direct": [
+    6.0,
+    6.0,
+    5.999853747808316,
+    8.982711850486762,
+    8.964764185538371,
+    8.624860093675963,
+    11.259834177952047,
+    11.38721075858325,
+    10.863785348842113
+   ]
+  },
+  "close": {
+   "words": "RAW, 7 camera pixels to a cell",
+   "pretended": {
+    "out": "close.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 7.0,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     1.0,
+     1.0
+    ],
+    "shift": [
+     0.0,
+     0.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    6.0,
+    6.0,
+    5.999999999423868,
+    8.9944218369272,
+    8.980532790559504,
+    8.652166469531952,
+    11.344073762851927,
+    11.517137169265313,
+    11.012461629646808
+   ],
+   "few": [
+    3.0,
+    6.0,
+    6.0,
+    5.999999985750366,
+    8.986503965820074,
+    8.971279914050292,
+    8.604261327970015,
+    11.186527772355308,
+    11.396696919222164,
+    10.896197716196232
+   ],
+   "in_words": [
+    "close.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 7.00 camera pixels to a cell (7.00 to 7.39 across the picture). The picture fills 68% of the photo's width and 91% of its height.",
+    "Sharpness: blur of 1.5 to 1.7 camera pixels (0.21 to 0.25 of a cell); in the simulation's terms, blur 1.2 to 1.5. One-cell stripes keep 97% (across) and 94% (down) of their contrast.",
+    "Brightness: white is at 54% of the most the photo can hold; nothing is blown out. Black is 3.2% of white. Tones: power 0.99.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, as dense codes       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  512 colours                      8.99   8.99    9.0         124 KB      165 KB      220 KB",
+    "  512 colours, dark-weighted       8.98   8.97    9.0         123 KB      165 KB      220 KB",
+    "  512 colours, as dense codes      8.65   8.60    9.0         119 KB      159 KB      212 KB",
+    "  4,096 colours                   11.34  11.19   12.0         156 KB      208 KB      277 KB",
+    "  4,096 colours, dark-weighted    11.52  11.40   12.0         158 KB      211 KB      282 KB",
+    "  4,096 colours, as dense codes   11.01  10.90   12.0         151 KB      202 KB      269 KB",
+    "Best: 4,096 colours, dark-weighted, 11.52 bits a cell; knowing few cells, 4,096 colours, dark-weighted, 11.40. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ],
+   "direct": [
+    6.0,
+    6.0,
+    5.999999994430589,
+    8.99168092688413,
+    8.98257012103023,
+    8.696201038999037,
+    11.5013438009434,
+    11.561193388738936,
+    11.071017476958017
+   ]
+  },
+  "cut": {
+   "words": "RAW, too close: a corner of the picture is cut off",
+   "pretended": {
+    "out": "cut.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 8.0,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 2.460474930713026e-05,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    6.0,
+    6.0,
+    6.0,
+    8.996941325690504,
+    8.999707888370764,
+    8.872905275967984,
+    11.60272537712402,
+    11.820409420850794,
+    11.398319376515204
+   ],
+   "few": [
+    3.0,
+    6.0,
+    6.0,
+    5.999999999999956,
+    8.99506900997278,
+    8.995456912840826,
+    8.827009851661971,
+    11.540735149160158,
+    11.730363103865624,
+    11.280977223230936
+   ],
+   "in_words": [
+    "cut.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 7.99 camera pixels to a cell (7.57 to 9.19 across the picture). The picture fills 79% of the photo's width and 105% of its height. PART OF THE PICTURE IS OUTSIDE THE PHOTO, OR AT ITS VERY EDGE. The answer is from the 96% of it that is well inside.",
+    "Sharpness: blur of 1.5 to 1.8 camera pixels (0.19 to 0.22 of a cell); in the simulation's terms, blur 1.3 to 1.5. One-cell stripes keep 98% (across) and 95% (down) of their contrast.",
+    "Brightness: white is at 53% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 1.00.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, as dense codes       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  512 colours                      9.00   9.00    9.0         124 KB      165 KB      220 KB",
+    "  512 colours, dark-weighted       9.00   9.00    9.0         124 KB      165 KB      220 KB",
+    "  512 colours, as dense codes      8.87   8.83    9.0         122 KB      163 KB      217 KB",
+    "  4,096 colours                   11.60  11.54   12.0         159 KB      213 KB      284 KB",
+    "  4,096 colours, dark-weighted    11.82  11.73   12.0         162 KB      217 KB      289 KB",
+    "  4,096 colours, as dense codes   11.40  11.28   12.0         157 KB      209 KB      279 KB",
+    "Best: 4,096 colours, dark-weighted, 11.82 bits a cell; knowing few cells, 4,096 colours, dark-weighted, 11.73. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ],
+   "direct": [
+    6.0,
+    6.0,
+    5.999999998752081,
+    8.99831779953759,
+    8.99783721399428,
+    8.802313649672039,
+    11.612747177231522,
+    11.713991026015943,
+    11.282499186794642
+   ]
+  },
+  "tall": {
+   "words": "RAW, tall picture, phone turned, 4.4 pixels to a cell",
+   "pretended": {
+    "out": "tall.dng",
+    "tall": true,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 4.4,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 91.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 667,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    5.99999999996158,
+    5.999999346619498,
+    5.973061502802654,
+    8.92597323736473,
+    8.748289064704668,
+    8.248765852354637,
+    10.38722720425339,
+    10.454425326410986,
+    9.978628986534122
+   ],
+   "few": [
+    3.0,
+    5.999999999559674,
+    5.9999939652448075,
+    5.955236899433296,
+    8.895525200376635,
+    8.696940883910166,
+    8.168031127700981,
+    10.218901422456465,
+    10.290985163490241,
+    9.821454605284135
+   ],
+   "in_words": [
+    "tall.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 667 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 4.39 camera pixels to a cell (4.21 to 4.85 across the picture). The picture fills 75% of the photo's width and 58% of its height.",
+    "Sharpness: blur of 1.6 to 1.8 camera pixels (0.36 to 0.40 of a cell); in the simulation's terms, blur 1.3 to 1.5. One-cell stripes keep 78% (across) and 68% (down) of their contrast.",
+    "Brightness: white is at 53% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 0.99.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, as dense codes       5.97   5.96    6.0          82 KB      109 KB      146 KB",
+    "  512 colours                      8.93   8.90    9.0         123 KB      164 KB      218 KB",
+    "  512 colours, dark-weighted       8.75   8.70    9.0         120 KB      160 KB      214 KB",
+    "  512 colours, as dense codes      8.25   8.17    9.0         113 KB      151 KB      202 KB",
+    "  4,096 colours                   10.39  10.22   12.0         143 KB      190 KB      254 KB",
+    "  4,096 colours, dark-weighted    10.45  10.29   12.0         144 KB      192 KB      256 KB",
+    "  4,096 colours, as dense codes    9.98   9.82   12.0         137 KB      183 KB      244 KB",
+    "Best: 4,096 colours, dark-weighted, 10.45 bits a cell; knowing few cells, 4,096 colours, dark-weighted, 10.29. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ],
+   "direct": [
+    5.999999999857576,
+    5.9999999387642395,
+    5.97558102645955,
+    8.923275049693965,
+    8.775307863263162,
+    8.27324232916302,
+    10.434399792845939,
+    10.512840834928065,
+    10.011058189493342
+   ]
+  },
+  "far": {
+   "words": "RAW, 3.4 camera pixels to a cell",
+   "pretended": {
+    "out": "far.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 3.4,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    5.992980090294137,
+    5.938045942867152,
+    5.5360665868449495,
+    8.057162722235102,
+    7.857140561545858,
+    7.303766075669122,
+    8.20186660436513,
+    8.236566151134971,
+    7.996901723358337
+   ],
+   "few": [
+    3.0,
+    5.931445504317761,
+    5.7985009664968254,
+    5.305645425699643,
+    7.602852865221044,
+    7.2037916631385706,
+    6.734788530334448,
+    7.468804571236513,
+    7.376350395105905,
+    7.312885593186944
+   ],
+   "in_words": [
+    "far.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 3.39 camera pixels to a cell (3.29 to 3.55 across the picture). The picture fills 33% of the photo's width and 43% of its height.",
+    "Sharpness: blur of 1.7 to 1.8 camera pixels (0.49 to 0.52 of a cell); in the simulation's terms, blur 1.4 to 1.6. One-cell stripes keep 49% (across) and 39% (down) of their contrast.",
+    "Brightness: white is at 59% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 0.99.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       5.99   5.93    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        5.94   5.80    6.0          82 KB      109 KB      145 KB",
+    "  64 colours, as dense codes       5.54   5.31    6.0          76 KB      101 KB      135 KB",
+    "  512 colours                      8.06   7.60    9.0         111 KB      148 KB      197 KB",
+    "  512 colours, dark-weighted       7.86   7.20    9.0         108 KB      144 KB      192 KB",
+    "  512 colours, as dense codes      7.30   6.73    9.0         100 KB      134 KB      179 KB",
+    "  4,096 colours                    8.20   7.47   12.0         113 KB      150 KB      201 KB",
+    "  4,096 colours, dark-weighted     8.24   7.38   12.0         113 KB      151 KB      201 KB",
+    "  4,096 colours, as dense codes    8.00   7.31   12.0         110 KB      147 KB      196 KB",
+    "Best: 4,096 colours, dark-weighted, 8.24 bits a cell; knowing few cells, 512 colours, 7.60. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ],
+   "direct": [
+    5.993619758630742,
+    5.941016598308664,
+    5.578327634982259,
+    8.100208157396759,
+    7.929325436461564,
+    7.385149544630064,
+    8.29726113133808,
+    8.423557365495661,
+    8.145454614196094
+   ]
+  },
+  "farther": {
+   "words": "RAW, 2.9 camera pixels to a cell",
+   "pretended": {
+    "out": "farther.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 2.9,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    2.9999999999998783,
+    5.72140000812644,
+    5.4243513144898845,
+    4.918489116675474,
+    6.1914006206132255,
+    6.29611520800047,
+    5.976472966249375,
+    6.125892692278107,
+    6.2007434918678435,
+    6.126390818900679
+   ],
+   "few": [
+    2.9999999828540145,
+    5.53763843252596,
+    5.215517247392201,
+    4.763163733424594,
+    5.771026694523504,
+    5.69145905186174,
+    5.496704253458766,
+    5.646756322252543,
+    5.616625368502774,
+    5.641532413683731
+   ],
+   "in_words": [
+    "farther.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 2.89 camera pixels to a cell (2.82 to 3.01 across the picture). The picture fills 28% of the photo's width and 37% of its height.",
+    "Sharpness: blur of 1.7 to 1.8 camera pixels (0.58 to 0.61 of a cell); in the simulation's terms, blur 1.5 to 1.6. One-cell stripes keep 30% (across) and 25% (down) of their contrast.",
+    "Brightness: white is at 59% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 0.99.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       5.72   5.54    6.0          79 KB      105 KB      140 KB",
+    "  64 colours, dark-weighted        5.42   5.22    6.0          75 KB       99 KB      133 KB",
+    "  64 colours, as dense codes       4.92   4.76    6.0          68 KB       90 KB      120 KB",
+    "  512 colours                      6.19   5.77    9.0          85 KB      113 KB      151 KB",
+    "  512 colours, dark-weighted       6.30   5.69    9.0          87 KB      115 KB      154 KB",
+    "  512 colours, as dense codes      5.98   5.50    9.0          82 KB      110 KB      146 KB",
+    "  4,096 colours                    6.13   5.65   12.0          84 KB      112 KB      150 KB",
+    "  4,096 colours, dark-weighted     6.20   5.62   12.0          85 KB      114 KB      152 KB",
+    "  4,096 colours, as dense codes    6.13   5.64   12.0          84 KB      112 KB      150 KB",
+    "Best: 512 colours, dark-weighted, 6.30 bits a cell; knowing few cells, 512 colours, 5.77. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ],
+   "direct": [
+    5.722600965120015,
+    5.481663102658438,
+    4.937871643665447,
+    6.32462326045331,
+    6.35296206803567,
+    6.0608760100437316,
+    6.179235009801839,
+    6.343182341112556,
+    6.1901602330001975
+   ]
+  },
+  "fine": {
+   "words": "RAW, 750 cells across, 2.75 pixels to a cell",
+   "pretended": {
+    "out": "fine.dng",
+    "tall": false,
+    "cells": 750,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 2.75,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 750,
+    "H": 750,
+    "samples_to_a_cell": 6.0,
+    "page_said": {
+     "ratio": 2.0,
+     "cell": 1,
+     "screen": [
+      1280,
+      832
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    2.999976966733577,
+    5.343269705102703,
+    5.125898284573855,
+    4.609716746033572,
+    5.524667917289744,
+    5.618735490288721,
+    5.401699609629613,
+    5.373107832130994,
+    5.537258679799279,
+    5.349581749736217
+   ],
+   "few": [
+    2.9981822847513357,
+    5.140406197414984,
+    4.930740856330574,
+    4.45491607522009,
+    5.122309690885011,
+    5.318944219034294,
+    5.1322466616387725,
+    5.084917143188036,
+    5.233859243171748,
+    5.037031448763493
+   ],
+   "in_words": [
+    "fine.dng: 4032 x 3024, raw photo",
+    "Picture: 750 x 750 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 1280 x 832 at 2 screen pixels to a page pixel.",
+    "In the photo: 2.74 camera pixels to a cell (2.63 to 2.96 across the picture). The picture fills 53% of the photo's width and 71% of its height.",
+    "Sharpness: blur of 1.7 to 1.8 camera pixels (0.62 to 0.64 of a cell); in the simulation's terms, blur 1.5 to 1.5. One-cell stripes keep 25% (across) and 7% (down) of their contrast.",
+    "Brightness: white is at 57% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 0.99.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0         165 KB      220 KB      293 KB",
+    "  64 colours                       5.34   5.14    6.0         294 KB      392 KB      523 KB",
+    "  64 colours, dark-weighted        5.13   4.93    6.0         282 KB      376 KB      501 KB",
+    "  64 colours, as dense codes       4.61   4.45    6.0         253 KB      338 KB      451 KB",
+    "  512 colours                      5.52   5.12    9.0         304 KB      405 KB      540 KB",
+    "  512 colours, dark-weighted       5.62   5.32    9.0         309 KB      412 KB      550 KB",
+    "  512 colours, as dense codes      5.40   5.13    9.0         297 KB      396 KB      528 KB",
+    "  4,096 colours                    5.37   5.08   12.0         295 KB      394 KB      525 KB",
+    "  4,096 colours, dark-weighted     5.54   5.23   12.0         304 KB      406 KB      542 KB",
+    "  4,096 colours, as dense codes    5.35   5.04   12.0         294 KB      392 KB      523 KB",
+    "Best: 512 colours, dark-weighted, 5.62 bits a cell; knowing few cells, 512 colours, dark-weighted, 5.32. 100 KB needs 1.82 at 375 x 375, 1.36 at 375 x 500, 1.02 at 375 x 667."
+   ],
+   "direct": [
+    5.39997192201832,
+    5.1633476443776765,
+    4.67788201028901,
+    5.60775489508632,
+    5.67401358632344,
+    5.46698963521434,
+    5.44943293703133,
+    5.612343970763961,
+    5.489088921681072
+   ]
+  },
+  "blurred": {
+   "words": "RAW, out of focus (blur 3)",
+   "pretended": {
+    "out": "blurred.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 5.5,
+    "blur": 3.0,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    5.988169579609813,
+    5.817641942890442,
+    5.342015476348719,
+    7.60286039765459,
+    7.499138678921719,
+    6.934693025462899,
+    7.6061860987634535,
+    7.650663112909498,
+    7.4699254658060505
+   ],
+   "few": [
+    3.0,
+    5.844617125473537,
+    5.575718259545622,
+    5.101361407538539,
+    7.004231568530791,
+    6.646051975796374,
+    6.250700120963627,
+    6.8045055610436105,
+    6.6616551350775755,
+    6.65367442018835
+   ],
+   "in_words": [
+    "blurred.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 5.49 camera pixels to a cell (5.25 to 5.97 across the picture). The picture fills 53% of the photo's width and 71% of its height.",
+    "Sharpness: blur of 3.0 to 3.2 camera pixels (0.55 to 0.58 of a cell); in the simulation's terms, blur 2.9 to 3.1. One-cell stripes keep 34% (across) and 27% (down) of their contrast.",
+    "Brightness: white is at 57% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 0.99.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       5.99   5.84    6.0          82 KB      110 KB      146 KB",
+    "  64 colours, dark-weighted        5.82   5.58    6.0          80 KB      107 KB      142 KB",
+    "  64 colours, as dense codes       5.34   5.10    6.0          73 KB       98 KB      131 KB",
+    "  512 colours                      7.60   7.00    9.0         105 KB      139 KB      186 KB",
+    "  512 colours, dark-weighted       7.50   6.65    9.0         103 KB      137 KB      183 KB",
+    "  512 colours, as dense codes      6.93   6.25    9.0          95 KB      127 KB      170 KB",
+    "  4,096 colours                    7.61   6.80   12.0         105 KB      139 KB      186 KB",
+    "  4,096 colours, dark-weighted     7.65   6.66   12.0         105 KB      140 KB      187 KB",
+    "  4,096 colours, as dense codes    7.47   6.65   12.0         103 KB      137 KB      183 KB",
+    "Best: 4,096 colours, dark-weighted, 7.65 bits a cell; knowing few cells, 512 colours, 7.00. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ],
+   "direct": [
+    5.978599724637902,
+    5.869491321368829,
+    5.402393032349988,
+    7.731923685675966,
+    7.576632585536819,
+    7.063829963852347,
+    7.768857144380215,
+    7.882806111813622,
+    7.630648465544985
+   ]
+  },
+  "double": {
+   "words": "RAW, each cell 2 x 2 real screen pixels",
+   "pretended": {
+    "out": "double.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 2,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 5.5,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 12.0,
+    "page_said": {
+     "ratio": 2.0,
+     "cell": 2,
+     "screen": [
+      1280,
+      832
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    6.0,
+    5.999999999991827,
+    5.996064010777615,
+    8.995486345322131,
+    8.896811216591479,
+    8.451483618203715,
+    11.351134000600776,
+    11.161190069629434,
+    10.487368576715792
+   ],
+   "few": [
+    3.0,
+    6.0,
+    5.997617536277125,
+    5.969833187285436,
+    8.979096035602815,
+    8.763267656575856,
+    8.260154245859537,
+    11.052762079008732,
+    10.801320285649265,
+    10.142747027522127
+   ],
+   "in_words": [
+    "double.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 2 x 2 screen pixels, on a screen that said it was 1280 x 832 at 2 screen pixels to a page pixel.",
+    "In the photo: 5.49 camera pixels to a cell (5.25 to 5.97 across the picture). The picture fills 53% of the photo's width and 71% of its height.",
+    "Sharpness: blur of 1.6 to 2.4 camera pixels (0.30 to 0.43 of a cell); in the simulation's terms, blur 1.4 to 2.2. One-cell stripes keep 80% (across) and 77% (down) of their contrast.",
+    "Brightness: white is at 57% of the most the photo can hold; nothing is blown out. Black is 3.2% of white. Tones: power 0.99.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, as dense codes       6.00   5.97    6.0          82 KB      110 KB      147 KB",
+    "  512 colours                      9.00   8.98    9.0         124 KB      165 KB      220 KB",
+    "  512 colours, dark-weighted       8.90   8.76    9.0         122 KB      163 KB      218 KB",
+    "  512 colours, as dense codes      8.45   8.26    9.0         116 KB      155 KB      207 KB",
+    "  4,096 colours                   11.35  11.05   12.0         156 KB      208 KB      278 KB",
+    "  4,096 colours, dark-weighted    11.16  10.80   12.0         153 KB      205 KB      273 KB",
+    "  4,096 colours, as dense codes   10.49  10.14   12.0         144 KB      192 KB      256 KB",
+    "Best: 4,096 colours, 11.35 bits a cell; knowing few cells, 4,096 colours, 11.05. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ]
+  },
+  "big": {
+   "words": "RAW, cells two page pixels wide, 7 camera pixels to a cell",
+   "pretended": {
+    "out": "big.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 4,
+    "page": 2,
+    "rescale": 1.0,
+    "m": 7.0,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 12.0,
+    "page_said": {
+     "ratio": 2.0,
+     "cell": 4,
+     "screen": [
+      1280,
+      832
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    6.0,
+    6.0,
+    5.999999996774537,
+    8.999969869318363,
+    8.966143800882325,
+    8.650890034328079,
+    11.850600604832989,
+    11.538411085033127,
+    10.935297991750085
+   ],
+   "few": [
+    3.0,
+    6.0,
+    5.999999999997057,
+    5.9992631786269595,
+    8.999499239224967,
+    8.879476804742136,
+    8.501455499166767,
+    11.688748203552223,
+    11.281274728171226,
+    10.674127693256228
+   ],
+   "in_words": [
+    "big.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 4 x 4 screen pixels, on a screen that said it was 1280 x 832 at 2 screen pixels to a page pixel. Each cell was 2 x 2 page pixels, so a picture 375 page pixels wide has 187.5 of these cells across.",
+    "In the photo: 6.99 camera pixels to a cell (6.64 to 7.85 across the picture). The picture fills 68% of the photo's width and 91% of its height.",
+    "Sharpness: blur of 1.7 to 2.9 camera pixels (0.24 to 0.41 of a cell); in the simulation's terms, blur 1.5 to 2.7. One-cell stripes keep 91% (across) and 90% (down) of their contrast.",
+    "Brightness: white is at 55% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 0.99.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          10 KB       14 KB       18 KB",
+    "  64 colours                       6.00   6.00    6.0          21 KB       27 KB       37 KB",
+    "  64 colours, dark-weighted        6.00   6.00    6.0          21 KB       27 KB       37 KB",
+    "  64 colours, as dense codes       6.00   6.00    6.0          21 KB       27 KB       37 KB",
+    "  512 colours                      9.00   9.00    9.0          31 KB       41 KB       55 KB",
+    "  512 colours, dark-weighted       8.97   8.88    9.0          31 KB       41 KB       55 KB",
+    "  512 colours, as dense codes      8.65   8.50    9.0          30 KB       40 KB       53 KB",
+    "  4,096 colours                   11.85  11.69   12.0          41 KB       54 KB       72 KB",
+    "  4,096 colours, dark-weighted    11.54  11.28   12.0          40 KB       53 KB       71 KB",
+    "  4,096 colours, as dense codes   10.94  10.67   12.0          38 KB       50 KB       67 KB",
+    "Best: 4,096 colours, 11.85 bits a cell; knowing few cells, 4,096 colours, 11.69. 100 KB needs 29.10 at 375 x 375, 21.82 at 375 x 500, 16.36 at 375 x 667."
+   ]
+  },
+  "exact": {
+   "words": "RAW, a Mac at its exact setting, 4.6 pixels to a cell",
+   "pretended": {
+    "out": "exact.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 2,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 4.6,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 12.0,
+    "page_said": {
+     "ratio": 2.0,
+     "cell": 2,
+     "screen": [
+      1280,
+      832
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    5.999999999750816,
+    5.999862226610915,
+    5.942814663043515,
+    8.935990337580836,
+    8.68137479157095,
+    8.139236395329362,
+    10.49567708107113,
+    10.257044161138415,
+    9.778917568416132
+   ],
+   "few": [
+    3.0,
+    5.999999981890208,
+    5.968675871183805,
+    5.852868498580675,
+    8.832233406129301,
+    8.370638768316255,
+    7.8406770461379285,
+    9.95107631459603,
+    9.553338628443507,
+    9.31043106094755
+   ],
+   "in_words": [
+    "exact.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 2 x 2 screen pixels, on a screen that said it was 1280 x 832 at 2 screen pixels to a page pixel.",
+    "In the photo: 4.59 camera pixels to a cell (4.41 to 4.91 across the picture). The picture fills 44% of the photo's width and 59% of its height.",
+    "Sharpness: blur of 1.7 to 2.2 camera pixels (0.37 to 0.47 of a cell); in the simulation's terms, blur 1.5 to 2.0. One-cell stripes keep 64% (across) and 61% (down) of their contrast.",
+    "Brightness: white is at 58% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 0.99.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        6.00   5.97    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, as dense codes       5.94   5.85    6.0          82 KB      109 KB      145 KB",
+    "  512 colours                      8.94   8.83    9.0         123 KB      164 KB      218 KB",
+    "  512 colours, dark-weighted       8.68   8.37    9.0         119 KB      159 KB      212 KB",
+    "  512 colours, as dense codes      8.14   7.84    9.0         112 KB      149 KB      199 KB",
+    "  4,096 colours                   10.50   9.95   12.0         144 KB      192 KB      257 KB",
+    "  4,096 colours, dark-weighted    10.26   9.55   12.0         141 KB      188 KB      251 KB",
+    "  4,096 colours, as dense codes    9.78   9.31   12.0         134 KB      179 KB      239 KB",
+    "Best: 4,096 colours, 10.50 bits a cell; knowing few cells, 4,096 colours, 9.95. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ]
+  },
+  "mac": {
+   "words": "RAW, that Mac at its usual setting, which re-scales",
+   "pretended": {
+    "out": "mac.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 2,
+    "page": 1,
+    "rescale": 0.8707,
+    "m": 4.0,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 10.4484,
+    "page_said": {
+     "ratio": 2.0,
+     "cell": 2,
+     "screen": [
+      1470,
+      956
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    2.999999999999328,
+    5.7943815703967445,
+    5.850244377188182,
+    5.412339881412415,
+    6.819870678417026,
+    6.919484797385719,
+    6.6705863808322405,
+    6.871315607839224,
+    7.009587603597061,
+    6.820092888938243
+   ],
+   "few": [
+    2.999999999862076,
+    5.623793680386344,
+    5.688836430241396,
+    5.272170032565806,
+    6.38279049386568,
+    6.354759367792454,
+    6.1439366557546675,
+    6.361774989422387,
+    6.365043028881406,
+    6.272653387461599
+   ],
+   "in_words": [
+    "mac.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 2 x 2 screen pixels, on a screen that said it was 1470 x 956 at 2 screen pixels to a page pixel. If that is a 13-inch MacBook Air at its usual setting, the Mac re-scaled what the page drew, so the cells were not exact on the glass.",
+    "In the photo: 3.99 camera pixels to a cell (3.85 to 4.22 across the picture). The picture fills 38% of the photo's width and 51% of its height.",
+    "Sharpness: blur of 1.9 to 2.2 camera pixels (0.48 to 0.55 of a cell); in the simulation's terms, blur 1.7 to 2.0. One-cell stripes keep 42% (across) and 42% (down) of their contrast.",
+    "Brightness: white is at 58% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 0.99.",
+    "Flicker bands: columns 0.6%.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       5.79   5.62    6.0          80 KB      106 KB      142 KB",
+    "  64 colours, dark-weighted        5.85   5.69    6.0          80 KB      107 KB      143 KB",
+    "  64 colours, as dense codes       5.41   5.27    6.0          74 KB       99 KB      132 KB",
+    "  512 colours                      6.82   6.38    9.0          94 KB      125 KB      167 KB",
+    "  512 colours, dark-weighted       6.92   6.35    9.0          95 KB      127 KB      169 KB",
+    "  512 colours, as dense codes      6.67   6.14    9.0          92 KB      122 KB      163 KB",
+    "  4,096 colours                    6.87   6.36   12.0          94 KB      126 KB      168 KB",
+    "  4,096 colours, dark-weighted     7.01   6.37   12.0          96 KB      128 KB      171 KB",
+    "  4,096 colours, as dense codes    6.82   6.27   12.0          94 KB      125 KB      167 KB",
+    "Best: 4,096 colours, dark-weighted, 7.01 bits a cell; knowing few cells, 512 colours, 6.38. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ]
+  },
+  "bands": {
+   "words": "RAW, flicker bands of 5%",
+   "pretended": {
+    "out": "bands.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 5.5,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.05,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    6.0,
+    6.0,
+    5.998359169566263,
+    8.985677014133092,
+    8.950797505104521,
+    8.579841219701581,
+    11.197366612254859,
+    11.32390470435802,
+    10.810202802291204
+   ],
+   "few": [
+    3.0,
+    6.0,
+    6.0,
+    5.999412077147753,
+    8.972541374399158,
+    8.917512368758356,
+    8.469131219910384,
+    11.002197683780823,
+    11.100713176565296,
+    10.596355328125993
+   ],
+   "in_words": [
+    "bands.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 5.49 camera pixels to a cell (5.25 to 5.97 across the picture). The picture fills 53% of the photo's width and 71% of its height.",
+    "Sharpness: blur of 1.5 to 1.8 camera pixels (0.28 to 0.32 of a cell); in the simulation's terms, blur 1.3 to 1.5. One-cell stripes keep 89% (across) and 80% (down) of their contrast.",
+    "Brightness: white is at 60% of the most the photo can hold; nothing is blown out. Black is 3.1% of white. Tones: power 1.00.",
+    "Flicker bands: rows 3.4% (corrected).",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, as dense codes       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  512 colours                      8.99   8.97    9.0         124 KB      165 KB      220 KB",
+    "  512 colours, dark-weighted       8.95   8.92    9.0         123 KB      164 KB      219 KB",
+    "  512 colours, as dense codes      8.58   8.47    9.0         118 KB      157 KB      210 KB",
+    "  4,096 colours                   11.20  11.00   12.0         154 KB      205 KB      274 KB",
+    "  4,096 colours, dark-weighted    11.32  11.10   12.0         156 KB      208 KB      277 KB",
+    "  4,096 colours, as dense codes   10.81  10.60   12.0         149 KB      198 KB      264 KB",
+    "Best: 4,096 colours, dark-weighted, 11.32 bits a cell; knowing few cells, 4,096 colours, dark-weighted, 11.10. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ],
+   "direct": [
+    6.0,
+    6.0,
+    5.999853747808316,
+    8.982711850486762,
+    8.964764185538371,
+    8.624860093675963,
+    11.259834177952047,
+    11.38721075858325,
+    10.863785348842113
+   ]
+  },
+  "bright": {
+   "words": "RAW, white blown out",
+   "pretended": {
+    "out": "bright.dng",
+    "tall": false,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 5.5,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 1.08,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 0.04121762999181154,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    6.0,
+    6.0,
+    5.998068365045918,
+    8.98330892182658,
+    8.942562733322468,
+    8.525624593347931,
+    11.111096929889841,
+    11.22684387532993,
+    10.699607344865225
+   ],
+   "few": [
+    3.0,
+    6.0,
+    6.0,
+    5.997719003963869,
+    8.976266766995678,
+    8.892342638261491,
+    8.427845360004598,
+    10.97229335834929,
+    11.000049216020306,
+    10.488184054943945
+   ],
+   "in_words": [
+    "bright.dng: 4032 x 3024, raw photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 5.49 camera pixels to a cell (5.25 to 5.97 across the picture). The picture fills 53% of the photo's width and 71% of its height.",
+    "Sharpness: blur of 1.5 to 1.8 camera pixels (0.28 to 0.32 of a cell); in the simulation's terms, blur 1.3 to 1.5. One-cell stripes keep 90% (across) and 82% (down) of their contrast.",
+    "Brightness: white is at 94% of the most the photo can hold; 11.2% OF THE PICTURE IS BLOWN OUT (take it darker). Black is 3.2% of white. Tones: power 0.98.",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, as dense codes       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  512 colours                      8.98   8.98    9.0         123 KB      165 KB      220 KB",
+    "  512 colours, dark-weighted       8.94   8.89    9.0         123 KB      164 KB      219 KB",
+    "  512 colours, as dense codes      8.53   8.43    9.0         117 KB      156 KB      208 KB",
+    "  4,096 colours                   11.11  10.97   12.0         153 KB      204 KB      272 KB",
+    "  4,096 colours, dark-weighted    11.23  11.00   12.0         154 KB      206 KB      274 KB",
+    "  4,096 colours, as dense codes   10.70  10.49   12.0         147 KB      196 KB      262 KB",
+    "Best: 4,096 colours, dark-weighted, 11.23 bits a cell; knowing few cells, 4,096 colours, dark-weighted, 11.00. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ]
+  },
+  "jpg": {
+   "words": "ordinary photo (JPEG), sharpened, extra contrast",
+   "pretended": {
+    "out": "jpg.jpg",
+    "tall": false,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 5.5,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.8,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    5.999301828982539,
+    5.999949147203857,
+    5.930488221374259,
+    8.729854633300347,
+    8.671365848971032,
+    8.167778731990788,
+    10.08422982537545,
+    10.139147578112073,
+    9.778166717459847
+   ],
+   "few": [
+    3.0,
+    5.999033580032014,
+    5.999838529399184,
+    5.883174634941797,
+    8.657582377960123,
+    8.581835826818166,
+    7.9870991354924925,
+    9.771824040066253,
+    9.722669295240852,
+    9.37172522635215
+   ],
+   "in_words": [
+    "jpg.jpg: 4032 x 3024, processed photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 5.49 camera pixels to a cell (5.25 to 5.97 across the picture). The picture fills 53% of the photo's width and 71% of its height.",
+    "Sharpness: blur of 1.5 to 1.9 camera pixels (0.28 to 0.34 of a cell). One-cell stripes keep 103% (across) and 93% (down) of their contrast.",
+    "Brightness: white is at 84% of the most the photo can hold; 2.3% OF THE PICTURE IS BLOWN OUT (take it darker). Black is 2.1% of white. Tones: power 0.98 as the phone saved it (undone before reading).",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, as dense codes       5.93   5.88    6.0          82 KB      109 KB      145 KB",
+    "  512 colours                      8.73   8.66    9.0         120 KB      160 KB      213 KB",
+    "  512 colours, dark-weighted       8.67   8.58    9.0         119 KB      159 KB      212 KB",
+    "  512 colours, as dense codes      8.17   7.99    9.0         112 KB      150 KB      200 KB",
+    "  4,096 colours                   10.08   9.77   12.0         139 KB      185 KB      247 KB",
+    "  4,096 colours, dark-weighted    10.14   9.72   12.0         139 KB      186 KB      248 KB",
+    "  4,096 colours, as dense codes    9.78   9.37   12.0         134 KB      179 KB      239 KB",
+    "Best: 4,096 colours, dark-weighted, 10.14 bits a cell; knowing few cells, 4,096 colours, 9.77. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ]
+  },
+  "heic": {
+   "words": "ordinary photo (HEIC), sharpened, extra contrast",
+   "pretended": {
+    "out": "heic.heic",
+    "tall": false,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 5.5,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.6,
+    "contrast": 0.8,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    5.999993578450958,
+    5.999999939129925,
+    5.987045379726536,
+    8.877625645309074,
+    8.800905332364191,
+    8.305208783208633,
+    10.520361065022579,
+    10.618903950016092,
+    10.147625539803148
+   ],
+   "few": [
+    3.0,
+    5.999999651140697,
+    5.999564151609212,
+    5.93671885592388,
+    8.848574908160387,
+    8.68637302373915,
+    8.104920664150567,
+    10.137173991153663,
+    10.158449108585351,
+    9.726329934266424
+   ],
+   "in_words": [
+    "heic.heic: 4032 x 3024, processed photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 5.49 camera pixels to a cell (5.25 to 5.97 across the picture). The picture fills 53% of the photo's width and 71% of its height.",
+    "Sharpness: blur of 1.4 to 1.8 camera pixels (0.26 to 0.33 of a cell). One-cell stripes keep 96% (across) and 92% (down) of their contrast.",
+    "Brightness: white is at 84% of the most the photo can hold; 6.6% OF THE PICTURE IS BLOWN OUT (take it darker). Black is 2.1% of white. Tones: power 0.97 as the phone saved it (undone before reading).",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, as dense codes       5.99   5.94    6.0          82 KB      110 KB      146 KB",
+    "  512 colours                      8.88   8.85    9.0         122 KB      163 KB      217 KB",
+    "  512 colours, dark-weighted       8.80   8.69    9.0         121 KB      161 KB      215 KB",
+    "  512 colours, as dense codes      8.31   8.10    9.0         114 KB      152 KB      203 KB",
+    "  4,096 colours                   10.52  10.14   12.0         145 KB      193 KB      257 KB",
+    "  4,096 colours, dark-weighted    10.62  10.16   12.0         146 KB      195 KB      260 KB",
+    "  4,096 colours, as dense codes   10.15   9.73   12.0         139 KB      186 KB      248 KB",
+    "Best: 4,096 colours, dark-weighted, 10.62 bits a cell; knowing few cells, 4,096 colours, dark-weighted, 10.16. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ]
+  },
+  "png": {
+   "words": "ordinary photo saved without loss",
+   "pretended": {
+    "out": "png.png",
+    "tall": false,
+    "cells": 375,
+    "sub": 1,
+    "page": 1,
+    "rescale": 1.0,
+    "m": 5.5,
+    "blur": 1.5,
+    "noise": 0.02,
+    "uneven": 0.02,
+    "rotate": 1.5,
+    "tilt": [
+     4.0,
+     -3.0
+    ],
+    "shift": [
+     6.0,
+     -4.0
+    ],
+    "bend": -0.03,
+    "fringe": 0.0006,
+    "corners": 0.35,
+    "bands": 0.0,
+    "white": 0.6,
+    "sensor": [
+     4032,
+     3024
+    ],
+    "sharpen": 0.0,
+    "contrast": 0.0,
+    "quality": 92,
+    "ss": 0,
+    "seed": 1,
+    "W": 375,
+    "H": 375,
+    "samples_to_a_cell": 9.0,
+    "page_said": {
+     "ratio": 1.0,
+     "cell": 1,
+     "screen": [
+      2560,
+      1440
+     ],
+     "flags": 4
+    },
+    "clipped": 0.0,
+    "simulation": true
+   },
+   "photo": [
+    3.0,
+    6.0,
+    6.0,
+    5.999099475129505,
+    8.971429002710453,
+    8.929213034709612,
+    8.503603329706415,
+    10.986793822993299,
+    11.130527331248004,
+    10.646427508156494
+   ],
+   "few": [
+    3.0,
+    6.0,
+    5.99999999997602,
+    5.981797811681932,
+    8.95081805007796,
+    8.804511982354555,
+    8.282914607245651,
+    10.699127884135672,
+    10.643418524627567,
+    10.13198557025747
+   ],
+   "in_words": [
+    "png.png: 4032 x 3024, processed photo",
+    "Picture: 375 x 375 cells. The page drew each cell as 1 x 1 screen pixel, on a screen that said it was 2560 x 1440 at 1 screen pixel to a page pixel.",
+    "In the photo: 5.49 camera pixels to a cell (5.25 to 5.97 across the picture). The picture fills 53% of the photo's width and 71% of its height.",
+    "Sharpness: blur of 1.5 to 1.8 camera pixels (0.27 to 0.32 of a cell). One-cell stripes keep 96% (across) and 84% (down) of their contrast.",
+    "Brightness: white is at 86% of the most the photo can hold; 8.5% OF THE PICTURE IS BLOWN OUT (take it darker). Black is 3.2% of white. Tones: power 0.98 as the phone saved it (undone before reading).",
+    "Flicker bands: none found.",
+    "Bits a cell carried, for a reader that learnt from half the cells and for one that knew 6% of them, and the KB a picture of such cells would hold at three sizes (first reader):",
+    "                                   half    few   most      375 x 375   375 x 500   375 x 667 page pixels",
+    "  8 colours                        3.00   3.00    3.0          41 KB       55 KB       73 KB",
+    "  64 colours                       6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, dark-weighted        6.00   6.00    6.0          82 KB      110 KB      147 KB",
+    "  64 colours, as dense codes       6.00   5.98    6.0          82 KB      110 KB      147 KB",
+    "  512 colours                      8.97   8.95    9.0         123 KB      164 KB      219 KB",
+    "  512 colours, dark-weighted       8.93   8.80    9.0         123 KB      164 KB      218 KB",
+    "  512 colours, as dense codes      8.50   8.28    9.0         117 KB      156 KB      208 KB",
+    "  4,096 colours                   10.99  10.70   12.0         151 KB      201 KB      269 KB",
+    "  4,096 colours, dark-weighted    11.13  10.64   12.0         153 KB      204 KB      272 KB",
+    "  4,096 colours, as dense codes   10.65  10.13   12.0         146 KB      195 KB      260 KB",
+    "Best: 4,096 colours, dark-weighted, 11.13 bits a cell; knowing few cells, 4,096 colours, 10.70. 100 KB needs 7.27 at 375 x 375, 5.46 at 375 x 500, 4.09 at 375 x 667."
+   ]
+  }
+ },
+ "direct": {
+  "2.75 1.5 16 screen": 5.489088921681072,
+  "2.75 1.5 16 1.0": 5.44943293703133,
+  "2.75 1.5 16 1.6": 5.612343970763961,
+  "2.75 1.5 4 screen": 4.67788201028901,
+  "2.75 1.5 4 1.0": 5.39997192201832,
+  "2.75 1.5 4 1.6": 5.1633476443776765,
+  "2.75 1.5 8 screen": 5.46698963521434,
+  "2.75 1.5 8 1.0": 5.60775489508632,
+  "2.75 1.5 8 1.6": 5.67401358632344,
+  "2.9 1.5 16 screen": 6.1901602330001975,
+  "2.9 1.5 16 1.0": 6.179235009801839,
+  "2.9 1.5 16 1.6": 6.343182341112556,
+  "2.9 1.5 4 screen": 4.937871643665447,
+  "2.9 1.5 4 1.0": 5.722600965120015,
+  "2.9 1.5 4 1.6": 5.481663102658438,
+  "2.9 1.5 8 screen": 6.0608760100437316,
+  "2.9 1.5 8 1.0": 6.32462326045331,
+  "2.9 1.5 8 1.6": 6.35296206803567,
+  "3.4 1.5 16 screen": 8.145454614196094,
+  "3.4 1.5 16 1.0": 8.29726113133808,
+  "3.4 1.5 16 1.6": 8.423557365495661,
+  "3.4 1.5 4 screen": 5.578327634982259,
+  "3.4 1.5 4 1.0": 5.993619758630742,
+  "3.4 1.5 4 1.6": 5.941016598308664,
+  "3.4 1.5 8 screen": 7.385149544630064,
+  "3.4 1.5 8 1.0": 8.100208157396759,
+  "3.4 1.5 8 1.6": 7.929325436461564,
+  "4.4 1.5 16 screen": 10.011058189493342,
+  "4.4 1.5 16 1.0": 10.434399792845939,
+  "4.4 1.5 16 1.6": 10.512840834928065,
+  "4.4 1.5 4 screen": 5.97558102645955,
+  "4.4 1.5 4 1.0": 5.999999999857576,
+  "4.4 1.5 4 1.6": 5.9999999387642395,
+  "4.4 1.5 8 screen": 8.27324232916302,
+  "4.4 1.5 8 1.0": 8.923275049693965,
+  "4.4 1.5 8 1.6": 8.775307863263162,
+  "5.5 1.5 16 screen": 10.863785348842113,
+  "5.5 1.5 16 1.0": 11.259834177952047,
+  "5.5 1.5 16 1.6": 11.38721075858325,
+  "5.5 1.5 4 screen": 5.999853747808316,
+  "5.5 1.5 4 1.0": 6.0,
+  "5.5 1.5 4 1.6": 6.0,
+  "5.5 1.5 8 screen": 8.624860093675963,
+  "5.5 1.5 8 1.0": 8.982711850486762,
+  "5.5 1.5 8 1.6": 8.964764185538371,
+  "5.5 3.0 16 screen": 7.630648465544985,
+  "5.5 3.0 16 1.0": 7.768857144380215,
+  "5.5 3.0 16 1.6": 7.882806111813622,
+  "5.5 3.0 4 screen": 5.402393032349988,
+  "5.5 3.0 4 1.0": 5.978599724637902,
+  "5.5 3.0 4 1.6": 5.869491321368829,
+  "5.5 3.0 8 screen": 7.063829963852347,
+  "5.5 3.0 8 1.0": 7.731923685675966,
+  "5.5 3.0 8 1.6": 7.576632585536819,
+  "7.0 1.5 16 screen": 11.071017476958017,
+  "7.0 1.5 16 1.0": 11.5013438009434,
+  "7.0 1.5 16 1.6": 11.561193388738936,
+  "7.0 1.5 4 screen": 5.999999994430589,
+  "7.0 1.5 4 1.0": 6.0,
+  "7.0 1.5 4 1.6": 6.0,
+  "7.0 1.5 8 screen": 8.696201038999037,
+  "7.0 1.5 8 1.0": 8.99168092688413,
+  "7.0 1.5 8 1.6": 8.98257012103023,
+  "8.0 1.5 16 screen": 11.282499186794642,
+  "8.0 1.5 16 1.0": 11.612747177231522,
+  "8.0 1.5 16 1.6": 11.713991026015943,
+  "8.0 1.5 4 screen": 5.999999998752081,
+  "8.0 1.5 4 1.0": 6.0,
+  "8.0 1.5 4 1.6": 6.0,
+  "8.0 1.5 8 screen": 8.802313649672039,
+  "8.0 1.5 8 1.0": 8.99831779953759,
+  "8.0 1.5 8 1.6": 8.99783721399428
+ },
+ "places": [
+  {
+   "file": "place.jpg",
+   "should": true,
+   "said": true
+  },
+  {
+   "file": "place.heic",
+   "should": true,
+   "said": true
+  },
+  {
+   "file": "place.dng",
+   "should": true,
+   "said": true
+  },
+  {
+   "file": "place-other-order.dng",
+   "should": true,
+   "said": true
+  },
+  {
+   "file": "no-place.jpg",
+   "should": false,
+   "said": false
+  },
+  {
+   "file": "no-place.heic",
+   "should": false,
+   "said": false
+  },
+  {
+   "file": "no-place.dng",
+   "should": false,
+   "said": false
+  },
+  {
+   "file": "no-place-other-order.dng",
+   "should": false,
+   "said": false
+  },
+  {
+   "file": "not-a-photo.dng",
+   "should": null,
+   "said": null
+  }
+ ],
+ "not_as_expected": [
+  "blurred: check.py and the direct simulation differ by 0.23 bits a cell"
+ ]
+}

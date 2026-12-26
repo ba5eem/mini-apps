@@ -1,0 +1,8 @@
+SIMULATED.  Whole reads with the one reader before the count was begun, on photos kept from the building of it (k100, 100,146 bytes, one photo each).
+"carried": when all pixels were first judged, and at best; the code needs 0.751.  Compared byte by byte.
+
+  close-up camera, usual Mac, 54 mm, tipped 8 degrees     same bytes, round 4, 0.70 to 0.79, 357 s     (with two other reads running)
+  close-up camera, exact Mac                              same bytes with the first guesses, the pixels were not needed, 108 s
+  close-up camera, a phone's screen, 43 mm                same bytes, round 2, 0.63 to 0.84, 106 s
+  main camera, usual Mac at 15 cm, careful (HEIC)         same bytes, round 4, 0.76 to 0.78, 383 s
+  the first of these again with the top edge cut away     not read: "cut off at the top"

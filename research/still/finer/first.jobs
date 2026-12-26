@@ -1,0 +1,7 @@
+usual wide_careful two100
+exact wide_careful four200
+phone wide_careful two100
+exact wide_careful two100 noise=.05
+exact crop_careful two100
+usual wide_careful two100 kind=dng
+exact main_careful two100

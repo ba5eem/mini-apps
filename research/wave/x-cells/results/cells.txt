@@ -1,0 +1,49 @@
+Cell codes that really decode, beside wave codes, through the same pretend screen and camera.  SIMULATION ONLY.
+Raw Bayer photo, noise 2% in a photosite, screen unevenness 2%, cells one screen pixel wide drawn exactly, reader told
+where the cells are.  Picture 375 cells wide.  "bytes" is the most that came back whole and passed its SHA-256 with two
+different sets of bytes and noise; the next size up (about 3% more) failed at least once.  Each code was designed for the
+photo it was tried on.  Levels are for red, green, blue; "steps" 1.0 = even steps of light, 1.5 = wider towards white;
+"reach" is how many cells each way the reader looks.  "guesses" is what one sounding photo said the soft guesses carry,
+in bytes, before any code: the cell code got "share" of it.  Wave figures: ../results/trial.txt (E24); at blur 1.0,
+results/wave_sharp.txt (the reader as it was / the mended reader).
+
+cam px blur | kind                         levels       steps           reach code is data  guesses   bytes share |       wave code | cells / waves
+   3.0  1.0 | same levels in every colour  (8, 8, 8)    (1.0, 1.0, 1.0)   1.5         0.79   121656  114324  0.94 |                 | 
+   3.0  1.0 | same levels in every colour  (16, 16, 16) (1.5, 1.5, 1.5)   1.5         0.58   126967  111698  0.88 |                 | 
+   3.0  1.0 | each colour's own levels     (8, 16, 8)   (1.0, 1.5, 1.0)   1.5         0.75   128218  120492  0.94 |                 | 
+   3.0  1.5 | same levels in every colour  (8, 8, 8)    (1.5, 1.5, 1.5)   1.5         0.60    99090   87167  0.88 |           73448 | 1.19
+   3.0  1.5 | same levels in every colour  (16, 16, 16) (1.5, 1.5, 1.5)   1.5         0.15    95850   28723  0.30 |           73448 | 0.39
+   3.0  1.5 | each colour's own levels     (4, 8, 8)    (1.0, 1.0, 1.5)   1.5         0.71   100278   91220  0.91 |           73448 | 1.24
+   3.0  2.5 | same levels in every colour  (2, 2, 2)    (1.0, 1.0, 1.0)   2.5         0.62    34254   30111  0.88 |           42253 | 0.71
+   3.0  3.5 | same levels in every colour  (2, 2, 2)    (1.0, 1.0, 1.0)   2.5                      none came back |           27339 | 
+   3.5  1.0 | same levels in every colour  (16, 16, 16) (1.5, 1.5, 1.5)   1.5         0.69   146348  133144  0.91 |                 | 
+   3.5  1.0 | each colour's own levels     (8, 16, 16)  (1.0, 1.5, 1.5)   1.5         0.78   147939  139030  0.94 |                 | 
+   3.5  1.5 | same levels in every colour  (8, 8, 8)    (1.0, 1.0, 1.0)   1.5         0.79   121507  114184  0.94 |           89072 | 1.28
+   3.5  1.5 | same levels in every colour  (16, 16, 16) (1.5, 1.5, 1.5)   1.5         0.57   124368  109411  0.88 |           89072 | 1.23
+   3.5  1.5 | each colour's own levels     (8, 16, 8)   (1.0, 1.5, 1.0)   1.5         0.71   125788  114435  0.91 |           89072 | 1.28
+   3.5  2.5 | same levels in every colour  (4, 4, 4)    (1.0, 1.0, 1.0)   2.5                      none came back |           56189 | 
+   3.5  2.5 | each colour's own levels     (2, 4, 4)    (1.0, 1.0, 1.0)   2.5         0.55    52234   44366  0.85 |           56189 | 0.79
+   3.5  3.5 | same levels in every colour  (2, 2, 2)    (1.0, 1.0, 1.0)   2.5                      none came back |           36203 | 
+   4.0  1.0 | same levels in every colour  (16, 16, 16) (1.5, 1.5, 1.5)   1.5         0.76   156931  147483  0.94 |                 | 
+   4.0  1.0 | each colour's own levels     (8, 16, 16)  (1.0, 1.5, 1.5)   1.5         0.83   157345  147872  0.94 |                 | 
+   4.0  1.5 | same levels in every colour  (16, 16, 16) (1.5, 1.5, 1.5)   1.5         0.68   144920  131845  0.91 |          101887 | 1.29
+   4.0  1.5 | each colour's own levels     (8, 16, 16)  (1.0, 1.5, 1.5)   1.5         0.77   146202  137397  0.94 |          101887 | 1.35
+   4.0  2.5 | same levels in every colour  (4, 4, 4)    (1.0, 1.0, 1.0)   2.5         0.70    74903   68129  0.91 |           69317 | 0.98
+   4.0  2.5 | same levels in every colour  (8, 8, 8)    (1.5, 1.5, 1.5)   2.5                      none came back |           69317 | 
+   4.0  2.5 | each colour's own levels     (4, 4, 4)    (1.5, 1.0, 1.0)   2.5         0.70    74905   68131  0.91 |           69317 | 0.98
+   4.0  3.5 | same levels in every colour  (2, 2, 2)    (1.0, 1.0, 1.0)   2.5         0.60    32967   28978  0.88 |           45644 | 0.63
+
+The biggest of each, bytes (simulated):
+cam px blur | cell code wave code | the bigger
+   3.0  1.0 |    120492         0 | 
+   3.0  1.5 |     91220     73448 | cells by 1.24x
+   3.0  2.5 |     30111     42253 | waves by 1.40x
+   3.0  3.5 |         0     27339 | waves by 27339.00x
+   3.5  1.0 |    139030         0 | 
+   3.5  1.5 |    114435     89072 | cells by 1.28x
+   3.5  2.5 |     44366     56189 | waves by 1.27x
+   3.5  3.5 |         0     36203 | waves by 36203.00x
+   4.0  1.0 |    147872         0 | 
+   4.0  1.5 |    137397    101887 | cells by 1.35x
+   4.0  2.5 |     68131     69317 | waves by 1.02x
+   4.0  3.5 |     28978     45644 | waves by 1.58x

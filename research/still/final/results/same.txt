@@ -1,0 +1,19 @@
+pixels.c gather 0.43 s, times 0.03 s, window 0.04 s, screen 0.40 s, bumps of cells 0.02 s, weights of cells 0.05 s, bumps of screen 0.03 s, weights of screen 0.13 s, through 0.19 s
+numpy    gather 4.72 s, times 0.39 s, window 0.63 s, screen 2.35 s, bumps of cells 0.04 s, weights of cells 0.19 s, bumps of screen 0.03 s, weights of screen 0.29 s, through 2.46 s
+gather: furthest apart 2.7e-07 of the biggest ok
+gather: furthest apart 2.5e-07 of the biggest ok
+times: furthest apart 9.6e-07 of the biggest ok
+window: furthest apart 3.7e-06 of the biggest ok
+screen: furthest apart 2.8e-05 of the biggest ok
+screen: furthest apart 2.1e-05 of the biggest ok
+screen: furthest apart 1.9e-04 of the biggest ok
+bumps of cells: furthest apart 7.5e-30 of the biggest ok
+weights of cells: furthest apart 1.6e-07 of the biggest ok
+weights of cells: furthest apart 0.0e+00 of the biggest ok
+bumps of screen: furthest apart 0.0e+00 of the biggest ok
+weights of screen: furthest apart 2.1e-07 of the biggest ok
+weights of screen: furthest apart 0.0e+00 of the biggest ok
+through: furthest apart 1.6e-07 of the biggest ok
+through: furthest apart 4.1e-07 of the biggest ok
+through: furthest apart 2.8e-07 of the biggest ok
+through: furthest apart 5.1e-07 of the biggest ok

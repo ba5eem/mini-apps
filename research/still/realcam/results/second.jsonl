@@ -1,0 +1,4 @@
+{"screen": "exact", "camera": "typical", "rung": "f", "bytes": 101586, "photos": 1, "reader": "../focus", "verdict": "read", "rounds": 3, "carried": [0.692, 0.7059], "file_mb": 4.53, "seconds": 190}
+{"screen": "usual", "camera": "typical_raw", "rung": "f", "bytes": 101586, "photos": 1, "reader": "../focus", "verdict": "not read", "rounds": 6, "carried": [0.571, 0.5912], "file_mb": 24.39, "seconds": 438}
+{"screen": "tablet", "camera": "typical", "rung": "f", "bytes": 101586, "photos": 1, "reader": "../focus", "verdict": "not read", "rounds": null, "carried": [0.5126, 0.5251], "file_mb": 4.39, "seconds": 383}
+{"screen": "phone", "camera": "typical_raw", "rung": "f", "bytes": 101586, "photos": 1, "reader": "../focus", "verdict": "not read", "rounds": 6, "carried": [0.4146, 0.4258], "file_mb": 24.39, "seconds": 238}

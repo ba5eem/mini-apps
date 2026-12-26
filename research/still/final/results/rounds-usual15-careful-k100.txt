@@ -1,0 +1,10 @@
+   15 s a repeat of 0.2585 cycles a cell stands out 13.6 times
+   42 s grids tried: 1.7414 leaves -3.3293, 2.2585 leaves -3.3115, 1.2588 leaves -3.1199
+   95 s the known cells say: cells 0.640; 1.7414, linear of numbers 0.794; 1.7414, area of numbers 0.773; 1.7414, cubic of numbers 0.760; 2.2586, linear of numbers 0.728; 1.7414, lanczos of numbers 0.720; 1.7414, linear of light 0.694
+  119 s patch, look 3: carried 0.821, left over -3.1209; spreads off by [0.5, 0.91, 0.5] and [0.0, 0.0, 0.032], levels by [1.01, 1.01, 1.03], 14 steps, unsure [0.076, 0.062, 0.105]
+  165 s the screen: 1.74138 real pixels to a cell, starting 0.871 down and 0.864 across, linear of numbers; linear 0.821, area 0.801, cubic 0.790, lanczos 0.742
+  192 s patch, look 6: carried 0.821, left over -3.1408; spreads off by [0.5, 0.91, 0.5] and [0.0, 0.0, 0.016], levels by [1.0, 1.0, 1.01], 13 steps, unsure [0.076, 0.062, 0.105]
+  237 s carried: 0.7555 (rate 0.7513) after look 1; spreads off by [1.11, 0.91, 1.11] and [0.0, 0.0, 0.017], levels by [0.96, 0.99, 0.97], 18 steps, unsure [0.069, 0.041, 0.1] | true: 0.7468, bits a cell [1.751, 2.658, 1.565]
+  287 s carried: 0.7859 (rate 0.7513) after look 2; spreads off by [0.5, 0.91, 1.22] and [0.0, 0.0, 0.0], levels by [1.0, 1.01, 1.0], 18 steps, unsure [0.048, 0.041, 0.087] | true: 0.7740, bits a cell [1.866, 2.667, 1.659]
+  441 s the right bits, and all sums hold
+  441 s u15c k100 100146 bytes: READ after 4 rounds

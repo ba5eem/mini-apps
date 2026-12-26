@@ -1,0 +1,12 @@
+# The third list.  Written down before any line of it was run.  Every line is run once and reported, read or not.
+# Known when it was written: all of the count but its last line (7022 usual, the maker's camera), and one line of the second list (7003 tablet, colour=1.2: read after 6 slow rounds).
+# In the count the MacBook at its exact setting was read with the likely lens (one try, 3 slow rounds) and not with the harsh one.  The advice hangs on that one try, so:
+
+# I. Two more holds of it
+7009 p100 exact pro2 1 likely
+7010 p100 exact pro2 1 likely
+# J. Where between likely and harsh does it stop there?  The hold of the count, 7007.  In edges.txt: blur in brightness 1.34 and 1.66 (likely 0.96, harsh 1.90), edges between colours 2.86 and 3.1 (2.6, 3.3).
+#    The last line is softer in colour only: 2.95, with the brightness as sharp as likely
+7007 p100 exact pro2 1 likely blur=1.3
+7007 p100 exact pro2 1 likely blur=1.6
+7007 p100 exact pro2 1 likely colour=2.8

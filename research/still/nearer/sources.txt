@@ -1,0 +1,33 @@
+What the numbers in this folder rest on.  PUBLISHED BY OTHERS unless a line says otherwise.
+
+How the light of a screen falls when it is seen slanted
+  DisplayMate's laboratory tests give the loss of brightness at 30 degrees:
+    iPad LCDs 47 to 62%, Surface Pro 4 LCD 55%, "typically over 50%" for LCDs in general; a small shift of colour
+    iPhone OLEDs 22% (X), 25% (11 Pro Max), 27% (12 Pro Max), 24% (13 Pro Max); they turn slightly blue
+  Worked out from that: cos 30 to the power 5.5 is 0.45, and to the power 2 is 0.75.  close.py and reach.py use powers of 5 and 2.
+  Not known: any figure for a MacBook, or for any of these at 45 or 52 degrees.  The power law beyond 30 degrees is an assumption,
+  and a hard one: a consumer test site measures IPS desktop monitors as keeping 75% of their lightness (not light) out to 70 degrees.
+
+How near the cameras focus
+  2 cm for every autofocus ultra-wide: Apple's pages; an iPhone 13 Pro reports 0.02 m itself (WebKit bug 260327), and 0.15 m for its main camera.
+  20 cm for the main camera from the 14 Pro on: camera-app makers and Apple's own report through the phone.
+  15 cm (17 Pro Max) and 10 cm (iPhone Air): one user with a ruler.  Low trust.
+  The iPhones 11, 12, 13, 14, 15 (not Pro) and the 12 Pro have an ultra-wide that cannot focus: it is of no use here.  The 13's reports no focus distance.
+  The iPhone Air, 16e and 17e have no ultra-wide.  With autofocus on it: 13 Pro, 14 Pro, 15 Pro, 16 and 16 Plus, 16 Pro, 17, 17 Pro, 18 Pro.
+
+How the raw picture of the ultra-wide is bent
+  No measurement was found.  COMPUTED: a 2.22 mm lens over a half diagonal of 3.5 mm would see 58 degrees out if it were straight;
+  Apple says 60 (120 in all).  That is a bend of about 9% in the corner.  close.py uses 12%, to be on the hard side.
+
+The real close-up photos in edges.jsonl and edges.txt (MEASURED here; none of the photos is kept, each is named by its checksum only)
+  "bark, 10 cm"   44 photos drawn at random from SapBark-64 (Zenodo record 17196298, CC BY 4.0): bark of trees from about 10 cm, iPhone 16 Pro Max.
+                  Whole files of 12 megapixels from the phone, at its 24 mm close-up setting (the middle of the 48-megapixel ultra-wide).
+  "flat paper"    printed labels, receipts, manuals and notes in public sets on Hugging Face (CC BY 4.0): iPhone 15 Pro, 16 Pro, 13 Pro Max.
+                  All but one had been made smaller, to 2048 x 1536, so their widths say nothing about the lens in camera pixels.
+                  What they do show is how the middle and the outside of one flat sheet compare.
+  "leaves"        plants, iPhone 17 Pro Max, a set called invasive-plants-vn-au-2026 (CC BY 4.0): 24 at the 24 mm setting and 21 wider (14 to 19 mm).
+                  No distance is recorded.  Leaves are not flat, so softness at the sides is partly depth.
+  All of them are photos the phone has sharpened, so a width says how sharp the file is, not how sharp the lens is.
+  ../real2x/known-blur-heic.txt turns a width into the blur that a pretend photo needs to look the same:
+  0.46 is a blur of 0.3, 0.49 of 0.5, 0.60 of 0.7, 0.87 of 1.0, 1.12 of 1.3.
+  Nobody's raw file from an ultra-wide camera was found, nor any photo of a screen from this near.

@@ -1,0 +1,17 @@
+MEASURED.  For each photo the sharpest tenth of its edges (8 or more edges needed) in that part of the photo, green / red / blue; then how many photos are at or below the reading
+of the pretend camera.  A photo that is above may have been out of focus or shaken, or simply had nothing sharp in it.
+iPhone main cameras (13 Pro, 13, 11, XR), 0 to 0.4 of the way to the corner: 68 photos.  Green: 10th of 100 0.69, 25th of 100 0.82, 50th of 100 0.99, 75th of 100 1.45, 90th of 100 2.21
+      as sharp as "likely" (reads red 1.12, green 1.03, blue 1.13): red 50%, green 54%, blue 56%, all three 50% of the photos
+      as sharp as "careful" (reads red 1.88, green 1.59, blue 1.88): red 82%, green 78%, blue 82%, all three 78% of the photos
+iPhone main cameras (13 Pro, 13, 11, XR), 0.4 to 0.75 of the way to the corner: 119 photos.  Green: 10th of 100 0.73, 25th of 100 0.85, 50th of 100 1.02, 75th of 100 1.36, 90th of 100 1.85
+      as sharp as "likely" (reads red 1.44, green 1.32, blue 1.45): red 75%, green 72%, blue 75%, all three 71% of the photos
+      as sharp as "careful" (reads red 2.24, green 1.89, blue 2.24): red 92%, green 90%, blue 92%, all three 90% of the photos
+Huawei Mate 30, 0.5x, 0 to 0.3 of the way to the corner: 26 photos.  Green: 10th of 100 0.71, 25th of 100 0.86, 50th of 100 1.04, 75th of 100 1.47, 90th of 100 2.01
+      as sharp as "likely" (reads red 1.2, green 1.12, blue 1.35): red 54%, green 58%, blue 65%, all three 50% of the photos
+      as sharp as "careful" (reads red 1.91, green 1.81, blue 2.19): red 81%, green 85%, blue 88%, all three 81% of the photos
+Huawei Mate 30, 0.5x, 0.3 to 0.6 of the way to the corner: 31 photos.  Green: 10th of 100 0.86, 25th of 100 0.94, 50th of 100 1.07, 75th of 100 1.29, 90th of 100 1.86
+      as sharp as "likely" (reads red 1.49, green 1.42, blue 1.73): red 68%, green 81%, blue 84%, all three 68% of the photos
+      as sharp as "careful" (reads red 2.55, green 2.44, blue 2.92): red 94%, green 94%, blue 97%, all three 90% of the photos
+Huawei Mate 30, 0.5x, 0.6 to 1.01 of the way to the corner: 19 photos.  Green: 10th of 100 1.03, 25th of 100 1.15, 50th of 100 1.27, 75th of 100 1.43, 90th of 100 1.98
+      as sharp as "likely" (reads red 1.71, green 1.61, blue 1.96): red 84%, green 84%, blue 74%, all three 74% of the photos
+      as sharp as "careful" (reads red 3.0, green 2.89, blue 3.41): red 95%, green 95%, blue 95%, all three 95% of the photos

@@ -1,0 +1,17 @@
+# 25 December 2026.  z100, the mix that is also made for photos whose guesses get better fast, on the holds x100 was tried on (old.jobs, more.jobs, two.jobs).  OLD seeds, no count.
+# (The first line was run once before with the same code, when the reader still learnt from the pixels every third round: results/first-z100.jsonl.)
+# Written down before any line of it was run.  The first is easy: do the bytes come back?  The next nine p100 was not read from.  The last four it was: is anything lost?
+9005 z100 exact close 1 near-close
+9001 z100 usual close 1 near-close
+9002 z100 usual close 1 near-close
+9003 z100 usual close 1 near-close
+9015 z100 desk24 main15 1 near-main15
+9012 z100 phone close 1 near-close
+9114 z100 desk24 main15 1 near-main15 colour=2.2
+9015 z100 desk24 main15 1 near-main15 colour=2.2
+9013 z100 desk24 main15 1 near-main15 colour=3.0
+9004 z100 exact close 1 near-close nits=50
+9012 z100 phone close 2 near-close
+9013 z100 desk24 main15 1 near-main15 colour=2.2
+9005 z100 exact close 1 near-close colour=2.2
+9008 z100 tablet close 1 near-close colour=2.2

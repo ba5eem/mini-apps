@@ -1,0 +1,49 @@
+climb v5 dng i --sub 2 --m 3.3 --blur 1.0
+climb v5 heic i --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+climb v5 dng gf --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707
+climb v5 heic end --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+climb v5 dng ih --sub 2 --m 3.3 --blur 1.5
+climb v5 heic hg --sub 2 --m 3.3 --blur 1.5 --contrast 0.8
+climb v5 dng end --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707
+climb v5 heic ndm --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 --contrast 0.8
+climb v5 dng fendm --sub 2 --m 3.3 --blur 2.0
+climb v5 heic endmc --sub 2 --m 3.3 --blur 2.0 --contrast 0.8
+climb v5 dng dmcb --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707
+climb v5 heic mcb --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 --contrast 0.8
+climb v5 dng i --sub 2 --m 3.3 --blur 0.7
+climb v5 heic ih --sub 2 --m 3.3 --blur 0.7 --contrast 0.8
+climb v5 dng gf --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707
+climb v5 heic fend --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 --contrast 0.8
+climb v5 dng i --sub 2 --m 3.3 --blur 1.3
+climb v5 heic ihg --sub 2 --m 3.3 --blur 1.3 --contrast 0.8
+climb v5 dng fend --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707
+climb v5 heic endm --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707 --contrast 0.8
+climb v5 dng mcb --sub 2 --m 3.3 --blur 2.5
+climb v5 heic mcb --sub 2 --m 3.3 --blur 2.5 --contrast 0.8
+climb v5 dng cba --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707
+climb v5 heic cba --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 --contrast 0.8
+climb v5 dng cba --sub 2 --m 3.3 --blur 3.0
+climb v5 heic ba --sub 2 --m 3.3 --blur 3.0 --contrast 0.8
+climb v5 dng a --sub 2 --m 3.3 --blur 3.5
+climb v5 heic a --sub 2 --m 3.3 --blur 3.5 --contrast 0.8
+one headline f heic 101 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+one headline f dng 101 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707
+one headline f heic 102 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+one headline f dng 102 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707
+one headline f heic 103 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+one headline f dng 103 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707
+one headline f heic 104 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+one headline f dng 104 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707
+one headline f heic 105 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+one headline f dng 105 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707
+one headline f heic 106 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+one headline f dng 106 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707
+several several3 f heic 111 3 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+one scenes f jpg 111 --desk --tilt 7 5 --rotate -4 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+one scenes f heic 111 --rotate 88 --tilt -6 8 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+several several3 f heic 112 3 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+one scenes f jpg 112 --desk --tilt 7 5 --rotate -4 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+one scenes f heic 112 --rotate 88 --tilt -6 8 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+several several3 f heic 113 3 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+one scenes f jpg 113 --desk --tilt 7 5 --rotate -4 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+one scenes f heic 113 --rotate 88 --tilt -6 8 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8

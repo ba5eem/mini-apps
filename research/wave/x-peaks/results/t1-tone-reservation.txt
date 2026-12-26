@@ -1,0 +1,15 @@
+3.5 1.5 share of waves used 0.994
+  clip 2.5 cut 0.0123 in-band error dB under signal: plain 26.3  free 10/40/160 rounds: 26.7 27.2 27.5 at limit 0.014 power 1.008 5s
+  clip 2.0 cut 0.0457 in-band error dB under signal: plain 19.4  free 10/40/160 rounds: 19.7 19.8 19.8 at limit 0.050 power 0.946 4s
+  clip 1.7 cut 0.0898 in-band error dB under signal: plain 15.7  free 10/40/160 rounds: 15.9 15.9 15.9 at limit 0.094 power 0.863 4s
+  clip 1.4 cut 0.1617 in-band error dB under signal: plain 12.3  free 10/40/160 rounds: 12.4 12.4 12.4 at limit 0.166 power 0.743 6s
+4.0 1.5 share of waves used 1.0
+  clip 2.5 cut 0.0122 in-band error dB under signal: plain 26.1  free 10/40/160 rounds: 26.1 26.1 26.2 at limit 0.013 power 0.981 4s
+  clip 2.0 cut 0.0455 in-band error dB under signal: plain 19.4  free 10/40/160 rounds: 19.4 19.4 19.4 at limit 0.046 power 0.922 4s
+  clip 1.7 cut 0.0892 in-band error dB under signal: plain 15.7  free 10/40/160 rounds: 15.7 15.7 15.7 at limit 0.090 power 0.850 4s
+  clip 1.4 cut 0.1613 in-band error dB under signal: plain 12.3  free 10/40/160 rounds: 12.3 12.3 12.3 at limit 0.162 power 0.737 4s
+3.5 3.5 share of waves used 0.436
+  clip 2.5 cut 0.0127 in-band error dB under signal: plain 28.8  free 10/40/160 rounds: 50.2 70.1 98.8 at limit 0.015 power 1.006 4s
+  clip 2.0 cut 0.0452 in-band error dB under signal: plain 21.5  free 10/40/160 rounds: 34.9 43.7 54.3 at limit 0.071 power 1.049 4s
+  clip 1.7 cut 0.0888 in-band error dB under signal: plain 17.5  free 10/40/160 rounds: 26.5 31.6 36.4 at limit 0.204 power 1.182 4s
+  clip 1.4 cut 0.1613 in-band error dB under signal: plain 13.7  free 10/40/160 rounds: 18.7 20.4 21.2 at limit 0.503 power 1.288 5s

@@ -1,0 +1,25 @@
+# Rough tries of 1x photos of 48 and of 24 megapixels, from the same place as the 2x photos.  Written down before any line of it was run, while count.jobs was
+# still running (known then: its lines 6001, 6002, 6011, 6012, 6021, 6022, all read).  Every line is run once and reported, read or not.
+# The pretend sensor is never bigger than 12 megapixels: only the middle 4032 x 3024 photosites, which hold the code, are made.  All of it is a stand-in:
+# how an iPhone makes a 24-megapixel photo out of several frames, and what it does to a 48-megapixel one, is not known.
+
+# K. 48 megapixels (HEIF Max at 1x).  Its pixels are the 2x photo's own, so in this simulation the middle of the file IS the 2x photo of count.jobs part A, pixel for pixel.
+#    What is new is the file: 8064 x 6048, the 2x picture in its middle and plain white page round it (whole=48).  It asks whether the reader finds and reads the code in so big a file.
+6001 p100 exact pro2 1 careful all whole=48
+6021 p100 tablet pro2 1 careful all whole=48
+# L. 24 megapixels, the kind way: as if the sensor had 24 million colour patches of its own (camera pro24; careful lens of 1.0 and 1.6 in its own pixels).  Kind in colour.
+#    Only the middle 4032 x 3024 of the file is made.  The same holds as count.jobs parts A and B
+6001 p100 exact pro24 1 careful all
+6011 p100 usual pro24 1 careful all
+6021 p100 tablet pro24 1 careful all
+6031 p100 phone pro24 1 careful all
+# M. 24 megapixels, the harsh way: the 2x photo of part A, as saved, made smaller by 0.708 (shrink=1).  It holds what one 48-megapixel frame with blocks of 2 x 2 gave, and no more.
+6001 p100 exact pro2 1 careful all shrink=1
+6011 p100 usual pro2 1 careful all shrink=1
+6021 p100 tablet pro2 1 careful all shrink=1
+6031 p100 phone pro2 1 careful all shrink=1
+# N. The same as a whole file of 5712 x 4284 with plain page round the picture
+6021 p100 tablet pro2 1 careful all shrink=1 whole=24
+# O. A 15, 16 or 17, which saves 24 megapixels at 1x unless told otherwise: the kind way, on two holds of count.jobs part F
+6062 p100 usual plain24 1 careful all
+6063 p100 tablet plain24 1 careful all

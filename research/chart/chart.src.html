@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bitzy test picture</title>
+<!-- Built from chart.src.html and pattern.js by build.js. Edit those, not chart.html. No network, no outside files. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: #1b1b1f; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .5rem; }
+  h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
+  p, ol, ul { margin: .5rem 0; }
+  ol, ul { padding-left: 1.3rem; }
+  li { margin: .25rem 0; }
+  .lead { color: #44444c; }
+  fieldset { border: 1px solid #d3d3da; border-radius: 10px; margin: 1rem 0; padding: .6rem 1rem .8rem; }
+  legend { font-weight: 600; padding: 0 .4rem; }
+  label { display: block; padding: .3rem 0; cursor: pointer; }
+  label small { display: block; color: #5b5b66; margin-left: 1.6rem; }
+  input[type=radio] { width: 1rem; height: 1rem; margin: 0 .4rem 0 0; vertical-align: -1px; }
+  button { font: inherit; font-weight: 600; color: #fff; background: #1b1b1f; border: 0; border-radius: 10px; padding: .75rem 1.4rem; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; margin: .5rem 0; }
+  dt { color: #5b5b66; }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .warn { border-left: 4px solid #c7791a; background: #fff6e6; padding: .6rem .9rem; margin: .6rem 0; border-radius: 0 8px 8px 0; }
+  .ok { border-left: 4px solid #2c8a4b; background: #eefaf1; padding: .6rem .9rem; margin: .6rem 0; border-radius: 0 8px 8px 0; }
+  #greys { position: relative; height: 0; margin: .75rem 0; }
+  #greys canvas { position: absolute; image-rendering: pixelated; }
+  /* The photo view: nothing but the picture on white. */
+  #stage { display: none; position: fixed; inset: 0; background: #fff; overflow: hidden; cursor: none; }
+  #stage canvas { position: absolute; image-rendering: pixelated; }
+  #caption { position: absolute; margin: 0; font-size: 12px; color: #8a8a93; white-space: nowrap; }
+  #toobig { display: none; position: absolute; left: 0; right: 0; top: 0; margin: 0; padding: .6rem 1rem; background: #b3261e; color: #fff; font-weight: 600; text-align: center; }
+  body.photo main { display: none; }
+  body.photo #stage { display: block; }
+</style>
+<body>
+<main>
+  <h1>Bitzy test picture</h1>
+  <p class="lead">A picture of noise made on purpose. Photograph it with an iPhone and a script works out how much data a picture this size could carry on this screen. This is research. It is not a code and nothing scans it yet.</p>
+
+  <fieldset>
+    <legend>Shape</legend>
+    <label><input type="radio" name="shape" value="square" checked>Square<small>As tall as it is wide</small></label>
+    <label><input type="radio" name="shape" value="tall">Tall<small>667 down for every 375 across, about the shape of a phone screen</small></label>
+  </fieldset>
+  <fieldset>
+    <legend>Cells</legend>
+    <label><input type="radio" name="cells" value="page" checked>One to a page pixel<small>What a web page normally draws. The picture is 375 page pixels wide.</small></label>
+    <label><input type="radio" name="cells" value="screen">One to a real screen pixel<small>The finest this screen can show. More cells in the same 375 page pixels.</small></label>
+    <label><input type="radio" name="cells" value="page2">Two page pixels to a cell<small>The same cells drawn twice as big, so the picture is 750 page pixels wide. Shows whether bigger cells with more colours carry more.</small></label>
+    <label><input type="radio" name="cells" value="page3">Three page pixels to a cell<small>The size of cell the dense codes on the colour page use. Fewer cells, 250 across, so this one is 750 page pixels wide too.</small></label>
+  </fieldset>
+  <p><button id="show" type="button">Show the picture</button></p>
+  <p>The picture fills the screen on white. Press Esc or click it to come back.</p>
+
+  <h2>This screen</h2>
+  <dl id="facts"></dl>
+  <div id="notes"></div>
+
+  <h2>Check the screen draws exact pixels</h2>
+  <p>These four squares should all look like the same flat grey. Up close, three of them are stripes and checks one screen pixel wide. If you see wider bands, a pattern, or one square darker than the rest, the screen is re-scaling what it draws, and the picture won't be exact.</p>
+  <div id="greys"></div>
+
+  <h2>Taking the photos</h2>
+  <ol>
+    <li>Turn the screen up to full brightness. Turn off Night Shift and True Tone if you can. Dim the room or turn away from windows so nothing reflects in the screen.</li>
+    <li>Hold the iPhone flat to the screen and move in until the picture nearly fills the photo. Stay on the main camera at 1×.</li>
+    <li>Tap the picture to focus. If the white looks washed out, drag the sun beside the focus box down a little.</li>
+    <li>Take three photos of each picture you show. If you have an app that saves RAW (DNG) files, take three with that as well.</li>
+    <li>Send the original files, not screenshots and not through a chat app that shrinks them.</li>
+  </ol>
+</main>
+<div id="stage"><canvas id="picture"></canvas><p id="caption"></p><p id="toobig">The picture doesn't fit in this window, so a photo of it is no use. Make the window bigger, then show it again.</p></div>
+<script>
+/*PATTERN*/
+</script>
+<script>
+(function () {
+  'use strict';
+  const C = BitzyChart, $ = id => document.getElementById(id), stage = $('stage'), canvas = $('picture');
+  const params = new URLSearchParams(location.search);
+  const choice = name => document.querySelector(`input[name=${name}]:checked`).value;
+  for (const name of ['shape', 'cells']) {
+    const wanted = document.querySelector(`input[name=${name}][value="${params.get(name)}"]`);
+    if (wanted) wanted.checked = true;
+  }
+  const ratio = () => window.devicePixelRatio || 1;
+  const media = query => window.matchMedia && matchMedia(query).matches;
+
+  // Macs draw exact pixels at one display setting only. These are the sizes a Mac reports at that setting, and the
+  // usual default settings that are not exact, with the setting to pick instead.
+  const MAC_EXACT = ['1280x832', '1280x800', '1440x932', '1512x982', '1728x1117', '2240x1260', '2560x1440', '3008x1692', '1920x1080'];
+  const MAC_SCALED = { '1470x956': '1280 × 832', '1710x1107': '1440 × 932', '1710x1112': '1280 × 832', '1440x900': '1280 × 800 (on a 13-inch MacBook)', '1680x1050': '1280 × 800 on a 13-inch MacBook, or 1440 × 900 on a 15-inch one' };
+
+  function plan() {
+    const r = ratio(), size = C.size(r, choice('cells'), choice('shape') === 'tall');
+    const flags = (media('(color-gamut: p3)') ? 1 : 0) | (media('(dynamic-range: high)') ? 2 : 0) | (size.exact ? 4 : 0);
+    const about = { ratio: r, cell: size.cell, screen: [Math.min(9999, screen.width), Math.min(9999, screen.height)], flags };
+    return Object.assign(size, { r, about, wide: size.W * size.cell, high: size.H * size.cell });
+  }
+
+  // Browsers differ on whether they line things up on page pixels or screen pixels. So a canvas goes where both
+  // are whole numbers, and is made a size that is whole in both: `page` page pixels are exactly `real` screen
+  // pixels, the smallest such pair (1 and 2 on most Macs and phones, 4 and 5 on a Windows laptop set to 125%).
+  function grid(r) {
+    for (let page = 1; page < 64; page++) if (Math.abs(page * r - Math.round(page * r)) < 1e-6) return { page, real: Math.round(page * r) };
+    return null;
+  }
+  // The number of screen pixels a canvas needs to hold `n` of them and still be a whole number of page pixels.
+  const whole = (n, r) => { const g = grid(r); return g ? Math.ceil(n / g.real) * g.real : n; };
+  function place(el, box, wantLeft, wantTop, r) {
+    const g = grid(r), snap = g ? v => Math.floor(v / g.page) * g.page : v => Math.round(v * r) / r;
+    el.style.width = el.width / r + 'px'; el.style.height = el.height / r + 'px';
+    el.style.left = snap(box.left + wantLeft) - box.left + 'px';
+    el.style.top = snap(box.top + wantTop) - box.top + 'px';
+  }
+
+  function paint() {
+    const p = plan(), pic = C.render(p.W, p.H, p.about), ctx = canvas.getContext('2d', { alpha: false });
+    // The canvas may be a few screen pixels bigger than the picture, in white, so that its size is whole.
+    canvas.width = whole(p.wide, p.r); canvas.height = whole(p.high, p.r);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const image = ctx.createImageData(p.wide, p.high), out = image.data, cell = p.cell;
+    for (let y = 0, o = 0; y < p.high; y++) {
+      const row = Math.floor(y / cell) * p.W;
+      for (let x = 0; x < p.wide; x++, o += 4) {
+        const i = (row + Math.floor(x / cell)) * 3;
+        out[o] = pic.rgb[i]; out[o + 1] = pic.rgb[i + 1]; out[o + 2] = pic.rgb[i + 2]; out[o + 3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    $('caption').textContent = `Bitzy test picture ${C.VERSION} · ${p.W} × ${p.H} cells · each ${cell} × ${cell} screen pixel${cell > 1 ? 's' : ''} · screen says ${screen.width} × ${screen.height} at ${+p.r.toFixed(3)}×`;
+    arrange();
+  }
+
+  function arrange() {
+    if (!document.body.classList.contains('photo')) return;
+    const p = plan(), r = p.r, box = stage.getBoundingClientRect(), wide = p.wide / r, high = p.high / r;
+    const left = Math.max(0, (stage.clientWidth - wide) / 2), top = Math.max(0, (stage.clientHeight - high) / 2);
+    place(canvas, box, left, top, r);
+    $('caption').style.left = left + 'px'; $('caption').style.top = top + high + 14 + 'px';
+    $('toobig').style.display = wide > stage.clientWidth + 0.5 || high > stage.clientHeight + 0.5 ? 'block' : 'none';
+    // Where the picture really is, in screen pixels, for the tests.
+    const at = canvas.getBoundingClientRect();
+    window.bitzyPicture = { x: at.left * r, y: at.top * r, w: p.wide, h: p.high, plan: p };
+  }
+
+  function facts() {
+    const p = plan(), r = p.r, key = `${screen.width}x${screen.height}`, notes = [];
+    const mac = /Mac/.test(navigator.platform || '') && !('ontouchend' in document);
+    const rows = [
+      ['Screen pixels to a page pixel', String(+r.toFixed(4))],
+      ['The screen says it is', `${screen.width} × ${screen.height}`],
+      ['This window is', `${window.innerWidth} × ${window.innerHeight}`],
+      ['The picture will be', `${p.W} × ${p.H} cells, each ${p.cell} × ${p.cell} screen pixel${p.cell > 1 ? 's' : ''}: ${p.wide} × ${p.high} screen pixels, ${+(p.wide / r).toFixed(1)} × ${+(p.high / r).toFixed(1)} page pixels`],
+    ];
+    if (!grid(r)) notes.push(['warn', `This screen draws ${r} real pixels for each page pixel, an awkward number, so the picture may not be exact. Set the browser's zoom to 100% (Command 0 on a Mac, Control 0 on Windows).`]);
+    if (!p.exact) notes.push(['warn', `This screen draws ${+r.toFixed(3)} real pixels for each page pixel, which is not a whole number, so cells of that size can't be drawn exactly. Each cell will be ${p.cell} × ${p.cell} screen pixels and the picture ${+(p.wide / r).toFixed(0)} page pixels wide instead. Set the browser's zoom so the number above is a whole number (on a Mac, Command 0 for 100%), or choose "One to a real screen pixel".`]);
+    if (window.visualViewport && Math.abs(visualViewport.scale - 1) > 0.01) notes.push(['warn', 'The page is pinched in or out. Zoom back to normal size before taking photos.']);
+    if (window.outerWidth > 0 && window.innerWidth > 0 && Math.abs(window.outerWidth / window.innerWidth - 1) > 0.06) notes.push(['warn', 'The browser may be zoomed. Press Command 0 (Control 0 on Windows) for 100%, then check the four grey squares below.']);
+    if (mac && r === 2 && MAC_SCALED[key]) notes.push(['warn', `This Mac is set to look like ${screen.width} × ${screen.height}. At that setting the Mac re-scales everything it draws, so no picture is exact. That is worth photographing, because it is how most Macs are set. For an exact picture, choose ${MAC_SCALED[key]} in System Settings › Displays, then reload this page.`]);
+    else if (mac && r === 2 && MAC_EXACT.includes(key)) notes.push(['ok', `This Mac is set to look like ${screen.width} × ${screen.height}, which on most Macs is the setting that draws exact pixels. Check the four grey squares below to be sure.`]);
+    if (p.wide / r > screen.width + 1 || p.high / r > screen.height + 1) notes.push(['warn', 'The picture is bigger than this screen, so it cannot all be shown at once. Choose smaller cells or the square shape.']);
+    $('facts').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    $('notes').innerHTML = notes.map(([kind, text]) => `<p class="${kind}">${text}</p>`).join('');
+  }
+
+  // Four squares that look the same grey only when every screen pixel is drawn as asked.
+  function greys() {
+    const box = $('greys'), r = ratio(), g = grid(r), side = g ? Math.max(1, Math.round(96 / g.real)) * g.real : 96;
+    box.textContent = ''; box.style.height = side / r + 'px';
+    const at = box.getBoundingClientRect();
+    ['plain', 'columns', 'rows', 'checks'].forEach((kind, n) => {
+      const c = document.createElement('canvas'), ctx = c.getContext('2d', { alpha: false }), image = ctx.createImageData(side, side);
+      c.width = c.height = side;
+      for (let y = 0, o = 0; y < side; y++) for (let x = 0; x < side; x++, o += 4) {
+        const v = kind === 'plain' ? C.encode(0.5) : (kind === 'columns' ? x : kind === 'rows' ? y : x + y) % 2 * 255;
+        image.data[o] = image.data[o + 1] = image.data[o + 2] = v; image.data[o + 3] = 255;
+      }
+      box.appendChild(c); ctx.putImageData(image, 0, 0);
+      place(c, at, n * (side / r + 12), 0, r);
+    });
+  }
+
+  function refresh() { facts(); greys(); if (document.body.classList.contains('photo')) paint(); }
+  const quiet = promise => { if (promise && promise.catch) promise.catch(() => {}); };
+  let awake = null;
+  function show(on) {
+    document.body.classList.toggle('photo', on);
+    if (on) {
+      paint();
+      if (params.get('full') !== '0' && stage.requestFullscreen) quiet(stage.requestFullscreen());
+      // Ask the screen not to dim or sleep while the picture is up.
+      if (navigator.wakeLock) navigator.wakeLock.request('screen').then(lock => { awake = lock; }).catch(() => {});
+    } else {
+      if (document.fullscreenElement && document.exitFullscreen) quiet(document.exitFullscreen());
+      if (awake) { quiet(awake.release()); awake = null; }
+    }
+    refresh();
+  }
+
+  $('show').addEventListener('click', () => show(true));
+  stage.addEventListener('click', () => show(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('photo')) show(false); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('photo') && params.get('full') !== '0') show(false); else refresh(); });
+  for (const input of document.querySelectorAll('input[type=radio]')) input.addEventListener('change', refresh);
+  window.addEventListener('resize', refresh);
+  // The number of screen pixels to a page pixel changes when the window moves to another screen or the zoom changes.
+  (function watch() { if (window.matchMedia) matchMedia(`(resolution: ${ratio()}dppx)`).addEventListener('change', () => { refresh(); watch(); }, { once: true }); })();
+  refresh();
+  if (params.get('show') === '1') show(true);
+})();
+</script>
+</body>
+</html>

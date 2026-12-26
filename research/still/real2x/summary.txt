@@ -1,0 +1,10 @@
+MEASURED from real photos.  Sharpest tenth of the edges in each photo, main camera only, as --blur, sorted.
+
+raw, 12 megapixels, 1x 19 photos, middle 0.87
+    0.51 (13 Pro), 0.59 (13 Pro), 0.62 (13 Pro), 0.63 (11), 0.71 (11), 0.77 (13), 0.79 (13 Pro), 0.8 (13 Pro), 0.86 (13 Pro), 0.87 (7), 0.91 (11), 0.91 (11), 0.91 (13 Pro), 0.91 (13 Pro), 0.93 (13 Pro), 1.27 (XR), 1.42 (11), 1.52 (7), 2.67 (13 Pro)
+ProRAW, 48 megapixels (pixels as fine as at 2x) 4 photos, middle 1.23
+    1.2 (16 Pro Max), 1.23 (16 Pro Max), 1.24 (16 Pro Max), 1.52 (14 Pro Max)
+
+Ordinary photos, 14 Pro tray, sharpest tenth of the edges, 25% to 75% rise, in pixels, photosite included:
+    1x [0.37, 0.38, 0.39, 0.63, 0.82, 0.86]
+    2x [0.53, 0.57, 0.6, 0.71, 0.73]

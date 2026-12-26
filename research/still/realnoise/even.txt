@@ -1,0 +1,12 @@
+MEASURED (first part) from published photos of screens (UHDM set, iPhone XR or 13), and SIMULATED (second part).  By even.py, 23 December 2026.
+Five more photos of the set had no even bright tiles (15_0037, 16_0063, 20_0074, 24_0111, 25_0030).
+roughness by band, cycles a camera pixel: 0.03-0.08 0.08-0.15 0.15-0.21 0.21-0.3 0.3-0.5   for red | green | blue
+02_0024 (sky)              29 tiles   middle  37.1   6.5   4.6   4.5   7.9 |  26.8   6.1   4.6   4.5   7.9 |  20.6   6.1   4.7   4.4   7.8   roughest tenth of green  32.3   7.5   5.4   5.2  11.4
+17_0051 (sky)              32 tiles   middle   8.8   7.8   5.9   5.8   4.3 |   7.0   6.5   5.2   5.0   3.7 |   7.1   5.9   4.5   4.3   3.4   roughest tenth of green  15.5  19.5   7.5   9.0  11.8
+pretend: noise, sharpening, contrast, quality (blur 0.8)
+pretend 0.02 0.6 0.8 92    72 tiles   middle  11.9  11.2   9.1   6.4   3.5 |   7.6   7.5   6.7   5.5   3.2 |  11.0  10.7   8.0   5.9   3.8   roughest tenth of green   8.3   8.0   7.0   5.7   3.3
+pretend 0.02 1.2 0.8 60    72 tiles   middle  12.4  12.9  11.3   8.3   4.5 |   8.0   8.7   8.4   7.1   4.2 |  11.8  12.3  10.1   7.8   4.9   roughest tenth of green   8.8   9.2   8.8   7.4   4.3
+pretend 0.035 0.6 0.8 92   72 tiles   middle  20.4  18.9  15.7  11.0   6.0 |  12.3  12.4  11.3   9.4   5.4 |  18.6  17.7  13.6  10.1   6.5   roughest tenth of green  13.7  13.3  11.9   9.8   5.6
+pretend 0.035 1.2 0.8 60   72 tiles   middle  21.7  21.7  19.3  14.1   7.7 |  13.2  14.4  14.0  12.1   7.2 |  19.9  20.5  16.8  12.9   8.3   roughest tenth of green  14.5  15.4  14.8  12.7   7.3
+pretend 0.05 0.6 0.8 92    72 tiles   middle  29.1  26.8  22.4  15.8   8.6 |  17.4  17.4  16.1  13.4   7.8 |  26.4  25.1  19.5  14.4   9.3   roughest tenth of green  19.3  18.7  16.9  14.0   8.0
+pretend 0.05 1.2 0.8 60    72 tiles   middle  30.8  31.1  28.1  20.6  11.3 |  18.7  20.5  20.1  17.6  10.4 |  28.0  29.2  24.4  18.8  12.1   roughest tenth of green  20.8  21.9  21.2  18.5  10.6
