@@ -22,7 +22,7 @@ The older counts said more: 14 of 14 with one photo (E46), 8 of 8 by a second ca
 To try it for real:
 
 1. Open `show.html` on another screen and press the blue button. The page says how to take the photo.
-2. `python3 trust/read.py photo.heic out.bin`, with all the photos you took of it. It is the one reader for close-ups, for a desk monitor and for photos from 20 cm. In simulation it read all that the readers before it read (E68, E72). Only a flickering backlight and some older TVs need `desk/mended/read.py` in its place.
+2. `python3 anylens/read.py photo1.heic photo2.heic photo3.heic out.bin`, with all the photos you took of it. It is the one reader for close-ups, for a desk monitor and for photos from 20 cm, ordinary or raw. It is the reader of `trust/` (E68, E72) with three faults mended: it finds the code also when the lens bends its sides, and on a small screen in a dark photo, and it always ends (E77). Only a flickering backlight and some older TVs need `desk/mended/read.py` in its place.
 3. If it isn't read: `python3 explain/explain.py photo.heic --failed` says what it saw. Keep the photo either way.
 
 A phone needs the camera that focuses up close: 13 Pro, 14 Pro, 15 Pro, any 16 but the 16e, 17, 17 Pro or 18 Pro (E44).
@@ -73,7 +73,8 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `tries/` | Experiments on parts of the reader, and what they printed. As they were left. |
 | `check/` | A separate check of all this, with harder pretend photos (E33), and the same for 2× photos (E36) |
 | `finer/` | Four times as many cells on the same 375 page pixels (E45) |
-| `trust/` | **The reader to use**, near and far: it learns place by place how far to trust its guesses (E66 to E68, E72) |
+| `anylens/` | **The reader to use**, near and far: `trust/` and a better way of finding the code, whatever smooth bend the lens has (E77), and an attack on it |
+| `trust/` | The reader it is built on: it learns place by place how far to trust its guesses (E66 to E68, E72) |
 | `crooked/` | The close-up reader before it: also for photos that the phone has not straightened evenly (E57) |
 | `explain/` | Says in words what went wrong with a photo of the page, when it can't be read (E56, E58) |
 | `worst/` | Every flaw at once, with one, three and six photos, and raw ones (E59), and counts written down before they were run (E61, E63) |

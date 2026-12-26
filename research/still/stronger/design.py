@@ -1,5 +1,10 @@
 """Designs a mix of light and heavy bits for a code that is read back from a photo.  COMPUTED: messages taken as Gaussian; nothing is read here.
 
+    python3 design.py 9001 a9.json           the best mix for that kept photo when the number of sums may go by the kind of bit (needs what guesses.py leaves behind)
+
+A first try.  Letting the number of sums go by the place looked better here and was not when the reader and the code went back and forth (a9 against a1 in
+results/loop-9001-a1-a9-c1.txt), so mix.py does without, and reckons better.  Kept for that result, and because mix.py and trials.py use Photo.
+
 What is new against search.py:
   photos    a code is judged on photos as they are, not on one even strength: every kind of bit (first, second, third bit of a level, of red, green, blue) in every ring of
             the picture has its own strength, taken from the reader's own guesses (guesses.py), and grows its own way as the code tells more.
@@ -9,11 +14,13 @@ What is new against search.py:
 
     x[q, k]   data bits in q sums at places of kind k, as a share of all coded bits;  y[k] the same for parity bits.  Together w[k], how many such places there are.
 """
-import os
+import json, os
 import numpy as np
 from scipy.optimize import linprog
 
-RATE = 0.6677
+RATE = float(os.environ.get('RATE', 0.6677))
+SCRATCH = os.environ.get('SCRATCH', '/tmp/claude-0/s/527848912626/scratchpad/x100')
+CURVES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results', 'curves.json')
 _s = np.linspace(0, 40, 8001)
 _x, _w = np.polynomial.hermite_e.hermegauss(160)
 _w = _w / _w.sum()
@@ -84,6 +91,28 @@ class Photo:
             m = (lo * hi) ** .5
             lo, hi = (m, hi) if np.trapezoid(self.carried(m, a), a) < rate else (lo, m)
         return float(self.carried(hi)[0])
+
+
+def curves(name):
+    """-> told, what the guesses of a kept photo carried then by (channel and bit, ring), how many bits of each sort there are.  From results/curves.json, or else from what guesses.py
+    left behind (some 20 MB a photo, not kept in the repository)."""
+    known = json.load(open(CURVES)) if os.path.exists(CURVES) else {}
+    if name not in known:
+        z = np.load(f'{SCRATCH}/g{name}.npz')
+        told, ring = z['told'], z['ring']
+        mi = 1 - np.logaddexp(0, -z['guess'].reshape(len(told), 3, len(ring), 3).astype(np.float32)) / np.log(2)
+        at = np.stack([mi[:, :, ring == r].mean(2) for r in range(8)], -1).reshape(-1, 9, 8)
+        known[name] = dict(told=told.round(4).tolist(), at=at.round(5).astype(float).tolist(), ring=np.bincount(ring, minlength=8).tolist())
+        json.dump(known, open(CURVES, 'w'))
+    c = known[name]
+    return np.array(c['told']), np.array(c['at']), np.repeat(np.array(c['ring'], float)[None], 9, 0) / sum(c['ring']) / 9
+
+
+def kept(name, group=None, weight=1.0):
+    """The guesses of a kept photo, averaged over every kind of bit in every ring."""
+    told, at, many = curves(name)
+    at = np.concatenate([at, at[-1:] + (at[-1:] - at[-2:-1]) * (1 - told[-1]) / (told[-1] - told[-2])])           # told all: drawn on from the last two
+    return Photo(name, np.r_[told, 1.], np.clip(at, .003, .999), many, np.zeros((9, 8), int) if group is None else group, weight)
 
 
 def even(name, much, group, told=(0, .25, .5, .75, .9, 1), more=(0, .051, .098, .132, .138, .142), base=.62, weight=1.0):
@@ -220,3 +249,29 @@ def improve(photos, mix, trust=.01, d=.0012, tail=0., allow=None):
     new = np.maximum(z + got.x[:n], 0)
     new[new < 1e-7] = 0
     return Mix.back(Q, new, K), now, got.fun
+
+
+if __name__ == '__main__':
+    import sys
+    Q = [2, 3, 4, 5, 6, 8, 10, 13, 17, 22, 30, 40, 60]
+    group = np.repeat(np.arange(9)[:, None], 8, 1)
+    p = kept(sys.argv[1], group)
+    x = np.zeros((len(Q), 9))
+    for q, v in ((2, .25), (3, .5), (6, .17), (13, .05), (40, .03)):
+        x[Q.index(q)] = v * RATE * p.w
+    new, best, trust = Mix(Q, x, (1 - RATE) * p.w), None, .03
+    print('a perfect code would need', round(p.perfect(), 4))
+    for _ in range(25):
+        got, now, _ = improve([p], new, trust)
+        if best is None or now[0] < best[1] - 3e-5:
+            best = new, now[0]
+        else:
+            trust /= 2
+            if trust < 4e-4:
+                break
+            got = improve([p], best[0], trust)[0]
+        if got is None:
+            break
+        new = got
+    print('needs', round(best[1], 4), best[0].show())
+    json.dump(dict(Q=Q, x=best[0].x.round(6).tolist(), y=best[0].y.round(6).tolist(), group=group.tolist()), open(sys.argv[2], 'w'))

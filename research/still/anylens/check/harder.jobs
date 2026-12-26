@@ -1,0 +1,9 @@
+# WHERE DOES IT STOP?  Written down on 26 December 2026, before any line of it was run, after 8651 and 8652 of fresh.jobs.  No count: the bends were picked because they are bad for find.py.
+# For fifteen bends by lot of wild=1 and wild=2 it was worked out how far from the true places the best view of find.py's shape (r^2 and r^4) must lie inside the code, even if it had the true rim.  These four are the worst
+# of them: 3.8, 6.1, 10.5 and 4.3 cells.  The next step looks for the known cells up to 4 cells away.  Expected: 8661 and 8664 perhaps, 8662 and 8663 not.
+8661 p100 tablet close raw likely 1 barrel=0 bow=0 wild=1 lot=2 from=-12 to=12 dead=0 reader=new reader=old
+8662 p100 exact close raw likely 1 barrel=0 bow=0 wild=2 lot=6 from=-12 to=12 dead=0 reader=new reader=old
+8663 p100 phone close raw likely 1 barrel=0 bow=0 wild=2 lot=8 from=-12 to=12 dead=0 reader=new reader=old
+8664 p100 tablet close raw likely 1 barrel=0 bow=0 wild=2 lot=14 from=-12 to=12 dead=0 reader=new reader=old
+# An old photo of ../lab/which-way.jobs: the known cells agree 0.512 with what the usual way finds, up to 3.2 cells off, so find.py (0.901) is never asked.  Is it read all the same?
+8402 p100 exact close raw likely 1 barrel=0 bow=-3 mix=.4 midx=20 midy=-30 reader=new

@@ -1,0 +1,29 @@
+8001 p100 usual close raw likely 1 dead=0 0.dng | find.py not asked, known cells agree ['0.917'], taken: usual
+8002 p100 usual close raw likely 1 dead=0 0.dng | find.py not asked, known cells agree ['0.869'], taken: usual
+8003 p100 exact close raw likely 1 dead=0 0.dng | find.py not asked, known cells agree ['0.924'], taken: usual
+8004 p100 exact close raw likely 1 dead=0 0.dng | find.py not asked, known cells agree ['0.913'], taken: usual
+8005 p100 tablet close raw likely 1 dead=0 0.dng | find.py not asked, known cells agree ['0.927'], taken: usual
+8006 p100 tablet close raw likely 1 dead=0 0.dng | find.py not asked, known cells agree ['0.933'], taken: usual
+8007 p100 phone close raw likely 1 dead=0 0.dng | find.py not asked, known cells agree ['0.952'], taken: usual
+8008 p100 phone close raw likely 1 dead=0 0.dng | find.py not asked, known cells agree ['0.963'], taken: usual
+8008 p100 phone close raw likely 1 bendlike=15pro dead=0 0.dng | find.py not asked, known cells agree ['0.566'], taken: usual
+8003 p100 exact close raw careful 1 dead=0 time=.025 0.dng | find.py not asked, known cells agree ['0.771'], taken: usual
+8007 p100 phone close raw careful 1 dead=0 time=.025 0.dng | find.py not asked, known cells agree ['0.763'], taken: usual
+8014 p100 tablet close raw careful 1 dead=0 time=.025 0.dng | find.py not asked, known cells agree ['0.772'], taken: usual
+8015 p100 exact close raw careful 1 dead=0 time=.025 0.dng | find.py not asked, known cells agree ['0.745'], taken: usual
+8001 p100 usual close raw careful 3 dead=0 time=.025 0.dng | find.py not asked, known cells agree ['0.760'], taken: usual
+8001 p100 usual close raw careful 3 dead=0 time=.025 1.dng | find.py not asked, known cells agree ['0.744'], taken: usual
+8001 p100 usual close raw careful 3 dead=0 time=.025 2.dng | find.py not asked, known cells agree ['0.741'], taken: usual
+8005 p100 tablet close raw careful 3 dead=0 0.dng | find.py not asked, known cells agree ['0.666'], taken: usual
+8005 p100 tablet close raw careful 3 dead=0 1.dng | find.py not asked, known cells agree ['0.677'], taken: usual
+8005 p100 tablet close raw careful 3 dead=0 2.dng | find.py not asked, known cells agree ['0.691'], taken: usual
+8007 p100 phone close raw careful 3 dead=0 0.dng | find.py not asked, known cells agree ['0.679'], taken: usual
+8007 p100 phone close raw careful 3 dead=0 1.dng | find.py not asked, known cells agree ['0.679'], taken: usual
+8007 p100 phone close raw careful 3 dead=0 2.dng | find.py not asked, known cells agree ['0.675'], taken: usual
+8024 p100 usual close raw careful 3 dead=0 time=.025 0.dng | find.py not asked, known cells agree ['0.740'], taken: usual
+8024 p100 usual close raw careful 3 dead=0 time=.025 1.dng | find.py not asked, known cells agree ['0.744'], taken: usual
+8024 p100 usual close raw careful 3 dead=0 time=.025 2.dng | find.py not asked, known cells agree ['0.725'], taken: usual
+8011 p100 exact main20 raw careful 3 dead=0 0.dng | find.py not asked, known cells agree ['0.727'], taken: usual
+8011 p100 exact main20 raw careful 3 dead=0 1.dng | find.py not asked, known cells agree ['0.730'], taken: usual
+8011 p100 exact main20 raw careful 3 dead=0 2.dng | find.py not asked, known cells agree ['0.741'], taken: usual
+8018 p100 usual main20 raw likely 1 dead=0 0.dng | find.py not asked, known cells agree ['0.915'], taken: usual

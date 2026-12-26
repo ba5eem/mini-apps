@@ -15,7 +15,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = '/tmp/claude-0/s/527848912626/scratchpad'
 SCRATCH = os.environ.get('SCRATCH', BASE + '/x100')
-KEPT = [BASE + '/kept', BASE + '/weights/kept']
+KEPT = [BASE + '/kept', BASE + '/weights/kept', SCRATCH + '/kept']
 sys.argv, ARGS = ['read.py'], sys.argv[1:]
 spec = importlib.util.spec_from_file_location('trust_reader', os.path.join(HERE, '..', 'trust', 'read.py'))
 m = importlib.util.module_from_spec(spec)

@@ -11,6 +11,8 @@
 
 **Whether a phone gives an app such a photo from 5 cm is not shown.** The only makers who say so wrote it of the 13 Pro in 2021. Others report that raw from the 0.5x camera ends in an error when it is focused near ([`facts.md`](facts.md), "The weak spot"). The ways with the 1x camera have no such reports.
 
+**Two things since (E77, `../anylens/`).** The three faults of the reader that are told below are mended, and all eight tries that were lost because the sides of the code bowed inwards are read now. And one line of the check below is wrong: in photo 8516 the code was not partly outside the photo. It was wholly inside, and the trial mend missed it.
+
 | Taken | Screen | One raw photo, likely lens, 1/120 s | The ordinary photo of the same moments, colour as soft as real ones |
 |---|---|---|---|
 | 0.5x from 5 cm | Mac at its exact setting, Mac at its usual setting, tablet, another phone; two holds each | **8 of 8** (three of the holds again with another bend of the lens: 2 of 3) | 2 of 4 (with a little less smear 3 of 4, at the soft end 0 of 3) |

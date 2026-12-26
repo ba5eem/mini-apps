@@ -1,0 +1,13 @@
+# The tries that ../raw/check/ found the reader failing on, once more with the reader of this folder.  Old seeds: these photos were used to look for the faults, so this is no count.
+# Copied from check2.jobs and check4.jobs (part J): sides that bow inwards, 0 of 8 found by ../raw/read4.py.
+8501 p100 tablet close raw careful 3 time=.025 barrel=.075 barrel4=-.46 reader=new
+8502 p100 exact close raw careful 3 time=.025 barrel=.075 barrel4=-.46 reader=new
+8515 p100 usual close raw likely 1 barrel=.075 barrel4=-.46 reader=new
+8516 p100 phone close raw likely 1 barrel=.075 barrel4=-.46 reader=new
+8501 p100 tablet close raw careful 3 time=.025 barrel=0 asfile=1 reader=new
+8502 p100 exact close raw careful 3 time=.025 barrel=0 asfile=1 reader=new
+8515 p100 usual close raw likely 1 barrel=0 asfile=1 reader=new
+8516 p100 phone close raw likely 1 barrel=0 asfile=1 reader=new
+# From check3.jobs and check4.jobs (part L): a bright phone with a bend outwards.  Not found by ../raw/read4.py; the second was not found by ../raw/check/inwards.py either.
+8507 p100 phone close raw likely 1 bendlike=15pro bright=1000 burn=1 reader=new
+8507 p100 phone close raw likely 1 time=.025 bendlike=15pro bright=1000 burn=1 reader=new

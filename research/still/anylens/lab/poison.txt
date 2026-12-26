@@ -1,0 +1,40 @@
+SIMULATED photo (8515, p100, usual Mac, one raw close-up, sides 10 cells inwards), sums spoilt on purpose (../poison.py).  How the reader ended is MEASURED on this computer.
+
+== view: read all the same
+{'rung': 'p100', 'passes': 41, 'rounds': 1, 'photos': [{'m': 5.660456995507131, 'rung': 'p100', 'turns': 0, 'agree': 0.8631539246799328, 'errs': [0.276447337828412, 0.14461753080678913, 0.31481050918391074]}], 'used': 1, 'seconds': 296.0}
+read 100128 bytes, SHA-256 matches
+exit 0
+
+== answers
+{'why': 'no code in any of the photos', 'photos': [{'why': 'the sums broke down: ValueError, cannot reshape array of size 0 into shape (0,newaxis) (read.py, line 123)'}]}
+not read
+exit 1
+
+== map
+{'why': 'no code in any of the photos', 'photos': [{'why': 'the sums broke down: ValueError, cannot reshape array of size 0 into shape (0,newaxis) (read.py, line 123)'}]}
+not read
+exit 1
+
+== pixels
+{'why': 'the sums broke down: LinAlgError, Eigenvalues did not converge (_linalg.py, line 150)'}
+not read
+exit 1
+
+== all: read all the same
+{'rung': 'p100', 'passes': 41, 'rounds': 1, 'photos': [{'m': 5.660456995507131, 'rung': 'p100', 'turns': 0, 'agree': 0.8631539246799328, 'errs': [0.276447337828412, 0.14461753080678913, 0.31481050918391074]}], 'used': 1, 'seconds': 238.4}
+read 100128 bytes, SHA-256 matches
+exit 0
+
+== weights
+{'why': 'the sums broke down: LinAlgError, Eigenvalues did not converge (_linalg.py, line 150)'}
+not read
+exit 1
+
+== clock (the clock set to 60 seconds; what it prints is all there is, there is no "not read" line)
+      poisoned: clock
+Timeout (0:01:00)!
+Thread 0x00007f764652b740 (most recent call first):
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 2539 in lstsq
+  File "still/anylens/poison.py", line 38 in look
+  ...
+exit 1

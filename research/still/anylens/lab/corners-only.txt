@@ -1,0 +1,48 @@
+    0.7 s  opened 4032 x 3024, raw photo
+    4.4 s  the usual way found 0 things with four sides and the known cells of no code surely in them; looking for bent sides of any shape: 1 more
+    4.5 s  light over the picture: the darkest part has [0.09, 0.08, 0.07] of the brightest
+    4.7 s  frame: 5.78 camera pixels to a cell, sides fit to 0.030 cells: code p100, 0 quarter turns, known cells agree 0.916
+    4.7 s  taken close: averaging over 1.39 camera pixels
+    6.7 s  search, up to 4.0 cells, smooth: patches moved by 0.08 cells, 1.00 of them agree with the surface of order 4 to 0.032
+    8.8 s  search, up to 1.0 cells, smooth: patches moved by 0.05 cells, 1.00 of them agree with the surface of order 6 to 0.031
+    9.2 s      search, smooth: the cells held back leave over 0.0890 before, 0.0885 after (+1.5 sigma): not kept
+   10.8 s  search, up to 4.0 cells, net: patches moved by 0.08 cells, 1.00 of them agree with the net to 0.017
+   13.1 s  search, up to 1.0 cells, net: patches moved by 0.04 cells, 1.00 of them agree with the net to 0.018
+   13.5 s      search, net: the cells held back leave over 0.0890 before, 0.0905 after (-3.4 sigma): not kept
+   16.4 s  places, order 4: 6 times, moved 0.0018 cells at last
+   17.0 s      order 4: the cells held back leave over 0.0890 before, 0.0771 after (+19.1 sigma): kept
+   20.2 s  places, order 6: 6 times, moved 0.0023 cells at last
+   21.0 s      order 6: the cells held back leave over 0.0771 before, 0.0771 after (-0.2 sigma): not kept
+   23.0 s  places, order 7: 2 times, moved 0.0025 cells at last
+   24.3 s      order 7: the cells held back leave over 0.0771 before, 0.0772 after (-0.7 sigma): not kept
+   26.4 s  places, order 8: 2 times, moved 0.0030 cells at last
+   27.8 s      order 8: the cells held back leave over 0.0771 before, 0.0773 after (-1.0 sigma): not kept
+   29.4 s      net, loose 0.03, moved 0.0088 cells: the cells held back leave over 0.0771 before, 0.0769 after (+3.2 sigma): kept
+   30.9 s      net, loose 0.01, moved 0.0016 cells: the cells held back leave over 0.0769 before, 0.0769 after (+1.8 sigma): not kept
+   33.6 s  first guesses: known cells wrong [0.377, 0.118, 0.413]
+   37.8 s  places, order 5: moved 0.0078 cells, left over [0.05, 0.029, 0.053]
+   41.7 s  places, order 5: moved 0.0014 cells, left over [0.05, 0.029, 0.053]
+   44.2 s      moved by the guesses: the cells held back leave over 0.0743 before, 0.0728 after (+8.6 sigma): kept
+   45.9 s      net, loose 0.03, moved 0.0082 cells: the cells held back leave over 0.0744 before, 0.0744 after (+0.6 sigma): not kept
+   49.4 s  again: known cells wrong [0.377, 0.12, 0.406]
+   53.1 s  places, order 6: moved 0.0062 cells, left over [0.05, 0.029, 0.052]
+   56.8 s  places, order 6: moved 0.0014 cells, left over [0.05, 0.029, 0.052]
+   59.4 s      moved by the guesses: the cells held back leave over 0.0746 before, 0.0732 after (+6.5 sigma): kept
+   61.4 s      net, loose 0.01, moved 0.0067 cells: the cells held back leave over 0.0747 before, 0.0747 after (+1.7 sigma): not kept
+   67.5 s  again: known cells wrong [0.369, 0.119, 0.405]
+   68.1 s  first look: the known cells carry 0.6231 of their bits; red, green, blue [0.561, 0.785, 0.524]
+   73.3 s  error-correcting code: does not hold; SHA-256 does not match
+   78.1 s  pixels: 3028593 of them
+   82.9 s  a repeat of 0.2854 cycles a cell stands out 1.0 times
+   95.5 s  patch, look 3: carried 0.924, left over -5.5283; spreads off by [0.82, 1.65, 1.0] and [0.0, 0.0, 0.0], levels by [1.02, 1.0, 1.03], 4 steps, unsure [0.094, 0.033, 0.105]
+  106.9 s  carried: 0.6012 (rate 0.6677) after look 1; spreads off by [1.0, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 3 steps, unsure [0.121, 0.094, 0.128], coarse noise in green 0.8 times in the middle, 1.9 2.9 2.8 2.1 in the corners, 3363 cells whose sums were no numbers
+  124.7 s  carried: 0.7177 (rate 0.6677) after look 1; spreads off by [1.0, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 5 steps, unsure [0.104, 0.077, 0.109], coarse noise in green 0.9 times in the middle, 2.4 3.3 2.9 3.2 in the corners, 3363 cells whose sums were no numbers
+  127.7 s  error-correcting code: does not hold; SHA-256 does not match
+  127.8 s  round 1: the code tells 0.589
+  129.5 s  carried: 0.7399 (rate 0.6677) in round 1; spreads off by [1.0, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 5 steps, unsure [0.065, 0.044, 0.067], coarse noise in green 0.9 times in the middle, 2.6 3.8 3.4 3.2 in the corners, 3363 cells whose sums were no numbers
+  132.4 s  error-correcting code: holds; SHA-256 matches
+  132.4 s  round 2: the code tells 1.000
+{'rung': 'p100', 'passes': 72, 'rounds': 2, 'photos': [{'m': 5.783091444334998, 'rung': 'p100', 'turns': 0, 'agree': 0.916119024755225, 'errs': [0.3687514531504301, 0.11880957916763543, 0.4045570797488956]}], 'used': 1, 'seconds': 132.4}
+read 100128 bytes, SHA-256 matches
+exit 0
+the bytes are right

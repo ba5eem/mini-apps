@@ -1,0 +1,33 @@
+    3 s ==== 9001 a1 limit 0
+    7 s round 1: TRUE 0.6000, the code tells 0.0298, wrong 0.1283
+   14 s round 2: TRUE 0.6054, the code tells 0.0408, wrong 0.1249
+   41 s round 3: TRUE 0.6024, the code tells 0.0378, wrong 0.1265
+   48 s round 4: TRUE 0.6027, the code tells 0.0384, wrong 0.1264
+   54 s round 5: TRUE 0.6019, the code tells 0.0353, wrong 0.1269
+   80 s round 6: TRUE 0.5980, the code tells 0.0309, wrong 0.1287
+   86 s round 7: TRUE 0.5979, the code tells 0.0299, wrong 0.1287
+   91 s round 8: TRUE 0.5976, the code tells 0.0281, wrong 0.1289
+  116 s round 9: TRUE 0.5972, the code tells 0.0291, wrong 0.1293
+  116 s ==== 9001 a1 (False, 9, np.float64(0.6000491909313668), 0.04078233621164071)
+  124 s ==== 9001 a9 limit 0
+  131 s round 1: TRUE 0.6000, the code tells 0.0556, wrong 0.1577
+  142 s round 2: TRUE 0.6060, the code tells 0.0741, wrong 0.1532
+  174 s round 3: TRUE 0.6043, the code tells 0.0779, wrong 0.1532
+  183 s round 4: TRUE 0.6048, the code tells 0.0773, wrong 0.1532
+  190 s round 5: TRUE 0.6044, the code tells 0.0802, wrong 0.1534
+  217 s round 6: TRUE 0.6011, the code tells 0.0734, wrong 0.1556
+  225 s round 7: TRUE 0.6008, the code tells 0.0726, wrong 0.1555
+  233 s round 8: TRUE 0.6004, the code tells 0.0673, wrong 0.1556
+  264 s round 9: TRUE 0.5995, the code tells 0.0680, wrong 0.1560
+  264 s ==== 9001 a9 (False, 9, np.float64(0.6000491909313668), 0.08021982217472777)
+  268 s ==== 9001 c1 limit 0
+  272 s round 1: TRUE 0.6000, the code tells 0.0261, wrong 0.1293
+  281 s round 2: TRUE 0.6047, the code tells 0.0336, wrong 0.1262
+  315 s round 3: TRUE 0.6014, the code tells 0.0304, wrong 0.1277
+  323 s round 4: TRUE 0.6009, the code tells 0.0298, wrong 0.1281
+  330 s round 5: TRUE 0.6003, the code tells 0.0283, wrong 0.1285
+  358 s round 6: TRUE 0.5969, the code tells 0.0251, wrong 0.1301
+  366 s round 7: TRUE 0.5964, the code tells 0.0252, wrong 0.1305
+  372 s round 8: TRUE 0.5960, the code tells 0.0252, wrong 0.1305
+  402 s round 9: TRUE 0.5941, the code tells 0.0229, wrong 0.1314
+  402 s ==== 9001 c1 (False, 9, np.float64(0.6000491909313668), 0.033582459755384174)

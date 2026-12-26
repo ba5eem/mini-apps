@@ -7,7 +7,7 @@ data.  What is new:
   groups            the data bits come in groups of Z.  All bits of a group sit in as many sums, and bit j of a group sits j x step further along the chain of sums than its
                     first bit.  So the whole code is one table with a line for each group (table(), some 15,000 numbers), as in the television standard DVB-S2.
   no short rings    bits in two sums and parity bits (also in two) make rings: a handful of them that can all be wrong while every sum still holds.  A code with its sums drawn
-                    by lot had such rings, and a photo was once decoded but for a few bits (results.txt).  Here every new line of the table is only taken if it closes no ring of
+                    by lot had such rings, and a photo was once decoded but for a few bits (results/loop-9015-limit4-b1-c1.txt).  Here every new line of the table is only taken if it closes no ring of
                     fewer than RING bits.  Bits in three sums are kept from closing one but for a single sum in the same way, and no two bits share two sums.
 
 The table comes from a seed and is made in some seconds.  It has the names ldpc.Code has (k, n, m, chk, var, starts, encode), so the decoders there are can take it.
@@ -44,8 +44,9 @@ class Light:
     def draw(self, sizes, rng):
         m, step, Z = self.m, self.step, self.Z
         total = int(sizes.sum())
-        # which of the `step` sorts of sums each place in the table goes to: every sort as often as the others, for light bits and for heavy ones
-        sort = np.concatenate([rng.permutation(step) for _ in range(-(-total // step))])
+        # Which of the `step` sorts of sums each place in the table goes to.  Every sort as often as the others over all, but by lot which bits it gets.  Dealing the light
+        # bits out evenly as well was tried first and is much worse (results/trials.txt): the reading starts at sums that happen to have few light bits.
+        sort = rng.permutation(np.resize(rng.permutation(step), total))
         jumps = [[] for _ in range(step)]                                 # from a sum of this sort a bit in two sums leads so far along
 
         def ball(x, far):
@@ -62,16 +63,12 @@ class Light:
                 edge = new
             return seen
         table, used, at = [], set(), 0
-        for size in sizes:
+        for size in np.concatenate([sizes[sizes > 9][::-1], sizes[sizes <= 9]]):       # the heavy ones first, while there is much to choose from
             for tries in range(2000):
-                if at + size > len(sort):
-                    sort = np.concatenate([sort, rng.permutation(step)])
                 mine = sort[at:at + size]
                 if len(set(mine.tolist())) < size or tries % 50 == 49:    # twice the same sort, or no luck with these: others from further on
-                    j = rng.integers(at, len(sort), size) if tries < 1900 else rng.integers(0, len(sort), size)
-                    if (j >= at).all():
-                        for a, b in enumerate(j):
-                            sort[at + a], sort[b] = sort[b], sort[at + a]
+                    for a, b in enumerate(rng.integers(at, len(sort), size)):
+                        sort[at + a], sort[b] = sort[b], sort[at + a]
                     continue
                 t = [int(a) + step * int(b) for a, b in zip(mine, rng.integers(0, Z, size))]
                 pairs = set()

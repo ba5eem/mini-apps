@@ -1,4 +1,4 @@
-"""The decoder of ../final/read.py (Correct) in C, some ten times faster and with half as many passes for the same gain.
+"""The decoder of ../final/read.py (Correct) in C: some five times faster in all, a pass takes a third of the time and it needs half as many (results/speed.txt).
 
 It takes any code with k, n, chk, var, starts as ../../wave/ldpc.py has them.  run() gives the same three things as Correct.run().
 If there is no C compiler, Correct itself does the work.

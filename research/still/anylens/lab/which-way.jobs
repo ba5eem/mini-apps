@@ -1,0 +1,8 @@
+8401 p100 tablet close raw likely 1 barrel=0 bow=-6 mix=-.4 midx=20 midy=10
+8402 p100 exact close raw likely 1 barrel=0 bow=-3 mix=.4 midx=20 midy=-30
+8403 p100 usual close raw likely 1 barrel=0 bow=-1 mix=-.3 midx=-20 midy=10
+8404 p100 phone close raw careful 1 barrel=0 bow=2 mix=.5 midx=20 midy=10
+8405 p100 tablet close raw careful 1 barrel=0 bow=4 mix=.4 midx=-40 midy=20
+8406 p100 exact close raw careful 1 barrel=0 bow=6 mix=.6 midx=10 midy=-30
+8407 p100 usual close raw careful 1 barrel=0 bow=9 mix=-.3 midx=20 midy=20
+8408 p100 phone close raw likely 1 barrel=0 bow=-8 mix=.2 midx=0 midy=40

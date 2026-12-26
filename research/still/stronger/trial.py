@@ -16,6 +16,7 @@ NAME = os.path.relpath(READER, os.path.join(HERE, '..'))
 text = open(THEIRS).read()
 for old, new in (("os.path.join(STILL, 'desk', 'read.py')", repr(READER)),
                  ("*(('final', 'cellcode.py') if rung == 'k100' else ('nearer', 'cellcode.py'))", "'stronger', 'cellcode.py'"),
+                 ("os.path.abspath(__file__), 'make'", f"{os.path.abspath(__file__)!r}, 'make'"),
                  ("reader='desk'", f"reader={NAME!r}, limit=os.environ.get('LIMIT', '')"),
                  ("PYTHONDONTWRITEBYTECODE='1')", "PYTHONDONTWRITEBYTECODE='1', **({'LIMIT': os.environ['LIMIT']} if os.environ.get('LIMIT') else {}))"),
                  ("os.path.join(HERE, '..' if maker else '', 'trial.py')", repr(os.path.abspath(__file__))),

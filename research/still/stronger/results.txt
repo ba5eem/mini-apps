@@ -1,0 +1,66 @@
+SIMULATED.  Old seeds, picked for being hard or for being read before: for finding out, no count.  Every line that was run to its end is here.
+first: share of the bits the known cells carry at the first look.  best: the most they carried later.  rounds: between the reader and the code.
+
+x100, the first design, on holds of old seeds (old.jobs)
+
+ seed  size  screen  camera  photos  put in      read  first   best  rounds     s
+ 9005  x100  exact   close   1       colour=1.5  yes   0.567  0.800     2    139
+ 9003  x100  usual   close   1       colour=1.5  yes   0.498  0.720     7    399
+ 9005  p100  exact   close   1       colour=1.5  yes   0.550  0.770     2    129
+ 9015  x100  desk24  main15  1       colour=1.5  yes   0.600  0.747    12    319
+ 9001  x100  usual   close   1       colour=1.5  no    0.473  0.617     9    413
+ 9002  x100  usual   close   1       colour=1.5  no    0.473  0.611     9    466
+ 9012  x100  phone   close   1       colour=1.5  no    0.477  0.540     9    319
+
+x100, more holds (more.jobs)
+
+ seed  size  screen  camera  photos  put in      read  first   best  rounds     s
+ 9114  x100  desk24  main15  1       colour=2.2  yes   0.541  0.725     9    231
+ 9015  x100  desk24  main15  1       colour=2.2  no    0.520  0.586     9    267
+ 9013  x100  desk24  main15  1       colour=3.0  no    0.519  0.593     9    264
+ 9004  x100  exact   close   1       nits=50     no    0.508  0.617     9    235
+ 9013  x100  desk24  main15  1       colour=2.2  yes   0.595  0.793     3    179
+ 9005  x100  exact   close   1       colour=2.2  yes   0.533  0.738     2    158
+ 9008  x100  tablet  close   1       colour=2.2  yes   0.548  0.764     3    185
+
+two photos in place of one, x100 and p100 (two.jobs)
+
+ seed  size  screen  camera  photos  put in      read  first   best  rounds     s
+ 9001  x100  usual   close   2       colour=1.5  yes   0.512  0.785     2    431
+ 9001  p100  usual   close   2       colour=1.5  yes   0.481  0.767     2    372
+ 9012  x100  phone   close   2       colour=1.5  no    0.500  0.606     9    541
+ 9012  p100  phone   close   2       colour=1.5  yes   0.503  0.778    22    701
+
+x100 with LIMIT=4 (limit.jobs).  Stopped after one line, when x100 was given up for z100
+
+ seed  size  screen  camera  photos  put in      read  first   best  rounds     s
+ 9013  x100  desk24  main15  1       colour=3.0  no    0.496  0.619     9    334
+
+y100, fewer known cells (known.jobs).  Stopped after two lines of six: it had lost already
+
+ seed  size  screen  camera  photos  put in      read  first   best  rounds     s
+ 9005  y100  exact   close   1       colour=1.5  yes   0.569  0.757     2    128
+ 9001  y100  usual   close   1       colour=1.5  no    0.473  0.575     9    462
+
+z100, before the reader looked at the pixels only when there was news
+
+ seed  size  screen  camera  photos  put in      read  first   best  rounds     s
+ 9005  z100  exact   close   1       colour=1.5  yes   0.560  0.787     2    148
+
+z100, the design that was kept, with the reader as it is now (new.jobs)
+
+ seed  size  screen  camera  photos  put in      read  first   best  rounds     s
+ 9005  z100  exact   close   1       colour=1.5  yes   0.558  0.820     2    191
+ 9001  z100  usual   close   1       colour=1.5  no    0.464  0.649    25    625
+ 9002  z100  usual   close   1       colour=1.5  no    0.470  0.670    14    622
+ 9003  z100  usual   close   1       colour=1.5  yes   0.492  0.754     5    588
+ 9015  z100  desk24  main15  1       colour=1.5  yes   0.589  0.740     8    399
+ 9012  z100  phone   close   1       colour=1.5  no    0.495  0.552     9    274
+ 9114  z100  desk24  main15  1       colour=2.2  yes   0.537  0.735    15    401
+ 9015  z100  desk24  main15  1       colour=2.2  no    0.508  0.579     9    245
+ 9013  z100  desk24  main15  1       colour=3.0  no    0.492  0.585     9    284
+ 9004  z100  exact   close   1       nits=50     no    0.509  0.609     9    237
+ 9012  z100  phone   close   2       colour=1.5  yes   0.481  0.813     5    605
+ 9013  z100  desk24  main15  1       colour=2.2  yes   0.597  0.742     2    200
+ 9005  z100  exact   close   1       colour=2.2  yes   0.533  0.734     2    207
+ 9008  z100  tablet  close   1       colour=2.2  yes   0.536  0.767     3    234

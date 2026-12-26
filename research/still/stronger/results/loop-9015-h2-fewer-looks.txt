@@ -1,0 +1,17 @@
+    3 s ==== 9015 h2 limit 0
+    6 s round 1: TRUE 0.6221, the code tells 0.2022, wrong 0.0893
+   31 s round 2: TRUE 0.6383, the code tells 0.2619, wrong 0.0778
+   59 s round 3: TRUE 0.6476, the code tells 0.3051, wrong 0.0714
+   65 s round 4: TRUE 0.6512, the code tells 0.3229, wrong 0.0693
+   88 s round 5: TRUE 0.6578, the code tells 0.3581, wrong 0.0651
+   94 s round 6: TRUE 0.6606, the code tells 0.3759, wrong 0.0634
+  118 s round 7: TRUE 0.6678, the code tells 0.4144, wrong 0.0572
+  123 s round 8: TRUE 0.6713, the code tells 0.4492, wrong 0.0551
+  148 s round 9: TRUE 0.6793, the code tells 0.5004, wrong 0.0486
+  172 s round 10: TRUE 0.6880, the code tells 0.5554, wrong 0.0421
+  197 s round 11: TRUE 0.6982, the code tells 0.6291, wrong 0.0343
+  221 s round 12: TRUE 0.7107, the code tells 0.7376, wrong 0.0234
+  247 s round 13: TRUE 0.7272, the code tells 0.9096, wrong 0.0078
+  268 s round 14: TRUE 0.7487, the code tells 1.0000, wrong 0.0000
+  268 s READ
+  268 s ==== 9015 h2 (True, 14, np.float64(0.6221033898530451), 0.9999909572756299)

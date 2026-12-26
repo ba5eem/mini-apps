@@ -1,5 +1,8 @@
 """Designs the mix of light and heavy bits, better reckoned than design.py and for bits that are strewn over the picture without regard to the place.  COMPUTED.
 
+    python3 mix.py                       what p100, the mix of search.py, x100 and z100 need, and a perfect code
+    python3 mix.py 0 .5 .5 1.5 1.5 1     the best mix when the photos flat, half, full, 9001, 9015 and 9012x2 (a pair of a phone) count so much (results/curves.json)
+
 design.py kept only one number of a crowd of messages, how much they carry on average, and got from there to what a sum says by a rule of thumb.  That is out by some thousandths of
 a bit when very sure and very unsure messages come together, as here.  What a sum says can be had exactly: with t = tanh(message / 2), what it carries is a series in the means of t^2,
 t^4, t^6 ..., and each of those means is simply the product of the same means of what goes in.  So those means are what is kept here.  Still taken for granted: a sum's own
@@ -7,7 +10,7 @@ word is spread like a Gaussian.  trials.py says with the real decoder how good t
 """
 import numpy as np
 from scipy.optimize import linprog
-from design import J2, RATE, V, Photo, even                               # noqa: F401
+from design import J2, RATE, V, even, kept
 
 Q = np.array([2, 3, 4, 5, 6, 7, 8, 10, 13, 17, 22, 30, 40, 60, 80], float)
 # the powers that are looked at, and how much each counts: 1 to 8 one by one, after that one for a whole stretch
@@ -201,3 +204,23 @@ def words(text):
 
 def show(x):
     return ' '.join(f'{int(q)}:{v / x.sum():.3f}' for q, v in zip(Q, x) if v > 3e-4) + f'  mean {x @ Q / x.sum():.2f}'
+
+
+if __name__ == '__main__':
+    import sys
+    import x100
+    one = np.zeros((9, 8), int)
+    photos = [even('flat', 0, one), even('half', .5, one), even('full', 1, one), kept('9001'), kept('9015'), kept('9012x2')]
+    print('COMPUTED: what the guesses must carry at the start.  ' + ' '.join(p.name for p in photos))
+    line = lambda name, got: print(f'{name:32s}' + ' '.join(f'{g:.4f}' for g in got), flush=True)
+    if len(sys.argv) == 1:
+        line('a perfect code', [p.perfect() for p in photos])
+        for name, x in (('p100', words('3:1')), ('search.py', words('2:.304 3:.371 5:.156 6:.084 8:.043 40:.042')), *((n, words(' '.join(f'{q}:{v}' for q, v in m.items()))) for n, m in (('x100', x100.FIRST), ('z100', x100.MIX)))):
+            line(name, [needs(p, x, 1e-5, .02) for p in photos])
+    else:
+        w = np.array([float(v) for v in sys.argv[1:7]])
+        for p, v in zip(photos, w / w.sum()):
+            p.weight = v
+        b = optimise([p for p in photos if p.weight], words('2:0.320 3:0.523 6:0.10 22:0.035 80:0.022'), d=.0006, end=.12, trust=.04)
+        print(show(b[1]))
+        line('needs', [needs(p, b[1], 1e-5, .02) for p in photos])

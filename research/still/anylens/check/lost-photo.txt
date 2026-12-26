@@ -1,0 +1,10 @@
+SIMULATED.  python3 lost-photo.py FOLDER [phone].  A number below 0: the code itself runs so many cells out of the photo there.
+8501 p100 tablet close raw careful 3 time=.025 barrel=0 asfile=1 (line 5 of ../failed.jobs)
+  photo 1: cells between the code and the rim of the photo {'left': 52.2, 'right': 104.9, 'top': 27.0, 'bottom': 2.7} | usual: NOTHING | find.py: fit 0.100 (first one off by 0.78 cells typical, 2.05 at worst)
+  photo 2: cells between the code and the rim of the photo {'left': 50.8, 'right': 103.8, 'top': 27.5, 'bottom': 2.3} | usual: NOTHING | find.py: fit 0.102 (first one off by 0.79 cells typical, 2.64 at worst)
+  photo 3: cells between the code and the rim of the photo {'left': 43.3, 'right': 100.5, 'top': 23.3, 'bottom': -2.0} | usual: NOTHING | find.py: NOTHING
+8516 p100 phone close raw likely 1 barrel=0 asfile=1 (line 8)
+  photo 1: cells between the code and the rim of the photo {'left': 51.6, 'right': 111.0, 'top': 14.5, 'bottom': 43.2} | usual: NOTHING | find.py: fit 0.102 (first one off by 0.59 cells typical, 1.42 at worst)
+8516 p100 phone close raw likely 1 barrel=.075 barrel4=-.46 (line 4)
+  photo 1: cells between the code and the rim of the photo {'left': 90.8, 'right': 169.7, 'top': 30.9, 'bottom': 60.1} | usual: NOTHING | find.py: fit 0.051 (first one off by 0.21 cells typical, 14.49 at worst)
+So 8516 was wholly in the photo.  "Cut off by 17 cells" in E76 and ../../raw/README.md comes from reading the file without the 37 and 30 (then this program says -17.2 for the top).

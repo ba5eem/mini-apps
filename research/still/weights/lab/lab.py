@@ -3,7 +3,7 @@ SIMULATION ONLY: it holds the true bytes, to say what is carried and to learn we
 
     LIMIT=4  as in ../../trust/other/read.py: photos with 4 camera pixels to a cell and more are judged the new way
 """
-import importlib.util, os, pickle, sys, time
+import copy, importlib.util, os, pickle, sys, time
 for _v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS'):
     os.environ.setdefault(_v, '1')
 import numpy as np
@@ -15,15 +15,26 @@ sys.argv, ARGS = ['read.py'], sys.argv[1:]
 spec = importlib.util.spec_from_file_location('trust_reader', READER)
 reader = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reader)
+judge = sys.modules['judge']
 import cellcode, glass, pixels, rounds                                    # noqa: E402
 import read as base                                                       # noqa: E402
-judge = sys.modules['judge']
+_text = open(judge.__file__).read()                                       # how bright a pixel is, is read off the photo as it was, also when a filtered one is put in its place
+for _a in ('picked', 'at'):
+    assert f"p['Y'][{_a}, :3] @ pixels.LIGHT" in _text
+    _text = _text.replace(f"p['Y'][{_a}, :3] @ pixels.LIGHT", f"(p['B'][{_a}] if 'B' in p else p['Y'][{_a}, :3] @ pixels.LIGHT)")
+exec(compile(_text, judge.__file__, 'exec'), judge.__dict__)
+SHOW = {k: k.show for k in (pixels.Cells, pixels.Screen)}                 # as they were, before any trial changes them
+if os.environ.get('FINER', '1') != '0':
+    sys.path.insert(0, os.path.join(HERE, '..'))
+    import finer                                                         # noqa: E402
 SIDE, N = pixels.SIDE, pixels.N
 LIMIT = float(os.environ.get('LIMIT', 0))
 if LIMIT:
     judge.far = lambda shot: not shot.raw and len(shot.parts) > 1 and sum(len(p['home']) for p in shot.parts) ** .5 / (SIDE + 2) < LIMIT
 t0 = time.time()
 say = lambda *a: print(f'{time.time() - t0:5.0f} s', *a, flush=True)
+
+
 
 
 class Eye:
@@ -45,6 +56,8 @@ class Lab:
             q = pixels.Shot.__new__(pixels.Shot)
             for p in s['parts']:
                 p.pop('image', None), p.pop('uv', None)
+                if pixels.Shot.__module__ == 'finer':
+                    p['P'] = True
             q.raw, q.parts, q.rng = s['raw'], s['parts'], np.random.default_rng(3)
             self.shots.append(q)
         for e in one['eyes'] or []:
@@ -83,8 +96,8 @@ class Lab:
     KEEP = ('W', 'seen', 'where', 'mix')
 
     def state(self, jt):
-        return dict(jt={k: v for k, v in jt.__dict__.items() if k not in ('lay', 'shots', 'src', 'G', 'Z', 'm', 'P', 'mu', 'raw', 'c', 's')}, grid=jt.src.grid,
-                    shots=[dict(band=s.band, parts=[dict({k: p[k] for k in self.KEEP if k in p}, var=float(p['var'].mean())) for p in s.parts]) for s in self.shots])
+        return dict(level=[l.copy() for l in jt.lay.level], jt={k: v for k, v in jt.__dict__.items() if k not in ('lay', 'shots', 'src', 'G', 'Z', 'm', 'P', 'mu', 'raw', 'c', 's')}, grid=jt.src.grid,
+                    shots=[dict(band=s.band, moved=getattr(s, 'moved', None), parts=[dict({k: p[k] for k in self.KEEP if k in p}, var=float(p['var'].mean())) for p in s.parts]) for s in self.shots])
 
     def back(self, kept, src=None):
         src = src or (pixels.Cells() if kept['grid'] is None else pixels.Screen(kept['grid']))
@@ -92,20 +105,30 @@ class Lab:
         for k, v in pickle.loads(pickle.dumps(kept['jt'])).items():
             setattr(jt, k, v)
         jt.lay, jt.shots, jt.src = self.lay, self.shots, src
+        if kept['jt'].get('own_levels'):
+            jt.lay = copy.copy(self.lay)
+            jt.lay.level = [l.copy() for l in kept['level']]
         for s, q in zip(self.shots, kept['shots']):
             s.through(src)
             s.band = q['band']
+            if hasattr(s, 'move_to'):
+                s.move_to(q.get('moved'))
             for p, w in zip(s.parts, q['parts']):
                 for k in self.KEEP:
                     p.pop(k, None)
-                p.update({k: w[k] for k in self.KEEP if k in w})
+                p.update({k: w[k] for k in self.KEEP if k in w and not (k == 'mix' and 'mix' in judge.OFF)})
+                if pixels.Shot.__module__ == 'finer' and len(p['W']) == finer.EVEN + 6 * 36 * 3 + 7:            # weights of the old kind: only what is the same everywhere is kept
+                    W = np.zeros((finer.EVEN * (1 + finer.Q) + 1 + finer.Q, p['W'].shape[1]), np.float32)
+                    W[:finer.EVEN], W[-1 - finer.Q] = p['W'][:finer.EVEN], p['W'][-7]
+                    p['W'] = W
                 p['var'] = np.full((len(p['home']), p['many']), w['var'], np.float32)
         return jt
 
     def oracle(self, jt):
         """The true levels, to learn from.  What a screen's blending does is worked out at the guesses there are, as the reader does it."""
-        src, true = jt.src, self.true
-        show = type(src).show.__get__(src)
+        src, true = jt.src, np.stack([jt.lay.level[c][self.sym[:, c]] for c in range(3)], -1)       # the levels as jt takes them to be
+        true[self.lay.frame.ravel()] = 0
+        show = SHOW[type(src)].__get__(src)
         if src.grid is None:
             src.X = jt.wide(true, 1)
             return src.X, jt.wide(true * 0, 0)
