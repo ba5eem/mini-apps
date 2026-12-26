@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""python3 table.py > results.txt      every line of check.jsonl, extra.jsonl, same.jsonl and patient.jsonl, read or not.  SIMULATION ONLY"""
-import json, os
+"""python3 table.py > results.txt      every line of check.jsonl, extra.jsonl, same.jsonl, patient.jsonl and limit.jsonl, read or not.  SIMULATION ONLY"""
+import json, os, re
 from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__))
 WHAT = dict(usual='usual Mac', exact='exact Mac', phone='phone', tablet='tablet', desk24='monitor')
@@ -27,6 +27,7 @@ old      p100 with today's reader (../../trust/other/read.py)
 new      z100 with the joint reader (../read.py)
 same     the very photo file of the old line (p100), read with the joint reader
 patient  a p100 photo file of ../ once more, read with the joint reader, but p100 gets the decoder and the rounds that z100 has there (patient.py)
+limit    a p100 photo file of ../count.jobs or of the old lines here once more, read with today's reader and LIMIT=4, which lets its newest steps work under 5.2 camera pixels to a cell too
 asked    share of the known cells' bits that are carried when the code is first asked.  best: the most in the rounds.   s: seconds, on a computer that did other work.   MB: the most memory of any one program of the line; for old and new that can be the one that made the photo
 px       camera pixels to a cell.   first camera: ../../nearer/close.py with every flaw and colour=2.5, written by others than the camera of the count''')
 ALL = lines('check.jsonl') + lines('extra.jsonl') + lines('same.jsonl')
@@ -52,10 +53,16 @@ if P:
     print(f"\n\nPATIENT.JOBS: the four p100 photos that made the difference between the codes, with as much patience as z100 has\n\n{'seed':<6}{'screen':<11}{'put in':<15}" + HEAD)
     for x in P:
         print(f"{x['seed']:<6}{WHAT[x['screen']]:<11}{say(x):<15}" + one(x))
-E_ = ALL + P
+Q = lines('limit.jsonl')
+if Q:
+    print(f"\n\nLIMIT.JOBS: p100 photos of phones and a monitor that today's reader did not read and the joint reader did, with today's reader and LIMIT=4\n\n{'seed':<6}{'screen':<11}{'put in':<15}{'px':<6}" + HEAD)
+    for x in Q:
+        print(f"{x['seed']:<6}{WHAT[x['screen']]:<11}{say(x):<15}{x['made']['pixels_a_cell']:<6}" + one(x))
+    print(f"\nread: {sum(x['read'] == 'yes' for x in Q)} of {len(Q)}")
+E_ = ALL + P + Q
 asked_for = [j for n in ('check', 'extra', 'same') for j in jobs(n + '.jobs')]
-print(f"\n\nLines on the lists without a result: {sum(tuple(j) not in L for j in asked_for) + len(jobs('patient.jobs')) - len(P)}.   Results that are on no list: {sum(list(k) not in asked_for for k in L)}.   Lines run twice: {len(good) - len(L)}")
+print(f"\n\nLines on the lists without a result: {sum(tuple(j) not in L for j in asked_for) + len(jobs('patient.jobs')) - len(P) + len(jobs('limit.jobs')) - len(Q)}.   Results that are on no list: {sum(list(k) not in asked_for for k in L)}.   Lines run twice: {len(good) - len(L)}")
 print(f"Wrong bytes given out as right: {sum(x['read'] == 'WRONG' for x in E_)}.   Lines ended by a signal and run again: {len(ended)}.   Stopped for time: {sum(x['stopped'].startswith('after') for x in E_)}")
 print(f"Bytes in the pictures: {dict(Counter((x['way'], x['bytes_true']) for x in E_))}.   The reader found the right size: {all(x['size_found'] == ['z100' if x['way'] == 'new' else 'p100'] for x in E_ if x['size_found'])}, no size found: {sum(not x['size_found'] for x in E_)}")
-opened = Counter(f for x in ALL for f in x['opened'])
-print(f"\nWhat the readers opened besides Python and the system (strace, {len(ALL)} reads; how many of them)\n" + '\n'.join(f'  {n:3d}  {f}' for f, n in sorted(opened.items(), key=lambda q: q[0])))
+opened = Counter(f for x in E_ for f in {re.sub(r'^/tmp/claude.*<temp>', '<here>', re.sub(r'^/tmp/\w{8}$', '/tmp/<temp>', re.sub(r'__pycache__/(\w+)\.cpython-\d+\.pyc', r'\1.py', f))) for f in x['opened'] if not f.startswith('/root/.local/lib/python')})
+print(f"\nWhat the readers opened besides Python and the system (strace, {len(E_)} reads; how many of them)\n" + '\n'.join(f'  {n:3d}  {f}' for f, n in sorted(opened.items(), key=lambda q: q[0])))

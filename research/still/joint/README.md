@@ -4,7 +4,7 @@
 
 **Yes: many more photos are read. 16 of 17, where today's way read 5.** The holds were the same for both and nobody had used them before. No photo that today's way read was lost. No wrong bytes.
 
-What it means for one ordinary photo: a Mac at its usual setting was read 4 times out of 4, and another phone's screen 3 times out of 3. Today's way read none of those seven.
+What it means for one ordinary photo: a Mac at its usual setting was read 4 times out of 4, and another phone's screen 3 times out of 3. Today's way read none of those seven. That is with the pretend camera of this count. With the project's other pretend camera one photo of a usual Mac was **not** enough: 0 of 2 (see [the check](#what-the-check-found)). So take three photos of a usual Mac.
 
 **Most of it is the reader, not the code.** The better reader alone, with the old code p100, read 14 of the 17. The new code z100 added the other two, both near the limit. A second list of six harder holds says the same: p100 none, z100 two. So the code helps where a photo is near the limit, and only there.
 
@@ -57,7 +57,7 @@ The better reader costs nothing: it reads p100 too. The new code is a new size, 
 
 (Simulated. "Came to": the most the known cells carried.) I had expected 1 or 2 for p100 and 3 for z100, so both did a little worse than I thought.
 
-With both lists together, z100 was read four times where p100 with the same reader was not, on the same hold, and never the other way round, in 23 holds. That speaks for z100, but four is a small number: chance alone does four to none one time in sixteen (computed). By kind:
+With both lists together, z100 was read four times where p100 with the same reader was not, on the same hold, and never the other way round, in 23 holds. That speaks for z100, but four is a small number: chance alone does four to none one time in sixteen (computed). And "the same reader" is not quite right. In `read.py` p100 gets up to 60 rounds of 25 older passes, and z100 up to 80 rounds of 50 quicker ones and more patience before it gives up. The check gave p100 on those four photos all that z100 has: still 0 of 4. One of the four, 9218, is no clean comparison: the p100 photo had the worse luck with its noise and carried 0.584 when the code was first asked, the z100 photo 0.601. By kind:
 
 | One photo, both lists | p100, new reader | z100, new reader |
 |---|---|---|
@@ -91,22 +91,59 @@ It takes the same words as `../trust/read.py` and gets the photos and nothing el
 
 `read.py` works out nothing new. It loads `../stronger/read.py` first and `../weights/finer.py` after it, and looks whether each change sits where it should.
 
+## What the check found
+
+Somebody who had no part in the work tried to break it. All of it is in [`check/`](check/), every line in [`check/results.txt`](check/results.txt).
+
+**The count stands.** Both lists were written before their photos were made. Every line on them was run once and is there. The reader is still the one that was counted.
+
+**No cheating.** 26 reads of the joint reader were run in an empty folder that held the photo and nothing else, with a tracer that writes down every file a program opens. The true bytes had been wiped from the disk before. It opened the photo, its own programs and its own working files, and made no connection. No wrong bytes. (Measured, on pretend photos.)
+
+**z100 is a real code of the same size.** The check wrote its own few lines for it. Random bytes were put into a picture and read back from it: all 398,780 sums come out even, and one wrong bit breaks three of them. Both codes hold 100,128 bytes in the same cells (computed). With the check's own decoder, a plain one, and made-up guesses that get better on the way, z100 came out from 0.585 on and p100 from 0.605 on. `../stronger/` says 0.5875 and 0.605. With guesses that never get better it was 0.725 for both, as said there (simulated).
+
+**Sixteen fresh holds: today's way 3, the new way 10.** Twelve from one list, and four from a second one that was written while the first was running. One photo each. None that today's way read was lost. (Simulated.)
+
+| Pretend camera | Screen, and what was put in | Today | New |
+|---|---|---|---|
+| That of the count | A usual Mac; once with the phone tipped by 10 degrees | 0 of 2 | **2 of 2** |
+| | Another phone; once with the phone tipped by 10 degrees | 1 of 2 | **2 of 2** |
+| | An exact Mac, a quarter of the light | 0 of 1 | **1 of 1** |
+| | An exact Mac, colour 3.0 | 0 of 1 | **1 of 1** |
+| | A usual Mac, half the light | 0 of 1 | 0 of 1 |
+| | A usual Mac, a lens a fifth to a quarter softer | 0 of 1 | 0 of 1 |
+| | A 24 inch monitor, colour 3.0, tipped by 10 degrees | 0 of 1 | 0 of 1 |
+| The first one | A usual Mac, colour 2.5 | 0 of 2 | **0 of 2** |
+| | A usual Mac, colour 1.5 | 1 of 1 | 1 of 1 |
+| | Another phone, colour 2.5 | 1 of 2 | **2 of 2** |
+| | An exact Mac, colour 2.5 | 0 of 1 | **1 of 1** |
+| | A usual Mac, colour 2.5, half its light | 0 of 1 | 0 of 1 |
+| **All** | | **3 of 16** | **10 of 16** |
+
+The first camera is [`../nearer/close.py`](../nearer/) with every flaw. Others wrote it. Its `colour=` works in another way: there 2.5 is the middle of the real photos, and 1.5 is near their sharp end. In one thing it is the closer one to real photos: what a real photo holds beyond the shown picture is about as much as in this camera, and in brightness 2 to 3 times as much as in that of the count ([`../realcolour/`](../realcolour/README.md)). So its "no" for a usual Mac counts.
+
+**Most of the gain is the reader: true.** Of the six holds of the first list that only the new way read, the joint reader read five from the p100 photo files too. The sixth is the exact Mac with little light.
+
+**A part of the gain on phones and monitors is an old switch.** Today's reader leaves its newest steps out when a cell has fewer than 5.2 camera pixels, and all these phones and most of the monitors have fewer. `LIMIT=4` turns them on, and that was known before ([`../recount/`](../recount/README.md)). With it today's reader read the monitor 9210 as well, but none of four photos of a phone, all of which the joint reader reads. There the switch gave 0.026 to 0.042 of the bits, and the better weights another 0.047 to 0.055. (Simulated.)
+
 ## Caution
 
 - **One try a line.** Four of four is not a rate. A way that reads two of three photos would still give four of four one time in five (computed).
-- **The camera is the project's own**, and so is the reader. The better weights live from following how the pretend lens softens a cell, and how much real lenses do that was not measured. Only the softness of colour was set from real photos of screens.
+- **The camera is the project's own**, and so is the reader. The better weights live from following how the pretend lens softens a cell, and how much real lenses do that was not measured. Only the softness of colour was set from real photos of screens. On the other pretend camera the new way carried 0.005 to 0.033 more than today's when the code was first asked, on this one 0.005 to 0.097 (the check, simulated).
 - **The three columns are not always the same photos.** "Today" and "reader alone" are the same file. "New" is the same hold, light, hand and screen, but the picture is another one (another code, other bytes), so the noise falls otherwise. Of a set of three photos only the first is held the same; the other two are held anew.
 - **The reader can hang** on a sum that is no number, as today's can. The mends of [`../anylens/`](../anylens/README.md) are not in it: that reader always ends, and finds the code when the lens bends its sides. It did not hang in any line here. The two should be joined before a real photo is given to this one.
 
 ## What is left
 
-- Join it with `../anylens/`, and let somebody who had no part in it try to break it.
+- Join it with `../anylens/`.
+- One photo of a usual Mac as the first pretend camera takes it: 0 of 2. It carried 0.55 and 0.56, far from enough.
 - One photo of a usual Mac or a phone with soft colour. Take three photos there: both sets of the count were read.
-- Low light: 1 of 2.
+- Low light. An exact Mac at a quarter of the light: 1 of 2 here, 1 of 1 in the check. A usual Mac at half the light: 0 of 1 in the check.
 - Raw photos at 1/120 s with a softer lens.
 
 ## Files
 
 `read.py` the joint reader. `trial.py` runs the lines of a list, old and new. `count.jobs`, `same.jobs`, `count.jsonl` the count. `second.jobs`, `second.jsonl` the second list. `raw-read.py`, `raw-camera.py`, `raw-trial.py`, `raw.jobs`, `raw.jsonl` the raw photos: thin wrappers round `../raw/`. `rerun.jsonl`, `check.jobs`, `check.jsonl` the look at the parts beforehand. `table.py` makes `results.txt`.
+
+`check/`: `trial.py` runs the check's lines, `table.py` makes `check/results.txt`. `check.jobs`, `extra.jobs` the fresh holds. `same.jobs`, `patient.jobs`, `limit.jobs` older photo files read in another way (`patient.py` is the reader that treats both codes alike). What came out is in the `.jsonl` of the same name. `own-code.py`, `own-code.c`, `own-code.txt` the check's own look at the code. `books.py`, `books.txt` lists against results.
 
 (The older folder [`../joined/`](../joined/) is something else.)

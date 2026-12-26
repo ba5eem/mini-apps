@@ -8,6 +8,7 @@ A line:  WAY SEED CAMERA SCREEN [name=value ...]        one photo a line
           new      z100, read by ../read.py (the joint reader)
           same     the photo file of the "old" line once more, read by ../read.py
           patient  the photo file KEEP/SEED... of the count of ../ (p100) once more, read by patient.py: the joint reader, but p100 gets the decoder and the rounds that z100 gets
+  limit    a p100 photo file of the count or of the "old" lines once more, read by today's reader with LIMIT=4 in its environment
   CAMERA  close, main15    ../../zoom/check/near.py, held as there: one SEED is the hold, light, hand and screen that ../trial.py would give it
           first            the first pretend camera, from other hands: ../../nearer/close.py as ../../nearer/verify/harsh.py and ../../zoom/trial.py change it, "wide_careful" with every flaw
                            ("all"), 5 cm, 1/120 s.  colour= is its own and 2.5 is the middle of the real photos (../../realcolour/README.md).  Here both codes get the very same noise and bytes
@@ -21,7 +22,7 @@ for _v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS'):
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 STILL = os.path.abspath(os.path.join(HERE, '..', '..'))
-READER = dict(old=f'{STILL}/trust/other/read.py', new=f'{STILL}/joint/read.py', same=f'{STILL}/joint/read.py', patient=f'{HERE}/patient.py')
+READER = dict(old=f'{STILL}/trust/other/read.py', new=f'{STILL}/joint/read.py', same=f'{STILL}/joint/read.py', patient=f'{HERE}/patient.py', limit=f'{STILL}/trust/other/read.py')
 THEIRS = os.environ.get('THEIRS', '')                                    # the photos that ../trial.py kept
 FIRST = 'hold=10 m=5.9 nits=400 time=.0083 speed=5 vary=1 nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4 colour=2.5'.split()
 
@@ -103,7 +104,7 @@ def opened(trace):
 
 def one(out, way, seed, camera, screen, *more):
     W, name = os.environ['W'], '-'.join([way, seed, camera, screen, *more])
-    said_at, own = f'{W}/said/{name}', f'{W}/photos/' + '-'.join([seed, camera, screen, *more, dict(old='p100', new='z100', same='p100', patient='')[way]])
+    said_at, own = f'{W}/said/{name}', f'{W}/photos/' + '-'.join([seed, camera, screen, *more, dict(old='p100', new='z100', same='p100', patient='', limit='p100')[way]])
     with tempfile.TemporaryDirectory(dir=f'{W}/tmp') as d:
         os.mkdir(f'{d}/given')
         if way in ('old', 'new'):
@@ -115,7 +116,7 @@ def one(out, way, seed, camera, screen, *more):
             subprocess.run(['rm', '-rf', own])
             subprocess.run(['cp', '-r', d, own], check=True)
         else:
-            if way == 'patient':
+            if way == 'patient' or way == 'limit' and int(seed) < 9300:
                 own, = [g for g in glob.glob(f'{THEIRS}/{seed}-p100-*')]
             for f in ('given/0.heic', 'truth', 'notes'):
                 subprocess.run(['cp', f'{own}/{f}', f'{d}/{f}'], check=True)
@@ -123,7 +124,7 @@ def one(out, way, seed, camera, screen, *more):
         notes = notes[0] if isinstance(notes, list) else notes           # ../trial.py keeps a list, one entry a photo
         os.remove(f'{d}/truth'), os.remove(f'{d}/notes')
         room()
-        t, env = time.time(), dict(PATH=os.environ['PATH'], OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1')
+        t, env = time.time(), dict(PATH=os.environ['PATH'], OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1', **(dict(LIMIT='4') if way == 'limit' else {}))
         with open(f'{d}/said', 'w') as f:
             try:
                 q = subprocess.run(['strace', '-f', '--seccomp-bpf', '-qq', '-e', 'trace=open,openat,creat,connect,bind,listen,sendto', '-o', f'{d}/trace', sys.executable, READER[way], '0.heic', f'{d}/out.bin'],

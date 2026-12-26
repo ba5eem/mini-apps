@@ -84,7 +84,7 @@ All of it is in `finer.py`. It puts its steps in the places of `../trust/`'s whe
 
 | Name | What it does |
 |---|---|
-| `finer` | The weights may change in the shapes that a lens really makes: moved a little, softened a little one way or the other, and so on, 27 shapes made from the weights themselves. Each may change over the picture as a surface of the fourth order. They are learnt from twice as many pixels. `finer.c` makes the sums quick. Without a C compiler numpy does them, slower. |
+| `finer` | The weights may change in the shapes that a lens should make: moved a little, softened a little one way or the other, and so on, 27 shapes made from the weights themselves. (Thought out, and tried on pretend lenses. No real lens was measured.) Each may change over the picture as a surface of the fourth order. They are learnt from twice as many pixels. `finer.c` makes the sums quick. Without a C compiler numpy does them, slower. |
 | `mix` by vote | Taking the three colours of a pixel apart is left out. After the first looks it is tried once with the same weights, and stays if the known cells say that it carries at least 0.002 more. `ON=mix` does it always. |
 | `levels` | The levels are taken to be where the known cells show them. The known cells are one in 32. |
 | `lean` | The guesses are put right before the weights are learnt from them. The levels that were sent have nothing to do with each other. So if the guesses of neighbouring cells go together, over many cells and by place, their errors must be what makes them. That much is taken off. No true byte is asked for: only that data looks like chance. |
@@ -129,7 +129,7 @@ Every single trial, with the little script it was made with and what came out, i
 
 ## What is left
 
-- **9012, a phone, is still not read from one photo.** It climbs from 0.60 to 0.642 and stops. The stronger code of [`../stronger/`](../stronger/README.md) needs 0.01 to 0.02 less at the start. Those two belong together next, see below.
+- **9012, a phone, is still not read from one photo.** It climbs from 0.60 to 0.642 and stops. The stronger code of [`../stronger/`](../stronger/README.md) needs 0.01 to 0.02 less at the start. Those two belong together. Together they read one z100 photo of this hold later that day ([`../joint/`](../joint/README.md)).
 - **Soft colour on a usual Mac** (2.2) is far off: 0.61 and 0.64.
 - **The pretend camera decides.** Reasons 1 and 3 depend on how the pretend lens changes over the picture and on the pretend screen's curve. Real lenses do such things too, but how much was not measured. The reader and the camera come from the same hands.
 - **From 20 cm** a k100 of a usual Mac (3562) is still not read.
@@ -137,7 +137,7 @@ Every single trial, with the little script it was made with and what came out, i
 
 ## How to join it with the stronger code
 
-Load `../stronger/read.py` first and `finer.py` after it, in one program, with `LIMIT=4` in the environment. They change different places: `finer.py` replaces `pixels.Shot`, `pixels.Joint`, both `show` and `rounds.begin`, and the stronger reader replaces `rounds.plain`, the choice of the code and its list of sizes. It was tried that both load together and that each change sits where it should. No photo was read with the two together.
+Load `../stronger/read.py` first and `finer.py` after it, in one program, with `LIMIT=4` in the environment. They change different places: `finer.py` replaces `pixels.Shot`, `pixels.Joint`, both `show` and `rounds.begin`, and the stronger reader replaces `rounds.plain`, the choice of the code and its list of sizes. It was tried that both load together and that each change sits where it should. When this was written no photo had been read with the two together. That was done since, and counted: [`../joint/`](../joint/README.md).
 
 ## Files
 

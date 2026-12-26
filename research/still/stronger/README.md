@@ -6,7 +6,7 @@
 
 **What it gains.** A photo may carry 0.01 to 0.02 of its bits less at the start, and still be read. On single photos that is half to two thirds of all that a better code could ever give. It is not much, but many photos fail by just that. Of nine single photos of old seeds that p100 was not read from, three are read with z100. Of five photos or pairs that p100 was read from, none is lost. (Old seeds, picked because they were hard, one try each: no count.)
 
-**What it does not do.** A Mac at its usual setting is still not read from one ordinary photo every time (one of three), and another phone's screen not from one at all. Two or three photos stay the advice there.
+**What it does not do.** A Mac at its usual setting is still not read from one ordinary photo every time (one of three), and another phone's screen not from one at all. Two or three photos stay the advice there with this reader. (26 December 2026: with better learnt weights as well, z100 does better. That was counted on fresh holds in [`../joint/`](../joint/README.md).)
 
 ## How much a photo must carry
 
@@ -105,7 +105,7 @@ They need what `../final/` and `../trust/` need, and a C compiler (`cc`). `cellc
 ## What is left
 
 - **The code is near its end.** On single photos z100 needs 0.01 to 0.02 more than a perfect code. The rest has to come from the reader's guesses at the start.
-- **Under 5.2 camera pixels to a cell the reader is too sure in the corners.** On the kept photo 9015 (5.0 pixels) its guesses in the outer rings are too sure by a factor of about 2, and not sure enough in the middle. Setting that right with the true bits at hand gave 0.013 more; on 9001 (5.7 pixels) 0.001 (`lab/sure.py`, [`results/sure.txt`](results/sure.txt), simulated, uses the truth). The newer reader puts that right by itself, but not under 5.2 pixels, unless `LIMIT=4` is set. With that, an early design (c1) needed 3 rounds for the kept photo 9015 in place of 18. z100 was not tried with it.
+- **Under 5.2 camera pixels to a cell the reader is too sure in the corners.** On the kept photo 9015 (5.0 pixels) its guesses in the outer rings are too sure by a factor of about 2, and not sure enough in the middle. Setting that right with the true bits at hand gave 0.013 more; on 9001 (5.7 pixels) 0.001 (`lab/sure.py`, [`results/sure.txt`](results/sure.txt), simulated, uses the truth). The newer reader puts that right by itself, but not under 5.2 pixels, unless `LIMIT=4` is set. With that, an early design (c1) needed 3 rounds for the kept photo 9015 in place of 18. z100 was tried with it later, together with better learnt weights: see [`../joint/`](../joint/README.md).
 
 ## Files
 
