@@ -1337,12 +1337,21 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **Caution.** One try a line. No phone took a picture of any of it.
 - **Files.** `still/halfreal/trials/`.
 
-### E84. A Lux code: 32 KB in one still picture, read by a real iPhone, and now in Bitzy (one phone, one screen, one reading measured; the rest simulated)
+### E84. A real iPhone has read 6.0 KB from one still code, not 2,899 bytes (measured on 22 December 2026 by another session; reached main on 31 December)
+
+- **Why.** E20 gives 2,899 bytes as the most a phone has read from one still code. A later round on the phone did better, on a branch this folder had not seen.
+- **Method.** Six dense codes, none wider than 375 page pixels, on a MacBook's screen, read by pointing Bitzy from about a hand's length.
+- **Result.** Plus Trio, about 6,000 bytes at 3 bits a cell with cells 2 page pixels wide, opened from its first picture. Codes of 7.8, 9.1 and 10.8 KB at 6 bits a cell, with the same cells, did not. For all six the reader found that the picture's numbers carried more than light did, which agrees with E82.
+- **What it means.** 100 KB is about 17 times what a phone has read, not 34.
+- **Caution.** One iPhone, its model not noted. The figures carried by each picture are the app's own, worked out from the cells of known colour.
+- **Files.** `reader/TESTING.md` (dense codes), `docs/code-research.md`.
+
+### E85. A Lux code: 32 KB in one still picture, read by a real iPhone, and now in Bitzy (one phone, one screen, one reading measured; the rest simulated)
 
 - **Why.** The owner asked for 32 KB in one still picture in Bitzy. The format was made in another repository of the owner's, [ba5eem/100kb](https://github.com/ba5eem/100kb), and is not a descendant of the codes above.
 - **Method.** 380 x 380 pixels, eight colours in the size used here, known pixels to learn the camera from, error correction with soft decisions, several photos added up. `tools/lux.js` makes it and `reader/Lux` reads it, both copied from commit 469ba24 there.
 - **Result, measured.** On 31 December 2026 an iPhone read a 32 KB test file from a Mac's screen at full brightness with True Tone off, in 1.6 seconds, with the scanner app of that repository. The same phone did not read a 100 KB picture of the same width.
 - **Result, simulated.** The two codes on the colour codes page were photographed with that repository's pretend camera at 4.4 camera pixels to a pixel, with the small QR code beside them. Plus Arcade (17,355 bytes) was read from one photo with one kind of sensor, Big Arcade (32,354 bytes) from one photo with each of two kinds. Both also come back whole from a perfect screenshot (`npm run lux-test`).
-- **What it means.** 32 KB in 380 pixels works at least once on a real phone, which is more than ten times an ordinary code. 100 KB is still open.
+- **What it means.** 32 KB in 380 pixels works at least once on a real phone, which is more than ten times an ordinary code. 100 KB is still open, and about 3 times what a phone has read, not the 17 times of E84.
 - **Caution.** Nobody has scanned one with Bitzy. Which iPhone it was, and from how far, was not noted. E82 found that pretend cameras flatter a reader; the real reading is worth more than all the simulated ones.
 - **Files.** `tools/lux.js`, `tools/lux/`, `tools/lux-test.js`, `reader/Lux/`, `apps/lux/`.

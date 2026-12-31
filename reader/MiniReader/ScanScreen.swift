@@ -21,7 +21,7 @@ struct ScanScreen: View {
         /// A picture the person asked for held no colour code, and no dense code that read.
         /// The picture is there to share when it was kept.
         case denseMissed(Dense.Miss, picture: URL?)
-        /// A picture has been asked for and is being read.
+        /// A still picture is being taken and read.
         case working
         /// A file came by moving code, but what arrived doesn't match its own fingerprint.
         case fileDamaged
@@ -66,6 +66,11 @@ struct ScanScreen: View {
     /// The last dense code that was read, unpacked. The camera reports a code in view many times a
     /// second, and the same bytes need not be unpacked each time.
     @State private var densed: (data: Data, found: Found)?
+    /// Which still picture of a dense code is being read: 1 or 2. It is 0 when the picture being read
+    /// is not one of those.
+    @State private var densePicture = 0
+    /// How the last dense code read: a short code from `ScannerView`, such as `S1-117-8-219-31-15-34 T1-0.6-0.2`.
+    @State private var lastDense = ""
     /// True while the camera that reads Lux codes is the one running (see `LuxView`).
     @State private var isReadingLux = false
     /// What that camera has seen so far, and when it last saw a Lux code.
@@ -82,6 +87,15 @@ struct ScanScreen: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
+    /// How the last dense code read, to report with a test. Only a test build shows it.
+    private var denseNote: String {
+        #if DEBUG
+        return lastDense
+        #else
+        return ""
+        #endif
+    }
+
     var body: some View {
         camera
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -90,6 +104,15 @@ struct ScanScreen: View {
             .overlay(alignment: .top) { topBar }
             .overlay(alignment: .bottom) {
                 VStack(alignment: .trailing, spacing: 12) {
+                    if !denseNote.isEmpty && !isReceiving && !isReadingLux {
+                        Text(denseNote)
+                            .font(.footnote.monospaced())
+                            .textSelection(.enabled)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .background(.regularMaterial, in: .capsule)
+                            .frame(maxWidth: .infinity)
+                    }
                     if isReadingLux {
                         readingLux.transition(.move(edge: .bottom).combined(with: .opacity))
                     } else if isReceiving, let progress = gatherer.progress {
@@ -187,6 +210,7 @@ struct ScanScreen: View {
                         read(texts, fromCamera: false)
                     } else {
                         // No QR code with something in it, and no Lux code: it may be a dense code.
+                        densePicture = 0
                         let dense = await Task.detached { denseCode(inImage: data) }.value
                         if case .failure(let miss) = dense, miss.stage == .noCode { notice = .noCodeInPhoto } else { open(dense) }
                     }
@@ -224,7 +248,15 @@ struct ScanScreen: View {
                         onScan: { read($0, fromCamera: !$1) },
                         onColorMiss: { if isActive { notice = .colorMissed($0) } },
                         onDense: { if isActive { open($0, picture: $1, asked: $2) } },
-                        onDenseSeen: { if isActive { notice = .working } },
+                        onDenseSeen: { picture in
+                            if isActive {
+                                densePicture = picture
+                                notice = .working
+                            }
+                        },
+                        onDenseRead: { note in
+                            if isActive { lastDense = note }
+                        },
                         onLuxSeen: { sawLux($0) })
         } else {
             Color.black   // not asked yet
@@ -236,6 +268,7 @@ struct ScanScreen: View {
     @ViewBuilder private var pictureButton: some View {
         if cameraStatus == .authorized && DataScannerViewController.isSupported {
             Button {
+                densePicture = 0
                 notice = .working
                 colorFresh += 1
             } label: {
@@ -304,6 +337,7 @@ struct ScanScreen: View {
                 Text("No app inside this one").font(.headline)
                 Text("It isn’t a web link either. Try it in your iPhone’s Camera app.")
                     .font(.subheadline).foregroundStyle(.secondary)
+                code("Q1")
             case .noCodeInPhoto:
                 Text("No QR code in that photo").font(.headline)
                 code("P1")
@@ -344,10 +378,21 @@ struct ScanScreen: View {
             case .working:
                 Text("Reading the picture").font(.headline)
                 ProgressView().padding(.vertical, 4)
-                Text("Hold still. A dense code can take a few pictures.")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                if densePicture > 0 {
+                    Text("Picture \(densePicture) of \(ScannerView.pictures). Hold still.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                } else {
+                    Text("Hold still. A dense code can take two pictures.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
+                // Which picture it is on, to say where a read that never ends got to.
+                code("W\(densePicture)")
             case .denseMissed(let miss, let picture):
                 switch miss.stage {
+                case .noPicture:
+                    Text("The camera gave no picture").font(.headline)
+                    Text("Bitzy asked the camera for a still picture and didn’t get one. Try again.")
+                        .font(.subheadline).foregroundStyle(.secondary)
                 case .noCode:
                     Text("No code in that picture").font(.headline)
                     Text("Bitzy found no colour code and no dense code. Fill most of the screen with the code and try again.")
@@ -363,6 +408,7 @@ struct ScanScreen: View {
                 }
                 code(miss.code)
                 Button {
+                    densePicture = 0
                     self.notice = .working
                     colorFresh += 1
                 } label: {
@@ -381,6 +427,7 @@ struct ScanScreen: View {
             case .justClosed(let found):
                 Text("You just closed \(found.app.title)").font(.headline)
                 Text("Its code is still in view.").font(.subheadline).foregroundStyle(.secondary)
+                code("J1")
                 Button {
                     self.notice = nil
                     onFound(found)
@@ -601,6 +648,7 @@ struct ScanScreen: View {
         switch dense {
         case .success(let bytes): data = bytes
         case .failure(let miss):
+            lastDense = ""
             notice = .denseMissed(miss, picture: picture)
             return
         }
@@ -616,7 +664,12 @@ struct ScanScreen: View {
             densed = (data, found)
         }
         if !asked && pause.value.shouldSkip(found.id) {
-            if hushed != found.id { notice = .justClosed(found) }
+            if hushed != found.id {
+                notice = .justClosed(found)
+            } else if notice == .working {
+                // Its card was dismissed, so it stays shut, but the picture is not still being read.
+                notice = nil
+            }
             return
         }
         hushed = nil

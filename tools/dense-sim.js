@@ -6,9 +6,12 @@
 //   node tools/dense-sim.js try n=177 bits=2 rate=16 level=medium trials=10 [ppc=3] [taps=5] ...   one setting, with detail
 //
 // A pretend photo is made by tools/dense-sim-photo.py, which is color-sim.py's camera with its numbers made
-// adjustable: the code is shown at a size that is not a whole number of pixels a cell, tilted, turned, blurred,
-// dimmed on one side, given grain and saved as a JPEG. "medium" is exactly what color-sim.py does, at 3 photo
+// adjustable, and with the lens and sensor working on light as real ones do (color-sim.py works on the picture's
+// numbers): the code is shown at a size that is not a whole number of pixels a cell, tilted, turned, blurred,
+// dimmed on one side, given grain and saved as a JPEG. "medium" has color-sim.py's settings, at 3 photo
 // pixels a cell, which is the size where today's full colour code just reads there (550 pixels for 185 cells).
+// Set DENSE_CACHE to a file and the whole table keeps what it has worked out there, so that a run that was cut
+// short carries on from where it stopped.
 // A trial passes only if the bytes that come back are the bytes that went in. A wrong answer that was accepted
 // would be counted separately as `wrong` (the CRC-32 is there so that this stays at none).
 'use strict';
@@ -18,7 +21,7 @@ const TMP = process.env.DENSE_TMP || os.tmpdir(), SCALE = 8;
 
 const LEVELS = {
   mild: { ppc: 4, blur: .7, noise: .015, tilt: .02, turn: 4, dim: [.85, .95], quality: 95, subsampling: 0 },
-  medium: { ppc: 3, blur: 1, noise: .025, tilt: .04, turn: 8, dim: [.7, .9], quality: 95, subsampling: 0 },     // color-sim.py's photo()
+  medium: { ppc: 3, blur: 1, noise: .025, tilt: .04, turn: 8, dim: [.7, .9], quality: 95, subsampling: 0 },     // the settings of color-sim.py's photo()
   harsh: { ppc: 2.5, blur: 1.3, noise: .04, tilt: .06, turn: 12, dim: [.6, .85], quality: 85, subsampling: 0, gamma: .25, mix: 1.3 },
   video: { ppc: 3, blur: 1, noise: .025, tilt: .04, turn: 8, dim: [.7, .9], quality: 85, subsampling: 2 },      // color-sim.py's video frame: colour at half sharpness
   sensor: { ppc: 3, blur: 1, noise: .025, tilt: .04, turn: 8, dim: [.7, .9], quality: 95, subsampling: 0, mosaic: 1 }, // medium, with one colour per sensor pixel
@@ -89,7 +92,7 @@ const main = async () => {
 const table = async () => {
   const pack = require('./pack.js'), started = Date.now();
   const GRIDS = [109, 177, 250], WIDTH = 555;
-  const SETTINGS = [[1, 16], [1, 24], [1, 28], [2, 12], [2, 16], [2, 20], [2, 24], [2, 28], [3, 12], [3, 16], [3, 20], [3, 24], [3, 26], [3, 28], [3, 29]];
+  const SETTINGS = [[1, 16], [1, 24], [1, 28], [2, 12], [2, 16], [2, 20], [2, 24], [2, 28], [3, 12], [3, 16], [3, 20], [3, 24], [3, 26], [3, 28], [3, 29], [4, 16], [4, 20], [4, 24]];
   const asks = [], ask = (group, what, trials) => asks.push({ group, ...what, trials, seed: 11 });
   for (const level of Object.keys(LEVELS)) {
     const trials = level === 'medium' ? 50 : 20;
@@ -105,15 +108,21 @@ const table = async () => {
   const fit = dense.encode(packed, { n: 177, bits: 3 });
   for (const level of Object.keys(LEVELS)) ask('arcade', { n: 177, bits: 3, rate: fit.rate, level, payload: packed.toString('base64'), patient: 1 }, 20);
 
+  // What has been worked out already, if DENSE_CACHE names a file: one line a piece, its settings and its result.
+  const cache = process.env.DENSE_CACHE, kept = new Map(), nameOf = piece => JSON.stringify({ ...piece, i: undefined, first: undefined, result: undefined });
+  if (cache && fs.existsSync(cache)) for (const line of fs.readFileSync(cache, 'utf8').split('\n')) if (line) { const [name, result] = JSON.parse(line); kept.set(name, result); }
   const tally = async list => {
     const pieces = [];
     list.forEach((a, i) => { for (let from = 0; from < a.trials; from += 25) pieces.push({ ...a, group: undefined, i, trials: Math.min(25, a.trials - from), seed: a.seed + from * 13 + (a.extra || 0) }); });
     let done = 0;
-    await runAll(pieces, (piece, r) => {
+    const count = (piece, r) => {
       const a = list[piece.i]; a.result = a.result || { ok: 0, wrong: 0, trials: 0, notFound: 0, noHeader: 0 };
       for (const k in a.result) a.result[k] += r[k];
       if (++done % 20 === 0) console.error(`${done}/${pieces.length} pieces, ${Math.round((Date.now() - started) / 1000)} s`);
-    });
+    };
+    for (const piece of pieces) if (kept.has(nameOf(piece))) count(piece, kept.get(nameOf(piece)));
+    const left = pieces.filter(piece => !kept.has(nameOf(piece)));
+    if (left.length) await runAll(left, (piece, r) => { if (cache) fs.appendFileSync(cache, JSON.stringify([nameOf(piece), r]) + '\n'); count(piece, r); });
   };
   await tally(asks);
   // The headline needs more than 50 photos behind it. For each grid, take the biggest settings that passed every
@@ -138,9 +147,9 @@ const table = async () => {
   const grid = rows('grid', describe);
   const best = n => grid.filter(g => g.cells === n && passes(g.results.medium)).sort((a, b) => b.bytes - a.bytes)[0] || null;
   const results = {
-    about: 'Simulated only: pretend photos from tools/dense-sim-photo.py, which is the camera of tools/color-sim.py. No real camera has seen a dense code. ok/photos: how many photos gave back exactly the bytes put in.',
+    about: 'Simulated only: pretend photos from tools/dense-sim-photo.py, which is the camera of tools/color-sim.py made to blur light as a real lens does, not the numbers of the picture. ok/photos: how many photos gave back exactly the bytes put in.',
     levels: LEVELS,
-    level_notes: { medium: 'exactly color-sim.py photo(): 3 photo pixels a cell, blur 1 px, grain 0.025, tilt, turn, one side dimmed, JPEG 95', video: 'medium, but JPEG 85 with colour at half resolution (color-sim.py video frame)', sensor: 'medium, plus a sensor that sees one colour per pixel (Bayer) and fills in the rest', harsh: '2.5 pixels a cell, more blur, grain, tilt and colour mixing, and an unknown tone curve', mild: '4 pixels a cell, less of everything' },
+    level_notes: { medium: 'the settings of color-sim.py photo(): 3 photo pixels a cell, blur 1 px, grain 0.025, tilt, turn, one side dimmed, JPEG 95', video: 'medium, but JPEG 85 with colour at half resolution (color-sim.py video frame)', sensor: 'medium, plus a sensor that sees one colour per pixel (Bayer) and fills in the rest', harsh: '2.5 pixels a cell, more blur, grain, tilt and colour mixing, and an unknown tone curve', mild: '4 pixels a cell, less of everything' },
     baseline: rows('baseline', describe)[0],
     grids: grid,
     headline: Object.fromEntries(GRIDS.map(n => [n, best(n)])),

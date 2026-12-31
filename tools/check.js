@@ -105,6 +105,59 @@ for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) f
   let again; try { again = dense.decodePhoto(drawn, across * 3, across * 3); } catch (e) { again = null; }
   if (!again || !again.equals(bytes)) fail('beam/arcade.html', "doesn't come back whole from its dense code with a marker");
   if (!/^miniapp:\*[0-9A-F]{4}$/.test(dense.markerText(bytes))) fail('beam/arcade.html', 'has a marker the reader would not know');
+  // A phone smooths the colour of its pictures (the two differences between the colours' numbers) and leaves the
+  // brightness sharp, and it does that to the picture's numbers, not to light. A small dense code drawn eight
+  // pixels to a cell and smoothed that way reads back, and the reader says it read the cells as numbers.
+  const small = dense.encode(bytes.subarray(0, 500), { n: 70, bits: 3, rate: 4, marker: true }), wide = (small.T + 8) * 8;
+  const eightPixels = made => {
+    const out = Buffer.alloc(wide * wide * 3, 255);
+    for (let y = 0; y < made.T * 8; y++) for (let x = 0; x < made.T * 8; x++) for (let k = 0; k < 3; k++) out[((y + 32) * wide + x + 32) * 3 + k] = made.rgb[((y >> 3) * made.T + (x >> 3)) * 3 + k];
+    return out;
+  };
+  const sharp = eightPixels(small);
+  const smoothedColour = (img, size, sigma) => {
+    const count = size * size, bright = new Float32Array(count), blue = new Float32Array(count), red = new Float32Array(count), out = Buffer.alloc(count * 3);
+    for (let i = 0; i < count; i++) { const r = img[i * 3], g = img[i * 3 + 1], b = img[i * 3 + 2]; bright[i] = .299 * r + .587 * g + .114 * b; blue[i] = (b - bright[i]) / 1.772; red[i] = (r - bright[i]) / 1.402; }
+    const reach = Math.max(1, Math.round(3 * sigma)), bell = []; let total = 0;
+    for (let k = -reach; k <= reach; k++) { bell.push(Math.exp(-.5 * k * k / (sigma * sigma))); total += bell[bell.length - 1]; }
+    const smooth = plane => {
+      const over = new Float32Array(count), down = new Float32Array(count), at = v => Math.min(size - 1, Math.max(0, v));
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { let sum = 0; for (let k = -reach; k <= reach; k++) sum += bell[k + reach] * plane[y * size + at(x + k)]; over[y * size + x] = sum / total; }
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { let sum = 0; for (let k = -reach; k <= reach; k++) sum += bell[k + reach] * over[at(y + k) * size + x]; down[y * size + x] = sum / total; }
+      return down;
+    };
+    const softBlue = smooth(blue), softRed = smooth(red), byte = v => Math.min(255, Math.max(0, Math.round(v)));
+    for (let i = 0; i < count; i++) { const r = bright[i] + 1.402 * softRed[i], b = bright[i] + 1.772 * softBlue[i]; out[i * 3] = byte(r); out[i * 3 + 1] = byte((bright[i] - .299 * r - .114 * b) / .587); out[i * 3 + 2] = byte(b); }
+    return out;
+  };
+  const stats = {}; let soft; try { soft = dense.decodePhoto(smoothedColour(sharp, wide, 4), wide, wide, { stats }); } catch (e) { soft = null; }
+  if (!soft || !soft.equals(bytes.subarray(0, 500))) fail('beam/arcade.html', "has a dense code that doesn't read once a phone has smoothed its colour");
+  else if (stats.way !== 'numbers' || !(stats.carries > 50 && stats.carries <= 100)) fail('beam/arcade.html', 'has a dense code whose reader does not say how it read it');
+  // With nearly all its colour smoothed away a picture still carries about a sixth of each bit, in its
+  // brightness. A code of the same size with little in it needs less than that, and the decoder gets there: it
+  // weighs every bit for what it is worth, and trains again on its own best guess when a try falls a little short.
+  // Whether so faint a picture reads depends on the bytes, so these are fixed ones, not the arcade's, which change.
+  const few = dense.rng(6), note = Buffer.from(Array.from({ length: 100 }, () => few() >>> 24));
+  const brief = dense.encode(note, { n: 70, bits: 3, rate: 4, marker: true });
+  const faint = {}; let dim; try { dim = dense.decodePhoto(smoothedColour(eightPixels(brief), wide, 32), wide, wide, { stats: faint }); } catch (e) { dim = null; }
+  if (!dim || !dim.equals(note) || !(faint.carries < 30)) fail('tools/dense.js', "doesn't read a code from a picture that carries little more than the code needs");
+  else if (faint.passes !== 3) fail('tools/dense.js', 'no longer needs a third try: this check is of the third try, so find it a picture that does');
+  // A fuller code needs more than a picture so smoothed has. When the second try is nowhere near, there is no third.
+  const far = {}; let none; try { none = dense.decodePhoto(smoothedColour(sharp, wide, 12), wide, wide, { stats: far }); } catch (e) { none = null; }
+  if (none || far.passes !== 2) fail('beam/arcade.html', "has a dense code whose reader doesn't give up when a second try is nowhere near");
+  // The error-correcting code alone, on a long word as a phone's picture gives it: one bit in three clear, as
+  // green is, and the rest not much better than a coin toss, as red and blue are. Each bit is sent as +1 or -1
+  // and seen with noise added; how sure that makes it is 2 x seen / noise squared. (The same word, noise and
+  // answer as mendsALongWordOfWeakBits in the reader's tests.)
+  const long = dense.codeOf({ N: 24000, K: 9750 }), next = dense.rng(2026), word = new Uint8Array(long.N);
+  for (let k = 0; k < long.K; k++) word[k] = next() >>> 31;
+  dense.ldpcEncode(long, word);
+  const noise = () => { const a = (next() + 1) / 4294967297, b = next() / 4294967296; return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * b); };
+  const seen = spread => Float32Array.from(word, (bit, j) => { const s = j % 3 === 1 ? .45 : spread; return 2 * ((bit ? -1 : 1) + s * noise()) / (s * s); });
+  const mended = dense.ldpcDecode(long, seen(1.63)), lost = dense.ldpcDecode(long, seen(4));
+  if (!mended.ok || mended.failing !== 0 || !mended.bits.every((bit, j) => bit === word[j])) fail('tools/dense.js', "doesn't mend a long word of weak bits");
+  if (lost.ok || !(lost.failing > 0)) fail('tools/dense.js', 'says it mended a word that noise had drowned');
+  if (dense.couldRead(52, 13, dense.AT_ONCE) || !dense.couldRead(53, 13, dense.AT_ONCE) || dense.couldRead(44, 13) || !dense.couldRead(45, 13)) fail('tools/dense.js', 'is wrong about which pictures are worth the long sums');
 }
 
 const sized = catalog.filter(a => a.size).sort((a, b) => b.size - a.size);

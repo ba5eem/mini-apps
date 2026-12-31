@@ -8,7 +8,7 @@ Written 31 December 2026, when the work was paused. To take it up again, read [`
 
 - **On pretend photos it works.** 100,128 bytes came back whole from one ordinary photo in 62 of 84 tries, and from up to three photos in 74 of 84 (simulated, E81).
 - **On photos made from measurements of real iPhones it does not.** The 100 KB code was read 0 times of 13 there. A 58 KB code was read 3 times of 4 (half real, E83).
-- **Nobody has photographed the code with a real phone.** The biggest still code a real iPhone has read holds 2,899 bytes (E20).
+- **Nobody has photographed the code with a real phone.** The biggest still code a real iPhone has read holds about 6,000 bytes (E84; this line said 2,899, from E20, before that result reached the main branch).
 
 So the picture can hold the data. What is missing is a reader that understands what a real iPhone does to a photo.
 

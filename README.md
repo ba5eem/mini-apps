@@ -1470,6 +1470,19 @@ Bitzy also blocks nano apps from reaching the internet, and gives each one its o
 > [!NOTE]
 > Bitzy isn't in the App Store yet. Its source is in [`reader/`](reader), and needs a Mac with Xcode to build.
 
+## Research: bigger codes
+
+An ordinary code here holds 2,854 bytes. These are experiments in putting more on a screen for an iPhone to read. None is finished, and only Bitzy can read them.
+
+| Kind | What it is | The most a real iPhone has read |
+|---|---|---|
+| Colour code | Three QR codes on top of each other, in cyan, magenta and yellow. Room for 8,578 bytes | 2.9 KB |
+| Moving code | Colour codes shown one after another | 16.8 KB, at the first attempt |
+| Dense code | A new kind of code, not a QR code: a square of colour cells with its own error correction | 6.0 KB from one picture, in under half a second |
+| Nested code, picture code | A second payload inside a QR code's squares, and an app hidden in a picture | Not tried. Pretend photos only |
+
+The research is paused. [**The write-up**](docs/code-research.md) says what worked, what didn't and why, and starts with how to pick it up again. You can try the codes on the [colour codes page](https://ba5eem.github.io/mini-apps/color/).
+
 ## Research: a file with no radio
 
 An experiment, paused on 31 December 2026: sending a file of up to 5 MB from a computer's screen to an iPhone's camera, with no Wi-Fi, no Bluetooth, no signal and nothing plugged in. The screen plays a *moving code*, QR codes shown one after another, and the phone gathers them in any order until it has the whole file.
@@ -1478,6 +1491,16 @@ An experiment, paused on 31 December 2026: sending a file of up to 5 MB from a c
 - **Not known:** whether a phone can receive one. The iPhone side is written but has never been built or tried, so no speed has been measured.
 
 **To pick it up again, start with [`docs/moving-code-pick-up.md`](docs/moving-code-pick-up.md).** Behind it are [the study](docs/moving-code-file-transfer.md) of what others have done and [the design](docs/moving-code-megabytes-design.md).
+
+## Research: 100 KB in one picture
+
+A nano app has to fit in under 2 KB. [`research/`](research) asks whether one still picture, 375 pixels wide, could carry 100 KB from a screen to an iPhone. **Not yet, and nothing here is in the app.**
+
+- In simulation, 100,128 bytes came back from up to three pretend photos in 74 of 84 tries.
+- On test photos built from measurements of real iPhone photos, the 100 KB code failed 13 times of 13. A 58 KB code was read 3 times of 4.
+- No real photo of it has been taken. The biggest still code a real iPhone has read is a dense code of 6.0 KB.
+
+The work is paused. [Read the write-up](research/notes/2026-12-31-where-100kb-stands.md), or [pick it up again](research/RESUME.md).
 
 ## Make your own
 
@@ -1534,17 +1557,7 @@ To put a nano app in the library:
 | [`tools/`](tools) | Packs an app into a code, and builds the website |
 | [`reader/`](reader) | Bitzy, the iPhone app, and [its phone checklist](reader/TESTING.md) |
 | [`site/`](site) | The finished website. `npm run deploy` puts the committed version online |
-| [`docs/`](docs) | Research, positioning and the design direction |
+| [`docs/`](docs) | Research, positioning, the design direction and the [bigger-codes write-up](docs/code-research.md) |
 | [`research/`](research) | Can one still picture, 375 pixels wide, hold 100 KB? |
-
-## Research: 100 KB in one picture
-
-A nano app has to fit in under 2 KB. [`research/`](research) asks whether one still picture, 375 pixels wide, could carry 100 KB from a screen to an iPhone. **Not yet, and nothing here is in the app.**
-
-- In simulation, 100,128 bytes came back from up to three pretend photos in 74 of 84 tries.
-- On test photos built from measurements of real iPhone photos, the 100 KB code failed 13 times of 13. A 58 KB code was read 3 times of 4.
-- No real photo of it has been taken. The biggest still code a real iPhone has read holds 2,899 bytes.
-
-The work is paused. [Read the write-up](research/notes/2026-12-31-where-100kb-stands.md), or [pick it up again](research/RESUME.md).
 
 The site's headline font is [Fraunces](https://github.com/undercasetype/Fraunces), used under the SIL Open Font License.

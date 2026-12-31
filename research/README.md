@@ -1,6 +1,6 @@
 # Research: how much can one still code hold?
 
-The question this folder works on: **can one still picture, 375 pixels wide, hold a 100 KB app that an iPhone reads from a screen?** Today's codes hold 2,854 bytes in black and white and up to 8,578 in colour, and the biggest a phone has read holds 2,899.
+The question this folder works on: **can one still picture, 375 pixels wide, hold a 100 KB app that an iPhone reads from a screen?** Today's codes hold 2,854 bytes in black and white and up to 8,578 in colour, and the biggest a phone has read holds about 6,000 (E84).
 
 Everything is kept here: every script, every result as it came out, the dead ends, and the sources. Nothing is thrown away, because the highlights are meant for the website and the whole record is meant for a research paper.
 
@@ -16,6 +16,7 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 |---|---|---|
 | Black-and-white code | 2,854 | Phones read it |
 | Colour code, biggest a phone has read (Drop Blocks Plus, 105 squares wide) | 2,899 | A real iPhone, from a screen. At this size some colour codes do not open and nobody knows why: three of the ten Plus games needed their codes redrawn, and of ten other codes 101 and 105 squares wide only one opened (E20). |
+| Dense code, the biggest a phone has read (Plus Trio, 2 strengths of each colour, cells 2 page pixels wide, 374 page pixels wide) | about 6,000 | A real iPhone, from a MacBook's screen, by pointing, on 22 December 2026 (E84) |
 | Colour code at one screen pixel per square (Orbit) | 970 | A real iPhone, held close |
 | Dense code, the densest a phone has read: Orbit Plus with 8 strengths of each colour, cells 3 page pixels wide, half the code spare, 258 page pixels wide | 2,556 | A real iPhone, from a MacBook's screen, at the third press of the picture button |
 | Dense code with cells 2 page pixels wide (Plus Arcade, 374 page pixels wide) | 16,751 | Tried once on a real iPhone. It did not open. |
@@ -46,7 +47,7 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 
 The first real photo decides the rest. See `notes/2026-12-22-100kb-in-375-pixels.md` for the first reasoning and `log.md` for every experiment.
 
-Two things are certain without any model. 100 KB in 375 × 375 page pixels needs cells about one page pixel wide: with cells 2 wide it would need 29 bits a cell, and a screen pixel has 24 (E18). And the biggest still code a phone has read holds 2,899 bytes, a thirty-fourth of 100 KB (E20).
+Two things are certain without any model. 100 KB in 375 × 375 page pixels needs cells about one page pixel wide: with cells 2 wide it would need 29 bits a cell, and a screen pixel has 24 (E18). And the biggest still code a phone has read holds about 6,000 bytes, a seventeenth of 100 KB (E84).
 
 The simulations say a cell one page pixel wide carries 5 to 9.5 bits in an ordinary photo at 1×. The one place the model can be held against a real phone is the dense codes, and there the phone did much worse than the model expects. The project's own dense reader, run on this folder's pretend photos, opens every dense code in the first table every time (E19). So the stills the real phone read from were worse than the pretend photos, and the simulated figures above are too high for them.
 
