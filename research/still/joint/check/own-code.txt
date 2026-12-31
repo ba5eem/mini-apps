@@ -1,0 +1,42 @@
+p100: picture 375 x 375, 8 levels, 133340 data cells + 4301 known cells + 2984 of the frame = 140625.  1200060 bits in the cells, 801280 of them data = 100160 bytes, less 32 of SHA-256 = 100128 bytes; share 0.66770
+  sums that do not come out even, read back from the picture: 0 of 398780.   with one data bit turned round: 3
+  the bytes in the picture are the bytes given: True; their SHA-256 stands before them: True;  my own encoder gives the same parity bits: True
+  sums a data bit is in: 3: 1.000.   pairs that are there twice: 0
+z100: picture 375 x 375, 8 levels, 133340 data cells + 4301 known cells + 2984 of the frame = 140625.  1200060 bits in the cells, 801280 of them data = 100160 bytes, less 32 of SHA-256 = 100128 bytes; share 0.66770
+  sums that do not come out even, read back from the picture: 0 of 398780.   with one data bit turned round: 3
+  the bytes in the picture are the bytes given: True; their SHA-256 stands before them: True;  my own encoder gives the same parity bits: True
+  sums a data bit is in: 2: 0.316, 3: 0.530, 6: 0.040, 8: 0.059, 22: 0.034, 80: 0.021.   pairs that are there twice: 0
+
+How much made-up hints must carry at the start before the code comes out.  SIMULATED with own-code.py's own decoder, 100 plain passes a round (../../stronger/ has 50 quicker ones), all noughts sent, other noise.
+much 1: the hints get better on the way as much as in a photo.  much 0: they do not.  ../../stronger/README.md says 0.605 (p100) and 0.5875 (z100) for much 1, and 0.725 for both for much 0.
+
+z100, hints carry 0.5750 at the start, much 1: does not  (26 rounds of 100 passes, told 0.186, 72598 data bits wrong, 181 s)
+z100, hints carry 0.5775 at the start, much 1: does not  (25 rounds of 100 passes, told 0.216, 68483 data bits wrong, 164 s)
+z100, hints carry 0.5800 at the start, much 1: does not  (28 rounds of 100 passes, told 0.253, 63084 data bits wrong, 168 s)
+z100, hints carry 0.5825 at the start, much 1: does not  (39 rounds of 100 passes, told 0.307, 55988 data bits wrong, 231 s)
+z100, hints carry 0.5850 at the start, much 1: comes out  (45 rounds of 100 passes, told 0.983, 0 data bits wrong, 261 s)
+p100, hints carry 0.5900 at the start, much 1: does not  (16 rounds of 100 passes, told 0.215, 65718 data bits wrong, 83 s)
+p100, hints carry 0.5925 at the start, much 1: does not  (18 rounds of 100 passes, told 0.230, 63248 data bits wrong, 99 s)
+p100, hints carry 0.5950 at the start, much 1: does not  (19 rounds of 100 passes, told 0.248, 60490 data bits wrong, 99 s)
+p100, hints carry 0.5975 at the start, much 1: does not  (20 rounds of 100 passes, told 0.268, 57710 data bits wrong, 106 s)
+p100, hints carry 0.6000 at the start, much 1: does not  (22 rounds of 100 passes, told 0.292, 54381 data bits wrong, 118 s)
+p100, hints carry 0.6025 at the start, much 1: does not  (27 rounds of 100 passes, told 0.327, 50050 data bits wrong, 134 s)
+p100, hints carry 0.6050 at the start, much 1: comes out  (71 rounds of 100 passes, told 0.704, 0 data bits wrong, 349 s)
+z100, hints carry 0.7050 at the start, much 0: does not  (9 rounds of 100 passes, told 0.692, 19343 data bits wrong, 47 s)
+z100, hints carry 0.7075 at the start, much 0: does not  (9 rounds of 100 passes, told 0.715, 17738 data bits wrong, 47 s)
+z100, hints carry 0.7100 at the start, much 0: does not  (9 rounds of 100 passes, told 0.740, 15853 data bits wrong, 50 s)
+z100, hints carry 0.7125 at the start, much 0: does not  (9 rounds of 100 passes, told 0.767, 13928 data bits wrong, 45 s)
+z100, hints carry 0.7150 at the start, much 0: does not  (9 rounds of 100 passes, told 0.796, 12170 data bits wrong, 45 s)
+z100, hints carry 0.7175 at the start, much 0: does not  (9 rounds of 100 passes, told 0.823, 10109 data bits wrong, 43 s)
+z100, hints carry 0.7200 at the start, much 0: does not  (9 rounds of 100 passes, told 0.855, 8204 data bits wrong, 49 s)
+z100, hints carry 0.7225 at the start, much 0: does not  (9 rounds of 100 passes, told 0.904, 5199 data bits wrong, 49 s)
+z100, hints carry 0.7250 at the start, much 0: comes out  (3 rounds of 100 passes, told 1.000, 0 data bits wrong, 11 s)
+p100, hints carry 0.7050 at the start, much 0: does not  (9 rounds of 100 passes, told 0.530, 29998 data bits wrong, 43 s)
+p100, hints carry 0.7075 at the start, much 0: does not  (9 rounds of 100 passes, told 0.550, 28287 data bits wrong, 42 s)
+p100, hints carry 0.7100 at the start, much 0: does not  (9 rounds of 100 passes, told 0.571, 26446 data bits wrong, 45 s)
+p100, hints carry 0.7125 at the start, much 0: does not  (9 rounds of 100 passes, told 0.596, 24522 data bits wrong, 46 s)
+p100, hints carry 0.7150 at the start, much 0: does not  (9 rounds of 100 passes, told 0.623, 22565 data bits wrong, 46 s)
+p100, hints carry 0.7175 at the start, much 0: does not  (9 rounds of 100 passes, told 0.653, 20390 data bits wrong, 50 s)
+p100, hints carry 0.7200 at the start, much 0: does not  (9 rounds of 100 passes, told 0.688, 18070 data bits wrong, 48 s)
+p100, hints carry 0.7225 at the start, much 0: does not  (9 rounds of 100 passes, told 0.746, 15471 data bits wrong, 43 s)
+p100, hints carry 0.7250 at the start, much 0: comes out  (1 rounds of 100 passes, told 0.000, 0 data bits wrong, 4 s)

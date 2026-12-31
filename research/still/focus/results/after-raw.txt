@@ -1,0 +1,15 @@
+First run, all but edge2x.  soft1x and sharp1x were still judged one by one here (the known cells did not favour field.py), and without the
+averaging of the old way.  After that talk.py was changed to use field.py unless it is clearly worse, which only touches those two.
+new soft1x  123 s 58035 bytes at rate 0.6: not read plain 0.363 then [0.4373, 0.4557, 0.4715, 0.4773, 0.4862, 0.4872, 0.4923, 0.4912, 0.4944, 0.4925, 0.494]
+new usual1x  153 s 92876 bytes at rate 0.72: READ in round 3 plain 0.6697 then [0.7406, 0.771, 0.8101]
+new nine2x  424 s 92876 bytes at rate 0.72: not read plain 0.5457 then [0.6591, 0.6742, 0.683, 0.6914, 0.6934, 0.6937, 0.6969, 0.6945, 0.6961, 0.693, 0.693]
+new sharp1x   75 s 117070 bytes at rate 0.66: READ in round 1 plain 0.7436 then [0.7669]
+new soft2x  232 s 101586 bytes at rate 0.7: READ in round 7 plain 0.5837 then [0.6484, 0.6802, 0.7159, 0.7425, 0.7715, 0.7982, 0.8682]
+new usual2x  153 s 92876 bytes at rate 0.72: READ in round 3 plain 0.674 then [0.7376, 0.7692, 0.8061]
+new edge1x   72 s 101586 bytes at rate 0.7: READ in round 2 plain 0.575 then [0.7305, 0.7901]
+
+Second run, with that change (edge2x and usual1x to see that nothing else moved):
+new edge2x   66 s 101586 bytes at rate 0.7: READ in round 2 plain 0.5935 then [0.7293, 0.7942]
+new soft1x  188 s 58035 bytes at rate 0.6: not read plain 0.363 then [0.4421, 0.4638, 0.4834, 0.4908, 0.4996, 0.4995, 0.5029, 0.4999, 0.4987, 0.4956, 0.4915]
+new sharp1x   50 s 117070 bytes at rate 0.66: READ in round 1 plain 0.7436 then [0.7664]
+new usual1x  114 s 92876 bytes at rate 0.72: READ in round 3 plain 0.6697 then [0.7406, 0.771, 0.8101]

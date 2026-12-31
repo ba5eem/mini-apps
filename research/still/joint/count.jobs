@@ -1,0 +1,63 @@
+# Written down on 26 December 2026 before any line of it was run.  Every line is run once and reported, read or not.  A line ended by a signal (no memory) is no result and is run again.
+# WAY SEED SIZE SCREEN CAMERA PHOTOS LENS [name=value ...].  trial.py says what the words mean.  old: p100 with today's reader, ../recount/trial.py as it is.  new: z100 with read.py of this folder.
+# Both hold as many bytes in as many cells.  Seeds from 9201 on, which no list had before.  One SEED is one hold, light, hand, screen and noise, the same for both ways.  The bytes are others each time.
+# Not said: colour=1.5, the middle of the real photos of ../realcolour/.  colour=2.2 is about where the softest tenth of them begins.  colour=3.0 is softer than that.
+#
+# Known when it was written.  Old way on the fresh lines of ../recount/: one photo of a usual Mac 0 of 5, of a phone 0 of 5, of a monitor 9 of 12 (and 1 of 2 at 3.0), of a tablet 5 of 5, of an exact Mac 5 of 5
+# and 0 of 1 with a quarter of the light; three photos of a usual Mac or a phone 11 of 12.  New way on old seeds: the two parts one by one (their README files).  The two together had not been tried on any photo yet.
+# What I expect.  Old way, one photo: a usual Mac 0 or 1 of 4 at 1.5 and 0 of 2 at 2.2; a phone 0 of 3; the monitor 1 or 2 of 2 at 2.2 and none at 3.0; the exact Mac and the tablet at 2.2 read; little light not.
+# So 3 to 5 of 15, and both sets of three photos.  New way, one photo: a usual Mac 4 of 4 at 1.5 and 0 or 1 of 2 at 2.2; a phone 2 of 3; the monitor 3 of 3; exact Mac and tablet read; little light: a coin toss.
+# So 11 to 13 of 15, and both sets of three.  I expect no photo that the old way reads and the new one does not, and no wrong bytes.
+
+# A usual Mac, close-up, one photo
+old 9201 p100 usual close 1 near-close
+new 9201 z100 usual close 1 near-close
+old 9202 p100 usual close 1 near-close
+new 9202 z100 usual close 1 near-close
+old 9203 p100 usual close 1 near-close
+new 9203 z100 usual close 1 near-close
+old 9204 p100 usual close 1 near-close
+new 9204 z100 usual close 1 near-close
+
+# A phone, close-up, one photo
+old 9205 p100 phone close 1 near-close
+new 9205 z100 phone close 1 near-close
+old 9206 p100 phone close 1 near-close
+new 9206 z100 phone close 1 near-close
+old 9207 p100 phone close 1 near-close
+new 9207 z100 phone close 1 near-close
+
+# A usual Mac with softer colour, one photo
+old 9208 p100 usual close 1 near-close colour=2.2
+new 9208 z100 usual close 1 near-close colour=2.2
+old 9209 p100 usual close 1 near-close colour=2.2
+new 9209 z100 usual close 1 near-close colour=2.2
+
+# A 24 inch monitor, 1x from 15 cm, softer colour, one photo
+old 9210 p100 desk24 main15 1 near-main15 colour=2.2
+new 9210 z100 desk24 main15 1 near-main15 colour=2.2
+old 9211 p100 desk24 main15 1 near-main15 colour=2.2
+new 9211 z100 desk24 main15 1 near-main15 colour=2.2
+
+# The same, much softer colour
+old 9212 p100 desk24 main15 1 near-main15 colour=3.0
+new 9212 z100 desk24 main15 1 near-main15 colour=3.0
+
+# An exact Mac and a tablet, close-up, softer colour, one photo
+old 9213 p100 exact close 1 near-close colour=2.2
+new 9213 z100 exact close 1 near-close colour=2.2
+old 9214 p100 tablet close 1 near-close colour=2.2
+new 9214 z100 tablet close 1 near-close colour=2.2
+
+# An exact Mac with a quarter of the light, one photo
+old 9215 p100 exact close 1 near-close nits=50
+new 9215 z100 exact close 1 near-close nits=50
+
+# Three photos together, softer colour
+old 9216 p100 usual close 3 near-close colour=2.2
+new 9216 z100 usual close 3 near-close colour=2.2
+old 9217 p100 phone close 3 near-close colour=2.2
+new 9217 z100 phone close 3 near-close colour=2.2
+
+# Added after it was run: "the same noise" above is not quite true.  The noise starts from the same number but falls otherwise on another picture.  So of the sets of three photos (9216, 9217) only the first photo
+# is held the same in both ways, and the other two are held anew.

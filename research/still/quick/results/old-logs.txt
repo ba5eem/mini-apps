@@ -1,0 +1,88 @@
+What 1,254 readings of old photos said, by earlier readers of this family; their logs are not kept here.  First how often a try to place the cells better was kept, by how the one before it went
+1244
+
+search, net
+     0 ..    0.5:     0 kept    0  sigma of the kept [] gain at most 0
+   0.5 ..    0.8:    15 kept    3  sigma of the kept [33.1 33.1 37.6] gain at most 0.797
+   0.8 ..    0.9:    18 kept   12  sigma of the kept [ 9.   9.   9.8  9.8 13.9 13.9] gain at most 0.503
+   0.9 ..   0.95:    88 kept   56  sigma of the kept [11.6 11.8 12.3 13.4 13.4 13.8] gain at most 0.682
+  0.95 ..   0.97:    44 kept    8  sigma of the kept [6.4 6.4 9.  9.  9.9 9.9] gain at most 0.422
+  0.97 ..   0.99:    80 kept    2  sigma of the kept [4.4 4.4] gain at most 0.118
+  0.99 ..   1.01:   999 kept    9  sigma of the kept [ 3.3  3.3 23.7 23.7 23.7 23.7] gain at most 0.288
+
+search, net
+     0 ..   0.05:    75 kept    0  sigma of the kept [] gain at most 0
+  0.05 ..    0.1:   449 kept    0  sigma of the kept [] gain at most 0
+   0.1 ..   0.15:   466 kept    5  sigma of the kept [3.3 3.3 3.3 3.3 3.3] gain at most 0.253
+  0.15 ..    0.2:   112 kept    2  sigma of the kept [13.4 13.4] gain at most 0.265
+   0.2 ..    0.3:    16 kept    5  sigma of the kept [23.7 23.7 23.7 23.7 37.6] gain at most 0.789
+   0.3 ..      1:   126 kept   78  sigma of the kept [12.3 13.8 13.9 13.9 33.1 33.1] gain at most 0.797
+     1 ..      9:     0 kept    0  sigma of the kept [] gain at most 0
+
+search, net
+  -999 ..      0:   516 kept    0  sigma of the kept [] gain at most 0
+     0 ..      5:   128 kept    6  sigma of the kept [ 3.3  3.3  3.3  3.3  3.3 37.6] gain at most 0.789
+     5 ..     20:   173 kept    4  sigma of the kept [ 9.9  9.9 33.1 33.1] gain at most 0.797
+    20 ..     50:   328 kept   13  sigma of the kept [13.9 13.9 23.7 23.7 23.7 23.7] gain at most 0.514
+    50 ..    100:    99 kept   67  sigma of the kept [ 9.2  9.8  9.8 11.6 11.8 13.8] gain at most 0.682
+   100 ..   9999:     0 kept    0  sigma of the kept [] gain at most 0
+
+order 8
+  -999 ..     -5:     2 kept    0  sigma of the kept [] gain at most 0
+    -5 ..     -3:     2 kept    0  sigma of the kept [] gain at most 0
+    -3 ..     -2:    27 kept    0  sigma of the kept [] gain at most 0
+    -2 ..     -1:   112 kept    0  sigma of the kept [] gain at most 0
+    -1 ..      0:   171 kept    0  sigma of the kept [] gain at most 0
+     0 ..      1:   178 kept    0  sigma of the kept [] gain at most 0
+     1 ..      2:   298 kept    0  sigma of the kept [] gain at most 0
+     2 ..      3:   204 kept   18  sigma of the kept [3.5 3.6 4.  4.  4.2 4.2] gain at most 0.023
+     3 ..      5:   170 kept   30  sigma of the kept [4.1 4.1 4.2 4.2 6.1 7. ] gain at most 0.027
+     5 ..     10:    66 kept   40  sigma of the kept [ 7.6  8.8  9.   9.   9.  11.2] gain at most 0.047
+    10 ..    999:    14 kept   12  sigma of the kept [10.7 11.6 11.6 11.7 13.2 13.2] gain at most 0.112
+
+order 7
+  -999 ..     -5:     1 kept    0  sigma of the kept [] gain at most 0
+    -5 ..     -3:     4 kept    0  sigma of the kept [] gain at most 0
+    -3 ..     -2:    14 kept    0  sigma of the kept [] gain at most 0
+    -2 ..     -1:    78 kept    0  sigma of the kept [] gain at most 0
+    -1 ..      0:   166 kept    2  sigma of the kept [3.2 3.2] gain at most 0.007
+     0 ..      1:   141 kept    0  sigma of the kept [] gain at most 0
+     1 ..      2:   176 kept    1  sigma of the kept [3.1] gain at most 0.026
+     2 ..      3:   118 kept   35  sigma of the kept [4.3 4.3 5.7 5.7 9.3 9.3] gain at most 0.14
+     3 ..      5:   112 kept   35  sigma of the kept [ 6.6  6.6 10.  10.  11.8 11.8] gain at most 0.043
+     5 ..     10:   226 kept   75  sigma of the kept [6.9 6.9 8.1 8.1 8.8 8.8] gain at most 0.042
+    10 ..    999:   208 kept   96  sigma of the kept [11.8 11.8 12.1 13.4 13.4 14.4] gain at most 0.111
+6 and 7 not kept: 661 8 kept 9 [3.3, 4.2, 4.2, 3.6, 3.6, 3.0, 3.6, 3.6, 3.3]
+6 not kept 699 7 kept 38
+first net [(('net, loose 0.001', False), 683), (('net, loose 0.003', False), 35), (('net, loose 0.003', True), 9), (('net, loose 0.01', False), 149), (('net, loose 0.01', True), 20), (('net, loose 0.03', False), 187), (('net, loose 0.03', True), 19), (('net, loose 0.1', False), 40), (('net, loose 0.1', True), 6), (('net, loose 0.3', False), 17), (('net, loose 0.3', True), 79)]
+later nets [(('net, loose 0.001', False), 1207), (('net, loose 0.003', False), 164), (('net, loose 0.01', False), 362), (('net, loose 0.01', True), 6), (('net, loose 0.03', False), 513), (('net, loose 0.03', True), 55), (('net, loose 0.1', False), 151), (('net, loose 0.1', True), 45), (('net, loose 0.3', False), 215), (('net, loose 0.3', True), 69)]
+
+How often the code held, by how much more than its rate the known cells carried just before
+-0.02:  181 times, holds 1
+-0.01:  128 times, holds 1
++0.00:  167 times, holds 2
++0.01:  191 times, holds 3
++0.02:  193 times, holds 6
++0.03:  208 times, holds 6
++0.04:  254 times, holds 3
++0.05:  277 times, holds 3
++0.06:  187 times, holds 15
++0.07:  113 times, holds 42
++0.08:   78 times, holds 49
++0.09:   69 times, holds 66
++0.10:   49 times, holds 49
++0.11:   58 times, holds 58
++0.12:   23 times, holds 23
++0.13:   21 times, holds 21
++0.14:   12 times, holds 12
++0.15:   20 times, holds 20
+above 38 38.0
+410 looked again; 62 of them though the first carried more than rate + .04
+0.04 12 then 0.0204 better 6 read 10
+0.06 20 then 0.057 better 18 read 20
+0.08 8 then 0.0543 better 6 read 8
+0.10 8 then 0.0085 better 3 read 8
+0.12 5 then -0.1458 better 1 read 4
+0.14 7 then -0.0014 better 2 read 7
+0.18 2 then -0.0374 better 0 read 2
+the first time the code is asked, before any pixel is looked at: p100 718 readings, held 148 times, never when the known cells carried less than .7077 (rate .6677); k100 28, 4, .8653 (.7513)

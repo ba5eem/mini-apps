@@ -1,0 +1,15 @@
+What the two reports say others have published, looked up again at the source on 23 December 2026.
+
+Confirmed
+- UHDM paper (arXiv 2207.09935): iPhone XR, iPhone 13 and a Redmi K30 Pro, on a phone gimbal.  Screens: two 3840 x 2160 ones used with the iPhones and one 1920 x 1080.  The shown picture was warped onto the photo, not the photo onto the picture.  The files are JPG made by a program (JFIF, no EXIF), so they are not the phone's own files.
+- DCID paper (arXiv 2506.08361): iPhone 14 Pro, 4032 x 3024 photos, then cropped.  The shown picture was laid over the crop in two steps, the second one a dense flow.  JPG made by a program, no EXIF.
+- Both papers say the photos were taken to show strong moire.
+- Apple's 2021 talk 10047: closest focus 12 cm for the 12 Pro and 15 cm for the 12 Pro Max.
+- The Halide makers: 15 cm for the 13 Pro and 20 cm for the 14 Pro.
+- Apple's 2026 talk 304: 48 megapixels from the 14 Pro on, only with the photo preset, at balanced or quality, one frame; 24 megapixels from the 15 on, several frames merged, at quality; the size asked for is a request, not a guarantee.
+
+Not as claimed
+- Resolution chart of one 14 Pro (dprevived.com, thread 2043): "over-sharpened" is said of the 12-megapixel file at 1x, and "a sharping method has been invoked" of the 12-megapixel file at 2x.  Of the 48-megapixel chart the author says it is close to a believable raw value.  The report puts "over-sharpened" on the 48-megapixel figures.  The post gives no numbers: 0.65 to 0.70 and so on were read off a colour chart.
+
+Not checked
+- Bayer raw at 12 megapixels only (an Apple forum thread that did not answer), closest focus of the 15 Pro, 16 Pro, 17 Pro Max and Air, and the talk's text gives no limit for bracketed photos.

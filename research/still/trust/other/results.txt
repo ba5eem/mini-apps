@@ -1,0 +1,36 @@
+SIMULATED photos, all of them.  By table.py from desk.jsonl and ../../desk/count.jsonl.  The same photo, byte for byte, for both readers.
+first: the share of the known cells' bits at the first look (p100 needs 0.668, k100 0.751).  rounds: slow rounds until it was read, or until the reader gave up.
+m: camera pixels to a cell.  Seconds were taken on a computer that did other work at the same time, so they say little.
+
+seed code screen  camera  photos put in      m     | reader/                     | trust/                      
+3011 p100 desk24  main20  1      all cheap   3.63  | yes 0.608       4     305 s | yes 0.608       4     261 s 
+3012 p100 desk24  main20  1      all cheap   3.60  | yes 0.577       6     312 s | yes 0.577       6     420 s 
+3013 p100 desk24  main20  1      all cheap   3.73  | yes 0.632       3     147 s | yes 0.632       3     275 s 
+3014 p100 desk24  main20  1      all cheap   3.78  | yes 0.643       3     185 s | yes 0.643       3     291 s 
+3031 p100 desk27  main20  1      all cheap   4.29  | yes 0.776       0      99 s | yes 0.776       0      98 s 
+3032 p100 desk27  main20  1      all cheap   4.12  | yes 0.726       2     109 s | yes 0.726       2     193 s 
+3033 p100 desk27  main20  1      all cheap   4.24  | yes 0.754       2      95 s | yes 0.754       2     180 s 
+3034 p100 desk27  main20  1      all cheap   4.02  | yes 0.719       2      92 s | yes 0.719       2     187 s 
+3021 p100 desk24  main15  1      all cheap   5.06  | yes 0.870       0     108 s | yes 0.870       0     112 s 
+3041 p100 desk27  main15  1      all cheap   5.88  | yes 0.844       0     108 s | yes 0.844       0     104 s 
+3054 p100 tv43x4  main20  1      all tvpc    5.85  | yes 0.904       0      46 s | yes 0.904       0      75 s 
+3059 p100 tv43x4  main20  1      all tv      6.06  | yes 0.758       0      48 s | yes 0.758       0      93 s 
+3051 p100 tv43    main20  1      all tvpc    5.93  | no  0.748      12     164 s | no  0.748       8     274 s 
+3053 p100 tv43    main15  1      all tvpc    6.27  | no  0.731      12     181 s | no  0.724       6     238 s 
+3092 p100 desk27q main15  1      all cheap   4.62  | yes 0.766       0      48 s | yes 0.766       0     108 s 
+3091 p100 desk27q main20  1      all cheap   3.26  | no  0.507      13     222 s | no  0.509      12     393 s 
+3093 p100 desk27q main20  1      all cheap   3.15  | no  0.462       6     168 s | no  0.468       6     310 s 
+3701 p100 desk24  main20  1      all cheap   3.62  | yes 0.582       6     299 s | yes 0.583       6     311 s 
+3702 p100 desk24  main20  1      all cheap   3.82  | yes 0.672       2     148 s | yes 0.672       2     181 s 
+3703 p100 desk27  main20  1      all cheap   4.02  | yes 0.679       2     170 s | yes 0.679       2     152 s 
+3704 k100 desk24  main20  1      all cheap   3.54  | yes 0.679       7     270 s | yes 0.679       7     279 s 
+3705 p100 desk24  main20  3      all cheap   3.83  | yes 0.657       1     266 s | yes 0.657       1     318 s 
+
+22 lines.  reader/ read 18 of 22, trust/ 18 of 22.  Lost: none.  Won: none.
+
+THE LIMIT MOVED (LIMIT=3.4 in the environment: the new steps also for cells of 3.4 to 5.2 camera pixels).  Monitors, trial lines and no count
+3012 p100 desk24  main20   | 5.2 (as it is): yes 0.577       6     420 s  | 3.4: yes 0.577       8     258 s 
+3034 p100 desk27  main20   | 5.2 (as it is): yes 0.719       2     187 s  | 3.4: yes 0.719       2     136 s 
+3014 p100 desk24  main20   | 5.2 (as it is): yes 0.643       3     291 s  | 3.4: yes 0.643       3     178 s 
+3032 p100 desk27  main20   | 5.2 (as it is): yes 0.726       2     193 s  | 3.4: yes 0.726       1     147 s 
+3091 p100 desk27q main20   | 5.2 (as it is): no  0.509      12     393 s  | 3.4: no  0.509      12     351 s 

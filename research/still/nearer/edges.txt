@@ -1,0 +1,79 @@
+MEASURED from real photos.  Width of the clean edges, in pixels of the file, by the angle from the middle of the photo.
+For each ring: the sharpest tenth and quarter of all the edges there, how many edges, from how many photos.
+Then the middle photo of the group: the sharpest tenth of the edges of each photo that has 8 or more in that ring.
+
+bark, 10 cm: iPhone 16 Pro Max, 24 mm in 35 mm film terms, 4032 x 3024, 42 photos, 1655 clean edges
+    0 to 10 degrees: tenth 0.46  quarter 0.52  half 0.58  (92 edges)   | by photo: middle one 0.45, best 0.41, worst 0.50 (3 photos)
+   10 to 20 degrees: tenth 0.46  quarter 0.54  half 0.63  (476 edges)   | by photo: middle one 0.46, best 0.41, worst 0.89 (18 photos)
+   20 to 28 degrees: tenth 0.48  quarter 0.57  half 0.78  (475 edges)   | by photo: middle one 0.56, best 0.30, worst 2.04 (17 photos)
+   28 to 36 degrees: tenth 0.64  quarter 0.81  half 1.12  (548 edges)   | by photo: middle one 0.72, best 0.42, worst 2.37 (25 photos)
+   36 to 42 degrees: tenth 0.67  quarter 0.81  half 1.18  (64 edges)   | by photo: middle one 0.84, best 0.62, worst 1.07 (2 photos)
+bark, 10 cm: iPhone 16 Pro Max, 25 mm in 35 mm film terms, 4032 x 3024, 1 photos, 18 clean edges
+   28 to 36 degrees: tenth 0.69  quarter 0.95  half 1.52  (12 edges)   | by photo: middle one 0.69, best 0.69, worst 0.69 (1 photos)
+bark, 10 cm: iPhone 16 Pro Max, 47 mm in 35 mm film terms, 4032 x 3024, 1 photos, 123 clean edges
+    0 to 10 degrees: tenth 0.58  quarter 0.62  half 0.66  (85 edges)   | by photo: middle one 0.58, best 0.58, worst 0.58 (1 photos)
+   10 to 20 degrees: tenth 0.80  quarter 0.91  half 1.20  (38 edges)   | by photo: middle one 0.80, best 0.80, worst 0.80 (1 photos)
+flat paper: iPhone 13 Pro Max, 26 mm in 35 mm film terms, 4032 x 3024, 1 photos, 154 clean edges
+    0 to 10 degrees: tenth 0.44  quarter 0.53  half 0.58  (18 edges)   | by photo: middle one 0.44, best 0.44, worst 0.44 (1 photos)
+   10 to 20 degrees: tenth 0.42  quarter 0.50  half 0.63  (63 edges)   | by photo: middle one 0.42, best 0.42, worst 0.42 (1 photos)
+   20 to 28 degrees: tenth 0.46  quarter 0.51  half 0.59  (52 edges)   | by photo: middle one 0.46, best 0.46, worst 0.46 (1 photos)
+   28 to 36 degrees: tenth 0.60  quarter 0.78  half 1.22  (21 edges)   | by photo: middle one 0.60, best 0.60, worst 0.60 (1 photos)
+flat paper: iPhone 15 Pro, 24 mm in 35 mm film terms, 2048 x 1536, 52 photos, 3365 clean edges
+    0 to 10 degrees: tenth 0.32  quarter 0.34  half 0.37  (164 edges)   | by photo: middle one 0.32, best 0.30, worst 0.32 (3 photos)
+   10 to 20 degrees: tenth 0.30  quarter 0.33  half 0.36  (480 edges)   | by photo: middle one 0.33, best 0.28, worst 0.39 (9 photos)
+   20 to 28 degrees: tenth 0.30  quarter 0.34  half 0.38  (817 edges)   | by photo: middle one 0.33, best 0.14, worst 0.42 (24 photos)
+   28 to 36 degrees: tenth 0.34  quarter 0.37  half 0.41  (1489 edges)   | by photo: middle one 0.36, best 0.28, worst 0.45 (43 photos)
+   36 to 42 degrees: tenth 0.37  quarter 0.40  half 0.46  (415 edges)   | by photo: middle one 0.38, best 0.31, worst 1.23 (20 photos)
+flat paper: iPhone 15 Pro, 53 mm in 35 mm film terms, 2048 x 1536, 1 photos, 0 clean edges
+flat paper: iPhone 15 Pro, 80 mm in 35 mm film terms, 2048 x 1536, 1 photos, 68 clean edges
+    0 to 10 degrees: tenth 1.81  quarter 2.25  half 2.57  (8 edges)   | by photo: middle one 1.81, best 1.81, worst 1.81 (1 photos)
+   10 to 20 degrees: tenth 1.01  quarter 1.09  half 1.16  (60 edges)   | by photo: middle one 1.01, best 1.01, worst 1.01 (1 photos)
+flat paper: iPhone 16 Pro, 24 mm in 35 mm film terms, 2048 x 1536, 10 photos, 1130 clean edges
+    0 to 10 degrees: tenth 0.30  quarter 0.32  half 0.42  (27 edges)
+   10 to 20 degrees: tenth 0.34  quarter 0.37  half 0.41  (142 edges)   | by photo: middle one 0.35, best 0.30, worst 0.41 (7 photos)
+   20 to 28 degrees: tenth 0.34  quarter 0.39  half 0.65  (365 edges)   | by photo: middle one 0.36, best 0.31, worst 2.43 (8 photos)
+   28 to 36 degrees: tenth 0.37  quarter 0.46  half 1.44  (422 edges)   | by photo: middle one 0.45, best 0.31, worst 2.32 (10 photos)
+   36 to 42 degrees: tenth 0.42  quarter 0.53  half 1.40  (174 edges)   | by photo: middle one 0.56, best 0.40, worst 2.21 (8 photos)
+flat paper: iPhone 16 Pro, 30 mm in 35 mm film terms, 2048 x 1536, 1 photos, 188 clean edges
+    0 to 10 degrees: tenth 1.17  quarter 1.30  half 1.47  (22 edges)   | by photo: middle one 1.17, best 1.17, worst 1.17 (1 photos)
+   10 to 20 degrees: tenth 0.62  quarter 0.78  half 1.00  (108 edges)   | by photo: middle one 0.62, best 0.62, worst 0.62 (1 photos)
+   20 to 28 degrees: tenth 0.59  quarter 0.83  half 1.27  (58 edges)   | by photo: middle one 0.59, best 0.59, worst 0.59 (1 photos)
+flat paper: iPhone 16 Pro, 39 mm in 35 mm film terms, 2048 x 1536, 1 photos, 84 clean edges
+   10 to 20 degrees: tenth 0.44  quarter 0.58  half 1.10  (27 edges)   | by photo: middle one 0.44, best 0.44, worst 0.44 (1 photos)
+   20 to 28 degrees: tenth 0.41  quarter 0.55  half 1.12  (55 edges)   | by photo: middle one 0.41, best 0.41, worst 0.41 (1 photos)
+flat paper: iPhone 16 Pro, 42 mm in 35 mm film terms, 2048 x 1536, 1 photos, 199 clean edges
+    0 to 10 degrees: tenth 0.35  quarter 0.37  half 0.43  (55 edges)   | by photo: middle one 0.35, best 0.35, worst 0.35 (1 photos)
+   10 to 20 degrees: tenth 0.38  quarter 0.41  half 0.43  (139 edges)   | by photo: middle one 0.38, best 0.38, worst 0.38 (1 photos)
+flat paper: iPhone 16 Pro, 49 mm in 35 mm film terms, 2048 x 1536, 1 photos, 8 clean edges
+flat paper: iPhone 16 Pro, 51 mm in 35 mm film terms, 2048 x 1536, 1 photos, 72 clean edges
+    0 to 10 degrees: tenth 0.60  quarter 0.69  half 0.72  (29 edges)   | by photo: middle one 0.60, best 0.60, worst 0.60 (1 photos)
+   10 to 20 degrees: tenth 0.93  quarter 1.04  half 1.21  (41 edges)   | by photo: middle one 0.93, best 0.93, worst 0.93 (1 photos)
+flat paper: iPhone 16 Pro, 63 mm in 35 mm film terms, 2048 x 1536, 1 photos, 23 clean edges
+   10 to 20 degrees: tenth 1.02  quarter 1.22  half 1.42  (16 edges)   | by photo: middle one 1.02, best 1.02, worst 1.02 (1 photos)
+leaves, near: iPhone 17 Pro Max, 24 mm in 35 mm film terms, 4032 x 2268, 10 photos, 646 clean edges
+    0 to 10 degrees: tenth 0.53  quarter 0.74  half 1.02  (25 edges)   | by photo: middle one 1.20, best 1.20, worst 1.20 (1 photos)
+   10 to 20 degrees: tenth 0.73  quarter 0.84  half 0.99  (150 edges)   | by photo: middle one 0.83, best 0.59, worst 1.78 (5 photos)
+   20 to 28 degrees: tenth 0.66  quarter 0.86  half 1.38  (218 edges)   | by photo: middle one 0.63, best 0.47, worst 1.94 (6 photos)
+   28 to 36 degrees: tenth 0.73  quarter 0.87  half 1.48  (218 edges)   | by photo: middle one 0.73, best 0.48, worst 2.22 (6 photos)
+   36 to 42 degrees: tenth 1.07  quarter 1.12  half 1.42  (35 edges)   | by photo: middle one 1.04, best 1.04, worst 1.04 (1 photos)
+leaves, near: iPhone 17 Pro Max, 25 mm in 35 mm film terms, 4032 x 2268, 14 photos, 1490 clean edges
+    0 to 10 degrees: tenth 0.50  quarter 0.59  half 1.11  (149 edges)   | by photo: middle one 0.87, best 0.42, worst 1.30 (4 photos)
+   10 to 20 degrees: tenth 0.44  quarter 0.68  half 1.22  (505 edges)   | by photo: middle one 0.58, best 0.34, worst 1.37 (9 photos)
+   20 to 28 degrees: tenth 0.56  quarter 0.80  half 1.27  (415 edges)   | by photo: middle one 0.76, best 0.41, worst 1.08 (11 photos)
+   28 to 36 degrees: tenth 0.84  quarter 1.15  half 1.61  (407 edges)   | by photo: middle one 1.00, best 0.46, worst 1.50 (10 photos)
+   36 to 42 degrees: tenth 0.62  quarter 1.04  half 1.14  (14 edges)
+leaves, wide: iPhone 17 Pro Max, 14 mm in 35 mm film terms, 4032 x 2268, 2 photos, 10 clean edges
+leaves, wide: iPhone 17 Pro Max, 15 mm in 35 mm film terms, 4032 x 2268, 5 photos, 44 clean edges
+   28 to 36 degrees: tenth 1.09  quarter 1.15  half 1.29  (8 edges)
+   36 to 42 degrees: tenth 0.94  quarter 0.98  half 1.63  (9 edges)
+   42 to 48 degrees: tenth 0.73  quarter 1.00  half 1.21  (17 edges)
+leaves, wide: iPhone 17 Pro Max, 19 mm in 35 mm film terms, 4032 x 2268, 14 photos, 459 clean edges
+   10 to 20 degrees: tenth 0.73  quarter 0.81  half 0.85  (18 edges)
+   20 to 28 degrees: tenth 0.76  quarter 0.85  half 0.98  (79 edges)   | by photo: middle one 0.88, best 0.76, worst 1.08 (6 photos)
+   28 to 36 degrees: tenth 0.78  quarter 0.85  half 0.98  (153 edges)   | by photo: middle one 0.81, best 0.67, worst 1.04 (4 photos)
+   36 to 42 degrees: tenth 0.93  quarter 1.04  half 1.20  (173 edges)   | by photo: middle one 0.99, best 0.79, worst 1.11 (6 photos)
+   42 to 48 degrees: tenth 0.91  quarter 1.06  half 1.16  (31 edges)   | by photo: middle one 1.17, best 1.17, worst 1.17 (1 photos)
+
+What a width means as blur: see sources.txt.  In short, at the phone's 24 mm close-up setting the sharpest edges in the middle look like a blur of about 0.3 to 0.5
+camera pixels (whole 12-megapixel files, sharpened by the phone), and of about 0.75 to 1.1 between 28 and 36 degrees out, where the code's corners are.
+With the wider setting: about 0.9 in the middle, 1.1 from 36 to 48 degrees.

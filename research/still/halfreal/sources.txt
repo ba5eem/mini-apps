@@ -1,0 +1,36 @@
+Where the photos and the pictures shown on them come from.  Fetched on 26 December 2026.  None of them is in this repository, nor any part of one, nor what was left over of one; the copies used here were
+deleted.  "Licence" is what the place itself states.  Only what is listed was fetched, one file after another, with a plain browser name.
+
+KNOWN PICTURES ON A SCREEN, WITH A PHOTO OF THE SCREEN
+  DCID      huggingface.co/datasets/Mrduckk/DCID, test part; paper arxiv.org/abs/2506.08361.  Licence stated: MIT.
+            iPhone 14 Pro.  NAME_m.jpg: 1x photo; NAME_gt.jpg: the picture shown, pulled by its makers onto the photo's shape; NAME_w.jpg: the same screen from the same place with the 0.5x lens (about 41 cm).
+            Folders iphone_1, iphone_2 (1920 x 1080 monitors) and iphone_3 (2560 x 1440).  Which files: draw2.txt (the 8 of each folder with the busiest shown picture) and draw.txt (drawn at random).
+            Those that were measured are the ones named in results/real.jsonl.  Before the rule was written one more was looked at: iphone_1 0000.
+  UHDM      huggingface.co/datasets/leegwang/uhdm, training part; paper arxiv.org/abs/2207.09935.  No licence stated on the data's page; open for research.
+            iPhone XR and iPhone 13 at 1x, which of the two is not said.  pair_NN_NNNN in draw.txt and draw2.txt; measured ones in results/real.jsonl.
+
+THE 0.5x LENS FROM CLOSE BY
+  SapBark-64   zenodo.org/records/18799362 (and /17196298, an earlier version).  Licence stated: CC BY 4.0.  iPhone 16 Pro Max; the files say lens 2.22 mm, 24 mm.  Trunks of young fruit trees before white paper,
+            "about 10 cm" away.  24 photos by lot (seed 20261226) out of the archive's "Raw Image", read singly without fetching the whole archive:
+            Black Mulberry 2632, Bardacik Fig 7655, Fuji Apple 1941, Kiwi 5417, Golden Apple 2057 2030, Amasya Apple 1735, Bilecik Walnut 6311, Carob 7228, Red Nectarine 5907 5862, Hachiya Persimmon 7337,
+            Egrisap Pear 4749, Cornelian Cherry 6998 6989, Yellow Peach 6723, White Nectarine 3165, Hazelnut 6945 6882, Jujube 5279, Yellow Cherry 4253, Ekmek Quince 6808, Kagizman Long Apple 2354,
+            Show Time Plum 3873.
+  GSMArena  full-size photo samples that its reviews link to.  No licence stated; openly shown for readers to look at; only numbers were taken.  www.gsmarena.com/
+            apple_iphone_13_pro-review-2331p5.php, apple_iphone_13_pro_max-review-2326p6.php   0.5x outdoors (22 photos) and close-ups at 14 mm (18), one of them a five dollar note filling the frame (Max)
+            apple_iphone_14_pro-review-2480p6.php                                              0.5x outdoors (16) and close-ups at 14 mm (16)
+            apple_iphone_16-review-2749p5.php                                                  close-ups at 26 mm (a cut out of the 0.5x lens), one of them a memory card with printed label from about 1.5 cm
+            apple_iphone_15_pro-review-2620p5.php, apple_iphone_16_pro-review-2752p5.php, apple_iphone_16_pro_max-review-2750p5.php    looked at, 12 close-ups, nothing flat and known on them: not used
+            The first page also says of the 13 Pro's close-ups that what is in focus is not a flat plane but curved, so that the sides are soft; a review site's words, not a measurement.
+  The note  U.S. Currency Education Program, www.uscurrency.gov, booklet "5-2008-present-features-en-2022.pdf": the official picture of the five dollar note, 2709 x 1164 (17.4 pixels a mm).  A work of the
+            United States government; it carries "specimen".
+
+NOT TO BE HAD OR OF NO USE
+  Wikimedia Commons (refused every request for hours: too many from this address), Openverse (asks for a browser): left alone.
+  No photo was found of a flat known picture from 5 cm with a 0.5x lens.  That is the gap in the table of the README.
+
+FROM THIS PROJECT, none of it changed
+  ../zoom/check/near.py, camera.py, ../other-camera/camera.py   the pretend cameras, and what halfreal.py builds on
+  ../real2x/edges.py, README.md                                 the edge finder, used by sides.py
+  ../realcolour/, ../real/                                      the first measurements from DCID and UHDM.  Pairs that both have used: see names in results/real.jsonl
+  ../stronger/cellcode.py, ../joint/read.py                     the code z100 and the reader of E79 (trial.py)
+  ../../log.md                                                  E38, E44, E61, E64, E68, E71, E73 to E79

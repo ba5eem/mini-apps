@@ -1,0 +1,29 @@
+    3 s ==== 9001 h1 limit 0
+    7 s round 1: TRUE 0.6000, the code tells 0.0391, wrong 0.1261
+   14 s round 2: TRUE 0.6073, the code tells 0.0640, wrong 0.1191
+   42 s round 3: TRUE 0.6092, the code tells 0.0860, wrong 0.1161
+   48 s round 4: TRUE 0.6128, the code tells 0.1060, wrong 0.1129
+   55 s round 5: TRUE 0.6149, the code tells 0.1140, wrong 0.1107
+   86 s round 6: TRUE 0.6139, the code tells 0.1207, wrong 0.1105
+   92 s round 7: TRUE 0.6149, the code tells 0.1229, wrong 0.1094
+   99 s round 8: TRUE 0.6161, the code tells 0.1294, wrong 0.1078
+  125 s round 9: TRUE 0.6154, the code tells 0.1362, wrong 0.1083
+  131 s round 10: TRUE 0.6159, the code tells 0.1420, wrong 0.1076
+  138 s round 11: TRUE 0.6158, the code tells 0.1486, wrong 0.1075
+  164 s round 12: TRUE 0.6141, the code tells 0.1523, wrong 0.1090
+  171 s round 13: TRUE 0.6133, the code tells 0.1569, wrong 0.1090
+  177 s round 14: TRUE 0.6136, the code tells 0.1584, wrong 0.1085
+  204 s round 15: TRUE 0.6138, the code tells 0.1618, wrong 0.1081
+  211 s round 16: TRUE 0.6144, the code tells 0.1690, wrong 0.1077
+  217 s round 17: TRUE 0.6137, the code tells 0.1691, wrong 0.1079
+  246 s round 18: TRUE 0.6125, the code tells 0.1667, wrong 0.1085
+  253 s round 19: TRUE 0.6132, the code tells 0.1715, wrong 0.1075
+  260 s round 20: TRUE 0.6134, the code tells 0.1790, wrong 0.1075
+  288 s round 21: TRUE 0.6134, the code tells 0.1873, wrong 0.1072
+  295 s round 22: TRUE 0.6139, the code tells 0.1944, wrong 0.1071
+  301 s round 23: TRUE 0.6136, the code tells 0.1974, wrong 0.1069
+  331 s round 24: TRUE 0.6126, the code tells 0.1907, wrong 0.1067
+  338 s round 25: TRUE 0.6134, the code tells 0.1971, wrong 0.1068
+  346 s round 26: TRUE 0.6131, the code tells 0.1941, wrong 0.1068
+  377 s round 27: TRUE 0.6111, the code tells 0.1914, wrong 0.1080
+  377 s ==== 9001 h1 (False, 27, np.float64(0.6000491909313668), 0.1974043375167985)

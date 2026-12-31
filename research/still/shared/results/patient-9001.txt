@@ -1,0 +1,64 @@
+    1 s a repeat of 0.2585 cycles a cell stands out 5.6 times
+   34 s grids tried: 1.7415 leaves -3.7785, 2.2589 leaves -3.7455, 1.2583 leaves -3.6709
+  100 s the known cells say: cells 0.603; 1.7414, area of numbers 0.685; 1.7414, linear of numbers 0.672; 2.2587, linear of numb
+  123 s patch, look 3: carried 0.758, left over -3.7003; spreads off by [0.91, 0.91, 1.0] and [0.027, 0.01, 0.043], levels by [1
+  165 s the screen: 1.74137 real pixels to a cell, starting 0.820 down and 0.270 across, area of numbers; linear 0.748, area 0.7
+  192 s patch, look 6: carried 0.758, left over -3.7198; spreads off by [1.0, 0.91, 1.0] and [0.024, 0.007, 0.033], levels by [0
+  228 s       TRUE 0.5614
+  228 s carried: 0.5719 (rate 0.6677) after look 1; spreads off by [1.0, 0.91, 0.91] and [0.03, 0.017, 0.035], levels by [1.0, 1
+  283 s       TRUE 0.5847
+  283 s carried: 0.5938 (rate 0.6677) after look 1; spreads off by [0.91, 0.91, 0.91] and [0.036, 0.016, 0.038], levels by [1.0,
+  324 s       TRUE 0.6020
+  324 s carried: 0.6090 (rate 0.6677) after look 2; spreads off by [0.91, 0.91, 0.91] and [0.029, 0.008, 0.028], levels by [1.0,
+  361 s       TRUE 0.6000
+  361 s carried: 0.6032 (rate 0.6677) after look 3; spreads off by [0.91, 0.91, 0.91] and [0.028, 0.003, 0.026], levels by [1.0,
+  366 s round 1: the code tells 0.1300
+  371 s       TRUE 0.6227
+  371 s carried: 0.6297 (rate 0.6677) in round 1; spreads off by [0.91, 0.91, 0.91] and [0.027, 0.002, 0.026], levels by [1.0, 1
+  376 s round 2: the code tells 0.1783
+  409 s       TRUE 0.6313
+  409 s carried: 0.6398 (rate 0.6677) in round 2; spreads off by [1.0, 0.91, 0.91] and [0.03, 0.003, 0.025], levels by [1.0, 1.0
+  414 s round 3: the code tells 0.1920
+  419 s       TRUE 0.6363
+  419 s carried: 0.6445 (rate 0.6677) in round 3; spreads off by [1.0, 0.91, 0.91] and [0.029, 0.004, 0.023], levels by [1.0, 1.
+  423 s round 4: the code tells 0.2055
+  427 s       TRUE 0.6385
+  427 s carried: 0.6477 (rate 0.6677) in round 4; spreads off by [1.0, 0.91, 0.91] and [0.029, 0.004, 0.021], levels by [1.0, 1.
+  432 s round 5: the code tells 0.2137
+  464 s       TRUE 0.6379
+  464 s carried: 0.6479 (rate 0.6677) in round 5; spreads off by [0.91, 0.91, 0.91] and [0.028, 0.004, 0.022], levels by [1.0, 1
+  469 s round 6: the code tells 0.2223
+  473 s       TRUE 0.6373
+  473 s carried: 0.6454 (rate 0.6677) in round 6; spreads off by [0.91, 0.82, 0.91] and [0.029, 0.001, 0.021], levels by [1.0, 1
+  476 s round 7: the code tells 0.2296
+  481 s       TRUE 0.6362
+  481 s carried: 0.6464 (rate 0.6677) in round 7; spreads off by [0.91, 0.82, 0.91] and [0.028, 0.0, 0.021], levels by [1.0, 1.0
+  485 s round 8: the code tells 0.2317
+  513 s       TRUE 0.6322
+  513 s carried: 0.6448 (rate 0.6677) in round 8; spreads off by [0.91, 0.82, 0.91] and [0.031, 0.004, 0.022], levels by [1.0, 1
+  516 s round 9: the code tells 0.2239
+  520 s       TRUE 0.6311
+  520 s carried: 0.6450 (rate 0.6677) in round 9; spreads off by [0.91, 0.82, 0.91] and [0.029, 0.005, 0.021], levels by [1.0, 1
+  523 s round 10: the code tells 0.2226
+  526 s       TRUE 0.6301
+  526 s carried: 0.6462 (rate 0.6677) in round 10; spreads off by [0.91, 0.82, 0.91] and [0.03, 0.006, 0.022], levels by [1.0, 1
+  530 s round 11: the code tells 0.2217
+  558 s       TRUE 0.6274
+  558 s carried: 0.6438 (rate 0.6677) in round 11; spreads off by [0.91, 0.82, 0.91] and [0.028, 0.007, 0.025], levels by [1.0, 
+  562 s round 12: the code tells 0.2164
+  565 s       TRUE 0.6268
+  565 s carried: 0.6429 (rate 0.6677) in round 12; spreads off by [0.91, 0.82, 0.91] and [0.028, 0.006, 0.024], levels by [1.0, 
+  569 s round 13: the code tells 0.2166
+  572 s       TRUE 0.6262
+  572 s carried: 0.6421 (rate 0.6677) in round 13; spreads off by [0.91, 0.82, 0.91] and [0.028, 0.006, 0.022], levels by [1.0, 
+  576 s round 14: the code tells 0.2146
+  602 s       TRUE 0.6252
+  602 s carried: 0.6403 (rate 0.6677) in round 14; spreads off by [0.91, 0.82, 0.91] and [0.027, 0.006, 0.02], levels by [1.0, 1
+  605 s round 15: the code tells 0.2140
+  609 s       TRUE 0.6250
+  609 s carried: 0.6432 (rate 0.6677) in round 15; spreads off by [0.91, 0.82, 0.91] and [0.027, 0.006, 0.02], levels by [1.0, 1
+  612 s round 16: the code tells 0.2199
+  616 s       TRUE 0.6245
+  616 s carried: 0.6412 (rate 0.6677) in round 16; spreads off by [0.91, 0.82, 0.91] and [0.028, 0.005, 0.02], levels by [1.0, 1
+  619 s round 17: the code tells 0.2199
+  619 s not read 17 rounds

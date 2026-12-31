@@ -1,0 +1,9 @@
+SIMULATED pairs, both made from one real photo.  true and found K, in square pixels of the first
+  blur 0.6 and 1.2, scale 1.0, turned 1.0: true K +1.08 ; found all +1.01, sharpest +1.01, shared +1.12, scale 1.000, squares 198
+  blur 0.6 and 0.9, scale 1.0, turned -2.0: true K +0.45 ; found all +0.44, sharpest +0.44, shared +0.49, scale 1.000, squares 200
+  blur 1.0 and 1.0, scale 1.05, turned 0.5: true K -0.09 ; found all -0.08, sharpest -0.07, shared +0.00, scale 1.050, squares 190
+  blur 0.6 and 1.2, scale 1.25, turned 1.5: true K +0.56 ; found all +0.55, sharpest +0.56, shared +0.60, scale 1.250, squares 128
+  blur 1.2 and 0.8, scale 0.95, turned 0: true K -0.73 ; found all -0.66, sharpest -0.66, shared -0.54, scale 0.950, squares 217
+  blur 0.6 and 1.2, scale 2.1: true K -0.03 ; found all -0.02, sharpest -0.02, shared +0.03, scale 2.100, squares 722
+  blur 0.8 and 1.0, scale 2.1: true K -0.41 ; found all -0.37, sharpest -0.37, shared -0.32, scale 2.100, squares 707
+  blur 0.6 and 1.0, scale 1.36: true K +0.18 ; found all +0.18, sharpest +0.17, shared +0.21, scale 1.360, squares 104

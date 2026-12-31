@@ -1,0 +1,311 @@
+THE NUMBERS OF ../README.md, WORKED OUT AGAIN
+A check by someone who made nothing in ../ and ran no new photo.  25 December 2026.
+
+Part 1 is what was found, in words.  Part 2 is what numbers-again.py prints: every table worked out again from the result files, and the geometry, the light and the noise from
+published sizes.  (The script was to be called numbers.py.  Python has a part of its own called "numbers", and any script in this folder that uses numpy would have got ours instead and stopped.)
+
+Every result of ../ is SIMULATED: a pretend camera and a pretend screen.  The sums here are COMPUTED.  What real photos show was MEASURED by the people named, and read off by me where I say so.
+
+
+PART 1.  WHAT WAS FOUND
+
+In short.  The tables are true to the files.  The geometry, the light and the noise are right.  The reader gets only the photo.  What does not stand as it is written is the comparison with 1x:
+the 2x camera was given a much sharper piece of glass than the 1x camera, though on a phone it is the same glass.  So "2x reads it and 1x does not" is not shown yet.  It may still be true.
+
+A. WRONG, OR NOT SAID CLEARLY
+
+ 1. The lens is not the same at 1x and at 2x.  A phone's 2x is the middle of the same sensor behind the same lens, and here the phone stands in the same place.  So the blur of the glass must be
+    the same in millimetres.  In ../trial.py it is not: the careful 1x lens blurs 1.2 of its pixels, which is 2.4 fine pixels, and the careful 2x lens blurs 1.0 fine pixel.
+    (A fine pixel is one photosite of the 48-megapixel sensor.  A 1x pixel is two of them wide.)  The project's own sum for a 14 Pro's lens in focus (E39, ../../real2x/optics.txt, computed)
+    gives 0.49 at 1x and 0.97 at 2x, twice exactly.  So the careful 2x glass is the computed one, and the careful 1x glass is 2.4 times the computed one.
+      - The one fair pair in the lists: 1x with 1.2 read 0 of 5, and 2x with the same glass (2.4 fine pixels) read 0 of 4.  No difference.
+      - The other fair pair, 1x with the glass of the careful 2x lens (0.5 of a 1x pixel), was never run.
+      - ../quad-test.txt (simulated) says what to expect in brightness: with the same glass, half the contrast is left at 0.148 cycles a fine pixel at 1x and at 0.143 at 2x, and a tenth at
+        0.229 and 0.226.  In this pretend camera 2x then shows no more fine detail than 1x, and its colour is blurred a second time besides.
+    README says "The whole gain over 1x rests on that", and names 2.4.  It says so far down, and not that one phone has one lens.
+    For the other side: real 1x photos measured in E38 were 0.7 to 1.3 pixels soft all in, best guess 1.0, so 1.2 before the filling-in is inside that range, at its soft end.  If the phone makes a 1x photo
+    soft after the sensor (in joining four photosites, or in its clean-up), 2x can really win.  Nobody has shown that it does.
+    To run: "pro1 1 careful all mid=0.5 side=0.9" on the holds 6001, 6011, 6021, 6031, and the likely lens at 1x (mid=0.5 side=0.8, ordinary pattern).
+
+ 2. "The 1x camera from the same place read nothing" is narrower than it sounds.  It is p100, one photo, the careful lens, every flaw, 12 megapixels, five holds and one more in part F.  2x had four kinds
+    of lens, k100 and sets of three photos; 1x had none of these.  Older lists of this project did read about 100,000 bytes at 1x and 12 megapixels from about 20 cm (all simulated, other pretend cameras, fewer
+    flaws): ../../final/results/counts.jsonl has k100 on the exact MacBook read from one photo with the typical lens (7 rounds) and with the careful lens (60 rounds), and on a tablet from three.
+
+ 3. 24 megapixels.  README says it in "The answer": a 15 or later saves 24 megapixels at 1x unless told otherwise, and such photos did nearly as well (10 of 11).  But the bullet "The 1x camera ... read nothing"
+    and the row of part F "the same at 1x, 12 megapixels" do not say that a 15, 16, 17 or Air does not save 12 at 1x by default.  So "1x fails" is about the 14 Pro.  For the later phones the rival
+    is the 24-megapixel photo, and against it the gain of 2x is 0.04 to 0.09 at the first look, and one line (usual MacBook, 15 to Air).
+
+ 4. "No 2x photo ... of a chart or a screen was found.  No lab or review gives a number", and in ../sources.txt "He gives pictures, not numbers".  Not right for BRIGHTNESS.
+    That page (14 Pro, April 2023, https://dprevived.com/t/full-field-mtf-of-the-48mp-camera-of-iphone-14-pro/2043/) has maps of the contrast kept over the whole photo of a test chart, with a scale of
+    colours that has numbers on it.  MEASURED BY ITS AUTHOR, READ OFF THE MAP BY EYE BY ME, to about 0.05:
+      - 2x photo (12-megapixel raw file, green) at 200 cycles a mm, which is 0.244 cycles a fine pixel: 0.75 to 0.80 at its best, 0.65 to 0.75 over the middle, about 0.5 farther out, 0.25 to 0.35 in the
+        softest corner.  At that fineness the pretend lenses keep 0.32 (likely), 0.11 (honest), 0.07 (careful), 0.02 (soft).
+      - 48-megapixel file at 140 cycles a mm, 0.171 cycles a fine pixel: 0.65 to 0.70 in the middle, 0.25 to 0.5 over most of the rest, 0.15 to 0.25 in the softest band.  Pretend: 0.65, 0.44, 0.34, 0.19.
+    So that real 2x photo was much sharper in brightness than the careful lens, even in its softest corner.  This speaks FOR the claim, and README leaves it out.
+    Its limits: one phone, a raw file that he says had been sharpened, a big black and white chart from an ordinary distance.  Not from 20 cm, not a screen, not an ordinary HEIC, and nothing about colour.
+    README's first line, that nobody has measured a 2x photo FROM 20 CM, stands.
+
+ 5. Two hints on the sharpness of real 2x photos.  README names three and leaves out the only pair taken from one place (E39, a 17 Pro Max, grass): after its own check that pair allows anything from 1.0
+    to 2.5 times as soft, and its 2x photo had about as much contrast as the 1x.  And the 14 Pro "pair" that gives 1.2 is not a pair from one place: 1x photos from 22 to 25 cm against 2x photos from 45 to 50 cm.
+
+ 6. "It needs more slow rounds on a usual MacBook and a phone" (24 megapixels).  On the usual MacBook the kind way took 6 rounds and 2x took 7, so fewer.  True for the phone (16 and 26 against 6) and for the harsh way (15).
+
+ 7. "The code's corners are only 12 to 15 degrees off the axis at 2x".  In the count they are 11 to 16 on small screens and 16 to 18 on the monitor.  Small, and it changes nothing.
+
+ 8. The lines "1 cm nearer", "1 cm farther" and "1.5 cm" are not quite that.  The hold's own miss, up to 5 mm by chance, comes on top: the screen was 11.6 mm, 8.4 mm and 18.4 mm out of focus.
+    README names only 1 and 1.5 cm.  In the same way "50 nits" on the tablet hold was 61.
+
+ 9. ../results.txt, which README calls "Every trial in one table", was made before the last lines came: it has 2 of the 8 lines of count-three.jsonl and none of more.jsonl.  ../colours.txt lacks the later trials too.
+
+10. ../more.jobs says the result of the three photos was "not known" when it was written (00:50:47).  One of its lines had come back at 00:45:47.  It changes nothing that can be seen.
+
+11. ../sources.txt leaves out that the TidBITS page, in its own list of when a 16 Pro changes to the other camera, names 1x, 3x and 5x and not 2x.  Its pictures do show a 2x photo made that way.
+
+Known, not counted as a fault: parts P and Q of ../more.jobs.  Three of four lines are there now.  With colour edges as wide as the middle of the real readings (colour=2.2) the tablet was read
+(3 rounds), the usual MacBook and the phone were not.  So 1 of 3, where the same holds without it gave 3 of 3.  That belongs near the top of README: it weakens the claim.
+
+B. WHAT STANDS
+
+ 1. Every line of count, count-three, break and big is there, once, none stopped, none with wrong bytes.  55, 8, 35 and 13 lines; 30, 5, 22 and 12 read.
+ 2. Every table of README agrees with the files: parts A to H, K to O, the 35 lines of one flaw, the three photos, the colours, the times.  (One rounding: 0.5752 is printed as 0.57.)
+ 3. Each list was written before it was run, by the times of the files (UTC): count 08:51:34, first photo 08:52:46.  break 12:11:17, first result 18:30:24.  big 12:11:30, 17:43:46.  count-three 00:34:44, 00:45:47.
+    more 00:50:47, 01:30:20.  Git proves it for break and big (stored with no results, unchanged since).  For count, count-three and more there is only the file time: they were stored together with results.
+    ../trial.py was changed at 08:54:28, after the first two reads of the count.  Photo 6001 made again with the changed file is the same byte for byte.
+    count-three.jobs follows from its rule: made again here, it is the same list.
+ 4. All 103 single photos were drawn again here from their seeds alone, by sums written afresh: distance, tip, turn, place, hand, focus, noise and blur agree with what the trials say, to the last figure printed.
+    1x, 2x and 24 megapixels stand in the same place with the same light and hand for one seed.
+ 5. Focal length: 6.86 mm over 1.22 um is 5623 fine pixels, 6.765 mm is 5545; 5600 is used.  5.96 mm over 1.0 um is 5960.  Camera pixels to a cell from 20 cm: 6.6 on the exact MacBook when the lens has moved out to focus,
+    6.35 without.  At 1x half of it.  The trials have 3 to 4% less than a real phone, as README says.
+ 6. Noise: about 42 lux on the sensor, about 1200 electrons on a photosite at white in 1/120 s, noise 0.029 of white, and half that for a 1x pixel.  Worked out from photons, not from the project's 2350, it is the same.
+ 7. Focus: the phone 1 cm nearer than the focus costs a blur of 1.5 fine pixels, 2 cm 3.1, and half of that in 1x pixels.
+ 8. Room: from 20 cm the 2x photo shows 98 to 105 mm across its short side and the code is 62 to 85 mm on the small screens, so 0.7 to 2 cm to spare on each side.  On a 24-inch monitor (103 mm) there is none: the trial stands back.
+ 9. No leak found.  Two kept photos were copied alone into an empty folder and read with nothing else given, while every file that was opened was written down: the photo, the reader's own code, Python's libraries, a temporary folder
+    and the output.  Both came out byte for byte right (100,128 bytes each).  The photo file carries no notes of its own but a colour profile.  Not airtight: in ../trial.py the true bytes lie one folder above the photo.  Nothing opens them.
+10. Sources opened, twelve pages.  Apple's (newsroom September 2022, 119916, 111831, 121031, the WWDC2026 talk 304), the camera app maker's reviews (14 Pro, 15 Pro Max, 17 Pro), DPReview (two), TidBITS and the chart page say what
+    ../sources.txt says, but for A4 and A11.
+
+C. NOT CHECKED
+
+ - No photo was made.  Whether 1x with the same glass reads p100 is the first thing to run.
+ - Colour.  About nine searches and pages: no measured sharpness in COLOUR was found for any iPhone at 2x or 48 megapixels, nor for a sensor of this kind.  It is still the open question.
+ - The real photos behind ../chart.txt were not measured again; only the sums on its numbers were.
+ - The numbers read off the chart page's maps are by eye.  Its test distance is not given in words.
+ - ../star.py, ../colour-more.py and ../quad-test.py were read, not run.
+ - Whether the lens model (one round blur, a flat plane of focus) is like a phone's at 20 cm.
+ - The other sources of ../sources.txt were not opened.
+
+
+PART 2.  WHAT numbers-again.py PRINTS ("README" is what README.md says, "files" what comes out of the result files)
+
+1. IS EVERY LINE OF EVERY LIST THERE, ONCE?
+  count.jobs        55 lines (55 different), 55 results; without a result: none; twice: none; not in the list: none; stopped by a signal or for time: 0; wrong bytes: 0; reader ['desk']
+  count-three.jobs  8 lines (8 different), 8 results; without a result: none; twice: none; not in the list: none; stopped by a signal or for time: 0; wrong bytes: 0; reader ['desk']
+  break.jobs        35 lines (35 different), 35 results; without a result: none; twice: none; not in the list: none; stopped by a signal or for time: 0; wrong bytes: 0; reader ['desk']
+  big.jobs          13 lines (13 different), 13 results; without a result: none; twice: none; not in the list: none; stopped by a signal or for time: 0; wrong bytes: 0; reader ['desk']
+  more.jobs         4 lines (4 different), 3 results; without a result: ['6021 k100 tablet pro2 1 careful all colour=3']; twice: none; not in the list: none; stopped by a signal or for time: 0; wrong bytes: 0; reader ['desk']
+  count-three.jobs by its rule (parts A, C and F, a 2x camera, not read from one photo), made again here: the same
+  agrees   lines of count.jsonl that results.txt shows ("every trial in one table"): README 55; files 55
+  DIFFERS  lines of count-three.jsonl that results.txt shows ("every trial in one table"): README 2; files 8
+  agrees   lines of break.jsonl that results.txt shows ("every trial in one table"): README 35; files 35
+  agrees   lines of big.jsonl that results.txt shows ("every trial in one table"): README 13; files 13
+  DIFFERS  lines of more.jsonl that results.txt shows ("every trial in one table"): README 0; files 3
+
+2. THE ANSWER AND THE COUNT
+  agrees   photos or sets, read: README (55, 30); files (55, 30)
+  agrees   part A, all: README 12 of 15; files 12 of 15
+  agrees   part B: README 0 of 5; files 0 of 5
+  agrees   part C: README 3 of 6; files 3 of 6
+  agrees   A exact pro2: README 2 of 2|0.77 to 0.82|0|5.8; files 2 of 2|0.77 to 0.82|0|5.8
+  agrees   A usual pro2: README 3 of 3|0.56 to 0.57|5 to 7|5.2 to 5.5; files 3 of 3|0.56 to 0.57|5 to 7|5.2 to 5.5
+  agrees   A tablet pro2: README 3 of 3|0.65 to 0.74|1 to 2|5.1 to 5.2; files 3 of 3|0.65 to 0.74|1 to 2|5.1 to 5.2
+  agrees   A phone pro2: README 2 of 3|0.46 to 0.61|4 to 6|4.3 to 4.5; files 2 of 3|0.46 to 0.61|4 to 6|4.3 to 4.5
+  agrees   A laptop pro2: README 0 of 2|0.62 to 0.64|-|4.9; files 0 of 2|0.62 to 0.64|-|4.9
+  agrees   A desk24 pro2: README 2 of 2|0.83 to 0.86|0|6.8; files 2 of 2|0.83 to 0.86|0|6.8
+  agrees   B exact pro1: README 0 of 1|0.33|-|2.9; files 0 of 1|0.33|-|2.9
+  agrees   B usual pro1: README 0 of 1|0.21|-|2.6; files 0 of 1|0.21|-|2.6
+  agrees   B tablet pro1: README 0 of 1|0.25|-|2.5; files 0 of 1|0.25|-|2.5
+  agrees   B phone pro1: README 0 of 1|-|-|2.2; files 0 of 1|-|-|2.2
+  agrees   B desk24 pro1: README 0 of 1|0.54|-|3.4; files 0 of 1|0.54|-|3.4
+  agrees   C exact pro2: README 1 of 1|0.66|2|5.8; files 1 of 1|0.66|2|5.8
+  agrees   C usual pro2: README 0 of 1|0.43|-|5.2; files 0 of 1|0.43|-|5.2
+  agrees   C tablet pro2: README 1 of 1|0.57|5|5.1; files 1 of 1|0.57|5|5.1
+  agrees   C phone pro2: README 0 of 1|0.44|-|4.5; files 0 of 1|0.44|-|4.5
+  agrees   C laptop pro2: README 0 of 1|0.45|-|4.9; files 0 of 1|0.45|-|4.9
+  agrees   C desk24 pro2: README 1 of 1|0.84|0|6.8; files 1 of 1|0.84|0|6.8
+  agrees   D usual pro2 likely: README 1 of 1|0.69|1|5.2; files 1 of 1|0.69|1|5.2
+  agrees   D desk24 pro2 likely: README 0 of 1|0.74|-|6.8; files 0 of 1|0.74|-|6.8
+  agrees   D usual pro2 honest: README 0 of 1|0.58|-|5.2; files 0 of 1|0.58|-|5.2
+  agrees   D tablet pro2 honest: README 1 of 1|0.83|0|5.1; files 1 of 1|0.83|0|5.1
+  agrees   D phone pro2 honest: README 1 of 1|0.68|10|4.5; files 1 of 1|0.68|10|4.5
+  agrees   F usual plain2 careful all: README 1 of 1|0.54|9|5.4; files 1 of 1|0.54|9|5.4
+  agrees   F tablet plain2: README 1 of 1|0.73|1|5.3; files 1 of 1|0.73|1|5.3
+  agrees   F phone plain2 careful all: README 1 of 1|0.65|3|4.8; files 1 of 1|0.65|3|4.8
+  agrees   F laptop plain2: README 0 of 1|0.71|-|5.2; files 0 of 1|0.71|-|5.2
+  agrees   F usual plain1: README 0 of 1|0.21|-|2.7; files 0 of 1|0.21|-|2.7
+  agrees   F usual plain2 careful all near=150: README 0 of 1|0.59|-|6.5; files 0 of 1|0.59|-|6.5
+  agrees   F phone plain2 careful all near=150: README 1 of 1|0.80|0|6.3; files 1 of 1|0.80|0|6.3
+  agrees   G exact pro2: README 1 of 1|0.91|0|5.8; files 1 of 1|0.91|0|5.8
+  agrees   G usual pro2: README 1 of 1|0.64|4|5.2; files 1 of 1|0.64|4|5.2
+  agrees   G tablet pro2: README 1 of 1|0.87|0|5.1; files 1 of 1|0.87|0|5.1
+  agrees   G phone pro2: README 1 of 1|0.69|4|4.5; files 1 of 1|0.69|4|4.5
+  agrees   D exact, tablet, phone, laptop, likely: README 4 of 4|0.79 to 0.93|0|4.5 to 5.8; files 4 of 4|0.79 to 0.93|0|4.5 to 5.8
+  agrees   E: README 0 of 6|0.20 to 0.46|-|4.5 to 6.0; files 0 of 6|0.20 to 0.46|-|4.5 to 6.0
+  agrees   H (first look of the last photo of each set): README 0 of 3|0.19 to 0.31|-|4.5 to 5.2; files 0 of 3|0.19 to 0.31|-|4.5 to 5.2
+  distances in the count, mm, 2x: 202 to 227 with every lens but bad; 204 to 257 with bad; 156 to 183 with near=150.  README, over the table: "20 to 23 cm away"
+  DIFFERS  the code's corner off the axis, 2x, degrees: 11 to 16 on small screens, 16 to 18 on the monitor.  README: "only 12 to 15 degrees off the axis at 2x"
+  agrees   seconds, part A, first look enough: README 45 to 76; files 45 to 76
+  seconds, part A, read after slow rounds, the longest: 421  README: "up to seven minutes"
+
+3. THREE PHOTOS
+  agrees   6041 p100 laptop pro2 3 careful all cheap: README yes|3|484; files yes|3|484
+  agrees   6042 p100 laptop pro2 3 careful all cheap: README yes|2|333; files yes|2|333
+  agrees   6032 p100 phone pro2 3 careful all: README yes|20|837; files yes|20|837
+  agrees   6065 p100 laptop plain2 3 careful all cheap: README yes|0|154; files yes|0|154
+  agrees   6062 p100 usual plain2 3 careful all near=150: README yes|1|362; files yes|1|362
+  agrees   6011 p100 usual pro2 3 soft all: README no|-|959; files no|-|959
+  agrees   6031 p100 phone pro2 3 soft all: README no|-|480; files no|-|480
+  agrees   6041 p100 laptop pro2 3 soft all cheap: README no|-|534; files no|-|534
+  agrees   soft lens, three photos together, where the slow rounds ended: README 0.50 to 0.53; files 0.50 to 0.53
+    (the highest figure in those reads, from an early step, was 0.53 to 0.59, still under the 0.668 that is needed)
+  agrees   careful lens, from one photo or three: README Pro 15 of 15, plain 6 of 6; files Pro 15 of 15, plain 6 of 6
+  so with the count's own rule (one photo, and three where one failed): careful 16 of 21 from one photo, 21 of 21 in the end; soft 3 of 6 from one, 3 of 6 in the end
+
+4. ONE THING AT A TIME
+  agrees   lines, read: README (35, 22); files (35, 22)
+  agrees   6021 tablet pro2 mid=1.5 side=2.25: README yes 2 0.64; files yes 2 0.64
+  agrees   6001 exact pro2 mid=1.5 side=2.25: README yes 1 0.72; files yes 1 0.72
+  agrees   6021 tablet pro2 mid=2.0 side=3.0: README no - 0.41; files no - 0.41
+  agrees   6001 exact pro2 mid=2.0 side=3.0: README yes 4 0.53; files yes 4 0.53
+  agrees   6021 tablet pro2 mid=2.4 side=3.6: README no - 0.30; files no - 0.30
+  agrees   6001 exact pro2 mid=2.4 side=3.6: README no - 0.36; files no - 0.36
+  agrees   6011 usual pro2 mid=2.4 side=3.6: README no - 0.23; files no - 0.23
+  agrees   6031 phone pro2 mid=2.4 side=3.6: README no - 0.18; files no - 0.18
+  agrees   6021 tablet pro2 nits=100: README yes 1 0.72; files yes 1 0.72
+  agrees   6021 tablet pro2 nits=50: README yes 3 0.69; files yes 3 0.69
+  agrees   6001 exact pro2 nits=50: README yes 2 0.74; files yes 2 0.74
+  agrees   6021 tablet pro2 nits=25: README no - 0.62; files no - 0.62
+  agrees   6001 exact pro2 nits=25: README no - 0.66; files no - 0.66
+  agrees   6021 tablet pro2 quad=0: README yes 0 0.82; files yes 0 0.82
+  agrees   6021 tablet pro2 colour=0: README yes 0 0.81; files yes 0 0.81
+  agrees   6021 tablet pro2 colour=3: README no - 0.47; files no - 0.47
+  agrees   6001 exact pro2 colour=3: README yes 5 0.56; files yes 5 0.56
+  agrees   6021 tablet pro2 shake=2: README yes 1 0.74; files yes 1 0.74
+  agrees   6021 tablet pro2 shake=4: README yes 1 0.74; files yes 1 0.74
+  agrees   6001 exact pro2 shake=4: README yes 0 0.83; files yes 0 0.83
+  agrees   6021 tablet pro2 near=250: README no - 0.50; files no - 0.50
+  agrees   6001 exact pro2 near=250: README yes 3 0.63; files yes 3 0.63
+  agrees   6021 tablet pro2 near=300: README no - 0.32; files no - 0.32
+  agrees   6001 exact pro2 near=300: README no - 0.44; files no - 0.44
+  agrees   6021 tablet pro2 miss=10: README yes 4 0.58; files yes 4 0.58
+  agrees   6021 tablet pro2 miss=-10: README yes 2 0.65; files yes 2 0.65
+  agrees   6001 exact pro2 miss=15: README no - 0.41; files no - 0.41
+  agrees   6021 tablet pro2 loose=1: README yes 1 0.73; files yes 1 0.73
+  agrees   6021 tablet pro2 sharpen=1.5: README yes 0 0.75; files yes 0 0.75
+  agrees   6021 tablet pro2 nr=3: README yes 1 0.74; files yes 1 0.74
+  agrees   6021 tablet pro2 quality=40: README no - 0.59; files no - 0.59
+  agrees   6011 usual pro2 quad=0: README yes 2 0.64; files yes 2 0.64
+  agrees   6011 usual pro2 colour=0: README yes 3 0.63; files yes 3 0.63
+  agrees   6011 usual pro2 mid=0.7 side=1.1: README yes 12 0.57; files yes 12 0.58
+  agrees   6063 tablet plain2 site=.7 open=2.6: README yes 1 0.73; files yes 1 0.73
+  the file at quality 40: 0.43 million bytes, 0.33 of the 1.30 at 60 (README: a third, 0.43)
+  hand four times as fast: smear 3.11 and 3.87 fine pixels (README: 3 to 4)
+  what the names stand for, once the hold's own chance is added (the trials draw the focus within 5 mm and the light within a quarter):
+    p100 tablet pro2 1 careful all miss=10: focused +11.6 mm behind the screen, blur in the middle 1.67
+    p100 tablet pro2 1 careful all miss=-10: focused -8.4 mm behind the screen, blur in the middle 1.43
+    p100 exact pro2 1 careful all miss=15: focused +18.4 mm behind the screen, blur in the middle 2.15
+    p100 tablet pro2 1 careful all: noise 0.0262, which is a white of 245 nits
+    p100 tablet pro2 1 careful all nits=100: noise 0.0371, which is a white of 122 nits
+    p100 tablet pro2 1 careful all nits=50: noise 0.0525, which is a white of 61 nits
+    p100 tablet pro2 1 careful all nits=25: noise 0.0742, which is a white of 31 nits
+    p100 exact pro2 1 careful all: noise 0.0296, which is a white of 192 nits
+    p100 exact pro2 1 careful all nits=50: noise 0.0592, which is a white of 48 nits
+    p100 exact pro2 1 careful all nits=25: noise 0.0837, which is a white of 24 nits
+
+5. 24 AND 48 MEGAPIXELS
+  agrees   K: README 2 of 2; files 2 of 2
+           exact 0.82 read 0 rounds, tablet 0.74 read 1 rounds
+  agrees   L: README 4 of 4; files 4 of 4
+           exact 0.77 read 0 rounds, tablet 0.70 read 1 rounds, usual 0.52 read 6 rounds, phone 0.55 read 16 rounds
+  agrees   M: README 4 of 4; files 4 of 4
+           exact 0.76 read 0 rounds, tablet 0.66 read 2 rounds, usual 0.50 read 15 rounds, phone 0.53 read 26 rounds
+  agrees   N: README 1 of 1; files 1 of 1
+           tablet 0.65 read 2 rounds
+  agrees   O: README 1 of 2; files 1 of 2
+           tablet 0.68 read 2 rounds, usual 0.49 not read 24 rounds
+  agrees   24 megapixels, all: README 10 of 11; files 10 of 11
+  agrees   24 against 2x at the first look, less by: README 0.04 to 0.09; files 0.04 to 0.09
+  DIFFERS  slow rounds, 2x / kind / harsh: usual MacBook 7 / 6 / 15; phone 6 / 16 / 26.  README: "It needs more slow rounds on a usual MacBook and a phone"
+
+6. THE FIRST LOOK BY COLOUR (colours.txt)
+  agrees   2x exact, red, green, blue: README 0.71 to 0.77, 0.96 to 0.99, 0.64 to 0.69; files 0.71 to 0.77, 0.96 to 0.99, 0.64 to 0.69
+  agrees   2x tablet, red, green, blue: README 0.57 to 0.66, 0.91 to 0.99, 0.48 to 0.58; files 0.57 to 0.66, 0.91 to 0.99, 0.48 to 0.58
+  agrees   2x usual, red, green, blue: README 0.51 to 0.52, 0.71 to 0.72, 0.46; files 0.51 to 0.52, 0.71 to 0.72, 0.46
+  agrees   2x phone, red, green, blue: README 0.33 to 0.47, 0.79 to 0.96, 0.26 to 0.39; files 0.33 to 0.47, 0.79 to 0.96, 0.26 to 0.39
+  agrees   1x tablet, red, green, blue: README 0.18, 0.46, 0.12; files 0.18, 0.46, 0.12
+  agrees   1x exact, red, green, blue: README 0.25, 0.58, 0.16; files 0.25, 0.58, 0.16
+  so on a MacBook at its usual setting GREEN, which carries the brightness, brings only 0.71 to 0.72 of its bits (0.78 with the likely lens), not 0.91 to 0.99 as on a tablet: there it is not colour alone
+
+7. MORE.JOBS, as far as it has come (README: "not back yet")
+  6021 p100 tablet pro2 1 careful all colour=2.2: yes, first look 0.62, at its best 0.80, 3 rounds
+  6011 p100 usual pro2 1 careful all colour=2.2: no, first look 0.47, at its best 0.56, 6 rounds
+  6031 p100 phone pro2 1 careful all colour=2.2: no, first look 0.49, at its best 0.48, 6 rounds
+
+8. GEOMETRY, LIGHT AND NOISE, WORKED OUT AGAIN.  COMPUTED from published sizes
+  a page pixel, mm, from the screens' pixels to the inch: exact 0.2268 (trial.py 0.2268), usual 0.1974 (trial.py 0.1975), tablet 0.1924 (trial.py 0.1924), phone 0.1657 (trial.py 0.1657), laptop 0.1799 (trial.py 0.1799), desk24 0.2744 (trial.py 0.2745)
+  14 Pro: 5623 fine pixels far away, 5823 when the lens has moved out to focus at 200 mm; trial.py has 5600.  Opening 3.85 mm
+    camera pixels to a cell, lens moved out, at 2x (at 1x): 20 cm exact 6.60 (3.30), usual 5.75 (2.87), tablet 5.60 (2.80), phone 4.82 (2.41); 22 cm exact 5.98 (2.99), usual 5.21 (2.60), tablet 5.08 (2.54), phone 4.37 (2.19); 25 cm exact 5.24 (2.62), usual 4.57 (2.28), tablet 4.45 (2.23), phone 3.83 (1.92)
+    out of focus, blur (sigma, fine pixels) with the lens focused at 200 mm: phone at 195 mm 0.72, phone at 190 mm 1.48, phone at 185 mm 2.27, phone at 180 mm 3.12, phone at 210 mm 1.34.  In 1x pixels half of that
+    a white of 200 nits, 1/120 s: 42 lux on the sensor, 4779 photons on a photosite; a green one that gives an electron for a quarter of them: 1195, noise 0.0289 of white, half that at 1x
+    the 2x photo shows 138 x 104 mm from 200 mm; the code is 85 (exact), 74 (usual), 72 (tablet), 62 (phone), 67 (laptop), 103 (desk24) mm; to spare on each of the short sides: 9, 15, 16, 21, 18, 0 mm
+  15, 16, 17 Pro: 5545 fine pixels far away, 5739 when the lens has moved out to focus at 200 mm; trial.py has 5600.  Opening 3.80 mm
+    camera pixels to a cell, lens moved out, at 2x (at 1x): 20 cm exact 6.51 (3.25), usual 5.67 (2.83), tablet 5.52 (2.76), phone 4.75 (2.38); 22 cm exact 5.90 (2.95), usual 5.13 (2.57), tablet 5.00 (2.50), phone 4.31 (2.15); 25 cm exact 5.17 (2.59), usual 4.50 (2.25), tablet 4.39 (2.19), phone 3.78 (1.89)
+    out of focus, blur (sigma, fine pixels) with the lens focused at 200 mm: phone at 195 mm 0.70, phone at 190 mm 1.44, phone at 185 mm 2.21, phone at 180 mm 3.03, phone at 210 mm 1.30.  In 1x pixels half of that
+    a white of 200 nits, 1/120 s: 42 lux on the sensor, 4784 photons on a photosite; a green one that gives an electron for a quarter of them: 1196, noise 0.0289 of white, half that at 1x
+    the 2x photo shows 141 x 105 mm from 200 mm; the code is 85 (exact), 74 (usual), 72 (tablet), 62 (phone), 67 (laptop), 103 (desk24) mm; to spare on each of the short sides: 10, 16, 17, 22, 19, 1 mm
+  15, 16, 17, Air: 5960 fine pixels far away, 6143 when the lens has moved out to focus at 200 mm; trial.py has 5960.  Opening 3.72 mm
+    camera pixels to a cell, lens moved out, at 2x (at 1x): 15 cm exact 9.38 (4.69), usual 8.17 (4.08), tablet 7.96 (3.98), phone 6.85 (3.43); 20 cm exact 6.97 (3.48), usual 6.06 (3.03), tablet 5.91 (2.96), phone 5.09 (2.54); 22 cm exact 6.31 (3.16), usual 5.50 (2.75), tablet 5.36 (2.68), phone 4.61 (2.31); 25 cm exact 5.54 (2.77), usual 4.82 (2.41), tablet 4.70 (2.35), phone 4.05 (2.02)
+    out of focus, blur (sigma, fine pixels) with the lens focused at 200 mm: phone at 195 mm 0.73, phone at 190 mm 1.51, phone at 185 mm 2.32, phone at 180 mm 3.18, phone at 210 mm 1.36.  In 1x pixels half of that
+    a white of 200 nits, 1/120 s: 52 lux on the sensor, 4011 photons on a photosite; a green one that gives an electron for a quarter of them: 1003, noise 0.0316 of white, half that at 1x
+    the 2x photo shows 131 x 98 mm from 200 mm; the code is 85 (exact), 74 (usual), 72 (tablet), 62 (phone), 67 (laptop), 103 (desk24) mm; to spare on each of the short sides: 7, 12, 13, 18, 16, -2 mm
+  the least room between a corner of the code and the edge of the 2x photo in the count, as the trials say (10 cells were left on purpose), in cells and mm: exact 11 (2 mm), usual 14 (3 mm), tablet 39 (8 mm), phone 13 (2 mm), laptop 35 (6 mm), desk24 10 (3 mm)
+
+  The holds, drawn again here from the seeds alone, and every number the trials say of them: the greatest difference over all single photos
+    103 photos: m 0.005, mm 0.483, tilt 0.049, turn 0.049, off 0.048, hand 0.047, focus 0.047, noise 0.002, blur 0.005, corner 0.486   (m and blur in the photo's own pixels, mm, degrees, cells, mm a second, noise as a share)
+    seeds whose lines do not all have the same distance, tip, turn, place and focus: none  (9 holds were used more than once; 1x and 2x stand in the same place)
+
+9. IS THE 1x CAMERA TREATED FAIRLY?  The lens of a phone is the same piece of glass at 1x and at 2x, and here it stands in the same place
+  the lens blur (mid) in front of the sensor, in 1x pixels: careful 1x 1.2; careful 2x 1.0 / 2 = 0.5; likely 1x (never run) 1.0; likely 2x 0.5; soft 2x 0.75; bad 2x 1.0; "2.4" 1.2, the only 2x lines with the glass of part B
+  E39 (../../real2x/optics.txt, computed): a 14 Pro's lens in focus 0.49 at 1x and 0.97 at 2x, to 0.72 and 1.44 at the edge, twice exactly.  So the careful 2x glass is the computed one in focus, and the careful 1x glass is 2.4 times the computed one
+  brightness contrast that the pretend phones keep (../quad-test.txt, simulated), at the same fineness on the screen:
+     cycles a fine pixel      2x careful     1x through the glass of the 2x careful lens (0.5)     1x careful (1.2)
+     0.075                    (under the table) 0.92                                                0.63
+     0.100                    (under the table) 0.81                                                0.38
+     0.125                    (under the table) 0.62                                                0.17
+     0.150                    0.45              0.48                                                0.06
+     0.175                    (under the table) 0.43                                                0.02
+     0.200                    0.19              0.24                                                0.00
+     half the contrast left at 0.143             0.148                                               0.088
+     a tenth left at           0.226             0.229                                               0.140
+  README, "softer than the careful 1x lens, each in its own pixels":
+  agrees   likely, all of it as one blur, and against 1x: README (0.9, 0.9); files (0.91, 0.86)
+  agrees   honest, all of it as one blur, and against 1x: README (1.2, 1.1); files (1.16, 1.09)
+  agrees   careful, all of it as one blur, and against 1x: README (1.3, 1.2); files (1.31, 1.23)
+  agrees   soft, all of it as one blur, and against 1x: README (1.6, 1.5); files (1.62, 1.52)
+  agrees   bad, all of it as one blur, and against 1x: README (1.95, 1.8); files (1.95, 1.83)
+  lines at 1x and 12 megapixels in all lists of this folder: 6011 p100 usual pro1 1 careful all, 6001 p100 exact pro1 1 careful all, 6031 p100 phone pro1 1 careful all, 6021 p100 tablet pro1 1 careful all, 6051 p100 desk24 pro1 1 careful all cheap, 6062 p100 usual plain1 1 careful all
+  100,146 bytes (k100) from 1x photos at 12 megapixels from 20 cm in ../../final/results/counts.jsonl (another pretend camera, a still hand, fewer flaws):
+     exact, typical lens, 1 photo(s): read, 7 rounds
+     tablet, typical lens, 3 photo(s): read, 18 rounds
+     phone, typical lens, 3 photo(s): not read, 23 rounds
+     exact, careful lens, 1 photo(s): read, 60 rounds
+
+10. THE REAL PHOTOS (../chart.txt; measured by the maker of that file on photos others published)
+  agrees   eight 24-megapixel photos as one blur, fine pixels: README 0.8 to 1.3, middle 0.95; files 0.8 to 1.3, middle 0.95
+  agrees   colour edges, fine pixels: README 1.5 to 3.2, middle 2.6; files 1.5 to 3.3, middle 2.6
+  agrees   of how many readings, wider than 2.25: README 11 of 15; files 11 of 15
+  A map of one real 2x photo of a test chart (14 Pro, 12-megapixel raw file, one tester, published 24 April 2023; numbers.txt says where).  Its colour scale has numbers.  READ OFF BY EYE, to about 0.05:
+    2x photo at 200 lines a mm = 0.244 cycles a fine pixel: best part of the middle 0.78 (like one blur of 0.46), middle 0.68 (like one blur of 0.57), half way out 0.50 (like one blur of 0.77), softest corner 0.27 (like one blur of 1.06).  The pretend lenses keep there: likely 0.32, honest 0.11, careful 0.07, soft 0.02, bad 0.00
+    48-megapixel photo at 140 lines a mm = 0.171 cycles a fine pixel: middle 0.68 (like one blur of 0.82), most of the picture 0.42 (like one blur of 1.23), softest band 0.17 (like one blur of 1.75).  The pretend lenses keep there: likely 0.65, honest 0.44, careful 0.34, soft 0.19, bad 0.08
+    light alone at f/1.78 (diffraction, 0.55 um) keeps 0.75 at 200 lines a mm; the tester says the photo is "a tad beyond" that, so the phone sharpened it
+
+4 lines differ

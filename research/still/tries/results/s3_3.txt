@@ -1,0 +1,8 @@
+r35 linear, known cells only: info 0.3819
+r35 linear 0.3759
+round 0: known cells teach 0.3965
+round 1: known cells teach -0.2513
+round 2: known cells teach 0.1296
+round 3: known cells teach -0.0967
+rate 0.42: 20291 bytes READ after 2 rounds, 4 s [0.363, 0.66]
+rate 0.5: 24162 bytes no after 11 rounds, 15 s [0.161, 0.306, 0.307, 0.314, 0.318, 0.336, 0.321, 0.339, 0.339, 0.338, 0.325, 0.34]

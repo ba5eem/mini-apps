@@ -1,0 +1,32 @@
+# The third list, written down on 25 December 2026 before any line of it was run, when the second list was nearly done.
+# What was known then: with the likely lens every raw photo was read, from 5, 15 and 20 cm, but for one that the reader never finished (8002 with the 15 Pro's bend).  With the careful lens one raw
+# close-up at 1/120 s was never read (0 of 6), three of them 2 of 4, and one at 1/40 s was read in front of a phone and not in front of a usual Mac.  ../realcolour/README.md had come out:
+# colour=2.5 makes this camera's ordinary photos as soft in colour as the middle of the real ones (1.2 to 3.2).  Seeds from 8014 on are new holds.
+
+# K. Ordinary photos with colour=2.5
+8001 p100 usual close ordinary likely 1 colour=2.5
+8003 p100 exact close ordinary likely 1 colour=2.5
+8005 p100 tablet close ordinary likely 1 colour=2.5
+8007 p100 phone close ordinary likely 1 colour=2.5
+8009 p100 desk24 main13p ordinary likely 1 colour=2.5
+8012 p100 usual main20 ordinary likely 1 colour=2.5
+# L. The careful close-up with the time an app would set: 1/40 s
+8014 p100 tablet close raw careful 1 dead=0 time=.025
+8015 p100 exact close raw careful 1 dead=0 time=.025
+8001 p100 usual close raw careful 3 dead=0 time=.025
+8016 p100 usual close raw careful 3 dead=0 time=.025
+# M. 20 cm in front of small screens, more holds.  1/60 s where the lens is careful: longer would be too bright
+8017 p100 phone main20 raw likely 1 dead=0
+8018 p100 usual main20 raw likely 1 dead=0
+8011 p100 exact main20 raw careful 1 dead=0 time=.0167
+8019 p100 tablet main20 raw careful 1 dead=0 time=.0167
+8012 p100 usual main20 raw careful 3 dead=0 time=.0167
+8017 p100 phone main20 raw careful 3 dead=0 time=.0167
+# N. The nearest the other 1x cameras focus, in front of small screens: a 13 Pro from 15 cm, a 12 Pro from 12 cm.  1/120 s
+8020 p100 usual main13p raw careful 1 dead=0
+8021 p100 exact main12p raw careful 1 dead=0
+8022 p100 usual main12p raw careful 1 dead=0
+# O. The 15 Pro's bend once more, with the reader that does not stop for ever (read3.py)
+8002 p100 usual close raw likely 1 bendlike=15pro dead=0 reader=read3
+8001 p100 usual close raw likely 1 bendlike=15pro dead=0 reader=read3
+8005 p100 tablet close raw careful 3 bendlike=15pro dead=0 time=.025 reader=read3

@@ -1,0 +1,22 @@
+    2 s ==== 9015 g1 limit 0
+    7 s round 1: TRUE 0.6221, the code tells 0.2161, wrong 0.0872
+   13 s round 2: TRUE 0.6333, the code tells 0.2635, wrong 0.0797
+   37 s round 3: TRUE 0.6488, the code tells 0.3192, wrong 0.0693
+   43 s round 4: TRUE 0.6534, the code tells 0.3425, wrong 0.0665
+   48 s round 5: TRUE 0.6555, the code tells 0.3557, wrong 0.0655
+   72 s round 6: TRUE 0.6647, the code tells 0.3967, wrong 0.0591
+   78 s round 7: TRUE 0.6676, the code tells 0.4154, wrong 0.0577
+   83 s round 8: TRUE 0.6694, the code tells 0.4271, wrong 0.0569
+  107 s round 9: TRUE 0.6775, the code tells 0.4826, wrong 0.0506
+  112 s round 10: TRUE 0.6810, the code tells 0.5048, wrong 0.0486
+  118 s round 11: TRUE 0.6834, the code tells 0.5249, wrong 0.0470
+  142 s round 12: TRUE 0.6928, the code tells 0.5806, wrong 0.0401
+  147 s round 13: TRUE 0.6965, the code tells 0.6168, wrong 0.0378
+  152 s round 14: TRUE 0.7004, the code tells 0.6377, wrong 0.0356
+  176 s round 15: TRUE 0.7105, the code tells 0.7157, wrong 0.0284
+  181 s round 16: TRUE 0.7159, the code tells 0.7553, wrong 0.0245
+  186 s round 17: TRUE 0.7197, the code tells 0.7870, wrong 0.0217
+  210 s round 18: TRUE 0.7339, the code tells 0.9101, wrong 0.0077
+  215 s round 19: TRUE 0.7370, the code tells 1.0000, wrong 0.0000
+  215 s READ
+  215 s ==== 9015 g1 (True, 19, np.float64(0.6221033898530451), 0.9999949797891979)

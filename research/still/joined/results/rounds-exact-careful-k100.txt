@@ -1,0 +1,21 @@
+  saved at quality 60, 1.60 million bytes
+ec_k100 0 k100 301 --sub 2 --m 3.3 disc=1 red=1.2 blue=1.4 clean=1 --blur 1.2 --sharpen 0.6 --contrast 0.8 --quality 60 --noise 0.02 | {'m': 3.2938953448242927, 'rung': 'k100', 'turns': 0, 'agree': 0.8639238344449102, 'errs': [0.18460823064403628, 0.4096721692629621, 0.34340850964891884]}
+   24 s patch, look 3: carried 0.731; spreads off by [1.11, 0.91, 1.11] and [0.01, 0.012, 0.012], levels by [0.99, 1.0, 1.0], 30 steps, unsure [0.112, 0.045, 0.173]
+   48 s patch, look 6: carried 0.732; spreads off by [1.35, 0.91, 1.11] and [0.0, 0.01, 0.0], levels by [1.0, 1.0, 1.0], 24 steps, unsure [0.112, 0.045, 0.173]
+   68 s patch, look 9: carried 0.730; spreads off by [1.35, 0.91, 1.11] and [0.0, 0.004, 0.0], levels by [0.99, 1.0, 1.0], 23 steps, unsure [0.112, 0.046, 0.173]
+  103 s carried: 0.6850 (rate 0.7513) after look 1; spreads off by [1.11, 0.91, 1.0] and [0.0, 0.0, 0.036], levels by [0.97, 0.99, 0.92], 35 steps, unsure [0.094, 0.039, 0.147] | true: 0.6781, bits a cell [1.584, 2.714, 1.127]
+  149 s carried: 0.7047 (rate 0.7513) after look 2; spreads off by [1.22, 0.91, 1.0] and [0.0, 0.0, 0.057], levels by [1.0, 1.0, 1.0], 39 steps, unsure [0.084, 0.038, 0.14] | true: 0.6959, bits a cell [1.666, 2.731, 1.17]
+  201 s round 5: 3 of 60 groups finished, the code tells 0.193, 100 100 100 100 95 75 42 21 13 11 10 9 9 10 10 10 10 10 10 10 10 10 10 9 9 9 9 8 9 9 9 9 9 9 9 9 9 9 8 9 9 8 8 9 9 9 9 8 8 8 8 8 8 8 9 9 11 15 26 33
+  205 s spreads off by [1.22, 0.91, 1.11] and [0.0, 0.012, 0.064], levels by [1.0, 1.0, 0.97], 30 steps, unsure [0.067, 0.032, 0.119] true: 0.7393, bits a cell [1.762, 2.806, 1.346]
+  219 s round 10: 6 of 60 groups finished, the code tells 0.242, 100 100 100 100 100 100 99 89 65 37 19 13 11 11 11 11 11 11 11 11 11 11 10 10 9 9 9 9 9 9 9 9 9 9 9 9 10 9 9 9 9 8 9 9 9 9 9 9 9 8 8 8 9 9 9 10 14 20 36 45
+  222 s spreads off by [1.22, 0.91, 1.11] and [0.015, 0.014, 0.063], levels by [1.0, 1.0, 0.97], 25 steps, unsure [0.065, 0.031, 0.111] true: 0.7455, bits a cell [1.771, 2.816, 1.378]
+  269 s round 15: 9 of 60 groups finished, the code tells 0.334, 100 100 100 100 100 100 100 100 100 100 98 86 61 37 24 19 18 17 17 17 16 16 15 14 13 12 12 11 10 9 9 9 9 9 9 9 10 9 9 9 9 10 11 12 13 13 13 13 13 13 13 13 13 14 15 18 25 37 56 66
+  272 s spreads off by [1.35, 0.91, 1.11] and [0.025, 0.013, 0.057], levels by [1.0, 1.0, 0.98], 27 steps, unsure [0.061, 0.029, 0.1] true: 0.7689, bits a cell [1.808, 2.869, 1.474]
+  329 s round 20: 14 of 60 groups finished, the code tells 0.459, 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 98 88 66 43 30 24 22 20 19 18 17 16 16 16 16 16 16 16 16 16 17 17 16 15 15 15 14 14 15 16 17 16 16 16 16 16 16 17 18 22 31 50 73 91 98
+  333 s spreads off by [1.35, 0.91, 1.22] and [0.03, 0.0, 0.051], levels by [1.0, 1.0, 0.99], 26 steps, unsure [0.048, 0.025, 0.087] true: 0.7943, bits a cell [1.838, 2.936, 1.581]
+  403 s round 25: 28 of 60 groups finished, the code tells 0.677, 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 99 94 77 54 38 30 27 26 25 25 25 26 26 26 25 24 24 23 22 20 20 21 22 24 25 26 28 36 52 75 93 99 100 100 100 100 100 100
+  447 s spreads off by [1.35, 0.91, 1.22] and [0.033, 0.0, 0.048], levels by [1.0, 1.0, 1.0], 26 steps, unsure [0.036, 0.019, 0.061] true: 0.8289, bits a cell [1.876, 3.032, 1.723]
+  501 s round 30: 46 of 60 groups finished, the code tells 0.927, 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 99 95 83 65 51 44 42 43 46 52 65 83 95 99 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+  504 s spreads off by [1.11, 0.91, 1.22] and [0.0, 0.0, 0.049], levels by [1.0, 1.0, 1.01], 19 steps, unsure [0.014, 0.008, 0.034] true: 0.8602, bits a cell [1.913, 3.108, 1.86]
+  559 s all sums hold, the right bits
+  559 s ec_k100 k100 100146 bytes: READ after 32 rounds

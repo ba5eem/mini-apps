@@ -1,0 +1,35 @@
+What the harsher camera here rests on.  Looked up in December 2026.  PUBLISHED BY OTHERS unless a line says otherwise.  Trust as in ../sources.txt.
+
+FILLING IN THE COLOURS BEHIND THE 2x BUTTON
+  Two steps: first the blocks of four are turned into the ordinary pattern, then an ordinary filling in follows.
+    A maker of such sensors, of its 48-megapixel one: "integrates an on-chip 4-cell color filter array and hardware re-mosaic, which provides high quality, 48MP Bayer output in real time".   HIGH for that
+      sensor, which is not in an iPhone.   https://www.ovt.com/wp-content/uploads/2023/03/OV48B-PB-v1.4-WEB.pdf   (excerpt: the search engine's quotation)
+    A trade site: "an attempt is made to 'remosaic' the Quad Bayer output into Bayer-like data.  This process is imperfect."  The result "will not have the color resolution of a conventional
+      Bayer sensor with the same pixel count".   MIDDLE   https://www.dpreview.com/articles/4088675984/quad-bayer-vs-quad-pixel-af-what-they-are-how-they-work-and-how-they-differ/
+    Makers of free photo programs: "real time on-sensor processing to remosaic quad bayer to bayer CFA with varying success"; what such a pattern lets through is "much worse" than the ordinary
+      one's, so that filling it in "is guesswork"; learning programs are "likely used" for it.   MIDDLE to LOW   https://discuss.pixls.us/t/quad-bayer-demosaic-support/54436
+    So does Apple do it in two steps?  NOT FOUND.
+  What goes wrong.  A paper on such sensors: "Quad Bayer CFA is more susceptible to aliasing compared to the standard Bayer CFA"; "distracting false color bands"; "zippering on thin building
+      windows".  It says that there are "few studies" of filling in such a pattern, old way or new.   MIDDLE   https://ar5iv.labs.arxiv.org/html/2303.13571
+  How it is done in general: green first, along the edge and not across it, then red and blue as differences from green.  Textbook knowledge for the ordinary pattern.
+      https://www.ece.lsu.edu/gunturk/Topics/Demosaicking-1.pdf (excerpt)    camera.py does that for the blocks too.  The exact sums in remosaic() are MINE: no maker publishes its own.
+  "Pixels in pairs across" in several real photos of screens: seen by this project on photos others published (../../../log.md, E38).  Those were 1x photos.
+
+THE LENS
+  Flat pages from 20 cm.  A 16 Pro user: its 24 mm f/1.78 camera is "very poor ... especially on the corner" with a flat page from 20 cm, where the 13 Pro was "edge to edge sharp".  Another says the
+      2x crop comes from the sharpest part.   LOW, forum posts, excerpts   https://discussions.apple.com/thread/255790220   https://discussions.apple.com/thread/256157757
+      So the bowl in camera.py has a reason and no number.  bowl=1 is a lens that is sharp at one distance from itself in every direction; bowl=.3 is a third of that.  Both are GUESSES.
+
+LOOKED FOR, BECAUSE IT WOULD HAVE KILLED THE CLAIM: one tiny lens over each four photosites
+  Some sensors have it (Sony calls it 2x2 OCL).  Then the four see nearly the same spot of the screen and 2x would give hardly more than 1x.
+  Nothing found says that iPhones have it, and two finds speak against it.
+    TechInsights, 14 Pro: a "full-array Dual Photodiode feature is also confirmed to be in use in the new 48 MP sensor".   MIDDLE, a first look   https://www.techinsights.com/blog/apple-iphone-14-image-sensor-preliminary-analysis
+    TechInsights, 15: its main sensor has 1.00 um photosites "with Dual Photodiode (OctaPD)".   HIGH, excerpt   https://techinsights.com/ko/node/53989
+    Two light catchers inside every photosite are of use only if every photosite has a tiny lens of its own.  That last step is OUR REASONING, not a source.
+  So it was not put into camera.py.  A pair of real photos at 1x and 2x would show it.
+
+THE NOISE, THE LIGHT, THE SIZES
+  Those of ../sources.txt, part 5, by the sums of ../../other-camera/camera.py: 1,000 to 1,700 electrons for a white page of 150 to 250 nits, a noise of 2.4 to 3.1% of white on a green photosite.  COMPUTED.
+
+NOT FOUND
+  A number for the width of a colour edge in a real 2x photo, or for how strongly an iPhone smooths colour in one.  Any photo of a screen at 2x.  Nothing more than ../sources.txt, part 9, says.

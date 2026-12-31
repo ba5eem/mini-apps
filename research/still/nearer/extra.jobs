@@ -1,0 +1,8 @@
+exact wide_careful h 1 hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 note=extra
+usual wide_careful p100 1 tiltx=12 tilty=-9 rotate=4 shiftx=4 shifty=-4 m=5.2 nits=400 time=.025 speed=5 note=extra
+# not run yet:
+usual far_careful p100 1 hold=10 nits=400 time=.025 speed=5 vary=1 note=extra
+usual wide_careful h 1 hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 note=extra
+usual crop p100 1 hold=8 m=5.6 nits=400 time=.025 speed=5 vary=1 note=extra
+usual wide_careful p100 1 photos=3 hold=10 m=5.9 nits=150 time=.025 speed=5 note=extra
+usual wide_careful p100 1 kind=dng hold=10 m=5.9 nits=400 time=.025 speed=5 vary=1 note=extra

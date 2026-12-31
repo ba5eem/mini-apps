@@ -1,0 +1,60 @@
+# Written down on 25 December 2026 before any line of it was run.  Every line is run once and reported, read or not.  A line ended by signal 9 (no memory) is not a result and is run again.
+# SEED SIZE SCREEN WAY FORMAT LENS PHOTOS [name=value ...]: camera.py says what the words mean.  Seeds from 8001 on, which no list had before.
+# One SEED is one hold, one light, one hand and one set of bytes: lines with one SEED differ in nothing but FORMAT, LENS, the number of photos and what is named.
+# Open for 1/120 s in every line (time=.0083).  Before this list four photos were made to see that everything runs (seeds 7901 to 7904, dev.jsonl).  They are not counted.
+# The expectation, for later: the raw close-ups are read with the likely lens; careful ones partly from one photo and mostly from three; the main camera from 15 cm is read in front of the
+# monitor; from 20 cm in front of small screens not from one photo, perhaps from three.  Ordinary photos with colour=2.2 are read partly, with 3.2 mostly not.
+
+# A. The close-up, one raw photo, likely.  Two holds for each screen
+8001 p100 usual close raw likely 1
+8007 p100 phone close raw likely 1
+8005 p100 tablet close raw likely 1
+8003 p100 exact close raw likely 1
+8002 p100 usual close raw likely 1
+8008 p100 phone close raw likely 1
+8006 p100 tablet close raw likely 1
+8004 p100 exact close raw likely 1
+# B. The same holds, careful: a softer lens, a dimmer screen, more colour noise, colours mixed more
+8001 p100 usual close raw careful 1
+8007 p100 phone close raw careful 1
+8005 p100 tablet close raw careful 1
+8003 p100 exact close raw careful 1
+8002 p100 usual close raw careful 1
+8008 p100 phone close raw careful 1
+# C. Three raw photos of a hold, read together
+8001 p100 usual close raw careful 3
+8007 p100 phone close raw careful 3
+8005 p100 tablet close raw careful 3
+8003 p100 exact close raw careful 3
+8001 p100 usual close raw likely 3
+8007 p100 phone close raw likely 3
+# D. The ordinary photo of the same moments.  colour=2.2 unless named; 3.2 is what one measure found in the middle of the 14 Pro photos (../realcolour/waves/notes.md)
+8001 p100 usual close ordinary likely 1
+8007 p100 phone close ordinary likely 1
+8005 p100 tablet close ordinary likely 1
+8003 p100 exact close ordinary likely 1
+8001 p100 usual close ordinary likely 1 colour=3.2
+8007 p100 phone close ordinary likely 1 colour=3.2
+8005 p100 tablet close ordinary likely 1 colour=3.2
+8001 p100 usual close ordinary likely 3 colour=3.2
+8001 p100 usual close ordinary careful 1
+# E. The main camera of a 13 Pro from 15 cm in front of a cheap 24-inch monitor of 1920 x 1080
+8009 p100 desk24 main13p raw likely 1
+8010 p100 desk24 main13p raw likely 1
+8009 p100 desk24 main13p raw careful 1
+8010 p100 desk24 main13p raw careful 1
+8009 p100 desk24 main13p ordinary likely 1
+# F. The main camera of a 14 or 15 Pro from 20 cm in front of small screens: what a phone without a near 0.5x camera could do
+8011 p100 exact main20 raw likely 1
+8012 p100 usual main20 raw likely 1
+8013 p100 tablet main20 raw likely 1
+8011 p100 exact main20 raw likely 3
+8012 p100 usual main20 raw likely 3
+8013 p100 tablet main20 raw likely 3
+8011 p100 exact main20 ordinary likely 1
+# G. The bend that a 15 Pro writes down for its 0.5x camera, in place of our guess
+8002 p100 usual close raw likely 1 bendlike=15pro
+8008 p100 phone close raw likely 1 bendlike=15pro
+# H. The other code
+8001 k100 usual close raw likely 1
+8007 k100 phone close raw careful 1

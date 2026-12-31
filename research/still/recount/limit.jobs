@@ -1,0 +1,8 @@
+# Trials, not a count: photos of count.jobs that were not read, once more with LIMIT=4.  Written down on 25 December 2026 after count.jsonl was known and before any line of it was run.
+# Why: an ordinary photo with fewer than 5.2 camera pixels to a cell is judged the old way (../trust/README.md).  In these the phone's cells have 4.8 and the monitor's 5.0, so the newer steps never ran.
+9015 p100 desk24 main15 1 near-main15
+9010 p100 phone close 1 near-close
+9012 p100 phone close 1 near-close
+9015 p100 desk24 main15 1 near-main15 colour=2.2
+9010 p100 phone close 3 near-close colour=2.2
+9013 p100 desk24 main15 1 near-main15 colour=3.0

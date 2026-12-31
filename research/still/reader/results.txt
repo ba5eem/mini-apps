@@ -1,0 +1,76 @@
+EVERY TRIAL OF THE ONE READER.  All of it is SIMULATED: pretend photos, no real one.
+
+crooked = ../crooked/read.py, final = ../final/read.py, reader = read.py here (version e02e65, the first six letters of the SHA-256 of its three files).
+Both readers get the same photo files and nothing else.  yes: every byte came out right.  Nobody gave wrong bytes.
+carried: the share of the known cells' bits that the guesses carry, when the error-correcting code is first asked after the pixels were
+judged, and at best.  p100 needs 0.668 and k100 0.751.  Seconds on one core of a shared computer, so they are rough.
+Close: the 0.5x camera, about 5 cm.  20 cm: the main camera.
+"all" is what ../nearer/verify/harsh.py was made for: nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4.
+No run ended by signal 9.
+
+seed  size  screen  taken            photos  put in          reader   read  carried      rounds  seconds  most MB
+111   p100  usual   close            3       all time=.0083  reader   yes   0.651 0.757  4       566      1570
+114   p100  usual   close            3       all time=.0083  reader   yes   0.689 0.777  3       448      1565
+702   p100  usual   close            1       ripple=6        reader   yes   0.734 0.773  2       194      1250
+1001  p100  usual   close            1       nothing         crooked  yes   0.779 0.779  1       119      2968
+1001  p100  usual   close            1       nothing         reader   yes   0.814 0.814  1       163      1227
+1002  p100  usual   close            1       wave=12         crooked  yes   0.740 0.740  2       163      3015
+1002  p100  usual   close            1       wave=12         reader   yes   0.775 0.775  1       231      1250
+1003  p100  tablet  close            3       all time=.0083  crooked  yes   0.800 0.800  1       277      3820
+1003  p100  tablet  close            3       all time=.0083  reader   yes   0.722 0.897  3       323      1413
+1010  p100  usual   close            1       ripple=6        crooked  no    0.486 0.486  6       294      3097
+1010  p100  usual   close            1       ripple=6        reader   yes   0.760 0.760  1       241      1223
+1004  k100  usual   close            1       nothing         final    yes   0.791 0.791  3       241      1948
+1004  k100  usual   close            1       nothing         reader   yes   0.792 0.792  3       198      1252
+1005  k100  usual   close            1       wave=12         final    no    0.714 0.715  28      492      1962
+1005  k100  usual   close            1       wave=12         reader   yes   0.809 0.809  4       258      1219
+1006  k100  exact   20 cm, typical   1       nothing         final    yes   0.774 0.774  6       253      1947
+1006  k100  exact   20 cm, typical   1       nothing         reader   yes   0.774 0.774  7       180      1167
+1007  k100  tablet  20 cm, typical   3       nothing         final    yes   0.750 0.751  24      498      2407
+1007  k100  tablet  20 cm, typical   3       nothing         reader   yes   0.750 0.751  25      467      1397
+1008  k100  exact   20 cm, typical_raw 1       nothing         reader   yes   at once      0       45       741
+
+Not run here, but on the same photos (the same line about hold, blur and noise came out):
+  702, crooked: no, 0.463 at best, 6 rounds, 402 s         (../crooked/check/results.txt)
+  111, crooked: no, 0.611 at best, 14 rounds, 720 s        (../worst/results/four.jsonl)
+  114, crooked: yes, 0.635 at best, 8 rounds, 571 s        (../worst/results/five.jsonl)
+
+WHICH PHOTOS ARE FRESH.  The map was worked out on 702, 1002 and 1005, and the three-sigma rule was set while looking at them.  1001 was read
+once before the rest.  1003, 1004, 1006, 1007, 1008 and 1010 were first seen by the finished reader.  111 was picked because crooked had
+failed on it, and 114 because crooked had only just read it, so those two say nothing about how often it works.
+
+HOW FAR THE MAP WAS OFF BEFORE THE FIRST GUESS, in cells: on average (root of the mean square), and at the worst cell.  Green, against the
+places the pretend camera wrote down, a constant shift left out.
+                                   the four sides    crooked          reader
+  1001  no bend                                      0.046  0.10      0.039  0.08
+  1003  all, first of three                          0.096  0.18      0.095  0.17
+  1010  ripple=6, fresh photo                        not measured     0.063  0.22
+  1002  wave=12                    0.691  1.12       not measured     0.043  0.10
+  702   ripple=6                   0.762  1.38       0.577  5.65 *    0.065  0.30       and 0.058  0.51 at the very end
+                                                     * at its end, measured in ../crooked/check/
+  702, patches laid on a smooth surface: 0.679  4.28;  laid on the net: 0.067  0.30
+
+WHAT THE FAIR CHECK SAID (in sigmas: how many times its own doubt the gain is; kept from +3 on)
+  photo     search    search   order    order    order    order    net after
+            smooth    net      4        6        7        8        (3 times)
+  111 a     +36.8*    -6.9     -1.5     +7.9*    +2.3     +0.7     -4.2 +0.8 +1.9
+  111 b     +35.9*    -5.0     -0.9     +8.3*    +3.5*    -4.9     -2.5 +1.4 +2.4
+  111 c     +36.3*    -6.8     -2.6     +8.0*    +1.3     -0.4     -3.2 +1.4 +1.5
+  114 a     +35.0*    -5.8     -1.8     +8.2*    +1.1     -0.3     -2.2 +1.4 +2.8
+  114 b     +35.7*    -6.0     -2.5     +7.2*    +2.4     +1.2     -1.8 +2.1 +2.3
+  114 c     +35.0*    -5.4     -2.0     +8.7*    -0.1     -1.5     -2.7 -0.1 +0.8
+  702       +23.6*    +45.1*   +10.2*   +3.1*    +2.3     +2.5     +0.5 +1.3 +2.6
+  1001      +14.1*    -9.0     +13.9*   +0.0     -0.4     -1.3     -5.5 -3.6 -2.3
+  1002      +78.2*    +0.5     -        +12.0*   +2.2     +0.5     -3.7 -3.1 -2.4
+  1003 a    +37.6*    -6.0     -4.3     +13.2*   +2.7     +1.7     -3.5 -0.1 +1.5
+  1003 b    +37.4*    -5.4     -5.1     +12.5*   +1.4     +0.5     -4.9 -4.2 -3.1
+  1003 c    +37.8*    -8.3     -5.4     +13.5*   +2.1     +1.7     -2.9 -1.9 -1.3
+  1004      +11.6*    -7.4     +11.7*   +1.2     +0.4     -0.2     -5.1 -1.8 -0.6
+  1005      +75.4*    +2.9     -        +9.6*    +3.0*    -1.7     -4.5 -1.4 +0.0
+  1006      -3.4      -7.3     +17.8*   -1.6     -2.0     -2.2     -4.8 -3.9 -2.8
+  1007 a    -5.1      -9.4     +11.8*   -1.5     -1.5     -2.0     -4.1 -1.2 +0.1
+  1007 b    -2.9      -8.8     +12.8*   -0.2     +0.7     +0.3     -3.9 -1.0 +0.2
+  1007 c    -6.7      -10.3    +12.7*   -1.7     -1.9     -2.0     -4.2 -1.1 +0.3
+  1008      -4.8      -11.5    +23.0*   -1.3     -2.0     -2.7     -4.7 -5.6 -4.9
+  1010      +16.8*    +40.5*   +10.4*   +3.5*    +6.4*    +1.6     +0.3 +0.2 +1.2
+  * kept

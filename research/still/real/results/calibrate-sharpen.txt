@@ -1,0 +1,12 @@
+SIMULATED.  Pretend photos of known blur, measured by softness.py without being told.
+The last number before the first bar is what is left of the blur once the screen is taken off (see softness.py: off_the_screen).
+photo                    p  blur  total: middle  corner | with sharpening allowed: sigma, sharpening | H at .10 .15 .20 .25 .30  | screen grid: strength across, down, sigma at most
+heic sharpened 0.6    2.03   0.5    0.81   0.75  (42 tiles, 0.69-0.92) screen off 0.00 | 0.88 0.3 | 0.92 0.81 0.64 0.43 0.24 | 0.142 0.126 0.73  (pitch 2.06)
+heic sharpened 0.6    2.03   0.7    0.90   0.84  (42 tiles, 0.79-1.00) screen off 0.35 | 1.06 0.5 | 0.91 0.76 0.56 0.34 0.17 | 0.042 0.041 0.89  (pitch 2.06)
+heic sharpened 0.6    2.03   1.0    1.12   1.04  (42 tiles, 1.04-1.17) screen off 0.75 | 1.26 0.5 | 0.84 0.62 0.39 0.20 0.07 | -
+heic sharpened 1.2    2.03   0.5    0.66   0.61  (42 tiles, 0.53-0.79) screen off 0.00 | 0.90 0.8 | 1.00 0.94 0.77 0.52 0.29 | 0.199 0.179 0.68  (pitch 2.06)
+heic sharpened 1.2    2.03   0.7    0.76   0.67  (42 tiles, 0.63-0.86) screen off 0.00 | 1.02 0.9 | 0.98 0.88 0.68 0.43 0.21 | 0.057 0.057 0.86  (pitch 2.06)
+heic sharpened 1.2    2.03   1.0    0.98   0.89  (42 tiles, 0.88-1.04) screen off 0.48 | 1.24 1.0 | 0.92 0.74 0.49 0.25 0.09 | -
+heic sharpened 2      2.03   0.5    0.53   0.48  (42 tiles, 0.36-0.68) screen off 0.00 | 0.92 1.4 | 1.09 1.08 0.92 0.62 0.34 | 0.257 0.243 0.64  (pitch 2.06)
+heic sharpened 2      2.03   0.7    0.62   0.49  (42 tiles, 0.47-0.72) screen off 0.00 | 1.04 1.6 | 1.08 1.03 0.83 0.52 0.25 | 0.087 0.077 0.80  (pitch 2.06)
+heic sharpened 2      2.03   1.0    0.84   0.72  (42 tiles, 0.72-0.89) screen off 0.00 | 1.28 1.8 | 1.02 0.87 0.60 0.31 0.12 | -

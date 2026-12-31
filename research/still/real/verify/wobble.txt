@@ -1,0 +1,6 @@
+MEASURED from published photos of screens: how far the shown picture was still out of place inside a tile.
+iphone_1_0000_m.jpg                      12 tiles: wobble left 0.27 pixels (a tenth over 0.35); at a total sigma of 1.0 it can account for 0.04
+iphone_3_0049_m.jpg                      12 tiles: wobble left 0.19 pixels (a tenth over 0.26); at a total sigma of 1.0 it can account for 0.02
+iphone_2_0012_m.jpg                      17 tiles: wobble left 0.42 pixels (a tenth over 0.61); at a total sigma of 1.0 it can account for 0.09
+train_train_pair_17_0051_moire.jpg       20 tiles: wobble left 0.16 pixels (a tenth over 0.18); at a total sigma of 1.0 it can account for 0.01
+train_train_pair_04_0010_moire.jpg       20 tiles: wobble left 0.16 pixels (a tenth over 0.23); at a total sigma of 1.0 it can account for 0.01

@@ -1,0 +1,19 @@
+# Four more lines, written down after count.jobs, big.jobs and break.jobs were all run, and before any line of this list was run.
+# Known when it was written: every line of those three lists, and colour-more.txt and colour-set.txt (edges of the pretend cameras, no reader in them).
+# Not known: count-three.jobs, which was running.  SEED RUNG SCREEN CAMERA PHOTOS LENS words, as in count.jobs.  Every line is run once and reported, read or not.
+# With count-three.jobs (8 lines, made by the rule of count.jobs) that is 12 new lines, and no more are made.
+# (Two earlier drafts of this list were put aside before anything of them was run.  They asked about the 24-inch monitor: the hold 6051 with the likely lens and the
+#  cheap monitor's flaws, a second hold of it, and two lines from 30 cm.  None of those is tried.  The colour came first when colour-more.txt showed what follows.)
+
+# P. Colour as soft as the MIDDLE of the real photos.  In the lists the first look of red and blue carries least (0.57 to 0.69 on a tablet where green carries 0.99),
+#    so the colour decides.  The careful lens has edges between colours 2.1 to 2.2 fine pixels wide (colour-more.txt, simulated).  The eight published 24-megapixel
+#    photos have 1.5 to 3.2, middle 2.6 (chart.txt, measured here on few edges).  So "careful" is sharper in colour than most of them.  colour=2.2 gives 2.6 to 2.7
+#    (colour-set.txt), and 2.7 when the lens blurs red and blue light more, as "all" has it (colour-all.txt, where "careful" itself has 2.2 to 2.3).
+#    In break.jobs colour=3 was not read on a tablet and colour=1.5, which is the count, was.  The three screens that are in doubt:
+6021 p100 tablet pro2 1 careful all colour=2.2
+6011 p100 usual pro2 1 careful all colour=2.2
+6031 p100 phone pro2 1 careful all colour=2.2
+# Q. The other code.  k100 has 16 levels of green and only 4 of red and of blue, where p100 has 8 of each.  In count.jobs part G it had as much to spare as p100 or
+#    more on the screens that draw the page pixel for pixel.  Does it stand soft colour better?  The line of break.jobs that p100 was NOT read from (tablet, colour=3,
+#    first look 0.47), with k100:
+6021 k100 tablet pro2 1 careful all colour=3

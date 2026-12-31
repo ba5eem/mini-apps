@@ -1,0 +1,24 @@
+  144 s the reader before the code is asked TRUE 0.6221 | 0.78 0.77 0.75 0.70 0.63 0.55 0.44 0.26 | 0.644 0.660 0.562 | parts [4] grid None
+  207 s weights from the truth, look 1 TRUE 0.6804 | 0.81 0.81 0.79 0.76 0.69 0.62 0.52 0.36 | 0.703 0.735 0.604 spreads off by [1.0, 1.22, 1.0] and [0.02, 0.0, 0.025], levels by [0.99, 1.01, 0.99], 29 steps, unsure [0.074, 0.07, 0.091]
+  218 s noise by fineness, 5.01 pixels (or blocks) a cell; Y, R-Y, B-Y, each as a share of its own mean
+        0.00 to 0.15 cycles a cell:  17.14  37.52  47.31
+        0.15 to 0.30 cycles a cell:   7.21  22.44  25.03
+        0.30 to 0.45 cycles a cell:   4.13  10.76  11.18
+        0.45 to 0.60 cycles a cell:   3.84   5.79   5.95
+        0.60 to 0.80 cycles a cell:   4.63   3.71   3.65
+        0.80 to 1.10 cycles a cell:   4.69   1.64   1.52
+        1.10 to 1.50 cycles a cell:   0.84   0.49   0.43
+        1.50 to 2.20 cycles a cell:   0.37   0.37   0.33
+        2.20 to 9.00 cycles a cell:   0.19   0.16   0.14
+  272 s the photo filtered so that its noise is alike and independent, look 1 TRUE 0.6835 | 0.77 0.77 0.76 0.74 0.70 0.64 0.56 0.43 | 0.697 0.745 0.608 spreads off by [1.0, 1.0, 1.0] and [0.023, 0.0, 0.022], levels by [0.98, 0.98, 0.99], 13 steps, unsure [0.07, 0.064, 0.09]
+  299 s the photo filtered so that its noise is alike and independent, look 2 TRUE 0.6826 | 0.77 0.77 0.76 0.74 0.70 0.64 0.56 0.43 | 0.695 0.746 0.607 spreads off by [1.0, 1.0, 1.0] and [0.027, 0.0, 0.02], levels by [0.99, 0.98, 0.99], 4 steps, unsure [0.069, 0.064, 0.09]
+  309 s noise by fineness, 5.01 pixels (or blocks) a cell; Y, R-Y, B-Y, each as a share of its own mean
+        0.00 to 0.15 cycles a cell:   4.40   3.18   3.70
+        0.15 to 0.30 cycles a cell:   2.03   2.17   2.29
+        0.30 to 0.45 cycles a cell:   1.26   1.58   1.64
+        0.45 to 0.60 cycles a cell:   1.17   1.37   1.45
+        0.60 to 0.80 cycles a cell:   1.42   1.52   1.60
+        0.80 to 1.10 cycles a cell:   1.58   1.53   1.60
+        1.10 to 1.50 cycles a cell:   0.99   1.20   1.25
+        1.50 to 2.20 cycles a cell:   0.95   1.00   1.01
+        2.20 to 9.00 cycles a cell:   0.87   0.72   0.67

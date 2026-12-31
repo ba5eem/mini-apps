@@ -1,0 +1,10 @@
+r25    6 s a repeat of 0.1990 cycles a cell stands out 1.2 times: left alone
+r25    7 s first fit 0.4101
+r25    8 s neighbours, no code, round 0 0.4656
+r25    9 s neighbours, no code, round 1 0.4739
+r25   14 s undo: round 0 by itself 0.4421 with the rest 0.4421
+r25   18 s undo: round 1 by itself 0.4529 with the rest 0.4529
+r25   23 s undo: round 2 by itself 0.458 with the rest 0.458
+r25   29 s undo: round 3 by itself 0.4611 with the rest 0.4611
+r25   34 s undo: round 4 by itself 0.463 with the rest 0.463
+r25 ['1', '1', 'only'] rate 0.6: 58035 bytes no after 11 rounds, 98 s [0.48, 0.497, 0.51, 0.524, 0.536, 0.549, 0.56, 0.573, 0.581, 0.59, 0.594, 0.601]

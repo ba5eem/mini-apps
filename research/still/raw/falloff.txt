@@ -1,0 +1,31 @@
+COMPUTED from the numbers one iPhone 15 Pro writes into its raw files.  How many times too dark, by distance from the middle (1 = the corner)
+            0.0    0.1    0.2    0.3    0.4    0.5    0.6    0.7    0.8    0.9    1.0
+0.5x       1.00   1.03   1.14   1.35   1.69   2.22   2.98   3.95   5.02   6.09   7.44
+1x         1.00   1.03   1.12   1.27   1.45   1.68   1.96   2.29   2.69   3.21   4.16
+tele       1.00   1.00   1.01   1.02   1.04   1.07   1.11   1.15   1.19   1.22   1.25
+
+The corner of our code of 375 cells, in the pretend cameras of ../nearer/close.py (its light falls as the cosine to the power 2.2)
+0.5x, 6.6 pixels a cell            ours 2.40 times darker than the middle, the phone 3.90: the noise there is about 1.27 times what we pretended
+0.5x, 4.6 pixels a cell            ours 1.67 times darker than the middle, the phone 2.12: the noise there is about 1.13 times what we pretended
+1x from 20 cm, 3.2 pixels a cell   ours 1.10 times darker than the middle, the phone 1.33: the noise there is about 1.10 times what we pretended
+
+Pixels of the 12-megapixel raw photo to a cell of 0.2268 mm (a laptop that draws the page one to one), and the photosites of each colour in a cell
+0.5x, 5.5 cm                                   6.5 pixels, the code 2450 of 3024 wide, red 10.7, green 21.3, blue 10.7
+0.5x, 7.5 cm                                   4.8 pixels, the code 1797 of 3024 wide, red 5.7, green 11.5, blue 5.7
+1x of 26 mm from 12 cm (12 Pro)                5.7 pixels, the code 2147 of 3024 wide, red 8.2, green 16.4, blue 8.2
+1x of 26 mm from 15 cm (12 Pro Max, 13 Pro)    4.6 pixels, the code 1717 of 3024 wide, red 5.2, green 10.5, blue 5.2
+1x of 24 mm from 20 cm (14 Pro on)             3.2 pixels, the code 1189 of 3024 wide, red 2.5, green 5.0, blue 2.5
+
+A raw picture kept in memory: 4224 x 3024 numbers of 2 bytes = 25.5 MB; six of them 153 MB, eight 204 MB
+
+Roughly how full the lowest-ISO photo is: light on the sensor x time, against 78 / ISO, the textbook limit.  A screen of 300 nits (and 500)
+0.5x, f/2.2, ISO 32    1/30   60%  (100%)
+0.5x, f/2.2, ISO 32    1/40   45%  (75%)
+0.5x, f/2.2, ISO 32    1/60   30%  (50%)
+0.5x, f/2.2, ISO 32    1/80   22%  (37%)
+0.5x, f/2.2, ISO 32    1/125  14%  (24%)
+1x, f/1.78, ISO 55     1/30   157%  (262%)
+1x, f/1.78, ISO 55     1/40   118%  (197%)
+1x, f/1.78, ISO 55     1/60   79%  (131%)
+1x, f/1.78, ISO 55     1/80   59%  (98%)
+1x, f/1.78, ISO 55     1/125  38%  (63%)

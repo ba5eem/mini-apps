@@ -1,0 +1,32 @@
+The sources behind ../sources.txt, ../sources2.txt and ../reach.txt, looked up again.  PUBLISHED BY OTHERS unless a line says otherwise.
+
+Holds
+  Nearest focus.  WebKit bug 260327: an iPhone 13 Pro reports 0.02 m for its ultra-wide, 0.15 m for the main camera and 0.6 m for the 3x; an iPhone 13
+    reports none for its ultra-wide.  So the 60 cm that ../reach.txt calls "not checked" for the 13 Pro's 3x is right.
+  48 MP close-up.  Apple's specification of the 16 Pro: 48 MP ultra-wide, 13 mm, f/2.2, "48MP macro photography".  Apple says 1.4 um for the 14 Pro's 12 MP one.
+  LCDs.  DisplayMate's own tables: light lost at 30 degrees, held upright and sideways: iPad mini 4 58 and 59%, iPad Air 2 62 and 58%, iPad Pro 12.9
+    56 and 56%, iPad Pro 9.7 47 and 55%.  iPhone 13 Pro Max 24%.
+  Contrast.  The same tables give those iPads 414 to 1,015 to 1 at 30 degrees.  close.py's floor of 3% (32 to 1) is far harder than the screen alone; it stands for glare.
+  Hand tremor.  PMC3989364: 50 to 200 um root mean square, usually at 8 to 12 Hz, quoted there as usual; measured there 144 +- 67 um, hand supported.
+  A held phone.  arXiv 2111.13738: 50 recordings of 2 s, 10 people, phone in the dominant hand: just under 6 mm (middle), some nearly 10 mm.  It also says
+    that frames next to each other, 1/60 s apart, are about 0.1 mm apart.  That is 6 mm a second (COMPUTED), so 5 is a fair middle and 2 to 8 a fair range.
+    Those people held a phone at arm's length and aimed it at things; nobody was 5 cm from a screen.
+  What an app may do.  The iOS 26 camera headers: an app can set time and ISO itself (since iOS 8).  They are kept to only if the photo asks for "speed" above quality;
+    otherwise the phone may change them in dark scenes.  Raw photos are never straightened, and plain (Bayer) raw is only given without zoom.
+
+Holds only in part
+  LCD power of 5.  The middle of the eight iPad figures is 58%, and that is a power of 6.0, not 5.  Powers from 4.4 (47%) to 6.7 (62%) fit one or the other iPad.
+    ../close.py's 5.0 is 51% lost.  In the code's corner (44.6 degrees) that is 0.18 of the light; a power of 6 leaves 0.13 (COMPUTED).
+  "Not known: any figure for a MacBook."  A test site with a login gives angles for MacBook Airs of 2020 to 2024, seen only as extracts in a search engine: about 27 to 31
+    degrees to the left, right, up and down until the lightness is down to 75%.  If that is lightness as the eye sees it (L*), the light is down to 48%, and the
+    power is 5.1 (COMPUTED).  Low trust, but it fits ../close.py for a MacBook.
+  ISO 32 to 3072 for the 15 Pro's ultra-wide.  The public gist was not found again.  Real photos named in ../edges.jsonl show ISO 40 (16 Pro Max) and
+    23 (17 Pro Max) from this camera, so ISO 35 is within reach on those (MEASURED, from the files).
+
+Could not be checked
+  Noise, darkening towards the corners and bend of a real ultra-wide raw file.  No free one was found in this search either.  There is a set (iRAW, IEEE DataPort: 3,203 DNG files from
+    two iPhone 17 models and a 16 Pro Max, all lenses, the ultra-wide too).  It needs a paid login, so it was not opened.
+  What the ultra-wide does with a flat sheet right out to 45 degrees from 5 cm.  Every flat sheet in ../edges.jsonl was taken at 24 mm or more and shows
+    42 degrees out at most.  Beyond 42 degrees there are 58 edges, all of leaves, from 16 photos at 14 to 19 mm (MEASURED).
+  The real photos of ../edges.jsonl are finished pictures, mostly at 1/60 s and shorter, with the time chosen by the phone (MEASURED, from the files).  A photo whose time
+    and ISO an app sets is processed differently (one frame, "speed" above quality).  How sharp and how clean that one is has not been measured by anyone we found.

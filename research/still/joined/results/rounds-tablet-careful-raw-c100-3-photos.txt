@@ -1,0 +1,9 @@
+t3c 0 c100 302 --sub 2 --m 2.8 disc=1 red=1.2 blue=1.4 --blur 1.2 --noise 0.02 | {'m': 2.7963693169213775, 'rung': 'c100', 'turns': 0, 'agree': 0.7832745909001789, 'errs': [0.5980004650081376, 0.33875842827249475, 0.6717042548244594]}
+t3c 1 c100 302 --sub 2 --m 2.8 disc=1 red=1.2 blue=1.4 --blur 1.2 --noise 0.02 | {'m': 2.7820872301057245, 'rung': 'c100', 'turns': 0, 'agree': 0.7810320316323969, 'errs': [0.6103231806556615, 0.33713089979074634, 0.6749593117879563]}
+t3c 2 c100 302 --sub 2 --m 2.8 disc=1 red=1.2 blue=1.4 --blur 1.2 --noise 0.02 | {'m': 2.721147212534725, 'rung': 'c100', 'turns': 0, 'agree': 0.7563822521362709, 'errs': [0.6233434085096489, 0.37549407114624506, 0.6823994419902348]}
+   46 s patch, look 3: carried 0.696; spreads off by [1.0, 0.74, 1.0] and [0.0, 0.0, 0.0], levels by [1.01, 1.0, 1.04], 36 steps, unsure [0.147, 0.07, 0.197]
+   79 s patch, look 6: carried 0.699; spreads off by [1.0, 0.74, 1.0] and [0.0, 0.0, 0.023], levels by [1.01, 0.99, 1.02], 27 steps, unsure [0.147, 0.07, 0.197]
+  130 s carried: 0.6488 (rate 0.6677) after look 1; spreads off by [0.91, 1.35, 0.91] and [0.044, 0.0, 0.032], levels by [0.99, 0.99, 0.97], 40 steps, unsure [0.088, 0.023, 0.111] | true: 0.6484, bits a cell [1.685, 2.831, 1.32]
+  207 s carried: 0.6763 (rate 0.6677) after look 2; spreads off by [0.91, 1.49, 0.91] and [0.069, 0.0, 0.088], levels by [1.02, 1.0, 1.04], 35 steps, unsure [0.084, 0.018, 0.105] | true: 0.6722, bits a cell [1.746, 2.886, 1.418]
+  477 s all sums hold, the right bits
+  477 s t3c,t3c1,t3c2 c100 100128 bytes: READ after 5 rounds

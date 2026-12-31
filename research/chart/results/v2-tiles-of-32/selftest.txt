@@ -1,0 +1,230 @@
+check.py tested on pretend photos.  SIMULATION ONLY: this tests the measuring tool, not a real screen or camera.
+
+Bits a cell.  "photo": check.py reading a pretend photo, as the reader that learns from half the cells.
+"few": the same photo, as the reader that knows 6% of the cells.  "direct": the same screen and camera
+simulated directly by research/sim/sim375.py with a reader that looks equally far (13 x 13 samples, 2 cells
+each way), which has no photo to find, straighten or correct.  They should agree within 0.2 bits a cell.
+
+                                                                            64    64 dw    64 dc      512   512 dw   512 dc    4,096 4,096 dw 4,096 dc     (dw: dark-weighted; dc: as dense codes)
+RAW, 5.5 camera pixels to a cell                             photo        6.00     6.00     6.00     8.99     8.96     8.60    11.22    11.34    10.85
+                                                             few          6.00     6.00     6.00     8.98     8.93     8.52    11.13    11.21    10.70
+                                                             direct       6.00     6.00     6.00     8.98     8.96     8.62    11.26    11.39    10.86
+
+RAW, 7 camera pixels to a cell                               photo        6.00     6.00     6.00     8.99     8.98     8.65    11.34    11.52    11.01
+                                                             few          6.00     6.00     6.00     8.99     8.97     8.60    11.19    11.40    10.90
+                                                             direct       6.00     6.00     6.00     8.99     8.98     8.70    11.50    11.56    11.07
+
+RAW, too close: a corner of the picture is cut off           photo        6.00     6.00     6.00     9.00     9.00     8.87    11.60    11.82    11.40
+                                                             few          6.00     6.00     6.00     9.00     9.00     8.83    11.54    11.73    11.28
+                                                             direct       6.00     6.00     6.00     9.00     9.00     8.80    11.61    11.71    11.28
+
+RAW, tall picture, phone turned, 4.4 pixels to a cell        photo        6.00     6.00     5.97     8.93     8.75     8.25    10.39    10.45     9.98
+                                                             few          6.00     6.00     5.96     8.90     8.70     8.17    10.22    10.29     9.82
+                                                             direct       6.00     6.00     5.98     8.92     8.78     8.27    10.43    10.51    10.01
+
+RAW, 3.4 camera pixels to a cell                             photo        5.99     5.94     5.54     8.06     7.86     7.30     8.20     8.24     8.00
+                                                             few          5.93     5.80     5.31     7.60     7.20     6.73     7.47     7.38     7.31
+                                                             direct       5.99     5.94     5.58     8.10     7.93     7.39     8.30     8.42     8.15
+
+RAW, 2.9 camera pixels to a cell                             photo        5.72     5.42     4.92     6.19     6.30     5.98     6.13     6.20     6.13
+                                                             few          5.54     5.22     4.76     5.77     5.69     5.50     5.65     5.62     5.64
+                                                             direct       5.72     5.48     4.94     6.32     6.35     6.06     6.18     6.34     6.19
+
+RAW, 750 cells across, 2.75 pixels to a cell                 photo        5.34     5.13     4.61     5.52     5.62     5.40     5.37     5.54     5.35
+                                                             few          5.14     4.93     4.45     5.12     5.32     5.13     5.08     5.23     5.04
+                                                             direct       5.40     5.16     4.68     5.61     5.67     5.47     5.45     5.61     5.49
+
+RAW, out of focus (blur 3)                                   photo        5.99     5.82     5.34     7.60     7.50     6.93     7.61     7.65     7.47
+                                                             few          5.84     5.58     5.10     7.00     6.65     6.25     6.80     6.66     6.65
+                                                             direct       5.98     5.87     5.40     7.73     7.58     7.06     7.77     7.88     7.63   <-- NOT AS EXPECTED
+
+RAW, each cell 2 x 2 real screen pixels                      photo        6.00     6.00     6.00     9.00     8.90     8.45    11.35    11.16    10.49
+                                                             few          6.00     6.00     5.97     8.98     8.76     8.26    11.05    10.80    10.14
+
+RAW, cells two page pixels wide, 7 camera pixels to a cell   photo        6.00     6.00     6.00     9.00     8.97     8.65    11.85    11.54    10.94
+                                                             few          6.00     6.00     6.00     9.00     8.88     8.50    11.69    11.28    10.67
+
+RAW, a Mac at its exact setting, 4.6 pixels to a cell        photo        6.00     6.00     5.94     8.94     8.68     8.14    10.50    10.26     9.78
+                                                             few          6.00     5.97     5.85     8.83     8.37     7.84     9.95     9.55     9.31
+
+RAW, that Mac at its usual setting, which re-scales          photo        5.79     5.85     5.41     6.82     6.92     6.67     6.87     7.01     6.82
+                                                             few          5.62     5.69     5.27     6.38     6.35     6.14     6.36     6.37     6.27
+
+RAW, flicker bands of 5%                                     photo        6.00     6.00     6.00     8.99     8.95     8.58    11.20    11.32    10.81
+                                                             few          6.00     6.00     6.00     8.97     8.92     8.47    11.00    11.10    10.60
+                                                             direct       6.00     6.00     6.00     8.98     8.96     8.62    11.26    11.39    10.86
+
+RAW, white blown out                                         photo        6.00     6.00     6.00     8.98     8.94     8.53    11.11    11.23    10.70
+                                                             few          6.00     6.00     6.00     8.98     8.89     8.43    10.97    11.00    10.49
+
+ordinary photo (JPEG), sharpened, extra contrast             photo        6.00     6.00     5.93     8.73     8.67     8.17    10.08    10.14     9.78
+                                                             few          6.00     6.00     5.88     8.66     8.58     7.99     9.77     9.72     9.37
+
+ordinary photo (HEIC), sharpened, extra contrast             photo        6.00     6.00     5.99     8.88     8.80     8.31    10.52    10.62    10.15
+                                                             few          6.00     6.00     5.94     8.85     8.69     8.10    10.14    10.16     9.73
+
+ordinary photo saved without loss                            photo        6.00     6.00     6.00     8.97     8.93     8.50    10.99    11.13    10.65
+                                                             few          6.00     6.00     5.98     8.95     8.80     8.28    10.70    10.64    10.13
+
+The furthest check.py was from the direct simulation: 0.23 bits a cell.
+
+In this model a Mac at its usual setting carried 7.01 bits a cell at best, against 10.50 at its exact setting from the same
+distance. How a Mac blends pixels when it re-scales is a guess here (see pretend.py), and the readers know nothing
+about re-scaling. Real photos will say.
+
+What check.py said about each photo, against what was pretended.
+
+RAW, 5.5 camera pixels to a cell
+   camera pixels to a cell: pretended 5.5, found 5.49
+   blur, camera pixels: pretended 1.5 in the lens; found 1.54 to 1.76 in all, which it puts at 1.29 to 1.54 in the lens
+   flicker bands: pretended 0.0%, found 0.1%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.002 of what was pretended
+   the screen's red and blue lights sit a third of a cell either side of green: found -0.33 and +0.32
+   tones: pretended straight (power 1), found 1.00
+   with the corners given by hand, 12 pixels out: the same answer
+   with only three corner marks: the same answer
+
+RAW, 7 camera pixels to a cell
+   camera pixels to a cell: pretended 7.0, found 7.00
+   blur, camera pixels: pretended 1.5 in the lens; found 1.47 to 1.75 in all, which it puts at 1.21 to 1.54 in the lens
+   flicker bands: pretended 0.0%, found 0.1%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.001 of what was pretended
+   the screen's red and blue lights sit a third of a cell either side of green: found -0.33 and +0.32
+   tones: pretended straight (power 1), found 0.99
+
+RAW, too close: a corner of the picture is cut off
+   camera pixels to a cell: pretended 8.0, found 7.99
+   blur, camera pixels: pretended 1.5 in the lens; found 1.52 to 1.76 in all, which it puts at 1.27 to 1.54 in the lens
+   flicker bands: pretended 0.0%, found 0.1%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.001 of what was pretended
+   the screen's red and blue lights sit a third of a cell either side of green: found -0.34 and +0.32
+   tones: pretended straight (power 1), found 1.00
+   in the photo: 96% of the picture, and check.py said so
+
+RAW, tall picture, phone turned, 4.4 pixels to a cell
+   camera pixels to a cell: pretended 4.4, found 4.39
+   blur, camera pixels: pretended 1.5 in the lens; found 1.58 to 1.76 in all, which it puts at 1.34 to 1.54 in the lens
+   flicker bands: pretended 0.0%, found 0.1%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.003 of what was pretended
+   the screen's red and blue lights sit a third of a cell either side of green: found -0.34 and +0.33
+   tones: pretended straight (power 1), found 0.99
+
+RAW, 3.4 camera pixels to a cell
+   camera pixels to a cell: pretended 3.4, found 3.39
+   blur, camera pixels: pretended 1.5 in the lens; found 1.66 to 1.76 in all, which it puts at 1.44 to 1.55 in the lens
+   flicker bands: pretended 0.0%, found 0.2%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.004 of what was pretended
+   the screen's red and blue lights sit a third of a cell either side of green: found -0.32 and +0.32
+   tones: pretended straight (power 1), found 0.99
+
+RAW, 2.9 camera pixels to a cell
+   camera pixels to a cell: pretended 2.9, found 2.89
+   blur, camera pixels: pretended 1.5 in the lens; found 1.68 to 1.77 in all, which it puts at 1.46 to 1.55 in the lens
+   flicker bands: pretended 0.0%, found 0.2%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.005 of what was pretended
+   the screen's red and blue lights sit a third of a cell either side of green: found -0.33 and +0.32
+   tones: pretended straight (power 1), found 0.99
+
+RAW, 750 cells across, 2.75 pixels to a cell
+   camera pixels to a cell: pretended 2.75, found 2.74
+   blur, camera pixels: pretended 1.5 in the lens; found 1.70 to 1.76 in all, which it puts at 1.48 to 1.54 in the lens
+   flicker bands: pretended 0.0%, found 0.2%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.002 of what was pretended
+   the screen's red and blue lights sit a third of a cell either side of green: found -0.32 and +0.33
+   tones: pretended straight (power 1), found 0.99
+   cells across 375 page pixels: pretended 750, found 750; at 5.54 bits a cell that is 304 KB in 375 x 375
+
+RAW, out of focus (blur 3)
+   camera pixels to a cell: pretended 5.5, found 5.49
+   blur, camera pixels: pretended 3.0 in the lens; found 3.02 to 3.18 in all, which it puts at 2.90 to 3.07 in the lens
+   flicker bands: pretended 0.0%, found 0.2%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.002 of what was pretended
+   the screen's red and blue lights sit a third of a cell either side of green: found -0.33 and +0.32
+   tones: pretended straight (power 1), found 0.99
+
+RAW, each cell 2 x 2 real screen pixels
+   camera pixels to a cell: pretended 5.5, found 5.49
+   flicker bands: pretended 0.0%, found 0.1%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.001 of what was pretended
+   tones: pretended straight (power 1), found 0.99
+
+RAW, cells two page pixels wide, 7 camera pixels to a cell
+   camera pixels to a cell: pretended 7.0, found 6.99
+   flicker bands: pretended 0.0%, found 0.0%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.001 of what was pretended
+   tones: pretended straight (power 1), found 0.99
+   cells across 375 page pixels: pretended 187.5, found 187.5; at 11.54 bits a cell that is 40 KB in 375 x 375
+
+RAW, a Mac at its exact setting, 4.6 pixels to a cell
+   camera pixels to a cell: pretended 4.6, found 4.59
+   flicker bands: pretended 0.0%, found 0.1%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.002 of what was pretended
+   tones: pretended straight (power 1), found 0.99
+
+RAW, that Mac at its usual setting, which re-scales
+   camera pixels to a cell: pretended 4.0, found 3.99
+   flicker bands: pretended 0.0%, found 0.4%
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.003 of what was pretended
+   tones: pretended straight (power 1), found 0.99
+   re-scaling: check.py warned that this screen size means a Mac that re-scales
+
+RAW, flicker bands of 5%
+   camera pixels to a cell: pretended 5.5, found 5.49
+   blur, camera pixels: pretended 1.5 in the lens; found 1.54 to 1.76 in all, which it puts at 1.29 to 1.54 in the lens
+   flicker bands: pretended 3.5%, found 3.4% (corrected)
+   blown out: pretended none, found 0.0% of the picture
+   colour mixing: found within 0.002 of what was pretended
+   the screen's red and blue lights sit a third of a cell either side of green: found -0.33 and +0.32
+   tones: pretended straight (power 1), found 1.00
+
+RAW, white blown out
+   camera pixels to a cell: pretended 5.5, found 5.49
+   blur, camera pixels: pretended 1.5 in the lens; found 1.54 to 1.76 in all, which it puts at 1.29 to 1.54 in the lens
+   flicker bands: pretended 0.0%, found 0.1%
+   blown out: pretended some, found 11.2% of the picture
+
+ordinary photo (JPEG), sharpened, extra contrast
+   camera pixels to a cell: pretended 5.5, found 5.49
+   flicker bands: pretended 0.0%, found 0.2%
+   tones: the phone's curve was undone before reading
+
+ordinary photo (HEIC), sharpened, extra contrast
+   camera pixels to a cell: pretended 5.5, found 5.49
+   flicker bands: pretended 0.0%, found 0.3%
+   tones: the phone's curve was undone before reading
+
+ordinary photo saved without loss
+   camera pixels to a cell: pretended 5.5, found 5.49
+   flicker bands: pretended 0.0%, found 0.1%
+   tones: the phone's curve was undone before reading
+
+Things that are not photos of the picture.
+   not-the-picture.jpg: Found 0 of the 4 corner marks (none). The whole picture must be in the photo, sharp, with nothing over it.
+   not-a-photo.dng: Could not open the photo (Input/output error). If it is a RAW file this script cannot read, send the ordinary photo instead.
+   Flicker bands of 5%, once corrected, cost at most 0.04 bits a cell.
+
+Files that say where they were taken (the place is made up: 0 north, 0 east).
+   place.jpg:                  says where
+   place.heic:                 says where
+   place.dng:                  says where
+   place-other-order.dng:      says where
+   no-place.jpg:               does not say where
+   no-place.heic:              does not say where
+   no-place.dng:               does not say where
+   no-place-other-order.dng:   does not say where
+   not-a-photo.dng:            cannot tell
+
+1 thing not as expected.
+   blurred: check.py and the direct simulation differ by 0.23 bits a cell

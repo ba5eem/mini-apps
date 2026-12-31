@@ -1,0 +1,63 @@
+What sets the floor of a wave code.  SIMULATION ONLY; the KB column is COMPUTED from the simulated figures.
+The code is the one E24 designed for each photo (3 dB of safety, clip 2.5).  dB = signal over noise really seen on the
+data waves (1 / mean squared error of the reader's guess at each step).  "coarse": waves under 0.1 ripples a cell;
+"0.2-0.3": waves of that fineness; "top": the waves given the most bits; "all": every data wave.  KB: what a perfect
+code could carry on the same waves at the signal over noise seen, ring by ring (sum of log2(1 + S/N) / 8000).
+One photo each (seed 1).  Switched-off things are impossible in life; they are here to find the cause.
+
+3.5 camera pixels a cell, blur 1.5: 181297 data waves, 887938 coded bits, most bits on a wave 3 each way
+                                                   coarse 0.2-0.3    top    all |   red green  blue |     KB
+  everything on (the reader of E24)                  18.8    17.1   16.8   11.6 |  11.4  16.4   9.4 |  108.0
+  no clipping at black and white                     19.8    17.8   17.4   11.8 |  11.6  16.9   9.7 |  111.5
+  no screen unevenness                               20.1    18.0   17.5   11.8 |  11.5  17.1   9.5 |  112.4
+  no sensor noise                                    22.4    21.7   22.0   21.6 |  21.6  22.2  20.9 |  163.2
+  no Bayer pattern (nothing to fill in)              18.7    17.1   16.6   11.0 |  11.0  16.2   8.6 |  106.2
+  photo sampled 3 times a cell, no box               18.7    17.3   16.4    9.1 |   6.2  14.9  10.1 |  103.2
+  reader knows the camera exactly (9 cells)          18.9    17.2   16.9   11.7 |  11.5  16.5   9.6 |  108.7
+  ... and with a pattern 13 cells across             18.9    17.2   16.9   11.7 |  11.5  16.5   9.6 |  108.8
+  noise learnt for the 3 colours together            18.8    17.1   16.8   11.6 |  11.4  16.4   9.4 |  108.0
+  no clipping, no unevenness                         21.3    18.7   18.2   12.0 |  11.8  17.7   9.8 |  116.8
+  no clipping, no unevenness, no sensor noise        37.4    29.7   32.4   29.2 |  29.7  35.2  26.5 |  237.5
+  only unevenness left                               24.6    23.6   24.1   23.4 |  23.5  24.4  22.5 |  177.7
+  only clipping left                                 26.1    24.7   25.4   24.5 |  24.7  25.9  23.4 |  186.8
+  only sensor noise left                             21.3    18.7   18.2   12.0 |  11.8  17.7   9.8 |  116.8
+  all three off, no Bayer, sampled finely, known     34.7    33.6   30.1   13.5 |   9.8  26.4  15.9 |  199.6
+  everything on, best reader here                    18.9    17.4   16.6    9.6 |   6.8  15.2  10.7 |  105.4
+
+4.0 camera pixels a cell, blur 1.5: 182412 data waves, 970660 coded bits, most bits on a wave 4 each way
+                                                   coarse 0.2-0.3    top    all |   red green  blue |     KB
+  everything on (the reader of E24)                  19.4    18.2   20.5   13.9 |  13.9  18.3  11.7 |  120.5
+  no clipping at black and white                     20.6    19.1   21.9   14.2 |  14.2  19.2  12.0 |  125.4
+  no screen unevenness                               21.0    19.3   22.4   14.3 |  14.2  19.4  12.0 |  126.5
+  no sensor noise                                    22.3    22.1   22.3   21.1 |  21.4  21.9  20.1 |  161.7
+  no Bayer pattern (nothing to fill in)              19.4    18.0   20.4   13.4 |  13.5  18.1  11.2 |  118.3
+  photo sampled 3 times a cell, no box               18.6    18.1   20.3    9.9 |   7.0  16.7  10.9 |  111.7
+  reader knows the camera exactly (9 cells)          19.5    18.4   20.6   14.0 |  14.0  18.4  11.9 |  121.3
+  ... and with a pattern 13 cells across             19.5    18.4   20.6   14.0 |  14.0  18.4  11.9 |  121.4
+  noise learnt for the 3 colours together            19.4    18.2   20.5   13.9 |  13.9  18.3  11.7 |  120.5
+  no clipping, no unevenness                         22.7    20.4   24.9   14.7 |  14.6  20.6  12.3 |  133.1
+  no clipping, no unevenness, no sensor noise        52.6    35.8   48.2   27.2 |  28.7  33.1  24.1 |  246.9
+  only unevenness left                               24.7    24.4   24.7   22.8 |  23.2  24.2  21.4 |  176.2
+  only clipping left                                 26.1    25.7   26.1   23.6 |  24.2  25.3  22.0 |  183.8
+  only sensor noise left                             22.7    20.4   24.9   14.7 |  14.6  20.6  12.3 |  133.1
+  all three off, no Bayer, sampled finely, known     37.2    32.0   40.1   13.1 |   9.5  25.5  15.0 |  197.5
+  everything on, best reader here                    18.9    18.4   20.4   10.8 |   7.9  17.1  11.7 |  114.9
+
+3.5 camera pixels a cell, blur 3.5: 78620 data waves, 362056 coded bits, most bits on a wave 4 each way
+                                                   coarse 0.2-0.3    top    all |   red green  blue |     KB
+  everything on (the reader of E24)                  21.9    12.7   21.2    8.7 |   9.1   8.5   8.6 |   43.1
+  no clipping at black and white                     22.9    12.9   22.1    8.9 |   9.3   8.7   8.7 |   44.3
+  no screen unevenness                               23.0    12.8   22.2    8.7 |   9.0   8.5   8.7 |   44.2
+  no sensor noise                                    25.6    25.5   25.5   24.9 |  25.6  24.1  25.2 |   81.8
+  no Bayer pattern (nothing to fill in)              21.8    12.3   21.1    8.3 |   8.6   8.2   8.1 |   42.3
+  photo sampled 3 times a cell, no box               21.9    12.8   21.2    8.9 |   9.2   8.9   8.8 |   43.5
+  reader knows the camera exactly (9 cells)          22.0    12.8   21.3    8.8 |   9.1   8.6   8.9 |   43.5
+  ... and with a pattern 13 cells across             22.0    12.8   21.3    8.9 |   9.2   8.7   8.9 |   43.6
+  noise learnt for the 3 colours together            21.9    12.7   21.2    8.7 |   9.1   8.5   8.5 |   43.1
+  no clipping, no unevenness                         24.4    13.0   23.3    8.9 |   9.2   8.6   8.9 |   45.6
+  no clipping, no unevenness, no sensor noise        57.6    43.4   57.3   36.9 |  39.9  34.7  39.0 |  145.8
+  only unevenness left                               28.4    28.1   28.2   27.3 |  28.2  26.2  28.0 |   90.0
+  only clipping left                                 28.8    28.9   28.8   28.1 |  28.9  27.3  28.3 |   92.5
+  only sensor noise left                             24.4    13.0   23.3    8.9 |   9.2   8.6   8.9 |   45.6
+  all three off, no Bayer, sampled finely, known     90.2    45.9   61.9   41.3 |  43.7  39.2  43.1 |  165.4
+  everything on, best reader here                    22.1    12.9   21.3    9.2 |   9.3   9.1   9.1 |   43.9

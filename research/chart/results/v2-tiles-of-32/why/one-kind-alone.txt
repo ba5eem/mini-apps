@@ -1,0 +1,8 @@
+far.dng rule learnt from kinds [8]
+  8 4,096 colours, dark-weighted     half   8.01  few   3.13
+blurred.dng rule learnt from kinds [7]
+  7 4,096 colours                    half   7.38  few   0.97
+blurred.dng rule learnt from kinds [8]
+  8 4,096 colours, dark-weighted     half   7.45  few   1.79
+blurred.dng rule learnt from kinds [6]
+  6 512 colours, as dense codes      half   6.79  few   3.85

@@ -1,0 +1,22 @@
+MEASURED: sensor noise from raw files (the phone wrote NoiseProfile itself; it does not agree and is not trusted).  Upper bounds: the scenes are not plain.
+xs.dng: noise at white 1.49% measured, 0.56% by the file's own NoiseProfile  (7 brightness steps)
+i8.dng: noise at white 1.63% measured, 0.67% by the file's own NoiseProfile  (12 brightness steps)
+se.dng: noise at white 4.22% measured, 16.60% by the file's own NoiseProfile  (4 brightness steps)
+i7p.dng: noise at white 1.76% measured, 11.73% by the file's own NoiseProfile  (9 brightness steps)
+i6sp.dng: noise at white 1.91% measured, 11.03% by the file's own NoiseProfile  (16 brightness steps)
+
+MEASURED: photos of screens, even bright parts (see noise.py).  A pretend HEIC photo with noise 2% gives 3.3 to 3.7% here, with 4% 6.7% (noisecal.txt).
+test_iphone_1_0011                             2 even bright tiles: noise-like 4.83% a pixel, with moire and everything 4.99%, brightness 0.55
+test_iphone_1_0032                            17 even bright tiles: noise-like 5.88% a pixel, with moire and everything 6.03%, brightness 0.62
+test_iphone_1_0118                             9 even bright tiles: noise-like 3.88% a pixel, with moire and everything 4.43%, brightness 0.71
+test_iphone_2_0007                            43 even bright tiles: noise-like 10.94% a pixel, with moire and everything 16.09%, brightness 0.50
+test_iphone_2_0021                            27 even bright tiles: noise-like 10.71% a pixel, with moire and everything 14.52%, brightness 0.56
+test_iphone_2_0040                             3 even bright tiles: noise-like 8.24% a pixel, with moire and everything 8.28%, brightness 0.64
+test_iphone_3_0017                             9 even bright tiles: noise-like 1.59% a pixel, with moire and everything 2.28%, brightness 0.77
+test_iphone_3_0049                             5 even bright tiles: noise-like 9.46% a pixel, with moire and everything 9.68%, brightness 0.69
+pair_17_0051                      22 even bright tiles: noise-like 5.41% a pixel, with moire and everything 9.66%, brightness 0.57
+pair_24_0111                       6 even bright tiles: noise-like 5.12% a pixel, with moire and everything 5.52%, brightness 0.71
+pair_02_0024                      38 even bright tiles: noise-like 4.48% a pixel, with moire and everything 4.93%, brightness 0.67
+test_0300                 498 even bright tiles: noise-like 6.45% a pixel, with moire and everything 6.85%, brightness 0.55
+test_0100                  27 even bright tiles: noise-like 4.52% a pixel, with moire and everything 4.66%
+test_0200                   8 even bright tiles: noise-like 4.88% a pixel, with moire and everything 5.66%

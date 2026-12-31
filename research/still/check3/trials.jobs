@@ -1,0 +1,17 @@
+KEEP=soft2x fresh.txt old,focus f 1 heic -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+AGAIN again.txt soft2x old:60
+KEEP=c103a fresh.txt coding c103 1 heic -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+KEEP=c103edge fresh.txt coding,joined c103 1 heic edge=4.0 -- --sub 2 --m 6.6 --blur 2.5 --noise 0.04 --contrast 0.8
+RUN python3 residue.py $WORK/c103a > residue-c103a.txt 2>&1
+RUN S=$STATES python3 join_replay.py p1f32 0.705:q=4:seed=1,1.2,1.5,1.4,1.3,1.1:slope=.02 0.725:q=4:seed=1,1.2,1.5,1.4,1.3,1.1:slope=.02 >> join-replays.txt 2>&1
+AGAIN again.txt c103a mended,joined
+KEEP=c103b fresh.txt mended,joined c103 1 heic pose=1 -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+KEEP=edgeoff fresh.txt old,focus f 1 heic edge=2.0 ex=0.7 ey=-0.5 pose=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+KEEP=harsh1x fresh.txt old,focus n 1 heic disc=1 -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 --quality 60
+KEEP=lean fresh.txt old,focus f 1 heic lean=2.0 pose=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+KEEP=c95 fresh.txt mended,joined c95 1 heic pose=1 -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+AGAIN again.txt lean focus:40
+AGAIN again.txt lean steady:40
+KEEP=sharp fresh.txt old,focus i 1 heic pose=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+RUN (echo "SIMULATED.  ../coding/plainrounds.py on its own kept photo p3c (1x, exact, blur 2.5): the rounds as they are (half) at the share that only the mended rounds (half fresh) had been tried at."; S=$STATES python3 ../coding/plainrounds.py p3c 0.53,0.54 half 25; S=$STATES python3 ../coding/plainrounds.py p3c 0.53 half fresh 25) > rounds-compared.txt 2>&1
+stop

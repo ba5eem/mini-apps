@@ -1,0 +1,42 @@
+Made by trials.py: the real decoder at full length, hints that grow as the code tells more.  SIMULATED, no reader, no photo of the tried code.
+"comes out from 0.7075": the least the guesses had to carry at the start, in steps of 0.0025.  In brackets every step tried: came out or not, after how many rounds of 50 passes,
+and the share of the bits still wrong.  flat, half, full: made-up hints.  9001, 9015: the reader's own guesses at a kept photo of that seed, weakened or strengthened.
+
+p100 and x100 (the mix 2:.291 3:.485 5:.046 6:.108 30:.053 80:.016, made by lightcode.py), 25 December 2026:
+
+x100 on 9015: comes out from 0.6175   (0.6125 no 11 0.1111; 0.6150 no 11 0.1042; 0.6175 yes 63 0.0000)  283 s
+x100 on 9001: comes out from 0.6075   (0.6050 no 18 0.1148; 0.6075 yes 19 0.0000)  116 s
+x100 on flat: comes out from 0.715   (0.7100 no 11 0.0148; 0.7125 no 11 0.0112; 0.7150 yes 3 0.0000)  73 s
+x100 on half: comes out from 0.6475   (0.6425 no 16 0.0154; 0.6450 no 17 0.0096; 0.6475 yes 6 0.0000)  122 s
+x100 on full: comes out from 0.5925   (0.5875 no 12 0.1134; 0.5900 no 13 0.1109; 0.5925 yes 16 0.0000)  130 s
+p100 on 9015: comes out from 0.64   (0.6350 no 22 0.0680; 0.6375 no 70 0.0528; 0.6400 yes 23 0.0000)  264 s
+p100 on 9001: comes out from 0.6275   (0.6225 no 34 0.0527; 0.6250 no 25 0.0488; 0.6275 yes 18 0.0000)  364 s
+p100 on flat: comes out from 0.725   (0.7200 no 11 0.0219; 0.7225 no 11 0.0166; 0.7250 yes 1 0.0000)  50 s
+p100 on half: comes out from 0.66   (0.6575 no 22 0.0286; 0.6600 yes 10 0.0000)  68 s
+p100 on full: comes out from 0.605   (0.6025 no 26 0.0610; 0.6050 yes 43 0.0000)  150 s
+
+Earlier designs, drawn by lot with mixcode.py (a1 for 9001 alone, c1 for all five):
+
+c1 on flat: comes out from 0.7075   (0.7025 no 11 0.0191; 0.7050 no 11 0.0146; 0.7075 yes 7 0.0000)  125 s
+c1 on half: comes out from 0.64   (0.6350 no 21 0.0305; 0.6375 no 26 0.0162; 0.6400 yes 11 0.0000)  177 s
+c1 on full: comes out from 0.5975   (0.5925 no 11 0.1127; 0.5950 no 12 0.1102; 0.5975 yes 17 0.0000)  253 s
+a1 on 9001: comes out from 0.61   (0.6050 no 15 0.1153; 0.6075 no 12 0.1113; 0.6100 yes 24 0.0000)  389 s
+
+x100's mix when lightcode.py still dealt the light bits out evenly over the sums (a mistake, since put right; copied from the screen, the log was written over):
+
+x100 on 9015: comes out from 0.63   (0.6250 no 11 0.1045; 0.6275 no 11 0.1017; 0.6300 yes 17 0.0000)  371 s
+
+What 200 passes told at the first guesses of 9015 as they are (they carry 0.622), the same mix three ways: drawn by lot 0.183, dealt out evenly 0.089, by lot in groups (as it is
+now) 0.195.  With the guesses strengthened to 0.630: 0.238 by lot, 0.243 as it is now.
+
+LATER THE SAME DAY.  9012x2: the reader's own guesses at a pair of ordinary photos of a phone's screen, which get better faster than those at one photo.  There x100 turned out to be no
+better than p100.  g1 is the mix of z100 (2:.316 3:.530 6:.040 8:.059 22:.034 80:.021), made with that pair among the photos.
+
+p100 on 9012x2: comes out from 0.605   (0.6000 no 22 0.0883; 0.6025 no 36 0.0836; 0.6050 yes 58 0.0000)  357 s
+x100 on 9012x2: comes out from 0.6075   (0.6025 no 13 0.1184; 0.6050 no 33 0.1045; 0.6075 yes 11 0.0000)  221 s
+g1 on 9012x2: comes out from 0.595   (0.5900 no 25 0.1131; 0.5925 no 16 0.1077; 0.5950 yes 27 0.0000)  363 s
+g1 on 9001: comes out from 0.61   (0.6075 no 23 0.0349; 0.6100 yes 15 0.0000)  121 s
+g1 on 9015: comes out from 0.62   (0.6150 no 37 0.0804; 0.6175 no 29 0.0718; 0.6200 yes 29 0.0000)  286 s
+g1 on full: comes out from 0.5875   (0.5825 no 42 0.0672; 0.5850 no 42 0.0069; 0.5875 yes 21 0.0000)  448 s
+g1 on half: comes out from 0.655   (0.6500 no 15 0.0121; 0.6525 no 15 0.0091; 0.6550 yes 8 0.0000)  228 s
+g1 on flat: comes out from 0.725   (0.7225 no 11 0.0079; 0.7250 yes 3 0.0000)  40 s

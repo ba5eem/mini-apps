@@ -1,0 +1,39 @@
+# Written down on 26 December 2026 together with count.jobs, before any line of either was run.  It is run after the count, as far as time allows, from the top.
+# same: the very photo files of the "old" line of count.jobs (p100), read with the reader of this folder.  So it says what the better reader does alone, without the new code.
+# Lines whose photos the old reader has read are left to the end: they only say whether the new reader loses something.
+# What I expect: most of what the new way reads and the old way does not is read here too.  The code should decide on two or three photos.
+
+# A usual Mac, close-up, one photo
+same 9201 p100 usual close 1 near-close
+same 9202 p100 usual close 1 near-close
+same 9203 p100 usual close 1 near-close
+same 9204 p100 usual close 1 near-close
+
+# A phone, close-up, one photo
+same 9205 p100 phone close 1 near-close
+same 9206 p100 phone close 1 near-close
+same 9207 p100 phone close 1 near-close
+
+# A usual Mac with softer colour, one photo
+same 9208 p100 usual close 1 near-close colour=2.2
+same 9209 p100 usual close 1 near-close colour=2.2
+
+# A 24 inch monitor, 1x from 15 cm, softer colour, one photo
+same 9210 p100 desk24 main15 1 near-main15 colour=2.2
+same 9211 p100 desk24 main15 1 near-main15 colour=2.2
+
+# The same, much softer colour
+same 9212 p100 desk24 main15 1 near-main15 colour=3.0
+
+# An exact Mac and a tablet, close-up, softer colour, one photo
+same 9213 p100 exact close 1 near-close colour=2.2
+same 9214 p100 tablet close 1 near-close colour=2.2
+
+# An exact Mac with a quarter of the light, one photo
+same 9215 p100 exact close 1 near-close nits=50
+
+# Three photos together, softer colour
+same 9216 p100 usual close 3 near-close colour=2.2
+same 9217 p100 phone close 3 near-close colour=2.2
+
+# Added after they were run: all 17 lines were run, from the top, so nothing had to be left to the end.

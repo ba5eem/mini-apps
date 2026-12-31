@@ -1,0 +1,23 @@
+MEASURED from real photos: 10 pairs, 2 laid over each other well enough.
+
+contrast at 2x divided by contrast at 1x, at each fineness in cycles a pixel of the 1x photo (middle pair; 1 at the coarse end)
+                                  0.030 0.040 0.050 0.060 0.076 0.090 0.110 0.130 0.150 0.175 0.200 0.225 0.250 0.300 0.350 0.400
+all squares        middle          1.00  1.00  1.00  0.97  0.96  0.95  0.96  0.97  0.99  1.00  1.04  1.09  1.13  1.31  1.47  1.53
+all squares        lowest tenth    1.00  1.00  1.00  0.96  0.96  0.95  0.96  0.96  0.98  0.99  1.02  1.07  1.10  1.28  1.42  1.49
+all squares        highest tenth   1.00  1.01  1.00  0.98  0.96  0.95  0.96  0.98  1.00  1.01  1.06  1.11  1.15  1.33  1.51  1.57
+                   agree           0.83  0.80  0.78  0.76  0.75  0.74  0.70  0.67  0.64  0.64  0.60  0.56  0.52  0.47  0.40  0.29
+sharpest squares   middle          1.01  1.00  0.99  0.95  0.90  0.89  0.91  0.92  0.94  0.95  1.00  1.06  1.09  1.28  1.46  1.51
+sharpest squares   lowest tenth    1.00  1.00  0.98  0.93  0.90  0.88  0.90  0.92  0.93  0.95  0.99  1.03  1.06  1.26  1.40  1.47
+sharpest squares   highest tenth   1.02  1.00  1.00  0.97  0.91  0.90  0.92  0.92  0.94  0.95  1.01  1.08  1.11  1.31  1.52  1.55
+                   agree           0.81  0.73  0.75  0.75  0.74  0.76  0.74  0.72  0.68  0.67  0.62  0.56  0.50  0.45  0.37  0.25
+
+K = (blur at 2x, in pixels of the 1x photo)^2 - (blur at 1x)^2, each pair.  'scale' is pixels of the 2x photo to a pixel of the 1x one.
+  372a7a844c36 40b0880a3ddb  scale 2.126  squares  229  K all -0.05  sharpest quarter -0.02  (from shared detail only +0.25)
+  372a7a844c36 44b7330beaec  scale 2.112  squares  240  K all -0.12  sharpest quarter -0.11  (from shared detail only +0.12)
+
+So, from the same place, blur at 2x divided by blur at 1x, each in its own pixels, and set right for the little the camera enlarged besides (COMPUTED from K):
+  if the blur at 1x is 0.5: 1.44 to 1.93
+  if the blur at 1x is 0.6: 1.63 to 1.95
+  if the blur at 1x is 0.7: 1.74 to 1.96
+  if the blur at 1x is 0.8: 1.80 to 1.97
+  if the blur at 1x is 1.0: 1.88 to 1.98

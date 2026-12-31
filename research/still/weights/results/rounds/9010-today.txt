@@ -1,0 +1,17 @@
+   19 s patch, look 3: carried 0.725, left over -3.4654; spreads off by [1.0, 1.11, 1.0] and [0.06, 0.013, 0.033], levels by [1.03, 0.99, 1.01], 24 steps, unsure [0.144, 0.045, 0.17]
+   38 s patch, look 6: carried 0.722, left over -3.4728; spreads off by [1.0, 1.11, 1.0] and [0.063, 0.016, 0.0], levels by [0.98, 1.0, 0.98], 16 steps, unsure [0.144, 0.045, 0.17]
+   61 s carried: 0.4673 (rate 0.6677) after look 1; spreads off by [1.11, 1.0, 1.0] and [0.083, 0.053, 0.0], levels by [0.85, 0.94, 0.84], 24 steps, unsure [0.139, 0.064, 0.151] | TRUE 0.4715 | 0.64 0.63 0.62 0.59 0.52 0.38 0.19 -0.01 | 0.375 0.709 0.330
+   93 s carried: 0.5400 (rate 0.6677) after look 1; spreads off by [1.0, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [1.05, 0.99, 1.03], 40 steps, unsure [0.116, 0.051, 0.135] | TRUE 0.5392 | 0.68 0.67 0.65 0.63 0.58 0.48 0.30 0.01 | 0.450 0.795 0.373
+  121 s carried: 0.5284 (rate 0.6677) after look 2; spreads off by [1.11, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [0.99, 1.0, 0.97], 40 steps, unsure [0.118, 0.054, 0.138] | TRUE 0.5279 | 0.66 0.65 0.64 0.63 0.58 0.47 0.28 -0.01 | 0.441 0.776 0.367
+  125 s round 1: the code tells 0.051
+  129 s carried: 0.5355 (rate 0.6677) in round 1; spreads off by [1.11, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [0.99, 1.0, 0.97], 53 steps, unsure [0.115, 0.053, 0.134] | TRUE 0.5354 | 0.67 0.66 0.65 0.63 0.59 0.48 0.29 -0.01 | 0.449 0.779 0.378
+  132 s round 2: the code tells 0.057
+  157 s carried: 0.5314 (rate 0.6677) in round 2; spreads off by [1.11, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [0.97, 1.0, 0.96], 64 steps, unsure [0.114, 0.052, 0.134] | TRUE 0.5321 | 0.65 0.65 0.64 0.63 0.59 0.48 0.28 -0.01 | 0.448 0.771 0.378
+  161 s round 3: the code tells 0.055
+  165 s carried: 0.5306 (rate 0.6677) in round 3; spreads off by [1.11, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [0.97, 1.0, 0.96], 43 steps, unsure [0.116, 0.054, 0.132] | TRUE 0.5325 | 0.65 0.65 0.64 0.63 0.59 0.48 0.28 -0.01 | 0.448 0.771 0.379
+  169 s round 4: the code tells 0.054
+  173 s carried: 0.5305 (rate 0.6677) in round 4; spreads off by [1.11, 1.0, 1.0] and [0.0, 0.0, 0.0], levels by [0.97, 1.0, 0.96], 32 steps, unsure [0.114, 0.054, 0.134] | TRUE 0.5324 | 0.65 0.65 0.64 0.63 0.59 0.48 0.28 -0.01 | 0.448 0.770 0.379
+  176 s round 5: the code tells 0.054
+  206 s carried: 0.5286 (rate 0.6677) in round 5; spreads off by [1.11, 1.0, 1.0] and [0.0, 0.01, 0.0], levels by [0.97, 1.0, 0.96], 67 steps, unsure [0.114, 0.055, 0.135] | TRUE 0.5280 | 0.64 0.64 0.64 0.63 0.59 0.47 0.28 -0.01 | 0.443 0.765 0.375
+  209 s round 6: the code tells 0.053
+  209 s not read 6 rounds, best TRUE 0.5392

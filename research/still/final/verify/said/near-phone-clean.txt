@@ -1,0 +1,33 @@
+    0.8 s  opened 4032 x 3024, ordinary photo
+    3.3 s  light over the picture: the darkest part has [0.38, 0.4, 0.49] of the brightest
+    4.9 s  frame: 5.94 camera pixels to a cell, sides fit to 0.014 cells: code k100, 0 quarter turns, known cells agree 0.966
+    4.9 s  taken close: averaging over 1.45 camera pixels
+    6.5 s  places, order 2: moved 0.0476 cells, left over [0.079, 0.054, 0.092]
+    6.9 s  places, order 2: moved 0.0086 cells, left over [0.076, 0.051, 0.084]
+    7.4 s  places, order 2: moved 0.0020 cells, left over [0.076, 0.05, 0.083]
+    7.9 s  places, order 3: moved 0.0057 cells, left over [0.076, 0.05, 0.083]
+    8.3 s  places, order 3: moved 0.0017 cells, left over [0.076, 0.05, 0.083]
+    8.7 s  places, order 4: moved 0.0103 cells, left over [0.076, 0.05, 0.083]
+    9.1 s  places, order 4: moved 0.0037 cells, left over [0.076, 0.05, 0.083]
+    9.6 s  places, order 4: moved 0.0022 cells, left over [0.076, 0.05, 0.083]
+   12.9 s  first guesses: known cells wrong [0.019, 0.413, 0.033]
+   13.4 s  tone curve: what the levels do not explain [0.173, 0.104, 0.184] of how much the light varies
+   16.3 s  light over the picture: the darkest part has [0.36, 0.39, 0.48] of the brightest
+   21.6 s  places, order 5: moved 0.0068 cells, left over [0.06, 0.023, 0.061]
+   24.6 s  places, order 5: moved 0.0012 cells, left over [0.06, 0.023, 0.061]
+   28.1 s  again: known cells wrong [0.022, 0.438, 0.037]
+   28.7 s  tone curve: what the levels do not explain [0.172, 0.099, 0.183] of how much the light varies
+   31.6 s  light over the picture: the darkest part has [0.35, 0.39, 0.47] of the brightest
+   37.3 s  places, order 6: moved 0.0035 cells, left over [0.06, 0.022, 0.061]
+   41.4 s  places, order 6: moved 0.0008 cells, left over [0.06, 0.022, 0.061]
+   47.7 s  again: known cells wrong [0.024, 0.448, 0.037]
+   63.5 s  error-correcting code: does not hold; SHA-256 does not match
+   66.9 s  pixels: 1273450 of them
+   71.4 s  a repeat of 0.4529 cycles a cell stands out 1.1 times
+   79.8 s  patch, look 3: carried 0.850, left over -3.3274; spreads off by [0.5, 0.91, 0.61] and [0.021, 0.021, 0.034], levels by [1.0, 1.01, 1.0], 6 steps, unsure [0.035, 0.052, 0.047]
+   88.2 s  patch, look 6: carried 0.856, left over -3.3389; spreads off by [0.5, 0.91, 0.67] and [0.02, 0.021, 0.034], levels by [1.0, 1.0, 1.0], 4 steps, unsure [0.035, 0.052, 0.047]
+   97.7 s  carried: 0.6390 (rate 0.7513) after look 1; spreads off by [1.49, 1.0, 1.35] and [0.0, 0.035, 0.075], levels by [0.89, 0.86, 0.87], 7 steps, unsure [0.087, 0.072, 0.093]
+  109.1 s  carried: 0.8341 (rate 0.7513) after look 1; spreads off by [0.5, 0.91, 1.11] and [0.0, 0.01, 0.0], levels by [1.01, 1.01, 1.0], 11 steps, unsure [0.022, 0.04, 0.028]
+  118.3 s  error-correcting code: holds; SHA-256 matches
+{'rung': 'k100', 'passes': 91, 'rounds': 2, 'photos': [{'m': 5.943493032162735, 'rung': 'k100', 'turns': 0, 'agree': 0.9656680199421562, 'errs': [0.023715415019762844, 0.4475703324808184, 0.0372006510113927]}], 'used': 1, 'seconds': 118.3}
+read 100146 bytes, SHA-256 matches

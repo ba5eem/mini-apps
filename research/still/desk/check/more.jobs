@@ -1,0 +1,12 @@
+# The second list, written down while count.jobs was running (its first three lines were known), and before any line of this one was run.
+# E. Windows at 125% (15.6-inch 1080p laptop, a real pixel is .1798 mm) and at 150% (27-inch 4K), drawn the way ../../show.html draws it: every cell whole real pixels (page.txt)
+maker 5401 p100 desk24 main15 1 all cheap cell=.1798
+maker 5402 p100 desk24 main15 1 all cheap cell=.1798
+maker 5403 p100 desk27x4 main20 1 all cheap
+maker 5404 p100 desk27x4 main15 1 all cheap
+maker 5405 p100 desk24 main20 1 all cheap cell=.1798
+# F. Two lines of ../count.jobs again: does the same seed give the same answer?
+maker 3012 p100 desk24 main20 1 all cheap
+maker 3033 p100 desk27 main20 1 all cheap
+# G. What strace sees the reader open (WATCH), one fair photo
+5601 desk24 pro20 fair 1

@@ -1,0 +1,9 @@
+{
+"weights/finer.py": "e250ce2f0a3893a7",
+"stronger/read.py": "6ea8472b9957fb98",
+"stronger/decoder.py": "9d328c4e99f4aa96",
+"stronger/lightcode.py": "23dcb461b9a52a17",
+"stronger/x100.py": "59bf7318bd353d00",
+"quick/quick.py": "7ef2c14266aba850",
+"quick/cells.c": "5b23252377d10d3e"
+}

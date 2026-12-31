@@ -1,0 +1,8 @@
+new nine2x   10 s a repeat of 0.2585 cycles a cell stands out 8.0 times: used
+new nine2x   38 s the known cells carry 0.631 of their bits, judged one by one
+new nine2x   83 s judged together: 0.644, spreads off by [1.0, 0.9, 0.9]
+new nine2x  126 s judged together: 0.647, spreads off by [1.0, 0.9, 0.9]
+new nine2x  161 s judged together: 0.646, spreads off by [1.0, 0.9, 0.9]
+new nine2x  162 s [0.6394]
+new nine2x  202 s 0.6484 after the code 0.0944
+new nine2x  239 s 0.6537 after the code 0.1091

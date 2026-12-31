@@ -1,0 +1,9 @@
+# 25 December 2026.  y100: as x100, but one cell in 72 is known to the reader beforehand, not one in 32, and the room goes to the error-correcting code.  OLD seeds, no count.
+# Stopped after two of the six lines: the reader learns so much less from so few known cells that even the easy photo gave a worse start.  Given up.
+# The easy one first; then those x100 did not carry; then those it did.
+9005 y100 exact close 1 near-close
+9001 y100 usual close 1 near-close
+9002 y100 usual close 1 near-close
+9003 y100 usual close 1 near-close
+9015 y100 desk24 main15 1 near-main15
+9012 y100 phone close 1 near-close

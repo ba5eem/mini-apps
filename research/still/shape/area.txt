@@ -1,0 +1,16 @@
+(3, 3, 3) sy 0.050 sc 0.05: all there is 0.778 | together: first 0.745 area 0.778 | apart: first 0.745 area 0.780 | 0.75/0.75 0.76/0.76 0.77/0.78 0.78/0.79 0.79/0.80 0.80/0.80
+(3, 3, 3) sy 0.030 sc 0.10: all there is 0.656 | together: first 0.618 area 0.656 | apart: first 0.618 area 0.658 | 0.62/0.62 0.64/0.64 0.65/0.65 0.66/0.67 0.68/0.68 0.68/0.69
+(3, 3, 3) sy 0.030 sc 0.20: all there is 0.491 | together: first 0.386 area 0.492 | apart: first 0.386 area 0.497 | 0.39/0.39 0.42/0.42 0.47/0.47 0.51/0.53 0.56/0.57 0.59/0.60
+(3, 3, 3) sy 0.030 sc 0.30: all there is 0.414 | together: first 0.279 area 0.414 | apart: first 0.278 area 0.424 | 0.28/0.28 0.33/0.33 0.38/0.39 0.44/0.46 0.50/0.52 0.55/0.56
+(3, 3, 3) sy 0.050 sc 0.20: all there is 0.420 | together: first 0.361 area 0.420 | apart: first 0.361 area 0.421 | 0.36/0.36 0.39/0.39 0.41/0.41 0.43/0.43 0.45/0.46 0.47/0.47
+(3, 3, 3) sy 0.050 sc 0.30: all there is 0.345 | together: first 0.261 area 0.344 | apart: first 0.260 area 0.346 | 0.26/0.26 0.30/0.30 0.32/0.32 0.36/0.37 0.40/0.40 0.42/0.42
+(3, 3, 3) sy 0.015 sc 0.30: all there is 0.528 | together: first 0.301 area 0.529 | apart: first 0.298 area 0.514 | 0.30/0.30 0.37/0.34 0.47/0.44 0.58/0.56 0.69/0.69 0.76/0.76
+(3, 3, 3) sy 0.015 sc 0.20: all there is 0.607 | together: first 0.401 area 0.608 | apart: first 0.397 area 0.595 | 0.40/0.40 0.47/0.45 0.57/0.53 0.65/0.65 0.74/0.74 0.79/0.78
+(2, 4, 2) sy 0.050 sc 0.05: all there is 0.807 | together: first 0.795 area 0.808 | apart: first 0.790 area 0.807 | 0.80/0.79 0.80/0.80 0.81/0.81 0.81/0.81 0.81/0.81 0.82/0.82
+(2, 4, 2) sy 0.030 sc 0.10: all there is 0.746 | together: first 0.718 area 0.746 | apart: first 0.716 area 0.748 | 0.72/0.72 0.73/0.73 0.74/0.75 0.75/0.75 0.76/0.76 0.77/0.77
+(2, 4, 2) sy 0.030 sc 0.20: all there is 0.575 | together: first 0.461 area 0.575 | apart: first 0.460 area 0.579 | 0.46/0.46 0.50/0.50 0.55/0.56 0.60/0.61 0.64/0.65 0.68/0.68
+(2, 4, 2) sy 0.030 sc 0.30: all there is 0.493 | together: first 0.335 area 0.491 | apart: first 0.334 area 0.499 | 0.33/0.33 0.39/0.39 0.46/0.46 0.52/0.53 0.59/0.61 0.65/0.66
+(2, 4, 2) sy 0.050 sc 0.20: all there is 0.486 | together: first 0.434 area 0.487 | apart: first 0.434 area 0.489 | 0.43/0.43 0.46/0.46 0.47/0.48 0.50/0.50 0.52/0.52 0.53/0.53
+(2, 4, 2) sy 0.050 sc 0.30: all there is 0.404 | together: first 0.317 area 0.404 | apart: first 0.316 area 0.406 | 0.32/0.32 0.35/0.35 0.39/0.39 0.42/0.43 0.46/0.46 0.48/0.49
+(2, 4, 2) sy 0.015 sc 0.30: all there is 0.622 | together: first 0.356 area 0.622 | apart: first 0.349 area 0.601 | 0.36/0.35 0.44/0.43 0.55/0.52 0.68/0.64 0.81/0.78 0.88/0.88
+(2, 4, 2) sy 0.015 sc 0.20: all there is 0.712 | together: first 0.510 area 0.714 | apart: first 0.489 area 0.706 | 0.51/0.49 0.59/0.56 0.68/0.65 0.75/0.78 0.84/0.83 0.89/0.89

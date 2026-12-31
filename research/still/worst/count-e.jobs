@@ -1,0 +1,12 @@
+# Written down before it was run, after count-b, with count-c.jobs and count-d.jobs.
+# The tablet of count-b had one flaw more than the others: a lens and a screen that get darker towards the code's edge (fall=4, lcdscale=1.2,
+# as most iPads do; nearer/verify/harsh.txt).  Was it that?  The same four holds without it, one photo each.
+140 p100 tablet reader 1 all time=.0083
+141 p100 tablet reader 1 all time=.0083
+142 p100 tablet reader 1 all time=.0083
+143 p100 tablet reader 1 all time=.0083
+# And does it stop a Mac at its usual setting with three photos?  Four holds of count-a.
+120 p100 usual reader 3 all time=.0083 fall=4 lcdscale=1.2
+121 p100 usual reader 3 all time=.0083 fall=4 lcdscale=1.2
+122 p100 usual reader 3 all time=.0083 fall=4 lcdscale=1.2
+123 p100 usual reader 3 all time=.0083 fall=4 lcdscale=1.2

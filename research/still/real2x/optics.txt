@@ -1,0 +1,35 @@
+The blur an iPhone's main camera should have, worked out from its specifications.  COMPUTED, nothing measured, except the lens, which is fitted to one published measurement. 
+
+Lens fitted to one iPhone 14 Pro, sigma in micrometres: {'middle': 0.63, 'halfway': 1.09, 'edge': 1.45} 
+
+Worked example, iPhone 15 Pro at 1x, a cell 3.3 camera pixels wide, middle of the picture:
+   diffraction  leaves 0.925 of the contrast at 63 lines/mm: sigma 0.42 pixels
+   photosite    leaves 0.963 of the contrast at 63 lines/mm: sigma 0.29 pixels
+   lens         leaves 0.970 of the contrast at 63 lines/mm: sigma 0.26 pixels
+   filling in   leaves 0.946 of the contrast at 63 lines/mm: sigma 0.35 pixels
+
+Sigma in camera pixels. "raw": diffraction, photosite and lens. "ordinary": with the filling in too.  Before any sharpening.
+pretend.py keeps the photosite apart, so "as --blur" is the raw one without it.
+
+iPhone                   where    | 1x: um  raw  ordinary as --blur | 2x: um  raw  ordinary     as --blur | 2x / 1x: raw  as --blur  ordinary
+XR, XS, 11               middle   |    1.40 0.77  0.85     0.72      |    (enlarged 1x: twice as soft)
+                         halfway  |    1.40 1.00  1.06     0.96      |    (enlarged 1x: twice as soft)
+                         edge     |    1.40 1.21  1.26     1.18      |    (enlarged 1x: twice as soft)
+12, 12 mini, 12 Pro      middle   |    1.39 0.75  0.83     0.70      |    (enlarged 1x: twice as soft)
+                         halfway  |    1.39 0.99  1.05     0.95      |    (enlarged 1x: twice as soft)
+                         edge     |    1.39 1.21  1.26     1.17      |    (enlarged 1x: twice as soft)
+12 Pro Max, 13, 14       middle   |    1.68 0.67  0.76     0.60      |    (enlarged 1x: twice as soft)
+                         halfway  |    1.68 0.85  0.92     0.80      |    (enlarged 1x: twice as soft)
+                         edge     |    1.68 1.03  1.08     0.99      |    (enlarged 1x: twice as soft)
+13 Pro                   middle   |    1.88 0.62  0.71     0.55      |    (enlarged 1x: twice as soft)
+                         halfway  |    1.88 0.78  0.85     0.72      |    (enlarged 1x: twice as soft)
+                         edge     |    1.88 0.93  1.00     0.89      |    (enlarged 1x: twice as soft)
+14 Pro                   middle   |    2.45 0.57  0.67     0.49      |    1.23 1.01  1.07 to 1.29 0.97      |          1.79 2.00       1.61 to 1.94
+                         halfway  |    2.45 0.67  0.76     0.61      |    1.23 1.25  1.30 to 1.48 1.21      |          1.86 2.00       1.71 to 1.95
+                         edge     |    2.45 0.78  0.85     0.72      |    1.23 1.47  1.51 to 1.68 1.44      |          1.89 2.00       1.77 to 1.96
+15 Pro, 16 Pro, 17 Pro   middle   |    2.42 0.57  0.67     0.49      |    1.21 1.02  1.08 to 1.30 0.98      |          1.79 2.00       1.62 to 1.94
+                         halfway  |    2.42 0.68  0.76     0.61      |    1.21 1.26  1.31 to 1.49 1.23      |          1.86 2.00       1.71 to 1.96
+                         edge     |    2.42 0.79  0.86     0.73      |    1.21 1.49  1.53 to 1.69 1.46      |          1.90 2.00       1.78 to 1.97
+15, 16, 17, Air          middle   |    1.97 0.61  0.71     0.54      |    0.98 1.12  1.18 to 1.38 1.08      |          1.83 2.00       1.66 to 1.95
+                         halfway  |    1.97 0.76  0.84     0.71      |    0.98 1.44  1.48 to 1.65 1.41      |          1.89 2.00       1.77 to 1.96
+                         edge     |    1.97 0.91  0.97     0.86      |    0.98 1.74  1.78 to 1.92 1.72      |          1.92 2.00       1.83 to 1.97

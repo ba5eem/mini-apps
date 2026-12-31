@@ -1,0 +1,43 @@
+    1.0 s  opened 4032 x 3024, ordinary photo
+    4.7 s  light over the picture: the darkest part has [0.85, 0.9, 0.81] of the brightest
+    7.5 s  frame: 3.29 camera pixels to a cell, sides fit to 0.016 cells: code k100, 0 quarter turns, known cells agree 0.860
+    8.2 s  places, order 2: moved 0.0407 cells, left over [0.14, 0.045, 0.189]
+    8.9 s  places, order 2: moved 0.0111 cells, left over [0.131, 0.045, 0.185]
+    9.6 s  places, order 2: moved 0.0033 cells, left over [0.131, 0.045, 0.184]
+   10.3 s  places, order 3: moved 0.0068 cells, left over [0.131, 0.045, 0.184]
+   11.0 s  places, order 3: moved 0.0024 cells, left over [0.131, 0.045, 0.183]
+   11.7 s  places, order 4: moved 0.0042 cells, left over [0.131, 0.045, 0.183]
+   12.6 s  places, order 4: moved 0.0020 cells, left over [0.13, 0.045, 0.183]
+   16.5 s  first guesses: known cells wrong [0.169, 0.406, 0.329]
+   16.9 s  tone curve: what the levels do not explain [0.253, 0.137, 0.311] of how much the light varies
+   18.8 s  light over the picture: the darkest part has [0.86, 0.9, 0.82] of the brightest
+   22.6 s  places, order 5: moved 0.0043 cells, left over [0.067, 0.022, 0.086]
+   25.3 s  places, order 5: moved 0.0007 cells, left over [0.067, 0.022, 0.086]
+   29.5 s  again: known cells wrong [0.172, 0.406, 0.337]
+   30.1 s  tone curve: what the levels do not explain [0.243, 0.131, 0.301] of how much the light varies
+   32.5 s  light over the picture: the darkest part has [0.85, 0.9, 0.82] of the brightest
+   38.1 s  places, order 6: moved 0.0036 cells, left over [0.065, 0.019, 0.084]
+   41.8 s  places, order 6: moved 0.0007 cells, left over [0.065, 0.019, 0.084]
+   48.1 s  again: known cells wrong [0.179, 0.414, 0.343]
+   51.1 s  error-correcting code: does not hold; SHA-256 does not match
+   52.4 s  pixels: 1538855 of them
+   57.1 s  a repeat of 0.4377 cycles a cell stands out 1.2 times
+   69.0 s  patch, look 3: carried 0.694, left over -3.2123; spreads off by [1.11, 0.91, 1.0] and [0.0, 0.0, 0.0], levels by [0.99, 1.0, 0.98], 32 steps, unsure [0.112, 0.046, 0.171]
+   80.8 s  patch, look 6: carried 0.700, left over -3.2241; spreads off by [1.11, 1.0, 1.11] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 0.96], 24 steps, unsure [0.112, 0.046, 0.171]
+   99.0 s  carried: 0.6848 (rate 0.7513) after look 1; spreads off by [1.0, 1.0, 1.0] and [0.047, 0.001, 0.08], levels by [0.99, 1.01, 0.96], 33 steps, unsure [0.098, 0.038, 0.145]
+  119.5 s  carried: 0.7033 (rate 0.7513) after look 2; spreads off by [1.11, 1.0, 1.0] and [0.0, 0.01, 0.069], levels by [1.0, 1.0, 0.98], 35 steps, unsure [0.085, 0.038, 0.139]
+  138.9 s  carried: 0.7139 (rate 0.7513) after look 3; spreads off by [1.11, 1.0, 1.0] and [0.0, 0.011, 0.063], levels by [0.99, 1.0, 0.96], 30 steps, unsure [0.075, 0.038, 0.138]
+  157.9 s  carried: 0.7194 (rate 0.7513) after look 4; spreads off by [1.11, 1.0, 1.0] and [0.0, 0.008, 0.059], levels by [0.99, 1.0, 0.97], 30 steps, unsure [0.071, 0.037, 0.136]
+  188.6 s  round 5: 3 of 60 groups finished, the code tells 0.212, 100 100 100 100 95 76 46 27 17 14 13 13 12 12 12 12 12 12 12 12 12 11 11 11 12 12 12 12 12 11 11 11 11 11 10 10 11 11 11 11 11 10 10 11 11 11 11 11 11 10 11 10 10 10 11 12 13 14 24 29
+  203.2 s  round 10: 6 of 60 groups finished, the code tells 0.279, 100 100 100 100 100 100 100 98 87 61 35 21 15 14 13 13 14 14 14 14 13 12 12 13 14 14 14 14 13 13 13 13 13 12 12 12 13 13 13 13 12 12 12 12 12 12 12 13 12 12 12 12 12 11 12 13 16 20 34 42
+  214.8 s  round 15: 9 of 60 groups finished, the code tells 0.321, 100 100 100 100 100 100 100 100 100 100 97 81 53 30 19 15 14 14 14 14 13 12 12 13 14 14 14 14 13 13 13 13 13 12 12 12 13 13 13 13 12 12 12 12 12 12 12 13 12 12 12 12 12 11 12 13 17 23 39 49
+  241.3 s  round 20: 13 of 60 groups finished, the code tells 0.387, 100 100 100 100 100 100 100 100 100 100 100 100 100 99 91 69 42 26 19 16 15 14 13 15 16 17 16 16 15 14 14 14 14 13 13 13 14 14 14 14 13 13 13 13 13 13 13 14 14 13 13 13 13 13 14 16 21 30 49 60
+  254.4 s  round 25: 16 of 60 groups finished, the code tells 0.456, 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 96 81 55 33 21 17 18 20 21 20 19 18 17 16 16 16 15 14 15 16 17 17 16 16 16 15 15 15 15 15 16 16 15 15 15 15 15 16 20 27 39 58 69
+  265.9 s  round 30: 19 of 60 groups finished, the code tells 0.510, 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 98 87 65 43 32 26 22 21 19 17 16 16 16 15 14 15 16 17 17 16 16 16 15 15 15 15 15 16 16 15 15 15 15 15 17 22 31 46 66 77
+  291.0 s  round 35: 25 of 60 groups finished, the code tells 0.604, 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 99 93 75 50 32 24 21 19 18 17 18 19 19 19 17 16 16 15 17 18 18 19 20 20 20 20 19 19 20 23 31 43 61 80 89
+  304.6 s  round 40: 31 of 60 groups finished, the code tells 0.715, 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 95 79 54 36 27 24 24 25 25 25 24 24 22 21 21 22 23 24 25 25 25 26 29 37 54 78 94 99 100 100
+  330.8 s  round 45: 42 of 60 groups finished, the code tells 0.865, 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 99 92 74 52 39 33 29 27 25 26 27 29 35 48 68 89 98 100 100 100 100 100 100 100 100
+  355.0 s  round 50: 53 of 60 groups finished, the code tells 0.998, 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 99 98 96 97 99 100 100 100 100 100 100 100 100 100 100 100 100 100 100
+  356.5 s  error-correcting code: holds; SHA-256 matches
+{'rung': 'k100', 'passes': 186, 'rounds': 51, 'photos': [{'m': 3.2921990809857475, 'rung': 'k100', 'turns': 0, 'agree': 0.8595145683071165, 'errs': [0.17926063706114856, 0.4143222506393862, 0.34294350151127645]}], 'used': 1, 'seconds': 356.5}
+read 100146 bytes, SHA-256 matches

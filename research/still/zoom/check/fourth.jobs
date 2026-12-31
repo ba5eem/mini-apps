@@ -1,0 +1,10 @@
+# The fourth list, about the close-up and not about 2x.  Written down before any line of it was run.  Every line is run once and reported, read or not.
+# Known when it was written: everything in the other three lists but 7009 desk24 main15.  With near.py's softer colour one close-up of a tablet and of a usual MacBook was read, and one of another phone was NOT (7005).
+# The advice for people whose 0.5x camera can focus near rests on the close-up, so:
+
+# K. The hold that was not read, with three photos read together, as the count of ../../worst/ did it
+7005 p100 phone close 3 near-close
+# L. The same one photo with the colour not smoothed further: edges 1.55 wide in place of 2.1.  Is it the colour that stops it?
+7005 p100 phone close 1 near-close colour=0
+# M. The one screen not tried from 5 cm here
+7007 p100 exact close 1 near-close

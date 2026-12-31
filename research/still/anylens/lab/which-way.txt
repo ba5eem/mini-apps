@@ -1,0 +1,30 @@
+8401-p100-tablet-close-raw-likely-1-barrel=0-bow=-6-mix=-.4-midx=20-midy=10
+  find.py  fit 0.081  known cells agree 0.939 (p100)  off 0.08 typical, 0.35 at worst
+8402-p100-exact-close-raw-likely-1-barrel=0-bow=-3-mix=.4-midx=20-midy=-30
+  usual    fit 0.348  known cells agree 0.512 (p100)  off 1.45 typical, 3.21 at worst
+  usual    fit 0.348  known cells agree 0.512 (p100)  off 1.45 typical, 3.21 at worst
+  usual    fit 0.349  known cells agree 0.512 (p100)  off 1.45 typical, 3.21 at worst
+  find.py  fit 0.140  known cells agree 0.901 (p100)  off 0.17 typical, 0.38 at worst
+8403-p100-usual-close-raw-likely-1-barrel=0-bow=-1-mix=-.3-midx=-20-midy=10
+  usual    fit 0.163  known cells agree 0.737 (p100)  off 0.64 typical, 1.20 at worst
+  usual    fit 0.163  known cells agree 0.737 (p100)  off 0.64 typical, 1.20 at worst
+  usual    fit 0.164  known cells agree 0.737 (p100)  off 0.64 typical, 1.20 at worst
+  find.py  fit 0.086  known cells agree 0.852 (p100)  off 0.06 typical, 0.29 at worst
+8404-p100-phone-close-raw-careful-1-barrel=0-bow=2-mix=.5-midx=20-midy=10
+  usual    fit 0.447  known cells agree 0.395 (p100)  off 1.54 typical, 4.07 at worst
+  usual    fit 0.448  known cells agree 0.395 (p100)  off 1.54 typical, 4.07 at worst
+  find.py  fit 0.062  known cells agree 0.631 (p100)  off 0.19 typical, 0.45 at worst
+8405-p100-tablet-close-raw-careful-1-barrel=0-bow=4-mix=.4-midx=-40-midy=20
+  usual    fit 0.200  known cells agree 0.533 (p100)  off 0.91 typical, 1.65 at worst
+  usual    fit 0.200  known cells agree 0.533 (p100)  off 0.91 typical, 1.65 at worst
+  usual    fit 0.201  known cells agree 0.533 (p100)  off 0.91 typical, 1.65 at worst
+  find.py  fit 0.078  known cells agree 0.577 (p100)  off 0.15 typical, 0.37 at worst
+8406-p100-exact-close-raw-careful-1-barrel=0-bow=6-mix=.6-midx=10-midy=-30
+  usual    fit 0.355  known cells agree 0.468 (p100)  off 1.18 typical, 3.01 at worst
+  usual    fit 0.356  known cells agree 0.468 (p100)  off 1.18 typical, 3.01 at worst
+  find.py  fit 0.066  known cells agree 0.640 (p100)  off 0.21 typical, 0.56 at worst
+8407-p100-usual-close-raw-careful-1-barrel=0-bow=9-mix=-.3-midx=20-midy=20
+  usual    fit 0.132  known cells agree 0.581 (p100)  off 0.38 typical, 1.04 at worst
+  find.py  fit 0.078  known cells agree 0.604 (p100)  off 0.08 typical, 0.40 at worst
+8408-p100-phone-close-raw-likely-1-barrel=0-bow=-8-mix=.2-midx=0-midy=40
+  find.py  fit 0.050  known cells agree 0.894 (p100)  off 0.17 typical, 0.61 at worst

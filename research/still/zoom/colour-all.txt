@@ -1,0 +1,12 @@
+SIMULATED.  Width of an edge in pixels of the photo (photosites, "fine pixels"): the sharpest tenth, quarter and half.  n: edges found.
+Real photos (chart.txt, 24 megapixels at 1x, in fine pixels): brightness 0.55 to 0.81, colour 1.5 to 3.2 (the sharpest tenth)
+lens of trial.py                   | lens blur | patches | colour= | brightness                   | blue minus brightness        | red minus brightness
+In these rows the lens blurs red light 1.2 times and blue light 1.4 times as much as green ("all" of trial.py: red=1.2 blue=1.4).
+careful                            |       1.0 | 2 x 2   |     1.5 |  1.19  1.36  1.43  n 814     |  2.32  2.36  2.44  n 492     |  2.19  2.23  2.28  n 503    
+careful colour=2.2                 |       1.0 | 2 x 2   |     2.2 |  1.16  1.38  1.42  n 784     |  2.73  2.78  2.84  n 195     |  2.66  2.70  2.77  n 437    
+careful colour=1.8                 |       1.0 | 2 x 2   |     1.8 |  1.18  1.36  1.42  n 812     |  2.49  2.53  2.60  n 425     |  2.38  2.42  2.47  n 510    
+careful colour=2.0                 |       1.0 | 2 x 2   |     2.0 |  1.17  1.36  1.42  n 795     |  2.62  2.67  2.73  n 367     |  2.51  2.56  2.62  n 495    
+soft                               |       1.5 | 2 x 2   |     2.0 |  1.52  1.74  1.80  n 783     |  2.86  2.89  2.93  n 59      |  2.77  2.81  2.85  n 233    
+careful colour=0                   |       1.0 | 2 x 2   |     0.0 |  1.27  1.33  1.43  n 814     |  1.79  1.86  1.93  n 539     |  1.67  1.71  1.76  n 493    
+careful mid=1.5                    |       1.5 | 2 x 2   |     1.5 |  1.53  1.72  1.80  n 817     |  2.61  2.67  2.73  n 283     |  2.49  2.54  2.60  n 501    
+careful colour=2.6                 |       1.0 | 2 x 2   |     2.6 |  1.15  1.39  1.42  n 714     | too few            n 4       |  2.89  2.92  2.97  n 35     

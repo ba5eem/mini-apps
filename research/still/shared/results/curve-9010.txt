@@ -1,0 +1,26 @@
+  122 s the reader before the code is asked TRUE 0.5557 | 0.67 0.66 0.65 0.62 0.58 0.49 0.40 0.29 | 0.441 0.857 0.369 | parts [4] grid None
+  175 s weights from the truth, look 1 TRUE 0.5650 | 0.67 0.67 0.66 0.64 0.59 0.50 0.41 0.30 | 0.457 0.856 0.382 spreads off by [1.0, 0.91, 1.0] and [0.015, 0.0, 0.024], levels by [1.0, 1.0, 1.0], 76 steps, unsure [0.116, 0.043, 0.137], coarse noise in green 7.6 times in the middle, 8.1 4.4 5.3 5.1 in the corners
+  236 s as it is: told 0, .25, .5, .75, .9 the guesses carry 0.567 0.608 0.657 0.709 0.731, mean over the curve 0.658
+  238 s noise by fineness, 4.78 pixels (or blocks) a cell; Y, R-Y, B-Y, each as a share of its own mean
+        0.00 to 0.15 cycles a cell:   4.47  29.15  31.85
+        0.15 to 0.30 cycles a cell:   2.97  19.86  20.44
+        0.30 to 0.45 cycles a cell:   2.61  12.49  12.34
+        0.45 to 0.60 cycles a cell:   2.53   7.00   6.82
+        0.60 to 0.80 cycles a cell:   2.50   3.28   3.13
+        0.80 to 1.10 cycles a cell:   1.58   0.84   0.81
+        1.10 to 1.50 cycles a cell:   1.28   0.27   0.26
+        1.50 to 2.20 cycles a cell:   0.91   0.29   0.29
+        2.20 to 9.00 cycles a cell:   0.41   0.10   0.09
+  288 s the photo filtered so that its noise is alike and independent, look 1 TRUE 0.5475 | 0.64 0.63 0.62 0.61 0.57 0.50 0.41 0.31 | 0.438 0.842 0.363 spreads off by [0.91, 0.91, 0.91] and [0.0, 0.0, 0.027], levels by [1.0, 1.0, 1.0], 24 steps, unsure [0.12, 0.045, 0.145], coarse noise in green 4.1 times in the middle, 5.9 3.2 3.6 3.7 in the corners
+  315 s the photo filtered so that its noise is alike and independent, look 2 TRUE 0.5499 | 0.64 0.63 0.62 0.61 0.57 0.50 0.42 0.31 | 0.440 0.843 0.367 spreads off by [0.91, 0.91, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 11 steps, unsure [0.118, 0.044, 0.142], coarse noise in green 4.1 times in the middle, 9.2 4.3 4.7 5.4 in the corners
+  323 s noise by fineness, 4.78 pixels (or blocks) a cell; Y, R-Y, B-Y, each as a share of its own mean
+        0.00 to 0.15 cycles a cell:   1.67   2.42   2.52
+        0.15 to 0.30 cycles a cell:   1.11   2.07   2.10
+        0.30 to 0.45 cycles a cell:   1.05   1.95   1.99
+        0.45 to 0.60 cycles a cell:   1.12   1.92   1.96
+        0.60 to 0.80 cycles a cell:   1.25   1.82   1.79
+        0.80 to 1.10 cycles a cell:   1.06   1.45   1.45
+        1.10 to 1.50 cycles a cell:   1.08   1.27   1.27
+        1.50 to 2.20 cycles a cell:   1.04   1.12   1.13
+        2.20 to 9.00 cycles a cell:   0.86   0.42   0.41
+  353 s filtered: told 0, .25, .5, .75, .9 the guesses carry 0.549 0.601 0.644 0.681 0.700, mean over the curve 0.639

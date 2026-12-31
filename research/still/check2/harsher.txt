@@ -1,0 +1,21 @@
+SIMULATED.  The same, with what pretend.py leaves out.  Quality 60 is how coarsely real iPhones save (heic.txt); the claims used 92.
+One trial per line: nothing here is a rate.  Columns:
+rung, bytes, kind of file, what came back, rounds the reader took, the share of the bits the reader says its known cells carry after its
+first two fits and at the end (the code needs a little more than its rate: a .50 b .60 c .60 m .70 d .80 n .66 e .72 f .70 g .76 h .66
+i .74), size of the photo, effects (make.py explains them) | pretend.py's options.  logs/ has what the reader said, by line number.
+
+e   92876 .heic    identical rounds  3  carried first 0.7355 last 0.8886   4.79 MB  none | --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8 --quality 60
+e   92876 .heic    NOT READ  rounds 14  carried first 0.5476 last 0.5846   4.84 MB  disc=1 | --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8 --quality 60
+i  131265 .heic    NOT READ  rounds 12  carried first 0.6567 last 0.6683   3.44 MB  disc=1 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --quality 60
+i  131265 .heic    NOT READ  rounds 14  carried first 0.7226 last 0.7510   1.85 MB  disc=1 quad=1 | --sub 2 --m 6.6 --blur 2.0 --noise 0.04 --contrast 0.8 --quality 60
+m   67713 .heic    identical rounds  1  carried first 0.7898 last 0.7898   4.85 MB  disc=1 | --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8 --quality 60
+g  110296 .heic    identical rounds  2  carried first 0.8102 last 0.8415   3.47 MB  disc=1 | --sub 2 --m 3.3 --contrast 0.8 --quality 60 --blur 1.0
+d   77391 .heic    identical rounds  2  carried first 0.7873 last 0.8479   4.85 MB  disc=1 | --sub 2 --m 6.6 --noise 0.04 --contrast 0.8 --quality 60 --blur 3.5
+f  101586 .heic    identical rounds  1  carried first 0.7691 last 0.7691   1.64 MB  disc=1 red=1.2 blue=1.4 quad=1 clean=1 | --sub 2 --m 6.6 --noise 0.04 --contrast 0.8 --quality 60 --blur 2.0
+e   92876 .heic    NOT READ  rounds 14  carried first 0.5960 last 0.6747   3.17 MB  disc=1 | --sub 2 --m 3.3 --contrast 0.8 --quality 60 --blur 1.5
+f  101586 .heic    NOT READ  rounds 14  carried first 0.6855 last 0.6981   1.92 MB  disc=1 quad=1 | --sub 2 --m 6.0 --noise 0.04 --rescale 0.8707 --contrast 0.8 --quality 60 --blur 1.5
+f  101586 .heic    identical rounds  4  carried first 0.7035 last 0.8061   1.76 MB  disc=1 red=1.2 blue=1.4 clean=1 | --sub 2 --m 3.3 --contrast 0.8 --quality 60 --blur 1.0
+n   85133 .heic    identical rounds  6  carried first 0.6029 last 0.7810   3.18 MB  disc=1 | --sub 2 --m 3.3 --contrast 0.8 --quality 60 --blur 1.5
+e   92876 .heic    NOT READ  rounds 14  carried first 0.7678 last 0.7801   1.95 MB  disc=1 quad=1 | --sub 2 --m 6.0 --noise 0.04 --rescale 0.8707 --contrast 0.8 --quality 60 --blur 1.5
+n   85133 .heic    NOT READ  rounds 14  carried first 0.6283 last 0.6800   3.32 MB  disc=1 | --sub 2 --m 2.9 --rescale 0.8707 --contrast 0.8 --quality 60 --blur 1.0
+f  101586 .heic    NOT READ  rounds 14  carried first 0.5786 last 0.6213   3.34 MB  diamond=1 | --phone --sub 3 --ss 12 --m 2.5 --blur 1.0 --contrast 0.8 --quality 60

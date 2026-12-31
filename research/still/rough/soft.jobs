@@ -1,0 +1,3 @@
+nearer exact wide_careful p100 hold=8 m=5.9 nits=400 time=.025 speed=4 mid=2 side=3
+nearer usual wide_careful p100 hold=8 m=5.9 nits=400 time=.025 speed=4 mid=1.6 side=2.6
+nearer exact wide_careful p100 hold=8 m=5.9 nits=400 time=.025 speed=4 mid=2.5 side=3.5

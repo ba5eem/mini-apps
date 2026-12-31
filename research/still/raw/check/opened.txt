@@ -1,0 +1,136 @@
+MEASURED with strace, hung on to four of the readers of check.jobs a few thousandths of a second after each began.  (scratch) is the folder each photo set was put in; the right bytes lay there too, one folder up, in a file called truth.  No reader opened it.
+
+strace-17100.txt: 4916 calls on files of the system, Python and the compiler; network: none
+    opened /home/user/mini-apps/research/still/coding
+    opened /home/user/mini-apps/research/still/coding/__pycache__/chaincode.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/desk/read.py
+    opened /home/user/mini-apps/research/still/final
+    opened /home/user/mini-apps/research/still/final/__pycache__/cellcode.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/frame.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/glass.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/pixels.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/read.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/rounds.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/frame.py
+    opened /home/user/mini-apps/research/still/final/pixels.c
+    opened /home/user/mini-apps/research/still/reader/__pycache__/lean.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/reader/__pycache__/places.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/reader/__pycache__/read.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/trust/__pycache__/judge.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/trust/__pycache__/maps.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/trust/__pycache__/read.cpython-313.pyc
+    opened /home/user/mini-apps/research/wave
+    opened /home/user/mini-apps/research/wave/__pycache__/ldpc.cpython-313.pyc
+    opened and written /tmp/ccEztIur.o
+    opened and written /tmp/ccWWEVaU.s
+    written /tmp/ccbHMdWn.cdtor.o
+    written /tmp/cciNs00w.res
+    written /tmp/ccw5utGc.cdtor.c
+    opened (scratch)/w/8503-p100-usual-close-raw-careful-3-time=.025-bendlike=15pro/given/0.dng
+    opened (scratch)/w/8503-p100-usual-close-raw-careful-3-time=.025-bendlike=15pro/given/1.dng
+    opened (scratch)/w/8503-p100-usual-close-raw-careful-3-time=.025-bendlike=15pro/given/2.dng
+    written /tmp/mz2f7p59
+    opened /tmp/tmp8cacrtda
+    opened and written /tmp/tmp8cacrtda/pixels.so
+strace-23038.txt: 4866 calls on files of the system, Python and the compiler; network: none
+    opened /home/user/mini-apps/research/still/coding
+    opened /home/user/mini-apps/research/still/coding/__pycache__/chaincode.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/desk/read.py
+    opened /home/user/mini-apps/research/still/final
+    opened /home/user/mini-apps/research/still/final/__pycache__/cellcode.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/frame.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/glass.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/pixels.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/read.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/rounds.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/frame.py
+    opened /home/user/mini-apps/research/still/final/pixels.c
+    opened /home/user/mini-apps/research/still/reader/__pycache__/lean.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/reader/__pycache__/places.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/reader/__pycache__/read.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/trust/__pycache__/judge.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/trust/__pycache__/maps.cpython-313.pyc
+    opened /home/user/mini-apps/research/wave
+    opened /home/user/mini-apps/research/wave/__pycache__/ldpc.cpython-313.pyc
+    written /tmp/cc462w5I.res
+    opened and written /tmp/ccH1m42Y.s
+    opened and written /tmp/ccKhRBuM.o
+    written /tmp/ccbnZ3OX.cdtor.o
+    written /tmp/ccfPMEdj.cdtor.c
+    opened (scratch)/w/8501-p100-tablet-close-raw-careful-3-time=.025-bendlike=15pro-mid=1.6-side=2.6/given/0.dng
+    opened (scratch)/w/8501-p100-tablet-close-raw-careful-3-time=.025-bendlike=15pro-mid=1.6-side=2.6/given/1.dng
+    opened (scratch)/w/8501-p100-tablet-close-raw-careful-3-time=.025-bendlike=15pro-mid=1.6-side=2.6/given/2.dng
+    opened /tmp/tmp58pwerfz
+    opened and written /tmp/tmp58pwerfz/pixels.so
+    written /tmp/x1_9xrvc
+strace-24908.txt: 5015 calls on files of the system, Python and the compiler; network: none
+    opened /home/user/mini-apps/research/still/coding
+    opened /home/user/mini-apps/research/still/coding/__pycache__/chaincode.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/desk/read.py
+    opened /home/user/mini-apps/research/still/final
+    opened /home/user/mini-apps/research/still/final/__pycache__/cellcode.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/frame.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/glass.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/pixels.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/read.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/rounds.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/frame.py
+    opened /home/user/mini-apps/research/still/final/pixels.c
+    opened /home/user/mini-apps/research/still/raw/read.py
+    opened /home/user/mini-apps/research/still/raw/read2.py
+    opened /home/user/mini-apps/research/still/raw/read3.py
+    opened /home/user/mini-apps/research/still/reader/__pycache__/lean.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/reader/__pycache__/places.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/reader/__pycache__/read.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/trust/__pycache__/judge.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/trust/__pycache__/maps.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/trust/__pycache__/read.cpython-313.pyc
+    opened /home/user/mini-apps/research/wave
+    opened /home/user/mini-apps/research/wave/__pycache__/ldpc.cpython-313.pyc
+    written /tmp/ccMLUB0F.cdtor.c
+    opened and written /tmp/ccU02tVI.o
+    written /tmp/ccXRd7P2.res
+    opened and written /tmp/ccan6siw.s
+    written /tmp/ccz8tA9w.cdtor.o
+    opened (scratch)/w/8501-p100-tablet-close-raw-careful-3-time=.025-bendlike=15pro-red=1.5-blue=1.9-redout=1-blueout=1.5-tint=.5-split=.03/given/0.dng
+    opened (scratch)/w/8501-p100-tablet-close-raw-careful-3-time=.025-bendlike=15pro-red=1.5-blue=1.9-redout=1-blueout=1.5-tint=.5-split=.03/given/1.dng
+    opened (scratch)/w/8501-p100-tablet-close-raw-careful-3-time=.025-bendlike=15pro-red=1.5-blue=1.9-redout=1-blueout=1.5-tint=.5-split=.03/given/2.dng
+    opened /tmp/tmp9a_v3t1e
+    opened and written /tmp/tmp9a_v3t1e/pixels.so
+    written /tmp/u8v5_wcs
+strace-9406.txt: 4973 calls on files of the system, Python and the compiler; network: none
+    opened /home/user/mini-apps/research/still/coding
+    opened /home/user/mini-apps/research/still/coding/__pycache__/chaincode.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/desk/read.py
+    opened /home/user/mini-apps/research/still/final
+    opened /home/user/mini-apps/research/still/final/__pycache__/cellcode.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/frame.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/glass.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/pixels.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/read.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/__pycache__/rounds.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/final/frame.py
+    opened /home/user/mini-apps/research/still/final/pixels.c
+    opened /home/user/mini-apps/research/still/raw/read.py
+    opened /home/user/mini-apps/research/still/raw/read2.py
+    opened /home/user/mini-apps/research/still/raw/read3.py
+    opened /home/user/mini-apps/research/still/reader/__pycache__/lean.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/reader/__pycache__/places.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/reader/__pycache__/read.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/trust/__pycache__/judge.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/trust/__pycache__/maps.cpython-313.pyc
+    opened /home/user/mini-apps/research/still/trust/__pycache__/read.cpython-313.pyc
+    opened /home/user/mini-apps/research/wave
+    opened /home/user/mini-apps/research/wave/__pycache__/ldpc.cpython-313.pyc
+    written /tmp/cc5HeDAM.cdtor.o
+    written /tmp/ccIvkqQ4.cdtor.c
+    opened and written /tmp/ccW7FE8i.o
+    written /tmp/ccu2MoAG.res
+    opened and written /tmp/ccwzgvEp.s
+    opened (scratch)/w/8502-p100-exact-close-raw-careful-3-time=.025-bendlike=15pro-missed=10/given/0.dng
+    opened (scratch)/w/8502-p100-exact-close-raw-careful-3-time=.025-bendlike=15pro-missed=10/given/1.dng
+    opened (scratch)/w/8502-p100-exact-close-raw-careful-3-time=.025-bendlike=15pro-missed=10/given/2.dng
+    written (scratch)/w/8502-p100-exact-close-raw-careful-3-time=.025-bendlike=15pro-missed=10/read4.bin
+    written /tmp/ldvl3kde
+    opened /tmp/tmp6n1srs4w
+    opened and written /tmp/tmp6n1srs4w/pixels.so

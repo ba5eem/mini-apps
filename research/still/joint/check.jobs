@@ -1,0 +1,8 @@
+# Old seeds, to see whether the two parts work together before anything is counted.  No count: these holds were used to make the parts
+# WAY SEED SIZE SCREEN CAMERA PHOTOS LENS: trial.py says what the words mean
+# A usual Mac that z100 with today's reader was not read from (../stronger/) and that p100 with the better weights was read from in 7 rounds (../weights/)
+new 9001 z100 usual close 1 near-close
+# An easy one with the old size: does the joint reader still read p100?
+new 9005 p100 exact close 1 near-close
+# One photo of a phone, which neither part alone could read
+new 9012 z100 phone close 1 near-close

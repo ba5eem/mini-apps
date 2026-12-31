@@ -1,0 +1,30 @@
+Seconds, MEASURED on a shared computer with 4 cores and 2 to 3 other programs at work; the photos are SIMULATED.  easy: 9005 (p100), hard: 9209 (z100).
+
+One reading after the other, 26 December 2026, with the reader that is here:
+70 functions are quick ones
+read 100128 bytes, SHA-256 matches
+without KEEP, the C compiled first: 41.427 s by the clock, 39.581 s of the processor
+right
+70 functions are quick ones
+read 100128 bytes, SHA-256 matches
+easy, KEEP: 21.637 s by the clock, 20.256 s of the processor
+right
+70 functions are quick ones
+read 100128 bytes, SHA-256 matches
+easy, two threads: 18.036 s by the clock, 21.213 s of the processor
+right
+70 functions are quick ones
+read 100128 bytes, SHA-256 matches
+hard 9209, two threads: 83.773 s by the clock, 116.417 s of the processor
+right
+no compiler here: the old functions, which take many times as long
+read 100128 bytes, SHA-256 matches
+easy, no compiler on the computer: 214.489 s by the clock, 205.818 s of the processor
+right
+yard: products 0.018..0.019 s, memory 0.016..0.021 s
+
+Again a little later, one thread, C compiled before:
+qe1 easy: read, right, 17.2 s of the processor, 17.2 s by the clock, 557 MB, load 2.4
+qh1 hard: read, right, 88.4 s, 88.4 s, 711 MB, load 2.4
+qe2 easy: read, right, 16.3 s, 16.3 s, 545 MB, load 2.4
+qh2 hard: read, right, 100.6 s, 100.7 s, 722 MB, load 2.1

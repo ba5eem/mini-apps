@@ -1,0 +1,14 @@
+apps 1207 biggest eightball.html 1995 B  bw modules 149 colour modules 89 => /color/ big code px (4px/module, margin 2): 372
+median 1483 B   limits: black and white 2854 B, colour 8578 B
+bricks-plus.html       raw html   5140 packed  2639 B  colour modules 101  shown at 3px -> 315 px
+dropblocks-plus.html   raw html   6116 packed  2899 B  colour modules 105  shown at 3px -> 327 px
+flap-plus.html         raw html   5636 packed  2824 B  colour modules 105  shown at 3px -> 327 px
+invaders-plus.html     raw html   5629 packed  2853 B  colour modules 105  shown at 3px -> 327 px
+merge-plus.html        raw html   5381 packed  2466 B  colour modules 97  shown at 3px -> 303 px
+mines-plus.html        raw html   4891 packed  2311 B  colour modules 97  shown at 3px -> 303 px
+orbit-plus.html        raw html   4952 packed  2556 B  colour modules 101  shown at 3px -> 315 px
+runner-plus.html       raw html   5172 packed  2690 B  colour modules 101  shown at 3px -> 315 px
+snake-plus.html        raw html   5492 packed  2768 B  colour modules 105  shown at 3px -> 327 px
+stack-plus.html        raw html   4765 packed  2410 B  colour modules 97  shown at 3px -> 303 px
+orbit 970 B colour modules 65 bw 109
+full colour: 177 modules, 31329 modules x3 = 93987 gross bits -> 68624 net bits; rate 0.730

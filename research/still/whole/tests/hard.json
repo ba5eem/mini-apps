@@ -1,0 +1,223 @@
+{
+ "photos": [
+  "9209-z100-usual-close-1-near-close-colour=2.2"
+ ],
+ "functions": {
+  "learn": {
+   "calls": 9,
+   "compared": 5,
+   "quick": 11.820369350999947,
+   "slow": 94.94270608599999,
+   "off": {
+    "what the pixels should show, against what is left over": {
+     "most": 1.3053734829804238,
+     "usual": 0.08849240172291784
+    },
+    "what is left over, all pixels": {
+     "most": 0.0006291866302490234,
+     "usual": 0.0006291866302490234
+    }
+   }
+  },
+  "places": {
+   "calls": 9,
+   "compared": 5,
+   "quick": 4.218955071999986,
+   "slow": 31.785916713000013,
+   "off": {
+    "the map of shifts, cells": {
+     "most": 0.015073798448973046,
+     "usual": 0.003021122381825241
+    }
+   }
+  },
+  "lean": {
+   "calls": 11,
+   "compared": 5,
+   "quick": 0.6417346119999792,
+   "slow": 2.260005244999988,
+   "off": {
+    "what the guesses go wrong by": {
+     "most": 1.292535043355604e-05,
+     "usual": 5.147613000659634e-07
+    }
+   }
+  },
+  "noise": {
+   "calls": 11,
+   "compared": 5,
+   "quick": 1.4061071880000497,
+   "slow": 4.103838987999993,
+   "off": {
+    "how far off the pixels are, by brightness": {
+     "most": 0.0223552824431561,
+     "usual": 0.009545410229368502
+    },
+    "and by place": {
+     "most": 0.04172956943511963,
+     "usual": 0.009740002169114435
+    }
+   }
+  },
+  "add_up": {
+   "calls": 9,
+   "compared": 5,
+   "quick": 8.225800558000003,
+   "slow": 39.424979682000014,
+   "off": {
+    "the big table": {
+     "most": 5.172412689910983,
+     "usual": 0.009225927424560394
+    },
+    "the numbers beside it": {
+     "most": 0.6945271143451311,
+     "usual": 0.014551203262174224
+    },
+    "how far off each pixel is": {
+     "most": 0.20061302185058594,
+     "usual": 0.006551389605857146
+    }
+   }
+  },
+  "show": {
+   "calls": 11,
+   "compared": 5,
+   "quick": 0.09079233099999584,
+   "slow": 0.24075050700000133,
+   "off": {
+    "what is added": {
+     "most": 1.648353590408402e-05,
+     "usual": 2.470607743106931e-06
+    }
+   }
+  },
+  "Again": {
+   "calls": 0,
+   "compared": 0,
+   "quick": 0.0,
+   "slow": 0.0,
+   "off": {}
+  },
+  "table": {
+   "calls": 1,
+   "compared": 1,
+   "quick": 0.0,
+   "slow": 1.2804723519999999,
+   "off": {},
+   "same": true
+  },
+  "Layers": {
+   "calls": 8,
+   "compared": 8,
+   "quick": 4.212931636999997,
+   "slow": 18.90083018899992,
+   "off": {},
+   "runs": [
+    {
+     "quick": {
+      "tells": 0.0006,
+      "passes": 50,
+      "holds": false
+     },
+     "old": {
+      "tells": 0.0006,
+      "passes": 50,
+      "holds": false
+     },
+     "bits_apart": 3
+    },
+    {
+     "quick": {
+      "tells": 0.0864,
+      "passes": 50,
+      "holds": false
+     },
+     "old": {
+      "tells": 0.0864,
+      "passes": 50,
+      "holds": false
+     },
+     "bits_apart": 2
+    },
+    {
+     "quick": {
+      "tells": 0.2106,
+      "passes": 50,
+      "holds": false
+     },
+     "old": {
+      "tells": 0.2106,
+      "passes": 50,
+      "holds": false
+     },
+     "bits_apart": 0
+    },
+    {
+     "quick": {
+      "tells": 0.3264,
+      "passes": 50,
+      "holds": false
+     },
+     "old": {
+      "tells": 0.3264,
+      "passes": 50,
+      "holds": false
+     },
+     "bits_apart": 0
+    },
+    {
+     "quick": {
+      "tells": 0.4423,
+      "passes": 50,
+      "holds": false
+     },
+     "old": {
+      "tells": 0.4423,
+      "passes": 50,
+      "holds": false
+     },
+     "bits_apart": 0
+    },
+    {
+     "quick": {
+      "tells": 0.6243,
+      "passes": 50,
+      "holds": false
+     },
+     "old": {
+      "tells": 0.6243,
+      "passes": 50,
+      "holds": false
+     },
+     "bits_apart": 10
+    },
+    {
+     "quick": {
+      "tells": 0.832,
+      "passes": 50,
+      "holds": false
+     },
+     "old": {
+      "tells": 0.832,
+      "passes": 50,
+      "holds": false
+     },
+     "bits_apart": 725
+    },
+    {
+     "quick": {
+      "tells": 1.0,
+      "passes": 25,
+      "holds": true
+     },
+     "old": {
+      "tells": 1.0,
+      "passes": 30,
+      "holds": true
+     },
+     "bits_apart": 0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,12 @@
+What count.txt, try-sturdy.txt and extra.txt do not say.  SIMULATION ONLY.
+
+The count (count.txt, count40.jobs): 14 fresh photos, 14 read.  100,128 bytes (p100) from one ordinary photo (HEIC) each, usual Mac 5 of 5, exact Mac, phone and
+  tablet 3 of 3 each.  The settings were fixed before the first of them: camera wide_careful, m 5.9 within 4%, tipped by up to 10 degrees in any
+  direction, turned by up to 5, up to 5 cells off the middle, 300 to 500 nits, 1/40 s, a hand of 2 to 8 mm a second.  The one change
+  after the start: the reader's last resort (judging one by one) was cut out while the first photo was still being made, before any was read.
+Before the count, at 1/120 s and a usual Mac (try-sturdy.txt and one more): p100 read 1 of 2, f (101,586 bytes) 0 of 1.
+  The one that is in no table: its folder was removed while it was being read.  NOT READ after all 14 rounds: it carried 0.641 when
+  first judged and 0.744 at best (0.668 needed), and 5% of the bits stayed unsure (count.jobs).
+1/40 s was chosen because budget.py said that light is what is short, and that a longer time brings more than the smear costs.
+"smear" in the tables is the root mean square speed times the time open.  What a photo really got depends on where in its swing the hand was.
+GLASS=1 (the way of judging of ../mac) has not been run on a close-up photo.

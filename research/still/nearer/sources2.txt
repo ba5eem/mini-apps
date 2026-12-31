@@ -1,0 +1,22 @@
+What the light, noise and hand figures in light.py and close.py rest on.  PUBLISHED BY OTHERS unless a line says otherwise.
+
+The close-up camera's settings
+  iPhone 15 Pro, read out through the phone by a camera app's technical read-out (a public gist): ultra-wide f/2.2, ISO 32 to 3072,
+  1/71,000 s to 1 s, nearest focus 20 mm, 4032 x 3024.  Main camera f/1.78, ISO 55 to 12,320, nearest focus 200 mm.
+  So at 1/60 s a page of 400 nits is well inside the range (COMPUTED: about ISO 52 fills 60% of the sensor).
+How much noise
+  COMPUTED from the light (light.py): 2350 electrons for a square micrometre and a lux second on a green photosite.  It rests on two round
+  figures: a screen's white gives about 300 lumens a watt, and a green photosite takes about a quarter of its photons.  Good to
+  perhaps a third either way.  The pretend camera adds a floor that does not go with the light: a fifth of the noise at white.
+  MEASURED from real raw files earlier (../real/results/noise.txt): 1.5% to 1.9% at white for four phones of 8 or 12 megapixels, an upper
+  bound.  None is from an ultra-wide camera, and none is of a screen.
+How bright screens are
+  Apple gives 400 to 500 nits as the most for its MacBook Airs, 500 for ordinary pages on a MacBook Pro, and 500 for iPads.  People turn screens down.
+How a hand moves
+  50 to 200 micrometres root mean square, mostly at 8 to 12 times a second: usual figures for a hand holding a small tool, as given in
+  "Comparison of baseline tremor under various microsurgical conditions" (PMC3989364), which itself measured 144 +- 67 micrometres
+  over all three directions with the hand supported.
+  A phone held in the hands moves just under 6 mm in 2 seconds (middle of 50 recordings by 10 people; "The implicit values of a good hand
+  shake", arXiv 2111.13738).  So at least 3 mm a second.
+  COMPUTED from those: 0.05 to 0.2 mm at 8 times a second is 2.5 to 10 mm a second.  close.py is given 5 as the usual hand.
+  Not known: any measurement of a phone held 5 cm from a screen.

@@ -1,0 +1,8 @@
+    2 s ==== 9003 g1 limit 0
+    5 s round 1: TRUE 0.6237, the code tells 0.1954, wrong 0.0947
+   12 s round 2: TRUE 0.6556, the code tells 0.3559, wrong 0.0666
+   39 s round 3: TRUE 0.6833, the code tells 0.5230, wrong 0.0442
+   44 s round 4: TRUE 0.7068, the code tells 0.7241, wrong 0.0238
+   50 s round 5: TRUE 0.7240, the code tells 1.0000, wrong 0.0000
+   50 s READ
+   50 s ==== 9003 g1 (True, 5, np.float64(0.6236507938803), 0.9999946854401321)

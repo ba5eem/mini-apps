@@ -1,0 +1,42 @@
+   21 s patch, look 3: carried 0.725, left over -3.4654; spreads off by [1.0, 1.11, 1.0] and [0.06, 0.013, 0.033], levels by [1.03, 0.99, 1.01], 24 steps, unsure [0.144, 0.045, 0.17]
+   38 s patch, look 6: carried 0.722, left over -3.4728; spreads off by [1.0, 1.11, 1.0] and [0.063, 0.016, 0.0], levels by [0.98, 1.0, 0.98], 16 steps, unsure [0.144, 0.045, 0.17]
+   64 s carried: 0.5371 (rate 0.6677) after look 1; spreads off by [0.91, 1.0, 0.91] and [0.019, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 29 steps, unsure [0.135, 0.052, 0.146], coarse noise in green 3.4 times in the middle, 16.2 11.1 11.8 14.2 in the corners | TRUE 0.5429 | 0.73 0.72 0.71 0.66 0.56 0.42 0.31 0.23 | 0.436 0.816 0.377
+  144 s carried: 0.5919 (rate 0.6677) after look 1; spreads off by [0.91, 0.91, 0.91] and [0.033, 0.0, 0.039], levels by [1.0, 1.0, 1.0], 53 steps, unsure [0.109, 0.038, 0.133], coarse noise in green 3.7 times in the middle, 8.5 5.7 6.6 7.0 in the corners | TRUE 0.5926 | 0.73 0.72 0.71 0.68 0.62 0.51 0.40 0.29 | 0.497 0.881 0.399
+  213 s carried: 0.5996 (rate 0.6677) after look 2; spreads off by [0.91, 0.91, 0.91] and [0.024, 0.0, 0.013], levels by [1.0, 1.0, 1.0], 43 steps, unsure [0.108, 0.039, 0.129], coarse noise in green 6.2 times in the middle, 9.7 5.7 6.8 8.2 in the corners | TRUE 0.6009 | 0.74 0.73 0.72 0.69 0.62 0.52 0.41 0.30 | 0.510 0.876 0.417
+  267 s carried: 0.5937 (rate 0.6677) after look 3; spreads off by [0.91, 0.91, 0.91] and [0.021, 0.0, 0.016], levels by [1.0, 1.0, 1.0], 36 steps, unsure [0.11, 0.04, 0.129], coarse noise in green 6.2 times in the middle, 9.0 5.0 5.9 8.8 in the corners | TRUE 0.5967 | 0.74 0.73 0.72 0.69 0.62 0.51 0.41 0.30 | 0.505 0.872 0.413
+  268 s that look is taken back
+  271 s round 1: the code tells 0.128
+  275 s carried: 0.6246 (rate 0.6677) in round 1; spreads off by [0.91, 0.91, 0.91] and [0.017, 0.0, 0.013], levels by [1.0, 1.0, 1.0], 52 steps, unsure [0.1, 0.037, 0.119], coarse noise in green 6.2 times in the middle, 9.8 5.3 6.5 7.9 in the corners | TRUE 0.6228 | 0.76 0.75 0.73 0.71 0.65 0.55 0.44 0.32 | 0.534 0.885 0.449
+  278 s round 2: the code tells 0.173
+  343 s carried: 0.6417 (rate 0.6677) in round 2; spreads off by [0.91, 0.91, 0.91] and [0.015, 0.0, 0.01], levels by [1.0, 1.0, 1.0], 42 steps, unsure [0.093, 0.034, 0.109], coarse noise in green 6.1 times in the middle, 9.0 4.6 5.5 7.4 in the corners | TRUE 0.6381 | 0.76 0.76 0.74 0.72 0.66 0.57 0.46 0.33 | 0.550 0.895 0.469
+  346 s round 3: the code tells 0.208
+  349 s carried: 0.6543 (rate 0.6677) in round 3; spreads off by [0.91, 0.91, 0.91] and [0.013, 0.0, 0.009], levels by [1.0, 1.0, 1.0], 35 steps, unsure [0.088, 0.031, 0.105], coarse noise in green 5.9 times in the middle, 10.2 5.3 5.9 8.9 in the corners | TRUE 0.6479 | 0.77 0.76 0.75 0.73 0.67 0.58 0.47 0.34 | 0.562 0.899 0.483
+  353 s round 4: the code tells 0.244
+  356 s carried: 0.6619 (rate 0.6677) in round 4; spreads off by [0.91, 0.91, 0.91] and [0.009, 0.0, 0.008], levels by [1.0, 1.0, 1.0], 31 steps, unsure [0.083, 0.031, 0.096], coarse noise in green 6.1 times in the middle, 10.6 6.0 6.6 9.5 in the corners | TRUE 0.6537 | 0.77 0.77 0.75 0.73 0.68 0.59 0.48 0.34 | 0.569 0.902 0.491
+  360 s round 5: the code tells 0.267
+  423 s carried: 0.6685 (rate 0.6677) in round 5; spreads off by [0.91, 0.91, 0.91] and [0.002, 0.0, 0.013], levels by [1.0, 1.0, 1.0], 32 steps, unsure [0.077, 0.029, 0.093], coarse noise in green 5.9 times in the middle, 10.9 6.0 6.6 9.6 in the corners | TRUE 0.6595 | 0.77 0.77 0.76 0.74 0.69 0.60 0.49 0.35 | 0.574 0.907 0.497
+  427 s round 6: the code tells 0.287
+  431 s carried: 0.6754 (rate 0.6677) in round 6; spreads off by [0.91, 0.91, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 29 steps, unsure [0.076, 0.028, 0.088], coarse noise in green 5.9 times in the middle, 11.7 6.1 7.2 11.0 in the corners | TRUE 0.6653 | 0.77 0.77 0.76 0.74 0.69 0.60 0.50 0.36 | 0.580 0.910 0.506
+  434 s round 7: the code tells 0.308
+  438 s carried: 0.6828 (rate 0.6677) in round 7; spreads off by [0.91, 0.91, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 28 steps, unsure [0.078, 0.028, 0.088], coarse noise in green 5.8 times in the middle, 11.3 6.0 7.4 10.6 in the corners | TRUE 0.6698 | 0.77 0.77 0.76 0.75 0.69 0.61 0.51 0.36 | 0.585 0.911 0.513
+  442 s round 8: the code tells 0.333
+  494 s carried: 0.6861 (rate 0.6677) in round 8; spreads off by [0.91, 0.91, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 27 steps, unsure [0.072, 0.026, 0.083], coarse noise in green 5.5 times in the middle, 10.0 5.4 6.5 9.8 in the corners | TRUE 0.6736 | 0.77 0.77 0.76 0.75 0.70 0.62 0.51 0.37 | 0.589 0.915 0.517
+  498 s round 9: the code tells 0.346
+  501 s carried: 0.6910 (rate 0.6677) in round 9; spreads off by [0.91, 0.91, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 25 steps, unsure [0.072, 0.026, 0.083], coarse noise in green 5.7 times in the middle, 10.1 5.0 6.4 9.0 in the corners | TRUE 0.6791 | 0.77 0.78 0.77 0.75 0.70 0.63 0.52 0.38 | 0.595 0.917 0.525
+  505 s round 10: the code tells 0.376
+  507 s carried: 0.6979 (rate 0.6677) in round 10; spreads off by [0.91, 0.91, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 25 steps, unsure [0.069, 0.025, 0.081], coarse noise in green 5.5 times in the middle, 11.4 5.7 7.2 10.0 in the corners | TRUE 0.6835 | 0.77 0.78 0.77 0.75 0.71 0.63 0.53 0.38 | 0.601 0.919 0.531
+  511 s round 11: the code tells 0.400
+  575 s carried: 0.7004 (rate 0.6677) in round 11; spreads off by [0.91, 0.91, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 25 steps, unsure [0.065, 0.024, 0.077], coarse noise in green 5.4 times in the middle, 10.7 6.2 7.7 9.2 in the corners | TRUE 0.6882 | 0.78 0.78 0.77 0.76 0.71 0.64 0.54 0.39 | 0.605 0.923 0.537
+  578 s round 12: the code tells 0.420
+  581 s carried: 0.7019 (rate 0.6677) in round 12; spreads off by [0.91, 1.0, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 23 steps, unsure [0.065, 0.024, 0.077], coarse noise in green 5.8 times in the middle, 11.1 6.8 8.2 9.8 in the corners | TRUE 0.6946 | 0.78 0.78 0.77 0.76 0.72 0.65 0.55 0.40 | 0.612 0.925 0.547
+  584 s round 13: the code tells 0.443
+  587 s carried: 0.7099 (rate 0.6677) in round 13; spreads off by [0.91, 0.91, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 22 steps, unsure [0.062, 0.021, 0.072], coarse noise in green 5.7 times in the middle, 10.8 6.9 8.6 10.3 in the corners | TRUE 0.7026 | 0.78 0.79 0.78 0.77 0.73 0.66 0.56 0.41 | 0.621 0.928 0.558
+  591 s round 14: the code tells 0.502
+  664 s carried: 0.7188 (rate 0.6677) in round 14; spreads off by [0.91, 0.91, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 23 steps, unsure [0.06, 0.022, 0.064], coarse noise in green 5.9 times in the middle, 10.6 7.3 8.8 9.6 in the corners | TRUE 0.7118 | 0.78 0.79 0.79 0.78 0.74 0.67 0.57 0.43 | 0.630 0.932 0.574
+  668 s round 15: the code tells 0.577
+  671 s carried: 0.7357 (rate 0.6677) in round 15; spreads off by [0.91, 0.82, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 19 steps, unsure [0.051, 0.019, 0.064], coarse noise in green 6.0 times in the middle, 10.3 7.6 9.4 9.8 in the corners | TRUE 0.7278 | 0.79 0.80 0.80 0.79 0.75 0.69 0.60 0.45 | 0.649 0.936 0.598
+  674 s round 16: the code tells 0.892
+  677 s carried: 0.7767 (rate 0.6677) in round 16; spreads off by [0.91, 0.82, 0.91] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.0], 12 steps, unsure [0.025, 0.009, 0.028], coarse noise in green 6.4 times in the middle, 13.3 10.3 11.8 11.7 in the corners | TRUE 0.7683 | 0.79 0.82 0.83 0.82 0.79 0.74 0.66 0.51 | 0.697 0.946 0.662
+  678 s THE RIGHT BITS
+  678 s round 17: the code tells 1.000
+  678 s READ 17 rounds, best TRUE 0.7683

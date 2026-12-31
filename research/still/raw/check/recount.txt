@@ -1,0 +1,43 @@
+count: 45 lines written down, 45 different, 45 results; written down and not run: []; run and not written down: []; twice: []
+   readers used: {('read', '8b6338'): 45}  ends: {'0': 23, '1': 22}  most memory 2527 MB
+count2: 41 lines written down, 41 different, 41 results; written down and not run: []; run and not written down: []; twice: []
+   readers used: {('read', '8b6338'): 37, ('read2', '7f37c9'): 4}  ends: {'0': 27, '1': 13, 'late': 1}  most memory 2493 MB
+count3: 22 lines written down, 22 different, 22 results; written down and not run: []; run and not written down: []; twice: []
+   readers used: {('read', '8b6338'): 19, ('read3', '6bd46c'): 3}  ends: {'1': 13, '0': 9}  most memory 2508 MB
+count4: 5 lines written down, 5 different, 5 results; written down and not run: []; run and not written down: []; twice: []
+   readers used: {('read4', 'ae7e57'): 4, ('read', '8b6338'): 1}  ends: {'0': 3, '1': 2}  most memory 2546 MB
+
+all: 113 written down, 113 run, 62 read, 0 with wrong bytes
+
+Without the wrong photosites, p100, reader read.py, our guess of the bend.  Seed, first letter of the screen, + read, - not
+raw close likely 1 photo(s) 1/120                                              8 of 8   8001u+ 8007p+ 8005t+ 8003e+ 8002u+ 8008p+ 8006t+ 8004e+
+raw close careful 1 photo(s) 1/120                                             0 of 6   8001u- 8007p- 8005t- 8003e- 8002u- 8008p-
+raw close careful 1 photo(s) .025                                              4 of 5   8001u- 8007p+ 8003e+ 8014t+ 8015e+
+raw close careful 3 photo(s) 1/120                                             2 of 4   8001u- 8007p+ 8005t+ 8003e-
+raw close careful 3 photo(s) .025                                              2 of 3   8001u+ 8016u- 8024u+
+raw main13p likely 1 photo(s) 1/120                                            2 of 2   8009d+ 8010d+
+raw main13p careful 1 photo(s) 1/120                                           2 of 3   8009d+ 8010d+ 8020u-
+raw main20 likely 1 photo(s) 1/120                                             4 of 5   8011e+ 8013t+ 8012u+ 8017p- 8018u+
+raw main20 likely 3 photo(s) 1/120                                             2 of 2   8013t+ 8012u+
+raw main20 careful 1 photo(s) 1/120                                            0 of 1   8011e-
+raw main20 careful 1 photo(s) .0167                                            0 of 2   8011e- 8019t-
+raw main20 careful 3 photo(s) 1/120                                            1 of 2   8011e+ 8012u-
+raw main20 careful 3 photo(s) .0167                                            0 of 2   8017p- 8012u-
+raw main12p careful 1 photo(s) 1/120                                           1 of 2   8021e+ 8022u-
+the same, reader read4 (from 20 cm)                                            2 of 3   8017p+ 8023p+ 8017p-
+the same, the 15 Pro's bend, all readers                                       3 of 5   8008p+ 8002u- 8002u- 8001u+ 8005t+
+
+Ordinary
+ordinary close likely 1 photo(s) colour=2.2                                    3 of 4   8001u- 8007p+ 8005t+ 8003e+
+ordinary close likely 1 photo(s) colour=2.5                                    2 of 4   8001u- 8003e- 8005t+ 8007p+
+ordinary close likely 1 photo(s) colour=3.2                                    0 of 3   8001u- 8007p- 8005t-
+ordinary close likely 3 photo(s) colour=3.2                                    0 of 1   8001u-
+ordinary close careful 1 photo(s) colour=2.2                                   0 of 1   8001u-
+ordinary main13p likely 1 photo(s) colour=2.2                                  1 of 1   8009d+
+ordinary main13p likely 1 photo(s) colour=2.5                                  0 of 1   8009d-
+ordinary main20 likely 1 photo(s) colour=2.2                                   0 of 1   8011e-
+ordinary main20 likely 1 photo(s) colour=2.5                                   0 of 2   8012u- 8017p-
+
+Seconds for a read, raw: one photo 6 to 551 ; three 17 to 969
+lowest first looks that were read, one photo: [(0.3917, 8004, 'exact', 'close', 2), (0.4564, 8003, 'exact', 'close', 2), (0.462, 8014, 'tablet', 'close', 6), (0.464, 8006, 'tablet', 'close', 2)] ; three: [(0.3333, 8011, 'exact', 'main20', 16), (0.3974, 8024, 'usual', 'close', 5), (0.4045, 8005, 'tablet', 'close', 23), (0.4056, 8001, 'usual', 'close', 1)]
+highest first looks that were not read, one photo: [(0.7418, 8009, 'desk24', 'main13p', 12), (0.6199, 8002, 'usual', 'close', 0), (0.6196, 8002, 'usual', 'close', 7), (0.5968, 8008, 'phone', 'close', 19), (0.5624, 8003, 'exact', 'close', 10)] ; three: [(0.4039, 8003, 'exact', 'close', 11), (0.4008, 8001, 'usual', 'close', 6), (0.392, 8016, 'usual', 'close', 7), (0.3668, 8001, 'usual', 'close', 6), (0.2775, 8012, 'usual', 'main20', 6)]

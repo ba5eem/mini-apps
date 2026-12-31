@@ -1,0 +1,27 @@
+SETTINGS FOR THE PRETEND CAMERA, for bare raw photos (.dng), in the words of ../../../nearer/close.py.  Written 25 December 2026 from the results in this folder.
+red= and blue= are known only to ../../../nearer/verify/harsh.py, not to close.py itself.
+
+THE 0.5x CAMERA, NEAR
+  likely    wide  mid=.8  side=1.2  red=1.2  blue=1.4  noise=.02  fall=3.4  fringe=.0004  barrel=.12      time: 1/40 s.  With light in place of noise: nits=150 time=.025 for a screen of 300 nits
+  careful   wide  mid=1.2 side=2.0  red=1.4  blue=1.6  noise=.03  fall=3.4  fringe=.0006  barrel=.12      nits=150 time=.0125
+  one more  wide  mid=.8  side=1.2  red=1.5  blue=1.8  noise=.02  fall=3.4                                sharp in green, soft in red and blue: what the stand-in's lens does towards the corners
+  At the corner of the code (47.8 degrees) likely means a blur of 1.46 and careful 2.49 for green, which the bend squeezes to about 0.9 of that in the raw photo.
+  RESTS ON: nothing measured on an iPhone's 0.5x camera.  mid, side: ordinary close-ups (nearer/edges.txt, sharpened by the phone) and 40 bare photos of a Huawei Mate 30's 0.5x camera, which
+  is no iPhone and was not near.  "likely" reads as sharp as that camera's middle photo, "careful" as sharp as 81 to 95 of its 100 photos.  red, blue: that same lens.  noise: the rule that held for five
+  iPhone cameras (noise-law.txt); .02 is a 14 Pro or later at its lowest ISO; a 13 Pro's 0.5x has smaller photosites: take .03.  fall: from the numbers a 15 Pro writes into its files (../../falloff.txt), not from a photo.
+  barrel: not known, our old guess.
+
+THE MAIN CAMERA, 15 TO 20 CM
+  likely    main  mid=.8  side=1.4  red=1.2  blue=1.2  noise=.015 fall=6.4  fringe=.0004  barrel=-.045    time: 1/125 s
+  careful   main  mid=1.2 side=1.8  red=1.4  blue=1.4  noise=.02  fall=6.4  fringe=.0004  barrel=-.045
+  At the corner of the code (17 degrees) likely means 0.98 and careful 1.37 for green.
+  RESTS ON: 200 bare photos from four iPhones (13 Pro, 13, 11, XR), none near; the bend and the dark corners on one iPhone 12 Pro in front of a monitor.  "likely" reads as sharp as the middle photo (50 of 100
+  in the middle, 71 further out), "careful" as sharp as 78 to 90 of 100.  At its best focus the 12 Pro's lens is much sharper than both: 0.4 to 0.5 (grid.txt).
+  noise: .013 to .016 by the rule for a white that fills 0.6 of the range.
+
+WHAT IN THE PRETEND CAMERA IS NOW TOO HARSH, AND WHAT TOO KIND
+  too harsh  red's and blue's noise (1.6 and 1.5 times green's; measured 1.3 and 1.2); the noise in the dark (0.4% of white; measured 0.1%)
+  too kind   dark corners (fall=2.2); the light formula noise_of is about 1.4 times too good, if an iPhone's ISO means what the textbook says
+  missing    an iPhone since the 8 hands out greens that share a quarter of their noise with their four corner neighbours (alike.txt).  Averaged over a cell green's noise is 1.3 times what single
+             photosites say.  This is counted in the noise above, so no change is needed.
+  unproven   nobody has shown a bare raw photo taken at 5 cm with an iPhone's 0.5x camera.

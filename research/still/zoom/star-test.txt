@@ -1,0 +1,8 @@
+sigma sharpen | f50 true  read | f10 true  read | peak | middle off by (pixels)
+  0.5     0.0 |    0.323 0.329 |    0.581 0.498 | 0.99 | 0.01   spokes 36, free slices 16
+  0.7     0.0 |    0.247 0.251 |    0.449 0.451 | 0.99 | 0.03   spokes 36, free slices 16
+  1.0     0.0 |    0.180 0.184 |    0.328 0.332 | 0.97 | 0.02   spokes 36, free slices 16
+  1.4     0.0 |    0.131 0.136 |    0.239 0.244 | 0.95 | 0.04   spokes 36, free slices 16
+  2.0     0.0 |    0.093 0.100 |    0.169 0.173 | 0.91 | 0.01   spokes 36, free slices 16
+  1.0     0.6 |    0.223 0.225 |    0.359 0.363 | 0.99 | 0.04   spokes 36, free slices 16
+  1.4     1.0 |    0.167 0.169 |    0.269 0.271 | 0.98 | 0.01   spokes 36, free slices 16

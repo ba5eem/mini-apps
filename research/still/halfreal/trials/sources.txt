@@ -1,0 +1,13 @@
+What was taken from others for this folder, 27 December 2026.  Nothing of it is in this repository: neither photos nor parts of them nor what is left over of them.  It lay in a folder outside the repository
+and was deleted at the end.  In the repository are numbers alone.
+
+DCID, "Dual-Camera Image Demoireing"      https://huggingface.co/datasets/Mrduckk/DCID        paper: https://arxiv.org/abs/2506.08361
+   licence as stated on its page: MIT        phone: iPhone 14 Pro, as the data set says        screen: monitors and laptops, as in ../README.md
+   taken: 8 triples of the test part, https://huggingface.co/datasets/Mrduckk/DCID/resolve/main/test/iphone_3/0071_m.jpg and so on
+          iphone_3: 0071 0049 0017 0011 0046          iphone_1: 0011 0016 0085
+          _m.jpg the photo with the 1x camera      _w.jpg the photo with the 0.5x camera, from the same place      _gt.jpg the picture that was shown
+   which: the eight with the most places as full of detail as our code, by ../results/real.jsonl.  They are among the 24 that the kernels of ../kernels.json were learnt from
+UHDM, "Towards Efficient and Scale-Robust Ultra-High-Definition Image Demoireing"      https://huggingface.co/datasets/leegwang/uhdm      (uhdm.zip, 48 GB, of which only the files below were read)
+   licence: none stated on that page        phones: iPhone XR and 13, by what stands in the files of other photos of the set (../../realcolour/)        lens: 1x
+   taken: 4 pairs, train/train/pair_21/0218  pair_22/0281  pair_15/0020  pair_04/0010, each _moire.jpg (the photo) and _gt.jpg (the picture that was shown)
+How: ../../real/fetch.py, ../../realcolour/edges/get.py and plain requests with a plain User-Agent.  Only python3 -I opened the files; nothing out of them was run.

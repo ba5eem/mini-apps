@@ -1,0 +1,33 @@
+../../quick/check/fence.c: a page that may not be touched right behind (and then right in front of) every array of 4 KB and more, while ../read.py reads.  The C as it is, with numbers of 512 bits.  A step outside would be signal 11.  SIMULATED photos.
+== a page nobody may touch behind every array: 9005
+exit 0
+fence: 62490 arrays with a page nobody may touch behind them
+the right bytes
+== a page nobody may touch behind every array: 9215-z100-exact-close-1-near-close-nits=50
+exit 0
+fence: 82200 arrays with a page nobody may touch behind them
+the right bytes
+== a page nobody may touch behind every array: 9209-z100-usual-close-1-near-close-colour=2.2
+exit 0
+fence: 110713 arrays with a page nobody may touch behind them
+the right bytes
+== a page nobody may touch behind every array: 8003-p100-exact-close-raw-careful-1-dead=0-time=.025
+exit 0
+fence: 69558 arrays with a page nobody may touch behind them
+the right bytes
+== a page nobody may touch before every array: 9005
+exit 0
+fence: 62490 arrays with a page nobody may touch in front of them
+the right bytes
+== a page nobody may touch before every array: 9215-z100-exact-close-1-near-close-nits=50
+exit 0
+fence: 82200 arrays with a page nobody may touch in front of them
+the right bytes
+== a page nobody may touch before every array: 9209-z100-usual-close-1-near-close-colour=2.2
+exit 0
+fence: 110713 arrays with a page nobody may touch in front of them
+the right bytes
+== a page nobody may touch before every array: 8003-p100-exact-close-raw-careful-1-dead=0-time=.025
+exit 0
+fence: 69558 arrays with a page nobody may touch in front of them
+the right bytes

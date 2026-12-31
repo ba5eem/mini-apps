@@ -1,0 +1,49 @@
+COMPUTED from the numbers in trial.py.  Nothing here is measured.  "Fine pixel": one photosite of the 48-megapixel sensor, which is one pixel of a 2x photo.
+
+14 Pro, 15 Pro, 16 Pro, 17 Pro: focal length 5600 fine pixels, opening 3.82 mm, photosite 1.22 um, phone no nearer than 200 mm
+  screen                             cell mm  at 2x at 24 MP  at 1x   stands at mm  the 2x photo shows, mm  corner of the code
+  MacBook, exact setting              0.2268   6.35     4.49   3.18            200        144 x 108                     17 degrees
+  MacBook, usual setting              0.1975   5.53     3.91   2.77            200        144 x 108                     15 degrees
+  tablet                              0.1924   5.39     3.81   2.69            200        144 x 108                     14 degrees
+  phone                               0.1657   4.64     3.28   2.32            200        144 x 108                     12 degrees
+  15.6-inch laptop, 1080p at 125%     0.1799   5.04     3.56   2.52            200        144 x 108                     13 degrees
+  24-inch monitor, 1080p              0.2745   7.60     5.37   3.80            202        146 x 109                     20 degrees
+  (trial.py then lets the hand stand up to 10% farther, and farther still until the code and 10 cells round it are in the 2x photo)
+  the code is 85 mm wide on a MacBook at its exact setting, 74 at its usual one, 72 on a tablet, 62 on a phone, 67 on the laptop, 103 on the monitor
+  out of focus, as a blur (sigma) in fine pixels, phone at 200 mm: 5 mm off 0.69, 10 mm off 1.41, 20 mm off 2.97.  In pixels of a 1x photo: half of that
+  phone tipped by 10 degrees: a corner of the code on a tablet is 9 mm nearer or farther, a blur of 1.24 fine pixels there
+  noise of one photosite for a white of 200 nits and 1/120 s: 0.0290 of white.  Of a 1x pixel (four joined): 0.0145.  At 100 nits 0.0410, at 50 nits 0.0580
+  the hand at 5 mm a second for 1/120 s smears by 1.16 fine pixels on a tablet, half as many 1x pixels
+
+15, 16, 17, Air: focal length 5960 fine pixels, opening 3.73 mm, photosite 1.0 um, phone no nearer than 200 mm
+  screen                             cell mm  at 2x at 24 MP  at 1x   stands at mm  the 2x photo shows, mm  corner of the code
+  MacBook, exact setting              0.2268   6.76     4.78   3.38            200        135 x 101                     17 degrees
+  MacBook, usual setting              0.1975   5.89     4.16   2.94            200        135 x 101                     15 degrees
+  tablet                              0.1924   5.73     4.05   2.87            200        135 x 101                     14 degrees
+  phone                               0.1657   4.94     3.49   2.47            200        135 x 101                     12 degrees
+  15.6-inch laptop, 1080p at 125%     0.1799   5.36     3.79   2.68            200        135 x 101                     13 degrees
+  24-inch monitor, 1080p              0.2745   7.60     5.37   3.80            215        146 x 109                     19 degrees
+  (trial.py then lets the hand stand up to 10% farther, and farther still until the code and 10 cells round it are in the 2x photo)
+  the code is 85 mm wide on a MacBook at its exact setting, 74 at its usual one, 72 on a tablet, 62 on a phone, 67 on the laptop, 103 on the monitor
+  out of focus, as a blur (sigma) in fine pixels, phone at 200 mm: 5 mm off 0.71, 10 mm off 1.46, 20 mm off 3.09.  In pixels of a 1x photo: half of that
+  phone tipped by 10 degrees: a corner of the code on a tablet is 9 mm nearer or farther, a blur of 1.29 fine pixels there
+  noise of one photosite for a white of 200 nits and 1/120 s: 0.0318 of white.  Of a 1x pixel (four joined): 0.0159.  At 100 nits 0.0450, at 50 nits 0.0636
+  the hand at 5 mm a second for 1/120 s smears by 1.24 fine pixels on a tablet, half as many 1x pixels
+
+15, 16, 17, Air: focal length 5960 fine pixels, opening 3.73 mm, photosite 1.0 um, phone no nearer than 150 mm (a guess)
+  screen                             cell mm  at 2x at 24 MP  at 1x   stands at mm  the 2x photo shows, mm  corner of the code
+  MacBook, exact setting              0.2268   7.60     5.37   3.80            178        120 x  90                     19 degrees
+  MacBook, usual setting              0.1975   7.60     5.37   3.80            155        105 x  79                     19 degrees
+  tablet                              0.1924   7.60     5.37   3.80            151        102 x  77                     19 degrees
+  phone                               0.1657   6.58     4.66   3.29            150        101 x  76                     16 degrees
+  15.6-inch laptop, 1080p at 125%     0.1799   7.15     5.05   3.57            150        101 x  76                     18 degrees
+  24-inch monitor, 1080p              0.2745   7.60     5.37   3.80            215        146 x 109                     19 degrees
+  (trial.py then lets the hand stand up to 10% farther, and farther still until the code and 10 cells round it are in the 2x photo)
+  the code is 85 mm wide on a MacBook at its exact setting, 74 at its usual one, 72 on a tablet, 62 on a phone, 67 on the laptop, 103 on the monitor
+  out of focus, as a blur (sigma) in fine pixels, phone at 150 mm: 5 mm off 1.28, 10 mm off 2.65, 20 mm off 5.70.  In pixels of a 1x photo: half of that
+  phone tipped by 10 degrees: a corner of the code on a tablet is 9 mm nearer or farther, a blur of 2.33 fine pixels there
+  noise of one photosite for a white of 200 nits and 1/120 s: 0.0318 of white.  Of a 1x pixel (four joined): 0.0159.  At 100 nits 0.0450, at 50 nits 0.0636
+  the hand at 5 mm a second for 1/120 s smears by 1.64 fine pixels on a tablet, half as many 1x pixels
+
+The 0.5x camera, if the phone changes to it by itself (Macro Control on): focal length 1586 pixels of its 12-megapixel photo (../nearer/close.py).
+  From 200 mm that is 1.8 (MacBook), 1.6 (MacBook, usual), 1.5 (tablet), 1.3 (phone) true pixels to a cell.  Not tried here: nothing has been read below 3.

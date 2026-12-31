@@ -1,0 +1,32 @@
+MEASURED on eight photos straight from iPhones that others put on the web as samples (not kept here), 23 December 2026.
+heic_step.py:
+iPhone 17 Pro Max  5712x4284  3.46 million bytes in 45 tiles, 1.13 bits a pixel (busiest tile 1.62),  QP 16 to 16, middle 16,  QP changes inside a tile: yes,  colour QP +2 +2,  colour layout 4:2:0, 8 bits
+iPhone 17 Pro Max  4032x3024  1.14 million bytes in 48 tiles, 0.75 bits a pixel (busiest tile 1.59),  QP 16 to 16, middle 16,  QP changes inside a tile: yes,  colour QP +2 +2,  colour layout 4:2:0, 8 bits
+iPhone 12 mini     4032x3024  2.93 million bytes in 48 tiles, 1.92 bits a pixel (busiest tile 3.15),  QP 15 to 15, middle 15,  QP changes inside a tile: yes,  colour QP +2 +2,  colour layout 4:2:0, 8 bits
+iPhone 12 mini     4032x3024  2.53 million bytes in 48 tiles, 1.66 bits a pixel (busiest tile 2.19),  QP 15 to 15, middle 15,  QP changes inside a tile: yes,  colour QP +2 +2,  colour layout 4:2:0, 8 bits
+iPhone 15 Pro      4032x3024  1.05 million bytes in 48 tiles, 0.69 bits a pixel (busiest tile 0.77),  QP 16 to 16, middle 16,  QP changes inside a tile: yes,  colour QP +2 +2,  colour layout 4:2:0, 8 bits
+iPhone 15 Pro      4032x3024  0.81 million bytes in 48 tiles, 0.53 bits a pixel (busiest tile 1.09),  QP 16 to 16, middle 16,  QP changes inside a tile: yes,  colour QP +2 +2,  colour layout 4:2:0, 8 bits
+iPhone X           4032x3024  4.16 million bytes in 48 tiles, 2.73 bits a pixel (busiest tile 3.59),  QP 15 to 15, middle 15,  QP changes inside a tile: yes,  colour QP +2 +2,  colour layout 4:2:0, 8 bits
+iPhone X           4032x3024  1.04 million bytes in 48 tiles, 0.69 bits a pixel (busiest tile 1.19),  QP 15 to 15, middle 15,  QP changes inside a tile: yes,  colour QP +2 +2,  colour layout 4:2:0, 8 bits
+pretend.py, q 92   4032x3024  8.89 million bytes in 1 tiles, 5.83 bits a pixel (busiest tile 5.83),  QP 1 to 1, middle 1,  QP changes inside a tile: yes,  colour QP +0 +0,  colour layout 4:2:0, 8 bits
+
+heic_match.py: the quality of pretend.py's encoder that makes a tile as big as the phone made it
+iPhone 17 Pro Max  other tiles than 512 x 512, left out
+iPhone 17 Pro Max  busiest tiles as big as at quality 60, 60, 60
+iPhone 12 mini     busiest tiles as big as at quality 65, 61, 60
+iPhone 12 mini     busiest tiles as big as at quality 63, 64, 63
+iPhone 15 Pro      busiest tiles as big as at quality 58, 58, 58
+iPhone 15 Pro      busiest tiles as big as at quality 52, 55, 54
+iPhone X           busiest tiles as big as at quality 61, 60, 60
+iPhone X           busiest tiles as big as at quality 59, 58, 59
+
+flat_noise.py (the last two are pretend.py's, blur 1.0 at 1x with quality 92, and blur 1.5 at 2x with quality 60 and make.py's quad=1):
+iPhone 17 Pro Max  flattest 1 in 100 bright patches: red 0.54, green 0.52, blue 0.58
+iPhone 12 mini     flattest 1 in 100 bright patches: red 1.00, green 0.97, blue 1.03
+iPhone 12 mini     flattest 1 in 100 bright patches: red 1.21, green 1.21, blue 1.22
+iPhone 15 Pro      flattest 1 in 100 bright patches: red 1.94, green 1.93, blue 2.00
+iPhone 15 Pro      flattest 1 in 100 bright patches: red 0.41, green 0.41, blue 0.41
+iPhone X           flattest 1 in 100 bright patches: red 2.64, green 2.65, blue 2.61
+iPhone X           flattest 1 in 100 bright patches: red 0.51, green 0.47, blue 0.60
+pretend.py         flattest 1 in 100 bright patches: red 2.81, green 2.36, blue 2.82
+pretend.py         flattest 1 in 100 bright patches: red 1.29, green 1.07, blue 1.39

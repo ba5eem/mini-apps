@@ -1,0 +1,31 @@
+What this check looked up itself, December 2026.  PUBLISHED BY OTHERS.  "excerpt": only what a search engine quoted was seen, because the page asked for a login or refused; we did not go round that.
+
+Lines of ../sources.txt opened again
+  13 15 cm, 13 Pro 15 cm        https://bugs.webkit.org/show_bug.cgi?id=260327   "Back Camera ... min 0.15" for both.  Holds.
+  14 Pro 20 cm, up from 15      https://lux.camera/iphone-14-pro-camera-preview-the-hardware-changes/   "going from 150mm (5.9 inches) to 200mm (7.8 inches)".  Holds.
+  12 Pro 12 cm, Pro Max 15 cm   https://developer.apple.com/videos/play/wwdc2021/10047/   in the talk's text.  Holds.
+  Phones that do close-ups      https://support.apple.com/en-us/guide/iphone/aside/iph8dc3af8c0/26/ios/26   13 Pro, 14 Pro, 15 Pro, 16, 16 Plus, 16 Pro, 17, 17 Pro and the Max sizes.  Holds.
+  13 Pro changes over at 14 cm  https://www.macrumors.com/how-to/disable-macro-mode-iphone-13-pro-max/   "within 5.5 inches".  Holds.
+  BOE 23.8 inch 1080p panel     https://displaytech.org/download/specs/BOE/MV238FHB-N30.pdf   6-bit (Hi-FRC), .2745 mm, 250 nits usual and 200 at least, 75% evenness, cross talk 2.0% at most.  Holds.
+  What Windows picks            https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-8.1-and-8/ff716252(v=win.10)   100% below 116 dots an inch, 125% to 138, 150% above.
+                                Holds.  The page adds what ../sources.txt leaves out: a 15.6 and a 14-inch 1080p laptop have 141 and 157 and still get 125%.
+  16 Pro changes over at 15 to 18 cm   https://tidbits.com/?p=68163   the page did not open for us.  Not checked.
+  The sizes of real pixels and the focal lengths in photo pixels were worked out again (geometry.txt).  They hold to within 1%.
+
+Not in ../sources.txt, and it matters: flat things from near with the 24 mm f/1.78 camera (LOW, forum posts, excerpts)
+  A 15 Pro Max and a document: "the center is razor sharp, but the sides of the document are a little blurry"
+    https://forums.macrumors.com/threads/15-pro-max-camera-not-so-great-at-photographing-documents.2408594
+  A 15 Pro: the smallest distance is about 20 cm, but sharp only from about 40 cm, one owner thinks
+    https://forums.macrumors.com/threads/iphone-15-pro-main-lens-focusing-blurry-pictures.2429357
+  A 17 Pro Max: the main lens is "very soft as you approach the edges";  a 15 Pro: edges of the paper blurry while the middle is sharp
+    https://discussions.apple.com/thread/256157757
+  So this lens may focus on a bowl and not on a plane.  ../trial.py has a plane.  Here that is bowl=, and it was tried.  Nobody was found who measured it.
+
+What the project itself measured before and ../README.md does not say (E38, ../../../log.md)
+  In good focus the 1x camera has a blur of about 0.7 to 1.3 in the middle of real photos of screens.  ABOUT ONE PHOTO IN SIX IS SOFTER THAN 1.5.  Those were not taken from the nearest focus.
+  Even bright parts of real photos of screens vary by 5.3% from pixel to pixel, against 3.5% in pretend ones.  In several real photos the phone filled in colours wrongly: pixels in pairs across.
+
+The size of the photo.  ../trial.py makes photos of 12 megapixels (4032 x 3024)
+  24 megapixels is what the 15, 16, 16e, 17, 17e and Air of every kind save unless told otherwise   HIGH   https://support.apple.com/en-mz/guide/iphone/aside/iph864de02ae/26/ios/26
+  The 14 Pro, 13 and older save 12.   5712 x 4284, and 12 in the dark (MIDDLE, excerpts):  https://phototravellers.de/en/iphone-15-pro-camera-review/   https://www.itmedia.co.jp/mobile/amp/2310/05/news025.html
+  Whether such a phone still gives 24 from its nearest focus: NOT FOUND.

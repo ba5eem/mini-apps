@@ -1,0 +1,3 @@
+usual_h    4 s a repeat of 0.2585 cycles a cell stands out 9.6 times: used
+usual_h   21 s to start with 0.651 the known cells say 0.656
+usual_h rate 0.68: 98682 bytes no after 13 rounds, 99 s [0.659, 0.665, 0.666, 0.668, 0.669, 0.67, 0.67, 0.671, 0.672, 0.672, 0.673, 0.673, 0.673, 0.674]

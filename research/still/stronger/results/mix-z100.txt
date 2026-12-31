@@ -1,0 +1,14 @@
+COMPUTED: what the guesses must carry at the start.  flat half full 9001 9015 9012x2
+a perfect code                  0.6677 0.6236 0.5784 0.6008 0.6002 0.5540
+p100                            0.7257 0.6623 0.6062 0.6308 0.6408 0.6007
+search.py                       0.7047 0.6391 0.5959 0.6157 0.6307 0.6080
+x100                            0.7157 0.6477 0.5909 0.6092 0.6178 0.6059
+z100                            0.7257 0.6580 0.5856 0.6118 0.6192 0.5851
+weights 0 .5 .5 1.5 1.5 1
+COMPUTED: what the guesses must carry at the start.  flat half full 9001 9015 9012x2
+2:0.316 3:0.530 6:0.040 8:0.059 22:0.034 80:0.021  mean 5.37
+needs                           0.7257 0.6580 0.5856 0.6118 0.6192 0.5849
+weights 0 0 0 0 0 1
+COMPUTED: what the guesses must carry at the start.  flat half full 9001 9015 9012x2
+2:0.467 3:0.460 22:0.055 80:0.018  mean 4.96
+needs                           0.7712 0.7033 0.6297 0.6438 0.6239 0.5651

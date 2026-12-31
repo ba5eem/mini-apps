@@ -1,0 +1,14 @@
+   10 s a repeat of 0.2585 cycles a cell stands out 5.2 times
+   35 s grids tried: 1.7415 leaves -2.6655, 2.2585 leaves -2.6640, 1.2590 leaves -2.6024
+   71 s the known cells say: cells 0.542; 1.7415, linear of numbers 0.625; 1.7415, area of numbers 0.613; 2.2586, linear of numbers 0.599; 1.7415, cubic of numbers 0.595; 1.7415, lanczos of numbers 0.572; 1.7415, linear of light 0.562
+   84 s patch, look 3: carried 0.660, left over -2.7747; spreads off by [1.0, 1.0, 1.0] and [0.0, 0.019, 0.032], levels by [1.02, 1.02, 1.0], 10 steps, unsure [0.119, 0.11, 0.124]
+  108 s the screen: 1.74150 real pixels to a cell, starting 0.843 down and 0.865 across, linear of numbers; linear 0.665, area 0.656, cubic 0.633, lanczos 0.603
+  121 s patch, look 6: carried 0.664, left over -2.7904; spreads off by [1.0, 1.0, 1.11] and [0.0, 0.021, 0.03], levels by [1.01, 1.0, 0.99], 7 steps, unsure [0.119, 0.11, 0.124]
+  140 s carried: 0.5403 (rate 0.7513) after look 1; spreads off by [1.11, 1.0, 1.0] and [0.065, 0.014, 0.039], levels by [0.91, 0.93, 0.9], 11 steps, unsure [0.129, 0.086, 0.127] | true: 0.5342, bits a cell [1.328, 1.608, 1.337]
+  165 s carried: 0.5881 (rate 0.7513) after look 1; spreads off by [1.0, 1.0, 1.0] and [0.035, 0.0, 0.042], levels by [1.05, 1.05, 1.06], 14 steps, unsure [0.112, 0.079, 0.109] | true: 0.5758, bits a cell [1.448, 1.711, 1.448]
+  190 s carried: 0.5990 (rate 0.7513) after look 2; spreads off by [1.11, 1.0, 1.11] and [0.0, 0.013, 0.014], levels by [1.01, 1.01, 1.02], 15 steps, unsure [0.109, 0.08, 0.105] | true: 0.5898, bits a cell [1.5, 1.721, 1.498]
+  195 s told 0.25: bits a cell [1.554, 1.909, 1.552]
+  199 s told 0.5: bits a cell [1.612, 2.067, 1.613]
+  203 s told 0.75: bits a cell [1.66, 2.192, 1.663]
+  206 s told 0.95: bits a cell [1.671, 2.247, 1.673]
+  206 s ut (4, 16, 4): 4.719 bits a cell told nothing, 5.610 told all, area 5.246; k100 wants 6.010; at most 87411 bytes

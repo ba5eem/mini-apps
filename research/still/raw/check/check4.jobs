@@ -1,0 +1,23 @@
+# The checker's fourth list, written down on 25 December 2026 before any line of it was run, after all lines of check.jobs, check2.jobs and check3.jobs.
+# Why: 1. In check2.jobs none of four codes was found.  One of those photos was looked at: the two words that draw the bend (barrel4=) stop growing at 0.707 of the way to the corner, and the code's
+#         corner had a kink in it that no lens makes.  So that list is not a fair one.  Here the same bend goes smoothly out to the corner (asfile=1 in harsher.py).
+#      2. Line 8507 was not found at 1/40 s with its white burned out, and not at 1/120 s either (check3.jobs).  So it was not the light.  Is it the bend?  Here with our guess of the bend.
+# reader=inwards is read4.py with a trial mend that finds sides that bow inwards (inwards.py).  It was made after check3.jobs, on photo 8516 of check2.jobs (not found with it), 8507 (sides found) and
+# two new trial photos with asfile=1, seeds 8490 (tablet, sides found) and 8491 (phone, not found: next to the code on a phone's screen there are only 7 cells of white).  No photo had been read with it.
+# What I expect: J not found.  K: the tablet and both Macs read, the phone not found.  L: read at 1/120 s, both ways; with white burned out not read.
+
+# J. The bend of check2.jobs drawn smoothly, the reader as it is
+8501 p100 tablet close raw careful 3 time=.025 barrel=0 asfile=1 reader=read4
+8502 p100 exact close raw careful 3 time=.025 barrel=0 asfile=1 reader=read4
+8515 p100 usual close raw likely 1 barrel=0 asfile=1 reader=read4
+8516 p100 phone close raw likely 1 barrel=0 asfile=1 reader=read4
+# K. The same photos and the trial mend
+8501 p100 tablet close raw careful 3 time=.025 barrel=0 asfile=1 reader=inwards
+8502 p100 exact close raw careful 3 time=.025 barrel=0 asfile=1 reader=inwards
+8515 p100 usual close raw likely 1 barrel=0 asfile=1 reader=inwards
+8516 p100 phone close raw likely 1 barrel=0 asfile=1 reader=inwards
+# L. The bright phone's screen of 8507: our guess of the bend and the reader as it is; the other bend and the trial mend; each at 1/120 s and at 1/40 s
+8507 p100 phone close raw likely 1 bright=1000 burn=1 reader=read4
+8507 p100 phone close raw likely 1 time=.025 bright=1000 burn=1 reader=read4
+8507 p100 phone close raw likely 1 bendlike=15pro bright=1000 burn=1 reader=inwards
+8507 p100 phone close raw likely 1 time=.025 bendlike=15pro bright=1000 burn=1 reader=inwards

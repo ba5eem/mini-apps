@@ -1,0 +1,16 @@
+SIMULATED: pretend photos of rectangles, blur as --blur, sharpest tenth/quarter/half
+dng  raw blur 0.5              all 0.35/0.41/0.48 (478)  middle 0.33/0.40/0.46 (113)  corners 0.38/0.44/0.49 (135)  contrast left at 0.15: best tenth 0.91, half 0.87  overshoot 5% 
+dng  raw blur 0.8              all 0.70/0.74/0.79 (478)  middle 0.69/0.73/0.77 (112)  corners 0.71/0.76/0.83 (135)  contrast left at 0.15: best tenth 0.78, half 0.73  overshoot 4% 
+dng  raw blur 1.1              all 1.01/1.04/1.10 (477)  middle 1.01/1.03/1.08 (108)  corners 1.01/1.06/1.16 (136)  contrast left at 0.15: best tenth 0.61, half 0.56  overshoot 4% 
+dng  raw blur 1.5              all 1.39/1.44/1.50 (464)  middle 1.40/1.43/1.48 (108)  corners 1.40/1.47/1.59 (137)  contrast left at 0.15: best tenth 0.41, half 0.36  overshoot 4% 
+dng  raw blur 2.2              all 2.02/2.09/2.20 (416)  middle 2.02/2.08/2.17 (81)  corners 2.05/2.13/2.31 (132)  contrast left at 0.15: best tenth 0.16, half 0.11  overshoot 3% 
+heic  0.6 blur 0.5             all 0.00/0.00/0.00 (388)  middle 0.00/0.00/0.00 (81)  corners 0.00/0.00/0.00 (117)  contrast left at 0.15: best tenth 1.12, half 1.05  overshoot 9% 
+heic  0.6 blur 0.8             all 0.06/0.29/0.42 (402)  middle 0.22/0.33/0.42 (84)  corners 0.00/0.27/0.42 (119)  contrast left at 0.15: best tenth 0.96, half 0.89  overshoot 6% 
+heic  0.6 blur 1.1             all 0.69/0.76/0.85 (401)  middle 0.74/0.79/0.84 (86)  corners 0.69/0.75/0.88 (120)  contrast left at 0.15: best tenth 0.78, half 0.70  overshoot 5% 
+heic  0.6 blur 1.5             all 1.16/1.21/1.30 (381)  middle 1.18/1.22/1.29 (72)  corners 1.16/1.21/1.36 (122)  contrast left at 0.15: best tenth 0.53, half 0.45  overshoot 4% 
+heic  0.6 blur 2.2             all 1.81/1.90/2.00 (331)  middle 1.83/1.89/1.97 (52)  corners 1.82/1.93/2.08 (119)  contrast left at 0.15: best tenth 0.23, half 0.16  overshoot 3% 
+heic  1.5 blur 0.5             all 0.00/0.00/0.00 (300)  middle 0.00/0.00/0.00 (48)  corners 0.00/0.00/0.00 (102)  contrast left at 0.15: best tenth 1.41, half 1.32  overshoot 19% 
+heic  1.5 blur 0.8             all 0.00/0.00/0.00 (336)  middle 0.00/0.00/0.00 (62)  corners 0.00/0.00/0.00 (111)  contrast left at 0.15: best tenth 1.24, half 1.14  overshoot 14% 
+heic  1.5 blur 1.1             all 0.00/0.00/0.39 (341)  middle 0.00/0.23/0.33 (66)  corners 0.00/0.17/0.49 (108)  contrast left at 0.15: best tenth 1.00, half 0.90  overshoot 9% 
+heic  1.5 blur 1.5             all 0.87/0.93/1.06 (319)  middle 0.90/0.96/1.01 (53)  corners 0.87/0.95/1.12 (112)  contrast left at 0.15: best tenth 0.69, half 0.59  overshoot 6% 
+heic  1.5 blur 2.2             all 1.64/1.73/1.84 (281)  middle 1.63/1.69/1.77 (32)  corners 1.64/1.73/1.92 (113)  contrast left at 0.15: best tenth 0.29, half 0.21  overshoot 4% 

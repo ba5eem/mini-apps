@@ -1,0 +1,19 @@
+# Written down while count.jobs was running and before any line of this list was run.  From farther away, held loosely, and three photos read together.
+# from 30 cm, where no iPhone changes to its 0.5x camera: a careful lens and nothing else, then with all the flaws of the camera and of a cheap monitor
+3301 p100 desk24 main15 1 near=300
+3302 p100 desk24 main20 1 near=300
+3303 p100 desk27 main15 1 near=300
+3304 p100 desk27 main20 1 near=300
+3305 p100 desk24 main15 1 near=300 all cheap
+3306 p100 desk27 main20 1 near=300 all cheap
+# from 25 cm
+3307 p100 desk24 main15 1 near=250 all cheap
+3308 p100 desk24 main20 1 near=250 all cheap
+# held loosely: tipped by up to 20 degrees, turned by up to 15, up to 60 cells off, the hand moving at 5 to 20 mm a second
+3311 p100 desk24 main20 1 loose=1
+3312 p100 desk24 main15 1 loose=1
+3313 p100 desk24 main20 1 loose=1 all cheap
+3314 p100 desk24 main15 1 loose=1 all cheap
+# three photos read together
+3321 p100 desk24 main20 3 all cheap
+3322 p100 desk24 main20 3 all bad

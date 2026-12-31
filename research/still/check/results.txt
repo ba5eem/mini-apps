@@ -1,0 +1,48 @@
+SIMULATED.  Pretend photos made by harsh.py from fresh random bytes (/dev/urandom), each read by ../read.py by itself, 23 December 2026.
+The maker, the reader and the comparison were three separate processes.  The reader had a renamed copy of the photo, the
+repository was hidden from it, and it opened no other file (alone.py does the same).  One photo per line: nothing here is a rate.
+Effects and their sizes are guesses, explained at the top of harsh.py.
+
+Files used: pretend.py 5290e73f, ldpc.py 7d2b9f4c, cellcode.py 3d9057af, talk.py d89a7544 (start of each SHA-256).
+read.py: "old" is b88d70a4, which stopped after 3 rounds by mistake; "new" is 91ae0e65, or a copy mended the same way, with 14.
+"wrong" is the share of known cells taken for the wrong level: red, green, blue.
+
+     rung   bytes file  result    rounds  wrong                  effects | pretend.py options
+old  f     101586 .heic identical      0  [0.126, 0.011, 0.135]  none | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --rotate 97 --tilt -7 5 --shift -40 25 --bend 0.02 --fringe -0.0004 --seed 90210
+old  f     101586 .heic NOT READ       3  [0.432, 0.08, 0.485]   chroma=1.5 core=0.03 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 7
+old  f     101586 .dng  identical      2  [0.293, 0.187, 0.278]  none | --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --seed 11
+old  g     110296 .heic identical      2  [0.318, 0.114, 0.32]   none | --sub 2 --m 3.3 --blur 1.5 --contrast 0.8 --seed 12
+new  f     101586 .heic identical      0  [0.185, 0.008, 0.198]  lumcurve=0.8 | --sub 2 --m 3.3 --blur 1.0 --seed 13
+new  f     101586 .heic identical      0  [0.175, 0.06, 0.182]   uneven=0.25 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 14
+new  f     101586 .heic identical      5  [0.44, 0.06, 0.493]    chroma=1.5 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 15
+new  f     101586 .heic NOT READ      14  [0.396, 0.311, 0.393]  edge=2.0 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 16
+new  f     101586 .heic identical      6  [0.44, 0.078, 0.481]   chroma=1.5 core=0.03 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 7
+new  e      92876 .heic identical      3  [0.08, 0.184, 0.42]    desk=1 uneven=0.15 window=0.03 edge=1.5 shake=1.0 chroma=1.0 core=0.02 lumcurve=0.8 local=0.2 | --sub 2 --m 3.3 --blur 1.0 --quality 80 --seed 23
+new  f     101586 .heic identical      0  [0.129, 0.01, 0.137]   desk=1 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 20
+new  a      24162 .heic NOT READ      14  [0.226, 0.189, 0.216]  none | --sub 2 --m 3.3 --blur 3.5 --contrast 0.8 --seed 21
+new  e      92876 .heic NOT READ      14  [0.078, 0.305, 0.385]  edge=2.0 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 25
+new  f     101586 .heic identical      1  [0.23, 0.101, 0.233]   edge=1.5 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 26
+new  e      92876 .heic identical      6  [0.174, 0.237, 0.528]  chroma=1.5 core=0.03 | --sub 2 --m 3.3 --blur 1.5 --contrast 0.8 --seed 24
+new  f     101586 .heic identical      0  [0.174, 0.038, 0.193]  bright=1.3 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 22
+new  f     101586 .heic identical      0  [0.173, 0.022, 0.184]  shake=3.0 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 18
+new  f     101586 .heic identical      0  [0.148, 0.024, 0.157]  window=0.05 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 17
+new  f     101586 .dng  identical      1  [0.234, 0.133, 0.224]  scaler=3 | --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --seed 27
+new  f     101586 .heic identical      0  [0.14, 0.013, 0.164]   none | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --quality 70 --seed 19
+new  f     101586 .heic NOT READ      14  [0.398, 0.179, 0.411]  desk=1 uneven=0.15 window=0.03 edge=1.5 shake=1.0 chroma=1.0 core=0.02 lumcurve=0.8 local=0.2 | --sub 2 --m 3.3 --blur 1.0 --quality 80 --seed 28
+new  d      77391 .heic identical      1  [0.078, 0.035, 0.081]  edge=2.0 | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --seed 29
+
+The command in the claim (shoot.py, rung f, seed 501, .heic, --sub 2 --m 3.3 --blur 1.0 --contrast 0.8), read from a renamed
+copy by the old read.py, and again by read.py bb3ac08a with talk.py c268605c: 101586 bytes, the same as shoot.data_for both times.
+
+accept.py (computed, no photo): can wrong bytes come out?
+
+  the true code word                                                     passes  1 -> right bytes
+  one payload bit changed, old hash: coded bits that differ 216866
+    every check holds, one payload bit wrong                             passes  1 -> None
+  all zeros (a valid code word)                                          passes  1 -> None
+  the true code word with 20,000 coded bits turned round                 passes  9 -> right bytes
+
+open_photo() on small made-up .dng files of the kinds a phone writes (no photo in them):
+  three colours already filled in, as Apple ProRAW is                 RuntimeError in fill_in()
+  one colour a pixel, lossless-JPEG compressed                        KeyError: tifffile needs the imagecodecs package
+  a small preview as the first page, the raw picture as the second    RuntimeError: page 0 is always the one taken

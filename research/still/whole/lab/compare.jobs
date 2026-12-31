@@ -1,0 +1,31 @@
+# Old photos, read once more by the reader that did best with them before and by ../read.py, on the very same photo files.  SIMULATED photos.  Written down on 26 December 2026 before any line of it was run.
+# Every line is reported, whatever comes out.
+#
+# "joint" is ../../joint/read.py as it is, "rawjoint" ../../joint/raw-read.py, "anylens" ../../anylens/read.py.  whole:4 and joint:4 mean another draw of the pixels that are learnt from; the readers' own is 3.
+# What I know: ../../joint/ and its check have read the lines from joint/ and jcheck/ before with "joint", and I have worked on 9209 and 9005 (the easy photo) while making this reader.  The others I have not
+# tried with it.  "limit" marks the lines near the limit: read late, or not read, by the reader that is best with them.
+#
+# WHAT I EXPECT of whole, all together: everything the older reader reads here is read, but for one or two of the limit lines, where the draw decides.  Its guesses are worth the same to .003, and it
+# takes a quarter to a fifth of the processor's time of joint, and less than half the memory.  No wrong bytes.  Raw photos: a little better than anylens at the limit (the weights), the rest the same.
+#
+# folder (under $S) | readers | what I expect
+joint/photos/9201-z100-usual-close-1-near-close | joint whole | both read, 2 or 3 rounds
+joint/photos/9209-z100-usual-close-1-near-close-colour=2.2 | joint whole joint:4 whole:4 whole:5 | limit.  read by all, 6 to 9 rounds
+joint/photos/9215-z100-exact-close-1-near-close-nits=50 | joint whole whole:4 | limit.  read, 5 to 8 rounds
+joint/photos/9218-z100-usual-close-1-near-close-colour=2.2 | joint whole whole:4 whole:5 | limit.  joint reads it after 18 rounds.  whole: two draws of three
+joint/photos/9220-z100-usual-close-1-near-close-colour=2.2 | joint whole whole:4 | limit.  read, about 9 rounds
+joint/photos/9208-z100-usual-close-1-near-close-colour=2.2 | joint whole whole:4 | limit.  not read by joint (27 rounds); by whole neither
+joint/photos/9210-z100-desk24-main15-1-near-main15-colour=2.2 | joint whole | a monitor.  read, 1 or 2 rounds
+joint/photos/9217-z100-phone-close-3-near-close-colour=2.2 | joint whole | three photos.  read, 2 or 3 rounds; whole takes more than 800 MB
+jcheck/photos/9324-close-phone-tip=10-p100 | joint whole whole:4 | limit.  a phone tilted by 10 degrees, p100.  joint: 11 rounds.  whole reads it with one draw at least
+jcheck/photos/9331-first-phone-z100 | joint whole | the harsher camera.  read, about 4 rounds
+jcheck/photos/9344-first-exact-z100 | joint whole | limit.  the harsher camera, .612 when first asked.  read, about 5 rounds
+weights/again/3504-p100-tablet-close-1-all-time=.0083-fall=4-lcdscale=1.2 | joint whole whole:4 | limit.  every flaw at once.  the new weights read it after 16 rounds.  whole: one draw at least
+trust/photos/3541-k100-exact-careful-1 | joint whole | k100, from 20 cm.  read, 20 to 30 rounds
+weights/again/mixed-4091-k100-usual-2-all-time=.0083 | joint whole | k100, one photo from near and one from 20 cm.  the same end with both; I do not know which
+zoom/keep/6031-p100-phone-pro2-1-honest | joint whole | limit.  the 2x button.  an older reader read it after 10 rounds.  both read it sooner
+quick/photos/8015-p100-exact-close-raw-careful-1-dead=0-time=.025 | anylens rawjoint whole whole:4 | limit.  raw, 1/40 s.  anylens reads it after 7 rounds.  whole reads it
+quick/photos/8017-p100-phone-main20-raw-likely-1-dead=0 | anylens whole | raw, a phone from 20 cm.  read, 3 rounds
+quick/photos/8001-k100-usual-close-raw-likely-1-dead=0 | anylens whole | raw, k100.  read, 2 rounds
+quick/photos/8602-p100-exact-close-raw-likely-1-barrel=0-bow=-10-mix=-.2-midx=-40-midy=30-dead=0 | anylens joint whole | raw, sides bent inwards by the lens.  anylens and whole read it at once; joint does not find the code
+whole/photos/8653-p100-usual-close-raw-likely-1-barrel=0-bow=0-wild=2-lot=1-from=-8-to=8-dead=0 | anylens whole | raw, a lens that bends the sides in waves.  read, 2 rounds

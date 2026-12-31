@@ -1,0 +1,9 @@
+    9 s patch, look 3: carried 0.893, left over -3.6242; spreads off by [1.0, 0.5, 0.91] and [0.035, 0.0, 0.0], levels by [1.01, 1.0, 1.02], 11 steps, unsure [0.102, 0.03, 0.125]
+   22 s carried: 0.6334 (rate 0.6677) after look 1; spreads off by [0.91, 1.0, 0.91] and [0.022, 0.009, 0.018], levels by [1.0, 1.0, 1.0], 12 steps, unsure [0.104, 0.064, 0.123], coarse noise in green 3.2 times in the middle, 7.8 9.8 12.2 14.0 in the corners | TRUE 0.6358 | 0.92 0.89 0.84 0.76 0.64 0.50 0.35 0.24 | 0.592 0.788 0.527
+   42 s carried: 0.7053 (rate 0.6677) after look 1; spreads off by [0.91, 0.91, 0.91] and [0.021, 0.004, 0.022], levels by [1.0, 1.0, 1.0], 23 steps, unsure [0.089, 0.041, 0.107], coarse noise in green 2.7 times in the middle, 8.2 6.5 6.4 7.3 in the corners | TRUE 0.7051 | 0.92 0.90 0.86 0.81 0.72 0.61 0.45 0.29 | 0.647 0.890 0.578
+   61 s carried: 0.7125 (rate 0.6677) after look 2; spreads off by [0.91, 0.91, 0.91] and [0.019, 0.006, 0.017], levels by [1.0, 1.0, 1.0], 26 steps, unsure [0.09, 0.042, 0.106], coarse noise in green 3.0 times in the middle, 7.0 4.6 3.4 4.0 in the corners | TRUE 0.7131 | 0.92 0.90 0.87 0.82 0.74 0.62 0.45 0.27 | 0.654 0.888 0.597
+   64 s round 1: the code tells 0.618
+   66 s carried: 0.7692 (rate 0.6677) in round 1; spreads off by [0.91, 0.82, 0.91] and [0.018, 0.007, 0.019], levels by [1.0, 1.0, 1.0], 22 steps, unsure [0.056, 0.025, 0.064], coarse noise in green 3.4 times in the middle, 9.0 5.2 3.5 3.8 in the corners | TRUE 0.7628 | 0.92 0.91 0.89 0.85 0.78 0.70 0.55 0.36 | 0.709 0.899 0.680
+   68 s THE RIGHT BITS
+   68 s round 2: the code tells 1.000
+   68 s READ 2 rounds, best TRUE 0.7628

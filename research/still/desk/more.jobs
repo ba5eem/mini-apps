@@ -1,0 +1,18 @@
+# Written down after count.jobs had been run, for the reader in mended/ (READER=desk/mended).  While mended/ was being written it was tried on 3051, 3071 and 3101 (tries.jsonl).
+# 1. photos of count.jobs that were not read, made again
+3051 p100 tv43 main20 1 all tvpc
+3052 p100 tv43 main20 1 all tvpc
+3053 p100 tv43 main15 1 all tvpc
+3072 p100 desk24 main15 1 all bad
+3074 p100 desk24 main15 1 all bad
+3075 p100 desk27 main20 1 all bad
+3076 p100 desk27 main15 1 all bad
+# 2. photos that had been read: does the mend do harm?
+3011 p100 desk24 main20 1 all cheap
+3024 p100 desk24 main15 1 all cheap
+3054 p100 tv43x4 main20 1 all tvpc
+# 3. fresh ones
+3501 p100 tv43 main20 1 all tvpc
+3502 p100 tv43 main15 1 all tvpc
+3511 p100 desk24 main15 1 all cheap hz=200
+3512 p100 desk27 main20 1 all cheap hz=200

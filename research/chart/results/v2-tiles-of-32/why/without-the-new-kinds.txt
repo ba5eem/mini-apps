@@ -1,0 +1,8 @@
+blurred.dng rule learnt from kinds [0, 1, 2, 4, 5, 7, 8]
+  0 8 colours                        half   3.00  few   3.00
+  1 64 colours                       half   5.99  few   5.84
+  2 64 colours, dark-weighted        half   5.81  few   5.56
+  4 512 colours                      half   7.59  few   6.96
+  5 512 colours, dark-weighted       half   7.47  few   6.60
+  7 4,096 colours                    half   7.59  few   6.71
+  8 4,096 colours, dark-weighted     half   7.64  few   6.61

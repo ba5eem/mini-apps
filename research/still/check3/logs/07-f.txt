@@ -1,0 +1,79 @@
+f    101586 .heic x1 old     identical rounds   3  35+23 s   8.96 MB  edge=2.0 ex=0.7 ey=-0.5 pose=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+f    101586 .heic x1 focus   identical rounds   2  35+59 s   8.96 MB  edge=2.0 ex=0.7 ey=-0.5 pose=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+
+The maker said:
+  f 101586 bytes, seed 4164855291, turned 2.53, tipped [3.18, -3.7], off centre [7.0, -4.2], m 3.340, file 8957131 bytes  (simulation)
+
+The reader said:
+    1.5 s  opened 4032 x 3024, ordinary photo
+    3.9 s  frame: 3.33 camera pixels to a cell, sides fit to 0.012 cells: code f, 0 quarter turns, known cells agree 0.921
+    4.5 s  places, order 2: moved 0.0503 cells, left over [0.094, 0.076, 0.094]
+    5.1 s  places, order 2: moved 0.0166 cells, left over [0.088, 0.076, 0.089]
+    5.6 s  places, order 2: moved 0.0147 cells, left over [0.088, 0.074, 0.088]
+    6.2 s  places, order 3: moved 0.0135 cells, left over [0.088, 0.071, 0.088]
+    6.9 s  places, order 3: moved 0.0094 cells, left over [0.087, 0.069, 0.088]
+    7.5 s  places, order 3: moved 0.0045 cells, left over [0.087, 0.068, 0.088]
+    8.2 s  places, order 4: moved 0.0069 cells, left over [0.087, 0.067, 0.088]
+    8.8 s  places, order 4: moved 0.0030 cells, left over [0.087, 0.067, 0.088]
+    9.5 s  places, order 4: moved 0.0018 cells, left over [0.087, 0.067, 0.088]
+   12.1 s  first guesses: known cells wrong [0.338, 0.222, 0.344]
+   17.4 s  places, order 5: moved 0.0077 cells, left over [0.052, 0.043, 0.052]
+   19.7 s  places, order 5: moved 0.0019 cells, left over [0.052, 0.042, 0.052]
+   22.9 s  again: known cells wrong [0.345, 0.247, 0.354]
+   28.1 s  places, order 6: moved 0.0055 cells, left over [0.049, 0.039, 0.049]
+   30.7 s  places, order 6: moved 0.0014 cells, left over [0.049, 0.039, 0.049]
+   34.9 s  again: known cells wrong [0.348, 0.259, 0.347]
+FACTS {'m': 3.3309563614134836, 'rung': 'f', 'turns': 0, 'agree': 0.9207950562083989, 'errs': [0.34817484305975355, 0.2586607765635899, 0.3472448267844687]}
+READER old
+   38.5 s  error-correcting code: does not hold; SHA-256 does not match
+   42.8 s  a repeat of 0.0271 cycles a cell stands out 1.0 times: left alone
+   51.4 s  error-correcting code: does not hold; SHA-256 does not match
+   51.5 s  round 1: 18.9% of the bits are still unsure
+   55.2 s  error-correcting code: does not hold; SHA-256 does not match
+   55.2 s  round 2: 8.4% of the bits are still unsure
+   58.3 s  error-correcting code: holds; SHA-256 matches
+   58.3 s  round 3: 0.0% of the bits are still unsure
+RESULT {"reader": "old", "code": "f", "gave_bytes": true, "rounds": 3, "look_s": 35, "rest_s": 23}
+READER focus
+   63.0 s  error-correcting code: does not hold; SHA-256 does not match
+   68.7 s  a repeat of 0.0271 cycles a cell stands out 1.0 times: left alone
+   78.3 s  the known cells carry 0.733 of their bits, judged one by one
+   89.4 s  judged together: 0.750, spreads off by [1.0, 1.0, 1.0]
+  101.6 s  judged together: 0.759, spreads off by [1.0, 1.0, 1.0]
+  104.6 s  error-correcting code: does not hold; SHA-256 does not match
+  104.7 s  round 1: 4.1% of the bits are still unsure
+  117.7 s  error-correcting code: holds; SHA-256 matches
+  117.7 s  round 2: 0.0% of the bits are still unsure
+RESULT {"reader": "focus", "code": "f", "gave_bytes": true, "rounds": 2, "look_s": 35, "rest_s": 59}
+files opened outside the system folders:
+  ./inside.py
+  .
+  /home/user/mini-apps
+  .../truth
+  .../photos
+  ./old
+  ./old/read.py
+  ./old/cellcode.py
+  ./old/../wave
+  ./old/../wave/ldpc.py
+  ./old/talk.py
+  IMG_52330.heic
+  out.old
+  ./focus
+  ./focus/read.py
+  ./focus/cellcode.py
+  ./focus/../wave
+  ./focus/../wave/ldpc.py
+  ./focus/talk.py
+  ./focus/field.py
+  ./tmp/p7a1k0x9
+  ./focus/fast.c
+  ./tmp/ccRYmDPW.s
+  ./tmp/ccjQUiiI.o
+  ./tmp/ccIoA0E2.res
+  ./tmp/cccdoaLE.cdtor.c
+  ./tmp/ccXKbCEF.cdtor.o
+  ./tmp/still-0-14fe055efb3a.so.4000
+  ./tmp/still-0-14fe055efb3a.so
+  out.focus
+code: old/read.py 9be64a9a, old/talk.py 91b484aa, old/cellcode.py a0671925, focus/read.py c788bf1c, focus/talk.py 167a1cec, focus/field.py 2445201d, focus/fast.c 14fe055e, focus/cellcode.py a0671925

@@ -1,0 +1,60 @@
+Dense codes (tools/dense.js) in a picture 375 page pixels wide.  ARITHMETIC ONLY.
+
+1. What a dense code 375 page pixels wide holds, by the size of its cells.
+   The code has a black frame of 4 cells and 4 cells of white round it, and a small QR code in its middle
+   (the marker).  "Spare" is the share of the data cells given to mending errors.
+
+   page pixels   cells    data     bits     spare   bytes     of 100 KB   bits of app to a page
+   to a cell     across   square   a cell                                 pixel of the picture
+   3             117      109      3        50%       1,946       2%        0.11
+   3             117      109      3        13%       3,409       3%        0.19
+   3             117      109      6        50%       3,897       4%        0.22
+   3             117      109      6        13%       6,823       7%        0.39
+   3             117      109      9        50%       5,848       6%        0.33
+   3             117      109      9        13%      10,237      10%        0.58
+   2             179      171      3        50%       5,004       5%        0.29
+   2             179      171      3        13%       8,760       9%        0.50
+   2             179      171      6        50%      10,013      10%        0.57
+   2             179      171      6        13%      17,525      18%        1.00
+   2             179      171      9        50%      15,021      15%        0.86
+   2             179      171      9        13%      26,290      26%        1.50
+   1             367      359      3        50%      22,514      23%        1.28
+   1             367      359      3        13%      39,404      39%        2.24
+   1             367      359      6        50%      45,033      45%        2.56
+   1             367      359      6        13%      78,812      79%        4.48
+   1             367      359      9        50%      67,552      68%        3.84
+   1             367      359      9        13%     118,220     118%        6.73
+
+   100 KB in 375 x 375 page pixels is 5.69 bits of app to a page pixel of the picture.
+
+2. The dense codes a real iPhone was shown on 22 December 2026, from a MacBook's own screen at about a
+   hand's length.  MEASURED BY OTHER SESSIONS, copied from reader/TESTING.md.  The sizes are worked out here
+   and agree with the pages built at those commits (cells across, width and spare).  What the MacBook's
+   display was set to, and how many camera pixels each cell got, were not recorded.
+
+   first try (page as built at aea72de)
+   code          bytes    cells    bits     page pixels   wide on    spare   bits of app to a   what happened
+                          across   a cell   to a cell     the page           page pixel
+   Orbit Plus     2,556   117      3        3             375        38%     0.15               opened, not every time
+   Plus Arcade   16,751   229      6        3             711        50%     0.27               did not read
+   Plus Arcade   16,751   185      9        3             579        44%     0.40               did not read
+
+   second try, the picture button (page as built at 12dc9ac)
+   code          bytes    cells    bits     page pixels   wide on    spare   bits of app to a   what happened
+                          across   a cell   to a cell     the page           page pixel
+   Orbit Plus     2,556   117      3        3             375        38%     0.15               opened at the first press
+   Orbit Plus     2,556   94       6        3             306        50%     0.22               opened at the first press
+   Orbit Plus     2,556   78       9        3             258        50%     0.31               opened at the third press
+   Plus Arcade   16,751   179      9        2             374        44%     0.96               did not open
+
+   Also that day: a 5 KB game in a dense code 105 cells across at 6 bits a cell did not read.  The colour page
+   as built then (148afe5) drew it 4 page pixels to a cell, 452 wide.  Where it was tried from and the error
+   code were not noted.
+
+3. The goal against the densest dense code a real iPhone has read.
+   That code: Orbit Plus, 2,556 bytes at 9 bits a cell, cells 3 page pixels wide, half of it spare, 258 page pixels
+   wide: 0.31 bits of app to a page pixel of the picture.
+   The same kind of code made 375 page pixels wide holds 6,238 bytes (0.35 bits to a page pixel).
+   100 KB is 16 times that.
+   The same design with cells one page pixel wide and an eighth of it spare holds 118,220 bytes.
+   No phone has read a dense code with cells smaller than 3 page pixels: the one try at 2 did not open.

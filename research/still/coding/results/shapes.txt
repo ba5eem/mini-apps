@@ -1,0 +1,7 @@
+COMPUTED.  Bits for each page pixel, all three colours together, and against cells of 1.
+
+1x, blur 1.0  cells of 1: 10.42 (+0%)   cells of 1.5: 5.62 (-46%)   cells of 2: 3.44 (-67%)   cells of 3: 1.66 (-84%)   smoothed: 10.42 (+0%)
+1x, blur 2.5  cells of 1: 5.10 (+0%)   cells of 1.5: 4.47 (-12%)   cells of 2: 3.20 (-37%)   cells of 3: 1.72 (-66%)   smoothed: 5.41 (+6%)
+1x, blur 3.5  cells of 1: 2.83 (-0%)   cells of 1.5: 3.16 (+12%)   cells of 2: 2.73 (-3%)   cells of 3: 1.65 (-42%)   smoothed: 3.45 (+22%)
+2x, blur 3.5  cells of 1: 8.04 (+0%)   cells of 1.5: 5.26 (-35%)   cells of 2: 3.43 (-57%)   cells of 3: 1.73 (-78%)   smoothed: 8.06 (+0%)
+2x, blur 5.0  cells of 1: 5.14 (-0%)   cells of 1.5: 4.48 (-13%)   cells of 2: 3.21 (-38%)   cells of 3: 1.72 (-66%)   smoothed: 5.44 (+6%)

@@ -1,0 +1,37 @@
+as it is                                   read           60 s    588 MB  exit 0  find.py not asked, longest silence 4 s |  | read 100128 bytes, SHA-256 matches
+a quarter turn                             read           64 s    598 MB  exit 0  find.py not asked, longest silence 6 s |  | read 100128 bytes, SHA-256 matches
+half a turn                                read           64 s    598 MB  exit 0  find.py not asked, longest silence 5 s |  | read 100128 bytes, SHA-256 matches
+three quarter turns                        read           64 s    597 MB  exit 0  find.py not asked, longest silence 6 s |  | read 100128 bytes, SHA-256 matches
+turned by 33 degrees                       read           64 s    679 MB  exit 0  find.py not asked, longest silence 4 s |  | read 100128 bytes, SHA-256 matches
+mirrored                                   no bytes       13 s    503 MB  exit 1  find.py asked, longest silence 2 s | the known cells of no code are there | not read
+cut, 1 cell of white left                  no bytes        8 s    819 MB  exit 1  find.py asked, longest silence 5 s | cut off at the left | not read
+cut, 3 cells lost                          no bytes        7 s    833 MB  exit 1  find.py asked, longest silence 4 s | cut off at the left | not read
+cut, 60 cells lost                         no bytes        7 s    833 MB  exit 1  find.py asked, longest silence 4 s | cut off at the left | not read
+cut in half                                no bytes        9 s    833 MB  exit 1  find.py asked, longest silence 6 s | cut off at the left | not read
+thumb on a corner, 25 cells                read           79 s    833 MB  exit 0  find.py asked, longest silence 6 s |  | read 100128 bytes, SHA-256 matches
+thumb on a side, 40 cells                  read          150 s   1415 MB  exit 0  find.py not asked, longest silence 31 s |  | read 100128 bytes, SHA-256 matches
+thumb in the middle, 25 cells              read          353 s   1380 MB  exit 0  find.py not asked, longest silence 34 s |  | read 100128 bytes, SHA-256 matches
+an ordinary QR code                        no bytes       31 s   1049 MB  exit 1  find.py asked, longest silence 19 s | the known cells of no code are there | not read
+a colour code of the tools                 no bytes       21 s   1049 MB  exit 1  find.py asked, longest silence 10 s | the known cells of no code are there | not read
+two codes in one photo                     read           69 s   1049 MB  exit 0  find.py not asked, longest silence 5 s |  | read 100128 bytes, SHA-256 matches
+the inside shuffled                        no bytes      296 s   1372 MB  exit 1  find.py asked, longest silence 31 s |  | not read
+1 cell in 3 painted over                   no bytes      298 s   1381 MB  exit 1  find.py asked, longest silence 35 s |  | not read
+far out of focus                           no bytes      295 s   1376 MB  exit 1  find.py not asked, longest silence 30 s |  | not read
+77 uneven patches                          no bytes       24 s   1049 MB  exit 1  find.py asked, longest silence 21 s | no code found | not read
+black                                      no bytes        6 s   1049 MB  exit 1  find.py asked, longest silence 3 s | no code found | not read
+one pixel                                  no bytes        1 s   1049 MB  exit 1  find.py asked, longest silence 1 s | no code found | not read
+3 x 4000 pixels                            no bytes        1 s   1049 MB  exit 1  find.py asked, longest silence 1 s | no code found | not read
+.dng, white level = black level            no bytes       88 s   1049 MB  exit 1  find.py not asked, longest silence 8 s | the sums broke down: LinAlgError, Eigenvalues did not converge (_linalg.py, line 150) | not read
+.dng, all dark                             no bytes        5 s   1049 MB  exit 1  find.py asked, longest silence 2 s | no code found | not read
+.dng, all full                             no bytes        6 s   1049 MB  exit 1  find.py asked, longest silence 3 s | no code found | not read
+48 megapixels                              read           97 s   1049 MB  exit 0  find.py not asked, longest silence 8 s |  | read 100128 bytes, SHA-256 matches
+the photo and a black one                  read           69 s   1049 MB  exit 0  find.py asked, longest silence 64 s | no code found | read 100128 bytes, SHA-256 matches
+the photo and one of a QR code             read          111 s   1049 MB  exit 0  find.py asked, longest silence 74 s | the known cells of no code are there | read 100128 bytes, SHA-256 matches
+the photo and the .dng of endless numbers  read          147 s   1138 MB  exit 0  find.py not asked, longest silence 76 s |  | read 100128 bytes, SHA-256 matches
+the photo and a text                       no bytes       71 s   1049 MB  exit 1  find.py not asked, longest silence 6 s |  | not read: UnidentifiedImageError, cannot identify image file '1.jpg'
+
+The same files given to ../../trust/read.py:
+cut, 1 cell of white left                  no bytes        5 s    819 MB  exit 1  find.py not asked, longest silence 4 s | cut off at the left | not read
+thumb on a corner, 25 cells                no bytes        7 s    834 MB  exit 1  find.py not asked, longest silence 4 s | the known cells of no code are there | not read
+thumb on a side, 40 cells                  read          129 s   1411 MB  exit 0  find.py not asked, longest silence 25 s |  | read 100128 bytes, SHA-256 matches
+.dng, white level = black level            no bytes       88 s    951 MB  exit 1  find.py not asked, longest silence 5 s |  | numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares

@@ -1,0 +1,8 @@
+SIMULATED.  bound.py on four kept photos: the share of the coded bits that the guesses would carry before the error-correcting code helps, if the
+model of field.py were learnt from the true levels.  No reader has those.  The new reader, which learns from its own guesses, starts from
+0.442 (soft1x), 0.659 (nine2x), 0.731 (edge1x) and 0.741 (usual1x).  A code needs roughly 0.04 more than its rate.
+
+soft1x repeat None: learnt from the truth, round by round [0.4156, 0.4704, 0.4782]; every neighbour known as well 0.9603 43 s
+nine2x repeat 0.258544921875: learnt from the truth, round by round [0.6665, 0.6786, 0.679]; every neighbour known as well 0.7578 63 s
+edge1x repeat None: learnt from the truth, round by round [0.7123, 0.7473, 0.7486]; every neighbour known as well 0.848 45 s
+usual1x repeat 0.258544921875: learnt from the truth, round by round [0.7494, 0.7527, 0.7525]; every neighbour known as well 0.8053 82 s

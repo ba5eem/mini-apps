@@ -1,0 +1,59 @@
+c103 103473 .heic x1 coding  NOT READ  rounds 168  37+84 s  11.36 MB  -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+
+The maker said:
+  c103 103473 bytes, seed 1031502474, turned 1.50, tipped [4.0, -3.0], off centre [6.0, -4.0], m 6.600, file 11360709 bytes  (simulation)
+
+The reader said:
+    1.7 s  opened 4032 x 3024, ordinary photo
+    3.9 s  frame: 6.59 camera pixels to a cell, sides fit to 0.020 cells: code c103, 0 quarter turns, known cells agree 0.884
+    3.9 s  taken close: averaging over 1.68 camera pixels
+    5.4 s  places, order 2: moved 0.0542 cells, left over [0.106, 0.067, 0.098]
+    5.9 s  places, order 2: moved 0.0029 cells, left over [0.097, 0.067, 0.091]
+    6.3 s  places, order 3: moved 0.0069 cells, left over [0.097, 0.067, 0.091]
+    6.8 s  places, order 3: moved 0.0010 cells, left over [0.097, 0.067, 0.091]
+    7.2 s  places, order 4: moved 0.0054 cells, left over [0.097, 0.067, 0.091]
+    7.6 s  places, order 4: moved 0.0014 cells, left over [0.097, 0.067, 0.091]
+   10.8 s  first guesses: known cells wrong [0.419, 0.238, 0.39]
+   16.7 s  places, order 5: moved 0.0043 cells, left over [0.049, 0.034, 0.047]
+   19.4 s  places, order 5: moved 0.0008 cells, left over [0.048, 0.034, 0.047]
+   22.7 s  again: known cells wrong [0.429, 0.248, 0.398]
+   29.5 s  places, order 6: moved 0.0038 cells, left over [0.047, 0.033, 0.046]
+   32.3 s  places, order 6: moved 0.0007 cells, left over [0.047, 0.033, 0.046]
+   36.5 s  again: known cells wrong [0.435, 0.256, 0.409]
+FACTS {'m': 6.585870684541783, 'rung': 'c103', 'turns': 0, 'agree': 0.8843402807729671, 'errs': [0.43455010462683097, 0.2557544757033248, 0.4085096489188561]}
+READER coding
+   40.6 s  a repeat of 0.4480 cycles a cell stands out 1.2 times: left alone
+   63.8 s  round 10: 4 of 60 groups finished, the code tells 0.182, 1.00 1.00 1.00 1.00 1.00 0.96 0.79 0.48 .. 0.05 0.05 0.06 0.06 0.07 0.08 0.15 0.20
+   70.5 s  round 20: 8 of 60 groups finished, the code tells 0.245, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.06 0.06 0.06 0.07 0.08 0.15 0.20
+   77.1 s  round 30: 12 of 60 groups finished, the code tells 0.307, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.06 0.06 0.06 0.07 0.08 0.15 0.20
+   83.4 s  round 40: 16 of 60 groups finished, the code tells 0.364, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.05 0.06 0.06 0.06 0.07 0.08 0.15 0.20
+   89.9 s  round 50: 20 of 60 groups finished, the code tells 0.425, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.06 0.06 0.06 0.06 0.07 0.09 0.18 0.24
+   92.0 s  round 60: 23 of 60 groups finished, the code tells 0.487, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.06 0.06 0.06 0.06 0.07 0.10 0.20 0.28
+   97.4 s  round 70: 27 of 60 groups finished, the code tells 0.547, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.06 0.06 0.06 0.06 0.07 0.10 0.20 0.28
+   99.7 s  round 80: 31 of 60 groups finished, the code tells 0.609, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.06 0.06 0.06 0.06 0.07 0.09 0.18 0.24
+  101.1 s  round 90: 35 of 60 groups finished, the code tells 0.661, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.06 0.06 0.06 0.06 0.07 0.09 0.18 0.24
+  103.0 s  round 100: 38 of 60 groups finished, the code tells 0.709, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.06 0.06 0.06 0.06 0.07 0.09 0.18 0.24
+  109.0 s  round 110: 41 of 60 groups finished, the code tells 0.768, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.08 0.09 0.09 0.09 0.10 0.13 0.24 0.32
+  110.9 s  round 120: 45 of 60 groups finished, the code tells 0.821, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.09 0.09 0.09 0.09 0.10 0.13 0.25 0.34
+  112.7 s  round 130: 47 of 60 groups finished, the code tells 0.862, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.13 0.10 0.10 0.10 0.10 0.14 0.25 0.34
+  114.3 s  round 140: 50 of 60 groups finished, the code tells 0.908, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.80 0.49 0.25 0.14 0.11 0.14 0.25 0.34
+  116.1 s  round 150: 54 of 60 groups finished, the code tells 0.983, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 1.00 1.00 1.00 0.97 0.89 0.75 0.69 0.68
+  120.0 s  round 160: 60 of 60 groups finished, the code tells 1.000, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+  120.1 s  round 168: 60 of 60 groups finished, the code tells 1.000, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+  120.2 s  error-correcting code: does not hold; SHA-256 does not match
+RESULT {"reader": "coding", "code": "c103", "gave_bytes": false, "rounds": 168, "look_s": 37, "rest_s": 84}
+files opened outside the system folders:
+  ./inside.py
+  .
+  /home/user/mini-apps
+  .../truth
+  .../photos
+  ./coding
+  ./coding/read.py
+  ./coding/cellcode.py
+  ./coding/ldpc.py
+  ./coding/chaincode.py
+  ./coding/talk.py
+  IMG_43187.heic
+  ./coding/chaintalk.py
+code: coding/read.py 5d568710, coding/talk.py b885de50, coding/cellcode.py 6b10cc01, coding/chaincode.py b0696f23, coding/chaintalk.py 84767962

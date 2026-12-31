@@ -1,0 +1,18 @@
+# THE CHECK'S OWN WHOLE READS.  Written down on 25 December 2026, before any line of it was run.  Every line is run once and reported, read or not; a line ended by signal 9 (no memory) is no result and is run again.
+# Seeds 8651 to 8658, which no list had before.  Photos by check/bends.py (raw: ../bends.py with the bends of wild.py) and ../../zoom/check/trial.py (ordinary).
+# wild: 1 moustache, 2 aside, 3 slanted, 4 ripple, 5 rows.  from, to: how many cells the sides bow on average.  lot: which bend, by lot.  reader=trust is ../../trust/read.py itself, reader=old the same by way of ../../raw/read.py.
+# What I expect: 8652, 8654, 8655, 8656, 8658 read.  8657 read by both or by neither.  8651 and 8653 are the hard ones: the bend has an r^6 that find.py does not know, and in 8653 its middle is 200 to 450 pixels off.
+# I expect the first look to be found and read in 8651, and am unsure of 8653.  The old reader finds none of 8651 to 8655.
+
+# A. Raw close-ups, likely lens and light, bends that find.py was not made for
+8651 p100 tablet close raw likely 1 barrel=0 bow=0 wild=1 lot=1 from=-10 to=-5 dead=0 reader=new reader=old
+8652 p100 exact close raw likely 1 barrel=0 bow=0 wild=3 lot=1 from=-12 to=-7 dead=0 reader=new reader=old
+8653 p100 usual close raw likely 1 barrel=0 bow=0 wild=2 lot=1 from=-8 to=8 dead=0 reader=new reader=old
+8654 p100 phone close raw likely 1 barrel=0 bow=0 wild=4 lot=1 from=-9 to=-5 dead=0 reader=new reader=old
+# B. A phone's screen from 20 cm, raw
+8655 p100 phone main20 raw likely 1 dead=0 reader=new reader=old
+# C. Ordinary photos that ../../trust/ should read: does the new one?
+8656 p100 desk24 main15 1 near-main15 reader=new reader=trust
+8657 p100 usual close 3 near-close reader=new reader=trust
+# D. Three careful raw photos at 1/40 s, the hand shaking while the rows are read, sides outwards
+8658 p100 exact close raw careful 3 time=.025 barrel=0 bow=0 wild=5 lot=1 from=4 to=12 dead=0 reader=new reader=old

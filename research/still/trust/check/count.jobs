@@ -1,0 +1,35 @@
+# FRESH PHOTOS TO ATTACK ../read.py WITH, written down before any of them was made or read.  By someone who did not make it.  No seed here was used by anyone before.
+# READERS KIND SEED SIZE SCREEN PHOTOS ENDING and what was put in, as in trial.py and take.py.  Every line of the outcome goes into results.jsonl; nothing is left out.
+# p100 from near is also given to ../../crooked/, which the maker's count did not do.  k100 crooked/ cannot read.  LIMIT=800 seconds a read.
+# What I expect, if the maker is right: trust reads all that reader and crooked read, and more of the hard ones; and it is not slower on the easy ones.
+# an easy photo, to see that nothing got worse or slower
+reader,trust,crooked close 4001 p100 phone 1 heic
+# two of the kinds the maker counted
+reader,trust,crooked close 4011 p100 tablet 1 heic all time=.0083 fall=4 lcdscale=1.2
+reader,trust,crooked close 4012 p100 usual 1 heic all time=.0083
+# a bend and a coarse JPEG, turned
+reader,trust,crooked close 4021 p100 exact 1 jpg turn=1 quality=75 wave=10 time=.0083
+# the other pretend camera
+reader,trust,crooked other 4023 p100 tablet 1 heic
+reader,trust,crooked other 4024 p100 laptop 1 heic blur=1.35 blur_corner=3.3
+# one side soft, one side dark, a lamp mirrored in the screen: nothing in them goes by the distance from the middle
+reader,trust,crooked close 4025 p100 tablet 1 heic softside=.4 time=.0083
+reader,trust,crooked close 4026 p100 exact 1 heic darkside=.6 time=.0083
+reader,trust,crooked close 4027 p100 usual 1 heic spot=.25 time=.0083
+# k100: on a tablet from near, which the maker did not try; from 20 cm; from 20 cm as a raw photo; three from 20 cm; one from near and one from 20 cm together; from 15 cm
+reader,trust close 4041 k100 tablet 1 heic all time=.0083
+reader,trust careful 4042 k100 exact 1 heic
+reader,trust careful_raw 4043 k100 exact 1 dng
+reader,trust mixed 4045 k100 exact 2 heic
+reader,trust careful 4046 k100 usual15 1 heic
+# a strong ripple
+reader,trust,crooked close 4022 p100 usual 1 heic ripple=5 time=.0083
+# a little further away: 4.7 to 5.1 camera pixels to a cell, just under the 5.2 where the new steps are switched off, with the corners as dark as from 5 cm
+reader,trust,crooked close 4030 p100 exact 1 heic m=4.9 all time=.0083
+# a raw close-up
+reader,trust,crooked close 4029 p100 tablet 1 dng time=.0083
+# three photos
+reader,trust,crooked close 4028 p100 usual 3 heic all time=.0083
+reader,trust typical 4044 k100 tablet 3 heic
+# an ordinary usual Mac
+reader,trust,crooked close 4002 p100 usual 1 heic

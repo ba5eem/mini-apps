@@ -1,0 +1,4 @@
+r25    4 s a repeat of 0.1990 cycles a cell stands out 1.2 times: left alone
+r25   15 s second fit: one for the whole picture carries 0.471 of the known cells; 1 x 1 places, 0.471: used
+r25   16 s to start with 0.473 the known cells say 0.471
+r25 rate 0.6: 58035 bytes no after 13 rounds, 38 s [0.499, 0.527, 0.543, 0.558, 0.573, 0.586, 0.597, 0.606, 0.612, 0.615, 0.616, 0.615, 0.614, 0.613]

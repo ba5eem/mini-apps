@@ -1,0 +1,33 @@
+How many camera pixels a cell can have: how near each iPhone's main camera focuses, and how big a code 375 page
+pixels wide is on each screen.  COMPUTED from specifications and from focus distances that others have published. 
+
+MacBook Air 13, exact setting    224 pixels to the inch, 2.000 to a page pixel: a code of 375 is 85.0 mm wide, a cell 0.2268 mm
+MacBook Air 13, usual setting    224 pixels to the inch, 1.741 to a page pixel: a code of 375 is 74.1 mm wide, a cell 0.1975 mm
+MacBook Pro 14, 1512 wide        254 pixels to the inch, 2.000 to a page pixel: a code of 375 is 75.0 mm wide, a cell 0.2000 mm
+iPad                             264 pixels to the inch, 2.000 to a page pixel: a code of 375 is 72.2 mm wide, a cell 0.1924 mm
+iPhone                           460 pixels to the inch, 3.000 to a page pixel: a code of 375 is 62.1 mm wide, a cell 0.1657 mm
+A 14-inch MacBook Pro set to look 1,512 page pixels wide draws a page exactly: 3,024 real pixels across, two to one.
+
+Camera pixels to a cell at the nearest focus.  * : the code would be wider than 90% of the short side of the photo (3,024 pixels), so back away to m = 7.3.
+
+phone       zoom  nearest | MacBook Air 13, exact settin | MacBook Air 13, usual settin |    MacBook Pro 14, 1512 wide |                         iPad |                       iPhone | figure from (trust)
+12 Pro      1x     12.0 cm |                         5.9  |                         5.2  |                         5.2  |                         5.0  |                         4.3  | Apple, WWDC21 talk 10047 (high)
+12 Pro Max  1x     15.0 cm |                         4.7  |                         4.1  |                         4.2  |                         4.0  |                         3.5  | Apple, WWDC21 talk 10047 (high)
+13 Pro      1x     15.0 cm |                         4.8  |                         4.1  |                         4.2  |                         4.0  |                         3.5  | read from the phone by the makers of Halide (high)
+14 Pro      1x     20.0 cm |                         3.3  |                         2.9  |                         2.9  |                         2.8  |                         2.4  | read from the phone by the makers of Halide (high)
+            2x             |                         6.6  |                         5.7  |                         5.8  |                         5.6  |                         4.8  |
+15 Pro      1x     20.0 cm |                         3.3  |                         2.9  |                         2.9  |                         2.8  |                         2.4  | read from the phone by the Halide app, posted by a user (high)
+            2x             |                         6.6  |                         5.7  |                         5.8  |                         5.6  |                         4.8  |
+16 Pro      1x     16.7 cm |                         4.0  |                         3.4  |                         3.5  |                         3.4  |                         2.9  | one reviewer's ruler, how is not said (low)
+            2x             |                         7.9* |                         6.9  |                         7.0  |                         6.7  |                         5.8  |
+17 Pro Max  1x     15.0 cm |                         4.4  |                         3.9  |                         3.9  |                         3.8  |                         3.2  | one forum user's ruler (low)
+            2x             |                         8.9* |                         7.7* |                         7.8* |                         7.5* |                         6.5  |
+Air         1x     10.0 cm |                         7.3* |                         6.4  |                         6.4  |                         6.2  |                         5.3  | the same forum user's ruler (low)
+            2x             |                        14.6* |                        12.7* |                        12.9* |                        12.4* |                        10.7* |
+
+The distance that gives the m of the tables in ../README.md, by a 24 mm main camera (14 Pro to 17 Pro) and a 26 mm one (15, 16, 17, Air), in cm:
+   MacBook Air 13, exact setting    24 mm 1x m 3.3: 19.9; 26 mm 1x m 3.3: 21.4; 24 mm 2x m 6.6: 19.9; 26 mm 2x m 6.6: 21.4
+   MacBook Air 13, usual setting    24 mm 1x m 2.9: 19.7; 26 mm 1x m 2.9: 21.2; 24 mm 2x m 6.0: 19.1; 26 mm 2x m 6.0: 20.5
+   MacBook Pro 14, 1512 wide        24 mm 1x m 3.3: 17.6; 26 mm 1x m 3.3: 19.0; 24 mm 2x m 6.6: 17.6; 26 mm 2x m 6.6: 19.0
+   iPad                             24 mm 1x m 3.0: 18.6; 26 mm 1x m 3.0: 20.0; 24 mm 2x m 6.0: 18.6; 26 mm 2x m 6.0: 20.0
+   iPhone                           24 mm 2x m 5.0: 19.2; 26 mm 2x m 5.0: 20.7

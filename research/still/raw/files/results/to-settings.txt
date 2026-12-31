@@ -1,0 +1,12 @@
+COMPUTED.  Photosites' blur against green (red, blue)  ->  close.py's red= and blue=
+   1.00 1.00   ->   red=1.00 blue=1.00
+   1.05 1.00   ->   red=1.08 blue=1.01
+   1.05 1.05   ->   red=1.10 blue=1.10
+   1.10 1.05   ->   red=1.18 blue=1.11
+   1.10 1.10   ->   red=1.21 blue=1.20
+   1.15 1.10   ->   red=1.29 blue=1.22
+   1.15 1.20   ->   red=1.37 blue=1.43
+   1.15 1.30   ->   red=1.46 blue=1.67
+   1.15 1.35   ->   red=1.52 blue=1.82
+   1.25 1.15   ->   red=1.50 blue=1.36
+   1.25 1.40   ->   red=1.83 blue=2.05

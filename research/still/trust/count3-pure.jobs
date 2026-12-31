@@ -1,0 +1,4 @@
+# ONE READ BY read.py ITSELF, without watch.py round it (PURE=1), into results/count3-pure.jsonl.  Written down on 25 December 2026 at 01:20 (UTC), before it was run.
+# The lists never run the last lines of read.py, which were mended (it deleted the file named last whatever its ending).  This runs them once, shut in, on a copy
+# of a photo the check kept, with out.bin as the last word.  Expected: read, and out.bin holds the right bytes.  Nothing is known of what was carried.
+trust close 4001 p100 phone 1 heic

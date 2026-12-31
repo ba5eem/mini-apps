@@ -1,0 +1,5 @@
+p0.heic 2.895 camera pixels to a cell, corners at [[1492.6, 928.2], [2595.1, 968.6], [2548.7, 2045.5], [1473.7, 2027.9]]
+p1.heic 2.930 camera pixels to a cell, corners at [[1491.2, 921.5], [2609.1, 957.6], [2565.8, 2045.7], [1479.6, 2037.6]]
+p2.heic 2.928 camera pixels to a cell, corners at [[1499.0, 932.9], [2612.4, 972.2], [2567.2, 2062.6], [1479.0, 2043.3]]
+how alike the noise is on plain white (1 would be the same noise): [[1.0, 0.002, 0.007], [0.002, 1.0, 0.004], [0.007, 0.004, 1.0]]
+how alike the middle of the code is, pixel for pixel: [[1.0, 0.001, -0.009], [0.001, 1.0, -0.007], [-0.009, -0.007, 1.0]]

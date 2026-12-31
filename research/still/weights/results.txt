@@ -1,0 +1,60 @@
+SIMULATED.  Old seeds, most picked for being hard: for finding out, no count.  Every line that was run to its end is here.
+
+old.jobs: whole trials.  The picture holds other bytes each time and the noise falls anew, so before and now are two photos of the same hold, not the same photo.
+first: share of the bits the known cells carry at the first look (of the first photo).  best: the most they carried later.  rounds: between the reader and the code.
+before: ../recount/ with ../trust/ as it is (limit 5.2 camera pixels to a cell); limit 4: the same with LIMIT=4, where it was run.
+
+                                                              before               before, limit 4                     now                
+seed  size  screen  camera  photos  put in          read  best   rounds       read  best   rounds       read  first   best   rounds  s    
+9104  p100  phone   close   3       colour=2.2      yes   0.758  5            no    0.652  8            yes   0.408   0.832  3       898  
+9006  p100  exact   close   1       colour=1.5      yes   0.752  2            -                         yes   0.541   0.825  2       156  
+9016  p100  desk24  main15  1       colour=1.5      yes   0.775  0            -                         yes   0.772   0.772  0       77   
+9009  p100  tablet  close   1       colour=1.5      yes   0.797  3            -                         yes   0.544   0.799  2       202  
+9005  p100  exact   close   1       colour=2.2      yes   0.758  3            -                         yes   0.531   0.809  2       208  
+9014  p100  desk24  main15  1       colour=3.0      yes   0.801  2            -                         yes   0.591   0.799  1       187  
+9001  p100  usual   close   1       colour=1.5      no    0.636  7            -                         yes   0.466   0.755  7       453  
+9010  p100  phone   close   1       colour=1.5      no    0.560  6            no    0.587  6            yes   0.490   0.745  13      508  
+9011  p100  phone   close   1       colour=1.5      no    0.542  6            -                         no    0.461   0.679  19      741  
+9002  p100  usual   close   1       colour=2.2      no    0.586  6            -                         no    0.432   0.635  10      613  
+9015  p100  desk24  main15  1       colour=2.2      no    0.584  6            no    0.618  7            yes   0.520   0.771  2       206  
+9013  p100  desk24  main15  1       colour=3.0      no    0.607  6            no    0.650  8            yes   0.501   0.797  2       169  
+9004  p100  exact   close   1       nits=50         no    0.606  6            -                         no    0.505   0.681  10      297  
+9114  p100  desk24  main15  1       colour=2.2      no    0.664  8            no    0.664  8            yes   0.531   0.793  2       201  
+9001  p100  usual   close   1       colour=2.2      no    0.555  6            -                         no    0.404   0.609  10      629  
+9121  p100  usual   close   3       colour=1.5      -                         yes   0.748  1            yes   0.561   0.809  2       506  
+
+old-vote.jobs: some of them again with the reader as it is now; the vote about the colours of a pixel (README.md) was put in after the lines above.
+
+9004  p100  exact   close   1       nits=50         no    0.606  6            -                         no    0.520   0.680  8       303  
+9006  p100  exact   close   1       colour=1.5      yes   0.752  2            -                         yes   0.555   0.836  2       133  
+9009  p100  tablet  close   1       colour=1.5      yes   0.797  3            -                         yes   0.541   0.763  2       145  
+9005  p100  exact   close   1       colour=2.2      yes   0.758  3            -                         yes   0.507   0.826  2       183  
+9104  p100  phone   close   3       colour=2.2      yes   0.758  5            no    0.652  8            yes   0.406   0.785  3       818  
+
+results/again.jsonl: the very same photo files that ../trust/ was tried on (lab/again.py).  Shares of ALL bits really carried: before the single pixels are looked at, when the code
+was first asked after that, at best.
+
+                                                                                             before                                       now                     
+photos                                                                    read  first  asked  best   rounds  s        read  first  asked  best   rounds  s        most MB
+3541-k100-exact-careful-1                                                 yes   0.588  0.691  0.849  111     397      yes   0.588  0.719  0.870  25      529      1476
+3562-k100-usual-typical-1                                                 no    0.452  0.599  0.607  24      375      no    0.452  0.616  0.626  30      663      1677
+mixed-4053-k100-tablet-2-all-time=.0083-fall=4-lcdscale=1.2               yes   0.559  0.773  0.885  4       767      yes   0.559  0.792  0.895  3       502      1564
+3542-p100-usual-careful_raw-1                                             no    0.344  0.490  0.502  6       261      no    0.344  0.496  0.511  6       376      1629
+mixed-3602-p100-tablet-2-all-time=.0083-fall=4-lcdscale=1.2               yes   0.532  0.709  0.781  2       284      yes   0.532  0.715  0.797  2       294      1331
+rawnear-3606-k100-tablet-2-all-time=.0083-fall=4-lcdscale=1.2             yes   0.604  0.801  0.918  3       360      yes   0.604  0.832  0.919  2       308      1429
+3504-p100-tablet-close-1-all-time=.0083-fall=4-lcdscale=1.2               no    0.461  0.621  0.659  10      196      no    0.461  0.633  0.680  17      375      1498
+3521-p100-phone-close-1-nits=60-time=.0083                                no    0.557  0.631  0.668  13      198      no    0.557  0.629  0.654  8       216      1410
+mixed-4091-k100-usual-2-all-time=.0083                                    yes   0.513  0.751  0.857  5       1086     yes   0.513  0.771  0.878  4       819      1856
+careful_raw-4043-k100-exact-1                                             yes   0.712  0.839  0.926  2       151      yes   0.712  0.839  0.927  2       125      1060
+
+results/again-vote.jsonl: with the vote, that is with the reader as it is now.  A raw photo and a set with one from afar are never asked for the vote, so the lines above
+stand for those.  3504 and 3521 are here again, the others are new.
+
+3504-p100-tablet-close-1-all-time=.0083-fall=4-lcdscale=1.2               no    0.461  0.621  0.659  10      196      yes   0.461  0.637  0.738  16      380      1753
+3521-p100-phone-close-1-nits=60-time=.0083                                no    0.557  0.631  0.668  13      198      no    0.557  0.640  0.689  13      284      1422
+3505-p100-tablet-close-1-all-time=.0083-fall=4-lcdscale=1.2               yes   0.470  0.646  0.751  7       178      yes   0.470  0.662  0.760  4       219      1755
+3515-p100-usual-close-1-all-time=.0083                                    yes   0.458  0.655  0.784  4       250      yes   0.458  0.673  0.789  3       302      1803
+3522-p100-exact-close-1-all-time=.0083-fall=4-lcdscale=1.2                yes   0.480  0.662  0.738  4       145      yes   0.480  0.677  0.753  3       197      1757
+close-4011-p100-tablet-1-all-time=.0083-fall=4-lcdscale=1.2               yes   0.468  0.645  0.740  8       281      yes   0.468  0.662  0.750  4       230      1521
+3531-k100-usual-close-1-time=.0083                                        yes   0.636  0.811  0.863  3       230      yes   0.636  0.809  0.870  3       293      1401
+mixed-3604-p100-exact-2-all-time=.0083-fall=4-lcdscale=1.2                yes   0.600  0.745  0.745  1       310      yes   0.600  0.756  0.756  1       273      1480

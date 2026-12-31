@@ -1,0 +1,3 @@
+r25    7 s a repeat of 0.1990 cycles a cell stands out 1.2 times: left alone
+r25   18 s to start with 0.474 the known cells say 0.471
+r25 rate 0.6: 58035 bytes no after 13 rounds, 67 s [0.491, 0.504, 0.517, 0.528, 0.539, 0.549, 0.558, 0.566, 0.572, 0.578, 0.583, 0.586, 0.589, 0.591]

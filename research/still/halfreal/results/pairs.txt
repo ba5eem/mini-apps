@@ -1,0 +1,98 @@
+m_iphone_1_0000        usable 0.68, curve and mix left 3.0 % | class 4: shown 11.66  1.51  2.10 left  2.21  1.12  1.16 | shift still left 0.174  DOES NOT COUNT
+m_iphone_1_0011        usable 0.55, curve and mix left 3.2 % | class 4: shown 10.28  0.72  3.37 left  2.14  0.88  1.47 | shift still left 0.198  DOES NOT COUNT
+m_iphone_1_0015        usable 0.55, curve and mix left 4.2 % | class 4: shown 10.66  1.76  2.79 left  1.79  1.26  1.32 | shift still left 0.162  DOES NOT COUNT
+m_iphone_1_0016        usable 0.69, curve and mix left 3.6 % | class 4: shown  9.73  1.40  1.77 left  2.05  1.12  1.03 | shift still left 0.159  DOES NOT COUNT
+m_iphone_1_0032        usable 0.76, curve and mix left 5.1 % | class 4: shown  9.68  1.12  4.74 left  2.09  1.13  1.88 | shift still left 0.174  DOES NOT COUNT
+m_iphone_1_0040        usable 0.62, curve and mix left 3.6 % | class 4: shown 11.88  2.13  1.90 left  2.37  1.59  1.13 | shift still left 0.194  DOES NOT COUNT
+m_iphone_1_0049        usable 0.47, curve and mix left 2.2 % | class 4: shown 11.23  0.81  1.69 left  1.85  1.07  1.13 | shift still left 0.180  DOES NOT COUNT
+m_iphone_1_0085        usable 0.63, curve and mix left 5.1 % | class 4: shown  8.15  1.00  1.42 left  2.24  1.41  1.11 | shift still left 0.198  DOES NOT COUNT
+m_iphone_1_0118        usable 0.73, curve and mix left 4.6 % | class 4: shown  9.94  1.70  2.04 left  1.99  1.24  1.73 | shift still left 0.137  DOES NOT COUNT
+m_iphone_2_0007        usable 0.54, curve and mix left 2.2 % | class 3: shown  7.20  0.76  2.14 left  2.80  1.09  1.72 | shift still left 0.429  DOES NOT COUNT
+m_iphone_2_0008        usable 0.59, curve and mix left 2.6 % | class 3: shown  8.76  1.67  2.71 left  2.39  1.62  1.29 | shift still left 0.294  DOES NOT COUNT
+m_iphone_2_0021        usable 0.49, curve and mix left 4.8 % | class 4: shown 10.65  0.98  0.88 left  3.11  1.48  1.10 | shift still left 0.311  DOES NOT COUNT
+m_iphone_2_0023        usable 0.61, curve and mix left 3.2 % | class 4: shown 11.91  1.76  2.03 left  2.22  2.08  1.69 | shift still left 0.227  DOES NOT COUNT
+m_iphone_2_0040        usable 0.64, curve and mix left 5.4 % | class 4: shown 11.00  0.99  1.51 left  2.21  1.37  1.41 | shift still left 0.098 
+m_iphone_2_0060        usable 0.86, curve and mix left 3.1 % | class 2: shown  2.73  0.61  0.69 left  0.97  0.68  0.70 | shift still left 0.000 
+m_iphone_2_0077        usable 0.54, curve and mix left 4.8 % | class 4: shown  9.91  0.65  1.29 left  2.44  1.33  1.39 | shift still left 0.255  DOES NOT COUNT
+m_iphone_2_0139        usable 0.83, curve and mix left 3.5 % | class 2: shown  2.28  0.17  0.39 left  1.69  0.86  2.07 | shift still left 0.000 
+m_iphone_3_0011        usable 0.60, curve and mix left 4.8 % | class 4: shown 10.47  1.83  3.87 left  2.35  1.36  2.25 | shift still left 0.152  DOES NOT COUNT
+m_iphone_3_0017        usable 0.74, curve and mix left 2.9 % | class 4: shown  8.57  0.66  2.21 left  2.74  0.91  1.73 | shift still left 0.328  DOES NOT COUNT
+m_iphone_3_0046        usable 0.74, curve and mix left 1.9 % | class 4: shown  6.61  0.70  0.64 left  2.53  1.03  1.30 | shift still left 0.387  DOES NOT COUNT
+m_iphone_3_0049        usable 0.70, curve and mix left 4.1 % | class 4: shown  8.28  1.20  3.14 left  2.52  1.27  1.93 | shift still left 0.129  DOES NOT COUNT
+m_iphone_3_0059        usable 0.79, curve and mix left 3.1 % | class 3: shown  5.78  1.12  3.12 left  2.34  1.48  1.96 | shift still left 0.229  DOES NOT COUNT
+m_iphone_3_0070        usable 0.58, curve and mix left 3.3 % | class 4: shown  7.13  1.57  1.79 left  2.48  1.15  1.14 | shift still left 0.318  DOES NOT COUNT
+m_iphone_3_0071        usable 0.69, curve and mix left 3.1 % | class 4: shown  6.69  2.03  1.88 left  2.39  1.07  1.37 | shift still left 0.169  DOES NOT COUNT
+m_iphone_3_0131        usable 0.91, curve and mix left 1.8 % | class 3: shown  1.48  0.94  0.74 left  1.26  1.13  0.76 | shift still left 0.000 
+u_pair_03_0002         usable 0.80, curve and mix left 2.6 % | class 4: shown  9.41  0.64  0.82 left  1.79  0.83  1.21 | shift still left 0.095 
+u_pair_03_0031         usable 0.11, curve and mix left 3.3 % | class 4: shown 14.79  0.99  1.81 left  3.40  0.94  1.54 | shift still left 0.307  DOES NOT COUNT
+u_pair_03_0079         usable 0.62, curve and mix left 2.5 % | class 4: shown  7.87  1.45  3.59 left  2.00  0.69  1.12 | shift still left 0.199  DOES NOT COUNT
+u_pair_04_0010         usable 0.43, curve and mix left 3.2 % | class 4: shown  4.33  1.02  1.49 left  1.45  0.82  0.97 | shift still left 0.000 
+u_pair_15_0020         usable 0.67, curve and mix left 3.6 % | class 4: shown  9.12  0.95  1.07 left  1.90  0.89  1.33 | shift still left 0.128  DOES NOT COUNT
+u_pair_15_0091         usable 0.29, curve and mix left 2.1 % | class 4: shown  9.48  1.79  3.37 left  2.14  0.62  0.90 | shift still left 0.244  DOES NOT COUNT
+u_pair_16_0079         usable 0.40, curve and mix left 3.4 % | class 4: shown  9.50  0.74  0.74 left  2.41  0.91  1.06 | shift still left 0.241  DOES NOT COUNT
+u_pair_19_0162         usable 0.43, curve and mix left 4.0 % | class 4: shown  8.90  0.67  0.88 left  3.22  0.67  1.10 | shift still left 0.406  DOES NOT COUNT
+u_pair_21_0007         usable 0.51, curve and mix left 3.1 % | class 4: shown  8.52  1.48  1.52 left  2.59  1.38  1.69 | shift still left 0.311  DOES NOT COUNT
+u_pair_21_0218         usable 0.56, curve and mix left 3.2 % | class 4: shown  0.75  0.27  0.30 left  1.49  0.92  1.54 | shift still left 0.365  DOES NOT COUNT
+u_pair_22_0281         usable 0.80, curve and mix left 1.1 % | class 4: shown  9.18  0.65  1.40 left  3.99  0.96  1.69 | shift still left 0.250  DOES NOT COUNT
+u_pair_24_0139         usable 0.52, curve and mix left 3.3 % | class 4: shown  6.12  1.93  2.46 left  1.57  1.81  1.50 | shift still left 0.245  DOES NOT COUNT
+u_pair_25_0030         usable 0.43, curve and mix left 2.7 % | class 4: shown  9.53  1.46  3.48 left  1.99  0.98  1.75 | shift still left 0.195  DOES NOT COUNT
+u_pair_25_0052         usable 0.78, curve and mix left 3.0 % | class 4: shown  6.45  0.62  0.54 left  3.84  0.94  1.25 | shift still left 0.474  DOES NOT COUNT
+u_pair_25_0159         usable 0.19, curve and mix left 3.7 % | class 4: shown 11.35  0.38  1.04 left  3.94  0.88  1.51 | shift still left 0.344  DOES NOT COUNT
+u_pair_25_0281         usable 0.69, curve and mix left 1.4 % | class 4: shown 28.73  0.18  0.65 left  3.82  0.61  0.75 | shift still left 0.148  DOES NOT COUNT
+u_pair_26_0109         usable 0.39, curve and mix left 4.3 % | class 4: shown  6.85  1.63  2.06 left  2.62  1.24  1.70 | shift still left 0.315  DOES NOT COUNT
+w_iphone_1_0000        usable 0.50, curve and mix left 2.6 % | class 4: shown 11.51  1.10  1.47 left  2.37  0.79  0.98 | shift still left 0.260  DOES NOT COUNT
+w_iphone_1_0011        usable 0.38, curve and mix left 2.5 % | class 4: shown  8.70  0.51  2.13 left  2.56  0.48  1.42 | shift still left 0.332  DOES NOT COUNT
+w_iphone_1_0015        usable 0.38, curve and mix left 2.7 % | class 4: shown  9.43  1.39  2.56 left  2.22  0.97  1.24 | shift still left 0.278  DOES NOT COUNT
+w_iphone_1_0016        usable 0.61, curve and mix left 3.1 % | class 4: shown 10.02  1.52  2.29 left  2.89  0.87  1.58 | shift still left 0.283  DOES NOT COUNT
+w_iphone_1_0032        usable 0.63, curve and mix left 3.3 % | class 3: shown  6.91  1.05  3.50 left  2.42  0.90  2.02 | shift still left 0.261  DOES NOT COUNT
+w_iphone_1_0040        usable 0.29, curve and mix left 2.9 % | class 3: shown  6.34  1.90  1.95 left  2.01  1.15  1.19 | shift still left 0.244  DOES NOT COUNT
+w_iphone_1_0049        usable 0.38, curve and mix left 1.9 % | class 0: shown  0.27  0.08  0.09 left  0.40  0.45  0.73 | shift still left 0.833  DOES NOT COUNT
+w_iphone_1_0085        usable 0.35, curve and mix left 3.1 % | class 2: shown  1.64  1.06  0.78 left  1.20  0.79  0.85 | shift still left 0.221  DOES NOT COUNT
+w_iphone_1_0118        usable 0.71, curve and mix left 3.8 % | class 3: shown  7.38  2.23  1.68 left  2.71  1.78  1.65 | shift still left 0.245  DOES NOT COUNT
+w_iphone_2_0007        usable 0.68, curve and mix left 2.8 % | class 3: shown  6.53  0.53  1.63 left  1.92  0.47  1.27 | shift still left 0.220  DOES NOT COUNT
+w_iphone_2_0008        usable 0.51, curve and mix left 2.8 % | class 3: shown  7.22  1.67  1.89 left  1.66  0.85  1.03 | shift still left 0.139  DOES NOT COUNT
+w_iphone_2_0021        usable 0.45, curve and mix left 4.0 % | class 0: shown  0.44  0.09  0.12 left  0.99  0.17  0.26 | shift still left 0.000 
+w_iphone_2_0023        usable 0.44, curve and mix left 2.4 % | class 4: shown  9.50  1.13  1.87 left  1.73  1.10  1.02 | shift still left 0.205  DOES NOT COUNT
+w_iphone_2_0040        usable 0.51, curve and mix left 3.3 % | class 3: shown  6.64  0.82  1.24 left  1.59  0.49  0.69 | shift still left 0.156  DOES NOT COUNT
+w_iphone_2_0060        usable 0.82, curve and mix left 2.0 % | class 2: shown  3.71  1.04  0.95 left  1.08  0.52  0.47 | shift still left 0.000 
+w_iphone_2_0077        usable 0.29, curve and mix left 4.1 % | class 1: shown  1.69  0.27  0.42 left  1.06  0.28  0.47 | shift still left 0.000 
+w_iphone_2_0139        usable 0.89, curve and mix left 3.7 % | class 2: shown  2.04  0.16  0.30 left  0.93  0.28  0.55 | shift still left 0.000 
+w_iphone_3_0011        usable 0.58, curve and mix left 4.9 % | class 4: shown 12.58  2.08  4.91 left  3.91  2.08  3.45 | shift still left 0.235  DOES NOT COUNT
+w_iphone_3_0017        usable 0.67, curve and mix left 2.2 % | class 4: shown  7.29  0.68  1.40 left  2.50  0.63  1.24 | shift still left 0.370  DOES NOT COUNT
+w_iphone_3_0046        usable 0.65, curve and mix left 1.4 % | class 4: shown  6.55  0.87  0.79 left  2.29  0.66  0.69 | shift still left 0.233  DOES NOT COUNT
+w_iphone_3_0049        usable 0.59, curve and mix left 2.6 % | class 4: shown  9.92  1.18  3.40 left  2.99  0.79  2.23 | shift still left 0.208  DOES NOT COUNT
+w_iphone_3_0059        usable 0.72, curve and mix left 2.2 % | class 3: shown  5.13  0.85  3.49 left  1.65  1.14  2.43 | shift still left 0.157  DOES NOT COUNT
+w_iphone_3_0070        usable 0.33, curve and mix left 2.7 % | class 2: shown  0.65  0.11  0.13 left  0.90  0.30  0.22 | shift still left 0.000 
+w_iphone_3_0071        usable 0.60, curve and mix left 2.4 % | class 4: shown  7.93  3.56  1.78 left  2.58  1.31  1.44 | shift still left 0.212  DOES NOT COUNT
+w_iphone_3_0131        usable 0.90, curve and mix left 1.3 % | class 3: shown  1.24  0.72  0.63 left  0.98  0.54  0.46 | shift still left 0.000 
+
+Medians over the pairs that have the busiest class (left over at the size of a cell of 4.4 pixels, % of white)
+  w_     10 pairs | shown Y RY BY  9.46  1.15  2.00 | left  2.53  0.83  1.33 | of brightness left after a further shift, + strength, + softness  1.95  1.76  1.74 | shift 0.25
+  m_     19 pairs | shown Y RY BY  9.94  1.20  1.90 | left  2.24  1.24  1.37 | of brightness left after a further shift, + strength, + softness  1.87  1.73  1.71 | shift 0.18
+  u_     17 pairs | shown Y RY BY  9.12  0.95  1.40 | left  2.41  0.91  1.33 | of brightness left after a further shift, + strength, + softness  1.84  1.58  1.56 | shift 0.24
+
+PRETEND (simulated)
+c_1_0040               usable 0.86, curve and mix left 2.3 % | class 4: shown 10.61  2.85  2.64 left  1.69  1.03  1.09 | shift still left 0.037 
+c_flat_iphone_1_0011   usable 0.83, curve and mix left 1.7 % | class 4: shown  9.90  0.80  3.86 left  1.38  0.73  1.64 | shift still left 0.000 
+c_flat_iphone_3_0011   usable 0.88, curve and mix left 1.7 % | class 4: shown  8.08  2.56  4.13 left  1.39  1.08  1.91 | shift still left 0.000 
+c_iphone_1_0000        usable 0.80, curve and mix left 1.4 % | class 4: shown 10.55  1.63  2.04 left  1.57  0.74  0.95 | shift still left 0.083 
+c_iphone_1_0011        usable 0.83, curve and mix left 1.7 % | class 4: shown  9.66  0.75  3.77 left  1.46  0.69  1.56 | shift still left 0.000 
+c_iphone_2_0023        usable 0.77, curve and mix left 1.2 % | class 4: shown  8.59  1.80  2.82 left  1.27  0.82  1.14 | shift still left 0.106  DOES NOT COUNT
+c_iphone_2_0077        usable 0.93, curve and mix left 2.4 % | class 4: shown 10.92  1.09  1.83 left  1.98  0.76  0.94 | shift still left 0.020 
+c_iphone_3_0011        usable 0.89, curve and mix left 1.7 % | class 4: shown  7.81  2.46  3.94 left  1.43  1.02  1.88 | shift still left 0.000 
+c_iphone_3_0046        usable 0.82, curve and mix left 0.8 % | class 4: shown  8.78  1.14  0.89 left  1.44  0.63  0.69 | shift still left 0.104  DOES NOT COUNT
+p_iphone_1_0000        usable 0.86, curve and mix left 1.4 % | class 4: shown 12.05  2.01  2.45 left  1.65  0.64  0.79 | shift still left 0.059 
+p_iphone_1_0011        usable 0.89, curve and mix left 1.0 % | class 4: shown 10.64  1.04  4.14 left  1.11  0.60  1.20 | shift still left 0.034 
+p_iphone_2_0023        usable 0.82, curve and mix left 1.1 % | class 4: shown 12.13  1.88  2.69 left  1.24  0.70  0.73 | shift still left 0.071 
+p_iphone_2_0077        usable 0.95, curve and mix left 1.1 % | class 4: shown 11.44  1.33  2.11 left  1.45  0.62  0.77 | shift still left 0.040 
+p_iphone_3_0011        usable 0.92, curve and mix left 0.9 % | class 4: shown  9.64  1.92  4.00 left  1.10  0.68  1.39 | shift still left 0.035 
+p_iphone_3_0046        usable 0.82, curve and mix left 0.8 % | class 4: shown 11.77  1.22  1.32 left  1.62  0.59  0.71 | shift still left 0.089 
+pu_pair_03_0031        usable 0.89, curve and mix left 2.2 % | class 4: shown 11.79  1.14  1.76 left  2.65  0.96  1.06 | shift still left 0.117  DOES NOT COUNT
+pu_pair_15_0091        usable 0.73, curve and mix left 2.0 % | class 4: shown  8.61  2.84  4.72 left  1.77  1.04  1.18 | shift still left 0.087 
+pu_pair_19_0162        usable 0.96, curve and mix left 1.7 % | class 4: shown  8.52  0.96  1.27 left  1.54  0.64  0.71 | shift still left 0.000 
+pu_pair_25_0159        usable 0.77, curve and mix left 2.3 % | class 4: shown 10.85  0.93  0.92 left  2.58  0.86  1.03 | shift still left 0.106  DOES NOT COUNT
+
+Medians over the pairs that have the busiest class (left over at the size of a cell of 4.4 pixels, % of white)
+  c_iph   6 pairs | shown Y RY BY  9.22  1.38  2.43 | left  1.45  0.75  1.04 | of brightness left after a further shift, + strength, + softness  1.45  1.28  1.27 | shift 0.05
+  p_      6 pairs | shown Y RY BY 11.61  1.61  2.57 | left  1.34  0.63  0.78 | of brightness left after a further shift, + strength, + softness  1.27  1.14  1.11 | shift 0.05
+  pu_     4 pairs | shown Y RY BY  9.73  1.05  1.51 | left  2.17  0.91  1.05 | of brightness left after a further shift, + strength, + softness  2.09  1.83  1.80 | shift 0.10

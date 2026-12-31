@@ -1,0 +1,16 @@
+SIMULATED.  The sizes claimed in E35 and E36, once each, 23 December 2026.  Fresh random bytes from the operating system.  make.py made
+the photo, cage.py read a renamed copy with the repository and the truth covered up and strace writing down every file opened, and
+trial.py compared the bytes: three programs.  One trial per line: nothing here is a rate.  Columns:
+rung, bytes, kind of file, what came back, rounds the reader took, the share of the bits the reader says its known cells carry after its
+first two fits and at the end (the code needs a little more than its rate: a .50 b .60 c .60 m .70 d .80 n .66 e .72 f .70 g .76 h .66
+i .74), size of the photo, effects (make.py explains them) | pretend.py's options.  logs/ has what the reader said, by line number.
+
+i  131265 .heic    identical rounds  3  carried first 0.7727 last 0.8028   9.06 MB  none | --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+f  101586 .heic x3 identical rounds  3  carried first 0.7318 last 0.7737   8.90 MB  none | --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+e   92876 .heic    identical rounds  2  carried first 0.7444 last 0.7985  11.36 MB  none | --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+i  131265 .heic    identical rounds  1  carried first 0.8283 last 0.8283  11.53 MB  none | --sub 2 --m 6.6 --blur 2.0 --noise 0.04 --contrast 0.8
+f  101586 .heic    identical rounds  1  carried first 0.7916 last 0.7916  11.57 MB  none | --sub 2 --m 6.0 --blur 1.5 --noise 0.04 --rescale 0.8707 --contrast 0.8
+f  101586 .heic    identical rounds  7  carried first 0.6800 last 0.8098   8.99 MB  none | --phone --sub 3 --m 2.5 --blur 1.0 --contrast 0.8
+g  110296 .heic    identical rounds  2  carried first 0.7828 last 0.8245   8.87 MB  none | --sub 2 --m 3.3 --blur 1.5 --contrast 0.8
+e   92876 .heic    identical rounds  4  carried first 0.7059 last 0.8668   8.75 MB  none | --sub 2 --m 2.9 --blur 1.5 --contrast 0.8
+n   85133 .heic    identical rounds  2  carried first 0.7364 last 0.7909   8.90 MB  none | --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8

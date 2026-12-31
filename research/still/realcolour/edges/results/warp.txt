@@ -1,0 +1,47 @@
+made with straight line: dcid_iphone_1_ mirror copies 10^-1.72   computed: nearest 10^-0.89, straight line 10^-1.77, cubic -.5 10^-2.17, cubic -.75 10^-3.02   nearest rule: straight line
+made with spline of order 3: dcid_iphone_1_ mirror copies 10^-3.83   computed: nearest 10^-0.89, straight line 10^-1.77, cubic -.5 10^-2.17, cubic -.75 10^-3.02   nearest rule: cubic -.75
+made with straight line: uhdm_pair_19_0 mirror copies 10^-1.73   computed: nearest 10^-0.89, straight line 10^-1.77, cubic -.5 10^-2.17, cubic -.75 10^-3.02   nearest rule: straight line
+made with spline of order 3: uhdm_pair_19_0 mirror copies 10^-3.81   computed: nearest 10^-0.89, straight line 10^-1.77, cubic -.5 10^-2.17, cubic -.75 10^-3.02   nearest rule: cubic -.75
+made with straight line: dcid_iphone_1_ mirror copies 10^-1.77   computed: nearest 10^-0.89, straight line 10^-1.77, cubic -.5 10^-2.17, cubic -.75 10^-3.02   nearest rule: straight line
+made with spline of order 3: dcid_iphone_1_ mirror copies 10^-3.51   computed: nearest 10^-0.89, straight line 10^-1.77, cubic -.5 10^-2.17, cubic -.75 10^-3.02   nearest rule: cubic -.75
+The real shown files (measured)
+dcid_iphone_1_0027                 mirror copies 10^-1.73   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: straight line
+dcid_iphone_1_0052                 mirror copies 10^-1.16   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: nearest
+dcid_iphone_1_0079                 mirror copies 10^-2.09   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_1_0083                 mirror copies 10^-1.86   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: straight line
+dcid_iphone_1_0141                 mirror copies 10^-2.19   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_1_0188                 mirror copies 10^-2.18   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_2_0025                 mirror copies 10^-2.54   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_2_0033                 mirror copies 10^-2.21   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_2_0066                 mirror copies 10^-2.15   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_2_0075                 mirror copies 10^-2.24   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_2_0083                 mirror copies 10^-2.05   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_2_0110                 mirror copies 10^-2.27   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_2_0185                 mirror copies 10^-2.22   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_2_0192                 mirror copies 10^-2.31   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_3_0030                 mirror copies 10^-1.95   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+dcid_iphone_3_0090                 mirror copies 10^-1.88   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: straight line
+dcid_iphone_3_0102                 mirror copies 10^-1.37   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: straight line
+dcid_iphone_3_0116                 mirror copies 10^-1.53   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: straight line
+dcid_iphone_3_0144                 mirror copies 10^-1.63   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: straight line
+dcid_iphone_3_0198                 mirror copies 10^-1.94   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+uhdm_pair_00_0091                  mirror copies 10^-1.77   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: straight line
+uhdm_pair_00_0124                  mirror copies 10^-2.82   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_00_0148                  mirror copies 10^-2.76   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_02_0021                  mirror copies 10^-2.64   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_15_0070                  mirror copies 10^-2.22   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+uhdm_pair_16_0044                  mirror copies 10^-6.00   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_18_0018                  mirror copies 10^-3.05   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_18_0094                  mirror copies 10^-2.04   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+uhdm_pair_19_0038                  mirror copies 10^-1.90   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: straight line
+uhdm_pair_21_0070                  mirror copies 10^-6.00   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_21_0186                  mirror copies 10^-2.11   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.5
+uhdm_pair_22_0118                  mirror copies 10^-6.00   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_22_0156                  mirror copies 10^-2.81   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_22_0157                  mirror copies 10^-2.59   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_24_0063                  mirror copies 10^-1.84   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: straight line
+uhdm_pair_25_0007                  mirror copies 10^-1.63   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: straight line
+uhdm_pair_25_0060                  mirror copies 10^-2.81   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_25_0273                  mirror copies 10^-3.53   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_26_0200                  mirror copies 10^-6.00   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75
+uhdm_pair_27_0060                  mirror copies 10^-3.51   computed: nearest 10^-0.87, straight line 10^-1.74, cubic -.5 10^-2.13, cubic -.75 10^-2.99   nearest rule: cubic -.75

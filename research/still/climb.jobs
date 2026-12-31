@@ -1,0 +1,24 @@
+dng hgf --sub 2 --m 3.3 --blur 1.0
+dng gfed --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707
+heic hgf --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+heic gfed --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+dng gfe --sub 2 --m 3.3 --blur 1.5
+dng edcb --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707
+heic gfe --sub 2 --m 3.3 --blur 1.5 --contrast 0.8
+heic edcb --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 --contrast 0.8
+dng hgf --sub 2 --m 3.3 --blur 0.7
+dng gfed --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707
+heic hgf --sub 2 --m 3.3 --blur 0.7 --contrast 0.8
+heic gfed --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 --contrast 0.8
+dng edcb --sub 2 --m 3.3 --blur 2.0
+dng dcba --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707
+heic edcb --sub 2 --m 3.3 --blur 2.0 --contrast 0.8
+heic dcba --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 --contrast 0.8
+dng hgfe --sub 2 --m 3.3 --blur 1.3
+dng fedc --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707
+heic hgfe --sub 2 --m 3.3 --blur 1.3 --contrast 0.8
+heic fedc --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707 --contrast 0.8
+dng cba --sub 2 --m 3.3 --blur 2.5
+dng cba --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707
+heic cba --sub 2 --m 3.3 --blur 2.5 --contrast 0.8
+heic cba --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 --contrast 0.8

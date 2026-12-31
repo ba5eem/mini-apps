@@ -1,0 +1,56 @@
+SIMULATED.  Bare raw photos of known blur through edge3.py.  In every line: the middle value of the edges found.  "should be": what the photosites of that colour
+ought to show, as a green photosite sees some red and blue light too; and the drawing itself adds a blur of 0.14.
+1. the "likely" close-up lens: mid=0.8 side=1.2 red=1.0 blue=1.0 noise=0.02 disc=1
+    middle     53 edges   lens blur of green light 0.93   red 1.02, should be 0.94 (off by +0.08, two in three within 0.04)   green 1.03, should be 0.94 (off by +0.09, two in three within 0.02)   blue 1.02, should be 0.94 (off by +0.09, two in three within 0.03)   
+    between   137 edges   lens blur of green light 1.18   red 1.29, should be 1.19 (off by +0.10, two in three within 0.07)   green 1.30, should be 1.19 (off by +0.11, two in three within 0.05)   blue 1.30, should be 1.19 (off by +0.12, two in three within 0.07)   
+    corner     57 edges   lens blur of green light 1.33   red 1.52, should be 1.34 (off by +0.20, two in three within 0.12)   green 1.49, should be 1.34 (off by +0.16, two in three within 0.10)   blue 1.49, should be 1.34 (off by +0.14, two in three within 0.10)   
+    colours out of place: red lands +4.0 and blue -4.2 parts in ten thousand further out than green (put in: +4.0 and -4.0)
+2. red 1.2 and blue 1.4 times softer: mid=0.8 side=1.2 red=1.2 blue=1.4 noise=0.02 disc=1
+    middle     53 edges   lens blur of green light 0.93   red 1.20, should be 1.09 (off by +0.10, two in three within 0.04)   green 1.12, should be 1.04 (off by +0.08, two in three within 0.03)   blue 1.35, should be 1.25 (off by +0.11, two in three within 0.05)   
+    between   140 edges   lens blur of green light 1.18   red 1.49, should be 1.38 (off by +0.13, two in three within 0.08)   green 1.42, should be 1.31 (off by +0.11, two in three within 0.05)   blue 1.73, should be 1.58 (off by +0.15, two in three within 0.08)   
+    corner     54 edges   lens blur of green light 1.33   red 1.71, should be 1.56 (off by +0.17, two in three within 0.14)   green 1.61, should be 1.48 (off by +0.14, two in three within 0.10)   blue 1.96, should be 1.78 (off by +0.18, two in three within 0.12)   
+    colours out of place: red lands +3.8 and blue -4.1 parts in ten thousand further out than green (put in: +4.0 and -4.0)
+3. sharper: mid=0.5 side=0.9 red=1.2 blue=1.6 noise=0.02 disc=1
+    middle     53 edges   lens blur of green light 0.64   red 0.84, should be 0.77 (off by +0.06, two in three within 0.04)   green 0.79, should be 0.76 (off by +0.04, two in three within 0.02)   blue 1.06, should be 0.97 (off by +0.07, two in three within 0.03)   
+    between   138 edges   lens blur of green light 0.89   red 1.13, should be 1.05 (off by +0.09, two in three within 0.06)   green 1.10, should be 1.04 (off by +0.06, two in three within 0.05)   blue 1.46, should be 1.34 (off by +0.11, two in three within 0.08)   
+    corner     52 edges   lens blur of green light 1.04   red 1.34, should be 1.22 (off by +0.11, two in three within 0.09)   green 1.28, should be 1.21 (off by +0.07, two in three within 0.09)   blue 1.71, should be 1.56 (off by +0.14, two in three within 0.13)   
+    colours out of place: red lands +4.2 and blue -4.2 parts in ten thousand further out than green (put in: +4.0 and -4.0)
+4. the "careful" close-up lens, colours softer: mid=1.2 side=2.0 red=1.2 blue=1.4 noise=0.02 disc=1
+    middle     53 edges   lens blur of green light 1.47   red 1.91, should be 1.73 (off by +0.19, two in three within 0.06)   green 1.81, should be 1.64 (off by +0.16, two in three within 0.04)   blue 2.19, should be 1.97 (off by +0.21, two in three within 0.07)   
+    between   138 edges   lens blur of green light 1.96   red 2.55, should be 2.30 (off by +0.26, two in three within 0.13)   green 2.44, should be 2.18 (off by +0.25, two in three within 0.08)   blue 2.92, should be 2.62 (off by +0.30, two in three within 0.14)   
+    corner     54 edges   lens blur of green light 2.27   red 3.00, should be 2.66 (off by +0.35, two in three within 0.17)   green 2.89, should be 2.52 (off by +0.34, two in three within 0.17)   blue 3.41, should be 3.03 (off by +0.37, two in three within 0.23)   
+    colours out of place: red lands +3.5 and blue -4.5 parts in ten thousand further out than green (put in: +4.0 and -4.0)
+5. twice the noise: mid=0.8 side=1.2 red=1.0 blue=1.0 noise=0.04 disc=1
+    middle   0 edges only
+    between  0 edges only
+    corner   0 edges only
+6. the blur a bell curve in place of a disc: mid=0.8 side=1.2 red=1.2 blue=1.4 noise=0.02 disc=0
+    middle     53 edges   lens blur of green light 0.93   red 1.08, should be 1.10 (off by -0.01, two in three within 0.05)   green 1.02, should be 1.04 (off by -0.02, two in three within 0.02)   blue 1.21, should be 1.25 (off by -0.01, two in three within 0.05)   
+    between   140 edges   lens blur of green light 1.17   red 1.34, should be 1.38 (off by -0.03, two in three within 0.08)   green 1.26, should be 1.31 (off by -0.04, two in three within 0.06)   blue 1.53, should be 1.57 (off by -0.03, two in three within 0.08)   
+    corner     48 edges   lens blur of green light 1.32   red 1.54, should be 1.55 (off by -0.01, two in three within 0.14)   green 1.44, should be 1.47 (off by -0.06, two in three within 0.10)   blue 1.74, should be 1.77 (off by -0.04, two in three within 0.14)   
+    colours out of place: red lands +3.9 and blue -4.3 parts in ten thousand further out than green (put in: +4.0 and -4.0)
+7. coloured things: mid=0.8 side=1.2 red=1.2 blue=1.4 noise=0.02 disc=1
+    middle     53 edges   lens blur of green light 0.93   red 1.19, should be 1.09 (off by +0.09, two in three within 0.06)   green 1.13, should be 1.04 (off by +0.08, two in three within 0.02)   blue 1.37, should be 1.25 (off by +0.10, two in three within 0.04)   
+    between   133 edges   lens blur of green light 1.17   red 1.51, should be 1.38 (off by +0.15, two in three within 0.07)   green 1.42, should be 1.31 (off by +0.12, two in three within 0.06)   blue 1.71, should be 1.57 (off by +0.15, two in three within 0.08)   
+    corner     44 edges   lens blur of green light 1.33   red 1.73, should be 1.56 (off by +0.17, two in three within 0.12)   green 1.64, should be 1.48 (off by +0.15, two in three within 0.11)   blue 1.98, should be 1.77 (off by +0.20, two in three within 0.15)   
+    colours out of place: red lands +4.1 and blue -4.2 parts in ten thousand further out than green (put in: +4.0 and -4.0)
+8. very sharp, colours twice as far out of place: mid=0.5 side=0.5 red=1.0 blue=1.0 noise=0.02 disc=1
+    middle     53 edges   lens blur of green light 0.49   red 0.55, should be 0.51 (off by +0.04, two in three within 0.04)   green 0.55, should be 0.51 (off by +0.03, two in three within 0.02)   blue 0.54, should be 0.51 (off by +0.02, two in three within 0.03)   
+    between   136 edges   lens blur of green light 0.48   red 0.52, should be 0.50 (off by +0.02, two in three within 0.04)   green 0.52, should be 0.50 (off by +0.03, two in three within 0.02)   blue 0.52, should be 0.50 (off by +0.02, two in three within 0.05)   
+    corner     46 edges   lens blur of green light 0.45   red 0.49, should be 0.48 (off by +0.01, two in three within 0.06)   green 0.49, should be 0.48 (off by +0.02, two in three within 0.04)   blue 0.50, should be 0.48 (off by +0.02, two in three within 0.09)   
+    colours out of place: red lands +8.1 and blue -8.0 parts in ten thousand further out than green (put in: +8.0 and -8.0)
+9. red sharper than green, half the noise: mid=0.8 side=1.2 red=0.9 blue=1.1 noise=0.01 disc=1
+    middle     53 edges   lens blur of green light 0.93   red 0.95, should be 0.87 (off by +0.08, two in three within 0.02)   green 1.04, should be 0.95 (off by +0.08, two in three within 0.02)   blue 1.11, should be 1.01 (off by +0.09, two in three within 0.03)   
+    between   135 edges   lens blur of green light 1.18   red 1.19, should be 1.10 (off by +0.09, two in three within 0.05)   green 1.32, should be 1.20 (off by +0.13, two in three within 0.05)   blue 1.40, should be 1.28 (off by +0.12, two in three within 0.05)   
+    corner     79 edges   lens blur of green light 1.35   red 1.38, should be 1.26 (off by +0.14, two in three within 0.07)   green 1.54, should be 1.37 (off by +0.16, two in three within 0.10)   blue 1.64, should be 1.47 (off by +0.18, two in three within 0.10)   
+    colours out of place: red lands +4.0 and blue -4.1 parts in ten thousand further out than green (put in: +4.0 and -4.0)
+10. the main camera as we would set it, likely: mid=0.8 side=1.4 red=1.2 blue=1.2 noise=0.015 disc=1
+    middle     54 edges   lens blur of green light 0.88   red 1.12, should be 1.04 (off by +0.09, two in three within 0.03)   green 1.03, should be 0.95 (off by +0.08, two in three within 0.02)   blue 1.13, should be 1.04 (off by +0.09, two in three within 0.03)   
+    between   154 edges   lens blur of green light 1.12   red 1.44, should be 1.31 (off by +0.13, two in three within 0.05)   green 1.32, should be 1.20 (off by +0.13, two in three within 0.04)   blue 1.45, should be 1.31 (off by +0.15, two in three within 0.05)   
+    corner    103 edges   lens blur of green light 1.39   red 1.82, should be 1.63 (off by +0.20, two in three within 0.11)   green 1.66, should be 1.49 (off by +0.18, two in three within 0.06)   blue 1.81, should be 1.63 (off by +0.18, two in three within 0.07)   
+    colours out of place: red lands +3.8 and blue -4.2 parts in ten thousand further out than green (put in: +4.0 and -4.0)
+11. the main camera, careful: mid=1.2 side=1.8 red=1.4 blue=1.4 noise=0.02 disc=1
+    middle     55 edges   lens blur of green light 1.28   red 1.88, should be 1.71 (off by +0.18, two in three within 0.06)   green 1.59, should be 1.46 (off by +0.13, two in three within 0.03)   blue 1.88, should be 1.72 (off by +0.18, two in three within 0.05)   
+    between   153 edges   lens blur of green light 1.52   red 2.24, should be 2.02 (off by +0.22, two in three within 0.09)   green 1.89, should be 1.72 (off by +0.17, two in three within 0.05)   blue 2.28, should be 2.03 (off by +0.24, two in three within 0.10)   
+    corner     50 edges   lens blur of green light 1.74   red 2.66, should be 2.32 (off by +0.34, two in three within 0.10)   green 2.21, should be 1.98 (off by +0.25, two in three within 0.07)   blue 2.63, should be 2.34 (off by +0.31, two in three within 0.14)   
+    colours out of place: red lands +3.5 and blue -4.1 parts in ten thousand further out than green (put in: +4.0 and -4.0)

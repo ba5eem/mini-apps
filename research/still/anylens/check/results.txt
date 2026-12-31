@@ -1,0 +1,66 @@
+THE CHECK OF ../read.py by somebody who had no part in it.  25 and 26 December 2026.  All photos are SIMULATED; how a program ends and what it opens is MEASURED on one computer.
+Outcome: it holds.  No photo was lost that the reader of ../../trust/ reads, no wrong bytes.  The computer restarted once in between; what was unfinished was run afterwards with the same programs (frozen.txt, checksums compared).
+
+1. Is it given the photo only?  Yes.  MEASURED, strace of one whole read, the photo alone in a folder: of the project's files it opens the programs, the photo and the file it writes; no network.  The photo
+   (8601 p100 tablet close raw likely, wild=1 lot=99) was read, right bytes, 144 s.  It starts the C compiler for ../../final/pixels.c, as the older readers do.
+
+2. Bends that find.py was not made for: the finding alone (find-wild.py, find-wild.txt, find-waves.py, find-waves.txt).  108 fresh quick photos, every one listed.
+     bend                                                         photos   all corners within a cell   inside within 4 cells   found nothing
+                                                                            find.py   usual way          find.py   usual way    find.py   usual way
+     r^2, r^4, r^6 with changing signs                              12          4          2                11          7          0          1
+     the same, its middle 200 to 450 camera pixels off              12          0          0                 8          3          0          3
+     a lens that sits crooked                                       12          8          0                12          8          0          1
+     a ripple of 2 to 5 camera pixels                               12         10          3                12          9          0          3
+     the hand shakes while the rows are read                        12          9          0                12         10          0          2
+     r^2 and r^4 of opposite sign, middle 60 to 250 off, ripple     24         21          0                24         14          0          5
+     a curved monitor from 15 cm                                    12          0          0                 9         11          0          0
+     all these                                                      96         52          5                88         62          0         15
+     no odd bend, turned by 20 to 340 degrees, from 20 cm           12         12         12                12         12          0          0
+   "Within 4 cells" is what the next step can put right.  Where find.py is off, it is off because its shape cannot do the bend: the best view of that shape has the corners within a cell on 54 of the 96.
+   Only on the curved monitor is the usual way as good.
+
+3. The fresh list (fresh.jobs, fresh.jsonl; seeds 8651 to 8658, written first).  Both readers got the same files.  ../../trust/ was run by way of ../../raw/read.py, which only says more, but for 8656 and 8657.
+     seed  what                                                                     sides bow by        ../../trust/   ../read.py   by which way   first look           rounds
+     8651  tablet, one raw close-up, r^2 r^4 r^6                                    -6                  yes            yes          usual          0.77                 0
+     8652  exact Mac, one raw close-up, crooked lens                                -6 to -11           not found      yes          find.py        0.73                 1
+     8653  usual Mac, one raw close-up, r^2 r^4 r^6, middle 340 pixels off          0 to +5             yes            yes          usual          0.67                 2
+     8654  phone, one raw close-up, ripple                                          -6                  not found      yes          find.py        0.79                 0
+     8655  phone from 20 cm, one raw                                                                    yes            yes          usual          0.44                 14
+     8656  24-inch monitor from 15 cm, one ordinary                                                     yes            yes          usual          0.77                 0
+     8657  usual Mac from 5 cm, three ordinary                                                          yes            yes          usual          0.54 0.53 0.49       1
+     8658  exact Mac, three careful raw close-ups at 1/40 s, the hand shaking       +4                  yes            yes          usual          0.50 0.50 0.49       2
+     read                                                                                               6 of 8         8 of 8
+   I had expected the old reader to find none of 8651 to 8655; it found three.  In 8658 find.py was asked, did hardly better and was not taken.
+
+4. Where does it stop?  (harder.jobs, harder.jsonl; the four worst of 30 bends by lot, picked because they are bad for find.py: no count.)
+     8661  r^2 r^4 r^6                      read by both, the usual way
+     8662  the same, middle far off         read; not found by the old one
+     8663  the same, middle far off         read; not found by the old one
+     8664  the same, middle far off         NOT READ by either.  find.py lays its view through the sides (they fit to 0.7 cells), the known cells agree 0.13 on it, and below 0.25 the reader gives up
+   8402 of ../lab/which-way.txt, where the usual way is up to 3.2 cells off and find.py, much better, is not asked: read all the same.
+
+5. Does it lose a photo that the old one reads?  None found.  Something new can only happen in finding when the known cells agree 0.5 or less on what the usual way finds.  In 824 old lines of results in this
+   research that were read and have noted the number, the lowest is 0.506 (of a set of photos some lines keep one number only).  29 old photos of ../../raw/ looked at again (which-way.txt): find.py was asked on none.
+   Of bent photos it is asked: 8658 here (0.42) and 8601 of ../fresh.jobs (0.33).  Both readers read both.
+
+6. Nonsense and odd photos (nonsense.py, nonsense.txt), 31 cases, one ordinary photo of a monitor changed: no wrong bytes, always an end, with "not read" where it is not read.  No code at all: 1 to 31 s.
+   A code with a wrong inside, or far out of focus: 5 minutes.  Turned by quarters or by 33 degrees: read.  Mirrored: not read.
+     thumb on a corner of the code, 25 cells        read; not by ../../trust/
+     thumb on a side, 40 cells                      read by both.  Thumb in the middle: read
+     one cell of white left at the photo's rim      not found, by either.  2.3 cells left were enough (lost-photo.txt)
+     the photo and a file that is no picture        "not read", although the photo alone is read.  ../../trust/ has the same rule
+     .dng whose white level is its black level      "not read" after 88 s.  ../../trust/ ends too, with numpy's own error
+     an ordinary QR code, a colour code of tools/   "not read"
+
+7. Sums spoilt in other places than ../poison.py spoils (poison2.py, poison2.txt), one photo that is read otherwise in 7 rounds.  It always ends, in under 4 minutes, and never with wrong bytes.
+   But ONE infinite number in ONE cell spoils all 140,625 cells of that look, and if it comes at every look, or once in the slow rounds, the photo is lost.  "Such a cell counts as not known" was too kind.
+   A second photo with spoilt sums does not cost the first: read.  An infinite number on the other side of lstsq (b, not A) does no harm: it comes back with no numbers (tried in 8 ways).
+
+8. The clock goes on after the reading (clock.py, clock.txt).  A program that loads ../read.py and does something else for half an hour is ended in the middle, exit 1.  Called as a program it can't happen.
+   Whoever loads it should call faulthandler.cancel_dump_traceback_later() after each read.
+
+9. Recounted from the .jsonl files: all tables of ../README.md are right.  One thing was not said there: in ../failed.jsonl, line 5 (8501, asfile=1), only two of the three photos were used.  In the third the code
+   runs 2 cells out of the photo (lost-photo.txt), so the finding is not to blame.  The reader's own words for it name three sides of the photo; it is one.
+
+10. E76 and ../../raw/README.md are wrong about 8516 (phone, asfile=1): "cut off by 17 cells", "partly outside the photo".  The code was wholly in it, with 14 cells or more to spare.  The camera's place files count from
+    the corner of the phone's page, and the code begins at cell 37, 30 of it (lost-photo.txt).  So ../../raw/check/inwards.py missed a whole code there; ../read.py read it.

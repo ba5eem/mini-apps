@@ -1,0 +1,37 @@
+exact blur 1.5: loading designed for blur 1.5: raw 95.8 KB, heic 93.0 KB, jpg 83.6 KB
+exact blur 1.5: loading designed for blur 2.0: raw 82.1 KB, heic 80.8 KB, jpg 77.5 KB
+exact blur 1.5 raw: loading 1.5, 93201 bytes (code 0.84 data), bytes and noise no. 1: whole False, 80 passes  [76 s]
+exact blur 1.5 raw: loading 1.5, 88761 bytes (code 0.80 data), bytes and noise no. 1: whole True, 16 passes  [84 s]
+exact blur 1.5 raw: loading 1.5, 88761 bytes (code 0.80 data), bytes and noise no. 2: whole True, 16 passes  [93 s]
+exact blur 1.5 heic: loading 1.5, 88761 bytes (code 0.80 data), bytes and noise no. 1: whole False, 80 passes  [125 s]
+exact blur 1.5 heic: loading 1.5, 84322 bytes (code 0.76 data), bytes and noise no. 1: whole True, 15 passes  [149 s]
+exact blur 1.5 heic: loading 1.5, 84322 bytes (code 0.76 data), bytes and noise no. 2: whole True, 15 passes  [174 s]
+exact blur 1.5 jpg: loading 1.5, 79882 bytes (code 0.72 data), bytes and noise no. 1: whole False, 80 passes  [193 s]
+exact blur 1.5 jpg: loading 1.5, 75442 bytes (code 0.68 data), bytes and noise no. 1: whole True, 28 passes  [207 s]
+exact blur 1.5 jpg: loading 1.5, 75442 bytes (code 0.68 data), bytes and noise no. 2: whole True, 26 passes  [220 s]
+done
+exact blur 2.5: loading designed for blur 2.5: raw 58.5 KB, heic 57.2 KB, jpg 53.2 KB
+exact blur 2.5: loading designed for blur 3.0: raw 51.0 KB, heic 50.5 KB, jpg 49.3 KB
+exact blur 2.5 raw: loading 2.5, 54530 bytes (code 0.80 data), bytes and noise no. 1: whole True, 22 passes  [65 s]
+exact blur 2.5 raw: loading 2.5, 54530 bytes (code 0.80 data), bytes and noise no. 2: whole True, 19 passes  [74 s]
+exact blur 2.5 raw: loading 2.5, 57258 bytes (code 0.84 data), bytes and noise no. 1: whole False, 80 passes  [85 s]
+exact blur 2.5 heic: loading 2.5, 54530 bytes (code 0.80 data), bytes and noise no. 1: whole True, 67 passes  [109 s]
+done
+exact blur 2.5 heic: loading 2.5, 54530 bytes (code 0.80 data), bytes and noise no. 2: whole True, 46 passes  [37 s]
+exact blur 2.5 heic: loading 2.5, 57258 bytes (code 0.84 data), bytes and noise no. 1: whole False, 80 passes  [87 s]
+exact blur 2.5 jpg: loading 2.5, 51802 bytes (code 0.76 data), bytes and noise no. 1: whole False, 80 passes  [111 s]
+exact blur 2.5 jpg: loading 2.5, 49074 bytes (code 0.72 data), bytes and noise no. 1: whole True, 30 passes  [134 s]
+exact blur 2.5 jpg: loading 2.5, 49074 bytes (code 0.72 data), bytes and noise no. 2: whole True, 30 passes  [155 s]
+done
+exact blur 3.5: loading designed for blur 3.5: raw 38.3 KB, heic 37.6 KB, jpg 36.2 KB
+exact blur 3.5: loading designed for blur 4.0: raw 34.6 KB, heic 34.3 KB, jpg 33.8 KB
+exact blur 3.5 raw: loading 3.5, 36173 bytes (code 0.80 data), bytes and noise no. 1: whole True, 29 passes  [180 s]
+exact blur 3.5 raw: loading 3.5, 36173 bytes (code 0.80 data), bytes and noise no. 2: whole True, 25 passes  [201 s]
+exact blur 3.5 raw: loading 3.5, 37983 bytes (code 0.84 data), bytes and noise no. 1: whole False, 80 passes  [227 s]
+exact blur 3.5 heic: loading 3.5, 36173 bytes (code 0.80 data), bytes and noise no. 1: whole False, 80 passes  [305 s]
+exact blur 3.5 heic: loading 3.5, 34363 bytes (code 0.76 data), bytes and noise no. 1: whole True, 17 passes  [365 s]
+exact blur 3.5 heic: loading 3.5, 34363 bytes (code 0.76 data), bytes and noise no. 2: whole True, 15 passes  [440 s]
+exact blur 3.5 jpg: loading 3.5, 34363 bytes (code 0.76 data), bytes and noise no. 1: whole False, 80 passes  [474 s]
+exact blur 3.5 jpg: loading 3.5, 32553 bytes (code 0.72 data), bytes and noise no. 1: whole True, 15 passes  [501 s]
+exact blur 3.5 jpg: loading 3.5, 32553 bytes (code 0.72 data), bytes and noise no. 2: whole True, 16 passes  [530 s]
+done

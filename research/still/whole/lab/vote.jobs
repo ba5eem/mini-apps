@@ -1,0 +1,9 @@
+# Written on 26 December 2026 while compare.jobs was running, after its lines for 9218 were seen: joint reads it after 18 rounds, whole in none of three draws, though its guesses were worth .0030 more after
+# the first looks.  In all three draws of whole the vote of ../../weights/finer.py (are the three colours of a pixel taken apart?) said yes, by .0023 to .0036, where it asks for .0020.  In joint it said no, with .0014.
+# So I think it is the vote and not the C.  These lines ask that.  reader:draw:9 is the vote always no, reader:draw:-9 always yes.  SIMULATED photos.  Written down before any line of it was run.
+#
+# WHAT I EXPECT: whole with "no" reads 9218 in all three draws, after about 18 rounds.  joint with "yes" does not read it.  joint with other draws: read where the vote says no.
+# On 9209, where the vote said yes by .005 everywhere and all read after 7 rounds, "no" is slower by some rounds but is read too.
+joint/photos/9218-z100-usual-close-1-near-close-colour=2.2 | whole:3:9 whole:4:9 whole:5:9 | read, about 18 rounds
+joint/photos/9209-z100-usual-close-1-near-close-colour=2.2 | whole:3:9 whole:4:9 | read, 8 to 12 rounds
+joint/photos/9218-z100-usual-close-1-near-close-colour=2.2 | joint:3:-9 joint:4 | "yes" is not read; the other draw as its vote says

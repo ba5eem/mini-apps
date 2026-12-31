@@ -1,0 +1,6 @@
+x100, hints 9015: 40 of 40 whole; every sum holds but bits are wrong 0 times ([] bits); not out 0
+x100, hints made up: 40 of 40 whole; every sum holds but bits are wrong 0 times ([] bits); not out 0
+c1, hints 9015: 37 of 40 whole; every sum holds but bits are wrong 3 times ([1, 1, 1] bits); not out 0
+c1, hints made up: 34 of 40 whole; every sum holds but bits are wrong 6 times ([2, 2, 7, 14, 1, 2] bits); not out 0
+p100, hints 9015: 40 of 40 whole; every sum holds but bits are wrong 0 times ([] bits); not out 0
+p100, hints made up: 40 of 40 whole; every sum holds but bits are wrong 0 times ([] bits); not out 0

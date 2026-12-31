@@ -1,0 +1,10 @@
+COMPUTED from curves measured on one pretend photo each.  The biggest share of data each code could hold.
+p1f: levels [8, 8, 8].  The guesses carry 0.641 told nothing, 0.833 told all; area 0.7265
+   today's code 0.694   mixed 0.715 (bits in (2, 3, 25) sums, shares (0.3, 0.604, 0.096))   chained, 3 sums 0.725   chained, 4 sums 0.739
+   if every bit were as clear as the average one: today's code 0.692   chained, 4 sums 0.736   (so a rate of its own for each colour or each bit would gain nothing)
+p2e: levels [4, 8, 8].  The guesses carry 0.730 told nothing, 0.783 told all; area 0.7558
+   today's code 0.723   mixed 0.750 (bits in (2, 3, 16) sums, shares (0.3, 0.508, 0.192))   chained, 3 sums 0.738   chained, 4 sums 0.760
+   if every bit were as clear as the average one: today's code 0.719   chained, 4 sums 0.757   (so a rate of its own for each colour or each bit would gain nothing)
+p3c: levels [4, 4, 4].  The guesses carry 0.441 told nothing, 0.953 told all; area 0.6343
+   today's code 0.548   mixed 0.578 (bits in (2, 3, 30) sums, shares (0.3, 0.66, 0.04))   chained, 3 sums 0.644   chained, 4 sums 0.650
+   if every bit were as clear as the average one: today's code 0.547   chained, 4 sums 0.648   (so a rate of its own for each colour or each bit would gain nothing)

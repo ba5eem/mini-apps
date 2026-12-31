@@ -1,0 +1,20 @@
+# THE COUNT of this folder.  Written down on 25 December 2026, before any line of it was run.  Every line is run once and reported, read or not; a line ended by signal 9 (no memory) is no result and is run again.
+# Seeds from 8601 on, which no list had before.  The photos are made by bends.py (raw) and by ../zoom/check/trial.py (ordinary); trial.py says what the words mean.
+# bow: cells, + outwards, - inwards.  mix: the part of the bend that goes with r^4.  midx, midy: how far the bend's middle lies off the photo's middle, camera pixels.
+# What I expect: A all six read, for the likely raw close-up was read 8 of 8 in ../raw/ and the bend should cost only what it does to the size of the cells in the corners; the usual Mac with 15 inwards is the one I am least sure of.
+# B read.  C as in ../recount/: the monitor, the exact Mac and the tablet read, the three photos of a phone more likely than not.
+
+# A. Raw close-ups, likely lens and light, sides that bow inwards and outwards by 5, 10 and 15 cells
+8601 p100 tablet close raw likely 1 barrel=0 bow=-5 mix=.4 midx=30 midy=-20 dead=0 reader=new reader=old
+8602 p100 exact close raw likely 1 barrel=0 bow=-10 mix=-.2 midx=-40 midy=30 dead=0 reader=new reader=old
+8603 p100 usual close raw likely 1 barrel=0 bow=-15 mix=.3 midx=20 midy=40 dead=0 reader=new reader=old
+8604 p100 phone close raw likely 1 barrel=0 bow=5 mix=-.4 midx=-30 midy=-30 dead=0 reader=new reader=old
+8605 p100 tablet close raw likely 1 barrel=0 bow=10 mix=.4 midx=40 midy=10 dead=0 reader=new reader=old
+8606 p100 exact close raw likely 1 barrel=0 bow=15 mix=.2 midx=-20 midy=-40 dead=0 reader=new reader=old
+# B. A phone's screen from 20 cm, 1x camera, raw
+8607 p100 phone main20 raw likely 1 dead=0 reader=new reader=old
+# C. Ordinary photos: a desk monitor from 15 cm; from 5 cm the exact Mac, a tablet, and three of a phone's screen
+8608 p100 desk24 main15 1 near-main15 reader=new reader=old
+8609 p100 exact close 1 near-close reader=new reader=old
+8610 p100 tablet close 1 near-close reader=new reader=old
+8611 p100 phone close 3 near-close reader=new reader=old

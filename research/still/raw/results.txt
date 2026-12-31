@@ -1,0 +1,252 @@
+SIMULATED, every number here: no phone, no screen.  Made by table.py from the .jsonl files.
+read: yes means that all the bytes came back and are the right ones (p100 100,128 bytes, k100 100,146).  first look: the share of its bits that the known cells of the code carry
+before any slow round, one number for each photo; p100 needs 0.668 of them, k100 0.751, and the slow rounds can start from less.  (red green blue): the same by colour, first photo.
+best: the most that was carried in any round.  pixels a cell: camera pixels, as the reader finds them.  white: how much of the sensor's range the page's white fills (raw) in the
+middle of the photo.  put in: what differs from the usual settings of camera.py.
+
+==== count.jobs ====
+
+A. The close-up, one raw photo, likely.  Two holds for each screen
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  p100  usual   close    raw       likely   1      -                 no    0.406                   (0.204 0.657 0.356) 0.723 13     5.69           0.17   406
+8007  p100  phone   close    raw       likely   1      -                 yes   0.583                   (0.446 0.915 0.389) 0.763 2      5.73           0.13   142
+8005  p100  tablet  close    raw       likely   1      -                 yes   0.552                   (0.341 0.768 0.548) 0.785 3      5.84           0.17   163
+8003  p100  exact   close    raw       likely   1      -                 yes   0.456                   (0.165 0.809 0.395) 0.748 2      5.75           0.17   162
+8002  p100  usual   close    raw       likely   1      -                 no    0.268                   (0.193 0.610 -0.000) 0.572 12     5.69           0.12   424
+8008  p100  phone   close    raw       likely   1      -                 no    0.597                   (0.263 0.916 0.612) 0.702 19     5.56           0.19   341
+8006  p100  tablet  close    raw       likely   1      -                 yes   0.464                   (0.241 0.814 0.337) 0.765 2      5.69           0.15   148
+8004  p100  exact   close    raw       likely   1      -                 yes   0.392                   (0.167 0.660 0.348) 0.754 2      5.98           0.13   155
+
+B. The same holds, careful: a softer lens, a dimmer screen, more colour noise, colours mixed more
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  p100  usual   close    raw       careful  1      -                 no    0.140                   (-0.027 0.334 0.112) 0.357 6      5.69           0.12   281
+8007  p100  phone   close    raw       careful  1      -                 no    0.229                   (0.042 0.549 0.096) 0.403 6      5.73           0.09   284
+8005  p100  tablet  close    raw       careful  1      -                 no    0.165                   (0.032 0.326 0.137) 0.419 6      5.84           0.11   257
+8003  p100  exact   close    raw       careful  1      -                 no    0.139                   (-0.032 0.430 0.018) 0.388 6      5.75           0.11   300
+8002  p100  usual   close    raw       careful  1      -                 no    0.070                   (-0.023 0.260 -0.025) 0.295 6      5.69           0.08   285
+8008  p100  phone   close    raw       careful  1      -                 no    0.300                   (0.040 0.664 0.196) 0.433 6      5.56           0.12   252
+
+C. Three raw photos of a hold, read together
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  p100  usual   close    raw       careful  3      -                 no    0.140 0.138 0.151       (-0.027 0.334 0.112) 0.458 6      5.69 5.66 5.66 0.12   611
+8007  p100  phone   close    raw       careful  3      -                 no    0.229 0.242 0.218       (0.042 0.549 0.096) 0.520 6      5.73 5.73 5.62 0.09   536
+8005  p100  tablet  close    raw       careful  3      -                 no    0.165 0.111 0.173       (0.032 0.326 0.137) 0.520 6      5.84 5.82 5.79 0.11   547
+8003  p100  exact   close    raw       careful  3      -                 no    0.139 0.096 0.209       (-0.032 0.430 0.018) 0.513 6      5.75 5.76 5.69 0.11   636
+8001  p100  usual   close    raw       likely   3      -                 yes   0.406 0.456 0.498       (0.204 0.657 0.356) 0.859 1      5.69 5.66 5.66 0.17   459
+8007  p100  phone   close    raw       likely   3      -                 yes   0.583 0.565 0.592       (0.446 0.915 0.389) 0.866 1      5.73 5.73 5.62 0.13   314
+
+D. The ordinary photo of the same moments.  colour=2.2 unless named; 3.2 is what one measure found in the middle of the 14 Pro photos (../realcolour/waves/notes.md)
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  p100  usual   close    ordinary  likely   1      -                 no    0.534                   (0.476 0.717 0.409) 0.707 10     5.69           0.17   428
+8007  p100  phone   close    ordinary  likely   1      -                 yes   0.637                   (0.536 0.917 0.457) 0.766 2      5.73           0.13   153
+8005  p100  tablet  close    ordinary  likely   1      -                 yes   0.644                   (0.570 0.890 0.473) 0.750 2      5.84           0.17   141
+8003  p100  exact   close    ordinary  likely   1      -                 yes   0.602                   (0.527 0.839 0.441) 0.753 3      5.75           0.17   172
+8001  p100  usual   close    ordinary  likely   1      colour=3.2        no    0.401                   (0.297 0.668 0.236) 0.499 6      5.69           0.17   402
+8007  p100  phone   close    ordinary  likely   1      colour=3.2        no    0.520                   (0.381 0.896 0.283) 0.577 7      5.73           0.13   247
+8005  p100  tablet  close    ordinary  likely   1      colour=3.2        no    0.497                   (0.368 0.850 0.272) 0.553 6      5.84           0.17   225
+8001  p100  usual   close    ordinary  likely   3      colour=3.2        no    0.401 0.397 0.395       (0.297 0.668 0.236) 0.558 6      5.69 5.67 5.67 0.17   707
+8001  p100  usual   close    ordinary  careful  1      -                 no    0.319                   (0.228 0.544 0.185) 0.412 6      5.69           0.12   350
+
+E. The main camera of a 13 Pro from 15 cm in front of a cheap 24-inch monitor of 1920 x 1080
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8009  p100  desk24  main13p  raw       likely   1      -                 yes   0.909                   (0.914 0.920 0.891) 0.909 0      5.49           0.58   72
+8010  p100  desk24  main13p  raw       likely   1      -                 yes   0.882                   (0.867 0.899 0.881) 0.882 0      5.39           0.38   70
+8009  p100  desk24  main13p  raw       careful  1      -                 yes   0.831                   (0.764 0.946 0.784) 0.831 0      5.49           0.39   63
+8010  p100  desk24  main13p  raw       careful  1      -                 yes   0.727                   (0.559 0.928 0.693) 0.749 1      5.39           0.25   129
+8009  p100  desk24  main13p  ordinary  likely   1      -                 yes   0.802                   (0.798 0.923 0.686) 0.802 0      5.47           0.58   63
+
+F. The main camera of a 14 or 15 Pro from 20 cm in front of small screens: what a phone without a near 0.5x camera could do
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8011  p100  exact   main20   raw       likely   1      -                 yes   0.683                   (0.626 0.983 0.441) 0.819 1      2.86           0.35   84
+8012  p100  usual   main20   raw       likely   1      -                 yes   0.514                   (0.427 0.813 0.302) 0.779 2      2.67           0.32   225
+8013  p100  tablet  main20   raw       likely   1      -                 yes   0.646                   (0.534 0.924 0.480) 0.775 2      2.46           0.33   126
+8011  p100  exact   main20   raw       likely   3      -                 yes   0.683 0.748 0.738       (0.626 0.983 0.441) 0.748 0      2.86 2.84 2.87 0.35   167
+8012  p100  usual   main20   raw       likely   3      -                 yes   0.514 0.560 0.578       (0.427 0.813 0.302) 0.827 1      2.67 2.65 2.70 0.32   287
+8013  p100  tablet  main20   raw       likely   3      -                 yes   0.646 0.612 0.619       (0.534 0.924 0.480) 0.860 1      2.46 2.47 2.48 0.33   194
+8011  p100  exact   main20   ordinary  likely   1      -                 no    0.332                   (0.141 0.743 0.110) 0.344 6      2.85           0.35   180
+
+G. The bend that a 15 Pro writes down for its 0.5x camera, in place of our guess
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8002  p100  usual   close    raw       likely   1      bendlike=15pro    no    below 0                                     0.004 6      5.91           0.12   198
+8008  p100  phone   close    raw       likely   1      bendlike=15pro    yes   0.733                   (0.632 0.969 0.597) 0.871 1      5.77           0.19   150
+
+H. The other code
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  k100  usual   close    raw       likely   1      -                 yes   0.535                   (0.420 0.437 0.845) 0.776 30     5.69           0.17   551
+8007  k100  phone   close    raw       careful  1      -                 no    0.258                   (0.086 0.380 0.185) 0.502 9      5.73           0.09   435
+
+==== count2.jobs ====
+
+A2. The close-up, one raw photo, likely
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  p100  usual   close    raw       likely   1      dead=0            yes   0.704                   (0.676 0.806 0.629) 0.810 1      5.69           0.17   219
+8007  p100  phone   close    raw       likely   1      dead=0            yes   0.796                   (0.743 0.954 0.692) 0.796 0      5.73           0.13   67
+8005  p100  tablet  close    raw       likely   1      dead=0            yes   0.760                   (0.719 0.903 0.659) 0.760 0      5.84           0.17   60
+8003  p100  exact   close    raw       likely   1      dead=0            yes   0.740                   (0.697 0.878 0.644) 0.812 1      5.75           0.17   120
+8002  p100  usual   close    raw       likely   1      dead=0            yes   0.613                   (0.570 0.758 0.511) 0.735 13     5.69           0.12   378
+8008  p100  phone   close    raw       likely   1      dead=0            yes   0.844                   (0.804 0.982 0.746) 0.844 0      5.56           0.19   53
+8006  p100  tablet  close    raw       likely   1      dead=0            yes   0.750                   (0.713 0.876 0.660) 0.820 1      5.69           0.15   117
+8004  p100  exact   close    raw       likely   1      dead=0            yes   0.721                   (0.679 0.844 0.641) 0.803 1      5.98           0.13   121
+
+B2. The same holds, careful
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  p100  usual   close    raw       careful  1      dead=0            no    0.366                   (0.263 0.607 0.228) 0.456 6      5.69           0.12   382
+8007  p100  phone   close    raw       careful  1      dead=0            no    0.415                   (0.280 0.726 0.238) 0.503 6      5.73           0.09   259
+8005  p100  tablet  close    raw       careful  1      dead=0            no    0.405                   (0.277 0.699 0.240) 0.499 6      5.84           0.11   221
+8003  p100  exact   close    raw       careful  1      dead=0            no    0.404                   (0.279 0.692 0.240) 0.500 6      5.75           0.11   248
+8002  p100  usual   close    raw       careful  1      dead=0            no    0.307                   (0.196 0.548 0.177) 0.374 6      5.69           0.08   355
+8008  p100  phone   close    raw       careful  1      dead=0            no    0.435                   (0.300 0.755 0.250) 0.546 6      5.56           0.12   247
+
+C2. Three raw photos of a hold, careful
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  p100  usual   close    raw       careful  3      dead=0            no    0.366 0.367 0.363       (0.263 0.607 0.228) 0.559 6      5.69 5.66 5.66 0.12   683
+8007  p100  phone   close    raw       careful  3      dead=0            yes   0.415 0.415 0.406       (0.280 0.726 0.238) 0.747 13     5.73 5.73 5.62 0.09   579
+8005  p100  tablet  close    raw       careful  3      dead=0            yes   0.405 0.409 0.405       (0.277 0.699 0.240) 0.758 23     5.84 5.82 5.79 0.11   734
+8003  p100  exact   close    raw       careful  3      dead=0            no    0.404 0.392 0.403       (0.279 0.692 0.240) 0.671 11     5.75 5.76 5.69 0.11   557
+
+E2. The main camera of a 13 Pro from 15 cm in front of a cheap 24-inch monitor of 1920 x 1080
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8009  p100  desk24  main13p  raw       likely   1      dead=0            yes   0.911                   (0.915 0.920 0.899) 0.911 0      5.49           0.58   59
+8010  p100  desk24  main13p  raw       likely   1      dead=0            yes   0.886                   (0.874 0.903 0.879) 0.886 0      5.39           0.38   66
+8009  p100  desk24  main13p  raw       careful  1      dead=0            yes   0.835                   (0.771 0.948 0.785) 0.835 0      5.49           0.39   61
+8010  p100  desk24  main13p  raw       careful  1      dead=0            yes   0.767                   (0.665 0.937 0.701) 0.767 0      5.39           0.25   56
+
+F2. The main camera of a 14 or 15 Pro from 20 cm in front of small screens
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8011  p100  exact   main20   raw       likely   1      dead=0            yes   0.832                   (0.761 0.990 0.745) 0.832 0      2.86           0.35   44
+8012  p100  usual   main20   raw       likely   1      dead=0            yes   0.607                   (0.510 0.813 0.499) 0.775 2      2.67           0.32   185
+8013  p100  tablet  main20   raw       likely   1      dead=0            yes   0.656                   (0.534 0.923 0.513) 0.862 2      2.46           0.33   80
+8012  p100  usual   main20   raw       likely   3      dead=0            yes   0.607 0.599 0.611       (0.510 0.813 0.499) 0.850 1      2.67 2.65 2.70 0.32   236
+8013  p100  tablet  main20   raw       likely   3      dead=0            yes   0.656 0.670 0.659       (0.534 0.923 0.513) 0.878 1      2.46 2.47 2.48 0.33   163
+8011  p100  exact   main20   raw       careful  1      dead=0            no    0.333                   (0.177 0.619 0.204) 0.435 6      2.86           0.23   187
+8011  p100  exact   main20   raw       careful  3      dead=0            yes   0.333 0.334 0.340       (0.177 0.619 0.204) 0.758 16     2.86 2.84 2.87 0.23   462
+8012  p100  usual   main20   raw       careful  3      dead=0            no    0.246 0.239 0.250       (0.126 0.466 0.145) 0.454 6      2.67 2.66 2.70 0.22   499
+
+G2. The bend that a 15 Pro writes down for its 0.5x camera
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8002  p100  usual   close    raw       likely   1      bendlike=15pro dead=0 no    0.620                   (0.582 0.755 0.523) 0.620 0                     0.12   1800   exit late
+8008  p100  phone   close    raw       likely   1      bendlike=15pro dead=0 yes   0.837                   (0.779 0.979 0.752) 0.837 0      5.77           0.19   62
+
+H2. The other code
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  k100  usual   close    raw       likely   1      dead=0            yes   0.756                   (0.895 0.625 0.878) 0.855 2      5.69           0.17   224
+8007  k100  phone   close    raw       careful  1      dead=0            no    0.483                   (0.469 0.533 0.398) 0.593 14     5.73           0.09   296
+
+I. Open for 1/40 s in place of 1/120, careful, one raw photo.  An app sets the time itself; three times the light, three times the smear of the hand
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  p100  usual   close    raw       careful  1      dead=0 time=.025  no    0.435                   (0.350 0.675 0.281) 0.566 6      5.69           0.35   342
+8007  p100  phone   close    raw       careful  1      dead=0 time=.025  yes   0.477                   (0.361 0.785 0.285) 0.838 6      5.73           0.27   249
+8003  p100  exact   close    raw       careful  1      dead=0 time=.025  yes   0.466                   (0.367 0.733 0.299) 0.783 8      5.75           0.33   230
+
+J. The wrong photosites left in, and the reader that mends them.  The same files as in the first list
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  p100  usual   close    raw       likely   1      read2             yes   0.703                   (0.675 0.806 0.629) 0.809 1      5.69           0.17   194
+8002  p100  usual   close    raw       likely   1      read2             yes   0.613                   (0.570 0.758 0.511) 0.732 19     5.69           0.12   428
+8008  p100  phone   close    raw       likely   1      read2             yes   0.844                   (0.804 0.982 0.746) 0.844 0      5.56           0.19   53
+8003  p100  exact   close    raw       careful  1      read2             no    0.398                   (0.276 0.679 0.239) 0.502 6      5.75           0.11   236
+
+==== count3.jobs ====
+
+K. Ordinary photos with colour=2.5
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8001  p100  usual   close    ordinary  likely   1      colour=2.5        no    0.490                   (0.417 0.704 0.350) 0.645 7      5.69           0.17   353
+8003  p100  exact   close    ordinary  likely   1      colour=2.5        no    0.562                   (0.467 0.840 0.380) 0.700 10     5.75           0.17   241
+8005  p100  tablet  close    ordinary  likely   1      colour=2.5        yes   0.599                   (0.505 0.880 0.410) 0.747 7      5.84           0.17   222
+8007  p100  phone   close    ordinary  likely   1      colour=2.5        yes   0.609                   (0.493 0.927 0.408) 0.743 4      5.73           0.13   172
+8009  p100  desk24  main13p  ordinary  likely   1      colour=2.5        no    0.742                   (0.738 0.903 0.585) 0.742 12     5.47           0.58   236
+8012  p100  usual   main20   ordinary  likely   1      colour=2.5        no    0.242                   (0.072 0.595 0.058) 0.279 6      2.67           0.32   329
+
+L. The careful close-up with the time an app would set: 1/40 s
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8014  p100  tablet  close    raw       careful  1      dead=0 time=.025  yes   0.462                   (0.372 0.715 0.299) 0.809 6      5.84           0.37   281
+8015  p100  exact   close    raw       careful  1      dead=0 time=.025  yes   0.469                   (0.364 0.747 0.297) 0.769 7      5.78           0.31   273
+8001  p100  usual   close    raw       careful  3      dead=0 time=.025  yes   0.435 0.421 0.419       (0.350 0.675 0.281) 0.787 4      5.69 5.67 5.66 0.35   888
+8016  p100  usual   close    raw       careful  3      dead=0 time=.025  no    0.386 0.392 0.388       (0.291 0.625 0.241) 0.593 7      5.61 5.57 5.53 0.24   969
+
+M. 20 cm in front of small screens, more holds.  1/60 s where the lens is careful: longer would be too bright
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8017  p100  phone   main20   raw       likely   1      dead=0            no    code not found                              0.000 0                     0.43   6
+8018  p100  usual   main20   raw       likely   1      dead=0            yes   0.602                   (0.508 0.801 0.496) 0.796 2      2.65           0.37   184
+8011  p100  exact   main20   raw       careful  1      dead=0 time=.0167 no    0.364                   (0.207 0.653 0.232) 0.552 6      2.86           0.47   217
+8019  p100  tablet  main20   raw       careful  1      dead=0 time=.0167 no    0.321                   (0.169 0.591 0.202) 0.448 6      2.52           0.54   211
+8012  p100  usual   main20   raw       careful  3      dead=0 time=.0167 no    0.276 0.268 0.278       (0.148 0.511 0.169) 0.541 6      2.67 2.66 2.70 0.43   628
+8017  p100  phone   main20   raw       careful  3      dead=0 time=.0167 no    code not found                              0.000 0                     0.57   17
+
+N. The nearest the other 1x cameras focus, in front of small screens: a 13 Pro from 15 cm, a 12 Pro from 12 cm.  1/120 s
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8020  p100  usual   main13p  raw       careful  1      dead=0            no    0.429                   (0.261 0.735 0.291) 0.570 7      3.58           0.33   319
+8021  p100  exact   main12p  raw       careful  1      dead=0            yes   0.714                   (0.578 0.928 0.636) 0.794 1      5.44           0.15   111
+8022  p100  usual   main12p  raw       careful  1      dead=0            no    0.471                   (0.310 0.744 0.360) 0.554 6      4.53           0.14   329
+
+O. The 15 Pro's bend once more, with the reader that does not stop for ever (read3.py)
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8002  p100  usual   close    raw       likely   1      bendlike=15pro dead=0 read3 no    0.620                   (0.582 0.755 0.522) 0.711 7      5.91           0.12   328
+8001  p100  usual   close    raw       likely   1      bendlike=15pro dead=0 read3 yes   0.709                   (0.676 0.814 0.636) 0.801 1      5.91           0.17   219
+8005  p100  tablet  close    raw       careful  3      bendlike=15pro dead=0 time=.025 read3 yes   0.475 0.474 0.459       (0.366 0.754 0.303) 0.806 2      6.09 6.07 6.03 0.33   423
+
+==== count4.jobs ====
+
+P. Another phone's screen from 20 cm, with the reader that looks for the code once more
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8017  p100  phone   main20   raw       likely   1      dead=0 read4      yes   0.500                   (0.356 0.819 0.326) 0.784 3      2.18           0.43   204
+8023  p100  phone   main20   raw       likely   1      dead=0 read4      yes   0.476                   (0.335 0.768 0.324) 0.759 5      2.19           0.34   234
+8017  p100  phone   main20   raw       careful  3      dead=0 time=.0167 read4 no    0.195 0.192 0.194       (0.110 0.346 0.128) 0.450 6      2.18 2.17 2.17 0.57   512
+8017  p100  phone   main20   ordinary  likely   1      colour=2.5 read4  no    code not found                              0.000 0      2.02           0.43   5
+
+Q. A usual Mac, careful, three close-ups at 1/40 s
+seed  code  screen  camera   photo     lens     photos put in            read  first look              (red  green blue )  best  rounds pixels a cell  white  seconds
+8024  p100  usual   close    raw       careful  3      dead=0 time=.025  yes   0.413 0.417 0.397       (0.320 0.650 0.267) 0.756 5      5.74 5.67 5.75 0.30   664
+
+==== Read, of tried ====
+close    ordinary  careful  p100 1 photo                                           0 of 1
+close    ordinary  likely   p100 1 photo                                           3 of 4
+close    ordinary  likely   p100 1 photo  colour=2.5                               2 of 4
+close    ordinary  likely   p100 1 photo  colour=3.2                               0 of 3
+close    ordinary  likely   p100 3 photos colour=3.2                               0 of 1
+close    raw       careful  k100 1 photo                                           0 of 1
+close    raw       careful  k100 1 photo  dead=0                                   0 of 1
+close    raw       careful  p100 1 photo                                           0 of 6
+close    raw       careful  p100 1 photo  dead=0                                   0 of 6
+close    raw       careful  p100 1 photo  dead=0 time=.025                         4 of 5
+close    raw       careful  p100 1 photo  read2                                    0 of 1
+close    raw       careful  p100 3 photos                                          0 of 4
+close    raw       careful  p100 3 photos bendlike=15pro dead=0 time=.025 read3    1 of 1
+close    raw       careful  p100 3 photos dead=0                                   2 of 4
+close    raw       careful  p100 3 photos dead=0 time=.025                         2 of 3
+close    raw       likely   k100 1 photo                                           1 of 1
+close    raw       likely   k100 1 photo  dead=0                                   1 of 1
+close    raw       likely   p100 1 photo                                           5 of 8
+close    raw       likely   p100 1 photo  bendlike=15pro                           1 of 2
+close    raw       likely   p100 1 photo  bendlike=15pro dead=0                    1 of 2
+close    raw       likely   p100 1 photo  bendlike=15pro dead=0 read3              1 of 2
+close    raw       likely   p100 1 photo  dead=0                                   8 of 8
+close    raw       likely   p100 1 photo  read2                                    3 of 3
+close    raw       likely   p100 3 photos                                          2 of 2
+main12p  raw       careful  p100 1 photo  dead=0                                   1 of 2
+main13p  ordinary  likely   p100 1 photo                                           1 of 1
+main13p  ordinary  likely   p100 1 photo  colour=2.5                               0 of 1
+main13p  raw       careful  p100 1 photo                                           2 of 2
+main13p  raw       careful  p100 1 photo  dead=0                                   2 of 3
+main13p  raw       likely   p100 1 photo                                           2 of 2
+main13p  raw       likely   p100 1 photo  dead=0                                   2 of 2
+main20   ordinary  likely   p100 1 photo                                           0 of 1
+main20   ordinary  likely   p100 1 photo  colour=2.5                               0 of 1
+main20   ordinary  likely   p100 1 photo  colour=2.5 read4                         0 of 1
+main20   raw       careful  p100 1 photo  dead=0                                   0 of 1
+main20   raw       careful  p100 1 photo  dead=0 time=.0167                        0 of 2
+main20   raw       careful  p100 3 photos dead=0                                   1 of 2
+main20   raw       careful  p100 3 photos dead=0 time=.0167                        0 of 2
+main20   raw       careful  p100 3 photos dead=0 time=.0167 read4                  0 of 1
+main20   raw       likely   p100 1 photo                                           3 of 3
+main20   raw       likely   p100 1 photo  dead=0                                   4 of 5
+main20   raw       likely   p100 1 photo  dead=0 read4                             2 of 2
+main20   raw       likely   p100 3 photos                                          3 of 3
+main20   raw       likely   p100 3 photos dead=0                                   2 of 2
+
+==== Notes added by the checker, 25 December 2026.  Everything above is as table.py makes it from the four lists; no number was changed ====
+- Every raw line without dead=0 (all of count.jobs, part J of count2.jobs) has wrong photosites put in, one in 50,000.  Real iPhone raw files have none (dead-spots.txt).  Don't add them to the others.
+- bendlike=15pro is NOT the bend that a 15 Pro writes into its files.  Its numbers are used the wrong way round (check/bend.txt).  Call it a second, made-up shape of bend.
+- Raw at 1/40 s stands above beside ordinary photos at 1/120 s only.  For both at 1/40 s see part G of the checker's list.
+- white: the camera program never lets it pass 0.9, so a burned-out white can't be seen here.  The highest above is 0.58.
+- p100 needs 0.668: that is what a perfect error-correcting code would need.  The one in p100 needs about 0.725 without the slow rounds (log, E75).
+- The checker's own four lists, 37 lines, 18 read, no wrong bytes, all lines shown, are in check/results.txt.

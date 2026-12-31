@@ -1,0 +1,11 @@
+nine2x   14 s a repeat of 0.2585 cycles a cell stands out 8.0 times: used
+nine2x   42 s talk 0.6114
+nine2x   93 s photo 0.0001 true 0.6421 known say 0.6467
+nine2x   97 s photo + r2 0.0001 true 0.6479 known say 0.6513
+nine2x  101 s photo + r2 .5 0.0001 true 0.648 known say 0.6515
+nine2x  105 s photo + r2 + u v 0.0001 true 0.6476 known say 0.649
+nine2x  110 s photo + phase 40 0.0001 true 0.6447 known say 0.6465
+nine2x  116 s photo + phase 80 0.0001 true 0.6429 known say 0.6421
+nine2x  120 s photo + r2 + phase 40 0.0001 true 0.6519 known say 0.6522
+nine2x  124 s photo + phase 40 + near4 0.0001 true 0.6457 known say 0.6456
+nine2x  130 s photo + r2 + phase 40 + near4 0.0001 true 0.653 known say 0.6513

@@ -1,0 +1,478 @@
+{
+ "m": 3.0,
+ "blur": 3.5,
+ "soundings": [
+  {
+   "M": [
+    4,
+    4,
+    4
+   ],
+   "gamma": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "reach": 1.5,
+   "K": 9,
+   "every": 16,
+   "data_cells": 129039,
+   "by_bit": [
+    0.16082446345139867,
+    0.2469429037108748,
+    0.20598878774783103
+   ],
+   "by_level": [
+    0.18761560439876415,
+    0.28704291557038386,
+    0.23817311021924498
+   ],
+   "bits_cell": 0.6137561549101045,
+   "bytes_in_guesses": 9899
+  },
+  {
+   "M": [
+    4,
+    4,
+    4
+   ],
+   "gamma": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "reach": 2.5,
+   "K": 9,
+   "every": 16,
+   "data_cells": 129039,
+   "by_bit": [
+    0.17726088168029275,
+    0.2683330178050223,
+    0.2194889434126317
+   ],
+   "by_level": [
+    0.20250957864650773,
+    0.30812056590303755,
+    0.25387799667996636
+   ],
+   "bits_cell": 0.6650828428979467,
+   "bytes_in_guesses": 10727
+  },
+  {
+   "M": [
+    4,
+    4,
+    4
+   ],
+   "gamma": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "reach": 3.5,
+   "K": 9,
+   "every": 16,
+   "data_cells": 129039,
+   "by_bit": [
+    0.17470238067964927,
+    0.25476003278761383,
+    0.2155974409183472
+   ],
+   "by_level": [
+    0.20027668388875736,
+    0.2953427859560552,
+    0.24890268166572274
+   ],
+   "bits_cell": 0.6450598543856103,
+   "bytes_in_guesses": 10404
+  },
+  {
+   "M": [
+    2,
+    2,
+    2
+   ],
+   "gamma": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "reach": 2.5,
+   "K": 9,
+   "every": 16,
+   "data_cells": 129039,
+   "by_bit": [
+    0.23942655732703289,
+    0.3406264658388629,
+    0.285140939362986
+   ],
+   "by_level": [
+    0.24232420164873314,
+    0.3372896241488392,
+    0.2845268382414432
+   ],
+   "bits_cell": 0.8651939625288818,
+   "bytes_in_guesses": 13955
+  },
+  {
+   "M": [
+    4,
+    4,
+    4
+   ],
+   "gamma": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "reach": 2.5,
+   "K": 9,
+   "every": 16,
+   "data_cells": 129039,
+   "by_bit": [
+    0.18705614802406223,
+    0.27669681481451036,
+    0.22680919020179902
+   ],
+   "by_level": [
+    0.21247750152266118,
+    0.3181251449514562,
+    0.26254399935033296
+   ],
+   "bits_cell": 0.6905621530403716,
+   "bytes_in_guesses": 11138
+  },
+  {
+   "M": [
+    8,
+    8,
+    8
+   ],
+   "gamma": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "reach": 2.5,
+   "K": 9,
+   "every": 16,
+   "data_cells": 129039,
+   "by_bit": [
+    0.15406697401957992,
+    0.23508945117555247,
+    0.19874586314416354
+   ],
+   "by_level": [
+    0.1927447937428805,
+    0.2867560321559178,
+    0.24364508390783784
+   ],
+   "bits_cell": 0.5879022883392959,
+   "bytes_in_guesses": 9482
+  },
+  {
+   "M": [
+    8,
+    8,
+    8
+   ],
+   "gamma": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "reach": 2.5,
+   "K": 9,
+   "every": 16,
+   "data_cells": 129039,
+   "by_bit": [
+    0.1675250565677785,
+    0.24699301320535794,
+    0.20812912727971555
+   ],
+   "by_level": [
+    0.2067433156978843,
+    0.29991861909169143,
+    0.2544918364381508
+   ],
+   "bits_cell": 0.622647197052852,
+   "bytes_in_guesses": 10043
+  },
+  {
+   "M": [
+    16,
+    16,
+    16
+   ],
+   "gamma": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "reach": 2.5,
+   "K": 9,
+   "every": 16,
+   "data_cells": 129039,
+   "by_bit": [
+    0.1419864144839651,
+    0.2236153059531425,
+    0.18972082662201872
+   ],
+   "by_level": [
+    0.18544986721151047,
+    0.27570717732963823,
+    0.23801069692651683
+   ],
+   "bits_cell": 0.5553225470591263,
+   "bytes_in_guesses": 8957
+  },
+  {
+   "M": [
+    16,
+    16,
+    16
+   ],
+   "gamma": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "reach": 2.5,
+   "K": 9,
+   "every": 16,
+   "data_cells": 129039,
+   "by_bit": [
+    0.155289249894897,
+    0.23563120890544464,
+    0.200284112062465
+   ],
+   "by_level": [
+    0.20043606190157287,
+    0.289790771809874,
+    0.2505038775820795
+   ],
+   "bits_cell": 0.5912045708628066,
+   "bytes_in_guesses": 9536
+  }
+ ],
+ "reach": 2.5,
+ "codes": [
+  {
+   "kind": "same levels in every colour",
+   "M": [
+    2,
+    2,
+    2
+   ],
+   "gamma": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "reach": 2.5,
+   "sounding": {
+    "M": [
+     2,
+     2,
+     2
+    ],
+    "gamma": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "reach": 2.5,
+    "K": 9,
+    "every": 16,
+    "data_cells": 129039,
+    "by_bit": [
+     0.23942655732703289,
+     0.3406264658388629,
+     0.285140939362986
+    ],
+    "by_level": [
+     0.24232420164873314,
+     0.3372896241488392,
+     0.2845268382414432
+    ],
+    "bits_cell": 0.8651939625288818,
+    "bytes_in_guesses": 13955
+   },
+   "coded_bits": 387117,
+   "data_cells": 129039,
+   "tried": [
+    {
+     "share": 0.91,
+     "bytes": 12667,
+     "rate": 0.26243228791295653,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.2871
+     ]
+    },
+    {
+     "share": 0.88,
+     "bytes": 12248,
+     "rate": 0.2537734070061506,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.2876
+     ]
+    },
+    {
+     "share": 0.85,
+     "bytes": 11829,
+     "rate": 0.24511452609934464,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.2887
+     ]
+    },
+    {
+     "share": 0.82,
+     "bytes": 11411,
+     "rate": 0.23647631077942843,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.2884
+     ]
+    },
+    {
+     "share": 0.78,
+     "bytes": 10852,
+     "rate": 0.22492424770805725,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.288
+     ]
+    },
+    {
+     "share": 0.74,
+     "bytes": 10294,
+     "rate": 0.21339285022357582,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.2869
+     ]
+    },
+    {
+     "share": 0.7,
+     "bytes": 9736,
+     "rate": 0.2018614527390944,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.2903
+     ]
+    },
+    {
+     "share": 0.65,
+     "bytes": 9038,
+     "rate": 0.18743687309004772,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.2896
+     ]
+    },
+    {
+     "share": 0.6,
+     "bytes": 8341,
+     "rate": 0.1730329590278908,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.2887
+     ]
+    },
+    {
+     "share": 0.5,
+     "bytes": 6945,
+     "rate": 0.14418379972979745,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.2897
+     ]
+    },
+    {
+     "share": 0.4,
+     "bytes": 5550,
+     "rate": 0.11535530601859387,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.2877
+     ]
+    },
+    {
+     "share": 0.3,
+     "bytes": 4154,
+     "rate": 0.08650614672050053,
+     "whole": 0,
+     "passes": [
+      80
+     ],
+     "carried": [
+      0.2882
+     ]
+    }
+   ],
+   "best": null,
+   "next_up": null
+  }
+ ],
+ "seconds": 200.72722578048706,
+ "log": [
+  "photo: 3.0 camera pixels a cell, blur 3.5",
+  "   sounding, 4 levels, reach 1.5: 0.614 bits a cell",
+  "   sounding, 4 levels, reach 2.5: 0.665 bits a cell",
+  "   sounding, 4 levels, reach 3.5: 0.645 bits a cell",
+  "   sounding, 2 levels, steps 1.0: 0.865 bits a cell  (by colour [0.24, 0.34, 0.29]; level by level [0.24, 0.34, 0.28])",
+  "   sounding, 4 levels, steps 1.5: 0.691 bits a cell  (by colour [0.19, 0.28, 0.23]; level by level [0.21, 0.32, 0.26])",
+  "   sounding, 8 levels, steps 1.0: 0.588 bits a cell  (by colour [0.15, 0.24, 0.2]; level by level [0.19, 0.29, 0.24])",
+  "   sounding, 8 levels, steps 1.5: 0.623 bits a cell  (by colour [0.17, 0.25, 0.21]; level by level [0.21, 0.3, 0.25])",
+  "   sounding, 16 levels, steps 1.0: 0.555 bits a cell  (by colour [0.14, 0.22, 0.19]; level by level [0.19, 0.28, 0.24])",
+  "   sounding, 16 levels, steps 1.5: 0.591 bits a cell  (by colour [0.16, 0.24, 0.2]; level by level [0.2, 0.29, 0.25])",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 12667 bytes, code is 0.26 data, whole 0 of 1, passes [80]",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 12248 bytes, code is 0.25 data, whole 0 of 1, passes [80]",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 11829 bytes, code is 0.25 data, whole 0 of 1, passes [80]",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 11411 bytes, code is 0.24 data, whole 0 of 1, passes [80]",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 10852 bytes, code is 0.22 data, whole 0 of 1, passes [80]",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 10294 bytes, code is 0.21 data, whole 0 of 1, passes [80]",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 9736 bytes, code is 0.20 data, whole 0 of 1, passes [80]",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 9038 bytes, code is 0.19 data, whole 0 of 1, passes [80]",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 8341 bytes, code is 0.17 data, whole 0 of 1, passes [80]",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 6945 bytes, code is 0.14 data, whole 0 of 1, passes [80]",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 5550 bytes, code is 0.12 data, whole 0 of 1, passes [80]",
+  "   (2, 2, 2) steps (1.0, 1.0, 1.0) reach 2.5: 4154 bytes, code is 0.09 data, whole 0 of 1, passes [80]"
+ ]
+}

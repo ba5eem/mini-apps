@@ -1,0 +1,6 @@
+edge2    4 s a repeat of 0.4785 cycles a cell stands out 1.0 times: left alone
+edge2    5 s first fit 0.5651
+edge2    6 s once 0.6046
+edge2    7 s first fit taught again 0.5722
+edge2    8 s blocks 1 1 0.0 0.6054
+rate 0.68: 98682 bytes no after 11 rounds, 52 s [0.619, 0.638, 0.635, 0.642, 0.637, 0.64, 0.635, 0.637, 0.632, 0.634, 0.629, 0.63]

@@ -1,0 +1,20 @@
+# FRESH PHOTOS, written down before any of them was made or read.  Both readers, ../reader/ and trust/, get all of them, and every line of the outcome is in results.txt.
+# No seed here was used by anyone before.  SEED SIZE SCREEN CAMERA PHOTOS and what was put in, as in ../reader/trial.py.
+# a tablet, everything at once, darker edges, a short time: what the reader before could not read from one photo, 0 of 4
+3501 p100 tablet close 1 all time=.0083 fall=4 lcdscale=1.2
+3511 p100 usual close 1 all time=.0083
+3521 p100 phone close 1 nits=60 time=.0083
+3502 p100 tablet close 1 all time=.0083 fall=4 lcdscale=1.2
+3512 p100 usual close 1 all time=.0083
+3531 k100 usual close 1 time=.0083
+3503 p100 tablet close 1 all time=.0083 fall=4 lcdscale=1.2
+3513 p100 usual close 1 all time=.0083
+3522 p100 exact close 1 all time=.0083 fall=4 lcdscale=1.2
+3504 p100 tablet close 1 all time=.0083 fall=4 lcdscale=1.2
+3514 p100 usual close 1 all time=.0083
+# from 20 cm with the main camera
+3541 k100 exact careful 1
+# three photos
+3551 k100 usual close 3 all time=.0083
+# a raw photo from 20 cm: goes another way through the single pixels
+3542 p100 usual careful_raw 1

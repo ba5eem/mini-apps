@@ -1,0 +1,21 @@
+SIMULATED.  Fresh photos (HEIC), none of them looked at while the reader was being changed.  Each read whole by a separate process that was given the
+file name and nothing else: "new" is read.py here, "old" is ../read.py.  The bytes it wrote were compared with those that went in.  One photo of
+each kind: nothing here is a rate.  Made by whole.sh.  Seconds on a computer shared with other work.
+
+new edge1x   READ, the same bytes  rounds  2   144 s | f 101586 bytes, seed 201: edge=2.0 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+old edge1x   not read              rounds 14   145 s | f 101586 bytes, seed 201: edge=2.0 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+new edge2x   READ, the same bytes  rounds  2   119 s | f 101586 bytes, seed 202: edge=4.0 -- --sub 2 --m 6.6 --blur 2.5 --noise 0.04 --contrast 0.8
+old edge2x   not read              rounds 14   152 s | f 101586 bytes, seed 202: edge=4.0 -- --sub 2 --m 6.6 --blur 2.5 --noise 0.04 --contrast 0.8
+new usual1x  not read              rounds 14   521 s | f 101586 bytes, seed 204: -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+old usual1x  not read              rounds 14   127 s | f 101586 bytes, seed 204: -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+new soft2x   READ, the same bytes  rounds  7   200 s | f 101586 bytes, seed 206: -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+old soft2x   not read              rounds 14   141 s | f 101586 bytes, seed 206: -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+new soft1x   not read              rounds 14   388 s | n 85133 bytes, seed 207: -- --sub 2 --m 3.3 --blur 2.0 --contrast 0.8
+old soft1x   not read              rounds 14   131 s | n 85133 bytes, seed 207: -- --sub 2 --m 3.3 --blur 2.0 --contrast 0.8
+new nine2x   READ, the same bytes  rounds  4   208 s | n 85133 bytes, seed 203: desk=1 uneven=0.15 window=0.03 shake=2.0 chroma=2.0 core=0.02 lumcurve=0.8 local=0.2 edge=3.0 -- --sub 2 --m 6.0 --blur 1.5 --noise 0.04 --rescale 0.8707 --quality 80
+old nine2x   not read              rounds 14   163 s | n 85133 bytes, seed 203: desk=1 uneven=0.15 window=0.03 shake=2.0 chroma=2.0 core=0.02 lumcurve=0.8 local=0.2 edge=3.0 -- --sub 2 --m 6.0 --blur 1.5 --noise 0.04 --rescale 0.8707 --quality 80
+new sharp1x  READ, the same bytes  rounds  2   115 s | i 131265 bytes, seed 208: -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+old sharp1x  READ, the same bytes  rounds  3    77 s | i 131265 bytes, seed 208: -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+
+After the first six photos were read, field.py was tidied (the same numbers came out of two kept photos before and after) and talk.py was changed to
+use field.py unless the known cells say it is clearly worse.  All six had used field.py already.  The last photo was read by the final files.

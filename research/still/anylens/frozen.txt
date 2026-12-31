@@ -1,0 +1,12 @@
+sha256 of the programs, taken 20:53 UTC on 25 December 2026, before the first line of fresh.jobs was run.  find.py and lens.py were the same all through find-count.sh
+41e059c7c89c57c76fae91e2a02ba3f686b312f6b5d2d7b7b383178efddaa1b8  read.py
+cc82946dea240bfab23745cd26590391d86db781e85c70a0726d0fad25390cb9  find.py
+db72d2b0c0213eb055ec9e7e9712bd965422841a67c7ee8982b6e52d30679d28  lens.py
+c48257cdedb0f3db02120c4775e92e3f824a4d48ebdf64be6a86c515073148d1  bends.py
+e61dd9bf6ad52b626ded40e66b18e427d6a1cf551a3f0c39a07215f746bff042  trial.py
+b65f8b910ac6699177ec892609d84b22a703f1b686986aac48d3d83e28d971dd  quick.py
+42eb7ff6cfec05e357523a0b400557b455ce1798baa2aaf15e65f75a8c307ca2  find-test.py
+f7bb438cc0c1259e4a21508a793d532c328d06af386e59ac171d4f57be7bf09c  fresh.jobs
+
+Changed after the fresh list was done: one line at the end of read.py, so that whatever goes wrong with a file ends in "not read" (a broken .dng didn't).  Nothing that reads.
+14233320d03f62b93289473bca0423d3d394086922f4abe47d0040d51dc57b6f  read.py

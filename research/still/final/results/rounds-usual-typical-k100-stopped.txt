@@ -1,0 +1,9 @@
+   21 s a repeat of 0.2585 cycles a cell stands out 5.2 times
+   79 s grids tried: 1.7415 leaves -2.6655, 2.2585 leaves -2.6640, 1.2590 leaves -2.6024
+  133 s the known cells say: cells 0.542; 1.7415, linear of numbers 0.623; 1.7415, area of numbers 0.613; 2.2586, linear of numbers 0.599; 1.7415, cubic of numbers 0.595; 1.7415, lanczos of numbers 0.573; 1.7415, linear of light 0.562
+  164 s patch, look 3: carried 0.660, left over -2.7780; spreads off by [1.0, 1.0, 1.0] and [0.0, 0.018, 0.035], levels by [1.02, 1.02, 1.0], 9 steps, unsure [0.119, 0.11, 0.124]
+  225 s the screen: 1.74153 real pixels to a cell, starting 0.840 down and 0.861 across, linear of numbers; linear 0.664, area 0.655, cubic 0.633, lanczos 0.604
+  247 s patch, look 6: carried 0.664, left over -2.7857; spreads off by [1.0, 1.0, 1.0] and [0.0, 0.02, 0.029], levels by [1.02, 1.0, 0.99], 8 steps, unsure [0.119, 0.11, 0.124]
+  274 s carried: 0.5392 (rate 0.7513) after look 1; spreads off by [1.11, 1.0, 1.0] and [0.064, 0.014, 0.039], levels by [0.91, 0.93, 0.9], 11 steps, unsure [0.129, 0.086, 0.127] | true: 0.5337, bits a cell [1.325, 1.606, 1.338]
+  310 s carried: 0.5878 (rate 0.7513) after look 1; spreads off by [1.0, 1.0, 1.0] and [0.036, 0.0, 0.041], levels by [1.05, 1.05, 1.06], 13 steps, unsure [0.112, 0.079, 0.109] | true: 0.5757, bits a cell [1.446, 1.713, 1.446]
+(stopped by hand here: too little for one photo)

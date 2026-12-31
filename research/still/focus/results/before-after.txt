@@ -1,0 +1,14 @@
+SIMULATED.  Kept photos (states.sh, one of each kind, HEIC), from the last fit to the bytes, with the old reader (../talk.py) and
+the new one (talk.py and field.py here).  Made with rate.py; the raw lines are in before-raw.txt and after-raw.txt.  "Share" is the share of
+the coded bits that the guesses carry, worked out with the true bytes: at the start, before the error-correcting code has been asked, and the best
+of the rounds after.  The old reader had 10 rounds here.  One photo each: nothing here is a rate.
+
+kept photo                                                    bytes  code | old: start  best  outcome          | new: start  best  outcome
+edge1x   1x, exact, blur 1.0 in the middle to 2.0 at the corners  101586  0.70 |      0.650  0.689  not read         |      0.731  0.790  READ in round 2
+edge2x   2x, exact, blur 2.5 to 4.0                            101586  0.70 |      0.658  0.703  not read         |      0.729  0.794  READ in round 2
+nine2x   2x, usual, nine flaws, blur 1.5 to 3.0                 92876  0.72 |      0.611  0.619  not read         |      0.659  0.697  not read
+soft2x   2x, exact, blur 3.5                                   101586  0.70 |      0.639  0.736  not read         |      0.648  0.868  READ in round 7
+usual2x  2x, usual, blur 2.5                                    92876  0.72 |      0.723  0.762  not read         |      0.738  0.806  READ in round 3
+usual1x  1x, usual, blur 1.0                                    92876  0.72 |      0.731  0.782  READ in round 9  |      0.741  0.810  READ in round 3
+sharp1x  1x, exact, blur 1.0                                   117070  0.66 |      0.767  0.767  READ in round 1  |      0.766  0.766  READ in round 1
+soft1x   1x, exact, blur 2.5                                    58035  0.60 |      0.437  0.507  not read         |      0.442  0.503  not read

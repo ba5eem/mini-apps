@@ -1,0 +1,18 @@
+usual_h    5 s a repeat of 0.2585 cycles a cell stands out 9.6 times: used
+usual_h    9 s first fit 0.6207
+usual_h   10 s neighbours 0.6496
+usual_h   14 s phase taught by better guesses 100 0.0001 0.6358
+usual_h   18 s phase taught by better guesses 130 0.0001 0.6368
+usual_h   21 s phase taught by better guesses 100 0.001 0.6358
+usual_h   23 s phase taught by better guesses 60 0.0001 0.63
+usual_h   26 s neighbours 0.6265
+usual_h   29 s phase taught by better guesses 100 0.0001 0.6372
+usual_h   32 s neighbours 0.4422
+usual_h   33 s second time, plain 0.0003 0.4329
+usual_h   35 s    taught by the guesses themselves 0.5961
+usual_h   36 s second time, plain 0.001 0.4452
+usual_h   37 s    taught by the guesses themselves 0.6007
+usual_h   38 s second time, guesses x place 0.0003 0.4395
+usual_h   39 s second time, guesses x place 0.001 0.4518
+usual_h   40 s second time, Y1 x place 0.0003 0.4357
+usual_h   41 s second time, Y1 x place 0.001 0.4517

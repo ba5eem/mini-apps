@@ -1,0 +1,55 @@
+From how far, and for how long, to photograph a still code: how much a close-up photo can tell about each cell.  COMPUTED.
+
+    python3 budget.py          prints budget.txt
+
+For every part of the code: the light it sends (a screen seen slanted, the lens's own dark corners), the noise that light leaves (close.py),
+and how much of the finest pattern gets through the screen's own pixels, the hand's smear, the lens and the photosites.  From those, the
+most bits a cell's red, green and blue could tell together if the levels were spread like a bell curve (Shannon's sum over all patterns), as a share of the
+9 bits that three colours of 8 levels hold.  p100 needs 0.67 of them and f 0.70, and a real reader needs some to spare.
+Left out: what saving as an ordinary photo costs, tilt, the sensor's colour pattern, and that 8 levels are not a bell curve.  So the numbers are too good; what
+they are for is to compare one distance or time with another.
+
+Each number: the share for the whole code, and in brackets for its worst part.
+
+usual Mac, camera wide_careful, 400 nits, a hand moving 5 mm a second.   Time open:   1/250          1/120          1/60           1/30           1/15
+   m 6.6,  47 mm away                                                       0.84 (0.41)   0.93 (0.54)   0.97 (0.67)   0.99 (0.79)   0.99 (0.82)
+   m 6.0,  52 mm away                                                       0.84 (0.45)   0.93 (0.58)   0.98 (0.72)   0.99 (0.84)   1.00 (0.86)
+   m 5.4,  58 mm away                                                       0.83 (0.47)   0.93 (0.61)   0.98 (0.74)   1.00 (0.86)   1.00 (0.89)
+   m 4.6,  68 mm away                                                       0.80 (0.48)   0.91 (0.62)   0.98 (0.75)   0.99 (0.86)   1.00 (0.89)
+   m 3.8,  82 mm away                                                       0.70 (0.45)   0.85 (0.58)   0.95 (0.70)   0.99 (0.81)   0.99 (0.84)
+   m 3.0, 104 mm away                                                       0.55 (0.37)   0.68 (0.48)   0.82 (0.58)   0.91 (0.68)   0.93 (0.72)
+usual Mac, camera wide, 400 nits, a hand moving 5 mm a second.   Time open:   1/250          1/120          1/60           1/30           1/15
+   m 6.6,  47 mm away                                                       0.90 (0.52)   0.97 (0.67)   0.99 (0.81)   1.00 (0.94)   1.00 (0.95)
+   m 6.0,  52 mm away                                                       0.91 (0.57)   0.98 (0.73)   1.00 (0.87)   1.00 (1.00)   1.00 (1.00)
+   m 5.4,  58 mm away                                                       0.91 (0.62)   0.98 (0.77)   1.00 (0.92)   1.00 (1.00)   1.00 (1.00)
+   m 4.6,  68 mm away                                                       0.90 (0.65)   0.98 (0.81)   1.00 (0.96)   1.00 (1.00)   1.00 (1.00)
+   m 3.8,  82 mm away                                                       0.85 (0.65)   0.97 (0.81)   1.00 (0.96)   1.00 (1.00)   1.00 (1.00)
+   m 3.0, 104 mm away                                                       0.74 (0.60)   0.90 (0.75)   0.99 (0.90)   1.00 (1.00)   1.00 (1.00)
+exact Mac, camera wide_careful, 400 nits, a hand moving 5 mm a second.   Time open:   1/250          1/120          1/60           1/30           1/15
+   m 6.6,  55 mm away                                                       0.90 (0.48)   0.96 (0.62)   0.99 (0.77)   1.00 (0.90)   1.00 (0.95)
+   m 6.0,  60 mm away                                                       0.90 (0.52)   0.97 (0.67)   0.99 (0.81)   1.00 (0.94)   1.00 (1.00)
+   m 5.4,  67 mm away                                                       0.90 (0.55)   0.97 (0.69)   0.99 (0.84)   1.00 (0.97)   1.00 (1.00)
+   m 4.6,  78 mm away                                                       0.87 (0.55)   0.96 (0.69)   0.99 (0.83)   1.00 (0.96)   1.00 (1.00)
+   m 3.8,  95 mm away                                                       0.79 (0.51)   0.92 (0.64)   0.98 (0.78)   1.00 (0.90)   1.00 (0.96)
+   m 3.0, 120 mm away                                                       0.62 (0.41)   0.76 (0.53)   0.89 (0.64)   0.96 (0.75)   0.98 (0.81)
+exact Mac, camera wide, 400 nits, a hand moving 5 mm a second.   Time open:   1/250          1/120          1/60           1/30           1/15
+   m 6.6,  55 mm away                                                       0.95 (0.60)   0.99 (0.76)   1.00 (0.92)   1.00 (1.00)   1.00 (1.00)
+   m 6.0,  60 mm away                                                       0.96 (0.66)   0.99 (0.83)   1.00 (0.98)   1.00 (1.00)   1.00 (1.00)
+   m 5.4,  67 mm away                                                       0.96 (0.71)   1.00 (0.88)   1.00 (1.00)   1.00 (1.00)   1.00 (1.00)
+   m 4.6,  78 mm away                                                       0.96 (0.75)   1.00 (0.92)   1.00 (1.00)   1.00 (1.00)   1.00 (1.00)
+   m 3.8,  95 mm away                                                       0.94 (0.75)   1.00 (0.91)   1.00 (1.00)   1.00 (1.00)   1.00 (1.00)
+   m 3.0, 120 mm away                                                       0.84 (0.69)   0.98 (0.85)   1.00 (1.00)   1.00 (1.00)   1.00 (1.00)
+
+usual Mac, camera wide_careful, m 6.0, 1/120 s, one thing changed at a time:
+   as above                0.93 (0.58)
+   200 nits                0.85 (0.45)
+   120 nits                0.76 (0.37)
+   hand 2 mm/s             0.93 (0.59)
+   hand 10 mm/s            0.93 (0.58)
+   three photos            0.99 (0.81)
+   120 nits, 1/60 s        0.87 (0.48)
+   hand 10 mm/s, 1/250 s   0.84 (0.45)
+   hand 10 mm/s, 1/60 s    0.97 (0.69)
+   hand 10 mm/s, 1/30 s    0.98 (0.72)
+   hand 5 mm/s, 1/30 s     0.99 (0.84)
+   120 nits, 1/30 s        0.93 (0.59)

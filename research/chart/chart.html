@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bitzy test picture</title>
+<!-- Built from chart.src.html and pattern.js by build.js. Edit those, not chart.html. No network, no outside files. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: #1b1b1f; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .5rem; }
+  h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
+  p, ol, ul { margin: .5rem 0; }
+  ol, ul { padding-left: 1.3rem; }
+  li { margin: .25rem 0; }
+  .lead { color: #44444c; }
+  fieldset { border: 1px solid #d3d3da; border-radius: 10px; margin: 1rem 0; padding: .6rem 1rem .8rem; }
+  legend { font-weight: 600; padding: 0 .4rem; }
+  label { display: block; padding: .3rem 0; cursor: pointer; }
+  label small { display: block; color: #5b5b66; margin-left: 1.6rem; }
+  input[type=radio] { width: 1rem; height: 1rem; margin: 0 .4rem 0 0; vertical-align: -1px; }
+  button { font: inherit; font-weight: 600; color: #fff; background: #1b1b1f; border: 0; border-radius: 10px; padding: .75rem 1.4rem; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; margin: .5rem 0; }
+  dt { color: #5b5b66; }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .warn { border-left: 4px solid #c7791a; background: #fff6e6; padding: .6rem .9rem; margin: .6rem 0; border-radius: 0 8px 8px 0; }
+  .ok { border-left: 4px solid #2c8a4b; background: #eefaf1; padding: .6rem .9rem; margin: .6rem 0; border-radius: 0 8px 8px 0; }
+  #greys { position: relative; height: 0; margin: .75rem 0; }
+  #greys canvas { position: absolute; image-rendering: pixelated; }
+  /* The photo view: nothing but the picture on white. */
+  #stage { display: none; position: fixed; inset: 0; background: #fff; overflow: hidden; cursor: none; }
+  #stage canvas { position: absolute; image-rendering: pixelated; }
+  #caption { position: absolute; margin: 0; font-size: 12px; color: #8a8a93; white-space: nowrap; }
+  #toobig { display: none; position: absolute; left: 0; right: 0; top: 0; margin: 0; padding: .6rem 1rem; background: #b3261e; color: #fff; font-weight: 600; text-align: center; }
+  body.photo main { display: none; }
+  body.photo #stage { display: block; }
+</style>
+<body>
+<main>
+  <h1>Bitzy test picture</h1>
+  <p class="lead">A picture of noise made on purpose. Photograph it with an iPhone and a script works out how much data a picture this size could carry on this screen. This is research. It is not a code and nothing scans it yet.</p>
+
+  <fieldset>
+    <legend>Shape</legend>
+    <label><input type="radio" name="shape" value="square" checked>Square<small>As tall as it is wide</small></label>
+    <label><input type="radio" name="shape" value="tall">Tall<small>667 down for every 375 across, about the shape of a phone screen</small></label>
+  </fieldset>
+  <fieldset>
+    <legend>Cells</legend>
+    <label><input type="radio" name="cells" value="page" checked>One to a page pixel<small>What a web page normally draws. The picture is 375 page pixels wide.</small></label>
+    <label><input type="radio" name="cells" value="screen">One to a real screen pixel<small>The finest this screen can show. More cells in the same 375 page pixels.</small></label>
+    <label><input type="radio" name="cells" value="page2">Two page pixels to a cell<small>The same cells drawn twice as big, so the picture is 750 page pixels wide. Shows whether bigger cells with more colours carry more.</small></label>
+    <label><input type="radio" name="cells" value="page3">Three page pixels to a cell<small>The size of cell the dense codes on the colour page use. Fewer cells, 250 across, so this one is 750 page pixels wide too.</small></label>
+  </fieldset>
+  <p><button id="show" type="button">Show the picture</button></p>
+  <p>The picture fills the screen on white. Press Esc or click it to come back.</p>
+
+  <h2>This screen</h2>
+  <dl id="facts"></dl>
+  <div id="notes"></div>
+
+  <h2>Check the screen draws exact pixels</h2>
+  <p>These four squares should all look like the same flat grey. Up close, three of them are stripes and checks one screen pixel wide. If you see wider bands, a pattern, or one square darker than the rest, the screen is re-scaling what it draws, and the picture won't be exact.</p>
+  <div id="greys"></div>
+
+  <h2>Taking the photos</h2>
+  <ol>
+    <li>Turn the screen up to full brightness. Turn off Night Shift and True Tone if you can. Dim the room or turn away from windows so nothing reflects in the screen.</li>
+    <li>Hold the iPhone flat to the screen and move in until the picture nearly fills the photo. Stay on the main camera at 1×.</li>
+    <li>Tap the picture to focus. If the white looks washed out, drag the sun beside the focus box down a little.</li>
+    <li>Take three photos of each picture you show. If you have an app that saves RAW (DNG) files, take three with that as well.</li>
+    <li>Send the original files, not screenshots and not through a chat app that shrinks them.</li>
+  </ol>
+</main>
+<div id="stage"><canvas id="picture"></canvas><p id="caption"></p><p id="toobig">The picture doesn't fit in this window, so a photo of it is no use. Make the window bigger, then show it again.</p></div>
+<script>
+// The test picture, as numbers: what colour every cell is, and why.
+//
+// A test picture is W x H cells. It is mostly noise made on purpose: every cell shows a known level of red, green
+// and blue, picked by a fixed recipe, so that a script given a photo of the picture can work out how much of it
+// the camera could tell apart. Nothing here knows about screens or cameras. The page (chart.html) draws these
+// cells as exact screen pixels, and the checker (check.py) asks this file what each cell should have been.
+//
+// The same file runs in the page and in Node, so the picture on the screen and the answer sheet cannot disagree.
+// It has no dependencies. Changing anything that changes a cell means a new VERSION, because photos of the old
+// picture must still be checked against the old answers.
+//
+//     node pattern.js truth 375 375 out.bin      the answer sheet for check.py
+//     node pattern.js png 375 375 out.png        the picture as a PNG, one pixel to a cell
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.BitzyChart = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  // Version 1 (seven kinds of cell in tiles of 32, without the three "as dense codes") was never photographed.
+  // The noise is in tiles of TILE cells, each tile one kind of cell. Small tiles, so that every kind is spread
+  // over the whole picture: a photo is never equally good everywhere, and with ten kinds in tiles of 32 a kind
+  // had only 13 tiles, and where they happened to sit moved its result by a tenth of a bit (research/log.md, E18).
+  const VERSION = 2, BASE = 375, SMALL = 250, TILE = 16, SEED = 0x42697a79;   // "Bizy"
+
+  // What a patch of noise tests: M levels of each colour of light. The levels are spaced in one of three ways:
+  //   steps 'light', curve 1     evenly in light;
+  //   steps 'light', curve 1.6   closer together at the dark end, where a camera's noise is smaller;
+  //   steps 'screen'             evenly in the number a page writes, 0 to 255, which is what the dense codes of
+  //                              tools/dense.js do. In light that crowds the dark end most of all, close to a
+  //                              curve of 2.2.
+  const KINDS = [
+    { name: '8 colours', M: 2, curve: 1 },
+    { name: '64 colours', M: 4, curve: 1 },
+    { name: '64 colours, dark-weighted', M: 4, curve: 1.6 },
+    { name: '64 colours, as dense codes', M: 4, curve: 2.2, steps: 'screen' },
+    { name: '512 colours', M: 8, curve: 1 },
+    { name: '512 colours, dark-weighted', M: 8, curve: 1.6 },
+    { name: '512 colours, as dense codes', M: 8, curve: 2.2, steps: 'screen' },
+    { name: '4,096 colours', M: 16, curve: 1 },
+    { name: '4,096 colours, dark-weighted', M: 16, curve: 1.6 },
+    { name: '4,096 colours, as dense codes', M: 16, curve: 2.2, steps: 'screen' },
+  ];
+  // Light (0 to 1) to the number a web page writes (0 to 255), by the sRGB rule every browser uses, and back.
+  const encode = light => Math.round(255 * (light <= 0.0031308 ? 12.92 * light : 1.055 * Math.pow(light, 1 / 2.4) - 0.055));
+  const decode = number => { const v = number / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  for (const k of KINDS) {
+    if (k.steps === 'screen') {
+      k.code = Array.from({ length: k.M }, (_, i) => Math.round(255 * i / (k.M - 1)));
+      k.light = k.code.map(decode);
+    } else {
+      k.steps = 'light';
+      k.light = Array.from({ length: k.M }, (_, i) => Math.pow(i / (k.M - 1), k.curve));
+      k.code = k.light.map(encode);
+    }
+  }
+
+  // A fixed scramble of a cell's place into a number that looks random. Not a secret: only repeatable.
+  const mix = h => { h ^= h >>> 16; h = Math.imul(h, 0x7feb352d); h ^= h >>> 15; h = Math.imul(h, 0x846ca68b); h ^= h >>> 16; return h >>> 0; };
+  const pick = (x, y, c) => mix(mix(mix(x ^ SEED) + Math.imul(y, 0x9e3779b1) | 0) + c + 1 | 0);
+
+  // ---- The four corner marks: small ordinary QR codes (version 2, level M), so any QR reader finds them. ----
+  // Each says which picture this is, which corner it is, and what the screen said about itself.
+  const ALNUM = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:', QN = 25;
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  for (let i = 0, v = 1; i < 255; i++) { EXP[i] = v; LOG[v] = i; v <<= 1; if (v & 256) v ^= 0x11d; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  function qr(text) {
+    if (text.length > 38 || [...text].some(ch => ALNUM.indexOf(ch) < 0)) throw new Error('Corner text must be 38 characters or fewer from: ' + ALNUM);
+    const bits = [];
+    const put = (value, n) => { for (let i = n - 1; i >= 0; i--) bits.push(value >>> i & 1); };
+    put(2, 4); put(text.length, 9);
+    for (let i = 0; i + 1 < text.length; i += 2) put(ALNUM.indexOf(text[i]) * 45 + ALNUM.indexOf(text[i + 1]), 11);
+    if (text.length % 2) put(ALNUM.indexOf(text[text.length - 1]), 6);
+    put(0, Math.min(4, 28 * 8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+    for (let pad = 0xec; data.length < 28; pad ^= 0xec ^ 0x11) data.push(pad);
+    // Sixteen Reed-Solomon check bytes.
+    const times = (p, q) => p && q ? EXP[LOG[p] + LOG[q]] : 0;
+    let gen = [1];
+    for (let i = 0; i < 16; i++) { const next = new Array(gen.length + 1).fill(0); gen.forEach((g, j) => { next[j] ^= g; next[j + 1] ^= times(g, EXP[i]); }); gen = next; }
+    const check = new Array(16).fill(0);
+    for (const byte of data) {
+      const lead = byte ^ check.shift(); check.push(0);
+      for (let j = 0; j < 16; j++) check[j] ^= times(gen[j + 1], lead);
+    }
+    const words = data.concat(check), dark = new Uint8Array(QN * QN), fixed = new Uint8Array(QN * QN);
+    const set = (row, col, on) => { dark[row * QN + col] = on ? 1 : 0; fixed[row * QN + col] = 1; };
+    for (let i = 0; i < QN; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    for (const [cy, cx] of [[3, 3], [3, QN - 4], [QN - 4, 3]]) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+      const y = cy + dy, x = cx + dx, d = Math.max(Math.abs(dx), Math.abs(dy));
+      if (y >= 0 && y < QN && x >= 0 && x < QN) set(y, x, d !== 2 && d !== 4);
+    }
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(18 + dy, 18 + dx, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    // Format: level M, mask 0. Fifteen bits, written twice.
+    let rem = 0; for (let i = 0; i < 10; i++) rem = rem << 1 ^ (rem >>> 9) * 0x537;
+    const format = (0 << 10 | rem) ^ 0x5412, bit = i => format >>> i & 1;
+    for (let i = 0; i <= 5; i++) set(i, 8, bit(i));
+    set(7, 8, bit(6)); set(8, 8, bit(7)); set(8, 7, bit(8));
+    for (let i = 9; i < 15; i++) set(8, 14 - i, bit(i));
+    for (let i = 0; i < 8; i++) set(8, QN - 1 - i, bit(i));
+    for (let i = 8; i < 15; i++) set(QN - 15 + i, 8, bit(i));
+    set(QN - 8, 8, 1);
+    // The data snakes up and down in pairs of columns from the bottom right.
+    let at = 0;
+    for (let right = QN - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let v = 0; v < QN; v++) for (let j = 0; j < 2; j++) {
+        const col = right - j, row = (right + 1 & 2) === 0 ? QN - 1 - v : v;
+        if (fixed[row * QN + col]) continue;
+        const on = at < words.length * 8 ? words[at >>> 3] >>> 7 - (at & 7) & 1 : 0;
+        at++;
+        dark[row * QN + col] = on ^ ((row + col) % 2 === 0 ? 1 : 0);
+      }
+    }
+    return dark;
+  }
+
+  // What the page knows about the screen, said in the corner marks. All optional.
+  //   ratio: screen pixels to a page pixel.  cell: screen pixels to the side of a cell.
+  //   screen: [width, height] the screen reports.  flags: 1 wide colour, 2 high dynamic range, 4 the cells are exact.
+  const label = (W, H, corner, { ratio = 1, cell = 1, screen = [0, 0], flags = 0 } = {}) =>
+    `BZ${VERSION} ${W}X${H} ${corner} D${Math.round(ratio * 1000)} S${cell} ${screen[0]}X${screen[1]} F${flags}`;
+  const read = text => {
+    const m = /^BZ(\d+) (\d+)X(\d+) (TL|TR|BL|BR) D(\d+) S(\d+) (\d+)X(\d+) F(\d+)$/.exec(text);
+    return m && { version: +m[1], W: +m[2], H: +m[3], corner: m[4], ratio: m[5] / 1000, cell: +m[6], screen: [+m[7], +m[8]], flags: +m[9] };
+  };
+
+  // Where everything is. u is the size the marks are built from: one cell, or more when cells are very small.
+  function layout(W, H) {
+    if (!(W >= SMALL && H >= W)) throw new Error('A test picture is at least 250 cells wide and at least as tall as wide.');
+    const u = Math.max(1, Math.floor(W / BASE)), frame = 4 * u, mark = QN * 2 * u, quiet = 6 * u, corner = frame + mark + quiet;
+    const marks = { TL: [frame, frame], TR: [W - frame - mark, frame], BL: [frame, H - frame - mark], BR: [W - frame - mark, H - frame - mark] };
+    // The strip of plain patches along the bottom, between the two lower corner marks.
+    const strip = { x: corner, y: H - frame - 30 * u, w: W - 2 * corner, h: 30 * u }, slot = Math.floor(strip.w / 16), third = Math.floor(strip.w / 24);
+    const patches = [];
+    for (let i = 0; i < 16; i++) patches.push({ name: `grey ${i}`, x: strip.x + i * slot, y: strip.y, w: slot, h: 10 * u, rgb: Array(3).fill(encode(i / 15)), light: [i / 15, i / 15, i / 15] });
+    for (let c = 0; c < 3; c++) for (let i = 0; i < 8; i++) {
+      const light = [0, 0, 0]; light[c] = (i + 1) / 8;
+      patches.push({ name: `${'red green blue'.split(' ')[c]} ${i + 1}`, x: strip.x + (c * 8 + i) * third, y: strip.y + 10 * u, w: third, h: 10 * u, rgb: light.map(encode), light });
+    }
+    'black red green blue cyan magenta yellow white'.split(' ').forEach((name, i) => {
+      const light = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 1, 1], [1, 0, 1], [1, 1, 0], [1, 1, 1]][i];
+      patches.push({ name, x: strip.x + i * slot, y: strip.y + 20 * u, w: slot, h: 10 * u, rgb: light.map(v => v * 255), light });
+    });
+    // Stripes and checks one cell wide: the finest thing the picture can show.
+    'columns rows checks blocks'.split(' ').forEach((lines, i) => patches.push({ name: lines, lines, x: strip.x + (8 + 2 * i) * slot, y: strip.y + 20 * u, w: 2 * slot, h: 10 * u }));
+    return { version: VERSION, W, H, u, frame, mark, module: 2 * u, quiet, tile: TILE, marks, strip, patches, kinds: KINDS.map(({ name, M, curve, steps, light, code }) => ({ name, M, curve, steps, light, code })) };
+  }
+
+  // The whole picture. rgb: what to draw. kind: which test a cell belongs to (255: none). level: which level of
+  // red, green and blue it shows. scored: whether check.py counts it (every neighbour two cells away is the same test).
+  function render(W, H, about) {
+    const L = layout(W, H), n = W * H, rgb = new Uint8Array(n * 3).fill(255), kind = new Uint8Array(n).fill(255), level = new Uint8Array(n * 3), scored = new Uint8Array(n);
+    const { frame, mark, quiet, strip } = L, corner = frame + mark + quiet;
+    for (let y = frame; y < H - frame; y++) for (let x = frame; x < W - frame; x++) {
+      if ((x < corner || x >= W - corner) && (y < corner || y >= H - corner)) continue;
+      if (y >= strip.y && x >= strip.x && x < strip.x + strip.w) continue;
+      const k = (Math.floor((x - frame) / TILE) + 3 * Math.floor((y - frame) / TILE)) % KINDS.length, i = y * W + x;
+      kind[i] = k;
+      for (let c = 0; c < 3; c++) { const s = pick(x, y, c) >>> 12 & KINDS[k].M - 1; level[i * 3 + c] = s; rgb[i * 3 + c] = KINDS[k].code[s]; }
+    }
+    for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) {
+      const k = kind[y * W + x];
+      if (k === 255) continue;
+      let same = 1;
+      for (let dy = -2; dy <= 2 && same; dy++) for (let dx = -2; dx <= 2; dx++) if (kind[(y + dy) * W + x + dx] !== k) { same = 0; break; }
+      scored[y * W + x] = same;
+    }
+    for (const p of L.patches) for (let y = p.y; y < p.y + p.h; y++) for (let x = p.x; x < p.x + p.w; x++) {
+      const dx = x - p.x, dy = y - p.y;
+      const on = p.lines === 'columns' ? dx % 2 : p.lines === 'rows' ? dy % 2 : p.lines === 'checks' ? (dx + dy) % 2 : p.lines === 'blocks' ? ((dx >> 1) + (dy >> 1)) % 2 : -1;
+      for (let c = 0; c < 3; c++) rgb[(y * W + x) * 3 + c] = on < 0 ? p.rgb[c] : on * 255;
+    }
+    const texts = {};
+    for (const [name, [mx, my]] of Object.entries(L.marks)) {
+      const dark = qr(texts[name] = label(W, H, name, about));
+      for (let y = 0; y < mark; y++) for (let x = 0; x < mark; x++) if (dark[Math.floor(y / L.module) * QN + Math.floor(x / L.module)]) rgb.fill(0, ((my + y) * W + mx + x) * 3, ((my + y) * W + mx + x) * 3 + 3);
+    }
+    return Object.assign(L, { rgb, kind, level, scored, texts });
+  }
+
+  // The size of picture a screen needs. `per` is 'page' (one cell to a page pixel, 375 across), 'screen' (one
+  // cell to a real screen pixel, so more cells in the same 375 page pixels), 'page2' (375 cells, each 2 page
+  // pixels wide) or 'page3' (250 cells, each 3 page pixels wide). The last two are both 750 page pixels across,
+  // which a laptop's screen can still show whole.
+  // Returns cells across, cells down, screen pixels to the side of a cell and page pixels to the side of a cell.
+  function size(ratio, per, tall) {
+    const k = per === 'screen' ? 0 : +String(per).slice(4) || 1;
+    const cell = k ? Math.max(1, Math.round(k * ratio)) : 1, W = k === 3 ? SMALL : k ? BASE : Math.max(BASE, Math.round(BASE * ratio));
+    return { W, H: tall ? Math.round(W * 667 / BASE) : W, cell, page: k || 1 / ratio, exact: !k || Math.abs(k * ratio - cell) < 1e-6 };
+  }
+
+  return { VERSION, BASE, SMALL, TILE, KINDS, encode, decode, pick, qr, QN, label, read, layout, render, size };
+});
+
+if (typeof module === 'object' && module.exports && require.main === module) {
+  const C = module.exports, fs = require('fs'), [what, w, h, out, ...rest] = process.argv.slice(2), W = +w, H = +h;
+  if (what === 'truth') {
+    // The answer sheet: a line of JSON, then rgb, kind, level and scored as raw bytes, in that order.
+    const about = rest.length ? JSON.parse(rest[0]) : undefined, { rgb, kind, level, scored, ...head } = C.render(W, H, about);
+    fs.writeFileSync(out, Buffer.concat([Buffer.from(JSON.stringify(head) + '\n'), Buffer.from(rgb), Buffer.from(kind), Buffer.from(level), Buffer.from(scored)]));
+  } else if (what === 'png') {
+    const zlib = require('zlib'), { rgb } = C.render(W, H), rows = Buffer.alloc(H * (W * 3 + 1));
+    for (let y = 0; y < H; y++) Buffer.from(rgb.buffer, y * W * 3, W * 3).copy(rows, y * (W * 3 + 1) + 1);
+    const crcs = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1; return n >>> 0; });
+    const chunk = (type, data) => {
+      const body = Buffer.concat([Buffer.from(type), data]), piece = Buffer.alloc(body.length + 8);
+      let c = 0xFFFFFFFF; for (const b of body) c = crcs[(c ^ b) & 255] ^ c >>> 8;
+      piece.writeUInt32BE(data.length); body.copy(piece, 4); piece.writeUInt32BE((c ^ 0xFFFFFFFF) >>> 0, body.length + 4);
+      return piece;
+    };
+    const head = Buffer.alloc(13); head.writeUInt32BE(W); head.writeUInt32BE(H, 4); head.set([8, 2, 0, 0, 0], 8);
+    fs.writeFileSync(out, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', zlib.deflateSync(rows, { level: 9 })), chunk('IEND', Buffer.alloc(0))]));
+  } else {
+    console.error('node pattern.js truth W H out.bin [about]   or   node pattern.js png W H out.png');
+    process.exit(1);
+  }
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  const C = BitzyChart, $ = id => document.getElementById(id), stage = $('stage'), canvas = $('picture');
+  const params = new URLSearchParams(location.search);
+  const choice = name => document.querySelector(`input[name=${name}]:checked`).value;
+  for (const name of ['shape', 'cells']) {
+    const wanted = document.querySelector(`input[name=${name}][value="${params.get(name)}"]`);
+    if (wanted) wanted.checked = true;
+  }
+  const ratio = () => window.devicePixelRatio || 1;
+  const media = query => window.matchMedia && matchMedia(query).matches;
+
+  // Macs draw exact pixels at one display setting only. These are the sizes a Mac reports at that setting, and the
+  // usual default settings that are not exact, with the setting to pick instead.
+  const MAC_EXACT = ['1280x832', '1280x800', '1440x932', '1512x982', '1728x1117', '2240x1260', '2560x1440', '3008x1692', '1920x1080'];
+  const MAC_SCALED = { '1470x956': '1280 × 832', '1710x1107': '1440 × 932', '1710x1112': '1280 × 832', '1440x900': '1280 × 800 (on a 13-inch MacBook)', '1680x1050': '1280 × 800 on a 13-inch MacBook, or 1440 × 900 on a 15-inch one' };
+
+  function plan() {
+    const r = ratio(), size = C.size(r, choice('cells'), choice('shape') === 'tall');
+    const flags = (media('(color-gamut: p3)') ? 1 : 0) | (media('(dynamic-range: high)') ? 2 : 0) | (size.exact ? 4 : 0);
+    const about = { ratio: r, cell: size.cell, screen: [Math.min(9999, screen.width), Math.min(9999, screen.height)], flags };
+    return Object.assign(size, { r, about, wide: size.W * size.cell, high: size.H * size.cell });
+  }
+
+  // Browsers differ on whether they line things up on page pixels or screen pixels. So a canvas goes where both
+  // are whole numbers, and is made a size that is whole in both: `page` page pixels are exactly `real` screen
+  // pixels, the smallest such pair (1 and 2 on most Macs and phones, 4 and 5 on a Windows laptop set to 125%).
+  function grid(r) {
+    for (let page = 1; page < 64; page++) if (Math.abs(page * r - Math.round(page * r)) < 1e-6) return { page, real: Math.round(page * r) };
+    return null;
+  }
+  // The number of screen pixels a canvas needs to hold `n` of them and still be a whole number of page pixels.
+  const whole = (n, r) => { const g = grid(r); return g ? Math.ceil(n / g.real) * g.real : n; };
+  function place(el, box, wantLeft, wantTop, r) {
+    const g = grid(r), snap = g ? v => Math.floor(v / g.page) * g.page : v => Math.round(v * r) / r;
+    el.style.width = el.width / r + 'px'; el.style.height = el.height / r + 'px';
+    el.style.left = snap(box.left + wantLeft) - box.left + 'px';
+    el.style.top = snap(box.top + wantTop) - box.top + 'px';
+  }
+
+  function paint() {
+    const p = plan(), pic = C.render(p.W, p.H, p.about), ctx = canvas.getContext('2d', { alpha: false });
+    // The canvas may be a few screen pixels bigger than the picture, in white, so that its size is whole.
+    canvas.width = whole(p.wide, p.r); canvas.height = whole(p.high, p.r);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const image = ctx.createImageData(p.wide, p.high), out = image.data, cell = p.cell;
+    for (let y = 0, o = 0; y < p.high; y++) {
+      const row = Math.floor(y / cell) * p.W;
+      for (let x = 0; x < p.wide; x++, o += 4) {
+        const i = (row + Math.floor(x / cell)) * 3;
+        out[o] = pic.rgb[i]; out[o + 1] = pic.rgb[i + 1]; out[o + 2] = pic.rgb[i + 2]; out[o + 3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    $('caption').textContent = `Bitzy test picture ${C.VERSION} · ${p.W} × ${p.H} cells · each ${cell} × ${cell} screen pixel${cell > 1 ? 's' : ''} · screen says ${screen.width} × ${screen.height} at ${+p.r.toFixed(3)}×`;
+    arrange();
+  }
+
+  function arrange() {
+    if (!document.body.classList.contains('photo')) return;
+    const p = plan(), r = p.r, box = stage.getBoundingClientRect(), wide = p.wide / r, high = p.high / r;
+    const left = Math.max(0, (stage.clientWidth - wide) / 2), top = Math.max(0, (stage.clientHeight - high) / 2);
+    place(canvas, box, left, top, r);
+    $('caption').style.left = left + 'px'; $('caption').style.top = top + high + 14 + 'px';
+    $('toobig').style.display = wide > stage.clientWidth + 0.5 || high > stage.clientHeight + 0.5 ? 'block' : 'none';
+    // Where the picture really is, in screen pixels, for the tests.
+    const at = canvas.getBoundingClientRect();
+    window.bitzyPicture = { x: at.left * r, y: at.top * r, w: p.wide, h: p.high, plan: p };
+  }
+
+  function facts() {
+    const p = plan(), r = p.r, key = `${screen.width}x${screen.height}`, notes = [];
+    const mac = /Mac/.test(navigator.platform || '') && !('ontouchend' in document);
+    const rows = [
+      ['Screen pixels to a page pixel', String(+r.toFixed(4))],
+      ['The screen says it is', `${screen.width} × ${screen.height}`],
+      ['This window is', `${window.innerWidth} × ${window.innerHeight}`],
+      ['The picture will be', `${p.W} × ${p.H} cells, each ${p.cell} × ${p.cell} screen pixel${p.cell > 1 ? 's' : ''}: ${p.wide} × ${p.high} screen pixels, ${+(p.wide / r).toFixed(1)} × ${+(p.high / r).toFixed(1)} page pixels`],
+    ];
+    if (!grid(r)) notes.push(['warn', `This screen draws ${r} real pixels for each page pixel, an awkward number, so the picture may not be exact. Set the browser's zoom to 100% (Command 0 on a Mac, Control 0 on Windows).`]);
+    if (!p.exact) notes.push(['warn', `This screen draws ${+r.toFixed(3)} real pixels for each page pixel, which is not a whole number, so cells of that size can't be drawn exactly. Each cell will be ${p.cell} × ${p.cell} screen pixels and the picture ${+(p.wide / r).toFixed(0)} page pixels wide instead. Set the browser's zoom so the number above is a whole number (on a Mac, Command 0 for 100%), or choose "One to a real screen pixel".`]);
+    if (window.visualViewport && Math.abs(visualViewport.scale - 1) > 0.01) notes.push(['warn', 'The page is pinched in or out. Zoom back to normal size before taking photos.']);
+    if (window.outerWidth > 0 && window.innerWidth > 0 && Math.abs(window.outerWidth / window.innerWidth - 1) > 0.06) notes.push(['warn', 'The browser may be zoomed. Press Command 0 (Control 0 on Windows) for 100%, then check the four grey squares below.']);
+    if (mac && r === 2 && MAC_SCALED[key]) notes.push(['warn', `This Mac is set to look like ${screen.width} × ${screen.height}. At that setting the Mac re-scales everything it draws, so no picture is exact. That is worth photographing, because it is how most Macs are set. For an exact picture, choose ${MAC_SCALED[key]} in System Settings › Displays, then reload this page.`]);
+    else if (mac && r === 2 && MAC_EXACT.includes(key)) notes.push(['ok', `This Mac is set to look like ${screen.width} × ${screen.height}, which on most Macs is the setting that draws exact pixels. Check the four grey squares below to be sure.`]);
+    if (p.wide / r > screen.width + 1 || p.high / r > screen.height + 1) notes.push(['warn', 'The picture is bigger than this screen, so it cannot all be shown at once. Choose smaller cells or the square shape.']);
+    $('facts').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    $('notes').innerHTML = notes.map(([kind, text]) => `<p class="${kind}">${text}</p>`).join('');
+  }
+
+  // Four squares that look the same grey only when every screen pixel is drawn as asked.
+  function greys() {
+    const box = $('greys'), r = ratio(), g = grid(r), side = g ? Math.max(1, Math.round(96 / g.real)) * g.real : 96;
+    box.textContent = ''; box.style.height = side / r + 'px';
+    const at = box.getBoundingClientRect();
+    ['plain', 'columns', 'rows', 'checks'].forEach((kind, n) => {
+      const c = document.createElement('canvas'), ctx = c.getContext('2d', { alpha: false }), image = ctx.createImageData(side, side);
+      c.width = c.height = side;
+      for (let y = 0, o = 0; y < side; y++) for (let x = 0; x < side; x++, o += 4) {
+        const v = kind === 'plain' ? C.encode(0.5) : (kind === 'columns' ? x : kind === 'rows' ? y : x + y) % 2 * 255;
+        image.data[o] = image.data[o + 1] = image.data[o + 2] = v; image.data[o + 3] = 255;
+      }
+      box.appendChild(c); ctx.putImageData(image, 0, 0);
+      place(c, at, n * (side / r + 12), 0, r);
+    });
+  }
+
+  function refresh() { facts(); greys(); if (document.body.classList.contains('photo')) paint(); }
+  const quiet = promise => { if (promise && promise.catch) promise.catch(() => {}); };
+  let awake = null;
+  function show(on) {
+    document.body.classList.toggle('photo', on);
+    if (on) {
+      paint();
+      if (params.get('full') !== '0' && stage.requestFullscreen) quiet(stage.requestFullscreen());
+      // Ask the screen not to dim or sleep while the picture is up.
+      if (navigator.wakeLock) navigator.wakeLock.request('screen').then(lock => { awake = lock; }).catch(() => {});
+    } else {
+      if (document.fullscreenElement && document.exitFullscreen) quiet(document.exitFullscreen());
+      if (awake) { quiet(awake.release()); awake = null; }
+    }
+    refresh();
+  }
+
+  $('show').addEventListener('click', () => show(true));
+  stage.addEventListener('click', () => show(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('photo')) show(false); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('photo') && params.get('full') !== '0') show(false); else refresh(); });
+  for (const input of document.querySelectorAll('input[type=radio]')) input.addEventListener('change', refresh);
+  window.addEventListener('resize', refresh);
+  // The number of screen pixels to a page pixel changes when the window moves to another screen or the zoom changes.
+  (function watch() { if (window.matchMedia) matchMedia(`(resolution: ${ratio()}dppx)`).addEventListener('change', () => { refresh(); watch(); }, { once: true }); })();
+  refresh();
+  if (params.get('show') === '1') show(true);
+})();
+</script>
+</body>
+</html>

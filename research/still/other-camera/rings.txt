@@ -1,0 +1,6 @@
+error 0.04: 2 levels 1.00  4 levels 2.00  8 levels 2.76  16 levels 2.78  32 levels 2.74
+error 0.055: 2 levels 1.00  4 levels 1.99  8 levels 2.41  16 levels 2.36  32 levels 2.32
+error 0.075: 2 levels 1.00  4 levels 1.93  8 levels 2.03  16 levels 1.96  32 levels 1.93
+error 0.1: 2 levels 1.00  4 levels 1.74  8 levels 1.68  16 levels 1.61  32 levels 1.57
+error 0.14: 2 levels 1.00  4 levels 1.41  8 levels 1.29  16 levels 1.22  32 levels 1.19
+error 0.2: 2 levels 0.98  4 levels 1.03  8 levels 0.91  16 levels 0.86  32 levels 0.83

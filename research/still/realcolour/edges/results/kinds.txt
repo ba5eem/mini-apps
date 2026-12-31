@@ -1,0 +1,174 @@
+
+Tiles sorted by brightness detail
+dcid_iphone_1_0027         -   0.85   1.07   0.84      -  |     -   0.87   1.01   0.88      -  |
+dcid_iphone_1_0052         -      -      -   0.97   0.92  |     -      -      -   1.00   0.95  |
+dcid_iphone_1_0079         -      -      -   0.86   0.86  |     -      -      -   0.80   0.73  |
+dcid_iphone_1_0083         -      -   0.65   0.85      -  |     -      -   0.82   0.94      -  |
+dcid_iphone_1_0141         -      -      -   0.95   0.93  |     -      -      -   0.87   0.92  |
+dcid_iphone_1_0188         -      -   0.85   0.83   0.77  |     -      -   0.91   0.91   0.82  |
+dcid_iphone_2_0025      1.03   0.96   1.02   1.02      -  |  0.66   0.85   0.94   0.92      -  |
+dcid_iphone_2_0033         -      -      -   0.54?  0.13  |     -      -      -   0.39   0.38  |
+dcid_iphone_2_0066         -      -   0.99   1.08   0.98  |     -      -   1.06   1.01   0.94  |
+dcid_iphone_2_0075         -      -      -      -   1.14  |     -      -      -      -   1.09  |
+dcid_iphone_2_0083      0.37   1.37?     -   1.43   1.25  |  0.21   0.64?     -   1.49   1.16  |
+dcid_iphone_2_0110         -   1.02   0.99   1.05      -  |     -   0.56   0.60   0.68      -  |
+dcid_iphone_2_0185         -   1.07   0.99   1.02      -  |     -   1.19   0.94   0.91      -  |
+dcid_iphone_2_0192         -   0.57   0.47   0.26   0.30  |     -   0.66   0.65   0.39   0.44  |
+dcid_iphone_3_0030         -      -   0.97   0.95   0.95  |     -      -   0.96   0.87   0.97  |
+dcid_iphone_3_0090         -      -      -   0.97   0.93  |     -      -      -   1.10   0.94  |
+dcid_iphone_3_0102         -      -      -   1.03      -  |     -      -      -   1.08      -  |
+dcid_iphone_3_0116         -      -      -   0.71   0.72  |     -      -      -   0.95   1.06  |
+dcid_iphone_3_0144         -      -   0.74   0.77   0.77  |     -      -   0.77   0.82   0.81  |
+dcid_iphone_3_0198         -      -   0.82   0.85   0.72  |     -      -   0.88   0.92   0.85  |
+uhdm_pair_00_0091       0.99   0.90   0.87   1.01      -  |  0.94   0.96   0.80   0.85      -  |
+uhdm_pair_00_0124          -      -      -      -  45486.99? |     -      -      -      -  139586.07? |
+uhdm_pair_00_0148          -      -      -      -   0.40  |     -      -      -      -   0.56  |
+uhdm_pair_02_0021          -   0.93   1.07   1.04      -  |     -   0.76   0.79   0.76      -  |
+uhdm_pair_15_0070          -      -   0.86   0.97   1.39  |     -      -   0.84   0.80?  0.79  |
+uhdm_pair_16_0044       1.00   0.95   0.96      -      -  |  0.95   0.98   0.90      -      -  |
+uhdm_pair_18_0018          -      -      -   1.38   1.35  |     -      -      -   1.37   1.41  |
+uhdm_pair_18_0094          -      -   1.18   1.07   1.02  |     -      -   1.02   1.00   1.17? |
+uhdm_pair_19_0038          -      -      -      -   1.08  |     -      -      -      -   1.07  |
+uhdm_pair_21_0070          -      -      -   0.83   1.05  |     -      -      -   0.82   0.80  |
+uhdm_pair_21_0186          -      -      -   0.72   0.76  |     -      -      -   0.93   1.04  |
+uhdm_pair_22_0118          -   1.02   0.97   0.92   0.77  |     -   1.00   0.94   0.88   0.60  |
+uhdm_pair_22_0156          -      -   0.93?  1.00   1.00  |     -      -   0.65   0.89   1.03  |
+uhdm_pair_22_0157          -      -      -   0.90   0.79  |     -      -      -   0.94   0.94  |
+uhdm_pair_24_0063          -   0.35   0.62   1.03      -  |     -   0.44   0.80   1.26      -  |
+uhdm_pair_25_0007          -   1.04   1.06   1.07      -  |     -   1.01   1.03   1.05      -  |
+uhdm_pair_25_0060          -   1.12   1.09   1.11      -  |     -   0.78   0.89   1.01      -  |
+uhdm_pair_25_0273          -      -      -   0.69   0.98  |     -      -      -   0.82   0.94  |
+uhdm_pair_26_0200          -      -      -      -   0.39  |     -      -      -      -   0.52  |
+uhdm_pair_27_0060          -      -      -   1.06   1.08  |     -      -      -   1.05   1.05  |
+
+Middle of the photos (a tenth below to a tenth above, photos): share of the colour kept, and sigma
+  dcid B - Y brightness detail 0 to 1%: 0.44 (0.26 to 0.61), 4.32 (2.98 to 5.66), 2
+  dcid B - Y brightness detail 1 to 2%: 0.85 (0.60 to 1.06), 4.49 (2.86 to 4.87), 5
+  dcid B - Y brightness detail 2 to 4%: 0.91 (0.65 to 1.01), 3.48 (2.35 to 4.14), 11
+  dcid B - Y brightness detail 4 to 8%: 0.91 (0.63 to 1.08), 2.95 (1.91 to 3.72), 19
+  dcid B - Y brightness detail 8 to 50%: 0.93 (0.53 to 1.08), 3.07 (1.53 to 3.44), 14
+  dcid R - Y brightness detail 0 to 1%: 0.70 (0.43 to 0.96), 1.93 (1.70 to 2.17), 2
+  dcid R - Y brightness detail 1 to 2%: 0.96 (0.68 to 1.05), 3.70 (2.27 to 4.57), 5
+  dcid R - Y brightness detail 2 to 4%: 0.97 (0.65 to 1.02), 3.22 (2.57 to 3.83), 11
+  dcid R - Y brightness detail 4 to 8%: 0.95 (0.75 to 1.06), 2.72 (1.99 to 3.31), 18
+  dcid R - Y brightness detail 8 to 50%: 0.89 (0.43 to 1.09), 2.87 (1.85 to 3.22), 14
+  uhdm B - Y brightness detail 0 to 1%: 0.94 (0.94 to 0.95), 3.62 (2.73 to 4.51), 2
+  uhdm B - Y brightness detail 1 to 2%: 0.96 (0.63 to 1.01), 3.36 (2.71 to 4.35), 7
+  uhdm B - Y brightness detail 2 to 4%: 0.87 (0.77 to 1.02), 3.15 (2.09 to 4.15), 10
+  uhdm B - Y brightness detail 4 to 8%: 0.94 (0.82 to 1.20), 3.36 (2.32 to 4.74), 14
+  uhdm B - Y brightness detail 8 to 50%: 0.94 (0.57 to 1.07), 2.90 (2.06 to 4.28), 12
+  uhdm R - Y brightness detail 0 to 1%: 0.99 (0.99 to 0.99), 2.71 (1.94 to 3.47), 2
+  uhdm R - Y brightness detail 1 to 2%: 0.95 (0.68 to 1.07), 3.01 (2.23 to 4.81), 7
+  uhdm R - Y brightness detail 2 to 4%: 0.97 (0.81 to 1.10), 3.00 (2.23 to 5.06), 9
+  uhdm R - Y brightness detail 4 to 8%: 1.01 (0.76 to 1.10), 3.22 (2.28 to 4.51), 15
+  uhdm R - Y brightness detail 8 to 50%: 1.00 (0.47 to 1.30), 2.76 (2.49 to 4.49), 13
+
+Tiles sorted by its own colour detail
+dcid_iphone_1_0027      0.91   0.75   0.82   0.88      -  |     -      -   1.00   0.91   0.91  |
+dcid_iphone_1_0052         -   0.86   0.90   0.97      -  |     -      -   0.89   0.96      -  |
+dcid_iphone_1_0079         -      -   0.95   0.89   0.85  |     -      -      -   0.85   0.76  |
+dcid_iphone_1_0083         -   0.81   0.82      -      -  |     -      -   0.91   0.90      -  |
+dcid_iphone_1_0141         -      -   0.97   0.95      -  |     -      -   0.85   0.89      -  |
+dcid_iphone_1_0188         -      -   0.84   0.76      -  |     -      -   0.90   0.95   0.83  |
+dcid_iphone_2_0025         -      -      -   1.01   1.01  |     -   0.95   0.87   0.90      -  |
+dcid_iphone_2_0033     -0.09? -0.08   0.11   0.17      -  |     -      -   0.39   0.38   0.37  |
+dcid_iphone_2_0066         -   1.05   1.05   1.03      -  |     -   1.03   1.00   1.02      -  |
+dcid_iphone_2_0075         -      -   1.04   1.16      -  |     -      -      -   1.05   1.11  |
+dcid_iphone_2_0083      0.60?     -   1.31      -      -  |  0.31      -   1.28      -      -  |
+dcid_iphone_2_0110         -   1.01   0.96   1.03      -  |     -      -   0.52   0.63      -  |
+dcid_iphone_2_0185         -      -   1.05   1.01      -  |     -      -   0.59?  1.08   1.08  |
+dcid_iphone_2_0192      0.51   0.37   0.30      -      -  |     -      -   0.51   0.49      -  |
+dcid_iphone_3_0030         -      -   0.95   0.96   0.98  |     -      -      -   0.94   0.85  |
+dcid_iphone_3_0090         -      -   0.89   0.89   1.01  |     -      -      -   0.94   0.99  |
+dcid_iphone_3_0102         -   1.05   1.01      -      -  |     -      -   1.06      -      -  |
+dcid_iphone_3_0116         -   0.64   0.71   0.75      -  |     -   1.09   0.99      -      -  |
+dcid_iphone_3_0144         -      -   0.79      -      -  |     -   0.66   0.82   0.80      -  |
+dcid_iphone_3_0198         -      -   0.76   0.87      -  |     -   1.06   0.89   0.87      -  |
+uhdm_pair_00_0091          -      -   0.88   0.90   1.04  |  0.94   0.81   0.79   0.88      -  |
+uhdm_pair_00_0124      45486.99?     -      -      -      -  | 139586.07?     -      -      -      -  |
+uhdm_pair_00_0148       0.91?     -   0.41   0.39      -  |  0.97?     -      -   0.55      -  |
+uhdm_pair_02_0021       0.74   0.96   1.04      -      -  |  0.69   0.76   0.80      -      -  |
+uhdm_pair_15_0070          -   1.07   1.08      -      -  |     -      -   0.83   0.79      -  |
+uhdm_pair_16_0044          -   0.98   0.94      -      -  |  1.01   0.95   0.97      -      -  |
+uhdm_pair_18_0018          -      -   1.34   1.38      -  |     -      -      -   1.38   1.42  |
+uhdm_pair_18_0094          -      -   1.06   1.08      -  |     -      -   1.03   1.00      -  |
+uhdm_pair_19_0038          -      -      -   1.06   1.09  |     -      -      -   1.23   1.03  |
+uhdm_pair_21_0070          -      -   0.83   0.85      -  |     -   0.92   0.91   0.74      -  |
+uhdm_pair_21_0186          -      -   0.90   0.73   0.53  |     -      -   0.63   1.00   1.21  |
+uhdm_pair_22_0118          -      -      -   0.90   0.95  |     -      -   0.92   0.89      -  |
+uhdm_pair_22_0156          -      -   0.89   0.99      -  |     -      -   0.96   0.86   1.02  |
+uhdm_pair_22_0157          -   0.78   0.81      -      -  |     -   1.16   0.93      -      -  |
+uhdm_pair_24_0063       0.48   0.62   1.16      -      -  |     -   0.58   1.26   1.48      -  |
+uhdm_pair_25_0007          -   1.04   1.05   1.05   1.08  |     -   1.04   1.02   1.07      -  |
+uhdm_pair_25_0060          -      -   1.02   1.10      -  |     -   0.57   0.88      -      -  |
+uhdm_pair_25_0273          -   0.67   0.97   0.98   1.00  |     -      -   0.97   0.91      -  |
+uhdm_pair_26_0200       0.23?     -      -   0.44   0.37  |  0.89?     -      -   0.51   0.53  |
+uhdm_pair_27_0060          -      -   1.06   1.08   1.17  |     -      -   1.02   1.05      -  |
+
+Middle of the photos (a tenth below to a tenth above, photos): share of the colour kept, and sigma
+  dcid B - Y its own colour detail 0 to 0.5%: 0.31 (0.31 to 0.31), 6.00 (6.00 to 6.00), 1
+  dcid B - Y its own colour detail 0.5 to 1%: 1.03 (0.78 to 1.08), 3.98 (3.63 to 5.23), 5
+  dcid B - Y its own colour detail 1 to 2%: 0.89 (0.51 to 1.04), 3.48 (2.02 to 4.49), 15
+  dcid B - Y its own colour detail 2 to 4%: 0.90 (0.57 to 1.03), 2.95 (1.91 to 3.71), 17
+  dcid B - Y its own colour detail 4 to 50%: 0.88 (0.65 to 1.09), 2.22 (1.75 to 3.10), 8
+  dcid R - Y its own colour detail 0 to 0.5%: 0.71 (0.55 to 0.87), 4.52 (4.21 to 4.82), 2
+  dcid R - Y its own colour detail 0.5 to 1%: 0.81 (0.28 to 1.05), 4.10 (1.48 to 5.95), 9
+  dcid R - Y its own colour detail 1 to 2%: 0.90 (0.63 to 1.05), 3.00 (2.11 to 3.79), 19
+  dcid R - Y its own colour detail 2 to 4%: 0.95 (0.75 to 1.03), 2.55 (1.71 to 2.93), 15
+  dcid R - Y its own colour detail 4 to 50%: 1.00 (0.89 to 1.01), 1.73 (1.44 to 2.51), 4
+  uhdm B - Y its own colour detail 0 to 0.5%: 0.94 (0.74 to 0.99), 3.81 (2.78 to 4.07), 3
+  uhdm B - Y its own colour detail 0.5 to 1%: 0.87 (0.58 to 1.08), 3.84 (2.99 to 4.66), 8
+  uhdm B - Y its own colour detail 1 to 2%: 0.93 (0.80 to 1.03), 3.57 (2.68 to 4.54), 15
+  uhdm B - Y its own colour detail 2 to 4%: 0.91 (0.63 to 1.32), 2.98 (1.58 to 3.99), 15
+  uhdm B - Y its own colour detail 4 to 50%: 1.03 (0.72 to 1.33), 2.55 (2.14 to 3.76), 5
+  uhdm R - Y its own colour detail 0 to 0.5%: 0.61 (0.51 to 0.71), 5.81 (5.65 to 5.96), 2
+  uhdm R - Y its own colour detail 0.5 to 1%: 0.96 (0.65 to 1.05), 4.26 (2.82 to 5.54), 7
+  uhdm R - Y its own colour detail 1 to 2%: 1.00 (0.82 to 1.12), 3.23 (2.14 to 4.31), 16
+  uhdm R - Y its own colour detail 2 to 4%: 0.98 (0.53 to 1.10), 2.68 (2.12 to 3.35), 14
+  uhdm R - Y its own colour detail 4 to 50%: 1.02 (0.48 to 1.11), 2.31 (1.65 to 3.55), 8
+
+One photo's own tiles, those with more of the colour's own detail against those with less (cut at 2%, 4 tiles or more on each side): sigma where weak, sigma where strong
+dcid_iphone_1_0027                R - Y: weak 3.57 strong 2.42    B - Y: weak 4.11 strong 2.72  
+dcid_iphone_1_0052                R - Y: weak 3.90 strong 2.39    B - Y: weak 3.76 strong 3.17  
+dcid_iphone_1_0079                R - Y: -                       B - Y: -                     
+dcid_iphone_1_0083                R - Y: -                       B - Y: weak 4.77 strong 3.25  
+dcid_iphone_1_0141                R - Y: weak 3.58 strong 2.15    B - Y: weak 1.82 strong 1.82  
+dcid_iphone_1_0188                R - Y: weak 3.12 strong 3.21    B - Y: weak 3.35 strong 3.01  
+dcid_iphone_2_0025                R - Y: -                       B - Y: weak 3.43 strong 1.92  
+dcid_iphone_2_0033                R - Y: weak 0.76 strong 1.16    B - Y: weak 1.83 strong 1.91  
+dcid_iphone_2_0066                R - Y: weak 3.09 strong 2.80    B - Y: weak 3.79 strong 3.46  
+dcid_iphone_2_0075                R - Y: weak 4.28 strong 1.83    B - Y: -                     
+dcid_iphone_2_0083                R - Y: -                       B - Y: -                     
+dcid_iphone_2_0110                R - Y: weak 2.76 strong 2.80    B - Y: weak 4.50 strong 3.77  
+dcid_iphone_2_0185                R - Y: weak 3.05 strong 2.83    B - Y: weak 3.87 strong 2.26  
+dcid_iphone_2_0192                R - Y: -                       B - Y: weak 4.15 strong 3.16  
+dcid_iphone_3_0030                R - Y: weak 2.67 strong 2.87    B - Y: -                     
+dcid_iphone_3_0090                R - Y: weak 2.73 strong 2.12    B - Y: -                     
+dcid_iphone_3_0102                R - Y: -                       B - Y: -                     
+dcid_iphone_3_0116                R - Y: -                       B - Y: -                     
+dcid_iphone_3_0144                R - Y: -                       B - Y: weak 3.47 strong 4.11  
+dcid_iphone_3_0198                R - Y: weak 3.01 strong 2.88    B - Y: weak 4.21 strong 3.15  
+uhdm_pair_00_0091                 R - Y: weak 1.96 strong 1.91    B - Y: weak 2.73 strong 1.55  
+uhdm_pair_00_0124                 R - Y: -                       B - Y: -                     
+uhdm_pair_00_0148                 R - Y: weak 2.13 strong 2.61    B - Y: weak 2.92 strong 2.98  
+uhdm_pair_02_0021                 R - Y: -                       B - Y: -                     
+uhdm_pair_15_0070                 R - Y: -                       B - Y: weak 2.56 strong 1.54  
+uhdm_pair_16_0044                 R - Y: -                       B - Y: -                     
+uhdm_pair_18_0018                 R - Y: weak 2.60 strong 2.68    B - Y: -                     
+uhdm_pair_18_0094                 R - Y: weak 3.59 strong 3.32    B - Y: weak 2.69 strong 2.05  
+uhdm_pair_19_0038                 R - Y: -                       B - Y: -                     
+uhdm_pair_21_0070                 R - Y: weak 3.26 strong 3.18    B - Y: weak 3.65 strong 3.89  
+uhdm_pair_21_0186                 R - Y: weak 4.35 strong 5.02    B - Y: weak 5.14 strong 4.48  
+uhdm_pair_22_0118                 R - Y: -                       B - Y: weak 2.85 strong 2.39  
+uhdm_pair_22_0156                 R - Y: weak 3.61 strong 3.37    B - Y: weak 3.57 strong 3.35  
+uhdm_pair_22_0157                 R - Y: -                       B - Y: -                     
+uhdm_pair_24_0063                 R - Y: -                       B - Y: -                     
+uhdm_pair_25_0007                 R - Y: weak 3.05 strong 1.97    B - Y: weak 2.82 strong 1.89  
+uhdm_pair_25_0060                 R - Y: weak 3.39 strong 2.91    B - Y: -                     
+uhdm_pair_25_0273                 R - Y: weak 2.69 strong 1.94    B - Y: weak 2.77 strong 3.03  
+uhdm_pair_26_0200                 R - Y: weak 2.55 strong 2.71    B - Y: weak 2.22 strong 2.54  
+uhdm_pair_27_0060                 R - Y: weak 3.20 strong 2.43    B - Y: weak 3.81 strong 3.07  
+  dcid B - Y: 13 photos, middle weak 3.79, strong 3.15, strong less weak -0.73 (-1.51 to 0.06), sharper where strong in 10
+  dcid R - Y: 12 photos, middle weak 3.07, strong 2.61, strong less weak -0.26 (-1.51 to 0.19), sharper where strong in 8
+  uhdm B - Y: 12 photos, middle weak 2.83, strong 2.76, strong less weak -0.55 (-1.01 to 0.26), sharper where strong in 8
+  uhdm R - Y: 12 photos, middle weak 3.12, strong 2.69, strong less weak -0.16 (-0.77 to 0.45), sharper where strong in 8

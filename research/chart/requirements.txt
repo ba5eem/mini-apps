@@ -1,0 +1,17 @@
+# What check.py, pretend.py and selftest.py need, besides Node for pattern.js.
+# place.py needs none of this: only Python 3.9 or later.  place-test.py makes its files with pillow, pillow-heif
+# and tifffile, and with ffmpeg and exiftool if they are there.
+#
+#   python3 -m venv .venv && . .venv/bin/activate
+#   pip install -r research/chart/requirements.txt
+#
+# No versions are fixed, so that a Mac can take whichever builds exist for it. The self-test in results/ was run
+# with Python 3.13.18, Node 22.24.0 and: numpy 2.5.3, scipy 1.18.1, pillow 13.0.0, zxing-cpp 3.2.2, rawpy 0.28.0,
+# pillow-heif 1.9.0, tifffile 2026.12.12, on Linux.
+numpy
+scipy
+pillow
+zxing-cpp      # finds the corner marks
+rawpy          # RAW photos (.dng)
+pillow-heif    # iPhone photos (.heic)
+tifffile       # only pretend.py: writes a pretend RAW photo

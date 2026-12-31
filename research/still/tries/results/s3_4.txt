@@ -1,0 +1,7 @@
+usual_e linear, known cells only: info 0.772
+usual_e linear 0.7774
+round 0: known cells teach 0.7856
+round 1: known cells teach 0.7710
+round 2: known cells teach 0.7451
+round 3: known cells teach 0.7101
+rate 0.76: 98037 bytes READ after 3 rounds, 13 s [0.8, 0.81, 0.815]

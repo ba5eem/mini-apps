@@ -1,0 +1,10 @@
+SIMULATED.  Strength of the screen grid (share of the local brightness) in pretend HEIC photos, contrast 0.8, sharpen 0.6
+  p   blur  tiles  pitch  across   down   both   sigma at most (grid.py)
+  3.8   0.5    16   3.79  0.655  0.243  0.699  0.83
+  3.8   0.7    17   3.79  0.488  0.205  0.531  0.95
+  3.8   1.0    19   3.79  0.228  0.105  0.251  1.21
+  3.8  1.25    19   3.79  0.103  0.049  0.114  1.43
+  3.8   1.5    18   3.79  0.039  0.019  0.044  1.66
+  3.8   2.0  no grid seen
+  3.8   2.5  no grid seen
+  3.8   3.5  no grid seen

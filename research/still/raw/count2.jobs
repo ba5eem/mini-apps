@@ -1,0 +1,58 @@
+# The second list, written down on 25 December 2026 before any line of it was run, after the first 16 lines of count.jobs.
+# Why: camera.py put wrong numbers into one photosite in 50,000.  That was a guess, and it was what spoiled the raw photos: with it the first look of one raw close-up was 0.60, without it 0.76
+# (seed 7901, dev.jsonl, not counted).  Then it was measured: in 220 real raw photos of five kinds of iPhone no photosite was wrong twice (dead-spots.txt).  The phone mends them before an app gets the
+# photo.  So here every raw line has dead=0, and the reader is the same as before.  Section J is the other way round: the wrong numbers stay in, and the reader mends them (read2.py).
+# The ordinary photos never had them (the phone mends them), so sections D, the last of E and the last of F of count.jobs stand as they are.
+# The seeds are those of the first list, so that each line can be set beside it.  Nothing in the reader was fitted to them.  8003 was looked into to find the fault.
+# The other lines of the first list are run after this one.
+
+# A2. The close-up, one raw photo, likely
+8001 p100 usual close raw likely 1 dead=0
+8007 p100 phone close raw likely 1 dead=0
+8005 p100 tablet close raw likely 1 dead=0
+8003 p100 exact close raw likely 1 dead=0
+8002 p100 usual close raw likely 1 dead=0
+8008 p100 phone close raw likely 1 dead=0
+8006 p100 tablet close raw likely 1 dead=0
+8004 p100 exact close raw likely 1 dead=0
+# B2. The same holds, careful
+8001 p100 usual close raw careful 1 dead=0
+8007 p100 phone close raw careful 1 dead=0
+8005 p100 tablet close raw careful 1 dead=0
+8003 p100 exact close raw careful 1 dead=0
+8002 p100 usual close raw careful 1 dead=0
+8008 p100 phone close raw careful 1 dead=0
+# C2. Three raw photos of a hold, careful
+8001 p100 usual close raw careful 3 dead=0
+8007 p100 phone close raw careful 3 dead=0
+8005 p100 tablet close raw careful 3 dead=0
+8003 p100 exact close raw careful 3 dead=0
+# E2. The main camera of a 13 Pro from 15 cm in front of a cheap 24-inch monitor of 1920 x 1080
+8009 p100 desk24 main13p raw likely 1 dead=0
+8010 p100 desk24 main13p raw likely 1 dead=0
+8009 p100 desk24 main13p raw careful 1 dead=0
+8010 p100 desk24 main13p raw careful 1 dead=0
+# F2. The main camera of a 14 or 15 Pro from 20 cm in front of small screens
+8011 p100 exact main20 raw likely 1 dead=0
+8012 p100 usual main20 raw likely 1 dead=0
+8013 p100 tablet main20 raw likely 1 dead=0
+8012 p100 usual main20 raw likely 3 dead=0
+8013 p100 tablet main20 raw likely 3 dead=0
+8011 p100 exact main20 raw careful 1 dead=0
+8011 p100 exact main20 raw careful 3 dead=0
+8012 p100 usual main20 raw careful 3 dead=0
+# G2. The bend that a 15 Pro writes down for its 0.5x camera
+8002 p100 usual close raw likely 1 bendlike=15pro dead=0
+8008 p100 phone close raw likely 1 bendlike=15pro dead=0
+# H2. The other code
+8001 k100 usual close raw likely 1 dead=0
+8007 k100 phone close raw careful 1 dead=0
+# I. Open for 1/40 s in place of 1/120, careful, one raw photo.  An app sets the time itself; three times the light, three times the smear of the hand
+8001 p100 usual close raw careful 1 dead=0 time=.025
+8007 p100 phone close raw careful 1 dead=0 time=.025
+8003 p100 exact close raw careful 1 dead=0 time=.025
+# J. The wrong photosites left in, and the reader that mends them.  The same files as in the first list
+8001 p100 usual close raw likely 1 reader=read2
+8002 p100 usual close raw likely 1 reader=read2
+8008 p100 phone close raw likely 1 reader=read2
+8003 p100 exact close raw careful 1 reader=read2

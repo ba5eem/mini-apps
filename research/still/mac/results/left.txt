@@ -1,0 +1,24 @@
+u15l: cells, the same everywhere                                          29.2%
+u15l: cells, changing with one wave (as ../focus/field.py)                26.0%
+u15l: cells, one wave each way, their products and the second wave        25.4%
+u15l: real pixels, linear of light                                        27.2%
+u15l: real pixels, area of numbers                                        23.7%
+u15l: real pixels, linear of numbers (what the pretend Mac does)          23.1%
+u15c: cells, the same everywhere                                          26.7%
+u15c: cells, changing with one wave (as ../focus/field.py)                24.8%
+u15c: cells, one wave each way, their products and the second wave        24.2%
+u15c: real pixels, linear of light                                        25.2%
+u15c: real pixels, area of numbers                                        21.5%
+u15c: real pixels, linear of numbers (what the pretend Mac does)          21.0%
+ul: cells, the same everywhere                                          38.0%
+ul: cells, changing with one wave (as ../focus/field.py)                36.3%
+ul: cells, one wave each way, their products and the second wave        35.5%
+ul: real pixels, linear of light                                        37.3%
+ul: real pixels, area of numbers                                        34.6%
+ul: real pixels, linear of numbers (what the pretend Mac does)          34.3%
+ucr: cells, the same everywhere                                          21.8%
+ucr: cells, changing with one wave (as ../focus/field.py)                19.7%
+ucr: cells, one wave each way, their products and the second wave        19.2%
+ucr: real pixels, linear of light                                        20.8%
+ucr: real pixels, area of numbers                                        16.0%
+ucr: real pixels, linear of numbers (what the pretend Mac does)          15.3%

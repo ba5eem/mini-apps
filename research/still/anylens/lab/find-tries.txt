@@ -1,0 +1,300 @@
+SIMULATED.  What find.py did while it was being made, on old seeds: no count.  The count is ../find-count.txt.
+
+=== first version, seeds 100 to 163, three ways.  Here a cell was measured in the photo's middle and distances in the photo, which is too strict near a corner; later runs measure in the picture (../find-test.py, off)
+100 phone   far  bow  -1.3 a -0.20 b +0.05 tip  3.5 apart  25 m 2.49 | usual yes corners 0.47 inside 0.47 fit 0.128 no 4 of 4 3 s | trial yes corners 0.47 inside 0.47 fit 0.128 no 4 of 4 3 s | new yes corners 0.49 inside 0.64 fit 0.090 no 1 of 1 2 s
+101 tablet  far  bow  -2.8 a -0.39 b +0.45 tip  5.0 apart  37 m 2.62 | usual yes corners 0.49 inside 0.45 fit 0.107 no 2 of 3 2 s | trial yes corners 0.49 inside 0.45 fit 0.107 no 2 of 3 2 s | new yes corners 0.51 inside 0.69 fit 0.079 no 1 of 1 3 s
+102 mac     far  bow  -0.6 a -0.06 b -0.21 tip  2.8 apart  23 m 2.67 | usual yes corners 0.91 inside 0.87 fit 0.211 no 5 of 9 5 s | trial yes corners 0.91 inside 0.87 fit 0.211 no 5 of 9 5 s | new yes corners 0.87 inside 1.22 fit 0.116 no 1 of 1 2 s
+103 monitor near bow -14.5 a -0.13 b -0.21 tip  7.4 apart   1 m 5.55 | usual NO  nothing 7 s | trial NO  nothing 34 s | new NO  corners 2.05 inside 1.17 fit 0.176 no 3 of 3 3 s
+104 tablet  near bow  +0.5 a -0.16 b +0.26 tip  8.7 apart  47 m 6.13 | usual NO  corners 3.52 inside 2.60 fit 0.236 no 2 of 4 4 s | trial NO  corners 3.52 inside 2.60 fit 0.236 no 2 of 4 4 s | new yes corners 0.21 inside 0.21 fit 0.074 no 1 of 1 2 s
+105 phone   near bow  +5.0 a -0.03 b +0.38 tip  6.8 apart  54 m 5.77 | usual NO  corners 2.24 inside 1.79 fit 0.271 no 3 of 3 3 s | trial NO  corners 2.24 inside 1.79 fit 0.271 no 3 of 3 3 s | new yes corners 0.50 inside 0.44 fit 0.097 no 1 of 1 2 s
+106 mac     near bow  +4.1 a +0.02 b +0.20 tip  7.6 apart  46 m 5.95 | usual NO  corners 1.47 inside 1.64 fit 0.197 no 1 of 4 4 s | trial NO  corners 1.47 inside 1.64 fit 0.197 no 1 of 4 4 s | new yes corners 0.57 inside 1.12 fit 0.175 no 2 of 2 2 s
+107 monitor desk bow  +1.5 a -0.06 b +0.32 tip  6.5 apart  37 m 4.88 | usual yes corners 0.83 inside 0.89 fit 0.120 no 2 of 2 1 s | trial yes corners 0.83 inside 0.89 fit 0.120 no 2 of 2 1 s | new yes corners 0.47 inside 0.40 fit 0.094 no 1 of 1 2 s
+108 phone   far  bow  +1.9 a +0.35 b -0.60 tip  5.1 apart  12 m 2.75 | usual yes corners 0.52 inside 0.46 fit 0.174 no 1 of 1 3 s | trial yes corners 0.52 inside 0.46 fit 0.174 no 1 of 1 3 s | new yes corners 0.30 inside 0.67 fit 0.094 no 1 of 1 2 s
+109 tablet  far  bow  -2.4 a -0.29 b +0.20 tip  4.0 apart  50 m 2.80 | usual yes corners 0.50 inside 0.46 fit 0.140 no 3 of 10 5 s | trial yes corners 0.50 inside 0.46 fit 0.140 no 3 of 10 5 s | new yes corners 0.67 inside 0.68 fit 0.099 no 1 of 1 2 s
+110 mac     far  bow  -2.9 a -0.46 b -0.48 tip  7.7 apart  13 m 2.20 | usual yes corners 0.46 inside 0.46 fit 0.148 no 8 of 10 5 s | trial yes corners 0.46 inside 0.46 fit 0.148 no 8 of 10 5 s | new yes corners 0.73 inside 0.73 fit 0.130 no 6 of 7 3 s
+111 monitor near bow  +4.0 a -0.21 b +0.61 tip  9.9 apart  42 m 5.71 | usual NO  corners 5.11 inside 4.11 fit 0.385 no 2 of 2 5 s | trial NO  corners 5.11 inside 4.11 fit 0.385 no 2 of 2 5 s | new yes corners 0.27 inside 0.28 fit 0.060 no 1 of 1 3 s
+112 tablet  near bow  +9.9 a +0.78 b -0.42 tip  7.6 apart  37 m 5.63 | usual yes corners 0.41 inside 1.88 fit 0.216 no 4 of 4 4 s | trial yes corners 0.41 inside 1.88 fit 0.216 no 4 of 4 4 s | new yes corners 0.17 inside 0.30 fit 0.051 no 1 of 1 2 s
+113 phone   near bow  -1.9 a +0.20 b -0.42 tip  5.8 apart  35 m 6.11 | usual NO  nothing 3 s | trial NO  nothing 12 s | new yes corners 0.94 inside 0.74 fit 0.094 no 1 of 1 2 s
+114 mac     near bow -13.2 a -0.13 b -0.20 tip  5.7 apart  50 m 5.62 | usual NO  nothing 10 s | trial NO  corners 2.56 inside 1.78 fit 0.145 no 5 of 6 30 s | new yes corners 0.56 inside 0.49 fit 0.048 no 1 of 1 3 s
+115 monitor desk bow  -0.3 a +0.07 b -0.21 tip  1.4 apart  44 m 4.90 | usual yes corners 0.47 inside 0.59 fit 0.071 no 2 of 3 2 s | trial yes corners 0.47 inside 0.59 fit 0.071 no 2 of 3 2 s | new yes corners 0.47 inside 0.41 fit 0.066 no 1 of 1 3 s
+116 phone   far  bow  -0.3 a -0.04 b +0.02 tip  8.7 apart  18 m 2.79 | usual yes corners 0.28 inside 0.26 fit 0.111 no 1 of 1 1 s | trial yes corners 0.28 inside 0.26 fit 0.111 no 1 of 1 1 s | new yes corners 0.54 inside 0.61 fit 0.077 no 1 of 1 2 s
+117 tablet  far  bow  +0.8 a +0.12 b +0.39 tip  3.4 apart   4 m 2.26 | usual yes corners 0.45 inside 0.42 fit 0.075 no 1 of 2 2 s | trial yes corners 0.45 inside 0.42 fit 0.075 no 1 of 2 2 s | new yes corners 0.69 inside 0.67 fit 0.093 no 1 of 1 2 s
+118 mac     far  bow  +1.0 a +0.19 b -0.17 tip  2.0 apart  52 m 2.43 | usual yes corners 0.84 inside 0.79 fit 0.238 no 2 of 7 4 s | trial yes corners 0.84 inside 0.79 fit 0.238 no 2 of 7 4 s | new yes corners 0.66 inside 1.11 fit 0.121 no 2 of 2 3 s
+119 monitor near bow  -8.7 a -0.57 b +0.54 tip  6.0 apart  10 m 6.16 | usual NO  corners 16.05 inside 16.05 fit 0.712 no 1 of 1 8 s | trial NO  corners 16.05 inside 16.05 fit 0.712 no 1 of 1 9 s | new yes corners 0.30 inside 0.48 fit 0.138 no 1 of 2 3 s
+120 tablet  near bow  -4.1 a +0.08 b -0.36 tip  2.3 apart  48 m 5.60 | usual NO  corners 2.98 inside 2.11 fit 0.258 no 3 of 3 4 s | trial NO  corners 2.98 inside 2.11 fit 0.258 no 3 of 3 4 s | new yes corners 0.71 inside 0.59 fit 0.184 no 2 of 2 2 s
+121 phone   near bow  +6.3 a +0.58 b -0.63 tip  1.2 apart   1 m 5.87 | usual yes corners 0.94 inside 1.63 fit 0.183 no 2 of 2 2 s | trial yes corners 0.94 inside 1.63 fit 0.183 no 2 of 2 2 s | new yes corners 0.21 inside 0.52 fit 0.079 no 1 of 1 2 s
+122 mac     near bow  -5.9 a -0.28 b +0.24 tip  9.5 apart  59 m 5.79 | usual NO  corners 8.97 inside 6.92 fit 0.510 no 1 of 4 9 s | trial NO  corners 8.97 inside 6.92 fit 0.510 no 1 of 4 9 s | new yes corners 0.93 inside 0.73 fit 0.146 no 1 of 2 2 s
+123 monitor desk bow  -1.1 a -0.21 b +0.40 tip  7.1 apart  35 m 4.90 | usual NO  corners 1.07 inside 1.19 fit 0.207 no 2 of 7 5 s | trial NO  corners 1.07 inside 1.19 fit 0.207 no 2 of 7 5 s | new yes corners 0.73 inside 0.94 fit 0.116 no 1 of 1 2 s
+124 phone   far  bow  -2.8 a -0.42 b -0.48 tip  4.2 apart  27 m 2.27 | usual yes corners 0.72 inside 0.69 fit 0.110 no 1 of 1 1 s | trial yes corners 0.72 inside 0.69 fit 0.110 no 1 of 1 1 s | new yes corners 0.96 inside 0.91 fit 0.122 no 2 of 4 2 s
+125 tablet  far  bow  +1.4 a +0.13 b +0.40 tip  2.6 apart  47 m 2.78 | usual yes corners 0.38 inside 0.35 fit 0.102 no 3 of 3 2 s | trial yes corners 0.38 inside 0.35 fit 0.102 no 3 of 3 2 s | new yes corners 0.56 inside 0.57 fit 0.084 no 1 of 1 3 s
+126 mac     far  bow  +0.0 a -0.05 b +0.66 tip  1.6 apart  14 m 2.34 | usual yes corners 0.66 inside 0.61 fit 0.193 no 3 of 5 3 s | trial yes corners 0.66 inside 0.61 fit 0.193 no 3 of 5 4 s | new yes corners 0.44 inside 0.91 fit 0.121 no 2 of 6 3 s
+127 monitor near bow  +3.7 a +0.31 b -0.33 tip  9.7 apart  60 m 5.92 | usual NO  corners 3.85 inside 3.11 fit 0.440 no 1 of 3 7 s | trial NO  corners 3.85 inside 3.11 fit 0.440 no 1 of 3 7 s | new yes corners 0.85 inside 1.43 fit 0.231 no 2 of 3 3 s
+128 tablet  near bow -12.9 a -0.40 b +0.27 tip  3.4 apart  15 m 5.59 | usual NO  nothing 9 s | trial yes corners 0.18 inside 0.32 fit 0.048 no 2 of 4 26 s | new yes corners 0.32 inside 0.33 fit 0.081 no 1 of 1 2 s
+129 phone   near bow  +3.2 a +0.30 b -0.38 tip  3.4 apart  60 m 5.51 | usual yes corners 0.68 inside 1.32 fit 0.132 no 2 of 2 2 s | trial yes corners 0.68 inside 1.32 fit 0.132 no 2 of 2 2 s | new yes corners 0.37 inside 0.73 fit 0.088 no 1 of 1 2 s
+130 mac     near bow +14.3 a +1.19 b -0.03 tip  9.4 apart  22 m 6.15 | usual NO  corners 1.73 inside 1.39 fit 0.252 no 2 of 2 4 s | trial NO  corners 1.73 inside 1.39 fit 0.252 no 2 of 2 5 s | new yes corners 0.08 inside 0.49 fit 0.046 no 1 of 1 2 s
+131 monitor desk bow  +2.6 a -0.13 b +0.54 tip  8.6 apart  57 m 5.10 | usual NO  corners 1.91 inside 1.50 fit 0.276 no 3 of 5 6 s | trial NO  corners 1.91 inside 1.50 fit 0.276 no 3 of 5 6 s | new yes corners 0.56 inside 0.50 fit 0.105 no 1 of 1 3 s
+132 phone   far  bow  -1.3 a -0.18 b +0.29 tip  4.1 apart  26 m 2.89 | usual yes corners 0.68 inside 0.62 fit 0.141 no 3 of 6 4 s | trial yes corners 0.68 inside 0.62 fit 0.141 no 3 of 6 4 s | new yes corners 0.84 inside 0.89 fit 0.106 no 1 of 1 2 s
+133 tablet  far  bow  +1.5 a +0.14 b +0.69 tip  7.6 apart  57 m 2.65 | usual yes corners 0.82 inside 0.75 fit 0.172 no 4 of 10 6 s | trial yes corners 0.82 inside 0.75 fit 0.172 no 4 of 10 6 s | new yes corners 0.41 inside 0.99 fit 0.155 no 6 of 7 4 s
+134 mac     far  bow  +0.7 a +0.16 b -0.30 tip  3.4 apart  10 m 2.35 | usual yes corners 0.80 inside 0.77 fit 0.204 no 12 of 12 7 s | trial yes corners 0.80 inside 0.77 fit 0.204 no 12 of 12 7 s | new yes corners 0.98 inside 0.94 fit 0.151 no 4 of 8 4 s
+135 monitor near bow  -1.6 a -0.05 b +0.01 tip  3.7 apart  41 m 5.67 | usual yes corners 0.50 inside 0.59 fit 0.228 no 2 of 3 3 s | trial yes corners 0.50 inside 0.59 fit 0.228 no 2 of 3 3 s | new NO  corners 1.05 inside 1.09 fit 0.207 no 2 of 2 2 s
+136 tablet  near bow  -4.7 a -0.32 b +0.32 tip  0.6 apart  11 m 6.18 | usual NO  corners 4.58 inside 3.46 fit 0.403 no 3 of 3 7 s | trial NO  corners 4.58 inside 3.46 fit 0.403 no 3 of 3 7 s | new yes corners 0.38 inside 0.64 fit 0.132 no 3 of 3 2 s
+137 phone   near bow  +0.2 a -0.11 b +0.19 tip  4.5 apart  53 m 6.08 | usual NO  corners 1.94 inside 1.54 fit 0.290 no 1 of 1 3 s | trial NO  corners 1.94 inside 1.54 fit 0.290 no 1 of 1 3 s | new yes corners 0.62 inside 0.79 fit 0.221 no 2 of 3 3 s
+138 mac     near bow -14.2 a -0.34 b +0.17 tip  3.6 apart   3 m 5.88 | usual NO  nothing 8 s | trial yes corners 0.51 inside 0.64 fit 0.203 no 1 of 4 23 s | new yes corners 0.83 inside 1.31 fit 0.166 no 2 of 2 3 s
+139 monitor desk bow  -1.2 a +0.23 b -0.69 tip  6.6 apart  52 m 5.00 | usual NO  corners 1.43 inside 1.49 fit 0.184 no 1 of 5 4 s | trial NO  corners 1.43 inside 1.49 fit 0.184 no 1 of 5 4 s | new yes corners 0.21 inside 0.20 fit 0.060 no 1 of 1 2 s
+140 phone   far  bow  -0.9 a -0.14 b +0.18 tip  8.3 apart  17 m 2.68 | usual yes corners 0.42 inside 0.39 fit 0.076 no 1 of 1 1 s | trial yes corners 0.42 inside 0.39 fit 0.076 no 1 of 1 1 s | new yes corners 0.57 inside 0.59 fit 0.077 no 1 of 1 2 s
+141 tablet  far  bow  -1.7 a -0.34 b +0.59 tip  6.9 apart   9 m 2.30 | usual yes corners 0.98 inside 0.91 fit 0.164 no 3 of 3 3 s | trial yes corners 0.98 inside 0.91 fit 0.164 no 3 of 3 3 s | new yes corners 0.74 inside 1.14 fit 0.085 no 1 of 1 2 s
+142 mac     far  bow  +0.1 a +0.04 b -0.17 tip  8.5 apart  34 m 2.57 | usual yes corners 0.49 inside 0.46 fit 0.115 no 2 of 3 2 s | trial yes corners 0.49 inside 0.46 fit 0.115 no 2 of 3 2 s | new yes corners 0.49 inside 0.65 fit 0.085 no 1 of 1 2 s
+143 monitor near bow +11.6 a +0.77 b -0.07 tip  2.9 apart  59 m 5.84 | usual yes corners 0.43 inside 1.46 fit 0.113 no 1 of 1 1 s | trial yes corners 0.43 inside 1.46 fit 0.113 no 1 of 1 1 s | new yes corners 0.16 inside 0.25 fit 0.073 no 1 of 1 2 s
+144 tablet  near bow -10.7 a +0.08 b -0.54 tip  6.6 apart  55 m 5.33 | usual NO  nothing 6 s | trial NO  corners 1.97 inside 0.95 fit 0.113 no 2 of 3 15 s | new NO  corners 1.01 inside 0.83 fit 0.120 no 1 of 1 2 s
+145 phone   near bow  -7.2 a -0.36 b +0.33 tip  3.5 apart   2 m 6.04 | usual NO  corners 5.58 inside 4.01 fit 0.392 no 1 of 2 5 s | trial NO  corners 5.58 inside 4.01 fit 0.392 no 1 of 2 5 s | new yes corners 0.46 inside 0.81 fit 0.164 no 1 of 1 2 s
+146 mac     near bow +14.5 a +1.01 b +0.30 tip  1.5 apart   8 m 6.13 | usual yes corners 0.70 inside 0.84 fit 0.171 no 1 of 3 7 s | trial yes corners 0.70 inside 0.84 fit 0.171 no 1 of 3 7 s | new yes corners 0.28 inside 1.41 fit 0.090 no 1 of 1 2 s
+147 monitor desk bow  +0.3 a -0.12 b +0.30 tip  2.0 apart  59 m 4.97 | usual yes corners 0.78 inside 0.77 fit 0.107 no 2 of 3 2 s | trial yes corners 0.78 inside 0.77 fit 0.107 no 2 of 3 2 s | new yes corners 0.33 inside 0.32 fit 0.044 no 1 of 1 2 s
+148 phone   far  bow  +1.4 a +0.27 b -0.33 tip  7.8 apart  29 m 2.48 | usual yes corners 0.33 inside 0.31 fit 0.134 no 3 of 4 2 s | trial yes corners 0.33 inside 0.31 fit 0.134 no 3 of 4 2 s | new yes corners 0.40 inside 0.41 fit 0.133 no 6 of 6 2 s
+149 tablet  far  bow  -2.8 a -0.48 b +0.21 tip  4.3 apart  57 m 2.29 | usual yes corners 0.83 inside 0.81 fit 0.134 no 5 of 13 7 s | trial yes corners 0.83 inside 0.81 fit 0.134 no 5 of 13 7 s | new yes corners 0.89 inside 1.10 fit 0.089 no 1 of 1 2 s
+150 mac     far  bow  +1.0 a +0.13 b -0.00 tip  9.1 apart  29 m 2.84 | usual yes corners 0.78 inside 0.74 fit 0.198 no 1 of 9 4 s | trial yes corners 0.78 inside 0.74 fit 0.198 no 1 of 9 4 s | new yes corners 0.51 inside 1.17 fit 0.145 no 2 of 2 2 s
+151 monitor near bow -11.0 a -0.67 b +0.63 tip  6.7 apart  39 m 5.79 | usual NO  nothing 7 s | trial NO  corners 2.59 inside 2.30 fit 0.219 no 4 of 4 28 s | new yes corners 0.60 inside 0.73 fit 0.195 no 2 of 3 3 s
+152 tablet  near bow  +2.2 a +0.26 b -0.34 tip  6.2 apart  51 m 5.89 | usual NO  corners 2.65 inside 1.95 fit 0.174 no 5 of 6 5 s | trial NO  corners 2.65 inside 1.95 fit 0.174 no 5 of 6 4 s | new yes corners 0.85 inside 0.95 fit 0.126 no 2 of 2 2 s
+153 phone   near bow  +8.5 a +0.73 b -0.63 tip  2.3 apart   7 m 6.08 | usual NO  corners 1.23 inside 2.13 fit 0.202 no 1 of 2 2 s | trial NO  corners 1.23 inside 2.13 fit 0.202 no 1 of 2 2 s | new yes corners 0.68 inside 2.18 fit 0.236 no 1 of 4 3 s
+154 mac     near bow +15.0 a +1.37 b +0.47 tip  5.1 apart  10 m 5.62 | usual NO  corners 1.55 inside 1.26 fit 0.254 no 2 of 2 4 s | trial NO  corners 1.55 inside 1.26 fit 0.254 no 2 of 2 5 s | new yes corners 0.32 inside 2.21 fit 0.094 no 1 of 1 2 s
+155 monitor desk bow  -1.1 a -0.27 b +0.46 tip  2.1 apart   9 m 5.36 | usual NO  corners 1.90 inside 1.84 fit 0.292 no 5 of 5 4 s | trial NO  corners 1.90 inside 1.84 fit 0.292 no 5 of 5 4 s | new yes corners 0.98 inside 1.00 fit 0.133 no 2 of 2 2 s
+156 phone   far  bow  -2.7 a -0.30 b +0.09 tip  7.5 apart   7 m 2.83 | usual yes corners 0.35 inside 0.33 fit 0.100 no 1 of 1 1 s | trial yes corners 0.35 inside 0.33 fit 0.100 no 1 of 1 1 s | new yes corners 0.37 inside 0.49 fit 0.080 no 1 of 1 2 s
+157 tablet  far  bow  -2.2 a -0.36 b -0.21 tip  6.7 apart  12 m 2.27 | usual yes corners 0.37 inside 0.36 fit 0.107 no 3 of 3 2 s | trial yes corners 0.37 inside 0.36 fit 0.107 no 3 of 3 1 s | new yes corners 0.89 inside 0.86 fit 0.109 no 1 of 1 2 s
+158 mac     far  bow  -1.8 a -0.14 b -0.45 tip  3.9 apart  52 m 2.80 | usual yes corners 0.86 inside 0.75 fit 0.179 no 5 of 15 7 s | trial yes corners 0.86 inside 0.75 fit 0.179 no 5 of 15 8 s | new yes corners 0.58 inside 0.84 fit 0.094 no 1 of 1 2 s
+159 monitor near bow +14.9 a +1.50 b +0.22 tip  7.9 apart  46 m 5.62 | usual NO  corners 1.50 inside 2.42 fit 0.267 no 3 of 3 6 s | trial NO  corners 1.50 inside 2.42 fit 0.267 no 3 of 3 6 s | new yes corners 0.16 inside 0.36 fit 0.071 no 1 of 1 2 s
+160 tablet  near bow  -8.1 a +0.12 b -0.52 tip  9.4 apart  17 m 5.59 | usual NO  nothing 4 s | trial NO  corners 3.25 inside 1.56 fit 0.199 no 1 of 2 16 s | new NO  corners 3.11 inside 1.94 fit 0.165 no 1 of 1 2 s
+161 phone   near bow  +8.9 a +0.78 b -0.67 tip  9.9 apart  30 m 6.16 | usual NO  corners 1.85 inside 2.84 fit 0.213 no 3 of 3 2 s | trial NO  corners 1.85 inside 2.84 fit 0.213 no 3 of 3 2 s | new yes corners 0.60 inside 0.82 fit 0.152 no 2 of 6 3 s
+162 mac     near bow  +7.5 a -0.05 b +0.69 tip  4.1 apart  35 m 5.67 | usual NO  corners 2.68 inside 2.21 fit 0.351 no 4 of 4 9 s | trial NO  corners 2.68 inside 2.21 fit 0.351 no 4 of 4 9 s | new yes corners 0.04 inside 0.06 fit 0.039 no 1 of 1 2 s
+163 monitor desk bow  +2.6 a +0.28 b -0.43 tip  2.4 apart  59 m 4.85 | usual yes corners 0.96 inside 0.97 fit 0.252 no 1 of 5 4 s | trial yes corners 0.96 inside 0.97 fit 0.252 no 1 of 5 4 s | new yes corners 0.76 inside 1.43 fit 0.170 no 2 of 2 2 s
+within a cell: usual 34 of 64 (4.2 s each), trial 36 of 64 (6.3 s each), new 60 of 64 (2.4 s each)
+
+=== before a side with a bite in it was allowed to start from: tipped 15 degrees
+200 tablet  near bow +12.2 a +0.55 b +0.60 tip 15.0 apart  45 m 5.63 | new yes corners 0.46 inside 1.07 fit 0.234 no 1 of 1 3 s
+201 phone   near bow +14.5 a +1.12 b +0.60 tip 15.0 apart  42 m 5.61 | new yes corners 0.17 inside 0.92 fit 0.070 no 1 of 1 3 s
+202 mac     near bow  +7.7 a -0.07 b +0.55 tip 15.0 apart  31 m 6.17 | new yes corners 0.11 inside 0.21 fit 0.061 no 1 of 1 3 s
+203 monitor desk bow  -0.8 a -0.24 b +0.45 tip 15.0 apart  48 m 5.15 | new yes corners 0.30 inside 0.33 fit 0.045 no 1 of 1 3 s
+204 phone   far  bow  -2.4 a -0.28 b -0.52 tip 15.0 apart  48 m 2.49 | new yes corners 0.61 inside 0.58 fit 0.086 no 1 of 1 2 s
+205 tablet  far  bow  -1.2 a -0.16 b +0.17 tip 15.0 apart  59 m 2.83 | new yes corners 0.38 inside 0.41 fit 0.082 no 1 of 1 3 s
+206 mac     far  bow  +0.1 a +0.01 b +0.00 tip 15.0 apart  14 m 2.61 | new yes corners 0.97 inside 0.90 fit 0.112 no 1 of 1 3 s
+207 monitor near bow  -2.3 a +0.01 b -0.11 tip 15.0 apart  22 m 5.86 | new yes corners 0.63 inside 0.58 fit 0.057 no 1 of 1 3 s
+208 tablet  near bow  +0.6 a -0.10 b +0.18 tip 15.0 apart   6 m 6.19 | new NO  nothing 2 s
+209 phone   near bow  -4.6 a -0.26 b +0.25 tip 15.0 apart  11 m 5.80 | new yes corners 0.56 inside 0.63 fit 0.089 no 1 of 2 3 s
+210 mac     near bow  +6.7 a +0.50 b -0.42 tip 15.0 apart  42 m 6.08 | new NO  corners 1.14 inside 1.90 fit 0.207 no 1 of 1 3 s
+211 monitor desk bow  -0.3 a +0.11 b -0.32 tip 15.0 apart  53 m 4.84 | new yes corners 0.46 inside 0.62 fit 0.113 no 1 of 1 3 s
+212 phone   far  bow  +2.7 a +0.43 b -0.49 tip 15.0 apart  40 m 2.88 | new yes corners 0.51 inside 1.00 fit 0.083 no 1 of 1 2 s
+213 tablet  far  bow  -0.8 a -0.17 b +0.56 tip 15.0 apart  43 m 2.57 | new yes corners 0.68 inside 0.67 fit 0.081 no 1 of 1 5 s
+214 mac     far  bow  +0.3 a -0.05 b +0.68 tip 15.0 apart  33 m 2.79 | new yes corners 0.98 inside 0.93 fit 0.119 no 1 of 1 3 s
+215 monitor near bow  -0.9 a +0.01 b -0.07 tip 15.0 apart  18 m 5.52 | new yes corners 0.42 inside 0.39 fit 0.063 no 1 of 1 3 s
+216 tablet  near bow  -9.1 a +0.01 b -0.35 tip 15.0 apart  20 m 5.24 | new NO  corners 1.23 inside 1.19 fit 0.161 no 1 of 1 3 s
+217 phone   near bow +10.4 a +0.60 b +0.12 tip 15.0 apart  32 m 5.51 | new yes corners 0.21 inside 0.35 fit 0.053 no 1 of 1 2 s
+218 mac     near bow +11.3 a +0.60 b +0.04 tip 15.0 apart  28 m 6.15 | new yes corners 0.58 inside 1.12 fit 0.145 no 1 of 1 2 s
+219 monitor desk bow  +2.4 a +0.23 b -0.32 tip 15.0 apart  57 m 5.15 | new yes corners 0.52 inside 0.95 fit 0.114 no 1 of 1 3 s
+220 phone   far  bow  +0.8 a +0.20 b -0.58 tip 15.0 apart   4 m 2.22 | new yes corners 0.90 inside 0.87 fit 0.096 no 1 of 1 3 s
+221 tablet  far  bow  +2.3 a +0.48 b -0.49 tip 15.0 apart  30 m 2.39 | new yes corners 0.80 inside 0.84 fit 0.091 no 1 of 1 2 s
+222 mac     far  bow  -0.3 a -0.07 b +0.26 tip 15.0 apart  30 m 2.83 | new yes corners 0.52 inside 1.18 fit 0.116 no 1 of 1 3 s
+223 monitor near bow  +0.3 a +0.09 b -0.14 tip 15.0 apart  21 m 6.10 | new yes corners 0.67 inside 0.79 fit 0.181 no 2 of 2 3 s
+within a cell: new 21 of 24 (2.9 s each)
+
+=== the same version, the middle of the bend 200 camera pixels off
+224 tablet  near bow -13.8 a -0.06 b -0.39 tip  7.0 apart 200 m 5.28 | new NO  corners 1.71 inside 1.19 fit 0.216 no 1 of 1 2 s
+225 phone   near bow  +0.6 a +0.02 b -0.01 tip  1.7 apart 200 m 5.81 | new yes corners 0.32 inside 0.35 fit 0.056 no 1 of 1 3 s
+226 mac     near bow  +9.5 a +0.59 b -0.19 tip  6.1 apart 200 m 5.86 | new yes corners 0.12 inside 0.21 fit 0.038 no 1 of 1 3 s
+227 monitor desk bow  +1.9 a +0.25 b -0.43 tip  3.1 apart 200 m 5.11 | new yes corners 0.81 inside 1.56 fit 0.153 no 1 of 1 3 s
+228 phone   far  bow  -0.4 a +0.01 b -0.69 tip  4.9 apart 200 m 2.48 | new yes corners 0.81 inside 0.96 fit 0.091 no 1 of 1 2 s
+229 tablet  far  bow  +2.4 a +0.28 b +0.55 tip  0.6 apart 200 m 2.75 | new yes corners 0.93 inside 2.80 fit 0.172 no 1 of 1 4 s
+230 mac     far  bow  -1.0 a -0.11 b -0.06 tip  9.8 apart 200 m 2.79 | new yes corners 0.86 inside 0.82 fit 0.094 no 1 of 1 2 s
+231 monitor near bow -13.2 a -0.15 b -0.09 tip  5.3 apart 200 m 5.79 | new yes corners 0.35 inside 0.32 fit 0.056 no 1 of 1 3 s
+232 tablet  near bow  +4.4 a +0.22 b -0.12 tip  8.2 apart 200 m 5.81 | new yes corners 0.32 inside 0.51 fit 0.091 no 1 of 1 3 s
+233 phone   near bow  -2.1 a -0.23 b +0.31 tip  2.5 apart 200 m 5.68 | new yes corners 0.39 inside 0.39 fit 0.128 no 1 of 1 3 s
+234 mac     near bow  -0.8 a -0.13 b +0.18 tip  3.4 apart 200 m 5.98 | new yes corners 0.99 inside 0.96 fit 0.173 no 1 of 1 3 s
+235 monitor desk bow  +0.4 a -0.15 b +0.42 tip  6.9 apart 200 m 4.85 | new NO  corners 1.10 inside 1.75 fit 0.205 no 1 of 1 3 s
+236 phone   far  bow  +2.5 a +0.42 b +0.19 tip  9.9 apart 200 m 2.49 | new yes corners 0.70 inside 0.67 fit 0.106 no 1 of 1 2 s
+237 tablet  far  bow  +1.5 a +0.10 b +0.59 tip  5.2 apart 200 m 2.90 | new yes corners 0.63 inside 1.20 fit 0.101 no 1 of 1 2 s
+238 mac     far  bow  -0.3 a +0.01 b -0.64 tip  3.4 apart 200 m 2.31 | new yes corners 0.55 inside 0.55 fit 0.132 no 1 of 1 4 s
+239 monitor near bow +14.7 a +1.25 b +0.31 tip  9.5 apart 200 m 5.79 | new yes corners 0.37 inside 1.68 fit 0.093 no 1 of 1 3 s
+240 tablet  near bow -13.7 a -0.61 b +0.54 tip  2.7 apart 200 m 5.83 | new yes corners 0.54 inside 0.52 fit 0.079 no 1 of 1 3 s
+241 phone   near bow +12.1 a +1.09 b -0.48 tip  7.9 apart 200 m 5.74 | new yes corners 0.54 inside 1.17 fit 0.201 no 1 of 1 3 s
+242 mac     near bow  +5.2 a +0.51 b -0.60 tip  8.4 apart 200 m 5.94 | new yes corners 0.47 inside 0.90 fit 0.110 no 1 of 1 3 s
+243 monitor desk bow  +1.5 a +0.26 b -0.49 tip  1.6 apart 200 m 5.01 | new NO  corners 1.54 inside 2.13 fit 0.148 no 1 of 1 3 s
+244 phone   far  bow  -0.4 a -0.07 b +0.16 tip  5.2 apart 200 m 2.83 | new yes corners 0.24 inside 0.33 fit 0.092 no 1 of 1 2 s
+245 tablet  far  bow  -0.3 a -0.04 b -0.04 tip  6.8 apart 200 m 2.48 | new yes corners 0.77 inside 0.76 fit 0.127 no 1 of 1 4 s
+246 mac     far  bow  -1.1 a -0.14 b -0.06 tip  6.9 apart 200 m 2.59 | new yes corners 0.90 inside 1.06 fit 0.109 no 1 of 1 4 s
+247 monitor near bow  -5.3 a -0.26 b +0.24 tip  2.9 apart 200 m 5.69 | new yes corners 0.64 inside 1.42 fit 0.155 no 1 of 1 3 s
+within a cell: new 21 of 24 (2.9 s each)
+
+=== as it is now, but still the old way of measuring: tipped 15 degrees
+200 tablet  near bow +12.2 a +0.55 b +0.60 tip 15.0 apart  45 m 5.63 | new yes corners 0.46 inside 1.07 fit 0.234 no 1 of 1 2 s
+201 phone   near bow +14.5 a +1.12 b +0.60 tip 15.0 apart  42 m 5.61 | new yes corners 0.17 inside 0.92 fit 0.070 no 1 of 1 2 s
+202 mac     near bow  +7.7 a -0.07 b +0.55 tip 15.0 apart  31 m 6.17 | new yes corners 0.11 inside 0.21 fit 0.061 no 1 of 1 2 s
+203 monitor desk bow  -0.8 a -0.24 b +0.45 tip 15.0 apart  48 m 5.15 | new yes corners 0.30 inside 0.33 fit 0.045 no 1 of 1 2 s
+204 phone   far  bow  -2.4 a -0.28 b -0.52 tip 15.0 apart  48 m 2.49 | new yes corners 0.61 inside 0.58 fit 0.085 no 1 of 1 2 s
+205 tablet  far  bow  -1.2 a -0.16 b +0.17 tip 15.0 apart  59 m 2.83 | new yes corners 0.69 inside 0.61 fit 0.095 no 1 of 1 2 s
+206 mac     far  bow  +0.1 a +0.01 b +0.00 tip 15.0 apart  14 m 2.61 | new yes corners 0.97 inside 0.90 fit 0.113 no 1 of 1 2 s
+207 monitor near bow  -2.3 a +0.01 b -0.11 tip 15.0 apart  22 m 5.86 | new yes corners 0.67 inside 0.61 fit 0.057 no 1 of 1 3 s
+208 tablet  near bow  +0.6 a -0.10 b +0.18 tip 15.0 apart   6 m 6.19 | new yes corners 0.82 inside 0.73 fit 0.093 no 1 of 1 2 s
+209 phone   near bow  -4.6 a -0.26 b +0.25 tip 15.0 apart  11 m 5.80 | new yes corners 0.56 inside 0.63 fit 0.089 no 1 of 1 2 s
+210 mac     near bow  +6.7 a +0.50 b -0.42 tip 15.0 apart  42 m 6.08 | new NO  corners 1.14 inside 1.90 fit 0.207 no 1 of 1 2 s
+211 monitor desk bow  -0.3 a +0.11 b -0.32 tip 15.0 apart  53 m 4.84 | new yes corners 0.46 inside 0.62 fit 0.114 no 1 of 1 2 s
+212 phone   far  bow  +2.7 a +0.43 b -0.49 tip 15.0 apart  40 m 2.88 | new yes corners 0.51 inside 1.00 fit 0.083 no 1 of 1 2 s
+213 tablet  far  bow  -0.8 a -0.17 b +0.56 tip 15.0 apart  43 m 2.57 | new yes corners 0.68 inside 0.67 fit 0.081 no 1 of 1 4 s
+214 mac     far  bow  +0.3 a -0.05 b +0.68 tip 15.0 apart  33 m 2.79 | new yes corners 0.98 inside 0.93 fit 0.121 no 1 of 1 3 s
+215 monitor near bow  -0.9 a +0.01 b -0.07 tip 15.0 apart  18 m 5.52 | new yes corners 0.42 inside 0.39 fit 0.063 no 1 of 1 2 s
+216 tablet  near bow  -9.1 a +0.01 b -0.35 tip 15.0 apart  20 m 5.24 | new NO  corners 1.23 inside 1.19 fit 0.161 no 1 of 1 2 s
+217 phone   near bow +10.4 a +0.60 b +0.12 tip 15.0 apart  32 m 5.51 | new yes corners 0.21 inside 0.35 fit 0.053 no 1 of 1 2 s
+218 mac     near bow +11.3 a +0.60 b +0.04 tip 15.0 apart  28 m 6.15 | new yes corners 0.58 inside 1.12 fit 0.145 no 1 of 1 2 s
+219 monitor desk bow  +2.4 a +0.23 b -0.32 tip 15.0 apart  57 m 5.15 | new yes corners 0.52 inside 0.95 fit 0.114 no 1 of 1 3 s
+220 phone   far  bow  +0.8 a +0.20 b -0.58 tip 15.0 apart   4 m 2.22 | new yes corners 0.90 inside 0.87 fit 0.096 no 1 of 1 2 s
+221 tablet  far  bow  +2.3 a +0.48 b -0.49 tip 15.0 apart  30 m 2.39 | new yes corners 0.80 inside 0.84 fit 0.091 no 1 of 1 2 s
+222 mac     far  bow  -0.3 a -0.07 b +0.26 tip 15.0 apart  30 m 2.83 | new yes corners 0.52 inside 1.17 fit 0.123 no 1 of 1 3 s
+223 monitor near bow  +0.3 a +0.09 b -0.14 tip 15.0 apart  21 m 6.10 | new yes corners 0.67 inside 0.79 fit 0.181 no 1 of 1 2 s
+within a cell: new 22 of 24 (2.3 s each)
+
+=== the same, turned 30 degrees and the middle of the bend 100 camera pixels off
+300 phone   far  bow  -1.2 a -0.20 b +0.20 tip  4.6 apart 100 m 2.50 | new yes corners 0.55 inside 1.09 fit 0.076 no 1 of 1 2 s
+301 tablet  far  bow  +0.7 a +0.09 b -0.00 tip  9.6 apart 100 m 2.71 | new yes corners 0.77 inside 0.72 fit 0.100 no 1 of 1 2 s
+302 mac     far  bow  +2.3 a +0.36 b -0.46 tip  9.5 apart 100 m 2.88 | new yes corners 0.51 inside 0.48 fit 0.056 no 1 of 1 2 s
+303 monitor near bow  +2.3 a -0.41 b +0.65 tip  0.9 apart 100 m 5.34 | new yes corners 0.12 inside 0.15 fit 0.032 no 1 of 1 3 s
+304 tablet  near bow -10.2 a +0.10 b -0.47 tip  8.6 apart 100 m 5.23 | new yes corners 0.51 inside 0.77 fit 0.169 no 1 of 1 2 s
+305 phone   near bow  +6.2 a -0.07 b +0.62 tip  6.1 apart 100 m 5.58 | new yes corners 0.25 inside 0.88 fit 0.042 no 1 of 1 3 s
+306 mac     near bow -11.1 a -0.08 b -0.22 tip  1.7 apart 100 m 5.19 | new yes corners 0.46 inside 0.46 fit 0.077 no 1 of 1 3 s
+307 monitor desk bow  -0.2 a -0.01 b -0.00 tip  3.5 apart 100 m 4.95 | new yes corners 0.35 inside 0.85 fit 0.062 no 1 of 1 3 s
+308 phone   far  bow  +0.1 a +0.09 b -0.61 tip  2.6 apart 100 m 2.81 | new yes corners 0.49 inside 0.85 fit 0.078 no 1 of 1 2 s
+309 tablet  far  bow  +0.4 a +0.13 b -0.58 tip  9.6 apart 100 m 2.81 | new yes corners 0.63 inside 0.67 fit 0.085 no 1 of 1 2 s
+310 mac     far  bow  -0.8 a -0.13 b +0.06 tip  1.9 apart 100 m 2.44 | new yes corners 0.50 inside 0.91 fit 0.093 no 1 of 1 2 s
+311 monitor near bow -12.3 a -0.43 b +0.33 tip  6.5 apart 100 m 4.62 | new NO  corners 1.33 inside 1.74 fit 0.218 no 1 of 1 3 s
+312 tablet  near bow  -0.7 a +0.15 b -0.32 tip  6.8 apart 100 m 5.52 | new yes corners 0.16 inside 0.24 fit 0.046 no 1 of 1 2 s
+313 phone   near bow  +5.8 a +0.54 b -0.61 tip  8.1 apart 100 m 5.62 | new yes corners 0.23 inside 0.58 fit 0.061 no 1 of 1 2 s
+314 mac     near bow  -3.1 a -0.21 b +0.22 tip  4.3 apart 100 m 5.24 | new yes corners 0.48 inside 0.71 fit 0.062 no 1 of 1 2 s
+315 monitor desk bow  -2.2 a +0.18 b -0.69 tip  5.4 apart 100 m 4.84 | new yes corners 0.32 inside 0.35 fit 0.040 no 1 of 1 3 s
+316 phone   far  bow  -1.6 a -0.19 b -0.67 tip  9.2 apart 100 m 2.40 | new NO  corners 1.02 inside 1.07 fit 0.122 no 1 of 1 2 s
+317 tablet  far  bow  +2.5 a +0.55 b -0.34 tip  7.6 apart 100 m 2.30 | new yes corners 0.72 inside 0.68 fit 0.101 no 1 of 1 3 s
+318 mac     far  bow  +2.2 a +0.47 b -0.35 tip  6.1 apart 100 m 2.32 | new yes corners 0.74 inside 1.19 fit 0.104 no 1 of 1 3 s
+319 monitor near bow -10.8 a -0.12 b -0.15 tip  2.6 apart 100 m 5.23 | new yes corners 1.00 inside 1.94 fit 0.155 no 1 of 1 3 s
+320 tablet  near bow  -6.1 a -0.12 b -0.03 tip  7.7 apart 100 m 4.96 | new yes corners 0.47 inside 0.52 fit 0.049 no 1 of 1 2 s
+321 phone   near bow  -0.7 a +0.20 b -0.40 tip  9.9 apart 100 m 5.08 | new yes corners 0.46 inside 0.43 fit 0.056 no 1 of 1 2 s
+322 mac     near bow  +9.4 a +0.08 b +0.61 tip  2.6 apart 100 m 5.93 | new yes corners 0.11 inside 0.38 fit 0.033 no 1 of 1 2 s
+323 monitor desk bow  -1.3 a -0.15 b +0.25 tip  5.6 apart 100 m 4.90 | new yes corners 0.28 inside 0.28 fit 0.036 no 1 of 1 3 s
+324 phone   far  bow  -0.8 a -0.17 b +0.60 tip  3.7 apart 100 m 2.71 | new yes corners 0.65 inside 0.71 fit 0.077 no 1 of 1 2 s
+325 tablet  far  bow  +1.3 a +0.26 b -0.41 tip  8.1 apart 100 m 2.44 | new yes corners 0.86 inside 1.78 fit 0.098 no 1 of 1 3 s
+326 mac     far  bow  -1.1 a -0.14 b -0.29 tip  6.6 apart 100 m 2.42 | new yes corners 0.52 inside 1.31 fit 0.069 no 1 of 1 2 s
+327 monitor near bow +12.3 a +0.85 b +0.14 tip  4.0 apart 100 m 5.58 | new yes corners 0.16 inside 0.87 fit 0.055 no 1 of 1 3 s
+328 tablet  near bow -11.3 a -0.15 b -0.07 tip  8.0 apart 100 m 4.83 | new yes corners 0.43 inside 1.63 fit 0.126 no 1 of 1 3 s
+329 phone   near bow  +9.6 a +0.81 b -0.59 tip  7.8 apart 100 m 5.81 | new yes corners 0.36 inside 2.74 fit 0.078 no 1 of 1 3 s
+330 mac     near bow  -3.8 a -0.13 b +0.07 tip  9.7 apart 100 m 5.07 | new yes corners 0.26 inside 0.78 fit 0.075 no 1 of 1 3 s
+331 monitor desk bow  +2.6 a +0.16 b -0.12 tip  0.5 apart 100 m 5.34 | new yes corners 0.38 inside 1.47 fit 0.057 no 1 of 1 3 s
+332 phone   far  bow  +1.0 a +0.19 b -0.39 tip  7.9 apart 100 m 2.78 | new yes corners 0.69 inside 0.65 fit 0.126 no 1 of 1 2 s
+333 tablet  far  bow  -0.2 a -0.02 b -0.10 tip  6.6 apart 100 m 2.80 | new yes corners 0.43 inside 1.17 fit 0.072 no 1 of 1 2 s
+334 mac     far  bow  -0.5 a +0.02 b -0.66 tip  4.9 apart 100 m 2.74 | new yes corners 0.51 inside 0.49 fit 0.053 no 1 of 1 2 s
+335 monitor near bow  -4.5 a -0.04 b -0.13 tip  5.4 apart 100 m 5.33 | new yes corners 0.57 inside 0.55 fit 0.197 no 1 of 1 3 s
+336 tablet  near bow +10.5 a +0.60 b -0.01 tip  3.5 apart 100 m 5.85 | new yes corners 0.06 inside 0.22 fit 0.021 no 1 of 1 2 s
+337 phone   near bow  -9.1 a -0.50 b +0.53 tip  4.2 apart 100 m 4.82 | new yes corners 0.57 inside 0.53 fit 0.038 no 1 of 1 2 s
+338 mac     near bow -12.6 a -0.07 b -0.28 tip  7.3 apart 100 m 4.85 | new yes corners 0.30 inside 0.38 fit 0.104 no 1 of 1 3 s
+339 monitor desk bow  +1.0 a +0.27 b -0.56 tip  7.9 apart 100 m 5.14 | new yes corners 0.39 inside 0.60 fit 0.091 no 1 of 1 3 s
+340 phone   far  bow  -1.7 a -0.28 b +0.48 tip  5.0 apart 100 m 2.63 | new yes corners 0.65 inside 1.45 fit 0.134 no 1 of 1 2 s
+341 tablet  far  bow  -2.6 a -0.29 b -0.41 tip  8.6 apart 100 m 2.57 | new yes corners 0.75 inside 1.27 fit 0.085 no 1 of 1 3 s
+342 mac     far  bow  +0.3 a +0.08 b -0.26 tip  7.1 apart 100 m 2.21 | new yes corners 0.96 inside 1.22 fit 0.114 no 1 of 1 5 s
+343 monitor near bow  -2.3 a -0.20 b +0.22 tip  0.5 apart 100 m 5.45 | new yes corners 0.44 inside 0.62 fit 0.103 no 1 of 1 3 s
+344 tablet  near bow  +4.3 a +0.51 b -0.68 tip  5.3 apart 100 m 5.68 | new yes corners 0.11 inside 0.14 fit 0.027 no 1 of 1 2 s
+345 phone   near bow  +9.9 a +0.50 b -0.01 tip  5.4 apart 100 m 6.03 | new yes corners 0.33 inside 1.88 fit 0.123 no 1 of 1 3 s
+346 mac     near bow  +4.2 a +0.23 b -0.13 tip  7.4 apart 100 m 5.61 | new yes corners 0.24 inside 3.33 fit 0.087 no 1 of 1 3 s
+347 monitor desk bow  -1.7 a -0.16 b +0.24 tip  9.9 apart 100 m 5.02 | new yes corners 0.28 inside 0.31 fit 0.050 no 1 of 1 3 s
+348 phone   far  bow  -2.9 a -0.23 b -0.44 tip  8.3 apart 100 m 2.88 | new yes corners 0.57 inside 0.90 fit 0.078 no 1 of 1 2 s
+349 tablet  far  bow  -0.4 a -0.04 b -0.13 tip  1.7 apart 100 m 2.45 | new yes corners 0.57 inside 1.00 fit 0.083 no 1 of 1 2 s
+350 mac     far  bow  +1.5 a +0.29 b -0.43 tip  7.6 apart 100 m 2.46 | new yes corners 0.54 inside 0.83 fit 0.063 no 1 of 1 4 s
+351 monitor near bow  -7.5 a -0.15 b -0.02 tip  3.3 apart 100 m 5.15 | new yes corners 0.44 inside 1.81 fit 0.053 no 1 of 1 3 s
+352 tablet  near bow  -5.6 a -0.41 b +0.45 tip  7.5 apart 100 m 4.81 | new yes corners 0.33 inside 0.46 fit 0.154 no 1 of 1 2 s
+353 phone   near bow  +0.4 a +0.23 b -0.39 tip  7.2 apart 100 m 5.31 | new yes corners 0.18 inside 0.18 fit 0.037 no 1 of 1 3 s
+354 mac     near bow +14.2 a +0.89 b +0.46 tip  7.3 apart 100 m 5.95 | new yes corners 0.20 inside 0.43 fit 0.117 no 1 of 1 2 s
+355 monitor desk bow  +2.9 a +0.19 b -0.14 tip  9.3 apart 100 m 4.99 | new yes corners 0.21 inside 0.71 fit 0.068 no 1 of 1 3 s
+356 phone   far  bow  +2.0 a +0.38 b +0.40 tip  6.3 apart 100 m 2.25 | new yes corners 0.82 inside 0.77 fit 0.165 no 1 of 1 2 s
+357 tablet  far  bow  -0.7 a -0.14 b +0.17 tip  7.0 apart 100 m 2.26 | new yes corners 0.71 inside 0.67 fit 0.074 no 1 of 1 3 s
+358 mac     far  bow  +2.7 a +0.45 b -0.50 tip  4.3 apart 100 m 2.79 | new yes corners 0.65 inside 1.63 fit 0.121 no 1 of 1 3 s
+359 monitor near bow +14.4 a +1.47 b -0.27 tip  8.9 apart 100 m 5.91 | new yes corners 0.33 inside 1.74 fit 0.143 no 1 of 1 3 s
+360 tablet  near bow  +4.5 a +0.42 b -0.49 tip  0.8 apart 100 m 5.87 | new yes corners 0.79 inside 4.31 fit 0.134 no 1 of 1 2 s
+361 phone   near bow  +0.1 a +0.11 b -0.18 tip  5.0 apart 100 m 5.58 | new yes corners 0.48 inside 0.96 fit 0.067 no 1 of 1 3 s
+362 mac     near bow -12.0 a -0.48 b +0.42 tip  6.7 apart 100 m 4.68 | new yes corners 0.37 inside 0.99 fit 0.054 no 1 of 1 3 s
+363 monitor desk bow  +2.8 a -0.05 b +0.43 tip  4.7 apart 100 m 4.92 | new yes corners 0.63 inside 0.71 fit 0.120 no 1 of 1 3 s
+364 phone   far  bow  +2.9 a +0.54 b -0.66 tip  4.9 apart 100 m 2.65 | new yes corners 0.60 inside 0.57 fit 0.070 no 1 of 1 2 s
+365 tablet  far  bow  -0.9 a -0.18 b +0.11 tip  1.2 apart 100 m 2.25 | new yes corners 0.63 inside 0.63 fit 0.070 no 1 of 1 4 s
+366 mac     far  bow  +1.4 a +0.32 b -0.53 tip  0.3 apart 100 m 2.36 | new yes corners 0.70 inside 0.65 fit 0.077 no 1 of 1 4 s
+367 monitor near bow  -9.8 a -0.27 b +0.14 tip  8.2 apart 100 m 4.68 | new yes corners 0.53 inside 1.00 fit 0.140 no 1 of 1 3 s
+368 tablet  near bow +12.2 a +1.19 b -0.64 tip  1.3 apart 100 m 5.76 | new yes corners 0.43 inside 4.55 fit 0.138 no 1 of 1 3 s
+369 phone   near bow  +8.4 a +0.39 b -0.05 tip  0.7 apart 100 m 6.15 | new yes corners 0.15 inside 0.41 fit 0.046 no 1 of 1 3 s
+370 mac     near bow  -3.0 a +0.16 b -0.45 tip  0.4 apart 100 m 5.52 | new yes corners 0.15 inside 0.19 fit 0.054 no 1 of 1 3 s
+371 monitor desk bow  +0.5 a -0.19 b +0.41 tip  0.3 apart 100 m 5.39 | new yes corners 0.41 inside 0.61 fit 0.121 no 1 of 1 3 s
+within a cell: new 70 of 72 (2.7 s each)
+
+=== as it is now, measured in the picture: from near, bow -15
+400 tablet  near bow -15.0 a -0.10 b -0.31 tip  8.7 apart  14 m 5.43 | new yes corners 0.41 inside 0.37 fit 0.054 no 1 of 1 2 s
+401 phone   near bow -15.0 a -0.22 b -0.02 tip  1.3 apart  23 m 5.99 | new yes corners 0.24 inside 0.22 fit 0.052 no 1 of 1 2 s
+402 mac     near bow -15.0 a -0.35 b +0.19 tip  6.5 apart  26 m 5.93 | new yes corners 0.26 inside 0.40 fit 0.106 no 1 of 1 3 s
+403 monitor near bow -15.0 a -0.12 b -0.17 tip  2.5 apart   4 m 6.05 | new yes corners 0.34 inside 0.30 fit 0.051 no 1 of 1 2 s
+404 phone   near bow -15.0 a -0.72 b +0.65 tip  9.1 apart  35 m 5.02 | new yes corners 0.80 inside 1.24 fit 0.173 no 1 of 1 2 s
+405 tablet  near bow -15.0 a -0.70 b +0.61 tip  1.2 apart  14 m 5.95 | new yes corners 0.71 inside 0.80 fit 0.185 no 1 of 1 2 s
+406 mac     near bow -15.0 a -0.69 b +0.62 tip  9.9 apart  47 m 5.11 | new yes corners 0.83 inside 1.19 fit 0.213 no 1 of 1 2 s
+407 monitor near bow -15.0 a -0.30 b +0.11 tip  7.9 apart  41 m 5.42 | new yes corners 0.87 inside 0.97 fit 0.150 no 1 of 1 2 s
+408 tablet  near bow -15.0 a -0.10 b -0.34 tip  3.5 apart  38 m 5.53 | new NO  corners 1.30 inside 1.03 fit 0.175 no 1 of 1 2 s
+409 phone   near bow -15.0 a -0.15 b -0.20 tip  2.0 apart  11 m 5.67 | new yes corners 0.82 inside 0.70 fit 0.156 no 1 of 1 2 s
+410 mac     near bow -15.0 a -0.14 b -0.25 tip  7.8 apart   6 m 5.44 | new yes corners 0.65 inside 0.67 fit 0.157 no 1 of 1 3 s
+411 monitor near bow -15.0 a -0.11 b -0.22 tip  5.3 apart  11 m 5.54 | new yes corners 0.30 inside 0.29 fit 0.091 no 1 of 1 2 s
+412 phone   near bow -15.0 a -0.37 b +0.18 tip  0.6 apart  26 m 5.57 | new yes corners 0.46 inside 0.64 fit 0.116 no 1 of 1 2 s
+413 tablet  near bow -15.0 a -0.35 b +0.17 tip  8.7 apart  36 m 5.39 | new yes corners 0.96 inside 1.23 fit 0.167 no 1 of 1 2 s
+414 mac     near bow -15.0 a -0.10 b -0.26 tip  1.9 apart  39 m 5.75 | new yes corners 0.35 inside 0.32 fit 0.055 no 1 of 1 2 s
+415 monitor near bow -15.0 a -0.37 b +0.19 tip  0.5 apart  14 m 5.74 | new yes corners 0.28 inside 0.55 fit 0.084 no 1 of 1 3 s
+within a cell: new 15 of 16 (2.2 s each)
+
+=== as it is now, measured in the picture: from near, bow 14
+400 tablet  near bow +14.0 a +1.48 b -0.31 tip  8.7 apart  14 m 5.60 | new yes corners 0.11 inside 0.33 fit 0.048 no 1 of 1 2 s
+401 phone   near bow +14.0 a +1.16 b -0.02 tip  1.3 apart  23 m 5.99 | new yes corners 0.09 inside 0.29 fit 0.040 no 1 of 1 2 s
+402 mac     near bow +14.0 a +0.94 b +0.19 tip  6.5 apart  26 m 6.18 | new yes corners 0.33 inside 0.87 fit 0.091 no 1 of 1 2 s
+403 monitor near bow +14.0 a +1.23 b -0.17 tip  2.5 apart   4 m 6.05 | new yes corners 0.14 inside 0.62 fit 0.047 no 1 of 1 2 s
+404 phone   near bow +14.0 a +1.38 b -0.33 tip  9.1 apart  35 m 5.89 | new yes corners 0.75 inside 3.12 fit 0.198 no 1 of 1 2 s
+405 tablet  near bow +14.0 a +1.34 b -0.29 tip  1.2 apart  14 m 5.95 | new yes corners 0.96 inside 3.81 fit 0.178 no 1 of 2 3 s
+406 mac     near bow +14.0 a +0.79 b +0.62 tip  9.9 apart  47 m 5.85 | new yes corners 0.77 inside 1.15 fit 0.246 no 1 of 1 2 s
+407 monitor near bow +14.0 a +1.02 b +0.11 tip  7.9 apart  41 m 6.13 | new yes corners 0.63 inside 1.92 fit 0.151 no 1 of 1 2 s
+408 tablet  near bow +14.0 a +1.43 b -0.16 tip  3.5 apart  38 m 5.53 | new yes corners 0.59 inside 2.48 fit 0.165 no 1 of 1 3 s
+409 phone   near bow +14.0 a +1.39 b -0.20 tip  2.0 apart  11 m 5.67 | new yes corners 0.83 inside 3.00 fit 0.135 no 1 of 1 3 s
+410 mac     near bow +14.0 a +1.47 b -0.25 tip  7.8 apart   6 m 5.55 | new yes corners 0.55 inside 1.17 fit 0.173 no 1 of 1 2 s
+411 monitor near bow +14.0 a +1.31 b -0.22 tip  5.3 apart  11 m 5.92 | new yes corners 0.35 inside 0.75 fit 0.110 no 1 of 1 3 s
+412 phone   near bow +14.0 a +1.23 b +0.18 tip  0.6 apart  26 m 5.57 | new yes corners 0.54 inside 1.86 fit 0.114 no 1 of 1 2 s
+413 tablet  near bow +14.0 a +1.37 b -0.33 tip  8.7 apart  36 m 5.95 | new NO  corners 1.04 inside 3.40 fit 0.196 no 1 of 1 3 s
+414 mac     near bow +14.0 a +1.43 b -0.35 tip  1.9 apart  39 m 5.79 | new yes corners 0.19 inside 0.53 fit 0.063 no 1 of 1 2 s
+415 monitor near bow +14.0 a +1.13 b +0.19 tip  0.5 apart  14 m 5.74 | new yes corners 0.28 inside 1.50 fit 0.075 no 1 of 1 2 s
+within a cell: new 15 of 16 (2.4 s each)
+
+=== as it is now, measured in the picture: from near, bow 15
+400 tablet  near bow +15.0 a +1.44 b +0.39 tip  8.7 apart  14 m 5.60 | new yes corners 0.10 inside 0.25 fit 0.044 no 1 of 1 2 s
+401 phone   near bow +15.0 a +1.48 b -0.02 tip  1.3 apart  23 m 5.99 | new yes corners 0.08 inside 0.29 fit 0.039 no 1 of 1 3 s
+402 mac     near bow +15.0 a +1.23 b +0.19 tip  6.5 apart  26 m 6.18 | new yes corners 0.34 inside 1.15 fit 0.099 no 1 of 1 2 s
+403 monitor near bow +15.0 a +1.03 b +0.56 tip  2.5 apart   4 m 6.05 | new yes corners 0.09 inside 0.40 fit 0.044 no 1 of 1 2 s
+404 phone   near bow +15.0 a +1.06 b +0.65 tip  9.1 apart  35 m 5.89 | new yes corners 0.75 inside 2.51 fit 0.159 no 1 of 1 2 s
+405 tablet  near bow +15.0 a +1.05 b +0.61 tip  1.2 apart  14 m 5.95 | new yes corners 0.80 inside 2.70 fit 0.150 no 1 of 1 3 s
+406 mac     near bow +15.0 a +1.11 b +0.62 tip  9.9 apart  47 m 5.85 | new yes corners 0.79 inside 1.34 fit 0.243 no 1 of 1 2 s
+407 monitor near bow +15.0 a +1.32 b +0.11 tip  7.9 apart  41 m 6.13 | new yes corners 0.63 inside 2.42 fit 0.147 no 1 of 1 2 s
+408 tablet  near bow +15.0 a +1.30 b +0.69 tip  3.5 apart  38 m 5.53 | new yes corners 0.59 inside 2.71 fit 0.153 no 1 of 1 3 s
+409 phone   near bow +15.0 a +1.19 b +0.69 tip  2.0 apart  11 m 5.67 | new yes corners 0.63 inside 1.98 fit 0.153 no 1 of 1 2 s
+410 mac     near bow +15.0 a +1.32 b +0.62 tip  7.8 apart   6 m 5.55 | new yes corners 0.61 inside 0.84 fit 0.186 no 1 of 1 2 s
+411 monitor near bow +15.0 a +1.01 b +0.70 tip  5.3 apart  11 m 5.92 | new yes corners 0.33 inside 0.56 fit 0.112 no 1 of 1 2 s
+412 phone   near bow +15.0 a +1.49 b +0.34 tip  0.6 apart  26 m 5.57 | new yes corners 0.60 inside 2.25 fit 0.119 no 1 of 1 2 s
+413 tablet  near bow +15.0 a +1.37 b +0.17 tip  8.7 apart  36 m 5.95 | new yes corners 0.73 inside 3.04 fit 0.183 no 1 of 1 2 s
+414 mac     near bow +15.0 a +1.12 b +0.67 tip  1.9 apart  39 m 5.79 | new yes corners 0.20 inside 0.46 fit 0.063 no 1 of 1 2 s
+415 monitor near bow +15.0 a +1.47 b +0.19 tip  0.5 apart  14 m 5.74 | new yes corners 0.27 inside 1.88 fit 0.083 no 1 of 1 2 s
+within a cell: new 16 of 16 (2.4 s each)
+
+=== as it is now, measured in the picture: from near, bow -20
+400 tablet  near bow -20.0 a -0.38 b +0.12 tip  8.7 apart  14 m 5.19 | new yes corners 0.34 inside 0.33 fit 0.058 no 1 of 1 2 s
+401 phone   near bow -20.0 a -0.26 b -0.02 tip  1.3 apart  23 m 5.99 | new yes corners 0.32 inside 0.29 fit 0.061 no 1 of 1 2 s
+402 mac     near bow -20.0 a -0.39 b +0.19 tip  6.5 apart  26 m 5.75 | new yes corners 0.28 inside 0.39 fit 0.099 no 1 of 1 3 s
+403 monitor near bow -20.0 a -0.72 b +0.56 tip  2.5 apart   4 m 5.55 | new yes corners 0.29 inside 0.32 fit 0.105 no 1 of 1 2 s
+404 phone   near bow -20.0 a -0.51 b +0.34 tip  9.1 apart  35 m 5.21 | new yes corners 0.51 inside 1.03 fit 0.153 no 1 of 1 2 s
+405 tablet  near bow -20.0 a -0.21 b -0.09 tip  1.2 apart  14 m 5.95 | new yes corners 0.84 inside 0.72 fit 0.199 no 1 of 1 2 s
+406 mac     near bow -20.0 a -0.75 b +0.62 tip  9.9 apart  47 m 4.89 | new yes corners 0.95 inside 0.83 fit 0.211 no 1 of 1 3 s
+407 monitor near bow -20.0 a -0.33 b +0.11 tip  7.9 apart  41 m 5.31 | new yes corners 0.87 inside 0.83 fit 0.143 no 1 of 1 2 s
+408 tablet  near bow -20.0 a -0.23 b -0.16 tip  3.5 apart  38 m 5.34 | new yes corners 0.62 inside 0.62 fit 0.170 no 1 of 1 2 s
+409 phone   near bow -20.0 a -0.78 b +0.69 tip  2.0 apart  11 m 5.59 | new yes corners 0.49 inside 0.66 fit 0.148 no 1 of 1 2 s
+410 mac     near bow -20.0 a -0.71 b +0.62 tip  7.8 apart   6 m 5.37 | new yes corners 0.46 inside 0.73 fit 0.151 no 1 of 1 3 s
+411 monitor near bow -20.0 a -0.20 b -0.12 tip  5.3 apart  11 m 5.49 | new yes corners 0.35 inside 0.34 fit 0.092 no 1 of 1 3 s
+412 phone   near bow -20.0 a -0.41 b +0.18 tip  0.6 apart  26 m 5.57 | new yes corners 0.46 inside 0.55 fit 0.111 no 1 of 1 2 s
+413 tablet  near bow -20.0 a -0.39 b +0.17 tip  8.7 apart  36 m 5.23 | new yes corners 0.85 inside 0.98 fit 0.163 no 1 of 1 2 s
+414 mac     near bow -20.0 a -0.22 b -0.11 tip  1.9 apart  39 m 5.79 | new yes corners 0.35 inside 0.33 fit 0.055 no 1 of 1 2 s
+415 monitor near bow -20.0 a -0.41 b +0.19 tip  0.5 apart  14 m 5.74 | new yes corners 0.36 inside 0.48 fit 0.087 no 1 of 1 3 s
+within a cell: new 16 of 16 (2.4 s each)

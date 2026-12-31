@@ -1,0 +1,2 @@
+g1, hints 9015: 40 of 40 whole; every sum holds but bits are wrong 0 times ([] bits); not out 0
+g1, hints made up: 40 of 40 whole; every sum holds but bits are wrong 0 times ([] bits); not out 0

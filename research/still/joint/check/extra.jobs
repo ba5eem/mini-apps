@@ -1,0 +1,14 @@
+# A SECOND LIST.  Written down on 26 December 2026 while check.jobs was running: known were 9321, 9322, 9330 and 9331, both ways.  Before any line of this one was run.  Every line is reported.
+# Why: on the first pretend camera, which the new reader was not made with, a usual Mac (9330) was read neither way, and the new reader carried only 0.005 more when the code was first asked.  On the camera of the count
+# it was about 0.04 on old seeds.  One phone (9331) was read the new way only, with 0.017 more.  The claim says that one ordinary photo is enough for every kind of screen.  So: four more holds with the first camera.
+# What I expect: exact read both ways, phone read the new way only, usual at colour=2.5 neither way, usual at colour=1.5 (about the sharpest tenth of the real photos for this camera) read the new way.
+old 9341 first usual
+new 9341 first usual
+old 9342 first usual colour=1.5
+new 9342 first usual colour=1.5
+old 9343 first phone
+new 9343 first phone
+old 9344 first exact
+new 9344 first exact
+
+# Added while it was waiting to be run: "about 0.04" above is too rough.  In the count the joint reader carried 0.017 to 0.030 more on the same photo file of a usual Mac (9201 to 9204) and 0.075 to 0.085 more on a phone (9205 to 9207).

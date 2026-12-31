@@ -1,0 +1,86 @@
+e   92876 .heic    NOT READ  rounds 14  carried first 0.7678 last 0.7801   1.95 MB  disc=1 quad=1 | --sub 2 --m 6.0 --noise 0.04 --rescale 0.8707 --contrast 0.8 --quality 60 --blur 1.5
+
+The maker said:
+  saved at quality 60, 1.95 million bytes
+  e 92876 bytes, seed 2158452977, turned 1.50, tipped [4.0, -3.0], m 6.000, clipped 0.0000, file 1953724 bytes  (simulation)
+
+The reader said:
+    1.0 s  opened 4032 x 3024, ordinary photo
+    4.8 s  frame: 5.99 camera pixels to a cell, sides fit to 0.024 cells: code e, 0 quarter turns, known cells agree 0.947
+    4.8 s  taken close: averaging over 1.46 camera pixels
+    7.1 s  places, order 2: moved 0.0523 cells, left over [0.098, 0.065, 0.097]
+    8.0 s  places, order 2: moved 0.0062 cells, left over [0.093, 0.064, 0.088]
+    8.9 s  places, order 2: moved 0.0007 cells, left over [0.093, 0.064, 0.088]
+    9.9 s  places, order 3: moved 0.0049 cells, left over [0.093, 0.064, 0.088]
+   10.8 s  places, order 3: moved 0.0007 cells, left over [0.093, 0.064, 0.088]
+   12.0 s  places, order 4: moved 0.0040 cells, left over [0.093, 0.064, 0.088]
+   13.2 s  places, order 4: moved 0.0009 cells, left over [0.092, 0.064, 0.088]
+   17.5 s  first guesses: known cells wrong [0.055, 0.178, 0.324]
+   28.0 s  places, order 5: moved 0.0052 cells, left over [0.067, 0.035, 0.048]
+   33.0 s  places, order 5: moved 0.0009 cells, left over [0.067, 0.035, 0.048]
+   38.4 s  again: known cells wrong [0.066, 0.209, 0.352]
+   48.8 s  places, order 6: moved 0.0040 cells, left over [0.065, 0.032, 0.045]
+   53.9 s  places, order 6: moved 0.0008 cells, left over [0.065, 0.032, 0.045]
+   60.6 s  again: known cells wrong [0.075, 0.227, 0.369]
+   65.4 s  error-correcting code: does not hold; SHA-256 does not match
+   71.3 s  a repeat of 0.2585 cycles a cell stands out 15.1 times: used
+         carried: 0.7453 of the bits (the code needs a little more than 0.72)
+         carried: 0.7678 of the bits (the code needs a little more than 0.72)
+   88.2 s  error-correcting code: does not hold; SHA-256 does not match
+   88.2 s  round 1: 13.0% of the bits are still unsure
+         carried: 0.7745 of the bits (the code needs a little more than 0.72)
+   92.5 s  error-correcting code: does not hold; SHA-256 does not match
+   92.6 s  round 2: 10.3% of the bits are still unsure
+         carried: 0.7787 of the bits (the code needs a little more than 0.72)
+   97.1 s  error-correcting code: does not hold; SHA-256 does not match
+   97.1 s  round 3: 8.8% of the bits are still unsure
+         carried: 0.7799 of the bits (the code needs a little more than 0.72)
+  101.3 s  error-correcting code: does not hold; SHA-256 does not match
+  101.3 s  round 4: 8.4% of the bits are still unsure
+         carried: 0.7800 of the bits (the code needs a little more than 0.72)
+  105.7 s  error-correcting code: does not hold; SHA-256 does not match
+  105.7 s  round 5: 8.1% of the bits are still unsure
+         carried: 0.7801 of the bits (the code needs a little more than 0.72)
+  110.2 s  error-correcting code: does not hold; SHA-256 does not match
+  110.2 s  round 6: 7.9% of the bits are still unsure
+         carried: 0.7801 of the bits (the code needs a little more than 0.72)
+  114.6 s  error-correcting code: does not hold; SHA-256 does not match
+  114.6 s  round 7: 7.6% of the bits are still unsure
+         carried: 0.7802 of the bits (the code needs a little more than 0.72)
+  119.4 s  error-correcting code: does not hold; SHA-256 does not match
+  119.4 s  round 8: 7.3% of the bits are still unsure
+         carried: 0.7802 of the bits (the code needs a little more than 0.72)
+  123.7 s  error-correcting code: does not hold; SHA-256 does not match
+  123.7 s  round 9: 7.2% of the bits are still unsure
+         carried: 0.7801 of the bits (the code needs a little more than 0.72)
+  128.1 s  error-correcting code: does not hold; SHA-256 does not match
+  128.1 s  round 10: 7.1% of the bits are still unsure
+         carried: 0.7802 of the bits (the code needs a little more than 0.72)
+  132.5 s  error-correcting code: does not hold; SHA-256 does not match
+  132.6 s  round 11: 7.0% of the bits are still unsure
+         carried: 0.7801 of the bits (the code needs a little more than 0.72)
+  137.2 s  error-correcting code: does not hold; SHA-256 does not match
+  137.2 s  round 12: 6.8% of the bits are still unsure
+         carried: 0.7801 of the bits (the code needs a little more than 0.72)
+  141.5 s  error-correcting code: does not hold; SHA-256 does not match
+  141.5 s  round 13: 6.8% of the bits are still unsure
+         carried: 0.7801 of the bits (the code needs a little more than 0.72)
+  146.2 s  error-correcting code: does not hold; SHA-256 does not match
+  146.2 s  round 14: 6.7% of the bits are still unsure
+         carried: 0.7801 of the bits (the code needs a little more than 0.72)
+FACTS {'m': 5.988163779056029, 'rung': 'e', 'turns': 0, 'agree': 0.9474873366814561, 'errs': [0.074517554057196, 0.22669146710067425, 0.36886770518484074], 'passes': 375, 'rounds': 14, 'seconds': 147.5}
+files opened outside the system folders:
+  ./inside.py
+  .
+  /home/user/mini-apps
+  .../truth
+  .../photos
+  ./still
+  ./still/read.py
+  still
+  ./still/cellcode.py
+  ./still/../wave
+  ./still/../wave/ldpc.py
+  ./still/talk.py
+  IMG_62560.heic
+reader: read.py 9be64a9a, talk.py 91b484aa, cellcode.py a0671925, ldpc.py 7d2b9f4c

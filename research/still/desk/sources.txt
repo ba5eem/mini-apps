@@ -1,0 +1,174 @@
+What the numbers in this folder rest on: phones with the ordinary 1x camera, and screens with big pixels.  Collected in December 2026.
+
+PUBLISHED BY OTHERS unless a line says otherwise.  Nothing here was measured by us.
+"computed" means worked out from published numbers, most of it by sizes.py (its output is sizes.txt).  "guess" means nobody was found who says it.
+Trust: HIGH the maker, a datasheet, or the phone itself.  MIDDLE one careful tester or a trade site.  LOW a forum post, or one person's ruler.
+"excerpt" means that only the search engine's quotation was seen, because the page itself asked for a login or refused us.  An excerpt can be out of date or out of place.
+
+
+1. HOW NEAR THE ORDINARY 1x CAMERA FOCUSES
+
+  12 Pro       12 cm      Apple's own talk for app makers       HIGH    https://developer.apple.com/videos/play/wwdc2021/10047/
+  12 Pro Max   15 cm      the same talk                         HIGH
+  13           15 cm      told by the phone itself to a browser HIGH    https://bugs.webkit.org/show_bug.cgi?id=260327   (focusDistance, smallest 0.15)
+  13 Pro       15 cm      the same                              HIGH    (its 0.5x camera: 2 cm)
+  14 Pro       20 cm      makers of a camera app                HIGH    https://lux.camera/iphone-14-pro-camera-preview-the-hardware-changes/   (up from 15 cm)
+  15           10 to 20   one owner: soft from 10 to 15 cm      LOW     https://discussions.apple.com/thread/255496554
+  15 Pro       20 cm      read out by a camera app, posted by a user, and one guide     MIDDLE  https://macrocamera.app/blog/how-to-shoot-macro-photos-iphone/
+  16 Pro       16.7 cm    one reviewer's ruler (../real2x/reach.txt)                    LOW     A user finds a flat A4 page soft at 20 cm: https://discussions.apple.com/thread/255790220
+  Air          10 cm      one user's ruler, "4 inches"          LOW     https://forums.macrumors.com/threads/iphone-air-minimum-focus-distance.2466767   (excerpt)
+  17 Pro Max   15 cm      the same user, "6 inches"             LOW     (excerpt)
+  11, 12, 12 mini, 14, 16, 16e, 17, 17e, 18 Pro:  NOT FOUND.  The 14 has the class of camera of the 13 Pro, so 15 cm is a GUESS.  The 17 is said to share the Air's camera (LOW).
+  One report does not fit: https://bugs.webkit.org/show_bug.cgi?id=247737 says that phones other than the 13 and 14 Pro focus as near as 4 cm.  The 13 itself says 15.
+
+  A phone can tell this about itself: in Safari, getCapabilities() of the camera's track gives focusDistance.  That is the cheapest way to fill the gaps.
+
+2. PHONES THAT CHANGE TO THE 0.5x CAMERA BY THEMSELVES WHEN NEAR
+
+  Which: 13 Pro, 14 Pro, 15 Pro, 16, 16 Plus, 16 Pro, 17, 17 Pro, with their Max sizes.   HIGH  https://support.apple.com/en-us/guide/iphone/aside/iph8dc3af8c0/26/ios/26
+  Not on Apple's list: 11, 12, 13, 14, 15, 16e, 17e, Air.
+  At what distance: 13 Pro 14 cm (5.5 inches)  MIDDLE  https://www.macrumors.com/how-to/disable-macro-mode-iphone-13-pro-max/
+                    16 Pro 15 to 18 cm         MIDDLE  https://tidbits.com/?p=68163
+                    the others: NOT FOUND
+  So the change comes at just the distance wanted here.  The photo then comes from the 0.5x camera, with about half as many camera pixels to a cell.
+  Turning it off   HIGH  https://support.apple.com/guide/iphone/take-macro-photos-and-videos-iphfaacf2eb0/ios
+    Settings, Camera, Macro Control: on.  Go near; a button with a flower appears; tap it so that it is off.  It comes back the next time, unless Settings, Camera, Preserve Settings,
+    Macro Control is on too.  One user says it turned itself back on (LOW, 2025).
+  An app that asks for the 1x camera by itself is not changed over; only the joined cameras (dual wide, triple) do that.   HIGH for the rule, from Apple's pages for app makers and an answer by
+    Apple on its forum:  https://developer.apple.com/documentation/avfoundation/avcapturedevice/primaryconstituentdeviceswitchingbehavior-swift.enum
+  Standing back works too: from 25 cm a 23.8-inch 1080p monitor still gives 3.1 camera pixels to a cell with the 24 mm lens (computed).
+
+3. THE CAMERAS
+
+  phone                width   f/     photosite, four joined   where from
+  11                   26 mm   1.8    1.4 um                   GSMArena                                                 MIDDLE
+  12, 12 mini          26      1.6    1.4                      GSMArena                                                 MIDDLE
+  13                   26      1.6    1.7                      GSMArena, Apple                                          HIGH
+  13 Pro, 14           26      1.5    1.9                      Apple https://support.apple.com/en-us/111854, GSMArena   HIGH
+  14 Pro to 17 Pro     24      1.78   2 x 1.22 = 2.44          TechInsights                                             HIGH
+  15, 16               26      1.6    2 x 1.0 = 2.0            GSMArena                                                 MIDDLE
+  17, Air              26      1.6    the same class of sensor (type 1/1.56), so 2.0                                    MIDDLE
+  16e, 17e             26      1.6    about 1.4                a GUESS from GSMArena's note on the sensor               LOW
+  18 Pro               24      1.48 to 4, by steps             DPReview https://www.dpreview.com/articles/iphone-pro-camera-upgrade-guide/     MIDDLE
+  True focal lengths, from the photos' own data (../real2x/reach.txt): 11 4.25 mm, 12 and 12 Pro 4.2, 13 and 14 5.1, 13 Pro 5.7, 15, 16, 17 and Air 5.96, 14 Pro 6.86, 15 to 17 Pro 6.765.
+
+  The two cameras in trial.py, checked:
+    main20 is right for the 14 Pro and 15 Pro (opening 6.86 / 1.78 = 3.85 mm or 3.80; trial.py has 3.82).
+    main15 is the plain 13 (opening 5.1 / 1.6 = 3.19 mm; trial.py has 3.3).  The 13 Pro has an opening of 3.8 mm, 1.4 times the light and less depth of focus.
+    Not covered: 15, 16, 17 and Air (f 3028, open 3.73, stop 1.6, site 2.0, nearest 100 to 200 and not known);  12 (f 3028, open 2.6, stop 1.6, site 1.4: more noise, more depth);
+    16e and 17e (site about 1.4).  Noise of each: sizes.txt, part 8 (computed).
+  How long a photo is open: 1/120 s in the middle and ISO 64 to 200 for a scene as bright as a screen, 160 published photos, ../rough/results/exposure.txt (measured by us from others' files).
+
+
+4. SCREENS PEOPLE HAVE
+
+  Size of a real pixel: computed from the diagonal.  Two datasheets agree (23.8 inch 1080p .2745 mm; 43 inch 1080p .4902).  Most "24-inch" monitors are 23.8, most "32-inch" ones 31.5.
+    1080p:  21.5 inch .248 mm, 23.8 .2745, 27 .311, 31.5 .363, TV 43 .490       1440p:  27 .233, 31.5 .272       4K:  27 .156, 31.5 .182, TV 43 .245, TV 55 .315, TV 65 .372
+  Many 32-inch TVs are only 720p (.51 mm); they shrink a 1080p picture and cannot show it whole.
+  How common: among people who play on Steam, October 2026: 1080p 50%, 1440p 22%, 4K 5%, laptops counted in.   MIDDLE  https://wccftech.com/october-2026-steam-hardware-survey-16-gb-ram-reclaims-top-spot-intel-gains-cpu-share-linux-approaches-4/
+    TVs on sale in 2026 are nearly all 4K (RTINGS, https://www.rtings.com/tv/learn/what-is-the-resolution, excerpt, MIDDLE).  So tv43 with one real pixel to a cell is an old or a small TV.
+
+  What Windows chooses at first: below 116 pixels an inch 100%, 116 to 138 125%, above that 150%.   HIGH but old, no newer table found
+    https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-8.1-and-8/ff716252(v=win.10)
+  On a TV by HDMI: 150% for 1080p and 300% for 4K, says one user; another found 100% on a 1080p TV.   LOW  https://www.elevenforum.com/t/difficulty-with-screen-dimensions.6431/   (excerpt)
+  A TV's own browser: Samsung's draw 1920 x 1080 on every model   HIGH  https://developer.samsung.com/smarttv/develop/specifications/general-specifications.html
+    LG advises 1920 x 1080 and enlarges it on a 4K TV           HIGH  https://webostv.developer.lge.com/develop/specifications/app-resolution
+    One developer saw devicePixelRatio 1 on a 4K Samsung        LOW   (excerpt).  How the TV does the enlarging: NOT FOUND.
+
+  Is a page pixel a whole number of real ones?  (computed)
+    YES, 1:       21.5 to 32 inch 1080p at 100%;  27 and 32 inch 1440p at 100%;  a Mac on such a monitor
+    YES, 2 or 3:  4K at 200% or 300%;  a Mac on a 4K monitor at "looks like 1920 x 1080"
+    NO:           a 14 to 16 inch 1080p laptop at 125%;  a 27 or 32 inch 4K monitor at 150%;  a Mac on 4K at "looks like 2560 x 1440" (it draws 5120 x 2880 and shrinks);  a 1080p TV at 150%
+    A way out, not tried: the browser's zoom at 80% where Windows has 125%, or 67% where it has 150%.  The page can see this: devicePixelRatio is not whole.  show.src.html warns of it.
+
+
+5. WHAT SUCH SCREENS DO WRONG.  Each with what is known, a LIKELY and a BAD size, and how to put it into the pretend screen
+   ("numbers" are what the page writes, 0 to 255; "light" is what comes out.  One step of p100 is 0.143 of white, one green step of k100 0.067.)
+
+  a. A page pixel that is not whole
+     Drawn hard ("pixelated"): at 1.25 and 1.5 some cells are 1 real pixel wide and some 2; at 1.25 their middles lie up to .20 of a cell off (computed, sizes.txt part 10).
+     LIKELY none (1080p or 1440p at 100%).  BAD 1.5 hard, 1.25 hard, and 1.5 smoothed.   Model: before the stripes, pick real pixels by floor((i + .5) / r), or rescale=.
+
+  b. Colour sent at half or a quarter (4:2:2, 4:2:0)
+     Most TVs do this unless the input is set to PC   MIDDLE  https://www.rtings.com/tv/learn/chroma-subsampling (excerpt); https://bgr.com/2069966/tv-blurry-hdmi-setting-fix-chroma-subsampling
+     Old HDMI at 4K and 60 pictures a second can only send 4:2:0.  A Mac was reported to send a Samsung TV less colour by itself (LOW).
+     Size, computed on random p100 cells with one real pixel each: the error is .28 to .36 of white in red and blue and .10 to .12 in green.  Two steps.  That kills the code.
+     With 2 x 2 real pixels to a cell and the pairs in line with the cells nothing should be lost (by reasoning, not tried).  LIKELY off on a monitor, 4:2:2 on a TV not set to PC.  BAD 4:2:0.
+     Model: numbers to brightness and two colour differences (BT.709), the differences averaged over 2 x 1 or 2 x 2 real pixels, back to red, green, blue.
+
+  c. Black and white cut off (16 to 235 against 0 to 255)
+     Seen when computer and TV disagree.  Cut off: p100's two top levels, 238 and 255, become one (computed).  The other way about: greyer black, white at .83; harmless.
+     LIKELY right.  BAD cut off: numbers = clip((v - 16) * 255 / 219).   When both agree the rounding costs .002 of white (computed).
+
+  d. Sharpness set too strong
+     Neutral is 0 on Samsung, LG, TCL, Hisense, Vizio, and 50 on Sony   MIDDLE  RTINGS (excerpt).  Many sets leave the shop a little above it (LOW).  A measured overshoot: NOT FOUND.
+     Model: v + a * (v - v blurred 1 2 1 both ways), cut to 0..255.  Error, computed: a = .1 .023 of white, .3 .065, .6 .107, 1.0 .145; and 25 to 45% of the colours are cut off, which cannot be undone.
+     LIKELY 0 on a monitor, .2 on a TV as it comes (guess).  BAD .6 (guess).
+
+  e. Overscan: the TV cuts off the edge and enlarges the rest, about 3%   LOW and old  https://www.engadget.com/2010-05-27-hd-101-overscan-and-why-all-tvs-do-it.html
+     Drawn from pixel to pixel in a straight line, light next to dark keeps .97 of its contrast in some places and .06 in others (computed).  With one real pixel to a cell that kills the code.
+     LIKELY off with a computer joined.  BAD 1.03, smoothed: rescale=1.03.   A 4K TV that enlarges 1080p the same way leaves .50 everywhere (computed).
+
+  f. VA pixels that light by halves
+     Some VA panels split each stripe in two parts and light only one of them for the darker levels.  Photos by one owner of a 24-inch 1080p Samsung: https://www.ctrl.blog/entry/va-qled-text-rendering/   LOW but shown.
+     Samsung's papers name parts of 1 to 2 in size (excerpt).  The middle of a cell then moves with its level by up to about a quarter of a cell (computed).
+     LIKELY none (IPS).  BAD the stripe cut at a third of its height, the small part lit first and the large part only above a quarter of the light (guess), small part on top in odd rows and at the bottom in even ones.
+
+  g. TVs that make one pixel brighter and its neighbour darker, for the sake of people who sit aside
+     RTINGS on the TCL S4/S450G: "every other blue subpixel is dimmer than the rest"   MIDDLE  https://www.rtings.com/tv/reviews/tcl/s4-s450g   and crosshatching on the 43-inch TCL S525 and the 50-inch Hisense U6G (excerpts).
+     Patents describe it as pairs of a bright and a dark pixel with the right mean, one to one or one to two, in a pattern (US 12,136,400, US 12,002,403, excerpts).  How strong: NOT FOUND.
+     LIKELY none on a monitor; on a TV blue only, light x 1.3 and x .7 in a chessboard (guess).  BAD all three colours, bright one = min(1, 2 L), dark one = 2 L - bright one.
+     A cell of 2 x 2 real pixels would hold both kinds and should keep its mean, if the pattern is a chessboard (by reasoning, not tried).
+
+  h. Darker aslant (the corner of the code is seen at 16 to 33 degrees, sizes.txt part 1; more when the phone is tipped)
+     What is left of the light as a power n of the cosine, computed from:  RTINGS IPS monitor 2.1, VA monitor 5.1 (https://www.rtings.com/monitor/tests/picture-quality/viewing-angle, excerpt, one model each);
+     DisplayMate IPS TV 3.3, VA TV 3.0 (https://www.displaymate.com/TV_Picture_Quality_with_Viewing_Position_1.htm);  Badano 2003, a medical IPS, measured at 30 degrees, 1.4 to 1.7
+     (https://web.eecs.umich.edu/omelab/downloads/AB%20MedPhys%202003.pdf);  Tom's Hardware, VA by eye, 1.0 to 2.0.   MIDDLE
+     LIKELY lcd=(2.5, 2.5, 2.7).  BAD (5, 5, 5.3), which is what trial.py has now.
+
+  i. The tone changes aslant: middle levels get lighter
+     IPS: hardly (DisplayMate 2.26 to 2.24 at 45 degrees).  VA: 2.36 to 1.93 at 45 degrees (one TV).  A plain VA panel, SIMULATED by its authors: distortion index 4.25% at 30 degrees, 14.2% at 60
+     (https://top.jbnu.ac.kr/CrossEditor/binary/files/000006/275.pdf).  At 26 degrees that makes the exponent .1 to .25 smaller, and p100's middle levels move by .02 to .04 of white (computed).
+     LIKELY 0.  BAD for VA: light L becomes L ^ ((2.2 - x) / 2.2) with x = .25 * (angle / 26 degrees), different in each place of the code.
+     TN, along the height only: RTINGS sees the hue shift from 22 degrees on from below, 52 from above (excerpt, one model); DisplayMate sees LCDs worsen from about 10 degrees on (https://www.displaymate.com/LCD_Plasma_ShootOut.htm).
+     No curve was found for 10 to 25 degrees.  GUESS: x from -.2 at the top to +.2 at the bottom LIKELY, twice that BAD.
+
+  j. Matt coating: sparkle and blur
+     Usual haze 25%, light coatings 1 to 7%, some VA 13 to 18%   MIDDLE  https://pcmonitors.info/articles/matte-vs-glossy-monitors/   TV fronts: 1% (nearly a mirror) to 44% (datasheets).
+     Sparkle: the eye sees it from 1 to 3% from pixel to pixel (https://jamesferwerda.com/wp-content/uploads/2015/06/j18_ferwerda14_jsid.pdf); three panels measured 2.0, 4.2 and 4.6% (Radiant, excerpt); one bad film 10%
+     (https://www.display-messtechnik.de/fileadmin/template/main/docs/10-Years-SparkleMeasurement--edC-2021-V2.pdf).  Of a named 24 or 27-inch monitor: NOT FOUND.  It changes with the direction, so another photo has another draw.
+     With one real pixel to a cell nothing evens it out.  LIKELY uneven=.035.  BAD .07.   trial.py has .02, which is kind.
+     Blur: NOT FOUND.  Computed from the haze: .04 to .08 of a cell, small beside the lens (.22 at a blur of 1.2 camera pixels).  BAD (guess): a quarter of the light spread by .2 of a cell.
+
+  k. 6 bits and flipping (FRC)
+     A 23.8-inch 1080p panel of BOE is "6-bit (Hi-FRC)"   HIGH  https://displaytech.org/download/specs/BOE/MV238FHB-N30.pdf      A 43-inch TV panel of LG is 8-bit   HIGH  https://www.lcds-screen.com/products/LD430EUE-FHC1_LG-Display_LCM_43-inch_1920x1080_parameter.html
+     A photo of 1/120 s sees one of the about four pictures of the cycle.  No photo of this was found.  Computed: .010 of white from pixel to pixel, at most .016.  A fifteenth of a step.  E47 read a panel with 64 steps and no flipping.
+     LIKELY half of that.  BAD all: numbers rounded down or up to a multiple of 4 by a 4 x 4 pattern that starts elsewhere in each photo.  Levels that are multiples of 4 might avoid it (idea, not tried).
+
+  l. Dark bands from a light that is switched on and off
+     Nearly 90% of the monitors RTINGS tested do not flicker at any setting   MIDDLE  https://www.rtings.com/monitor/tests/motion/image-flicker (excerpt).  Others: 180 to 420 times a second (TFTCentral, excerpt); TVs 120 to 30,000.
+     At 1/120 s, computed: none at 120 or 240; the darkest or brightest row 14 to 40% from the mean at 180 to 420, 8% at 1000, with 4 to 20 bands over the picture.  At full brightness most do not flicker.
+     LIKELY none.  BAD hz=200, on for 30% of the time (rough.py has such bands: hz, dip, deep).
+
+  m. Dimmer than a Mac
+     Datasheets: 250 nits usual, 200 at least; a common office monitor 225 at most and 140 at half way.  What people set: NOT FOUND; sellers advise 100 to 150.
+     LIKELY 200.  BAD 100, where the noise is 1.6 times that at 250 (computed, sizes.txt part 8).   trial.py's 250 is a monitor turned up nearly all the way.
+
+  n. The order and shape of the stripes
+     Blue first instead of red: TVs such as Hisense U6G, U7G, U8N, U8QG, LG QNED85, Samsung Q8F of 2025 and QN70H, TCL S450G   MIDDLE  RTINGS (excerpts).  Monitors: mostly red first; no list found.
+     A fourth, white stripe: some cheap LG 4K TVs such as UJ6300, UK6300, UM6900 (RTINGS); not full 4K for colour (https://www.hdtvtest.co.uk/news/rgbw-201510084189.htm).  OLED TVs of LG have four too; Samsung's have triangles.
+     LIKELY red green blue.  BAD blue green red (it moves red and blue by a third of a cell the other way; a reader that finds each colour's shift by itself should not care: not tried).  WORSE four stripes.
+
+  o. Uneven light and shadows of rows
+     Datasheet: the dimmest of nine places has at least 75% of the brightest, over the whole screen; a bright patch changes its row by 2% at most; black .1% of white, .14% at worst   HIGH  the BOE sheet above.
+     LIKELY 5% over the code, slow, and rows .5%.  BAD 10% and 2%.   trial.py's black (.03) is harder than any of these.
+
+  p. Light that follows the picture (local dimming, dynamic contrast, eco modes): sizes NOT FOUND.  GUESS: LIKELY none on a monitor; BAD 20% over some centimetres.  To be turned off.
+
+
+6. NOT FOUND, OR NOT TRIED
+  Pages of RTINGS, TFTCentral, GSMArena, MacRumors' forum, elevenforum and others asked for a login or refused us; we did not go round that, so their numbers are excerpts.
+  Not found: the nearest focus of the phones named in part 1; when most phones change to the 0.5x camera; any tone curve of VA or TN between 10 and 26 degrees; the blur of a matt coating; the sparkle of a named monitor;
+  a photo of FRC; the overshoot of a sharpness setting; which TVs cut the colour of a 1080p picture; how TVs enlarge; how much TVs overscan today; how strong the bright and dark pairs are; any number for local dimming;
+  how bright people set their screens; what Windows chooses today for 27 and 32-inch 4K; the photosites of the 16e and 17e.
+  Not tried: none of these flaws has been put into the pretend screen here yet, and no real photo of a monitor or a TV has been looked at.

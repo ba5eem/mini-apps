@@ -1,0 +1,34 @@
+SIMULATION ONLY.  Whole reads by ../read.py of pretend close-ups with things put in that ../close.py leaves out (harsh.py).  Every trial, in the order made.
+Unless given otherwise: 100,128 bytes (p100, needs 0.67), one HEIC, held as in ../count40.jobs (m 5.9 within 4%, tipped up to 10 degrees, 300 to 500 nits, 1/40 s, 2 to 8 mm/s).
+The same seed is the same bytes, hold, light, hand and noise.  carried: when first judged, and at best.  wrong: known cells wrongly guessed at first (red, green, blue).
+
+seed screen camera        put in                                                            read  carried      rounds  seconds  wrong at first        how it was held
+101  usual  wide_careful  nothing (as in the count)                                         yes   0.74  0.75     3     104    [0.263, 0.245, 0.278] 53 mm, m 5.86, noise 1.3%, tipped 3, smear 4.15 px, 4.1 MB 
+101  usual  wide_careful  nr=1 red=1.2 blue=1.4                                             yes   0.61  0.78     8     182    [0.372, 0.26, 0.491]  53 mm, m 5.86, noise 1.3%, tipped 3, smear 4.15 px, 2.5 MB 
+101  usual  wide_careful  wave=4                                                            yes   0.72  0.78     4     117    [0.287, 0.257, 0.292] 53 mm, m 5.86, noise 1.3%, tipped 3, smear 4.15 px, 4.1 MB 
+101  usual  wide_careful  glare=.03                                                         yes   0.74  0.75     3     120    [0.272, 0.239, 0.276] 53 mm, m 5.86, noise 1.3%, tipped 3, smear 4.15 px, 4.1 MB 
+102  usual  crop_careful  hold=8 m=6.0 site=.7                                              yes   0.77  0.78     3      97    [0.248, 0.183, 0.273] 92 mm, m 5.98, noise 2.8%, tipped 5, smear 2.86 px, 1.9 MB 
+102  usual  wide_careful  nr=1 red=1.2 blue=1.4                                             yes   0.59  0.76    11     275    [0.392, 0.279, 0.5]   53 mm, m 5.88, noise 1.4%, tipped 7, smear 2.81 px, 2.7 MB 
+102  usual  wide_careful  wave=12                                                           no    0.65  0.69    17     403    [0.328, 0.302, 0.349] 53 mm, m 5.88, noise 1.4%, tipped 7, smear 2.81 px, 4.3 MB 
+102  usual  wide_careful  nothing (as in the count)                                         yes   0.73  0.81     4     127    [0.294, 0.255, 0.29]  53 mm, m 5.88, noise 1.4%, tipped 7, smear 2.81 px, 4.3 MB 
+104  usual  wide_careful  nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4                   no    0.57  0.71    16     420    [0.433, 0.307, 0.539] 54 mm, m 5.76, noise 1.2%, tipped 10, smear 2.31 px, 2.4 MB stopped for time
+105  phone  wide_careful  nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4                   yes   0.71  0.74     3     109    [0.333, 0.099, 0.497] 44 mm, m 6.00, noise 1.5%, tipped 6, smear 3.16 px, 3.3 MB 
+103  exact  wide_careful  nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4                   yes   0.73  0.78     3      93    [0.332, 0.075, 0.475] 61 mm, m 5.85, noise 1.2%, tipped 9, smear 2.57 px, 2.6 MB 
+101  usual  wide_careful  local=.4                                                          yes   0.74  0.75     3      98    [0.275, 0.248, 0.286] 53 mm, m 5.86, noise 1.3%, tipped 3, smear 4.15 px, 4.2 MB 
+101  usual  wide_careful  fall=4 lcdscale=1.2                                               yes   0.69  0.79     5     137    [0.313, 0.258, 0.312] 53 mm, m 5.86, noise 1.3%, tipped 3, smear 4.15 px, 5.3 MB 
+101  usual  wide_careful  time=.0083                                                        yes   0.69  0.75     5     130    [0.324, 0.263, 0.318] 53 mm, m 5.86, noise 2.3%, tipped 3, smear 1.38 px, 5.7 MB 
+107  tablet wide_careful  nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4 fall=4 lcdscale=1.2 yes   0.70  0.75     3      94    [0.306, 0.121, 0.476] 52 mm, m 5.89, noise 1.2%, tipped 6, smear 2.75 px, 3.5 MB 
+106  usual  wide_careful  m=4.8 nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4             no    0.51  0.56    13     301    [0.468, 0.332, 0.591] 65 mm, m 4.83, noise 1.2%, tipped 8, smear 3.90 px, 2.3 MB 
+
+What this says
+  Each thing alone (seeds 101 and 102, usual Mac).  Scattered light of 3%, a second tone curve in dark parts and a leftover bend of 4 pixels cost little.
+    A lens that darkens as cos^4 and an LCD that darkens as cos^6, as most iPads do at 30 degrees, cost some (0.74 to 0.69 at first).
+    Noise reduction with softer red and blue, which "careful" has in ../../realcam/trial.py and has not in ../close.py, brings the first guesses from 0.74 and 0.73 down to
+    0.61 and 0.59.  Both were still read, after 8 and 11 rounds instead of 3 and 4.
+    1/120 s in place of 1/40 s, everything else the same: 0.69 at first in place of 0.74, and read as well.  A clean pair, but only one.
+  A leftover bend of 12 pixels (half a per cent of the way to the photo's corner) was not read, where the same photo without it was.  One pair.  Letting the reader bend its map further
+    (deeper/read.py, order 7 and 8) did not change the first guesses (0.328, 0.300, 0.349 wrong), and that read was stopped after six rounds, at 0.685.  The cause is not known.
+  All together: an exact Mac, a phone and a tablet were read in 3 rounds; the usual Mac (seed 104) was not.  It was stopped after 420 s and 13 rounds; 14.5% of the bits were unsure then, and falling slowly.
+  All together on the usual Mac from further back (seed 106, m 4.8 and not 5.9): the last line above.
+How big these things are in a real iPhone photo is a guess in every case.  They were chosen before the first read, but for the second
+tone curve and the darker lens, which were added after the third.  Other programs shared the computer, so the seconds are too long, perhaps by half.

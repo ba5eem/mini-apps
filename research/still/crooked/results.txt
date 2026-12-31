@@ -1,0 +1,70 @@
+SIMULATION ONLY.  Whole reads of pretend close-ups with a bend left in them, before (../nearer/read.py) and after (read.py here) on the same photos.
+100,128 bytes (p100, the code needs 0.67), one HEIC, one read each.  Every whole read with the finished reader and every "before" is here, read or not.
+Seed 102 with nothing and with wave=20 were read before the looser limit for the four sides was put in, which they do not come to.  wave=12 of seed 102 was also read once with an
+earlier version (no orders above 6, the net taught by the known cells alone): yes, 0.734 0.815, 2 rounds.
+close: the camera of ../nearer/close.py and ../nearer/verify/harsh.py, "wide_careful", held as in ../nearer/count40.jobs.  wave=: camera pixels of bend, out and in again from the
+  middle to the corner; 12 is half a per cent of the way to the corner.  dent=6 wobble=3: one spot pushed in by 6 pixels and rows that swing by 3 (trial.py).
+other: ../other-camera/camera.py, drawn as "careful"; bend= in per cent, of another shape.  Its usual Mac is called laptop there.
+The same seed is the same bytes, hold, light and noise.  carried: when first judged by the neighbours, and at best; "at once" means the code held before that.
+wrong at first: known cells wrongly guessed before any rounds (red, green, blue).  No bytes were ever wrong and called right.  Other programs shared the computer.
+
+seed screen          camera put in            reader   read  carried       rounds  seconds  wrong at first
+102  usual Mac       close  nothing           nearer   yes   0.729 0.813   2       184      [0.294, 0.255, 0.29]
+102  usual Mac       close  nothing           crooked  yes   0.728 0.813   2       146      [0.288, 0.252, 0.289]
+102  usual Mac       close  wave=4            nearer   yes   0.714 0.771   2       163      [0.303, 0.267, 0.301]
+102  usual Mac       close  wave=4            crooked  yes   0.733 0.753   1       175      [0.289, 0.249, 0.289]
+102  usual Mac       close  wave=12           nearer   no    0.650 0.689   14      422      [0.328, 0.302, 0.349]
+102  usual Mac       close  wave=12           crooked  yes   0.735 0.816   2       130      [0.283, 0.248, 0.288]
+102  usual Mac       close  wave=20           nearer   no    0.546 0.546   6       206      [0.375, 0.354, 0.392]
+102  usual Mac       close  wave=20           crooked  yes   0.735 0.815   2       143      [0.278, 0.246, 0.284]
+311  usual Mac       close  nothing           nearer   yes   0.726 0.744   1       143      [0.293, 0.262, 0.292]
+311  usual Mac       close  nothing           crooked  yes   0.724 0.742   1       183      [0.295, 0.251, 0.296]
+311  usual Mac       close  wave=4            nearer   yes   0.706 0.775   2       172      [0.303, 0.286, 0.31]
+311  usual Mac       close  wave=4            crooked  yes   0.723 0.743   1       156      [0.289, 0.265, 0.295]
+311  usual Mac       close  wave=12           nearer   no    0.648 0.689   13      480      [0.342, 0.326, 0.35] stopped for time
+311  usual Mac       close  wave=12           crooked  yes   0.727 0.744   1       123      [0.285, 0.256, 0.292]
+311  usual Mac       close  wave=20           nearer   no    0.532 0.533   6       296      [0.406, 0.369, 0.4]
+311  usual Mac       close  wave=20           crooked  yes   0.726 0.742   1       178      [0.287, 0.255, 0.295]
+312  phone's screen  close  wave=12           nearer   no    0.705 0.736   14      213      [0.288, 0.259, 0.278]
+312  phone's screen  close  wave=12           crooked  yes   at once       0       99       [0.134, 0.057, 0.156]
+312  phone's screen  close  wave=20           nearer   no    -             0       6         no picture found
+312  phone's screen  close  wave=20           crooked  yes   at once       0       99       [0.139, 0.06, 0.149]
+313  usual Mac       other  bend=1            nearer   yes   0.648 0.774   3       153      [0.367, 0.279, 0.376]
+313  usual Mac       other  bend=1            crooked  yes   0.663 0.856   3       218      [0.356, 0.26, 0.371]
+313  usual Mac       other  bend=2.5          nearer   no    0.616 0.789   14      433      [0.397, 0.32, 0.395]
+313  usual Mac       other  bend=2.5          crooked  yes   0.650 0.776   3       243      [0.367, 0.263, 0.373]
+102  usual Mac       close  wave=40           nearer   no    -             0       6         no picture found
+102  usual Mac       close  wave=40           crooked  yes   0.736 0.811   2       149      [0.27, 0.238, 0.287]
+102  usual Mac       close  dent=6 wobble=3   nearer   no    0.461 0.461   6       137      [0.507, 0.48, 0.515]
+102  usual Mac       close  dent=6 wobble=3   crooked  yes   0.709 0.766   2       147      [0.297, 0.27, 0.3]
+314  tablet          close  wave=20           crooked  yes   at once       0       64       [0.118, 0.062, 0.128]
+315  tablet          other  bend=2.5          crooked  yes   0.803 0.849   1       101      [0.251, 0.085, 0.272]
+
+The smallest mend by itself: ../nearer/read.py with the known cells alone going on to order 5 and 6, six rounds each, before the first guess.  No search, no net.
+102  usual Mac       close  wave=12           orders   yes   0.734 0.815   2       129      [0.283, 0.246, 0.292]
+102  usual Mac       close  wave=20           orders   yes   0.733 0.751   1       113      [0.278, 0.251, 0.286]
+102  usual Mac       close  dent=6 wobble=3   orders   no    0.476 0.476   6       136      [0.459, 0.431, 0.46]
+
+How far the reader's place for a cell is from the true one, over the picture: cells, root mean square, a constant shift left out, green.  Seed 102, usual Mac.
+Taken from the pretend camera, for finding the cause only; no reader was given it.
+  step of ../nearer/read.py           wave=12  (at worst)   no bend  (at worst)
+  four sides                          0.645    1.05         0.074    0.20
+  known cells, order 2                0.500    1.34         0.018    0.08
+  known cells, order 3                0.263    2.11         0.020    0.08
+  known cells, order 4                0.248    1.96         0.024    0.07
+  own guesses, order 5                0.168    1.31         0.026    0.07
+  own guesses, order 6                0.136    1.10         0.028    0.10
+  best there could be (computed)      order 4: 0.237, 5: 0.023, 6: 0.016, 7: 0.003, 8: 0.0004
+  before the first guess, by the reader here                          wave=12: 0.035   wave=20: 0.036   wave=40: 0.041   dent=6 wobble=3: 0.062
+  before the first guess, by the smallest mend (orders 5 and 6)       wave=12: 0.037   wave=20: 0.037   wave=40: 0.547
+  (compared at 25 x 25 places; for wave=20 and wave=40 the four sides alone leave 1.03 and 2.02)
+
+Where the bits went, seed 102, by the distance from the middle (1 is the middle of a side, 1.41 a corner): share of levels wrong at the end of ../nearer/read.py's look, before the rounds
+  distance     share of the picture   no bend   wave=12   map off by, no bend and wave=12
+  0   to 0.2   0.03                   0.234     0.271     0.03  0.10
+  0.2 to 0.4   0.09                   0.211     0.314     0.02  0.17
+  0.4 to 0.6   0.16                   0.190     0.288     0.02  0.15
+  0.6 to 0.8   0.22                   0.226     0.242     0.02  0.05
+  0.8 to 1.0   0.29                   0.342     0.366     0.02  0.06
+  1.0 to 1.2   0.16                   0.481     0.516     0.04  0.08
+  1.2 to 1.41  0.05                   0.615     0.738     0.05  0.34

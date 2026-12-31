@@ -1,0 +1,10 @@
+results/first.jsonl exact likely f 1
+results/first.jsonl usual likely f 1
+results/first.jsonl usual likely f 3
+results/first.jsonl exact careful f 1
+results/first.jsonl usual careful f 3
+results/first.jsonl tablet likely f 1
+results/first.jsonl phone likely f 3
+results/first.jsonl usual careful_unsaved f 3
+results/first.jsonl exact likely i 1
+results/first.jsonl usual likely n 1

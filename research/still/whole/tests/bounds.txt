@@ -1,0 +1,55 @@
+Do the C functions stay inside their arrays?  MEASURED, on SIMULATED photos.  ../lab/bounds.py: gcc 13.3 with -fsanitize=address,undefined.  Every line with "runtime error" or "ERROR: Addr" would stand here.
+First run, with the tool as it comes: both photos ended at once for this processor (512 bits), in spots() of ../../quick/photo.c, with an address that no program could have.  Looked into: the tool lays the variables of a
+function anew in a place of its own, and gcc 13 forgets there that numbers of 512 bits need a place that can be divided by 64 (as far as I know a known fault of gcc 13).  The instruction at that spot is a load that asks for such a place (vmovaps, looked up in
+the compiled file).  With detect_stack_use_after_return=0
+that is not done, and the same photos went through without a complaint (second run).  Without instructions of 512 bits there was no complaint in the first run either.
+
+FIRST RUN
+== e, this processor
+70 functions are quick ones
+AddressSanitizer:DEADLYSIGNAL
+==29219==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x7ff1ae8d5232 bp 0x7fff75eb5620 sp 0x7fff75eb5180 T0)
+==29219==The signal is caused by a READ memory access.
+==29219==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/tmp/quick.so+0x2d5232)
+==29219==ABORTING
+exit 1
+== 9215-z100, this processor
+70 functions are quick ones
+AddressSanitizer:DEADLYSIGNAL
+==29791==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x7f4b410d5232 bp 0x7fffb0486be0 sp 0x7fffb0486740 T0)
+==29791==The signal is caused by a READ memory access.
+==29791==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/tmp/quick.so+0x2d5232)
+==29791==ABORTING
+exit 1
+== 9215-z100, without 512 bits
+70 functions are quick ones
+{'rung': 'z100', 'passes': 335, 'rounds': 6, 'photos': [{'m': 6.730412987715394, 'rung': 'z100', 'turns': 0, 'agree': 0.8130787833274629, 'errs': [0.4666356661241572, 0.17298302720297606, 0.5184840734
+read 100128 bytes, SHA-256 matches
+exit 0
+== 8003, raw, without 512 bits
+70 functions are quick ones
+1 photosites that showed a wrong number are filled in
+{'rung': 'p100', 'passes': 61, 'rounds': 3, 'photos': [{'m': 5.746447935645749, 'rung': 'p100', 'turns': 0, 'agree': 0.770590326694205, 'errs': [0.5559172285514996, 0.13089979074633806, 0.611485700999
+read 100128 bytes, SHA-256 matches
+exit 0
+
+SECOND RUN, detect_stack_use_after_return=0
+== e, this processor
+70 functions are quick ones
+{'rung': 'p100', 'passes': 25, 'rounds': 1, 'photos': [{'m': 6.249477929361271, 'rung': 'p100', 'turns': 0, 'agree': 0.862551827729544, 'errs': [0.3840967216926
+read 100128 bytes, SHA-256 matches
+exit 0
+== 9215-z100, this processor
+70 functions are quick ones
+{'rung': 'z100', 'passes': 335, 'rounds': 6, 'photos': [{'m': 6.730412987697474, 'rung': 'z100', 'turns': 0, 'agree': 0.8130787897299742, 'errs': [0.46640316205
+read 100128 bytes, SHA-256 matches
+exit 0
+== 9101, three photos of a phone, this processor
+70 functions are quick ones
+{'rung': 'p100', 'passes': 19, 'rounds': 1, 'photos': [{'m': 5.110461772177293, 'rung': 'p100', 'turns': 0, 'agree': 0.8522726975051128, 'errs': [0.491978609625
+read 100128 bytes, SHA-256 matches
+exit 0

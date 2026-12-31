@@ -1,0 +1,14 @@
+# Does the new reader do the same as the one of ../trust/ on photos that that one reads, and on some that it doesn't?  Old seeds, from the counts of ../recount/ and ../raw/.  No count.
+# Both readers get the same files.  Expected: the same numbers all the way where the old one reads.
+9014 p100 desk24 main15 1 near-main15 reader=old reader=new
+9004 p100 exact close 1 near-close reader=old reader=new
+8001 p100 usual close raw likely 1 dead=0 reader=old reader=new
+8003 p100 exact close raw careful 3 dead=0 reader=old reader=new
+8011 p100 exact main20 raw likely 1 dead=0 reader=old reader=new
+8001 k100 usual close raw likely 1 dead=0 reader=old reader=new
+9101 p100 phone close 3 near-close reader=old reader=new
+# A phone's screen from 20 cm: ../trust/ finds nothing, ../raw/read4.py read both.
+8017 p100 phone main20 raw likely 1 dead=0 reader=old reader=new
+8023 p100 phone main20 raw likely 1 dead=0 reader=new
+# The photo on which the old one hung for half an hour.
+8002 p100 usual close raw likely 1 bendlike=15pro dead=0 reader=new

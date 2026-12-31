@@ -1,0 +1,11 @@
+# The checker's second list, written down on 25 December 2026 before any line of it was run.  At that time two lines of check.jobs were done (8501 and 8502, both read) and the rest was not.
+# Why: bend.txt.  ../camera.py took the numbers a 15 Pro writes down for the bend of its 0.5x camera the wrong way round (bendlike=15pro), and check.jobs has that from it.  Here they go the way
+# round that the format of the file says, as near as ../camera.py's two words can draw it (barrel=.075 barrel4=-.46): bent inwards, not outwards, towards the corners.
+# The published numbers can hardly be whole (bend.txt), so this is one more shape of bend and not surely the phone's.
+# What I expect: all four read.  The reader learns the bend from the known cells and does not care much for its sign.
+
+# H. Two holds of part A again, with nothing changed but the bend; and one likely close-up of the two other screens
+8501 p100 tablet close raw careful 3 time=.025 barrel=.075 barrel4=-.46 reader=read4
+8502 p100 exact close raw careful 3 time=.025 barrel=.075 barrel4=-.46 reader=read4
+8515 p100 usual close raw likely 1 barrel=.075 barrel4=-.46 reader=read4
+8516 p100 phone close raw likely 1 barrel=.075 barrel4=-.46 reader=read4

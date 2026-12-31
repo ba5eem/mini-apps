@@ -1,0 +1,43 @@
+COMPUTED, not tried.  The share of its bits the code could carry: by a plain reader / at best.  p100 needs .668
+
+close, likely lens, 0.2 mm and 5.8 camera pixels a cell, a hand of 5 mm a second
+open for (s)   1 photo       3 photos      6 photos      white fills   smear in cells
+1/120          0.98 / 1.00   1.00 / 1.00   1.00 / 1.00   0.15          0.21
+1/60           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   0.30          0.42
+1/40           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   0.45          0.62
+1/25           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   0.72          1.00
+
+close, careful lens, 0.2 mm and 5.8 camera pixels a cell, a hand of 5 mm a second
+open for (s)   1 photo       3 photos      6 photos      white fills   smear in cells
+1/120          0.74 / 0.87   0.85 / 0.97   0.91 / 1.00   0.10          0.21
+1/60           0.81 / 0.94   0.91 / 1.00   0.95 / 1.00   0.20          0.42
+1/40           0.84 / 0.97   0.93 / 1.00   0.97 / 1.00   0.30          0.62
+1/25           0.86 / 0.99   0.94 / 1.00   0.97 / 1.00   0.48          1.00
+
+main13p, likely lens, 0.2745 mm and 5.3 camera pixels a cell, a hand of 5 mm a second
+open for (s)   1 photo       3 photos      6 photos      white fills   smear in cells
+1/120          1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   0.50          0.15
+1/60           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   1.01          0.30   too bright: clipped
+1/40           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   1.51          0.46   too bright: clipped
+1/25           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   2.42          0.73   too bright: clipped
+
+main13p, careful lens, 0.2745 mm and 5.3 camera pixels a cell, a hand of 5 mm a second
+open for (s)   1 photo       3 photos      6 photos      white fills   smear in cells
+1/120          0.99 / 1.00   1.00 / 1.00   1.00 / 1.00   0.34          0.15
+1/60           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   0.67          0.30
+1/40           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   1.01          0.46   too bright: clipped
+1/25           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   1.61          0.73   too bright: clipped
+
+main20, likely lens, 0.2 mm and 2.75 camera pixels a cell, a hand of 5 mm a second
+open for (s)   1 photo       3 photos      6 photos      white fills   smear in cells
+1/120          0.97 / 1.00   1.00 / 1.00   1.00 / 1.00   0.39          0.21
+1/60           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   0.79          0.42
+1/40           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   1.18          0.62   too bright: clipped
+1/25           1.00 / 1.00   1.00 / 1.00   1.00 / 1.00   1.89          1.00   too bright: clipped
+
+main20, careful lens, 0.2 mm and 2.75 camera pixels a cell, a hand of 5 mm a second
+open for (s)   1 photo       3 photos      6 photos      white fills   smear in cells
+1/120          0.58 / 0.78   0.68 / 0.93   0.74 / 1.00   0.26          0.21
+1/60           0.64 / 0.87   0.74 / 1.00   0.81 / 1.00   0.52          0.42
+1/40           0.67 / 0.92   0.77 / 1.00   0.84 / 1.00   0.79          0.62
+1/25           0.68 / 0.97   0.78 / 1.00   0.85 / 1.00   1.26          1.00   too bright: clipped

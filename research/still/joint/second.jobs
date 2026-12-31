@@ -1,0 +1,23 @@
+# The second list.  Written down on 26 December 2026 before any line of it was run, after count.jobs and same.jobs were done.  Every line is run once and reported.
+# Why: in the count the joint reader read 14 of 17 holds with the old code p100 and 16 of 17 with z100.  The two that made the difference (9209, 9215) were near the limit, and one try each may be luck.
+# To take the better reader costs nothing.  To take the new code means that every code printed or shown so far is of another size.  So: does z100 add anything where it is close?
+# Both sizes with the joint reader (way "new"), the same hold, light and noise.  Fresh seeds, and only the hard kinds, where one photo is about at the limit.
+# What I expect: z100 is read in 1 or 2 of the 6 holds where p100 is not, and never the other way round.  Phones at 2.2: hardly any.  In all p100 1 or 2 of 6, z100 3 of 6.
+
+# A usual Mac, softer colour, one photo
+new 9218 p100 usual close 1 near-close colour=2.2
+new 9218 z100 usual close 1 near-close colour=2.2
+new 9219 p100 usual close 1 near-close colour=2.2
+new 9219 z100 usual close 1 near-close colour=2.2
+new 9220 p100 usual close 1 near-close colour=2.2
+new 9220 z100 usual close 1 near-close colour=2.2
+
+# A phone, softer colour, one photo
+new 9221 p100 phone close 1 near-close colour=2.2
+new 9221 z100 phone close 1 near-close colour=2.2
+new 9222 p100 phone close 1 near-close colour=2.2
+new 9222 z100 phone close 1 near-close colour=2.2
+
+# An exact Mac with a quarter of the light, one photo
+new 9223 p100 exact close 1 near-close nits=50
+new 9223 z100 exact close 1 near-close nits=50

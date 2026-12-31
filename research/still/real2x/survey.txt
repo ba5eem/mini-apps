@@ -1,0 +1,28 @@
+MEASURED from real photos.  Softness in pixels of the file, photosite included.  Only photos with 8 clean edges or more.
+"sharpest tenth": the 10th percentile of the edges in a photo.  Then the middle photo of the group, and the range from the 10th to the 90th percentile of its photos.
+"all edges": the 10th percentile of every clean edge of the group, put together, and how many there are.
+
+group                      phone              kind            pixels photos used | sharpest tenth: middle photo (range) | best photo | all edges 10% (n)  middle edge | overshoot | sharpest tenth in 12-megapixel pixels of the same view
+13PM indoors 12MP          iPhone 13 Pro Max  processed    4032x3024    9    4  |        0.46 (0.34 to 0.97)          |    0.29    |   0.44 (83)  0.68         | 0.09      | 0.46
+14 Pro tray 30 cm 1x       iPhone 14 Pro      processed    4032x3024    7    6  |        0.51 (0.38 to 0.84)          |    0.37    |   0.42 (134)  0.75         | 0.01      | 0.51
+14 Pro tray 60 cm 2x       iPhone 14 Pro      processed    4032x3024    7    5  |        0.60 (0.55 to 0.73)          |    0.53    |   0.57 (90)  0.71         | 0.04      | 0.60
+15PM close, enlarged 2x    iPhone 15 Pro Max  processed    4032x3024    8    1  |        1.79 (1.79 to 1.79)          |    1.79    |   1.79 (11)  1.91         | 0.00      | 1.79
+15PM markers 55 cm 1x      ?                  processed     7 photos, none with 8 clean edges
+17 Pro indoors 24MP        iPhone 17 Pro      processed    5712x4284    9    7  |        0.47 (0.36 to 0.66)          |    0.32    |   0.44 (319)  0.71         | 0.07      | 0.33
+17PM grass, one place, 1x  iPhone 17 Pro Max  processed     1 photos, none with 8 clean edges
+17PM plants 1.99x          iPhone 17 Pro Max  processed    4032x2268   12   10  |        0.83 (0.53 to 1.33)          |    0.45    |   0.63 (238)  1.28         | 0.00      | 0.83
+17PM plants 1x             iPhone 17 Pro Max  processed    4032x2268   11    7  |        0.76 (0.66 to 1.13)          |    0.63    |   0.69 (299)  1.03         | 0.00      | 0.76
+17PM plants 2x             iPhone 17 Pro Max  processed    4032x2268   30   11  |        0.69 (0.61 to 0.79)          |    0.53    |   0.69 (225)  0.81         | 0.02      | 0.69
+48MP ProRAW                iPhone 14 Pro Max  proraw       8064x6048    1    1  |        1.54 (1.54 to 1.54)          |    1.54    |   1.55 (18)  1.62         | 0.00      | 0.77
+48MP ProRAW                iPhone 16 Pro Max  proraw       8064x6048    3    3  |        1.25 (1.23 to 1.27)          |    1.23    |   1.25 (86)  1.60         | 0.00      | 0.62
+48MP ordinary              iPhone 14 Pro Max  processed    8064x6048    3    2  |        0.46 (0.45 to 0.48)          |    0.45    |   0.45 (239)  0.54         | 0.02      | 0.23
+48MP ordinary              iPhone 16 Pro Max  processed     1 photos, none with 8 clean edges
+48MP ordinary              iPhone 17 Pro Max  processed    8064x6048    2    1  |        0.43 (0.43 to 0.43)          |    0.43    |   0.44 (8)  0.51         | 0.10      | 0.22
+buildings 24MP             iPhone 14 Pro      processed     2 photos, none with 8 clean edges
+buildings 24MP             iPhone 17 Pro      processed    5712x4284    8    5  |        0.42 (0.36 to 0.46)          |    0.35    |   0.40 (99)  0.48         | 0.07      | 0.30
+buildings 24MP             iPhone 17          processed    5712x4284   20   14  |        0.45 (0.41 to 0.53)          |    0.39    |   0.43 (438)  0.55         | 0.10      | 0.32
+raw 12MP rooms and streets iPhone 11          raw          4032x3024    5    5  |        0.95 (0.72 to 1.25)          |    0.69    |   0.78 (447)  1.09         | 0.00      | 0.95
+raw 12MP rooms and streets iPhone 13 Pro      raw          4032x3024   19   13  |        0.95 (0.66 to 2.02)          |    0.58    |   0.72 (607)  1.17         | 0.00      | 0.95
+raw 12MP rooms and streets iPhone 13          raw          4032x3024    2    1  |        0.82 (0.82 to 0.82)          |    0.82    |   0.82 (103)  1.04         | 0.00      | 0.82
+raw 12MP rooms and streets iPhone 7           raw          4032x3024    2    2  |        1.23 (0.98 to 1.48)          |    0.92    |   0.98 (38)  1.55         | 0.00      | 1.23
+raw 12MP rooms and streets iPhone XR          raw          4032x3024    2    1  |        1.31 (1.31 to 1.31)          |    1.31    |   1.31 (61)  1.72         | 0.00      | 1.31

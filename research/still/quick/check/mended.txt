@@ -1,0 +1,10 @@
+The two holes of bounds.txt, before and after the mend.  26 December 2026.  SIMULATED photo (the easy one of ../README.md); how it ends is MEASURED.
+check/mended.py puts one number that is none into the places right before the C function is called.
+
+                 with the mend                              without it (the two new lines of quick.py taken out)
+none             read, right bytes, 17.3 s                  -
+spots8           read, right bytes (spoilt 8 times)         signal 11 after "first guesses"
+pixels_of        read, right bytes, 41.3 s (spoilt once;    signal 11 after "error-correcting code: does not hold"
+                 the old function takes the pixels out)
+
+A file of 3,000 random bytes called .jpg: "not read: UnidentifiedImageError, cannot identify image file", exit 1.

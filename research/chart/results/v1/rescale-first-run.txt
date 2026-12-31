@@ -1,0 +1,18 @@
+The first run of rescale.py, 22 December 2026.  KEPT AS A WRONG TURN: its last row is wrong.
+
+The second pair was photographed with 7 camera pixels to a cell at the usual setting, on the same 12-megapixel
+sensor.  At the exact setting the picture is 1.15 times bigger, 8 camera pixels to a cell, and no longer fitted:
+a corner of it was outside the photo.  check.py scored the cells that were not there as if they were, and read
+7.77 bits a cell where a bigger picture should read more, not less.  check.py now leaves out cells that are not
+well inside the photo and says how much of the picture it used; that same photo then read 11.92 bits a cell from
+96% of the picture.  rescale.py now gives the second pair a sensor with twice the pixels each way, so both
+pictures fit.  The run that replaced this one is rescale.txt.  The first two rows were right and did not change.
+
+What a Mac's re-scaling might cost.  SIMULATION ONLY, with a guess at how a Mac blends pixels.
+
+                                            setting   camera pixels         64    512  4,096    best    KB     few: best    KB
+                                                          to a cell
+nearer the limit of a 12-megapixel photo    usual              3.99       5.85   6.95   6.95    6.95    96          6.51    89
+                                            exact              4.58       6.00   8.93  10.48   10.48   144          9.97   137
+with twice the camera pixels                usual              6.99       6.00   8.38   9.13    9.13   125          8.73   120
+                                            exact              8.03       5.04   6.15   7.77    7.77   107          6.28    86

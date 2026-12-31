@@ -1,0 +1,38 @@
+# DOES THE MENDED READER (../read.py) DO AS WELL ON A DESK MONITOR AND A TV AS ../../reader/?  Written down on 25 December 2026, before any line of it was run.  SIMULATED photos.
+# READER SEED RUNG SCREEN CAMERA PHOTOS words, for ../../desk/trial.py, which makes the same photo again from the same seed and words, byte for byte.
+# Known when this was written: how ../../reader/ did on the lines with seeds of ../../desk/count.jobs (../../desk/count.jsonl).  Nothing of ../read.py on any screen of ../../desk/.
+# Expected: every line that ../../reader/ read is read.  An ordinary photo with fewer than 5.2 camera pixels to a cell is judged the old way, so most should come out about the same.
+# If one is lost, ../read.py is not named for monitors.
+#
+# The eight photos from 20 cm with all flaws: the hardest that ../../reader/ read, after 2 to 6 slow rounds
+trust 3011 p100 desk24 main20 1 all cheap
+trust 3012 p100 desk24 main20 1 all cheap
+trust 3013 p100 desk24 main20 1 all cheap
+trust 3014 p100 desk24 main20 1 all cheap
+trust 3031 p100 desk27 main20 1 all cheap
+trust 3032 p100 desk27 main20 1 all cheap
+trust 3033 p100 desk27 main20 1 all cheap
+trust 3034 p100 desk27 main20 1 all cheap
+# Two from 15 cm, read at the first look
+trust 3021 p100 desk24 main15 1 all cheap
+trust 3041 p100 desk27 main15 1 all cheap
+# TVs: two that were read, two that were not
+trust 3054 p100 tv43x4 main20 1 all tvpc
+trust 3059 p100 tv43x4 main20 1 all tv
+trust 3051 p100 tv43 main20 1 all tvpc
+trust 3053 p100 tv43 main15 1 all tvpc
+# A 27-inch monitor with smaller pixels: one read, two not
+trust 3092 p100 desk27q main15 1 all cheap
+trust 3091 p100 desk27q main20 1 all cheap
+trust 3093 p100 desk27q main20 1 all cheap
+# Fresh photos, for both readers
+desk 3701 p100 desk24 main20 1 all cheap
+trust 3701 p100 desk24 main20 1 all cheap
+desk 3702 p100 desk24 main20 1 all cheap
+trust 3702 p100 desk24 main20 1 all cheap
+desk 3703 p100 desk27 main20 1 all cheap
+trust 3703 p100 desk27 main20 1 all cheap
+desk 3704 k100 desk24 main20 1 all cheap
+trust 3704 k100 desk24 main20 1 all cheap
+desk 3705 p100 desk24 main20 3 all cheap
+trust 3705 p100 desk24 main20 3 all cheap

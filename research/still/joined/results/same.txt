@@ -1,0 +1,6 @@
+pixels.c gather 4.33 s times 0.06 s window 0.07 s
+numpy    gather 8.09 s times 0.46 s window 1.41 s
+gather G: furthest apart 3.7e-07 of the biggest ok
+gather z: furthest apart 3.6e-07 of the biggest ok
+times: furthest apart 6.5e-07 of the biggest ok
+window: furthest apart 6.6e-06 of the biggest ok

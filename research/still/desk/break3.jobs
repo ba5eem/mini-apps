@@ -1,0 +1,13 @@
+# Written down when all lines of break.jobs but the last two (cut=1, and the softer lens) were in, and before any line of this list was run.  The same hold, 3201.
+# These had not been read: pairs=.3, pairsall=1, halves=1, chroma=2, sharp=.2, over=1.03.  Smaller ones where a smaller one makes sense:
+3201 p100 desk24 main20 1 all pairs=.1
+3201 p100 desk24 main20 1 all pairs=.2
+3201 p100 desk24 main20 1 all sharp=.1
+3201 p100 desk24 main20 1 all mid=1.35 side=2.025
+# and the same flaws with the camera that has more pixels to a cell
+3201 p100 desk24 main15 1 all pairs=.3
+3201 p100 desk24 main15 1 all halves=1
+3201 p100 desk24 main15 1 all sharp=.2
+3201 p100 desk24 main15 1 all cut=1
+3201 p100 desk24 main15 1 all mid=1.5 side=2.25
+3201 p100 desk24 main15 1 all mid=1.8 side=2.7

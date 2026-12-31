@@ -1,0 +1,19 @@
+MEASURED: raw photos, my own slanted-edge reading (ownedge.py), as --blur.  Sharpest tenth/quarter/half of the clean edges.
+xs, i8: raw.pixls.us.  The rest: a random 14 of Zenodo 7627409 (iPhone raw photos, CC BY 4.0), not picked for sharpness.
+The focal length matters: 1519ee5c9a, 1f82d7a8ec and b5bbda0df7 are the 77 mm camera; the others with a reading are the main camera.
+xs.dng                         all 0.00/0.67/0.86 (102)  middle 0.69/0.76/0.85 (40)  corners -  contrast left at 0.15: best tenth 1.20, half 0.70  overshoot 5% 
+i8.dng                         all 0.94/1.09/1.47 (171)  middle 0.72/0.98/1.14 (100)  corners 1.38/1.47/1.54 (25)  contrast left at 0.15: best tenth 0.65, half 0.37  overshoot 3% 
+020f348ff3.dng                 4 clean edges, too few 
+1519ee5c9a.dng                 all 1.94/1.98/2.18 (11)  middle -  corners -  contrast left at 0.15: best tenth 0.18, half 0.12  overshoot 5% 
+1d3a0dd441.dng                 all 0.74/0.89/1.07 (255)  middle 0.59/0.78/0.91 (126)  corners 0.95/1.24/1.35 (14)  contrast left at 0.15: best tenth 0.76, half 0.58  overshoot 5% 
+1df4d2b32c.dng                 all 0.84/0.87/0.88 (8)  middle -  corners -  contrast left at 0.15: best tenth 0.71, half 0.68  overshoot 7% 
+1f82d7a8ec.dng                 all 0.88/1.20/1.37 (49)  middle -  corners 0.81/1.31/1.37 (30)  contrast left at 0.15: best tenth 0.68, half 0.42  overshoot 5% 
+1f9f21ea63.dng                 all 1.70/2.05/2.37 (159)  middle 1.56/1.83/2.52 (12)  corners 1.96/2.35/2.44 (62)  contrast left at 0.15: best tenth 0.27, half 0.08  overshoot 4% 
+3efa865a7d.dng                 6 clean edges, too few 
+4bbd1b68f4.dng                 all 0.87/0.99/1.15 (202)  middle 0.87/1.02/1.20 (65)  corners 1.12/1.14/1.19 (49)  contrast left at 0.15: best tenth 0.69, half 0.54  overshoot 2% 
+50c29189d6.dng                 0 clean edges, too few 
+64b449f1c8.dng                 all 0.83/1.41/2.03 (228)  middle 0.77/0.93/1.78 (70)  corners 1.51/1.76/1.89 (16)  contrast left at 0.15: best tenth 0.71, half 0.15  overshoot 5% 
+9951e52304.dng                 0 clean edges, too few 
+b5bbda0df7.dng                 all 1.92/2.08/2.27 (115)  middle 1.67/1.91/2.09 (21)  corners 1.98/2.07/2.27 (17)  contrast left at 0.15: best tenth 0.19, half 0.10  overshoot 7% 
+bda9e1a3ad.dng                 0 clean edges, too few 
+d144dc260d.dng                 all 0.46/0.84/1.05 (78)  middle 0.73/0.81/0.99 (23)  corners -  contrast left at 0.15: best tenth 0.88, half 0.59  overshoot 5% 

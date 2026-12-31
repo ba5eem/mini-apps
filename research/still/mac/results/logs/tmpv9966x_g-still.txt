@@ -1,0 +1,39 @@
+{"screen": "usual", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 1, "rule": "-", "reader": "still", "verdict": "not read", "rounds": 6, "one_by_one": [0.6055], "together": [], "through_pixels": [], "seconds": 97, "photo": "tmpv9966x_g"}
+    1.6 s  opened 4032 x 3024, ordinary photo
+    5.2 s  frame: 2.90 camera pixels to a cell, sides fit to 0.023 cells: code f, 0 quarter turns, known cells agree 0.918
+    6.0 s  places, order 2: moved 0.0476 cells, left over [0.104, 0.069, 0.114]
+    7.1 s  places, order 2: moved 0.0084 cells, left over [0.1, 0.069, 0.104]
+    7.8 s  places, order 2: moved 0.0011 cells, left over [0.1, 0.069, 0.104]
+    8.6 s  places, order 3: moved 0.0043 cells, left over [0.1, 0.069, 0.104]
+    9.5 s  places, order 3: moved 0.0005 cells, left over [0.1, 0.069, 0.104]
+   10.2 s  places, order 4: moved 0.0043 cells, left over [0.1, 0.069, 0.104]
+   11.1 s  places, order 4: moved 0.0012 cells, left over [0.1, 0.069, 0.104]
+   14.4 s  first guesses: known cells wrong [0.415, 0.235, 0.415]
+   20.8 s  places, order 5: moved 0.0070 cells, left over [0.063, 0.043, 0.065]
+   23.8 s  places, order 5: moved 0.0013 cells, left over [0.063, 0.043, 0.065]
+   28.3 s  again: known cells wrong [0.422, 0.258, 0.423]
+   35.4 s  places, order 6: moved 0.0053 cells, left over [0.062, 0.041, 0.064]
+   38.5 s  places, order 6: moved 0.0009 cells, left over [0.062, 0.041, 0.064]
+   44.2 s  again: known cells wrong [0.428, 0.271, 0.432]
+   49.2 s  error-correcting code: does not hold; SHA-256 does not match
+   54.5 s  a repeat of 0.2588 cycles a cell stands out 7.9 times: used
+carried: 0.5916 (rate 0.7)
+carried: 0.6055 (rate 0.7)
+   72.3 s  error-correcting code: does not hold; SHA-256 does not match
+   72.3 s  round 1: 45.6% of the bits are still unsure
+carried: 0.6078 (rate 0.7)
+   77.4 s  error-correcting code: does not hold; SHA-256 does not match
+   77.4 s  round 2: 46.6% of the bits are still unsure
+carried: 0.6110 (rate 0.7)
+   82.3 s  error-correcting code: does not hold; SHA-256 does not match
+   82.3 s  round 3: 45.4% of the bits are still unsure
+carried: 0.6109 (rate 0.7)
+   87.2 s  error-correcting code: does not hold; SHA-256 does not match
+   87.2 s  round 4: 45.4% of the bits are still unsure
+carried: 0.6115 (rate 0.7)
+   91.9 s  error-correcting code: does not hold; SHA-256 does not match
+   91.9 s  round 5: 45.3% of the bits are still unsure
+carried: 0.6117 (rate 0.7)
+   96.8 s  error-correcting code: does not hold; SHA-256 does not match
+   96.8 s  round 6: 45.2% of the bits are still unsure
+{'m': 2.895294205644483, 'rung': 'f', 'turns': 0, 'agree': 0.9177899518233845, 'errs': [0.4280399906998372, 0.2712159962799349, 0.4316438037665659], 'passes': 175, 'rounds': 6, 'seconds': 96.8}

@@ -1,0 +1,39 @@
+# Written on 26 December 2026 before any line of it was run, and before the reader had seen one half-real photo.  All HALF REAL (near-...: simulated).  Reader: ../joint/read.py.  The numbers 9201 to 9213 are holds that
+# E79 has counted with the pretend camera (near.py): there the new way read 9201 to 9205 and 9213 (9213 with colour=2.2) from one photo, 9211 is one of its monitors.
+#
+# WHAT I EXPECT.  A half-real photo leaves 1.6 to 2 times as much unexplained in brightness as near.py's does on the same picture and hold, in colour 1.7 to 1.9 times (kind=likely puts in three quarters of it).
+# Outwards it is up to 1.5 pixels softer at the corners than near.py's, across 1 to 1.5 sharper.  near.py's photos are read with little to spare (3 to 7 rounds).  So:
+#   one photo, likely: no on most (I bet 1 of 5 or fewer).  three photos, likely: yes.  harsh: no with one, no or barely with three.  kind: about even.
+#   left=0 (only the measured lens): yes, for the finer weights can follow it.  sides=0 (only the measured noise): no.  The noise is what hurts.
+#   exact Mac (15 % bigger cells): yes.   monitor 1x, 14 Pro: yes; XR and 13: yes.
+#   "WRONG" (bytes given out that are not the true ones): never.
+
+# the same hold through near.py, as a check of this way of trying
+9201 usual near-close likely 1
+# close-up, one photo
+9201 usual close likely 1
+9202 usual close likely 1
+9203 usual close likely 1
+9204 usual close likely 1
+9205 phone close likely 1
+9213 exact close likely 1
+# which of the two hurts
+9201 usual close likely 1 left=0
+9201 usual close likely 1 sides=0
+# three photos
+9201 usual close likely 3
+9205 phone close likely 3
+# better and worse
+9201 usual close kind 1
+9202 usual close kind 1
+9201 usual close harsh 1
+9201 usual close harsh 3
+# the 13 Pro Max's sides (a guess at this distance)
+9201 usual close13 likely 3
+# a monitor from 15 cm with the 1x camera
+9211 desk24 main likely 1
+9212 desk24 main likely 1
+9211 desk24 main13 likely 1
+9211 desk24 main harsh 1
+
+# NOTE while it ran: after the first two lines the order was changed, so that the lines that tell what hurts came first (left=0, sides=0, kind, main, three photos, exact).  The lines are the same.

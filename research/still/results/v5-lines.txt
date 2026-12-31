@@ -1,0 +1,137 @@
+i 131265 dng 1 --sub 2 --m 3.3 --blur 1.0 | READ  11 
+i 131265 dng 2 --sub 2 --m 3.3 --blur 1.0 | READ  12 
+i 131265 dng 3 --sub 2 --m 3.3 --blur 1.0 | READ  11 
+i 131265 heic 1 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  98 
+g 110296 dng 1 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 | not read  375 
+e 92876 heic 1 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 | not read  375 
+f 101586 dng 1 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 | READ  53 
+i 131265 heic 2 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  92 
+i 131265 dng 1 --sub 2 --m 3.3 --blur 1.5 | not read  375 
+f 101586 dng 2 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 | READ  57 
+n 85133 heic 1 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 | READ  52 
+f 101586 dng 3 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 | READ  53 
+h 117070 dng 1 --sub 2 --m 3.3 --blur 1.5 | READ  105 
+i 131265 heic 3 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  93 
+n 85133 heic 2 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 | READ  53 
+h 117070 dng 2 --sub 2 --m 3.3 --blur 1.5 | READ  105 
+e 92876 dng 1 --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 | not read  375 
+h 117070 dng 3 --sub 2 --m 3.3 --blur 1.5 | READ  103 
+h 117070 heic 1 --sub 2 --m 3.3 --blur 1.5 --contrast 0.8 | not read  375 
+n 85133 heic 3 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 | READ  51 
+n 85133 dng 1 --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 | not read  375 
+f 101586 dng 1 --sub 2 --m 3.3 --blur 2.0 | not read  175 
+g 110296 heic 1 --sub 2 --m 3.3 --blur 1.5 --contrast 0.8 | READ  67 
+d 77391 dng 1 --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 | READ  47 
+n 85133 heic 1 --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 --contrast 0.8 | not read  375 
+d 77391 dng 2 --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 | READ  47 
+e 92876 dng 1 --sub 2 --m 3.3 --blur 2.0 | not read  375 
+g 110296 heic 2 --sub 2 --m 3.3 --blur 1.5 --contrast 0.8 | READ  66 
+d 77391 dng 3 --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 | READ  47 
+n 85133 dng 1 --sub 2 --m 3.3 --blur 2.0 | READ  146 
+d 77391 heic 1 --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 --contrast 0.8 | READ  136 
+g 110296 heic 3 --sub 2 --m 3.3 --blur 1.5 --contrast 0.8 | READ  68 
+n 85133 dng 2 --sub 2 --m 3.3 --blur 2.0 | READ  147 
+d 77391 heic 2 --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 --contrast 0.8 | READ  128 
+e 92876 heic 1 --sub 2 --m 3.3 --blur 2.0 --contrast 0.8 | not read  375 
+d 77391 dng 1 --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 | not read  175 
+n 85133 dng 3 --sub 2 --m 3.3 --blur 2.0 | READ  151 
+m 67713 dng 1 --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 | not read  375 
+d 77391 heic 3 --sub 2 --m 2.9 --blur 1.5 --rescale 0.8707 --contrast 0.8 | READ  129 
+i 131265 dng 1 --sub 2 --m 3.3 --blur 0.7 | READ  10 
+m 67713 heic 1 --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 --contrast 0.8 | not read  300 
+n 85133 heic 1 --sub 2 --m 3.3 --blur 2.0 --contrast 0.8 | not read  375 
+i 131265 dng 2 --sub 2 --m 3.3 --blur 0.7 | READ  9 
+c 58035 dng 1 --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 | not read  375 
+i 131265 dng 3 --sub 2 --m 3.3 --blur 0.7 | READ  10 
+b 38679 dng 1 --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 | READ  34 
+d 77391 heic 1 --sub 2 --m 3.3 --blur 2.0 --contrast 0.8 | READ  63 
+c 58035 heic 1 --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 --contrast 0.8 | not read  375 
+b 38679 dng 2 --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 | READ  34 
+d 77391 heic 2 --sub 2 --m 3.3 --blur 2.0 --contrast 0.8 | READ  63 
+b 38679 dng 3 --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 | READ  34 
+b 38679 heic 1 --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 --contrast 0.8 | READ  39 
+i 131265 heic 1 --sub 2 --m 3.3 --blur 0.7 --contrast 0.8 | not read  375 
+d 77391 heic 3 --sub 2 --m 3.3 --blur 2.0 --contrast 0.8 | READ  63 
+h 117070 heic 1 --sub 2 --m 3.3 --blur 0.7 --contrast 0.8 | READ  16 
+b 38679 heic 2 --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 --contrast 0.8 | READ  37 
+g 110296 dng 1 --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 | not read  375 
+h 117070 heic 2 --sub 2 --m 3.3 --blur 0.7 --contrast 0.8 | READ  16 
+f 101586 dng 1 --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 | READ  43 
+b 38679 heic 3 --sub 2 --m 2.9 --blur 2.0 --rescale 0.8707 --contrast 0.8 | READ  37 
+f 101586 heic 1 --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 --contrast 0.8 | not read  375 
+f 101586 dng 2 --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 | READ  43 
+h 117070 heic 3 --sub 2 --m 3.3 --blur 0.7 --contrast 0.8 | READ  16 
+i 131265 dng 1 --sub 2 --m 3.3 --blur 1.3 | READ  89 
+f 101586 dng 3 --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 | READ  43 
+i 131265 dng 2 --sub 2 --m 3.3 --blur 1.3 | READ  88 
+e 92876 heic 1 --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 --contrast 0.8 | not read  375 
+i 131265 dng 3 --sub 2 --m 3.3 --blur 1.3 | READ  88 
+f 101586 dng 1 --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707 | not read  375 
+i 131265 heic 1 --sub 2 --m 3.3 --blur 1.3 --contrast 0.8 | not read  375 
+n 85133 heic 1 --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 --contrast 0.8 | READ  46 
+e 92876 dng 1 --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707 | READ  114 
+h 117070 heic 1 --sub 2 --m 3.3 --blur 1.3 --contrast 0.8 | READ  83 
+e 92876 dng 2 --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707 | READ  113 
+e 92876 heic 1 --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707 --contrast 0.8 | not read  375 
+n 85133 heic 2 --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 --contrast 0.8 | READ  50 
+e 92876 dng 3 --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707 | READ  117 
+h 117070 heic 2 --sub 2 --m 3.3 --blur 1.3 --contrast 0.8 | READ  83 
+n 85133 heic 1 --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707 --contrast 0.8 | READ  161 
+n 85133 heic 3 --sub 2 --m 2.9 --blur 0.7 --rescale 0.8707 --contrast 0.8 | READ  47 
+m 67713 dng 1 --sub 2 --m 3.3 --blur 2.5 | not read  375 
+h 117070 heic 3 --sub 2 --m 3.3 --blur 1.3 --contrast 0.8 | READ  81 
+c 58035 dng 1 --sub 2 --m 3.3 --blur 2.5 | not read  375 
+n 85133 heic 2 --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707 --contrast 0.8 | READ  197 
+m 67713 heic 1 --sub 2 --m 3.3 --blur 2.5 --contrast 0.8 | not read  275 
+b 38679 dng 1 --sub 2 --m 3.3 --blur 2.5 | READ  35 
+c 58035 dng 1 --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 | not read  175 
+b 38679 dng 2 --sub 2 --m 3.3 --blur 2.5 | READ  35 
+n 85133 heic 3 --sub 2 --m 2.9 --blur 1.3 --rescale 0.8707 --contrast 0.8 | READ  156 
+b 38679 dng 1 --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 | not read  375 
+c 58035 heic 1 --sub 2 --m 3.3 --blur 2.5 --contrast 0.8 | not read  375 
+b 38679 dng 3 --sub 2 --m 3.3 --blur 2.5 | READ  35 
+a 24162 dng 1 --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 | READ  40 
+c 58035 heic 1 --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 --contrast 0.8 | not read  175 
+a 24162 dng 2 --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 | READ  41 
+c 58035 dng 1 --sub 2 --m 3.3 --blur 3.0 | not read  175 
+b 38679 heic 1 --sub 2 --m 3.3 --blur 2.5 --contrast 0.8 | READ  40 
+a 24162 dng 3 --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 | READ  41 
+b 38679 dng 1 --sub 2 --m 3.3 --blur 3.0 | not read  375 
+b 38679 heic 2 --sub 2 --m 3.3 --blur 2.5 --contrast 0.8 | READ  38 
+b 38679 heic 1 --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 --contrast 0.8 | not read  375 
+a 24162 dng 1 --sub 2 --m 3.3 --blur 3.0 | READ  42 
+a 24162 dng 2 --sub 2 --m 3.3 --blur 3.0 | READ  40 
+b 38679 heic 1 --sub 2 --m 3.3 --blur 3.0 --contrast 0.8 | not read  375 
+b 38679 heic 3 --sub 2 --m 3.3 --blur 2.5 --contrast 0.8 | READ  38 
+a 24162 heic 1 --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 --contrast 0.8 | READ  50 
+a 24162 dng 3 --sub 2 --m 3.3 --blur 3.0 | READ  40 
+a 24162 dng 1 --sub 2 --m 3.3 --blur 3.5 | READ  226 
+a 24162 heic 1 --sub 2 --m 3.3 --blur 3.0 --contrast 0.8 | READ  49 
+a 24162 heic 2 --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 --contrast 0.8 | READ  50 
+a 24162 dng 2 --sub 2 --m 3.3 --blur 3.5 | READ  226 
+a 24162 heic 1 --sub 2 --m 3.3 --blur 3.5 --contrast 0.8 | not read  375 
+a 24162 heic 2 --sub 2 --m 3.3 --blur 3.0 --contrast 0.8 | READ  48 
+a 24162 dng 3 --sub 2 --m 3.3 --blur 3.5 | READ  231 
+a 24162 heic 3 --sub 2 --m 2.9 --blur 2.5 --rescale 0.8707 --contrast 0.8 | READ  51 
+f 101586 heic 101 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  6 
+f 101586 dng 101 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 | READ  53 
+a 24162 heic 3 --sub 2 --m 3.3 --blur 3.0 --contrast 0.8 | READ  51 
+f 101586 heic 102 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  6 
+f 101586 dng 102 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 | READ  56 
+f 101586 heic 103 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  6 
+f 101586 dng 103 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 | READ  55 
+f 101586 dng 104 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 | READ  56 
+f 101586 heic 104 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  6 
+f 101586 heic 105 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  7 
+f 101586 dng 105 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 | READ  57 
+f 101586 dng 106 --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 | READ  56 
+f 101586 heic 106 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  5 
+f 101586 jpg 111 --desk --tilt 7 5 --rotate -4 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  23 
+f 101586 heic 111 --rotate 88 --tilt -6 8 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  6 
+f 101586 jpg 112 --desk --tilt 7 5 --rotate -4 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  23 
+f 101586 heic 112 --rotate 88 --tilt -6 8 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  6 
+f 101586 jpg 113 --desk --tilt 7 5 --rotate -4 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  22 
+f 101586 heic 113 --rotate 88 --tilt -6 8 --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 | READ  6 
+f 101586 heic 111 3 photos --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 | READ  112 
+f 101586 heic 112 3 photos --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 | READ  114 
+f 101586 heic 113 3 photos --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8 | READ  96 

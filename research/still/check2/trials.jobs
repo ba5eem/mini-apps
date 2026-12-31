@@ -1,0 +1,25 @@
+claims.txt i 1 heic -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8
+claims.txt f 3 heic -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+claims.txt e 1 heic -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+harsher.txt e 1 heic -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8 --quality 60
+claims.txt i 1 heic -- --sub 2 --m 6.6 --blur 2.0 --noise 0.04 --contrast 0.8
+harsher.txt e 1 heic disc=1 -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8 --quality 60
+harsher.txt i 1 heic disc=1 -- --sub 2 --m 3.3 --blur 1.0 --contrast 0.8 --quality 60
+harsher.txt i 1 heic disc=1 quad=1 -- --sub 2 --m 6.6 --blur 2.0 --noise 0.04 --contrast 0.8 --quality 60
+harsher.txt m 1 heic disc=1 -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8 --quality 60
+harsher.txt g 1 heic disc=1 -- --sub 2 --m 3.3 --contrast 0.8 --quality 60 --blur 1.0
+claims.txt f 1 heic -- --sub 2 --m 6.0 --blur 1.5 --noise 0.04 --rescale 0.8707 --contrast 0.8
+harsher.txt d 1 heic disc=1 -- --sub 2 --m 6.6 --noise 0.04 --contrast 0.8 --quality 60 --blur 3.5
+harsher.txt f 1 heic disc=1 red=1.2 blue=1.4 quad=1 clean=1 -- --sub 2 --m 6.6 --noise 0.04 --contrast 0.8 --quality 60 --blur 2.0
+harsher.txt e 1 heic disc=1 -- --sub 2 --m 3.3 --contrast 0.8 --quality 60 --blur 1.5
+harsher.txt f 1 heic disc=1 quad=1 -- --sub 2 --m 6.0 --noise 0.04 --rescale 0.8707 --contrast 0.8 --quality 60 --blur 1.5
+harsher.txt f 1 heic disc=1 red=1.2 blue=1.4 clean=1 -- --sub 2 --m 3.3 --contrast 0.8 --quality 60 --blur 1.0
+claims.txt f 1 heic -- --phone --sub 3 --m 2.5 --blur 1.0 --contrast 0.8
+claims.txt g 1 heic -- --sub 2 --m 3.3 --blur 1.5 --contrast 0.8
+harsher.txt n 1 heic disc=1 -- --sub 2 --m 3.3 --contrast 0.8 --quality 60 --blur 1.5
+claims.txt e 1 heic -- --sub 2 --m 2.9 --blur 1.5 --contrast 0.8
+claims.txt n 1 heic -- --sub 2 --m 2.9 --blur 1.0 --rescale 0.8707 --contrast 0.8
+harsher.txt e 1 heic disc=1 quad=1 -- --sub 2 --m 6.0 --noise 0.04 --rescale 0.8707 --contrast 0.8 --quality 60 --blur 1.5
+harsher.txt n 1 heic disc=1 -- --sub 2 --m 2.9 --rescale 0.8707 --contrast 0.8 --quality 60 --blur 1.0
+harsher.txt f 1 heic diamond=1 -- --phone --sub 3 --ss 12 --m 2.5 --blur 1.0 --contrast 0.8 --quality 60
+stop

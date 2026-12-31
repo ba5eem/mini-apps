@@ -1,0 +1,91 @@
+SIMULATED, every number here: pretend photos and pretend screens.  The reader got nothing but the photo files.  Made by table.py from the .jsonl files.
+
+old      p100 with today's reader (../recount/trial.py, ../trust/other/read.py)
+new      z100 with the joint reader (read.py: ../stronger/ and ../weights/ together).  Both sizes hold 100,128 bytes in 375 x 375 cells
+same     the very photo files of the old line (p100), read with the joint reader: what the better reader does without the new code
+colour   how far the pretend phone smooths the colour differences.  1.5 is the middle of real photos, 2.2 about where the softest tenth begins.   nits=50: a quarter of the light
+first    the share of the known cells' bits that the first look carries, the best of the photos.  best: the most they carried later, over the whole picture.  Both codes need 0.668 at the very least
+rounds   between the reader and the code.   s: seconds the reader took, on a computer that did other work at the same time.   px: camera pixels to a cell
+
+
+THE COUNT (count.jobs, written before any line of it was run; same.jobs, written with it): every line.  0 lines were ended for want of memory and run again
+
+                                                    old                               new                               same                              
+seed  screen     camera  photos  put in      px     read  first  best   rounds s      read  first  best   rounds s      read  first  best   rounds s      
+9201  usual Mac  close   1       colour=1.5  5.96   no    0.488  0.706  17     488    yes   0.480  0.727  2      346    yes   0.488  0.751  3      407    
+9202  usual Mac  close   1       colour=1.5  5.92   no    0.480  0.664  13     420    yes   0.468  0.744  3      466    yes   0.480  0.775  5      371    
+9203  usual Mac  close   1       colour=1.5  5.82   no    0.479  0.640  7      429    yes   0.470  0.755  4      490    yes   0.479  0.746  7      450    
+9204  usual Mac  close   1       colour=1.5  5.72   no    0.477  0.656  7      392    yes   0.475  0.781  4      538    yes   0.477  0.776  6      453    
+9205  phone      close   1       colour=1.5  5.13   no    0.498  0.573  7      325    yes   0.504  0.748  4      515    yes   0.498  0.760  6      474    
+9206  phone      close   1       colour=1.5  5.19   no    0.504  0.603  7      266    yes   0.508  0.784  3      415    yes   0.504  0.790  4      388    
+9207  phone      close   1       colour=1.5  4.81   no    0.477  0.574  7      275    yes   0.487  0.768  5      505    yes   0.477  0.751  7      477    
+9208  usual Mac  close   1       colour=2.2  5.86   no    0.438  0.602  7      404    no    0.443  0.606  27     616    no    0.438  0.633  8      502    
+9209  usual Mac  close   1       colour=2.2  5.85   no    0.438  0.609  7      430    yes   0.440  0.736  7      637    no    0.438  0.668  13     565    
+9210  monitor    main15  1       colour=2.2  5.06   no    0.593  0.738  60     862    yes   0.573  0.806  1      161    yes   0.593  0.801  1      163    
+9211  monitor    main15  1       colour=2.2  5.13   yes   0.691  0.806  2      124    yes   0.667  0.849  1      144    yes   0.691  0.852  1      155    
+9212  monitor    main15  1       colour=3.0  5.25   yes   0.557  0.760  5      180    yes   0.558  0.789  2      192    yes   0.557  0.845  3      220    
+9213  exact Mac  close   1       colour=2.2  6.76   yes   0.546  0.763  2      160    yes   0.552  0.716  1      146    yes   0.546  0.811  2      144    
+9214  tablet     close   1       colour=2.2  6.06   yes   0.539  0.754  3      189    yes   0.533  0.827  2      216    yes   0.539  0.773  2      178    
+9215  exact Mac  close   1       nits=50     6.77   no    0.522  0.622  6      219    yes   0.513  0.720  6      326    no    0.522  0.689  8      268    
+9216  usual Mac  close   3       colour=2.2  5.96   yes   0.441  0.761  3      615    yes   0.445  0.823  2      762    yes   0.441  0.820  3      743    
+9217  phone      close   3       colour=2.2  4.93   no    0.422  0.553  6      581    yes   0.432  0.739  2      840    yes   0.422  0.838  3      765    
+
+                                            old         new         same        
+usual Mac   1 photo    colour=1.5          0 of 4      4 of 4      4 of 4      
+phone       1 photo    colour=1.5          0 of 3      3 of 3      3 of 3      
+usual Mac   1 photo    colour=2.2          0 of 2      1 of 2      0 of 2      
+monitor     1 photo    colour=2.2          1 of 2      2 of 2      2 of 2      
+monitor     1 photo    colour=3.0          1 of 1      1 of 1      1 of 1      
+exact Mac   1 photo    colour=2.2          1 of 1      1 of 1      1 of 1      
+tablet      1 photo    colour=2.2          1 of 1      1 of 1      1 of 1      
+exact Mac   1 photo    nits=50             0 of 1      1 of 1      0 of 1      
+usual Mac   3 photos   colour=2.2          1 of 1      1 of 1      1 of 1      
+phone       3 photos   colour=2.2          0 of 1      1 of 1      1 of 1      
+one photo, all                              4 of 15     14 of 15    12 of 15    
+three photos, all                           1 of 2      2 of 2      2 of 2      
+ALL                                         5 of 17     16 of 17    14 of 17    
+
+wrong bytes: 0.   read by the new way only: [9201, 9202, 9203, 9204, 9205, 9206, 9207, 9209, 9210, 9215, 9217].   read by the old way only: []
+the new reader, to the letter (a sum over all its files): 39b86fa9
+
+
+THE SECOND LIST (second.jobs, written before any line of it was run): the old code and the new one, both with the joint reader, on fresh holds of the hard kinds
+
+                                                    p100                              z100                              
+seed  screen     camera  photos  put in      px     read  first  best   rounds s      read  first  best   rounds s      
+9218  usual Mac  close   1       colour=2.2  6.09   no    0.437  0.636  10     535    yes   0.444  0.763  18     734    
+9219  usual Mac  close   1       colour=2.2  6.16   no    0.458  0.692  18     755    no    0.454  0.663  29     937    
+9220  usual Mac  close   1       colour=2.2  6.19   no    0.442  0.646  8      629    yes   0.437  0.736  9      721    
+9221  phone      close   1       colour=2.2  4.77   no    0.431  0.549  6      493    no    0.425  0.547  9      380    
+9222  phone      close   1       colour=2.2  5.12   no    0.454  0.573  7      481    no    0.458  0.556  9      380    
+9223  exact Mac  close   1       nits=50     6.5    no    0.507  0.658  7      275    no    0.503  0.686  17     404    
+
+read: p100 0 of 6, z100 2 of 6.   wrong bytes: 0
+
+
+RAW (raw.jobs, written before any line of it was run): one raw close-up at 1/120 s, the careful lens.  old: p100 and ../raw/read4.py.  new: z100 and raw-read.py
+
+seed  screen     photos  way   read  first  best   rounds s      cells in camera pixels
+9231  exact Mac  1       old   no    0.401  0.496  6      266    5.74
+9231  exact Mac  1       new   no    0.392  0.516  9      293    5.74
+9232  usual Mac  1       old   no    0.345  0.427  6      432    5.59
+9232  usual Mac  1       new   no    0.342  0.452  9      453    5.59
+9233  exact Mac  1       old   no    0.383  0.466  6      227    5.61
+9233  exact Mac  1       new   no    0.379  0.485  9      261    5.61
+9234  usual Mac  1       old   no    0.345  0.427  6      386    5.6
+9234  usual Mac  1       new   no    0.343  0.440  9      439    5.6
+
+
+ONE LINE OF EACH PART, RUN AGAIN BEFORE THEY WERE JOINED.  Old seeds, no count
+
+seed  size  screen     camera  photos  put in      reader            read  first  best   rounds s      
+9015  z100  monitor    main15  1       colour=1.5  stronger/read.py  yes   0.586  0.749  7      275    
+9001  p100  usual Mac  close   1       colour=1.5  weights           yes   0.460  0.757  8      443    
+
+
+THE JOINT READER ON OLD SEEDS (check.jobs).  No count: these holds were used to make the parts
+
+seed  size  screen     camera  photos  put in      reader            read  first  best   rounds s      
+9001  z100  usual Mac  close   1       colour=1.5  joint             yes   0.460  0.787  5      443    
+9005  p100  exact Mac  close   1       colour=1.5  joint             yes   0.570  0.743  1      127    
+9012  z100  phone      close   1       colour=1.5  joint             yes   0.472  0.734  9      676    

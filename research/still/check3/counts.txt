@@ -1,0 +1,26 @@
+COMPUTED.  375 x 375 = 140625 cells.  bytes = coded bits x rate / 8, less 32 bytes of SHA-256; the length of what is inside is not counted anywhere.
+a     frame 2984, known 8602, data 129039 cells x 3 bits = 387117 coded bits, of which 193552 data and 193565 sums: 24162 bytes, true rate 0.5000
+b     frame 2984, known 8602, data 129039 cells x 4 bits = 516156 coded bits, of which 309688 data and 206468 sums: 38679 bytes, true rate 0.6000
+c     frame 2984, known 8602, data 129039 cells x 6 bits = 774234 coded bits, of which 464536 data and 309698 sums: 58035 bytes, true rate 0.6000
+d     frame 2984, known 8602, data 129039 cells x 6 bits = 774234 coded bits, of which 619384 data and 154850 sums: 77391 bytes, true rate 0.8000
+e     frame 2984, known 8602, data 129039 cells x 8 bits = 1032312 coded bits, of which 743264 data and 289048 sums: 92876 bytes, true rate 0.7200
+f     frame 2984, known 8602, data 129039 cells x 9 bits = 1161351 coded bits, of which 812944 data and 348407 sums: 101586 bytes, true rate 0.7000
+g     frame 2984, known 8602, data 129039 cells x 9 bits = 1161351 coded bits, of which 882624 data and 278727 sums: 110296 bytes, true rate 0.7600
+h     frame 2984, known 8602, data 129039 cells x 11 bits = 1419429 coded bits, of which 936816 data and 482613 sums: 117070 bytes, true rate 0.6600
+i     frame 2984, known 8602, data 129039 cells x 11 bits = 1419429 coded bits, of which 1050376 data and 369053 sums: 131265 bytes, true rate 0.7400
+m     frame 2984, known 8602, data 129039 cells x 6 bits = 774234 coded bits, of which 541960 data and 232274 sums: 67713 bytes, true rate 0.7000
+n     frame 2984, known 8602, data 129039 cells x 8 bits = 1032312 coded bits, of which 681320 data and 350992 sums: 85133 bytes, true rate 0.6600
+c105  frame 2984, known 4301, data 133340 cells x 9 bits = 1200060 coded bits, of which 840040 data and 360020 sums: 104973 bytes, true rate 0.7000
+c103  frame 2984, known 4301, data 133340 cells x 9 bits = 1200060 coded bits, of which 828040 data and 372020 sums: 103473 bytes, true rate 0.6900
+c95   frame 2984, known 4301, data 133340 cells x 8 bits = 1066720 coded bits, of which 762704 data and 304016 sums: 95306 bytes, true rate 0.7150
+c57   frame 2984, known 4301, data 133340 cells x 6 bits = 800040 coded bits, of which 456016 data and 344024 sums: 56970 bytes, true rate 0.5700
+share of a pattern of one cell light, one dark, along a row, that a blur leaves (Gaussian, and a disc of radius twice the sigma):
+  3.3 camera pixels a cell, blur 1.0: 0.636 and +0.610
+  3.3 camera pixels a cell, blur 1.5: 0.361 and +0.274
+  3.3 camera pixels a cell, blur 2.0: 0.163 and +0.005
+  3.3 camera pixels a cell, blur 2.5: 0.059 and -0.122
+  6.6 camera pixels a cell, blur 2.0: 0.636 and +0.610
+  6.6 camera pixels a cell, blur 3.5: 0.250 and +0.125
+  6.6 camera pixels a cell, blur 5.0: 0.059 and -0.122
+  2.9 camera pixels a cell, blur 1.0: 0.556 and +0.517
+  6.0 camera pixels a cell, blur 1.5: 0.735 and +0.722

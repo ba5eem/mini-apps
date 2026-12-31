@@ -1,0 +1,35 @@
+# The checker's list, written down on 25 December 2026 before any line of it was run.  Every line is run once and reported, read or not.  A line ended by signal 9 (no memory) is not a result and is run again.
+# SEED SIZE SCREEN WAY FORMAT LENS PHOTOS [name=value ...]: ../camera.py, harsher.py and second.py say what the words mean.  Seeds from 8501 on, which no list had before.  p100 throughout.
+# Two dry runs went before it (seeds 8490 and 8491, dev.jsonl).  They only had to show that the two cameras of this folder run, are not counted, and nothing was fitted to them.
+# The reader is ../read4.py for every line: the one of ../../trust/ with all three mends of ../ in it.  There are no dead photosites in any line.
+# Every close-up of the first camera has the bend that a 15 Pro writes into its files (bendlike=15pro), for that is published and our own guess is not.
+# What I expect, for later: A read on the tablet and the exact Mac, not sure on the usual Mac.  B: the first and the last read, the one out of focus and the softer lens not.  C: read but for the bright
+# screen.  D: the mild ones read, the careful ones not.  E: read when 1 cm out of focus with difficulty, not with the blur of a typical edge.  F: not read.  G: not read.
+
+# A. What the write-up tells an app to do: three raw close-ups in one press, 1/40 s, lowest ISO.  Careful lens, new holds
+8501 p100 tablet close raw careful 3 time=.025 bendlike=15pro reader=read4
+8502 p100 exact close raw careful 3 time=.025 bendlike=15pro reader=read4
+8503 p100 usual close raw careful 3 time=.025 bendlike=15pro reader=read4
+# B. The same, and one thing harsher than careful: red and blue as soft, as far out and as tinted towards the corners as the worst ring of the one real 0.5x lens; focus missed by 1 cm;
+#    a lens softer by a third; the smaller photosites and the wider opening of a 13 Pro's 0.5x camera
+8501 p100 tablet close raw careful 3 time=.025 bendlike=15pro red=1.5 blue=1.9 redout=1 blueout=1.5 tint=.5 split=.03 reader=read4
+8502 p100 exact close raw careful 3 time=.025 bendlike=15pro missed=10 reader=read4
+8501 p100 tablet close raw careful 3 time=.025 bendlike=15pro mid=1.6 side=2.6 reader=read4
+8504 p100 phone close raw careful 3 time=.025 bendlike=15pro stop=1.8 site=1.0 reader=read4
+# C. The headline, one likely close-up (8 of 8), and one thing harsher: 1 cm out of focus; the colours as in B; a phone's screen at full brightness (1000 nits) and the 1/40 s that is advised
+8505 p100 usual close raw likely 1 bendlike=15pro missed=10 reader=read4
+8506 p100 exact close raw likely 1 bendlike=15pro red=1.5 blue=1.9 redout=1 blueout=1.5 tint=.5 split=.03 reader=read4
+8507 p100 phone close raw likely 1 time=.025 bendlike=15pro bright=1000 burn=1 reader=read4
+# D. The second pretend camera, written by somebody else (laptop: a Mac at its usual setting).  mild is open for 1/50 s or so; careful has photosites of 1 micrometre
+8508 p100 tablet second raw mild 1 reader=read4
+8509 p100 laptop second raw mild 1 reader=read4
+8510 p100 tablet second raw careful 3 open=.025 reader=read4
+8511 p100 laptop second raw careful 3 open=.025 reader=read4
+# E. The way "with the most to spare": 1x from 15 cm, a cheap 24-inch monitor.  1 cm out of focus; and the blur of a typical edge (not of the sharpest tenth) in the 13 Pro's 80 real photos
+8512 p100 desk24 main13p raw careful 1 missed=10 reader=read4
+8513 p100 desk24 main13p raw likely 1 mid=1.7 side=2.4 reader=read4
+# F. From 20 cm, a usual Mac: the likely light with the blur of the careful lens
+8514 p100 usual main20 raw likely 1 mid=1.2 side=1.8 reader=read4
+# G. Is it raw, or is it the time?  Three ORDINARY photos at the same 1/40 s, of the holds 8501 and 8505
+8501 p100 tablet close ordinary careful 3 time=.025 colour=2.5 reader=read4
+8505 p100 usual close ordinary likely 3 time=.025 colour=2.5 reader=read4

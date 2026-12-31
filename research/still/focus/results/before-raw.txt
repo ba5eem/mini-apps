@@ -1,0 +1,8 @@
+old edge1x   60 s 101586 bytes at rate 0.7: not read plain 0.575 then [0.6505, 0.6661, 0.6798, 0.6849, 0.687, 0.6884, 0.6885, 0.6878, 0.6865, 0.6848, 0.6829]
+old nine2x   61 s 92876 bytes at rate 0.72: not read plain 0.5457 then [0.6114, 0.617, 0.6175, 0.6188, 0.6188, 0.6189, 0.6189, 0.619, 0.619, 0.619, 0.6189]
+old usual1x   47 s 92876 bytes at rate 0.72: READ in round 9 plain 0.6697 then [0.7306, 0.7494, 0.7646, 0.7688, 0.7717, 0.774, 0.7759, 0.7782, 0.7817]
+old sharp1x   16 s 117070 bytes at rate 0.66: READ in round 1 plain 0.7436 then [0.7669]
+old edge2x   58 s 101586 bytes at rate 0.7: not read plain 0.5935 then [0.6577, 0.6761, 0.6916, 0.6972, 0.7, 0.7019, 0.7025, 0.7021, 0.7013, 0.7, 0.6985]
+old soft2x   55 s 101586 bytes at rate 0.7: not read plain 0.5837 then [0.6392, 0.6619, 0.6886, 0.6972, 0.7068, 0.7164, 0.7236, 0.7291, 0.7327, 0.735, 0.7357]
+old soft1x   42 s 58035 bytes at rate 0.6: not read plain 0.363 then [0.4373, 0.4557, 0.4715, 0.4802, 0.4868, 0.4926, 0.4973, 0.5011, 0.504, 0.506, 0.5069]
+old usual2x   58 s 92876 bytes at rate 0.72: not read plain 0.674 then [0.7231, 0.74, 0.7528, 0.7566, 0.759, 0.7605, 0.7614, 0.762, 0.7621, 0.762, 0.7618]

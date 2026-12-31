@@ -1,0 +1,31 @@
+    6 s ==== 9003 c1 limit 0
+  415 s first looks kept 473 MB
+  419 s round 1: TRUE 0.6237, the code tells 0.1004, wrong 0.1092
+  427 s round 2: TRUE 0.6401, the code tells 0.2473, wrong 0.0824
+  458 s round 3: TRUE 0.6665, the code tells 0.4042, wrong 0.0580
+  466 s round 4: TRUE 0.6898, the code tells 0.5829, wrong 0.0370
+  473 s round 5: TRUE 0.7095, the code tells 0.9998, wrong 0.0000
+  503 s round 6: TRUE 0.7469, the code tells 1.0000, wrong 0.0000
+  503 s READ
+  503 s ==== 9003 c1 (True, 6, np.float64(0.6236507938803), 0.9999891077822356)
+  503 s ==== 9003 p100 limit 0
+  506 s round 1: TRUE 0.6237, the code tells 0.1753, wrong 0.0974
+  513 s round 2: TRUE 0.6521, the code tells 0.2500, wrong 0.0790
+  547 s round 3: TRUE 0.6671, the code tells 0.2994, wrong 0.0693
+  552 s round 4: TRUE 0.6771, the code tells 0.3528, wrong 0.0629
+  558 s round 5: TRUE 0.6822, the code tells 0.3763, wrong 0.0598
+  590 s round 6: TRUE 0.6848, the code tells 0.3945, wrong 0.0574
+  596 s round 7: TRUE 0.6885, the code tells 0.4020, wrong 0.0554
+  601 s round 8: TRUE 0.6918, the code tells 0.4412, wrong 0.0533
+  627 s round 9: TRUE 0.6906, the code tells 0.4298, wrong 0.0527
+  631 s round 10: TRUE 0.6941, the code tells 0.4555, wrong 0.0510
+  636 s round 11: TRUE 0.6950, the code tells 0.4609, wrong 0.0499
+  662 s round 12: TRUE 0.6926, the code tells 0.4533, wrong 0.0513
+  666 s round 13: TRUE 0.6932, the code tells 0.4638, wrong 0.0511
+  671 s round 14: TRUE 0.6936, the code tells 0.4698, wrong 0.0509
+  696 s round 15: TRUE 0.6899, the code tells 0.4543, wrong 0.0531
+  701 s round 16: TRUE 0.6906, the code tells 0.4478, wrong 0.0529
+  706 s round 17: TRUE 0.6921, the code tells 0.4577, wrong 0.0515
+  734 s round 18: TRUE 0.6894, the code tells 0.4374, wrong 0.0525
+  742 s round 19: TRUE 0.6906, the code tells 0.4577, wrong 0.0527
+  742 s ==== 9003 p100 (False, 19, np.float64(0.6236507938803), 0.4698338878139352)

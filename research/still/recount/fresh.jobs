@@ -1,0 +1,16 @@
+# The second list, written down on 25 December 2026 before any line of it was run, when count.jobs and limit.jobs were done.  Fresh holds, from 9101 on.
+# Why: with LIMIT=4 every one of six photos that had not been read carried more after the same number of rounds (by 0.01 to 0.16 of the bits), and one, three photos of a phone, was read.  Those six were chosen because
+# they had failed.  So here fresh ones are read twice, once with the limit as it was (5.2) and once with 4.  Only photos with 4 to 5.2 camera pixels to a cell can differ: a phone's screen from
+# close by and the 24-inch monitor.  The Mac at its usual setting has more, so it is read once: how often are three photos enough?
+# The expectation, for later: with 4 most sets of three photos of a phone are read at 1.5 and about half at 2.2; with 5.2 few.  The monitor: no line lost with 4.  The usual Mac: three photos nearly always.
+# Lines are run in this order, each with LIMIT unset and then with LIMIT=4; those of the usual Mac with LIMIT=4 alone.
+9101 p100 phone close 3 near-close
+9102 p100 phone close 3 near-close
+9103 p100 phone close 3 near-close
+9104 p100 phone close 3 near-close colour=2.2
+9105 p100 phone close 3 near-close colour=2.2
+9111 p100 desk24 main15 1 near-main15
+9112 p100 desk24 main15 1 near-main15
+9113 p100 desk24 main15 1 near-main15 colour=2.2
+9114 p100 desk24 main15 1 near-main15 colour=2.2
+9115 p100 desk24 main15 3 near-main15 colour=2.2

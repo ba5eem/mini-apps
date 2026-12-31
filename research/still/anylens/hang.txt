@@ -1,0 +1,9 @@
+MEASURED.  numpy 2.5.3, scipy-openblas 0.3.34.106.0
+lstsq     nan, 1 line: says LinAlgError; nan, 293 lines: says LinAlgError; inf, 1 line: NEVER, and Python stands still; inf, 293 lines: NEVER, and Python stands still
+svd       nan, 1 line: says LinAlgError; nan, 293 lines: says LinAlgError; inf, 1 line: NEVER; inf, 293 lines: NEVER
+eigh      nan, 1 line: says LinAlgError; nan, 293 lines: says LinAlgError; inf, 1 line: says LinAlgError; inf, 293 lines: says LinAlgError
+solve     nan, 1 line: comes back; nan, 293 lines: comes back; inf, 1 line: comes back; inf, 293 lines: comes back
+inv       nan, 1 line: comes back; nan, 293 lines: comes back; inf, 1 line: comes back; inf, 293 lines: comes back
+cholesky  nan, 1 line: comes back; nan, 293 lines: comes back; inf, 1 line: comes back; inf, 293 lines: comes back
+slogdet   nan, 1 line: comes back; nan, 293 lines: comes back; inf, 1 line: comes back; inf, 293 lines: comes back
+polyfit   nan, 1 line: says LinAlgError; nan, 293 lines: says LinAlgError; inf, 1 line: says LinAlgError; inf, 293 lines: says LinAlgError

@@ -1,0 +1,47 @@
+COMPUTED.  1. A real pixel of a screen, from its diagonal and the number of pixels: mm
+   24 (23.8) inch 1080p       0.2744   trial.py 0.2745
+   27 inch 1080p              0.3113   trial.py 0.3113
+   27 inch 1440p              0.2335   trial.py 0.2335
+   32 (31.5) inch 1440p       0.2724   trial.py 0.2724
+   43 (42.5) inch 1080p       0.4900   trial.py 0.4902
+   15.6 inch 1080p at 125%    0.2248   trial.py 0.2248
+   27 inch 4K at 150%         0.2335   trial.py 0.2335
+
+2. Focal length in photo pixels: the true one over the photosite, and from "so many mm" by the diagonal of 4032 x 3024
+   14 Pro       2811   2796   trial.py 2797;  the lens moved out to focus at 20 cm or 15 cm: 2911
+   15 Pro       2773   2796   trial.py 2797;  the lens moved out to focus at 20 cm or 15 cm: 2870
+   13           3000   3029   trial.py 3028;  the lens moved out to focus at 20 cm or 15 cm: 3106
+   15, 16, Air  2980   3029   trial.py 3028;  the lens moved out to focus at 20 cm or 15 cm: 3103
+
+3. Camera pixels to a cell, how far off the axis the corner of the code lies (held straight), and what 1 cm nearer or farther than the focus costs
+   24 inch 14 Pro  from 200 mm: 3.84 px, corner 20.0 degrees, code 1440 px of 3024;  1 cm out of focus: a disc of 1.41 px radius, like a blur of 0.71
+   24 inch 14 Pro  from 220 mm: 3.49 px, corner 18.3 degrees, code 1309 px of 3024;  1 cm out of focus: a disc of 1.16 px radius, like a blur of 0.58
+   24 inch 13      from 150 mm: 5.54 px, corner 25.9 degrees, code 2078 px of 3024;  1 cm out of focus: a disc of 2.32 px radius, like a blur of 1.16
+   24 inch 13      from 165 mm: 5.04 px, corner 23.8 degrees, code 1889 px of 3024;  1 cm out of focus: a disc of 1.90 px radius, like a blur of 0.95
+   27 inch 14 Pro  from 200 mm: 4.35 px, corner 22.4 degrees, code 1633 px of 3024;  1 cm out of focus: a disc of 1.41 px radius, like a blur of 0.71
+   27 inch 14 Pro  from 220 mm: 3.96 px, corner 20.6 degrees, code 1484 px of 3024;  1 cm out of focus: a disc of 1.16 px radius, like a blur of 0.58
+   27 inch 13      from 150 mm: 6.28 px, corner 28.8 degrees, code 2357 px of 3024;  1 cm out of focus: a disc of 2.32 px radius, like a blur of 1.16
+   27 inch 13      from 165 mm: 5.71 px, corner 26.6 degrees, code 2142 px of 3024;  1 cm out of focus: a disc of 1.90 px radius, like a blur of 0.95
+
+4. A lens that focuses on a bowl (everything as far from the LENS as the middle of the code) and not on a plane: how far the corner of the code is out of focus
+   24 inch 14 Pro   11.6 mm, like a blur of 0.74 px;  trial.py has none of this (it has a softer lens towards the sides: +0.21)
+   24 inch 13       14.5 mm, like a blur of 1.54 px;  trial.py has none of this (it has a softer lens towards the sides: +0.33)
+   27 inch 14 Pro   14.6 mm, like a blur of 0.95 px;  trial.py has none of this (it has a softer lens towards the sides: +0.25)
+   27 inch 13       18.0 mm, like a blur of 1.96 px;  trial.py has none of this (it has a softer lens towards the sides: +0.40)
+
+5. Noise at white, green photosite: electrons = lux-seconds x electrons a square micrometre a lux second x area
+   14 Pro  41 lux on the sensor, 4754 electrons in 1/120 s, noise 0.0145 of white;  by hand 5079
+   13      51 lux on the sensor, 2856 electrons in 1/120 s, noise 0.0187 of white;  by hand 3052
+   12      51 lux on the sensor, 1937 electrons in 1/120 s, noise 0.0227 of white;  by hand 2070
+
+6. The pretend screen of ../flaws.py with all flaws off, one real pixel to a cell, measured: light of a cell against what its number should give, and the middle of its stripes
+   largest difference 3.1e-07;  middles across, in cells from the cell's own: -0.417, -0.083, +0.250;  lit share of a stripe's third 0.44 (2 of 4 samples wide), drawn with 12 samples
+   real stripes are lit over about two thirds of their third; narrower stripes have stronger fine detail, which makes false colours likelier
+
+7. Fine detail of the stripes against the sensor.  Red and blue photosites stand 2 pixels apart, so they can follow at most .25 ups and downs a pixel
+   3.60 px to a cell;  stripes: 0.278 a pixel, seen as 0.222, left of it 0.418 with a blur of .7, 0.0983 with 1.2;  twice as fine: 0.556 a pixel, seen as 0.056, left of it 0.030 with a blur of .7, 0.0001 with 1.2
+   3.75 px to a cell;  stripes: 0.267 a pixel, seen as 0.233, left of it 0.447 with a blur of .7, 0.1179 with 1.2;  twice as fine: 0.533 a pixel, seen as 0.033, left of it 0.040 with a blur of .7, 0.0002 with 1.2
+   4.00 px to a cell;  stripes: 0.250 a pixel, seen as 0.250, left of it 0.493 with a blur of .7, 0.1527 with 1.2;  twice as fine: 0.500 a pixel, seen as 0.000, left of it 0.059 with a blur of .7, 0.0005 with 1.2
+   4.30 px to a cell;  stripes: 0.233 a pixel, seen as 0.233, left of it 0.542 with a blur of .7, 0.1967 with 1.2;  twice as fine: 0.465 a pixel, seen as 0.035, left of it 0.086 with a blur of .7, 0.0015 with 1.2
+   5.40 px to a cell;  stripes: 0.185 a pixel, seen as 0.185, left of it 0.678 with a blur of .7, 0.3566 with 1.2;  twice as fine: 0.370 a pixel, seen as 0.130, left of it 0.212 with a blur of .7, 0.0162 with 1.2
+   6.00 px to a cell;  stripes: 0.167 a pixel, seen as 0.167, left of it 0.730 with a blur of .7, 0.4338 with 1.2;  twice as fine: 0.333 a pixel, seen as 0.167, left of it 0.284 with a blur of .7, 0.0354 with 1.2

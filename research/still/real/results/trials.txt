@@ -1,0 +1,6 @@
+SIMULATED.  One HEIC photo each, one try each.  Exact: a Mac at its exact display setting.  Usual: at its usual one.
+f exact seed 901 | --sub 2 --m 3.3 --blur 0.8 --sharpen 1.2 --noise 0.02 | READ, every byte right | 60 s
+f exact seed 902 | --sub 2 --m 3.3 --blur 0.8 --sharpen 1.2 --noise 0.035 | READ, every byte right | 61 s
+n usual seed 903 | --sub 2 --m 2.9 --rescale 0.8707 --blur 0.8 --sharpen 1.2 --noise 0.02 | READ, every byte right | 121 s
+d usual seed 904 | --sub 2 --m 2.9 --rescale 0.8707 --blur 0.8 --sharpen 1.2 --noise 0.035 | READ, every byte right | 117 s
+f exact seed 905 | --sub 2 --m 3.3 --blur 1.2 --sharpen 0.6 --noise 0.035 | READ, every byte right | 96 s

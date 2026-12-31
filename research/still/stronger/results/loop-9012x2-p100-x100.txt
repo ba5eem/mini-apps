@@ -1,0 +1,20 @@
+    0 s ==== 9012x2 p100 limit 0
+  236 s first looks kept 937 MB
+  239 s round 1: TRUE 0.6204, the code tells 0.1847, wrong 0.0955
+  247 s round 2: TRUE 0.6398, the code tells 0.2338, wrong 0.0840
+  291 s round 3: TRUE 0.6626, the code tells 0.3076, wrong 0.0703
+  298 s round 4: TRUE 0.6742, the code tells 0.3603, wrong 0.0637
+  305 s round 5: TRUE 0.6827, the code tells 0.4059, wrong 0.0588
+  352 s round 6: TRUE 0.7051, the code tells 0.5270, wrong 0.0429
+  358 s round 7: TRUE 0.7227, the code tells 0.6803, wrong 0.0268
+  362 s round 8: TRUE 0.7468, the code tells 1.0000, wrong 0.0000
+  362 s READ
+  362 s ==== 9012x2 p100 (True, 8, np.float64(0.6203831200589364), 0.9999999984547515)
+  363 s ==== 9012x2 x100 limit 0
+  367 s round 1: TRUE 0.6204, the code tells 0.1741, wrong 0.0960
+  377 s round 2: TRUE 0.6398, the code tells 0.2950, wrong 0.0762
+  419 s round 3: TRUE 0.6759, the code tells 0.4918, wrong 0.0482
+  425 s round 4: TRUE 0.7043, the code tells 0.7287, wrong 0.0223
+  430 s round 5: TRUE 0.7420, the code tells 1.0000, wrong 0.0000
+  430 s READ
+  430 s ==== 9012x2 x100 (True, 5, np.float64(0.6203831200589364), 0.999993588865339)

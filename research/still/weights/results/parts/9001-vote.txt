@@ -1,0 +1,14 @@
+    4 s a repeat of 0.2585 cycles a cell stands out 5.6 times
+   28 s grids tried: 1.7415 leaves -3.7785, 2.2589 leaves -3.7455, 1.2583 leaves -3.6709
+   77 s the known cells say: cells 0.580; 1.7414, area of numbers 0.661; 1.7414, linear of numbers 0.646; 2.2587, linear of numbers 0.642; 1.7414, cubic of numbers 0.607; 1.7414, linear of light 0.590; 1.7414, lanczos of numbers 0.587
+   98 s patch, look 3: carried 0.759, left over -3.7220; spreads off by [0.91, 0.82, 1.0] and [0.031, 0.017, 0.042], levels by [1.0, 1.0, 1.04], 19 steps, unsure [0.138, 0.083, 0.157]
+  137 s the screen: 1.74137 real pixels to a cell, starting 0.821 down and 0.270 across, area of numbers; linear 0.754, area 0.770, cubic 0.722, lanczos 0.668
+  160 s patch, look 6: carried 0.768, left over -3.7622; spreads off by [0.91, 0.91, 1.0] and [0.027, 0.016, 0.034], levels by [0.99, 0.99, 1.0], 13 steps, unsure [0.138, 0.083, 0.156]
+  179 s patch, look 9: carried 0.770, left over -3.7628; spreads off by [0.91, 0.91, 1.0] and [0.026, 0.015, 0.032], levels by [0.99, 0.99, 1.0], 12 steps, unsure [0.138, 0.083, 0.156]
+  200 s carried: 0.5676 (rate 0.6677) after look 1; spreads off by [1.0, 1.0, 1.0] and [0.027, 0.02, 0.037], levels by [1.0, 1.0, 1.0], 21 steps, unsure [0.121, 0.064, 0.13], coarse noise in green 1.7 times in the middle, 14.7 8.7 9.7 8.4 in the corners | TRUE 0.5593 | 0.78 0.75 0.71 0.66 0.57 0.45 0.34 0.25 | 0.488 0.752 0.437
+  244 s carried: 0.5782 (rate 0.6677) after look 1; spreads off by [0.91, 0.91, 0.91] and [0.034, 0.022, 0.037], levels by [1.0, 1.0, 1.0], 45 steps, unsure [0.113, 0.053, 0.13], coarse noise in green 1.8 times in the middle, 2.9 3.5 3.0 4.2 in the corners | TRUE 0.5749 | 0.76 0.74 0.71 0.66 0.58 0.49 0.39 0.27 | 0.489 0.798 0.438
+  282 s carried: 0.6173 (rate 0.6677) after look 2; spreads off by [0.91, 0.91, 0.91] and [0.029, 0.014, 0.029], levels by [1.0, 1.0, 1.0], 50 steps, unsure [0.109, 0.05, 0.122], coarse noise in green 3.0 times in the middle, 2.3 4.2 2.0 5.5 in the corners | TRUE 0.6155 | 0.78 0.77 0.75 0.71 0.63 0.52 0.41 0.29 | 0.530 0.835 0.482
+  329 s carried: 0.6202 (rate 0.6677) after look 3; spreads off by [0.91, 0.91, 0.91] and [0.029, 0.013, 0.025], levels by [1.0, 1.0, 1.0], 39 steps, unsure [0.11, 0.049, 0.122], coarse noise in green 3.5 times in the middle, 1.9 3.5 1.6 4.4 in the corners | TRUE 0.6201 | 0.78 0.77 0.76 0.72 0.64 0.53 0.42 0.28 | 0.535 0.837 0.488
+  353 s carried: 0.6189 (rate 0.6677) after look 10; spreads off by [0.91, 0.91, 0.91] and [0.028, 0.007, 0.023], levels by [1.0, 1.0, 1.0], 46 steps, unsure [0.11, 0.05, 0.121], coarse noise in green 3.4 times in the middle, 1.2 2.4 1.1 2.9 in the corners | TRUE 0.6200 | 0.78 0.77 0.76 0.72 0.64 0.53 0.41 0.28 | 0.536 0.834 0.490
+  353 s the colours of a pixel taken apart: the known cells carry 0.6189, before 0.6202: not kept
+  353 s best TRUE before the code 0.6201

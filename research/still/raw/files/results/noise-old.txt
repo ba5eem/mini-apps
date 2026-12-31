@@ -1,0 +1,7 @@
+MEASURED by noise3.py on one bare photo each from https://rawdb.dnglab.org (CC0), looked at last, to see whether the rule in noise-law.txt holds at another ISO and whether older phones share the noise of
+their greens too.  Not on the first list.  "rule": what 3.95e-4 / width^2 x ISO / 50 gives for red (COMPUTED).
+iPhone_6s_plus   ISO  25, 1.22 micrometres: red 1.72% (rule 1.49%), green 1.67% and 1.68%, blue 1.64% at a filling of 0.6;  greens alike +0.14, red and green alike +0.12; rows 1.08 columns 1.19
+iPhone_7_plus    ISO  20, 1.22 micrometres: red 1.76% (rule 1.33%), green 1.75% and 1.75%, blue 1.76% at a filling of 0.6;  greens alike +0.10, red and green alike +0.07; rows 1.34 columns 1.16
+iPhone_8         ISO  20, 1.22 micrometres: red 1.63% (rule 1.33%), green 1.60% and 1.55%, blue 1.62% at a filling of 0.6;  greens alike +0.26, red and green alike +0.06; rows 1.09 columns 1.08
+iPhone_SE        ISO 160, 1.22 micrometres: red 4.33% (rule 3.76%), green 4.14% and 4.13%, blue 4.14% at a filling of 0.6;  greens alike +0.02, red and green alike +0.01; rows 1.06 columns 1.05
+iPhone_XS        ISO  25, 1.4 micrometres: red 1.25% (rule 1.30%), green 1.14% and 1.04%, blue 1.50% at a filling of 0.6;  greens alike +0.34, red and green alike +0.07; rows 1.52 columns 1.24

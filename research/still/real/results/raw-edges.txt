@@ -1,0 +1,9 @@
+MEASURED from real, untouched camera files (EXIF whole, 4032 x 3024), not photos of screens: the sharpest straight edges, sigma in camera pixels, everything together.
+raw .dng: green photosites as they are, so blur as pretend.py counts it = sqrt(sigma^2 - 1/12).  .jpg: sharpening fitted and taken out; see edgecal.txt for what the same script says of pretend photos.
+xs: iPhone XS main camera, ISO 25, a building some way off.  i8: iPhone 8 main camera, ISO 20, a colour card close up at a slant.
+xs.dng                             middle: sharpest tenth 0.72, quarter 0.78, half 0.83 (43) between: sharpest tenth 0.83, quarter 0.89, half 0.95 (57) corner: sharpest tenth 0.90, quarter 0.90, half 0.91 (8) | overshoot 2%, sharpening 0.0
+i8.dng                             middle: sharpest tenth 0.96, quarter 1.07, half 1.37 (100) between: sharpest tenth 1.31, quarter 1.35, half 1.58 (46) corner: sharpest tenth 1.40, quarter 1.42, half 1.47 (15) | overshoot 1%, sharpening 0.0
+iPhone 12 Pro main camera, ISO 32, two outdoor photos:
+apple_iphone_12_pro_08.jpg         middle: - between: sharpest tenth 0.63, quarter 0.66, half 0.70 (8) corner: sharpest tenth 0.54, quarter 0.59, half 0.70 (10) | overshoot 10%, sharpening 0.5
+apple_iphone_12_pro_09.jpg         middle: - between: sharpest tenth 0.43, quarter 0.51, half 0.58 (27) corner: sharpest tenth 0.45, quarter 0.49, half 0.53 (10) | overshoot 7%, sharpening 0.2
+Too few straight edges to say anything (0 to 5 found): raw files of an iPhone SE, 7 Plus and 6s Plus, ProRAW files of an iPhone 12 Pro and four of an iPhone 13 Pro, four JPGs of the 13 Pro, and six of an iPhone X (two of those gave 7 and 10 edges with an earlier fit that did not take the sharpening out: sigma 0.32 to 0.39).

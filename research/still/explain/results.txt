@@ -1,0 +1,138 @@
+Pretend photos of show.html's own codes, with flaws that are set by hand, to test explain.py on.  SIMULATION ONLY.
+
+set: what the pretend camera was given.  said: what explain.py made of the photo (blur and noise worked back to the pretend camera's own numbers).
+blur: lens alone, camera pixels, in the middle / 35 degrees out ("other" camera: in the middle / 45 degrees out, and there said is for the code's corners).
+smear: how far a point spreads because the hand moved, camera pixels, and which way (0 across, 90 down).  Under about 0.8 it can't be told from none.
+noise: where the screen is white and seen straight on, as a share.  bits: judged cell by cell, and if the neighbours were known; p100 needs 0.67.
+small differences kept: small steps between neighbouring cells against big ones; 1 is a camera that only blurs and adds grain.
+blown: parts where the brightest cells came out alike.
+read: what ../nearer/read.py did with the photo, where it was run.  verdict: explain.py's, then how near each cause is to its limit (1 is the limit).
+
+good (near camera, tablet, m 5.9)
+   set   cell 5.90  blur 0.80 / 1.20  smear 0.38 at 33  noise 0.016  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.82  blur 0.74 / 1.21  smear 0.60 at 10  noise 0.021  tipped 3.0 -2.5  turned 1.5  off 1.8 -1.7
+   found by its frame, cut off: no; screen exact; small differences kept 0.99; bands none; blown nothing (most: 2.9% in the middle)
+   bits  0.97 to 0.98   read: not run   verdict: none seen (likely)   46 s
+   limits  too dark or noisy 0.54, blown out 0.35, soft at the edges 0.14, soft everywhere 0.12
+
+soft (near camera, exact, m 5.9, mid 2.5, side 3.5)
+   set   cell 5.90  blur 2.50 / 3.50  smear 0.59 at 126  noise 0.016  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.83  blur 2.46 / 3.59  smear 0.71 at 115  noise 0.012  tipped 3.0 -2.5  turned 1.5  off 1.9 -1.7
+   found by its frame, cut off: no; screen exact; small differences kept 0.97; bands none; blown nothing (most: 0.0% in the middle)
+   bits  0.34 to 0.82   read: not run   verdict: soft everywhere (likely)   51 s
+   limits  soft everywhere 1.27, too dark or noisy 0.33, blown out 0.25, the phone's own processing 0.15
+
+shaken (near camera, exact, time 0.025, speed 30, m 5.9)
+   set   cell 5.90  blur 0.80 / 1.20  smear 4.89 at 43  noise 0.013  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.82  blur 0.89 / 1.31  smear 5.59 at 45  noise 0.013  tipped 3.0 -2.5  turned 1.6  off 1.9 -1.5
+   found by its frame, cut off: no; screen exact; small differences kept 0.97; bands none; blown nothing (most: 0.0% in the middle)
+   bits  0.65 to 0.93   read: yes   nearest to its limit: shake (a guess)   47 s
+   limits  shake 0.79, too dark or noisy 0.45, blown out 0.23, soft at the edges 0.19, soft everywhere 0.17, the phone's own processing 0.15
+
+shaken-more (near camera, exact, time 0.025, speed 60, m 5.9)
+   set   cell 5.90  blur 0.80 / 1.20  smear 14.34 at 133  noise 0.013  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.80  blur 1.37 / 0.88  smear 17.47 at 137  noise 0.023  tipped 2.9 -2.4  turned 1.2  off 4.1 -3.8
+   found by its cells, without its frame, cut off: no; screen exact; small differences kept 0.98; bands none; blown nothing (most: 0.0% in the middle)
+   bits  0.18 to 0.31   read: not run   verdict: shake (likely)   71 s
+   limits  shake 7.73, too dark or noisy 0.57, soft everywhere 0.40, blown out 0.17, the phone's own processing 0.10
+
+a-little-blown (near camera, exact, m 5.9, white 1.5)
+   set   cell 5.90  blur 0.80 / 1.20  smear 0.63 at 129  noise 0.016  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.83  blur 0.75 / 1.19  smear 0.73 at 153  noise 0.018  tipped 3.0 -2.5  turned 1.5  off 1.9 -1.7
+   found by its frame, cut off: no; screen exact; small differences kept 0.99; bands none; blown middle (most: 2.7% in the middle)
+   bits  0.97 to 0.97   read: not run   verdict: none seen (likely)   52 s
+   limits  blown out 0.65, too dark or noisy 0.50, soft at the edges 0.14, soft everywhere 0.12
+
+blown (near camera, exact, m 5.9, white 3.5)
+   set   cell 5.90  blur 0.80 / 1.20  smear 0.44 at 91  noise 0.016  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.83  blur 1.03 / 1.29  smear 0.17 at 5  noise 0.026  tipped 3.0 -2.5  turned 1.5  off 1.8 -1.7
+   found by its frame, cut off: no; screen exact; small differences kept 1.00; bands none; blown middle (most: 0.0% in the middle)
+   bits  0.66 to 0.66   read: not run   verdict: blown out (likely)   50 s
+   limits  blown out 1.25, too dark or noisy 0.60, soft everywhere 0.22, soft at the edges 0.17
+
+banded (near camera, tablet, time 0.01818, m 5.9, hz 240, dip 0.3)
+   set   cell 5.90  blur 0.80 / 1.20  smear 0.70 at 43  noise 0.015  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.82  blur 0.75 / 1.20  smear 0.75 at 30  noise 0.016  tipped 3.0 -2.5  turned 1.5  off 1.8 -1.7
+   set   bands 0.098 from dark to bright, one every 630 camera pixels
+   found by its frame, cut off: no; screen exact; small differences kept 1.00; bands 0.0888 every 712; blown nothing (most: 2.3% in the middle)
+   bits  0.96 to 0.98   read: not run   verdict: none seen (likely)   47 s
+   limits  too dark or noisy 0.48, blown out 0.35, soft at the edges 0.14, soft everywhere 0.12
+
+dark (near camera, exact, nits 60, time 0.004, m 5.9)
+   set   cell 5.90  blur 1.20 / 2.00  smear 0.08 at 30  noise 0.082  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.83  blur 1.30 / 2.07  smear 0.38 at 4  noise 0.081  tipped 3.0 -2.5  turned 1.5  off 1.9 -1.6
+   found by its frame, cut off: no; screen exact; small differences kept 0.97; bands none; blown nothing (most: 3.4% in the middle)
+   bits  0.46 to 0.52   read: not run   verdict: too dark or noisy (likely)   54 s
+   limits  too dark or noisy 1.52, soft at the edges 0.45, soft everywhere 0.36, blown out 0.35, the phone's own processing 0.15
+
+cut (near camera, exact, m 6.6, shiftx 8, shifty -52)
+   set   cell 6.60  blur 0.80 / 1.20  smear 0.61 at 58  noise 0.016  tipped 3.0 -2.5  turned 1.5  off 8.0 -52.0
+   said  cell 6.55  blur 0.69 / 1.20  smear 0.71 at 24  noise 0.019  tipped 3.0 -2.5  turned 1.5  off 7.9 -52.2
+   found by its cells, without its frame, cut off: top; screen exact; small differences kept 1.00; bands none; blown nothing (most: 1.7% in the middle)
+   bits  0.92 to 0.93   read: not run   verdict: cut off (sure)   53 s
+   limits  cut off 9.00, too dark or noisy 0.52, blown out 0.33, soft at the edges 0.13
+
+usual-mac (near camera, usual, time 0.008333, m 5.9)
+   set   cell 5.90  blur 1.20 / 2.00  smear 0.32 at 46  noise 0.022  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.82  blur 1.35 / 2.07  smear 0.57 at 4  noise 0.014  tipped 3.0 -2.5  turned 1.5  off 1.8 -1.7
+   found by its frame, cut off: no; screen shrinks the page, 1.741; small differences kept 1.03; bands none; blown nothing (most: 0.9% in the middle)
+   bits  0.72 to 0.79   read: not run   verdict: none seen (a guess)   51 s
+   limits  the screen shrinks the page 1.00, too dark or noisy 0.60, soft everywhere 0.60, soft at the edges 0.55, blown out 0.35
+
+soft-edges (near camera, exact, m 5.9, mid 0.9, side 3.6)
+   set   cell 5.90  blur 0.90 / 3.60  smear 0.55 at 118  noise 0.016  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.83  blur 0.99 / 3.85  smear 0.53 at 144  noise 0.013  tipped 3.0 -2.5  turned 1.5  off 1.8 -1.8
+   found by its frame, cut off: no; screen exact; small differences kept 1.02; bands none; blown nothing (most: 2.3% in the middle)
+   bits  0.36 to 0.71   read: not run   verdict: soft at the edges (likely)   55 s
+   limits  soft at the edges 1.92, too dark or noisy 0.45, blown out 0.37, soft everywhere 0.20
+
+far (near camera, tablet, time 0.008333, m 2.6)
+   set   cell 2.60  blur 1.20 / 2.00  smear 0.16 at 49  noise 0.022  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 2.58  blur 1.30 / 1.75  smear 0.20 at 179  noise 0.012  tipped 3.0 -2.5  turned 1.5  off 1.8 -1.7
+   found by its frame, cut off: no; screen exact; small differences kept 0.93; bands none; blown nothing (most: 0.1% in the middle)
+   bits  0.24 to 0.68   read: not run   verdict: too far (likely)   47 s
+   limits  too far 2.65, soft everywhere 1.34, the phone's own processing 0.35, too dark or noisy 0.29, blown out 0.21
+
+repainted (near camera, tablet, m 5.9, repaint 1)
+   set   cell 5.90  blur 0.80 / 1.20  smear 0.77 at 41  noise 0.016  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.82  blur 0.63 / 2.03  smear 0.72 at 43  noise 0.012  tipped 3.0 -2.5  turned 1.5  off 1.8 -1.7
+   found by its frame, cut off: no; screen exact; small differences kept 0.75; bands 0.0143 every 1068; blown nothing (most: 0.2% in the middle)
+   bits  0.64 to 0.77   read: not run   verdict: the phone's own processing (a guess)   53 s
+   limits  the phone's own processing 1.25, soft at the edges 0.69, blown out 0.44, too dark or noisy 0.40
+
+k100 (near camera, tablet, m 5.9, rung k100)
+   set   cell 5.90  blur 1.20 / 2.00  smear 0.71 at 144  noise 0.016  tipped 3.0 -2.5  turned 1.5  off 2.0 -1.5
+   said  cell 5.82  blur 1.21 / 2.00  smear 0.79 at 150  noise 0.012  tipped 3.0 -2.5  turned 1.5  off 1.8 -1.7
+   found by its frame, cut off: no; screen exact; small differences kept 0.98; bands none; blown nothing (most: 2.0% in the middle)
+   bits  0.87 to 0.92   read: not run   verdict: none seen (likely)   46 s
+   limits  soft at the edges 0.43, too dark or noisy 0.39, blown out 0.33, soft everywhere 0.31, the phone's own processing 0.10
+
+other-blown (other camera, laptop, blend cubic, peak 2.5)
+   set   cell 6.09  blur 1.15 / 2.80  smear 0.99 at 35  noise 0.020  tipped 6.5 in all  turned 0.0  full 2.2%
+   said  cell 6.08  blur 1.14 / 2.93  smear 1.08 at 29  noise 0.012  tipped 6.5 in all  turned 0.2  off -0.2 -0.2
+   found by its frame, cut off: no; screen shrinks the page, 1.741; small differences kept 0.96; bands none; blown middle (most: 0.0% in the middle)
+   bits  0.64 to 0.75   read: not run   verdict: blown out (a guess)   53 s
+   limits  blown out 1.08, the screen shrinks the page 1.00, soft at the edges 0.72, too dark or noisy 0.53, soft everywhere 0.39, the phone's own processing 0.20
+
+other-shaken (other camera, tablet, shake 22)
+   set   cell 5.93  blur 1.15 / 2.80  smear 3.95 at 35  noise 0.020  tipped 6.5 in all  turned 0.0  full 0.0%
+   said  cell 5.92  blur 1.03 / 2.61  smear 4.54 at 35  noise 0.012  tipped 6.5 in all  turned 0.2  off -0.8 -0.6
+   found by its frame, cut off: no; screen exact; small differences kept 0.94; bands none; blown nothing (most: 0.0% in the middle)
+   bits  0.43 to 0.84   read: not run   verdict: can't tell (no)   59 s
+   limits  shake 0.50, soft at the edges 0.48, the phone's own processing 0.30, too dark or noisy 0.28, blown out 0.25, soft everywhere 0.21
+
+What else was tried (all simulated)
+
+cut, with its four corners given by hand, each up to 9 camera pixels wrong and two of them outside the photo: everything came out as without help (cut off at the top, 0.92 to 0.93 of the bits).
+good, saved as a JPEG on its side, with a phone's details and an invented position: the phone, lens, time open and ISO came out right, the photo was turned upright, the position was noticed and not printed, and 0.93 to 0.95 of the bits were counted (0.97 to 0.98 before it was saved a second time).
+A photo of nothing but noise: "no code found", after 69 seconds, and it asks for the corners.
+
+What ../nearer/read.py did
+shaken       read in 95 s.  Before that the tool had blamed shake, wrongly.  Its limit for shake was then moved up, above this photo, and nothing confirms the new one.
+soft-edges   stopped by hand after the first of its rounds: it carried 0.32 of the bits, and 79% of them were still unsure.
+repainted    stopped by hand after ten rounds: it carried 0.66, and 7.5% of the bits were still unsure and had stopped falling.
+The other photos were not given to the reader.
+
+How to take these numbers
+The limits, and the way from a measured blur or noise back to the camera's own numbers, were fitted on the "near" photos above.  So those agree better than a new photo would.  The two "other" photos come from a camera that was not used for that.
+Two photos cannot be told apart by their noise when it is under about 0.015: saving the photo leaves as much by itself.

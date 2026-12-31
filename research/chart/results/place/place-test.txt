@@ -1,0 +1,91 @@
+place.py: does a file say where it was taken?  A test on made files.
+The place in the made files is made up: 12.3456 north, 65.4321 east, which is open sea.
+This test ran on Python 3.13.18; place.py was also run as a person would with Python 3.13.18.
+Second opinion: none (exiftool was not given).
+
+Files: made here.
+   file                                    should say      place.py        exiftool        
+   photo-place-MM.jpg                      says where      says where      -               latitude and longitude in its details
+   photo-no-gps-list-MM.jpg                nothing found   nothing found   -               as a phone writes with Location Services off
+   photo-place-II.jpg                      says where      says where      -               latitude and longitude in its details
+   photo-no-gps-list-II.jpg                nothing found   nothing found   -               as a phone writes with Location Services off
+   photo-gps-list-without-a-place.jpg      nothing found   nothing found   -               height, time and compass heading only
+   photo-empty-gps-list.jpg                nothing found   nothing found   -               a GPS list with nothing in it, as some phones write with Location Services off
+   photo-old-notes-city.jpg                says where      says where      -               a city and a country in the older kind of notes (IPTC)
+   photo-old-notes-no-place.jpg            nothing found   nothing found   -               a title and a caption in the older kind of notes
+   photo-old-notes-empty-city.jpg          nothing found   nothing found   -               a city left blank in the older kind of notes
+   photo-blank-gps-list.jpg                nothing found   nothing found   -               a position left blank: no letters, zero over zero, as some phones write
+   photo-zero-zero.jpg                     says where      says where      -               0 north, 0 east with its letters, which is a place
+   photo-zero-zero-no-letters.jpg          says where      says where      -               0 and 0 as real numbers, without letters
+   photo-gps-list-is-not-one.jpg           cannot tell     cannot tell     -               the GPS list is promised at a spot that holds something else
+   photo-gps-list-cut-off.jpg              cannot tell     cannot tell     -               the file ends inside its GPS list
+   photo-position-cut-off.jpg              cannot tell     cannot tell     -               the file ends inside the numbers of its position
+   photo-preview-list-off-the-end.jpg      nothing found   nothing found   -               a preview list that runs off the end, no GPS list, as some phones write
+   photo-area-name.jpg                     says where      says where      -               a named area, no numbers
+   photo-destination.jpg                   says where      says where      -               a destination
+   photo-no-details.jpg                    nothing found   nothing found   -               
+   photo-notes-place.jpg                   says where      says where      -               a position in its notes (XMP) only
+   photo-notes-place-utf16.jpg             says where      says where      -               the same, in two-byte letters
+   photo-notes-city.jpg                    says where      says where      -               a city name in its notes (XMP)
+   photo-notes-no-place.jpg                nothing found   nothing found   -               notes (XMP) without a place
+   photo-place-cut-short.jpg               says where      says where      -               a file cut off after its details
+   photo-notes-place-utf32.jpg             says where      says where      -               the same, in four-byte letters
+   photo-stray-marks.jpg                   nothing found   nothing found   -               letters in a comment that look like the start of some details and are not
+   .out-of-sight/photo-place.jpg           says where      says where      -               a photo with a place, in a folder whose name starts with a dot
+   photo-pillow-place.jpg                  says where      says where      -               details written by Pillow
+   photo-pillow-no-place.jpg               nothing found   nothing found   -               details written by Pillow
+   photo-place-MM.heic                     says where      says where      -               latitude and longitude in its details
+   photo-place-II.heic                     says where      says where      -               latitude and longitude in its details
+   photo-no-gps-list.heic                  nothing found   nothing found   -               as a phone writes with Location Services off
+   photo-no-details.heic                   nothing found   nothing found   -               
+   photo-notes-place.heic                  says where      says where      -               a position in its notes (XMP) only
+   photo-empty-gps-list.heic               nothing found   nothing found   -               a GPS list with nothing in it
+   photo-blank-gps-list.heic               nothing found   nothing found   -               a position left blank
+   photo-two-sets-of-details.heic          says where      says where      -               two pictures in one file, a position only in the second one's details
+   photo-gps-list-without-a-place.heic     nothing found   nothing found   -               height, time and compass heading only
+   photo-bare-details-cut-off.heic         cannot tell     cannot tell     -               made like a HEIC: details without the letters "Exif" before them, and the file ends inside the GPS list
+   photo-bare-details-no-list.heic         cannot tell     cannot tell     -               made like a HEIC: details that say their first list is beyond the end
+   photo-details-out-of-place.heic         cannot tell     cannot tell     -               made like a HEIC: details where none are expected, and the file ends inside the GPS list
+   photo-another-maker.cr3                 cannot tell     cannot tell     -               made like a Canon RAW file, which keeps its GPS list where place.py does not look: a kind it must not pass
+   raw-place-MM.dng                        says where      says where      -               the start of a RAW file, with a place
+   raw-no-place-MM.dng                     nothing found   nothing found   -               the start of a RAW file, without
+   raw-place-II.dng                        says where      says where      -               the start of a RAW file, with a place
+   raw-no-place-II.dng                     nothing found   nothing found   -               the start of a RAW file, without
+   raw-old-notes-city-MM.dng               says where      says where      -               a city in the older kind of notes, in a RAW file
+   raw-old-notes-city-back-to-front-MM.dng says where      says where      -               the same, written four bytes at a time back to front, as some programs do
+   raw-old-notes-city-II.dng               says where      says where      -               a city in the older kind of notes, in a RAW file
+   raw-old-notes-city-back-to-front-II.dng says where      says where      -               the same, written four bytes at a time back to front, as some programs do
+   raw-old-notes-no-place.dng              nothing found   nothing found   -               a title in the older kind of notes, in a RAW file
+   raw-tifffile.dng                        nothing found   nothing found   -               a whole TIFF file written by tifffile
+   raw-broken.dng                          cannot tell     cannot tell     -               says its details are beyond its own end
+   raw-70-lists.tif                        says where      says where      -               seventy lists of details, a position hanging off the last
+   raw-1500-lists.tif                      cannot tell     cannot tell     -               fifteen hundred lists: more than place.py follows, so it must not pass
+   raw-words-only.dng                      cannot tell     cannot tell     -               named as a photo, holds only words
+   named-as-a-photo.heic                   cannot tell     cannot tell     -               named as a photo, holds noise
+   picture-no-details.png                  nothing found   nothing found   -               as check.py writes its pictures
+   picture-place.png                       says where      says where      -               details inside a PNG
+   picture-notes-place-packed.png          says where      says where      -               a position in notes (XMP) that are squeezed
+   picture-place-as-letters.png            says where      says where      -               details written out as letters and squeezed, as ImageMagick does
+   picture-details-cut-off.png             cannot tell     cannot tell     -               a PNG that ends inside the GPS list of its details
+   picture-comment.png                     nothing found   nothing found   -               a squeezed comment without a place
+   video-place-in-a-list.mp4               says where      says where      -               a place where music players keep their notes, which some programs use for videos
+   video-no-place.mov                      cannot tell     cannot tell     -               a short video without a place: place.py passes no video
+   video-place.mov                         says where      says where      -               a place as most cameras write it in a video
+   video-place-apple-key.mov               says where      says where      -               a place as an iPhone writes it in the video half of a Live Photo
+   notes.md                                nothing found   nothing found   -               notes in words
+   IMG_0001.HEIC.check.json                nothing found   nothing found   -               a result file
+   IMG_0001.AAE                            nothing found   nothing found   -               the edits file a phone sends beside a photo
+   IMG_0001.xmp                            says where      says where      -               notes with a position, in a file of their own
+   empty.txt                               nothing found   nothing found   -               an empty file
+   noise.bin                               cannot tell     cannot tell     -               a kind of file place.py does not know
+
+Run as a person would: python3 place.py FOLDER
+   With every file: exit 1, 46 of 46 files that should stop it are named.
+   The place itself in what it printed: no.
+   .DS_Store left alone: yes.
+   git's own folder left alone: yes.
+   With those 46 taken away: exit 0.
+   None of these 27 files says where it was taken.
+   A file that is not there: exit 1.
+
+0 things not as expected.

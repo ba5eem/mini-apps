@@ -1,0 +1,15 @@
+    0 s ==== 9001 p100 limit 0
+  303 s first looks kept 473 MB
+  306 s round 1: TRUE 0.6000, the code tells 0.1300, wrong 0.1115
+  313 s round 2: TRUE 0.6227, the code tells 0.1783, wrong 0.0979
+  343 s round 3: TRUE 0.6313, the code tells 0.1920, wrong 0.0928
+  349 s round 4: TRUE 0.6363, the code tells 0.2055, wrong 0.0897
+  354 s round 5: TRUE 0.6385, the code tells 0.2137, wrong 0.0883
+  377 s round 6: TRUE 0.6375, the code tells 0.2204, wrong 0.0888
+  382 s round 7: TRUE 0.6369, the code tells 0.2282, wrong 0.0888
+  387 s round 8: TRUE 0.6357, the code tells 0.2307, wrong 0.0898
+  411 s round 9: TRUE 0.6311, the code tells 0.2184, wrong 0.0923
+  415 s round 10: TRUE 0.6304, the code tells 0.2186, wrong 0.0926
+  420 s round 11: TRUE 0.6300, the code tells 0.2211, wrong 0.0931
+  444 s round 12: TRUE 0.6287, the code tells 0.2214, wrong 0.0935
+  444 s ==== 9001 p100 (False, 12, np.float64(0.6000491909313668), 0.23071695020427116)

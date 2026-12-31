@@ -1,0 +1,36 @@
+{"screen": "exact", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "read", "rounds": 0, "carried": [], "file_mb": 4.12, "seconds": 49}
+{"screen": "usual", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "not read", "rounds": 10, "carried": [], "file_mb": 3.98, "seconds": 120}
+{"screen": "exact", "camera": "careful", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "not read", "rounds": 14, "carried": [], "file_mb": 1.62, "seconds": 148}
+{"screen": "usual", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 3, "reader": "..", "verdict": "not read", "rounds": 14, "carried": [], "file_mb": 3.98, "seconds": 305}
+{"screen": "tablet", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "read", "rounds": 2, "carried": [], "file_mb": 3.97, "seconds": 71}
+{"screen": "usual", "camera": "careful", "rung": "f", "bytes": 101586, "photos": 3, "reader": "..", "verdict": "not read", "rounds": 6, "carried": [], "file_mb": 1.48, "seconds": 268}
+{"screen": "phone", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 3, "reader": "..", "verdict": "read", "rounds": 3, "carried": [], "file_mb": 3.96, "seconds": 243}
+{"screen": "usual", "camera": "careful_unsaved", "rung": "f", "bytes": 101586, "photos": 3, "reader": "..", "verdict": "not read", "rounds": 6, "carried": [], "file_mb": 14.35, "seconds": 368}
+{"screen": "exact", "camera": "careful", "rung": "f", "bytes": 101586, "photos": 1, "reader": "../focus", "verdict": "not read", "rounds": 14, "carried": [], "file_mb": 1.62, "seconds": 382}
+{"screen": "exact", "camera": "likely", "rung": "i", "bytes": 131265, "photos": 1, "reader": "..", "verdict": "not read", "rounds": 14, "carried": [], "file_mb": 4.11, "seconds": 248}
+{"screen": "usual", "camera": "likely", "rung": "n", "bytes": 85133, "photos": 1, "reader": "..", "verdict": "not read", "rounds": 14, "carried": [], "file_mb": 3.98, "seconds": 186}
+{"screen": "usual", "camera": "likely_raw", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "read", "rounds": 4, "carried": [], "file_mb": 24.39, "seconds": 149}
+{"screen": "usual", "camera": "careful_raw", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "not read", "rounds": 6, "carried": [], "file_mb": 24.39, "seconds": 197}
+{"screen": "usual", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 1, "reader": "../focus", "verdict": "not read", "rounds": 10, "carried": [], "file_mb": 3.98, "seconds": 451}
+{"screen": "exact", "camera": "careful_raw", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "read", "rounds": 4, "carried": [], "file_mb": 24.39, "seconds": 155}
+{"screen": "usual", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 3, "reader": "../focus", "verdict": "read", "rounds": 6, "carried": [], "file_mb": 3.98, "seconds": 375}
+{"screen": "usual", "camera": "careful_raw", "rung": "f", "bytes": 101586, "photos": 1, "reader": "../focus", "verdict": "not read", "rounds": 6, "carried": [], "file_mb": 24.39, "seconds": 526}
+{"screen": "usual", "camera": "careful_raw", "rung": "f", "bytes": 101586, "photos": 3, "reader": "..", "verdict": "not read", "rounds": 6, "carried": [], "file_mb": 24.39, "seconds": 491}
+{"screen": "phone", "camera": "likely_raw", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "read", "rounds": 2, "carried": [], "file_mb": 24.39, "seconds": 141}
+{"screen": "usual", "camera": "careful", "rung": "f", "bytes": 101586, "photos": 3, "reader": "../focus", "verdict": "not read", "rounds": 6, "carried": [], "file_mb": 1.48, "seconds": 351}
+{"screen": "phone", "camera": "careful_raw", "rung": "f", "bytes": 101586, "photos": 3, "reader": "..", "verdict": "not read", "rounds": 6, "carried": [], "file_mb": 24.39, "seconds": 237}
+{"screen": "usual", "camera": "careful_raw", "rung": "f", "bytes": 101586, "photos": 3, "reader": "../focus", "verdict": "not read", "rounds": 6, "carried": [], "file_mb": 24.39, "seconds": 598}
+{"screen": "phone", "camera": "careful_raw", "rung": "f", "bytes": 101586, "photos": 3, "reader": "../focus", "verdict": "not read", "rounds": null, "carried": [], "file_mb": 24.39, "seconds": 362}
+{"screen": "tablet", "camera": "careful_raw", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "not read", "rounds": 14, "carried": [0.4635, 0.4973], "file_mb": 24.39, "seconds": 103}
+{"screen": "usual15", "camera": "careful", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "not read", "rounds": 6, "carried": [0.5975, 0.6283], "file_mb": 1.98, "seconds": 81}
+{"screen": "tablet", "camera": "careful_raw", "rung": "f", "bytes": 101586, "photos": 1, "reader": "../focus", "verdict": "not read", "rounds": 14, "carried": [0.4635, 0.4972], "file_mb": 24.39, "seconds": 259}
+{"screen": "usual15", "camera": "careful", "rung": "f", "bytes": 101586, "photos": 1, "reader": "../focus", "verdict": "not read", "rounds": 6, "carried": [0.5975, 0.6284], "file_mb": 1.98, "seconds": 280}
+{"screen": "exact", "camera": "likely_raw", "rung": "i", "bytes": 131265, "photos": 1, "reader": "..", "verdict": "read", "rounds": 1, "carried": [0.7962, 0.8048], "file_mb": 24.39, "seconds": 51}
+{"screen": "usual", "camera": "careful_raw", "rung": "d", "bytes": 77391, "photos": 1, "reader": "..", "verdict": "not read", "rounds": 14, "carried": [0.6382, 0.6704], "file_mb": 24.39, "seconds": 82}
+{"screen": "usual15", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "not read", "rounds": 14, "carried": [0.7114, 0.741], "file_mb": 4.32, "seconds": 117}
+{"screen": "usual15", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 1, "reader": "../focus", "verdict": "read", "rounds": 3, "carried": [0.7114, 0.7283], "file_mb": 4.32, "seconds": 128}
+{"screen": "usual", "camera": "careful_raw", "rung": "d", "bytes": 77391, "photos": 1, "reader": "../focus", "verdict": "not read", "rounds": 14, "carried": [0.6382, 0.6705], "file_mb": 24.39, "seconds": 264}
+{"screen": "phone15", "camera": "careful", "rung": "f", "bytes": 101586, "photos": 1, "reader": "..", "verdict": "not read", "rounds": 14, "carried": [0.5981, 0.6685], "file_mb": 1.99, "seconds": 100}
+{"screen": "usual", "camera": "careful", "rung": "d", "bytes": 77391, "photos": 1, "reader": "..", "verdict": "not read", "rounds": 6, "carried": [0.5479, 0.5557], "file_mb": 1.52, "seconds": 68}
+{"screen": "usual", "camera": "careful", "rung": "d", "bytes": 77391, "photos": 1, "reader": "../focus", "verdict": "not read", "rounds": 6, "carried": [0.5479, 0.5557], "file_mb": 1.52, "seconds": 273}
+{"screen": "phone15", "camera": "careful", "rung": "f", "bytes": 101586, "photos": 1, "reader": "../focus", "verdict": "not read", "rounds": 14, "carried": [0.5981, 0.6696], "file_mb": 1.99, "seconds": 486}

@@ -1,0 +1,10 @@
+library apps 1147 bytes of source 3604218 | plus games 10
+dictionary   32 KB | held-out library apps: Brotli-11   1456 B   zstd-22   1722   zstd-22 + dictionary    924  => 1.58x smaller than Brotli
+                   deflate + 32 KB dictionary    948
+dictionary  110 KB | held-out library apps: Brotli-11   1456 B   zstd-22   1722   zstd-22 + dictionary    840  => 1.73x smaller than Brotli
+dictionary  512 KB | held-out library apps: Brotli-11   1456 B   zstd-22   1722   zstd-22 + dictionary    752  => 1.94x smaller than Brotli
+Plus games (5-6 KB of source each): Brotli-11 total 26586 B, zstd-22 + 110 KB dictionary 21221 B => 1.25x
+  1 apps glued,    2933 B of source: Brotli-11   1403  zstd+dictionary    873  => 1.61x   PPMd order 6:   1562   xz:   1744
+  4 apps glued,   12005 B of source: Brotli-11   4592  zstd+dictionary   3095  => 1.48x   PPMd order 6:   4711   xz:   5104
+ 16 apps glued,   48137 B of source: Brotli-11  15263  zstd+dictionary  11893  => 1.28x   PPMd order 6:  14732   xz:  16252
+ 64 apps glued,  207015 B of source: Brotli-11  54764  zstd+dictionary  49786  => 1.10x   PPMd order 6:  51424   xz:  57232

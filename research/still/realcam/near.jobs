@@ -1,0 +1,6 @@
+results/first.jsonl usual15 careful f 1 .. ../focus
+results/first.jsonl usual15 likely f 1 .. ../focus
+results/first.jsonl phone15 careful f 1 .. ../focus
+results/first.jsonl tablet15 careful f 1 .. ../focus
+results/first.jsonl usual15 soft f 1 .. ../focus
+results/first.jsonl usual15 careful_raw f 1 .. ../focus

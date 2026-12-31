@@ -1,0 +1,48 @@
+# THE MAKER'S THIRD LIST, after the check by others (check/README.md).  Written down on 25 December 2026 at 01:20 (UTC), BEFORE any of these reads was started
+# and before any of the fresh photos (3601 to 3606) was made.  SIMULATED photos, as all here.  (check/count3.jobs is another list: the checkers' own third.)
+# READERS KIND SEED SIZE SCREEN PHOTOS ENDING and what was put in, as in check/trial.py; trial3.py runs it and adds two kinds of sets (take.py).
+# Every line of the outcome goes into results/count3.jsonl, whatever it says; nothing is left out.  LIMIT=2400 seconds a read.
+#
+# What was known when this was written.  The check's six lists: trust said "not read" to three pairs of one photo from near and one from 20 cm that ../reader/
+# read (4053, 4081, 4091), and read all three with its step "band" left out.  And lab runs from the kept state of ONE of them, 4053 (lab/lab.py, simulated):
+# as the check had it, with what each photo's own pixels say of the held back known cells printed at every look; with a surface for each photo; with one
+# surface in the pixels of both.  judge.py was NOT yet mended when this was written, and read.py was (it no longer deletes a last word that does not end in .bin).
+# The mend is finished with lab runs on the three kept pairs and on two sets made for trying it out (seeds 9901 and 9902, in neither list).  After the first read
+# of this list is started, no file of trust/ is changed until the last one is done.
+#
+# 1. The three pairs that were lost, again: copies of the very photo files the check kept (SHA-256 compared).
+#    Expected: read, all three.  With "band" left out they were read in 4, 3 and 6 rounds, carrying 0.777, 0.783 and 0.754 at the first asking.
+trust mixed 4053 k100 tablet 2 heic all time=.0083 fall=4 lcdscale=1.2
+trust mixed 4081 k100 tablet 2 heic all time=.0083 fall=4 lcdscale=1.2
+trust mixed 4091 k100 usual 2 heic all time=.0083
+#
+# 2. Fresh sets of two distances.  No seed here was used by anyone before.  Both readers get the same files.
+#    Expected: trust reads every set that ../reader/ reads.  If it loses one, it cannot be named as the one reader.
+# a photo from about 5 cm and one from 20 cm: k100 and p100; a tablet, a usual Mac, an exact Mac; everything at once, a short exposure, most with darker edges
+reader,trust mixed 3601 k100 tablet 2 heic all time=.0083 fall=4 lcdscale=1.2
+reader,trust mixed 3602 p100 tablet 2 heic all time=.0083 fall=4 lcdscale=1.2
+reader,trust mixed 3603 k100 usual 2 heic all time=.0083
+reader,trust mixed 3604 p100 exact 2 heic all time=.0083 fall=4 lcdscale=1.2
+# what the check asked for and nobody had tried: three photos from two distances (two from about 5 cm, one from 20 cm) ...
+reader,trust three 3605 k100 tablet 3 heic all time=.0083 fall=4 lcdscale=1.2
+# ... and a raw photo from about 5 cm with an ordinary one from 20 cm
+reader,trust rawnear 3606 k100 tablet 2 heic all time=.0083 fall=4 lcdscale=1.2
+#
+# 3. Photos and sets the check has results for, where the band is used or where nothing may change: copies of its kept files, trust only.
+#    Expected: the same as the check's lines for trust, to three places and to the round, but for what a second read of the same files differs by anyway
+#    (the check found 0.001 on 4091).  The check's lines: 4045 read at once; 4082 0.835, 2 rounds; 4011 0.645, 8 rounds; 4073 0.674, 3 rounds; 4028 0.707,
+#    2 rounds; 4042 0.706, 47 rounds; 4041 0.785, 4 rounds; 4012 0.674, 3 rounds; 4043 0.839, 2 rounds.  All nine were read.
+# the two other pairs of the check
+trust mixed 4045 k100 exact 2 heic
+trust mixed 4082 k100 exact 2 heic all time=.0083 fall=4 lcdscale=1.2
+# close-ups with darker edges, one of them raw
+trust close 4011 p100 tablet 1 heic all time=.0083 fall=4 lcdscale=1.2
+trust close 4073 p100 tablet 1 dng all time=.0083 fall=4 lcdscale=1.2
+# three photos from near
+trust close 4028 p100 usual 3 heic all time=.0083
+# a photo from 20 cm, and a raw one from 20 cm
+trust careful 4042 k100 exact 1 heic
+trust careful_raw 4043 k100 exact 1 dng
+# k100 from near on a tablet, p100 from near on a usual Mac
+trust close 4041 k100 tablet 1 heic all time=.0083
+trust close 4012 p100 usual 1 heic all time=.0083

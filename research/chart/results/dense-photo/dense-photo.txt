@@ -1,0 +1,71 @@
+The project's own dense-code reader on this folder's pretend photos.  SIMULATION ONLY.
+
+Dense codes of the four sizes a real iPhone was shown on 22 December 2026 (E17), made with tools/dense.js from made-up
+bytes, photographed by pretend.py as an ordinary photo of a 13-inch MacBook Air (12 megapixels, HEIC, sharpened, extra
+contrast, colour at half sharpness) and read by the decoder in tools/dense.js, which Dense.swift follows step for step.
+"as on the day": the whole photo shrunk to 2,400 pixels on its longer side, then to 1,400 if that did not read, as the
+app did then.  "full size": the photo as it is.  "wrong before mending": the share of the code's bits the reader had
+wrong before error correction, at its first pass.  "pixels": to a cell, in the picture the reader was given.
+
+PART 1.  Lens blur 1.5 camera pixels, as in every other pretend photo in this folder.
+
+Orbit Plus, 3 bits a cell: 2,556 bytes, 117 cells across with its frame, cells 3 page pixels wide, 37.5% of it spare.  The real iPhone: opened at the first press.
+   screen  phone held                  as on the day  pixels  wrong before          full size  pixels  wrong before
+                                                                   mending                                  mending
+   usual   17 cm, nearly square on     read at 2,400     6.0          0.0%               read    10.0          0.0%
+   usual   17 cm, tipped more          read at 2,400     6.0          0.0%               read    10.0          0.0%
+   usual   21 cm, nearly square on     read at 2,400     4.8          0.0%               read     8.0          0.0%
+   exact   17 cm, nearly square on     read at 2,400     6.8          0.0%               read    11.5          0.0%
+   exact   17 cm, tipped more          read at 2,400     6.8          0.0%               read    11.5          0.0%
+   exact   21 cm, nearly square on     read at 2,400     5.5          0.0%               read     9.2          0.0%
+   read in 6 of 6 as on the day, 6 of 6 at full size
+
+Orbit Plus, 6 bits a cell: 2,556 bytes, 94 cells across with its frame, cells 3 page pixels wide, 50.0% of it spare.  The real iPhone: opened at the first press.
+   screen  phone held                  as on the day  pixels  wrong before          full size  pixels  wrong before
+                                                                   mending                                  mending
+   usual   17 cm, nearly square on     read at 2,400     6.0          0.1%               read    10.0          0.2%
+   usual   17 cm, tipped more          read at 2,400     6.0          0.1%               read    10.0          0.3%
+   usual   21 cm, nearly square on     read at 2,400     4.8          0.4%               read     8.0          0.7%
+   exact   17 cm, nearly square on     read at 2,400     6.8          0.2%               read    11.5          0.4%
+   exact   17 cm, tipped more          read at 2,400     6.8          0.2%               read    11.5          0.4%
+   exact   21 cm, nearly square on     read at 2,400     5.5          0.7%               read     9.2          1.1%
+   read in 6 of 6 as on the day, 6 of 6 at full size
+
+Orbit Plus, 9 bits a cell: 2,556 bytes, 78 cells across with its frame, cells 3 page pixels wide, 50.0% of it spare.  The real iPhone: opened at the third press.
+   screen  phone held                  as on the day  pixels  wrong before          full size  pixels  wrong before
+                                                                   mending                                  mending
+   usual   17 cm, nearly square on     read at 2,400     6.0          3.2%               read    10.0          3.6%
+   usual   17 cm, tipped more          read at 2,400     6.0          3.1%               read    10.0          4.0%
+   usual   21 cm, nearly square on     read at 2,400     4.8          5.0%               read     8.0          6.3%
+   exact   17 cm, nearly square on     read at 2,400     6.8          3.6%               read    11.5          4.4%
+   exact   17 cm, tipped more          read at 2,400     6.8          3.6%               read    11.5          4.3%
+   exact   21 cm, nearly square on     read at 2,400     5.5          5.2%               read     9.2          6.4%
+   read in 6 of 6 as on the day, 6 of 6 at full size
+
+Plus Arcade, 9 bits a cell: 16,751 bytes, 179 cells across with its frame, cells 2 page pixels wide, 43.8% of it spare.  The real iPhone: did not open.
+   screen  phone held                  as on the day  pixels  wrong before          full size  pixels  wrong before
+                                                                   mending                                  mending
+   usual   17 cm, nearly square on     read at 2,400     4.0          3.7%               read     6.8          4.6%
+   usual   17 cm, tipped more          read at 2,400     4.0          3.8%               read     6.8          4.6%
+   usual   21 cm, nearly square on     read at 2,400     3.2          6.1%               read     5.4          6.7%
+   exact   17 cm, nearly square on     read at 2,400     4.6          4.1%               read     7.8          4.7%
+   exact   17 cm, tipped more          read at 2,400     4.6          4.2%               read     7.8          4.8%
+   exact   21 cm, nearly square on     read at 2,400     3.7          5.8%               read     6.2          7.2%
+   read in 6 of 6 as on the day, 6 of 6 at full size
+
+PART 2.  More blur.  The usual display setting, 17 cm, nearly square on.  Codes read as on the day.  "9-bit cell": what
+check.py says the 9-bit kind of cell carried in the test picture with cells of the same size, from the same distance,
+with the same blur (bits a cell: reader told half the cells / reader told 6%).  A code with half of it spare asks each
+cell for 4.5 bits of app, and one with 43.8% spare for 5.06.  The last columns: the test picture with cells 1 page
+pixel wide at 3.5 camera pixels to a cell, the best kind of cell, and the KB that makes in 375 x 375 page pixels.
+
+    blur   Orbit Plus, 9 bits, cells 3 wide           Plus Arcade, 9 bits, cells 2 wide          cells 1 page pixel wide     
+           code              wrong     9-bit cell     code              wrong     9-bit cell      best bits   KB     few   KB
+     1.5   read at 2,400      3.2%    8.71 / 8.61     read at 2,400      3.7%    8.29 / 8.22           6.10   84    5.63   77
+     2.5   read at 2,400      8.1%    8.56 / 8.46     read at 2,400      9.5%    7.98 / 7.73           2.87   39    2.48   34
+     3.5   read at 2,400     14.7%    8.34 / 7.99     not read          16.8%    6.96 / 6.22           1.26   17    0.98   13
+     4.5   not read          21.0%    7.93 / 7.18     not read          24.5%    4.41 / 3.69     failed
+     6.0   not read          28.6%    6.26 / 5.10     not read              -    1.98 / 1.53     failed
+     8.0   not read              -    2.98 / 1.93     not read              -         failed     failed
+
+Readings that gave the wrong bytes without saying so: 0.

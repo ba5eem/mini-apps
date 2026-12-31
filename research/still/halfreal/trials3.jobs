@@ -1,0 +1,22 @@
+# Written on 26 December 2026 after the first two lines of trials2.jobs (line 1, colour smoothed in light: read; line 2, the reader given the file's numbers: not read, first look .37).  So it is where the colour is
+# smoothed that stops the reader, and the simple trick does not mend it.  Lines 3, 5 and 6 of trials2.jobs, the same trick again, were therefore not run.
+# The question now: were the reader taught to work on numbers, would the rest of the real camera (its lens, its sharpening, what it leaves over) stop it?  colour_in_light=1 stands for that: the photo is made so that the
+# reader of today is right about colour.  And two or three lines of trials.jobs as they were meant, to see that it is not only this hold or this lens.
+# WHAT I EXPECT.  colour_in_light=1: one photo likely, usual Mac: barely or not (its first look about .40); exact Mac: yes; three photos: yes; monitor 1x: yes; the 13 Pro Max's sides with three photos: no; harsh with three: no.
+#   As real phones do it (no colour_in_light): no on every line.
+9201 usual close likely 1 colour_in_light=1
+9201 usual close likely 3 colour_in_light=1
+9211 desk24 main likely 1 colour_in_light=1
+9211 desk24 main likely 1
+9213 exact close likely 1 colour_in_light=1
+9213 exact close likely 1
+9201 usual close kind 1 colour_in_light=1
+9201 usual close likely 3
+9211 desk24 main13 likely 1 colour_in_light=1
+9201 usual close harsh 3 colour_in_light=1
+9201 usual close13 likely 3 colour_in_light=1
+
+# NOTE.  Only the first line was run (not read, first look .38).  Then it was seen that "likely" put in too much: carry.py says a half-real photo of our picture leaves 4 to 6 % over with no noise at all (sharpening drives
+# our strong cells off the scale), and the law of the 0.5x photos came on top, which was measured on a monitor whose pixels were as small as the photo's.  Together it was 1.6 to 2 times what near.py's photo leaves on our
+# picture, in colour too; on the same ordinary pictures real photos leave 1.3 to 2 times as much as near.py's in brightness and 1.0 to 1.7 in colour.  So "likely" was changed to the law of the 1x photos (halfreal.py,
+# KINDS).  In trials.jobs, trials2.jobs and trials3.jobs "likely" still means left=.75 sides=1 law=own.  The new list is trials4.jobs.

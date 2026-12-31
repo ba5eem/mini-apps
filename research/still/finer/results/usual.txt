@@ -1,0 +1,11 @@
+SIMULATED.  A Mac at its usual setting (750 drawn pixels shrunk to 653 real ones, the numbers blended), close-up camera wide_careful, one HEIC.
+By tryout.py on two kept photos; "carried" is the share of the coded bits, worked out with the truth.  The rounds were stopped by hand.
+
+750 cells, two levels (needs 0.52 and a little):
+  first fit, known cells only                  0.386      known cells wrong 20%, 18%, 20%
+  patch by patch, first                        0.4125
+  round 1, 2                                   0.409, 0.429; with what the code adds 0.497, still climbing
+  (../focus/talk.py on another photo of the kind, judged one by one: 0.482)
+653 cells, as many as there are real pixels, green with four levels (needs 0.51 and a little), started 0.41 of a pixel off, about the worst:
+  first fit, known cells only                  0.296      green wrong 49%
+  patch by patch, first                        0.341

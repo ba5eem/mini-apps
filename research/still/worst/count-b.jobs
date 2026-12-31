@@ -1,0 +1,15 @@
+# A count, written down before it was run, as count-a.jobs.  One photo each.
+# a Mac at its usual setting with the careful lens and none of the rest
+130 p100 usual reader 1 time=.0083
+131 p100 usual reader 1 time=.0083
+132 p100 usual reader 1 time=.0083
+133 p100 usual reader 1 time=.0083
+# everything at once on the better screens
+140 p100 tablet reader 1 all time=.0083 fall=4 lcdscale=1.2
+141 p100 tablet reader 1 all time=.0083 fall=4 lcdscale=1.2
+142 p100 tablet reader 1 all time=.0083 fall=4 lcdscale=1.2
+143 p100 tablet reader 1 all time=.0083 fall=4 lcdscale=1.2
+150 p100 phone reader 1 all time=.0083
+151 p100 phone reader 1 all time=.0083
+152 p100 phone reader 1 all time=.0083
+153 p100 phone reader 1 all time=.0083

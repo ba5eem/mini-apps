@@ -1,0 +1,20 @@
+The same C, made for this processor (512 bits) and for one with 256 bits and no more (-march=x86-64-v3).  Seconds of the processor, one core, computer shared.  Two rows of tries; in the first the numbers of 16 bits were still turned one by one for the 256 bits
+prof-e
+native read rounds 2 all 16.8 s, C 11.9, rest 4.9, clock 16.9, load 4.4, 106 MB after loading; add_up 2.09 around 1.80 lesson 1.49 middles 1.12 passes 1.07 gram 0.73 nearby 0.64 likely 0.35 guess 0.34
+-march=x86-64-v3 read rounds 2 all 34.6 s, C 29.3, rest 5.3, clock 34.7, load 4.8, 106 MB after loading; middles 5.77 around 5.75 add_up 4.55 lesson 3.13 passes 3.00 likely 1.53 gram 1.12 nearby 0.86 mixture 0.46
+8015
+native read rounds 6 all 36.4 s, C 29.7, rest 6.8, clock 36.5, load 4.5, 107 MB after loading; lesson 8.89 add_up 8.01 passes 4.00 middles 2.21 around 1.58 nearby 1.19 gram 0.73 guess 0.60 likely 0.51
+-march=x86-64-v3 read rounds 6 all 72.8 s, C 65.3, rest 7.6, clock 73.0, load 5.2, 107 MB after loading; lesson 15.58 add_up 14.35 passes 11.14 middles 9.89 around 5.18 likely 2.43 nearby 1.71 gram 1.15 guess 0.70
+prof-e
+native read rounds 2 all 19.8 s, C 13.9, rest 5.9, clock 19.9, load 5.0, 106 MB after loading; add_up 2.30 around 2.08 lesson 1.71 middles 1.67 passes 1.23 gram 0.80 nearby 0.72 likely 0.43 guess 0.39
+-march=x86-64-v3 read rounds 2 all 38.5 s, C 32.3, rest 6.2, clock 38.6, load 4.7, 106 MB after loading; middles 6.50 around 6.22 add_up 4.84 lesson 3.58 passes 3.27 likely 1.68 gram 1.22 nearby 0.96 mixture 0.48
+8015
+native read rounds 6 all 40.5 s, C 32.7, rest 7.8, clock 40.8, load 4.8, 106 MB after loading; lesson 9.69 add_up 8.78 passes 4.14 middles 2.59 around 1.86 nearby 1.27 gram 0.83 guess 0.72 likely 0.57
+-march=x86-64-v3 read rounds 6 all 73.9 s, C 66.4, rest 7.5, clock 74.0, load 3.7, 106 MB after loading; add_up 17.74 lesson 13.76 passes 10.46 middles 9.48 around 5.66 likely 2.40 nearby 1.68 gram 1.25 guess 0.69
+
+prof-e
+-march=x86-64-v3 read rounds 2 all 34.3 s, C 28.7, rest 5.6, clock 34.3, load 3.3, 107 MB after loading; around 6.87 add_up 5.74 lesson 3.34 passes 3.26 likely 1.73 middles 1.62 gram 1.29 nearby 0.94 mixture 0.56
+native read rounds 2 all 20.2 s, C 14.0, rest 6.2, clock 20.2, load 3.9, 106 MB after loading; add_up 2.39 around 2.08 lesson 1.76 middles 1.61 passes 1.27 gram 0.84 nearby 0.72 likely 0.39 guess 0.37
+8015
+-march=x86-64-v3 read rounds 6 all 73.0 s, C 64.2, rest 8.8, clock 73.1, load 3.2, 106 MB after loading; add_up 17.13 lesson 16.35 passes 12.23 around 5.51 middles 2.96 likely 2.64 nearby 1.81 gram 1.24 guess 0.76
+native read rounds 6 all 49.6 s, C 40.7, rest 8.9, clock 49.6, load 3.2, 106 MB after loading; lesson 13.02 add_up 11.28 passes 4.68 middles 3.23 around 1.85 nearby 1.65 guess 0.94 gram 0.83 likely 0.67

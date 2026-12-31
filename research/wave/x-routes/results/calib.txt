@@ -1,0 +1,23 @@
+The photosite-by-photosite ceiling of routes.py beside ../../sim/ceiling.py (which leaves the sample grid out), and
+beside the bytes a wave code really returned from a pretend raw photo in E24 (../results/trial.txt).
+Ceilings are COMPUTED; decoded bytes are SIMULATED.  One real pixel a cell, 12 MP Bayer, noise 2%, unevenness 2%,
+as in E24.  Bits are per cell.  "whole picture" = 375 x 375 cells x shaped bits / 8, nothing taken off.
+
+cam px  blur | ceiling.py   even shaped | routes.py   even shaped   hard | whole picture KB  decoded  decoded / shaped ceiling
+   3.0   1.5 |              8.23   8.24 |             8.23   8.24  10.43 |            144.8    73448                     0.507
+   3.0   2.5 |              4.10   4.52 |             4.10   4.52   5.95 |             79.5    42253                     0.531
+   3.0   3.5 |              2.16   2.81 |             2.16   2.81   3.63 |             49.4    27339                     0.553
+   3.0   4.5 |              1.32   1.94 |             1.32   1.94   2.48 |             34.1    18049                     0.529
+   3.5   1.5 |              9.70   9.70 |             9.70   9.70  11.86 |            170.6    89072                     0.522
+   3.5   2.5 |              5.85   6.04 |             5.85   6.04   7.87 |            106.2    56189                     0.529
+   3.5   3.5 |              3.19   3.77 |             3.19   3.77   4.87 |             66.3    36203                     0.546
+   3.5   4.5 |              1.96   2.62 |             1.96   2.62   3.34 |             46.0    25512                     0.555
+   4.0   1.5 |             10.73  10.73 |            10.73  10.73  12.83 |            188.7   101887                     0.540
+   4.0   2.5 |              7.53   7.58 |             7.53   7.58   9.65 |            133.3    69317                     0.520
+   4.0   3.5 |              4.42   4.86 |             4.42   4.85   6.27 |             85.3    45644                     0.535
+   4.0   4.5 |              2.73   3.38 |             2.73   3.38   4.31 |             59.4    32481                     0.547
+
+decoded / shaped ceiling: lowest 0.507, middle 0.533, highest 0.555
+block of 16 x 16 cells, 3.5 / 1.5: even 9.705 shaped 9.706 hard 11.865
+block of 24 x 24 cells, 3.5 / 1.5: even 9.704 shaped 9.704 hard 11.864
+block of 32 x 32 cells, 3.5 / 1.5: even 9.704 shaped 9.705 hard 11.864

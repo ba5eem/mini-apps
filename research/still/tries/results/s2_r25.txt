@@ -1,0 +1,8 @@
+r25 linear, known cells only: info 0.4232
+linear, taught by own guesses 0.4238
+linear, taught by the truth 0.4277
+round 0: with neighbours guesses beside it: taught by known cells 0.4813, by the truth 0.4992
+round 1: with neighbours guesses beside it: taught by known cells 0.3710, by the truth 0.4153
+round 2: with neighbours guesses beside it: taught by known cells 0.2932, by the truth 0.3740
+round 3: with neighbours guesses beside it: taught by known cells 0.0971, by the truth 0.2945
+if the neighbours were known for sure (truth) 0.9834

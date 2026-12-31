@@ -1,0 +1,51 @@
+  close raw likely: a page of 348 nits, white fills 0.17 of the range, focus +0.3 mm behind the screen (simulation)
+  p100 100128 bytes, usual, close, seed 1559175632: from 54 mm, m 5.79, code's corner at 44 degrees, blur 0.80 in the middle, 1.76 in the photo's corner, noise 0.0332, tilt -0.2 -1.4, turn 3.3, off 4.2 -3.9, hand 7.7 mm/s, smear 1.86 px, file 25547264 bytes  (simulation)
+    0.8 s  opened 4032 x 3024, raw photo
+    3.8 s  light over the picture: the darkest part has [0.08, 0.07, 0.05] of the brightest
+    4.0 s  frame: 5.69 camera pixels to a cell, sides fit to 0.030 cells: code p100, 0 quarter turns, known cells agree 0.915
+    4.0 s  taken close: averaging over 1.35 camera pixels
+    6.5 s  search, up to 4.0 cells, smooth: patches moved by 0.19 cells, 0.98 of them agree with the surface of order 4 to 0.050
+    8.7 s  search, up to 1.0 cells, smooth: patches moved by 0.10 cells, 1.00 of them agree with the surface of order 6 to 0.035
+    9.2 s      search, smooth: the cells held back leave over 0.1182 before, 0.1045 after (+1.0 sigma): not kept
+   10.6 s  search, up to 4.0 cells, net: patches moved by 0.19 cells, 1.00 of them agree with the net to 0.019
+   13.1 s  search, up to 1.0 cells, net: patches moved by 0.04 cells, 1.00 of them agree with the net to 0.018
+   13.6 s      search, net: the cells held back leave over 0.1182 before, 0.0883 after (+3.3 sigma): kept
+   15.3 s  places, order 4: 3 times, moved 0.0018 cells at last
+   16.0 s      order 4: the cells held back leave over 0.0883 before, 0.0764 after (+1.1 sigma): not kept
+   18.3 s  places, order 6: 3 times, moved 0.0026 cells at last
+   19.1 s      order 6: the cells held back leave over 0.0883 before, 0.0768 after (+1.3 sigma): not kept
+   20.9 s  places, order 7: 2 times, moved 0.0018 cells at last
+   21.9 s      order 7: the cells held back leave over 0.0883 before, 0.0738 after (+1.4 sigma): not kept
+   22.9 s  places, order 8: 1 times, moved 0.0022 cells at last
+   24.1 s      order 8: the cells held back leave over 0.0883 before, 0.0742 after (+1.4 sigma): not kept
+   25.4 s      net, loose 0.01, moved 0.0111 cells: the cells held back leave over 0.0852 before, 0.0835 after (+1.1 sigma): not kept
+   28.9 s  first guesses: known cells wrong [0.574, 0.238, 0.409]
+   32.7 s  places, order 5: moved 0.0283 cells, left over [0.07, 0.05, 0.072]
+   36.3 s  places, order 5: moved 0.0094 cells, left over [0.067, 0.045, 0.069]
+   39.9 s  places, order 5: moved 0.0055 cells, left over [0.066, 0.044, 0.069]
+   44.0 s  places, order 5: moved 0.0038 cells, left over [0.066, 0.044, 0.069]
+   46.8 s      moved by the guesses: the cells held back leave over 0.0893 before, 0.0877 after (+0.3 sigma): kept
+   49.0 s      net, loose 0.03, moved 0.0267 cells: the cells held back leave over 0.0830 before, 0.0830 after (+0.2 sigma): not kept
+   53.7 s  again: known cells wrong [0.473, 0.178, 0.412]
+   58.6 s  places, order 6: moved 0.0104 cells, left over [0.071, 0.044, 0.078]
+   63.4 s  places, order 6: moved 0.0045 cells, left over [0.071, 0.044, 0.077]
+   67.2 s  places, order 6: moved 0.0029 cells, left over [0.071, 0.044, 0.077]
+   70.6 s      moved by the guesses: the cells held back leave over 0.0809 before, 0.0801 after (+0.3 sigma): kept
+   73.2 s      net, loose 0.1, moved 0.0374 cells: the cells held back leave over 0.0821 before, 0.0811 after (+1.2 sigma): not kept
+   79.3 s  again: known cells wrong [0.609, 0.228, 0.444]
+   79.7 s  first look: the known cells carry 0.4056 of their bits; red, green, blue [0.204, 0.657, 0.356]
+   84.2 s  error-correcting code: does not hold; SHA-256 does not match
+   93.2 s  pixels: 4414160 of them
+   99.6 s  a repeat of 0.2588 cycles a cell stands out 4.3 times
+  133.9 s  grids tried: 2.2588 leaves -5.2073, 1.7406 leaves -5.1995, 1.2585 leaves -5.1376
+  190.0 s  the known cells say: cells 0.626; 1.7405, linear of numbers 0.640; 1.7405, cubic of numbers 0.629; 1.7405, linear of light 0.623; 1.7405, area of numbers 0.609; 1.7405, lanczos of numbers 0.598; 2.2589, linear of numbers 0.563
+  214.7 s  patch, look 3: carried 0.849, left over -5.1015; spreads off by [0.91, 1.22, 0.91] and [0.045, 0.023, 0.025], levels by [1.03, 1.0, 1.01], 6 steps, unsure [0.274, 0.112, 0.212]
+  237.4 s  carried: 0.6858 (rate 0.6677) after look 1; spreads off by [0.91, 1.0, 0.91] and [0.035, 0.02, 0.027], levels by [1.0, 1.0, 1.0], 5 steps, unsure [0.08, 0.049, 0.09], coarse noise in green 0.8 times in the middle, 1.8 3.0 1.9 2.6 in the corners
+  286.7 s  carried: 0.6473 (rate 0.6677) after look 1; spreads off by [0.91, 0.91, 0.91] and [0.048, 0.023, 0.029], levels by [1.0, 1.0, 1.0], 12 steps, unsure [0.094, 0.047, 0.096], coarse noise in green 0.9 times in the middle, 2.6 2.9 2.9 4.2 in the corners
+  337.7 s  carried: 0.7502 (rate 0.6677) after look 2; spreads off by [0.91, 0.91, 0.91] and [0.021, 0.012, 0.016], levels by [1.0, 1.0, 1.0], 12 steps, unsure [0.071, 0.042, 0.079], coarse noise in green 1.4 times in the middle, 2.1 2.9 2.7 3.3 in the corners
+  341.0 s  error-correcting code: does not hold; SHA-256 matches
+  341.0 s  round 1: the code tells 1.000
+{'rung': 'p100', 'passes': 50, 'rounds': 1, 'photos': [{'m': 5.686735955048638, 'rung': 'p100', 'turns': 0, 'agree': 0.9151517003379978, 'errs': [0.6091606603115555, 0.2283189955824227, 0.44408277144850034]}], 'used': 1, 'seconds': 341.0}
+read 100128 bytes, SHA-256 matches
+ended 0 343 s 1783 MB
+SAME

@@ -1,0 +1,34 @@
+    1.2 s  opened 4032 x 3024, ordinary photo
+    5.5 s  light over the picture: the darkest part has [0.11, 0.1, 0.09] of the brightest
+    7.3 s  frame: 5.56 camera pixels to a cell, sides fit to 0.021 cells: code k100, 3 quarter turns, known cells agree 0.928
+    7.3 s  taken close: averaging over 1.30 camera pixels
+    8.8 s  places, order 2: moved 0.0539 cells, left over [0.084, 0.058, 0.094]
+    9.2 s  places, order 2: moved 0.0087 cells, left over [0.083, 0.057, 0.078]
+    9.6 s  places, order 2: moved 0.0038 cells, left over [0.083, 0.056, 0.078]
+   10.0 s  places, order 3: moved 0.0098 cells, left over [0.083, 0.056, 0.078]
+   10.4 s  places, order 3: moved 0.0028 cells, left over [0.083, 0.056, 0.077]
+   10.9 s  places, order 4: moved 0.0087 cells, left over [0.083, 0.056, 0.077]
+   11.4 s  places, order 4: moved 0.0033 cells, left over [0.082, 0.055, 0.077]
+   11.8 s  places, order 4: moved 0.0018 cells, left over [0.082, 0.055, 0.077]
+   15.6 s  first guesses: known cells wrong [0.041, 0.448, 0.032]
+   17.2 s  tone curve: what the levels do not explain [0.252, 0.183, 0.254] of how much the light varies
+   20.4 s  light over the picture: the darkest part has [0.09, 0.08, 0.07] of the brightest
+   26.2 s  places, order 5: moved 0.0065 cells, left over [0.059, 0.026, 0.058]
+   29.3 s  places, order 5: moved 0.0009 cells, left over [0.058, 0.026, 0.058]
+   32.7 s  again: known cells wrong [0.042, 0.454, 0.033]
+   33.7 s  tone curve: what the levels do not explain [0.248, 0.172, 0.249] of how much the light varies
+   36.9 s  light over the picture: the darkest part has [0.09, 0.07, 0.07] of the brightest
+   42.8 s  places, order 6: moved 0.0042 cells, left over [0.059, 0.025, 0.058]
+   46.0 s  places, order 6: moved 0.0008 cells, left over [0.059, 0.025, 0.058]
+   50.8 s  again: known cells wrong [0.044, 0.446, 0.035]
+   62.6 s  error-correcting code: does not hold; SHA-256 does not match
+   65.6 s  pixels: 1136624 of them
+   70.0 s  a repeat of 0.3157 cycles a cell stands out 4.0 times
+   91.8 s  grids tried: 2.3157 leaves -3.6172, 1.6843 leaves -3.5634, 1.3157 leaves -3.4232
+  134.6 s  the known cells say: cells 0.847; 2.3155, area of light 0.854; 2.3155, cubic of light 0.851; 2.3155, linear of light 0.850; 2.3155, lanczos of light 0.845; 2.3155, linear of numbers 0.787; 1.6845, linear of numbers 0.750
+  150.9 s  patch, look 3: carried 0.874, left over -3.0725; spreads off by [1.35, 0.91, 0.82] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 0.99], 6 steps, unsure [0.04, 0.057, 0.036]
+  170.6 s  carried: 0.6562 (rate 0.7513) after look 1; spreads off by [1.49, 0.91, 1.35] and [0.0, 0.056, 0.08], levels by [0.91, 0.93, 0.91], 7 steps, unsure [0.094, 0.066, 0.088]
+  192.1 s  carried: 0.8038 (rate 0.7513) after look 1; spreads off by [2.01, 0.82, 2.01] and [0.0, 0.0, 0.0], levels by [1.0, 1.0, 1.01], 10 steps, unsure [0.042, 0.045, 0.036]
+  234.8 s  error-correcting code: holds; SHA-256 matches
+{'rung': 'k100', 'passes': 81, 'rounds': 3, 'photos': [{'m': 5.556926349922909, 'rung': 'k100', 'turns': 3, 'agree': 0.9277580639194705, 'errs': [0.04417577307602883, 0.4461753080678912, 0.03464310625435945]}], 'used': 1, 'seconds': 234.8}
+read 100146 bytes, SHA-256 matches

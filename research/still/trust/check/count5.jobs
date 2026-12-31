@@ -1,0 +1,11 @@
+# A FIFTH LIST, by a third checker, written down at 18:33 on 24 December (UTC), before any of these reads was started and before the fresh photo was made.  SIMULATED photos, as all here.
+# What was known: all four lists were done.  Two pairs of one photo from near and one from 20 cm on a poor tablet (4053, 4081) were read by ../../reader/ and NOT by trust.
+# A third such pair on an exact Mac (4082) was read by both.  With the step "band" left out (steps.jsonl) trust read 4053 in 4 rounds.  In its own notes trust's
+# share by the known cells fell at the look where "band" first came in (4053: 0.7675 to 0.7578; 4081: 0.7729 to 0.7613), and on 4082 that look was never reached.
+# From the code (../judge.py): the band makes the pixels of the near photo count less, and those of the far photo are left as they were.
+# Two questions, four reads.  Every line of the outcome goes into results5.jsonl; nothing is left out.  LIMIT=800 seconds a read.
+# 1. Is "band" what loses the second pair too?  The photos of 4081 again (copies of the same files), trust with that step left out.
+trust-band mixed 4081 k100 tablet 2 heic all time=.0083 fall=4 lcdscale=1.2
+# 2. Is it the kind, or only a tablet with darker edges?  A fresh pair on a usual Mac (which shrinks the page), no darker edges.  What I expect if it is the kind:
+#    trust's own share falls at its second look and its note on the coarse noise in the corners grows several times; trust-band does not have that.
+reader,trust,trust-band mixed 4091 k100 usual 2 heic all time=.0083

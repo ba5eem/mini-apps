@@ -1,0 +1,44 @@
+# THE CHECK'S OWN LIST.  Written down on 26 December 2026 before any line of it was run.  Every line is run once and reported, read or not.  A line that a signal ended (no memory) is no result and is run again.
+# WAY SEED CAMERA SCREEN [name=value ...]: trial.py here says what the words mean.  One photo a line.  old: p100 with today's reader.  new: z100 with the joint reader.  The two lines of a seed are one hold.
+# Seeds from 9321 on: 9301 to 9310 are in the list of ../../quick/check/, and nothing has 9321 or more.  Nothing was tuned here.
+#
+# What I expect.  Old way: 9328, and one to three of 9329 to 9332; so 2 to 4 of 12.  New way: 9321, 9322, 9328, 9329, 9330, 9331 read; 9323, 9324, 9327, 9332 a coin toss each; 9325 and 9326 not.  So 6 to 10 of 12.
+# What would speak against the claim: 9321 or 9322 not read the new way; any photo that only the old way reads; wrong bytes; the first camera (written by others) read no better the new way than the old.
+
+# A. The two kinds of photo that the claim is about, once more
+old 9321 close usual
+new 9321 close usual
+old 9322 close phone
+new 9322 close phone
+
+# B. The first pretend camera, with colour as soft as in the middle of the real photos by its own measure
+old 9330 first usual
+new 9330 first usual
+old 9331 first phone
+new 9331 first phone
+
+# C. The phone tipped by 10 degrees, the most the hold is ever drawn with
+old 9323 close usual tip=10
+new 9323 close usual tip=10
+old 9324 close phone tip=10
+new 9324 close phone tip=10
+
+# D. Less light: half, a quarter
+old 9326 close usual nits=100
+new 9326 close usual nits=100
+old 9327 close exact nits=50
+new 9327 close exact nits=50
+
+# E. Much softer colour
+old 9328 close exact colour=3.0
+new 9328 close exact colour=3.0
+old 9329 main15 desk24 colour=3.0 tip=10
+new 9329 main15 desk24 colour=3.0 tip=10
+
+# F. A lens a fifth softer in the corners and a quarter in the middle than the one of the count
+old 9325 close usual blur=1.45 blur_corner=3.4
+new 9325 close usual blur=1.45 blur_corner=3.4
+
+# G. The first camera again, with half its light: a screen of 200 nits, as the other camera has it
+old 9332 first usual nits=200
+new 9332 first usual nits=200

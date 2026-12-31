@@ -1,0 +1,11 @@
+A ladder of wave codes, each designed once (for the photo named) and then photographed many ways.  SIMULATION ONLY.
+Raw Bayer photo, noise 2% in a photosite, screen unevenness 2%, cells drawn exactly, reader told where the cells are.
+yes = the bytes came back whole and passed their SHA-256.  Two photos each; "half" = one of the two.
+
+columns: camera pixels a cell / blur
+code   bytes       made for | 3.0/1.0 3.0/1.5 3.0/2.0 3.0/2.5 3.0/3.0 3.0/3.5 3.0/4.5 3.5/1.0 3.5/1.5 3.5/2.0 3.5/2.5 3.5/3.0 3.5/3.5 3.5/4.5 4.0/1.0 4.0/1.5 4.0/2.0 4.0/2.5 4.0/3.0 4.0/3.5 4.0/4.5 4.5/1.0 4.5/1.5 4.5/2.0 4.5/2.5 4.5/3.0 4.5/3.5 4.5/4.5
+   A   23916    3.5 / 4.5   |     yes     yes     yes     yes     yes     yes      no     yes     yes     yes     yes     yes     yes     yes    half     yes     yes     yes     yes     yes     yes     yes     yes     yes     yes     yes     yes     yes
+   B   33910    3.5 / 3.5   |     yes     yes     yes     yes    half      no      no     yes     yes     yes     yes     yes     yes      no     yes     yes     yes     yes     yes     yes      no     yes     yes     yes     yes     yes     yes     yes
+   C   51120    3.5 / 2.5   |     yes     yes     yes      no      no      no      no    half     yes     yes     yes      no      no      no      no     yes     yes     yes     yes      no      no    half     yes     yes     yes     yes     yes      no
+   D   83212    3.5 / 1.5   |    half      no      no      no      no      no      no      no     yes      no      no      no      no      no     yes     yes     yes      no      no      no      no    half     yes     yes    half      no      no      no
+   E   97034    4.0 / 1.5   |      no      no      no      no      no      no      no     yes      no      no      no      no      no      no     yes     yes      no      no      no      no      no     yes     yes     yes      no      no      no      no

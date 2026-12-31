@@ -1,0 +1,155 @@
+The numbers behind README.md, 25 December 2026.  Everything: results/compare.txt (made by compare.py from results/*.jsonl).
+MEASURED: real photos.  SIMULATED: pretend photos.  COMPUTED: sums.  Sigma in pixels of the photo, as each measure finds it, nothing put right.
+
+"maker" is the first pretend camera, ../nearer/verify/harsh.py with "all"; "near" is ../zoom/check/near.py.  An x means that the measurer's own rule does not count that fit.
+A. MADE-UP TESTS OF THE TWO MEASURERS, RUN AGAIN (SIMULATED)
+   waves/test.py: picture 3_0011 with colour 2.0 and 3.0, picture 15_0020 with colour 3.0: 21 of 21 lines the same as in waves/results/test.txt.
+     3.0 put in was found as 2.78 to 2.82, 2.0 as 2.02 to 2.04 (the file's numbers, as found).
+   edges/sim.py: gc-drawn, gc-dcid_iphone_2_0025, d-uhdm_pair_18_0018, each through fir.py and local.py in light and on coded values: 12 of 12 results the same as in edges/results/raw/.
+     2.5 put in was found as 2.62 to 3.19 (coded, place by place).
+   One real photo each (MEASURED): iphone_3_0011 by waves 1.08 3.20 2.98 both times; pair_22_0156 by edges 1.17 3.40 3.46 both times.
+   Tables of bits made again from their own files (COMPUTED), cells of 6 / 5 / 4.4 / 4 pixels:
+     waves   14 Pro 7.9 7.0 6.1 5.4 (theirs the same)     XR or 13 11.9 11.0 10.1 9.4 (the same)
+     edges   DCID 10.8 9.9 8.9 8.1 (the same)             UHDM 11.2 10.3 9.5 8.8 (theirs 11.3 10.3 9.4 8.7)
+   Both sums with the same blur and plain noise: 18.04 16.06 14.42 13.08 and 17.96 15.99 14.35 13.01 (after 0.76 is taken off the second, which its sum leaves on).
+     So the sums agree.  What goes into them does not (part F).
+   Colour at half size: the headers of all 24 files fetched here (12 photos, 12 shown pictures) say so, and none has camera data.
+
+B. THE SAME PHOTO BY BOTH MEASURERS
+   photo                    waves               edges
+   dcid_iphone_3_0011       1.08  3.20  2.98    0.94  3.89  3.41
+   dcid_iphone_1_0040       1.00  3.62  3.16    0.86  2.54  2.74
+   dcid_iphone_3_0049       1.40  3.72  3.32    1.30  2.96  2.56
+   dcid_iphone_2_0025         x     x     x     0.60  1.53  2.74
+   dcid_iphone_3_0198       1.34  3.14    x     0.81  2.97  3.35
+   dcid_iphone_3_0090       0.98  3.16    x     0.66  2.21  2.23
+   uhdm_pair_19_0162        0.74  3.36  3.40    0.88  3.82  3.63
+   uhdm_pair_15_0020        0.74  3.44  3.62    0.82  3.79  4.12
+   uhdm_pair_15_0091        1.06  2.32  2.60    1.01  2.69  3.07
+   uhdm_pair_16_0044        0.72  2.96  2.02    0.20  3.27  3.36
+   uhdm_pair_22_0156        1.12  3.38  3.08    1.17  3.40  3.46
+   uhdm_pair_18_0018        0.94    x   2.80    0.77  2.64  2.16
+   waves less edges, middle (a tenth below to a tenth above; photos): 0.14 (-0.08 to 0.52; 11)   -0.16 (-0.48 to 0.96; 10)   -0.38 (-0.67 to 0.67; 9)
+   run again, dcid_iphone_3_0011: waves was 1.08 3.20 2.98, is 1.08 3.20 2.98
+   run again, uhdm_pair_22_0156: edges was 1.17 3.40 3.46, is 1.17 3.40 3.46
+
+C. THE colour= THAT FITS
+     iPhone 14 Pro    waves: red 2.67 (2.16 to 3.36; 4)   blue 1.59 (1.35 to 1.84; 2)   both 2.24 (1.59 to 3.23; 6)
+     iPhone 14 Pro    edges: red 1.33 (0.49 to 2.10; 6)   blue 0.93 (0.00 to 1.95; 6)   both 1.12 (0.00 to 2.36; 12)
+     iPhone 14 Pro    both measures together: 1.38 (0.00 to 2.68; 18)
+     iPhone XR or 13  waves: red 2.16 (1.47 to 2.55; 5)   blue 1.61 (0.95 to 2.08; 5)   both 2.01 (1.00 to 2.28; 10)
+     iPhone XR or 13  edges: red 1.92 (0.83 to 2.18; 6)   blue 1.43 (0.57 to 2.22; 6)   both 1.68 (0.80 to 2.21; 12)
+     iPhone XR or 13  both measures together: 1.84 (0.86 to 2.22; 22)
+     all              waves: red 2.22 (1.83 to 3.03; 9)   blue 1.61 (0.97 to 2.02; 7)   both 2.09 (1.02 to 2.83; 16)
+     all              edges: red 1.62 (0.80 to 2.21; 12)   blue 1.22 (0.00 to 2.47; 12)   both 1.30 (0.00 to 2.36; 24)
+     all              both measures together: 1.69 (0.71 to 2.54; 40)
+     one figure a photo (the middle of its two to four): iphone_3_0011 1.67  iphone_1_0040 1.46  iphone_3_0049 1.46  iphone_2_0025 0.00  iphone_3_0198 2.18  iphone_3_0090 1.21  pair_19_0162 2.02  pair_15_0020 2.21  pair_15_0091 1.02  pair_16_0044 0.79  pair_22_0156 1.71  pair_18_0018 1.14      together 1.46 (0.81 to 2.17; 12), lowe
+
+   ALL 28 AND 40 REAL PHOTOS, by the middle of what the pretend photos of the twelve pictures gave (sigma found at each colour=; MEASURED against SIMULATED)
+     waves Cr dcid: sigma found 3.21 (2.82 to 3.71; 12)   colour= 2.43 (1.83 to 3.09; 12)      (pretend, as found: 0: 2.11 1.5: 2.63 2.2: 3.05 3.0: 3.64)
+     waves Cr uhdm: sigma found 2.36 (1.82 to 3.24; 13)   colour= 1.01 (0.00 to 2.46; 13)      (pretend, as found: 0: 2.11 1.5: 2.63 2.2: 3.05 3.0: 3.64)
+     waves Cb dcid: sigma found 3.31 (2.98 to 3.79; 12)   colour= 1.91 (1.51 to 2.59; 12)      (pretend, as found: 0: 2.33 1.5: 2.98 2.2: 3.56 3.0: 4.07)
+     waves Cb uhdm: sigma found 2.66 (2.06 to 3.40; 14)   colour= 1.03 (0.00 to 2.02; 14)      (pretend, as found: 0: 2.33 1.5: 2.98 2.2: 3.56 3.0: 4.07)
+     edges RY dcid: sigma found 2.81 (2.13 to 3.28; 18)   colour= 1.22 (0.00 to 1.79; 18)      (pretend, as found: 0: 2.38 1.5: 3.01 2.2: 3.69 3.0: 4.47)
+     edges RY uhdm: sigma found 2.92 (2.27 to 4.38; 16)   colour= 1.38 (0.00 to 2.90; 16)      (pretend, as found: 0: 2.38 1.5: 3.01 2.2: 3.69 3.0: 4.47)
+     edges BY dcid: sigma found 3.10 (2.10 to 3.74; 18)   colour= 1.38 (0.00 to 2.02; 18)      (pretend, as found: 0: 2.41 1.5: 3.20 2.2: 3.94 3.0: 4.61)
+     edges BY uhdm: sigma found 2.99 (2.16 to 4.54; 19)   colour= 1.26 (0.00 to 2.91; 19)      (pretend, as found: 0: 2.41 1.5: 3.20 2.2: 3.94 3.0: 4.61)
+
+      The maker's camera (../nearer/verify/harsh.py, "all"), its own colour= (../zoom/trial.py, on the numbers), read off for the twelve real photos by the middle of its pretend photos (colour=0 on all pictures, 1.5 and 3 on four)
+     waves Cr: colour= 2.80 (2.31 to 3.21; 10)      (pretend, as found: 1.86 2.31 3.45)
+     waves Cb: colour= 2.47 (1.40 to 2.97; 9)      (pretend, as found: 2.10 2.46 3.47)
+     edges RY: colour= 2.11 (1.22 to 2.99; 12)      (pretend, as found: 1.76 2.44 3.82)
+     edges BY: colour= 2.46 (1.46 to 2.86; 12)      (pretend, as found: 1.57 2.30 3.76)
+
+D. HOW WELL IT CAN BE READ OFF
+     waves, colour=0: by the same picture's other photos -   by the middle of the other pictures 0.12 (0.00 to 0.76; 20)
+     waves, colour=1.5: by the same picture's other photos 1.51 (1.46 to 1.66; 16)   by the middle of the other pictures 1.50 (1.21 to 1.92; 19)
+     waves, colour=2.2: by the same picture's other photos 2.22 (2.17 to 2.26; 8)   by the middle of the other pictures 2.21 (1.93 to 2.60; 8)
+     waves, colour=3.0: by the same picture's other photos -   by the middle of the other pictures 3.01 (2.56 to 3.73; 14)
+     edges, colour=0: by the same picture's other photos -   by the middle of the other pictures 0.11 (0.00 to 1.35; 24)
+     edges, colour=1.5: by the same picture's other photos 1.49 (1.43 to 1.60; 24)   by the middle of the other pictures 1.50 (0.08 to 2.08; 24)
+     edges, colour=2.2: by the same picture's other photos 2.21 (2.17 to 2.22; 8)   by the middle of the other pictures 2.21 (1.47 to 2.50; 8)
+     edges, colour=3.0: by the same picture's other photos -   by the middle of the other pictures 3.00 (2.08 to 3.46; 24)
+     cameras of another make, read off by the same picture's ladder of near.py
+       near,colour=1.5,coded=1  waves: 1.48 (1.31 to 1.62; 4)
+       near,colour=1.5,coded=1  edges: 1.40 (1.17 to 1.47; 4)
+       maker                    waves: 0.00 (0.00 to 0.00; 18)
+       maker                    edges: 0.00 (0.00 to 0.00; 24)
+       maker,colour=1.5         waves: 0.94 (0.16 to 1.06; 8)
+       maker,colour=1.5         edges: 0.00 (0.00 to 0.85; 8)
+       maker,colour=3.0         waves: 2.54 (1.93 to 2.76; 8)
+       maker,colour=3.0         edges: 2.33 (1.91 to 2.77; 8)
+
+E. WHAT THE SHOWN PICTURE DOES NOT EXPLAIN: real over pretend, the same picture, in light, at .07 .10 .15 .20 cycles a pixel: middle (lowest to highest; pictures)
+       real / near,colour=1.5  waves Y   2.4 (1.7 to 5.9)   2.3 (1.5 to 6.4)   2.5 (1.4 to 10.1)   2.6 (1.2 to 15.4)   (11)
+       real / near,colour=1.5  waves R-Y 1.9 (0.7 to 3.0)   1.5 (0.8 to 3.0)   1.4 (0.8 to 4.9)   1.5 (0.9 to 11.3)   (11)
+       real / near,colour=1.5  waves B-Y 1.7 (0.7 to 2.6)   1.3 (0.7 to 3.1)   1.3 (0.7 to 6.5)   1.4 (0.6 to 11.0)   (11)
+       real / near,colour=1.5  edges Y   2.5 (0.8 to 5.0)   2.9 (0.7 to 5.1)   2.2 (0.7 to 5.8)   1.9 (0.7 to 7.0)   (12)
+       real / near,colour=1.5  edges R-Y 2.0 (0.9 to 7.7)   2.1 (0.8 to 8.4)   2.2 (0.5 to 10.9)   1.9 (0.4 to 13.0)   (12)
+       real / near,colour=1.5  edges B-Y 2.5 (0.5 to 6.0)   2.3 (0.5 to 5.4)   2.1 (0.4 to 4.5)   2.0 (0.3 to 6.9)   (12)
+       real / maker            waves Y   2.6 (1.6 to 4.6)   2.3 (1.4 to 5.2)   2.3 (1.4 to 7.7)   2.4 (1.4 to 12.4)   (10)
+       real / maker            waves R-Y 1.2 (0.5 to 1.8)   0.9 (0.4 to 1.7)   0.7 (0.3 to 2.8)   0.9 (0.5 to 7.7)   (10)
+       real / maker            waves B-Y 1.2 (0.5 to 1.6)   0.9 (0.3 to 1.3)   0.7 (0.2 to 2.4)   0.8 (0.3 to 5.7)   (10)
+       real / maker            edges Y   2.8 (0.8 to 4.8)   2.6 (0.7 to 5.1)   2.5 (0.7 to 6.1)   2.7 (0.9 to 7.1)   (12)
+       real / maker            edges R-Y 1.2 (0.5 to 3.9)   0.9 (0.3 to 3.0)   1.0 (0.3 to 3.7)   1.5 (0.4 to 7.3)   (12)
+       real / maker            edges B-Y 1.5 (0.5 to 3.0)   0.9 (0.3 to 2.3)   1.0 (0.2 to 2.3)   1.5 (0.3 to 6.0)   (12)
+
+F. BITS A CELL (COMPUTED)
+   Real less pretend, bits a cell at 6 | 4.4 camera pixels, the same picture each time: middle (lowest to highest; pictures)
+       less near,colour=0      waves all   -4.8 (-6.1 to -0.6) |  -4.5 (-6.4 to 0.5)   (7)
+       less near,colour=0      edges all   -1.9 (-3.5 to -0.6) |  -2.0 (-3.9 to -0.2)   (8)
+       less near,colour=1.5    waves all   -4.3 (-5.5 to -0.7) |  -3.3 (-5.1 to -0.4)   (6)
+       less near,colour=1.5    edges all   -1.3 (-3.2 to 0.1) |  -0.8 (-3.2 to 0.9)   (8)
+       less near,colour=3.0    waves all   -2.5 (-3.0 to 1.5) |  -1.4 (-1.8 to 2.1)   (3)
+       less near,colour=3.0    edges all    1.3 (-1.6 to 2.2) |   2.0 (-0.5 to 3.4)   (8)
+       less maker              waves all   -4.9 (-5.5 to -1.1) |  -4.5 (-5.3 to -1.5)   (7)
+       less maker              edges all   -0.8 (-3.0 to 1.2) |  -0.3 (-3.4 to 1.4)   (7)
+       less maker,colour=3.0   waves all   -3.1 (-3.6 to -0.1) |  -1.6 (-2.8 to 1.4)   (3)
+       less maker,colour=3.0   edges all    0.3 (-0.2 to 0.8) |   1.1 (0.6 to 1.5)   (2)
+   Parts exchanged, sum of waves/, cells of 6 / 5 / 4.4 / 4
+       dcid  real                                7.6    6.6    5.8    5.2   (2)
+       dcid  softness real, the rest pretend    11.3    9.7    8.5    7.6   (2)
+       dcid  softness pretend, the rest real     8.2    7.1    6.3    5.6   (2)
+       dcid  pretend                            11.9   10.4    9.1    8.1   (2)
+       uhdm  real                               10.4    9.0    7.9    7.0   (4)
+       uhdm  softness real, the rest pretend    12.6   11.2   10.2    9.2   (4)
+       uhdm  softness pretend, the rest real    11.1    9.8    8.8    7.7   (4)
+       uhdm  pretend                            13.1   11.6   10.3    9.2   (4)
+       all   real                                8.7    7.6    6.7    5.9   (6)
+       all   softness real, the rest pretend    12.1   10.5    9.4    8.5   (6)
+       all   softness pretend, the rest real     9.5    8.3    7.3    6.5   (6)
+       all   pretend                            12.7   11.1    9.8    8.7   (6)
+
+   Parts of the two measurers exchanged on the same six real photos
+       dcid edges' sigmas and noise        10.6    9.8    9.0    8.3   (3)
+       dcid edges' sigmas, waves' noise     8.2    7.3    6.6    5.9   (3)
+       dcid waves' sigmas and noise         7.3    6.1    5.2    4.5   (3)
+       dcid waves' sigmas, edges' noise     9.1    7.8    6.8    5.9   (3)
+       uhdm edges' sigmas and noise         9.1    7.5    6.5    5.8   (3)
+       uhdm edges' sigmas, waves' noise    11.0    9.8    8.8    7.9   (3)
+       uhdm waves' sigmas and noise        11.7   10.7    9.8    9.1   (3)
+       uhdm waves' sigmas, edges' noise     9.4    8.3    7.5    6.9   (3)
+
+G. STRONG AND WEAK COLOURS, sigma as found (edges/kinds.py, coded values).  Tiles over 2% less tiles under 2% of the same photo, middles
+                                                            DCID blue, red     UHDM blue, red
+   real, 40 photos (edges/results/kinds.txt, MEASURED)      -0.73  -0.26       -0.55  -0.16
+   near.py 1.5 (results/kinds.txt, SIMULATED)               -0.38  -0.46       none   -0.17      (3, 5 and 3 photos)
+   maker (the same, SIMULATED)                              -0.22  -0.34       -0.14  -0.24      (2, 5, 1 and 3 photos)
+   Where the shown colour is strongest (over 4%): real 1.7 to 2.6 (4 to 8 photos a line); near.py 0: 2.3 to 2.4; 1.5: 3.0 to 3.1; maker 1.3 to 1.8
+   By waves/strength.py (results/strength.txt; waves/results/strength.txt), the strongest 2 in 100 blocks less the faintest 70, Cr and Cb:
+     iphone_1_0040 real -0.88 -0.92, near.py 1.5 -0.40 -0.38    iphone_3_0049 real -0.82 -0.56, near.py -0.06 (Cb failed)    pair_15_0020 real -0.28 -0.16, near.py -0.44 -0.16
+
+H. NARROW IN LIGHT, WIDE ON CODED VALUES (edges/local.py both ways; results/local-light.jsonl), red and blue minus brightness
+   dcid_iphone_3_0011                    red light 2.69 coded 3.89  blue light 1.09 coded 3.41
+   near,colour=1.5_dcid_iphone_3_0011    red light 1.91 coded 3.03  blue light 1.75 coded 3.62
+   maker,colour=1.5_dcid_iphone_3_0011   red light 1.70 coded 2.39  blue light 1.43 coded 2.36
+   uhdm_pair_22_0156                     red light 2.80 coded 3.40  blue light 1.84 coded 3.46
+   near,colour=1.5_uhdm_pair_22_0156     red light 2.23 coded 3.12  blue light 1.83 coded 3.42
+   maker,colour=1.5_uhdm_pair_22_0156    red light 2.09 coded 2.68  blue light 1.66 coded 2.57
+   uhdm_pair_15_0091                     red light 0.69 coded 2.69  blue light 0.94 coded 3.07
+   near,colour=1.5_uhdm_pair_15_0091     red light 2.71 coded 3.11  blue light 2.01 coded 3.25
+   maker,colour=1.5_uhdm_pair_15_0091    red light 1.89 coded 2.50  blue light 1.47 coded 2.23
+   dcid_iphone_3_0090                    red light 1.66 coded 2.21  blue light 1.05 coded 2.23
+   near,colour=1.5_dcid_iphone_3_0090    red light 2.38 coded 2.36  blue light 2.20 coded 2.82
+   maker,colour=1.5_dcid_iphone_3_0090   red light 2.07 coded 2.08  blue light 1.71 coded 2.23
+   near.py smears in light, maker,colour=1.5 on coded values.  Both show the gap.

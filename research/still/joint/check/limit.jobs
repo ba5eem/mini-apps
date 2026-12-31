@@ -1,0 +1,11 @@
+# A FOURTH LIST, no fresh photos.  Written down on 26 December 2026 after all other lists were done, and before any line of this one was run.  Every line is reported.
+# Today's reader leaves its newest steps out for an ordinary photo with fewer than 5.2 camera pixels to a cell.  All phones and all but one of the monitors of the count have fewer (4.8 to 5.2).  LIMIT=4 switches those steps on,
+# and that was known before the joint reader (../../recount/README.md, "The lower limit").  So: how many of these photos would today's reader have read with that one word set?  What it reads is not the work of the better weights.
+# The p100 files of 9205, 9206, 9207 and 9210 from ../count.jobs, and of 9324 from check.jobs.  Today's reader read none of them, the joint reader read all five.
+# What I expect: 9210 is read, perhaps one of the phones, so 1 or 2 of 5.  Four or five would mean that on phones and monitors the gain is the limit and not the weights.
+limit 9205 close phone
+limit 9206 close phone
+limit 9207 close phone
+limit 9210 main15 desk24 colour=2.2
+limit 9324 close phone tip=10
+# Added after the run: "all but one of the monitors" means two of three.

@@ -1,0 +1,14 @@
+# 25 December 2026.  The same 100,128 bytes with the same levels, but the error-correcting code is the chained one of E41 (c100 in ../final/cellcode.py) in place of the plain one (p100).
+# Why: on a kept photo (9001, a Mac at its usual setting, one ordinary photo) the guesses carry 0.63 of the bits when told nothing and 0.76 when told nearly everything: 0.714 on average
+# (../shared/results/curve-9001.txt).  A plain code can only use the beginning of that, and needs 0.668.  A chained one can use the average.  It was never tried on photos from close by.
+# These lines are for finding out, no count: the holds of ../recount/count.jobs that were not read with p100, then two that were.
+9001 c100 usual close 1 near-close
+9002 c100 usual close 1 near-close
+9015 c100 desk24 main15 1 near-main15
+9010 c100 phone close 1 near-close
+9003 c100 usual close 1 near-close
+9001 c100 usual close 1 near-close colour=2.2
+9015 c100 desk24 main15 1 near-main15 colour=2.2
+9012 c100 phone close 1 near-close
+9005 c100 exact close 1 near-close
+9007 c100 tablet close 1 near-close colour=2.2

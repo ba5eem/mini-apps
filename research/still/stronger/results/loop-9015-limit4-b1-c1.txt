@@ -1,0 +1,17 @@
+    4 s ==== 9015 b1 limit 4
+    9 s round 1: TRUE 0.6645, the code tells 0.4875, wrong 0.0522
+   17 s round 2: TRUE 0.6949, the code tells 0.6676, wrong 0.0296
+   52 s round 3: TRUE 0.7173, the code tells 0.8008, wrong 0.0149
+   59 s round 4: TRUE 0.7218, the code tells 0.8355, wrong 0.0129
+   65 s round 5: TRUE 0.7207, the code tells 0.8286, wrong 0.0140
+   99 s round 6: TRUE 0.7139, the code tells 0.7781, wrong 0.0176
+  105 s round 7: TRUE 0.7186, the code tells 0.8077, wrong 0.0148
+  111 s round 8: TRUE 0.7155, the code tells 0.7879, wrong 0.0157
+  146 s round 9: TRUE 0.7035, the code tells 0.6875, wrong 0.0242
+  146 s ==== 9015 b1 (False, 9, np.float64(0.6645477942320066), 0.8355288277529461)
+  150 s ==== 9015 c1 limit 4
+  155 s round 1: TRUE 0.6645, the code tells 0.4248, wrong 0.0579
+  163 s round 2: TRUE 0.6924, the code tells 0.6675, wrong 0.0289
+  192 s round 3: TRUE 0.7169, the code tells 1.0000, wrong 0.0000
+  192 s every sum holds, WRONG bits
+  192 s ==== 9015 c1 (True, 3, np.float64(0.6645477942320066), 0.9999785022366154)

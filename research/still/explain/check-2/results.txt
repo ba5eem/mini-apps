@@ -1,0 +1,80 @@
+Trying once more to mislead explain.py, after its verdict was mended, 23 December 2026.  Everything here is SIMULATED: pretend photos made by photos.py.  One try each.
+The true fault of each was written into photos.py before the tool was run on it.  Places, sizes, strengths and kinds are ones that ../results-2.txt and ../check/results.txt don't have.
+"bits": what the tool says the photo carries, each cell judged alone, and if its neighbours were known; 0.67 is needed.  "Reader": ../../nearer/read.py, run by itself and told
+nothing.  It gave up or was done by itself each time; the longest took 341 s.  "close" is ../../nearer/close.py, "other" is ../../other-camera/camera.py, "bent" is close.py as changed by ../../nearer/verify/harsh.py.
+The tool ran without --read and without --failed.  Where it says "told that the reader failed", only the verdict was made again, from the saved measurements.
+
+photo (camera) | true fault | what the tool said | right or wrong; would its advice help | reader
+ 1 fine-other (other) | nothing | none seen (likely); bits 0.81 to 0.91 | RIGHT | not run on it, but on 3 and 4, the same shot with something put in: read
+ 2 fine-rough (close) | next to nothing: cloudy light, 3.5% up and down in patches of 40 cells, and room light laid over it, 2% of white at the left to 9% at the right | none seen (likely); bits 0.80 to 0.86; nothing reported in front | RIGHT, no false alarm | read, 104 s, 1 round
+ 3 dust (other) | slight: 70 specks, 2 to 6 cells wide, and a thin scratch from the upper left to the right side | none seen (likely); "in front of the code, or on the screen: nothing that stands off"; bits 0.75 to 0.84 | RIGHT that it can be read; the dust and the scratch are not seen | read, 112 s, 1 round
+ 4 night (other) | slight: the screen's evening colours, green at 62% and blue at 33% of their light | none seen (likely); bits 0.75 to 0.85; the colours are not mentioned | RIGHT that it can be read; the fault is not seen | read, 95 s, 1 round
+ 5 tipped (other) | slight: tipped by 17 degrees, cells 3.7 to 7.3 camera pixels wide | none seen (a guess); bits 0.70 to 0.84.  "Tipped by 17.0 degrees" stands in the report, not in the verdict | RIGHT that it can be read; measured but not said to matter | read, 124 s, 2 rounds
+ 6 bend-less (bent) | slight: a leftover bend of 7 camera pixels | none seen (likely); bits 0.86 to 0.93; the bend is not mentioned | RIGHT that it can be read; the fault is not named | read, 81 s, 1 round
+ 7 finger-right (close) | a finger along the whole right side, over the outermost 7 cells and the frame | the reader can't find the code (sure), because of something in front of it, such as a finger, at the right side, 30 by 375 cells | RIGHT, place too; yes | not read, 2 s: it sees no frame
+ 8 window-half (close) | a window with bars mirrored over the whole left half and the frame there, .55 of white | the reader can't find the code (sure), because of a lamp or a window mirrored, bottom edge, left of its middle (3% of the code); also "something I can't name" at the top and "a darker patch of the screen" at the left, which are the same window | RIGHT about the cause, too small by far about the place, and two false causes beside it; yes, if the first advice is followed | not read, 2 s: it sees no frame
+ 9 window-inside (close) | the same kind of window over the inside of the code, about half of it, .5 of white; frame clear | blown out (a guess), "no part of the code stands off the others", "nothing that stands off its surroundings"; bits 0.51 to 0.57 | WRONG, and it denies that anything is there; no: it says to take the exposure down and to take three photos, and the window would be in all of them | not read, 184 s, 64% of the bits unsure
+10 low-quality (close) | nothing in the shot; an app saved it again as a JPEG at quality 15, full size | soft at the edges (a guess), "it is the lens"; bits 0.34 to 0.48 | WRONG, though it says that the bits are too few; no: "go back a little", and three photos, where the original file is all that is needed | not read, 189 s, 81% of the bits unsure
+11 bend (bent) | the phone's straightening left a bend: 15 camera pixels, in and out again from the middle to the photo's corner | none seen (a guess), "nothing in the photo is past a limit", next photo: "nothing seen that needs changing"; bits 0.81 to 0.87.  It adds "something I can't name: the bottom right corner carries 0.50 of the bits where 0.60 is expected" | WRONG, THE WORST KIND: it can't be read and is called fine | not read, 146 s, 14 rounds, 9.1% of the bits unsure
+   bend, told that the reader failed | | something I can't name, at the bottom right corner (a guess); "something may lie there.  Wipe the screen and the lens", and turn the screen up | WRONG; no.  Not a word of a bend, or of the reader's cells lying off
+12 small-2400 (other) | nothing in the shot; an app made it 2400 pixels wide, JPEG quality 80 | the file was made smaller (likely): send the original | RIGHT; yes | not read, 173 s
+13 darkish (other) | too dark: noise .05 straight ahead, more to the corners | can't tell, "it may be read or not"; nearest: too dark or noisy; full brightness, hold still, three photos; bits 0.65 to 0.73 | RIGHT, and rightly unsure; yes | not read, but nearly: 2.2% of the bits unsure after 14 rounds, 341 s
+14 shaken (other) | a smear of 26 camera pixels at 115 degrees | the known cells agree badly (sure), because of shake, 32 pixels long at 115 degrees; bits 0.17 to 0.65 | RIGHT; yes | not read, 152 s, 91% of the bits unsure
+15 soft-tube (close) | two: out of focus everywhere (2.7 / 3.2), and an upright tube lamp mirrored right of the middle | a lamp or a window mirrored, at the middle of the right side (likely), 45 by 315 cells; also soft everywhere; bits 0.36 to 0.72 | RIGHT, both, place too; yes | not run
+16 cut-turned (close) | cut off at the bottom, 3% of the cells, and turned a quarter | the reader can't find the code (sure), because it is cut off at the bottom, 3% of its cells | RIGHT, side too; yes | not read, 2 s
+17 keyboard (made here) | no code: a keyboard with square dark keys | no code found (a guess), after 85 s | RIGHT | not read, 6 s
+
+The count, 17 photos
+  Of the 10 that the reader could not read (one of them has no code in it): right cause 7, wrong 3 (window-inside, low-quality, bend).
+  soft-tube, on which the reader was not run: right.
+  Of the 5 that it read: 5 were called fine, rightly.  In 4 of those a slight fault was there and was not mentioned in the verdict.  fine-other: called fine too, the reader not run.
+  False alarms on the six good or slightly spoilt photos: none.
+  THE WORST FAULT, can't be read and is called fine: 1 (bend).
+  THE SECOND WORST, advice that wastes the next photo: 2 (window-inside, low-quality), and bend a third time over once it is told that the reader failed.
+  Did it at least say that something is wrong, and where?  low-quality: that the bits are too few, yes; where or what, no.  window-inside: the bits, yes; that something lies there, it denies.  bend: it names one corner, and calls the photo fine.
+  "Both bit counts under what is needed" was true of low-quality and window-inside, and neither was read.  Of the photos whose first count was over 0.69 and that the reader could start on, bend alone was not read.
+  By camera: 9 with close.py (two of them bent), 7 with camera.py, 1 without a camera.  window-inside and bend-less were thought of after the other fifteen had been looked at.
+
+What goes wrong, and why (from the JSON and the code; nothing in ../explain.py was changed)
+  1. The bend.  The tool measures how far the reader's own first places lie from the true cells, and the verdict makes nothing of it: `reader_places_off_cells` stands in the
+     report ("off by 0.197 of a cell, at worst 0.607"), and is never a cause.  The bits don't show it, because they are counted at the TRUE places, which the reader has to find by itself.  So bits of 0.81 to 0.87 mean nothing here.  typical / worst, in cells:
+        read:      fine-rough .015 / .03   tipped .051 / .14   dust .052 / .12   night .054 / .13   bend-less .119 / .36
+        not read:  bend .197 / .61         (shaken .136 / .30, darkish .048 / .16, low-quality .030 / .10, small-2400 .050 / .19: for other reasons)
+     The three other signs of it: the pose fits to 1.19 camera pixels (0.82 for bend-less, 0.21 to 0.42 for all others but shaken and window-half), the worst corner of the frame that the finder saw is 2.8 cells off (1.1 for bend-less; 0.1 to 0.6 elsewhere), and the known cells agree to 0.83.
+     A cause "the picture is bent, and the reader's map can't follow", from about .15 typical, would have caught it.  That limit lies between two photos, so it is a guess.
+     What advice would help was not tried.  My guess: keep the photo, for it is the reader that has to learn to follow the bend; and put the code in the middle of the photo, a little smaller.
+  2. A thing that covers much of the code.  The limit in in_front() is six times the usual spread of the blocks, and a big window makes the spread itself big: .160 for the light, so the limit went from .10 to .96, and blocks up to 2.9 times as bright as expected were
+     let pass.  The usual spread was .005 to .024 in the photos with nothing in front, .049 in window-half, .160 in window-inside.  A spread over about .04 is a sign by itself: "the light is uneven over much of the code: something big is mirrored in it, or lies over it".
+     The README says that a third of the code or more isn't seen.  But the tool then doesn't say "I can't tell"; it says that nothing is there.
+  3. A file saved again at a low quality.  It looks for small files by their pixels only.  low-quality has 0.04 bytes to a camera pixel, small-2400 0.16, all others 0.24 to 0.46.  A JPEG also says how coarsely it was saved, in its own table (first number 53 here, 6 at quality 80).
+     And an iPhone's own photo is a .heic, or a .jpg that names the phone.
+  4. window-half: one window is reported as three things with three kinds of advice, two of them wrong ("move the code to another part of the screen").  The dark bars between bright panes are taken for a darker patch of the screen.
+  5. tipped: 17 degrees is measured to a tenth and never judged.  It was read, so no harm; but told that the reader failed the tool says "go back a little" and still doesn't say "hold the phone flat".
+  6. The "known cells" agreement is judged only under .5.  In the photos that were read it was .90 to .94, in low-quality .78, in bend .83, in small-2400 .78.
+
+Told that the reader had failed, does it ever say that nothing needs changing?  No: asked for all 17.  For those five that it had called fine and that were read it says "something I can't name".
+
+Were the numbers good?  Mostly.
+  Cells, turn, tilt, place: right on all (17.0 degrees for 17; 5.7 for 5.7).  Smear 32 for 26 pixels (22% too long), its direction right to a degree.  Cut off: 2.6% of the cells, and it is 2.7%; the 4 to 5% that I had written down in photos.py was wrong, not the tool.
+  Lens blur of soft-tube 2.7 / 3.2 set, 2.65 / 3.24 worked back.
+
+Files that won't open, in one list with a photo that does (files.py)
+  A .heic cut in half, a folder named .heic, a web page named .heic, a .mov, and a file that isn't there: a line each, and the list goes on.  The good photo in the middle of the list is measured as before.
+  Whether it holds a position is said first: "no position that place.py knows how to find" for the .heic cut in half, "could not be checked, do not commit it" for the web page and the .mov.
+  A .heic with its middle third lost DOES open (green and torn from a third of the way down): "cut off (a guess)", "move the phone back a little".  WRONG: the file is damaged, and copying it again is the cure.
+  Grey, 16-bit, see-through, four-ink (CMYK) and 8 x 8 pixel pictures: opened, no error, "no code found (a guess)", which is right.  But a picture of 400 x 300 pixels, far too small to hold the code, takes a minute or more each.
+
+Time: 32 to 85 s a photo on a machine that was busy with other work, and up to a minute of looking for a code in pictures that have none, however small.
+
+What this does not show
+  Whether any of it holds for a real photo.  How big a leftover bend an iPhone's 0.5x camera has at 5 cm is not known; 15 pixels is half a per cent of the way to the photo's corner.  7 pixels was read, 15 was not: one photo each.
+  low-quality was saved at quality 15.  How low real apps go was not looked up, and at which quality the reader starts to fail was not looked for.
+  Not tried: a real .dng, the other codes of the page, a Mac at its usual setting (the likeliest screen, and the one with the least to spare), --corners, --read.  Told that the reader failed, only the verdicts were made again, not the photos looked at.
+
+Afterwards (the main author of this folder's parent, not the checker): three causes were added to ../explain.py for the three wrong answers above, and seven of the photos were made and measured again.
+Limits were set after seeing these photos, so this shows only that they are mended, not that the next kind of fault is seen.  All SIMULATED.
+  window-inside   uneven light over much of the code (likely): "something big, such as a window ... may be mirrored in the screen"                    now RIGHT
+  low-quality     the file was saved again, coarsely (likely): "send the original file"                                                              now RIGHT
+  bend            the reader misplaces the cells (a guess): "keep this photo: it is the reader that has to learn from it"                            now RIGHT.  ../../crooked/read.py reads such bends
+  window-half     the reader can't find the code (sure), because of three things, of which "uneven light over much of the code" is the last          still HALF
+  fine-rough, fine-other, night   none seen                                                                                                            as before

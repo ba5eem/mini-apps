@@ -1,0 +1,11 @@
+# Written down before it was run, with count-c.jobs.
+# Is it "everything" that stops a tablet from one photo, or the tablet?  New holds, none of the flaws but the careful lens.
+144 p100 tablet reader 1 time=.0083 fall=4 lcdscale=1.2
+145 p100 tablet reader 1 time=.0083 fall=4 lcdscale=1.2
+146 p100 tablet reader 1 time=.0083 fall=4 lcdscale=1.2
+147 p100 tablet reader 1 time=.0083 fall=4 lcdscale=1.2
+# Two photos, everything at once, new holds: is two enough?
+148 p100 tablet reader 2 all time=.0083 fall=4 lcdscale=1.2
+149 p100 tablet reader 2 all time=.0083 fall=4 lcdscale=1.2
+160 p100 usual reader 2 all time=.0083
+161 p100 usual reader 2 all time=.0083

@@ -1,0 +1,36 @@
+    2 s ==== 9001 g1 limit 0
+    6 s round 1: TRUE 0.6000, the code tells 0.0923, wrong 0.1168
+   14 s round 2: TRUE 0.6171, the code tells 0.1797, wrong 0.0995
+   41 s round 3: TRUE 0.6317, the code tells 0.2444, wrong 0.0874
+   47 s round 4: TRUE 0.6424, the code tells 0.2909, wrong 0.0789
+   52 s round 5: TRUE 0.6494, the code tells 0.3272, wrong 0.0734
+   79 s round 6: TRUE 0.6551, the code tells 0.3602, wrong 0.0686
+   84 s round 7: TRUE 0.6615, the code tells 0.3960, wrong 0.0636
+   90 s round 8: TRUE 0.6659, the code tells 0.4248, wrong 0.0600
+  115 s round 9: TRUE 0.6705, the code tells 0.4513, wrong 0.0559
+  121 s round 10: TRUE 0.6765, the code tells 0.4896, wrong 0.0517
+  126 s round 11: TRUE 0.6810, the code tells 0.5140, wrong 0.0476
+  152 s round 12: TRUE 0.6810, the code tells 0.5195, wrong 0.0467
+  157 s round 13: TRUE 0.6854, the code tells 0.5553, wrong 0.0435
+  163 s round 14: TRUE 0.6871, the code tells 0.5634, wrong 0.0415
+  191 s round 15: TRUE 0.6864, the code tells 0.5613, wrong 0.0410
+  196 s round 16: TRUE 0.6891, the code tells 0.5812, wrong 0.0397
+  202 s round 17: TRUE 0.6910, the code tells 0.5982, wrong 0.0379
+  228 s round 18: TRUE 0.6910, the code tells 0.5999, wrong 0.0369
+  233 s round 19: TRUE 0.6935, the code tells 0.6212, wrong 0.0350
+  239 s round 20: TRUE 0.6949, the code tells 0.6363, wrong 0.0335
+  265 s round 21: TRUE 0.6957, the code tells 0.6403, wrong 0.0322
+  270 s round 22: TRUE 0.6994, the code tells 0.6668, wrong 0.0295
+  277 s round 23: TRUE 0.7006, the code tells 0.6818, wrong 0.0283
+  307 s round 24: TRUE 0.6980, the code tells 0.6604, wrong 0.0292
+  312 s round 25: TRUE 0.7011, the code tells 0.6802, wrong 0.0274
+  317 s round 26: TRUE 0.7026, the code tells 0.6999, wrong 0.0255
+  344 s round 27: TRUE 0.7034, the code tells 0.7114, wrong 0.0246
+  349 s round 28: TRUE 0.7058, the code tells 0.7302, wrong 0.0223
+  354 s round 29: TRUE 0.7062, the code tells 0.7436, wrong 0.0215
+  378 s round 30: TRUE 0.7043, the code tells 0.7188, wrong 0.0229
+  384 s round 31: TRUE 0.7062, the code tells 0.7362, wrong 0.0223
+  388 s round 32: TRUE 0.7057, the code tells 0.7386, wrong 0.0215
+  413 s round 33: TRUE 0.7032, the code tells 0.7221, wrong 0.0223
+  419 s round 34: TRUE 0.7038, the code tells 0.7183, wrong 0.0217
+  419 s ==== 9001 g1 (False, 34, np.float64(0.6000491909313668), 0.7435853649140366)

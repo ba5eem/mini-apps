@@ -1,0 +1,52 @@
+# Written down before any line of it was run.  Every line is run once and reported, read or not.  One trial was run before, to see that the camera works: seed 1, desk24, pro20, middle (dev.jsonl).
+# SEED SCREEN PHONE KIND PHOTOS words : ./trial.py here, with the other pretend camera.  "maker ..." : ../trial.py as it is, with seeds that no list there had.
+# Lines are in the order in which two processes take turns, so that a broken-off run would still hold some of each.
+
+# A. The other camera, as a careful person's photo (fair) and at the bad end of what is likely (hard)
+5001 desk24 pro20 fair 1
+5002 desk24 pro20 hard 1
+5003 desk24 plain15 hard 1
+5004 desk27 pro20 hard 1
+5005 desk24 pro20 hard 1
+5006 desk24 pro20 fair 1
+5007 desk27 plain15 hard 1
+5008 desk27 pro20 fair 1
+5009 desk24 pro20 hard 1
+5010 desk24 plain15 fair 1
+5011 desk24 pro20 hard 1
+5012 desk24 plain15 hard 1
+5013 desk27 pro20 hard 1
+5014 desk24 big15 hard 1
+5015 tv43x4 pro20 hard 1
+5016 desk24 pro20 fair 1
+
+# B. The maker's own camera and flaws, fresh seeds
+maker 5101 p100 desk24 main20 1 all cheap
+maker 5102 p100 desk24 main20 1 all cheap
+maker 5103 p100 desk27 main20 1 all cheap
+maker 5104 p100 desk24 main20 1 all cheap
+maker 5105 p100 desk24 main15 1 all cheap
+maker 5106 p100 desk24 main20 1 all cheap
+
+# C. One thing that ../trial.py leaves out or has kinder, each on the middle settings and one hold
+5201 desk24 pro20 middle 1
+5201 desk24 pro20 middle 1 mm=190 focus_off=10
+5201 desk24 plain15 middle 1 mm=142 focus_off=8
+5201 desk24 pro20 middle 1 bowl=1
+5201 desk27 plain15 middle 1 bowl=1
+5201 desk24 pro20 middle 1 blur=1.5 blur_corner=1.9
+5201 desk24 pro20 middle 1 blur=.6 blur_corner=.8
+5201 desk27 plain15 middle 1 blur=.6 blur_corner=.8
+5201 desk24 pro20 middle 1 quiet=2.5 quiet_colour=3
+5201 desk24 pro20 middle 1 f=3982 wide=5712 high=4272 photosite=1.722 blur=1.38 blur_corner=1.77
+5201 desk24 pro20 middle 1 wide_colours=1
+5201 desk24 pro20 middle 1 evening=1
+5201 desk24 pro20 middle 1 crush=12
+5201 desk24 pro20 middle 1 polarity=.05
+5201 desk24 pro20 middle 1 open=.02 shake=8
+5201 desk24 pro20 middle 1 lift=.5 curve=.3 sharp=1.5
+
+# D. The mended reader on flicker of another shape
+5301 desk24 plain15 fair 1 hz=200 lit=.3 reader=desk/mended
+5302 desk27 pro20 hard 1 hz=240 lit=.4 open=.0111 reader=desk/mended
+5303 desk24 pro20 fair 1 hz=200 lit=.3 reader=desk/mended

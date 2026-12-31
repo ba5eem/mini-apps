@@ -1,0 +1,107 @@
+Every remaining route to 100 KB in one still picture 375 page pixels wide.  COMPUTED from a model; no photo, no phone.
+
+ceiling    the most the modelled screen and camera could carry whatever the reader (shaped ceiling of routes.py), for the
+           whole picture with nothing taken off.  COMPUTED.
+realistic  ceiling x 0.533: the share of that ceiling a wave code really returned from pretend raw photos in E24
+           (twelve photos; lowest 0.507, highest 0.555; results/calib.txt).  COMPUTED from a SIMULATED ratio.
+           It stands for today's wave code and reader, told where the cells are.  It is not a measurement.
+blur       of the lens, in 12 MP camera pixels.  Specs suggest 0.5 to 0.9 in focus, 1.3 with slight tilt (prior-art.md); E24
+           assumed 1.5; what a phone really did with dense codes looked like 3.5 (E19).  Nobody has measured it.
+The camera: 3.3 twelve-megapixel camera pixels to a page pixel (a Pro iPhone at its nearest focus, 20 cm, from a 13-inch
+MacBook Air at its exact 2x setting), screen unevenness 2% of each real pixel, colours mixed as in sim.py.
+A cell is one page pixel = 2 x 2 real pixels, except in the 750 rows where it is one real pixel.
+
+TABLE 1.  Realistic KB at each blur, ranked by the column for blur 1.0.  "needs" is the softest photo that still gives
+100 KB (in brackets: with the lowest and the highest ratio).  never = not even at blur 0.7.
+
+rank  route                                                        |   0.7   1.0   1.3   1.5   2.5   3.5 | needs blur under       | rank at 3.5 | note
+------------------------------------------------------------------------------------------------------------------------------------------------------
+   1  750 cells + noise 1% + 8 photos                              |   450   376   283   232   108    64 | 2.7 (2.6 to 2.7)       |           1 | 
+   2  750 cells + noise 1% + 48 MP quad + 4 photos                 |   429   345   253   206    96    57 | 2.4 (2.4 to 2.5)       |           3 | iOS gives no such picture
+   3  750 cells + noise 1% + 4 photos                              |   415   334   247   202    95    56 | 2.4 (2.4 to 2.5)       |           4 | 
+   4  750 cells + noise 1% + 48 MP quad                            |   346   263   192   158    75    45 | 2.1 (2.0 to 2.2)       |           9 | iOS gives no such picture
+   5  750 cells + 4 photos                                         |   336   253   183   151    72    44 | 2.1 (2.0 to 2.1)       |          11 | 
+   6  750 cells + noise 1%                                         |   310   251   188   155    74    45 | 2.1 (2.0 to 2.1)       |          10 | 
+   7  750 cells, 48 MP quad unprocessed                            |   254   184   133   110    54    33 | 1.6 (1.6 to 1.7)       |          18 | iOS gives no such picture
+   8  750 cells across (a cell to a real screen pixel)             |   235   178   130   108    54    33 | 1.6 (1.5 to 1.7)       |          19 | 
+   9  taller: 375 x 667                                            |   189   176   160   148    88    56 | 2.3 (2.2 to 2.3)       |           5 | comparison only
+  10  noise 1% + 8 photos                                          |   149   146   142   137    98    61 | 2.4 (2.3 to 2.5)       |           2 | 
+  11  noise 1% + 48 MP quad + 4 photos                             |   145   141   134   129    87    54 | 2.2 (2.0 to 2.3)       |           6 | iOS gives no such picture
+  12  noise 1% + 4 photos                                          |   144   140   134   128    87    54 | 2.1 (2.0 to 2.2)       |           7 | 
+  13  8 photos                                                     |   137   132   125   119    78    48 | 1.9 (1.8 to 2.0)       |           8 | 
+  14  taller: 375 x 500                                            |   141   132   120   111    66    42 | 1.7 (1.6 to 1.8)       |          14 | comparison only
+  15  noise 1% + 48 MP quad                                        |   130   123   115   109    69    43 | 1.7 (1.6 to 1.8)       |          12 | iOS gives no such picture
+  16  noise 1%                                                     |   129   123   115   108    69    43 | 1.7 (1.6 to 1.8)       |          13 | 
+  17  4 photos                                                     |   128   122   114   107    67    42 | 1.6 (1.5 to 1.7)       |          15 | 
+  18  usual display setting + noise 1%                             |   123   115   104    96    54    34 | 1.4 (1.3 to 1.5)       |          17 | as if the Mac drew cells exactly
+  19  2 photos                                                     |   118   111   102    95    58    37 | 1.4 (1.2 to 1.5)       |          16 | 
+  20  pretend sensor: 4x the photosites, ordinary Bayer            |   107   100    91    84    50    32 | 1.0 (0.8 to 1.1)       |          20 | no such iPhone camera at 20 cm
+  21  48 MP quad Bayer, unprocessed                                |   107   100    91    84    50    32 | 1.0 (0.8 to 1.1)       |          21 | iOS gives no such picture
+  22  2x camera mode                                               |   107   100    91    84    50    32 | 1.0 (0.8 to 1.1)       |          22 | it is the middle of the 48 MP sensor: the same row
+  23  a code that loads brightness and colour for a quad sensor    |   107   100    91    84    50    32 | 1.0 (0.8 to 1.1)       |          23 | same ceiling: see the second table
+  24  REFERENCE: 12 MP raw, 20 cm, exact 2x setting, noise 2%, one photo |   106    99    90    83    50    32 | 1.0 (0.7 to 1.1)       |          24 | 
+  25  the usual display setting (2.9 camera pixels a page pixel)   |    99    90    79    71    39    25 | never (never to 0.8)   |          25 | as if the Mac drew cells exactly; it does not (E16)
+
+TABLE 1b.  The same routes: the ceiling itself, KB for the whole picture (COMPUTED), and in brackets the hard ceiling
+(what nothing held between black and white can beat).
+
+      750 cells + noise 1% + 8 photos                              |   844   704   532   436   203   120 | hard:   979   847   658   542   248   145
+      750 cells + noise 1% + 48 MP quad + 4 photos                 |   805   648   475   387   179   106 | hard:   945   794   599   487   222   129
+      750 cells + noise 1% + 4 photos                              |   779   626   463   379   178   106 | hard:   921   769   583   477   220   129
+      750 cells + noise 1% + 48 MP quad                            |   648   494   360   295   140    84 | hard:   799   634   469   384   178   105
+      750 cells + 4 photos                                         |   630   474   343   282   136    82 | hard:   782   613   449   367   172   102
+      750 cells + noise 1%                                         |   582   471   352   290   139    84 | hard:   705   592   456   377   177   105
+      750 cells, 48 MP quad unprocessed                            |   477   345   249   206   101    62 | hard:   628   470   341   279   133    80
+      750 cells across (a cell to a real screen pixel)             |   441   335   243   202   100    62 | hard:   567   450   333   274   132    80
+      taller: 375 x 667                                            |   354   331   301   278   166   105 | hard:   425   402   372   349   217   136
+      noise 1% + 8 photos                                          |   280   275   266   257   183   115 | hard:   312   307   299   292   219   138
+      noise 1% + 48 MP quad + 4 photos                             |   272   264   252   242   164   102 | hard:   305   298   288   278   199   124
+      noise 1% + 4 photos                                          |   271   263   251   240   163   101 | hard:   304   297   287   277   198   123
+      8 photos                                                     |   258   248   234   223   146    91 | hard:   293   284   272   261   180   112
+      taller: 375 x 500                                            |   265   248   225   208   124    79 | hard:   318   301   279   262   163   102
+      noise 1% + 48 MP quad                                        |   243   232   217   204   130    81 | hard:   280   269   255   243   163   101
+      noise 1%                                                     |   241   230   215   203   129    80 | hard:   278   268   254   242   162   100
+      4 photos                                                     |   240   229   213   200   126    78 | hard:   278   267   252   240   158    98
+      usual display setting + noise 1%                             |   230   215   195   179   102    63 | hard:   268   254   235   219   129    79
+      2 photos                                                     |   221   208   192   179   109    69 | hard:   260   248   232   219   140    87
+      pretend sensor: 4x the photosites, ordinary Bayer            |   201   187   171   158    94    59 | hard:   241   228   211   198   123    77
+      48 MP quad Bayer, unprocessed                                |   201   187   171   158    94    59 | hard:   241   228   211   198   123    77
+      2x camera mode                                               |   201   187   171   158    94    59 | hard:   241   228   211   198   123    77
+      a code that loads brightness and colour for a quad sensor    |   201   187   171   158    94    59 | hard:   241   228   211   198   123    77
+      REFERENCE: 12 MP raw, 20 cm, exact 2x setting, noise 2%, one photo |   199   186   169   156    93    59 | hard:   239   226   209   196   122    76
+      the usual display setting (2.9 camera pixels a page pixel)   |   186   169   148   133    73    46 | hard:   226   209   188   171    96    60
+
+TABLE 2.  Brightness and colour, bits a cell (COMPUTED).  375 cells, one photo, noise 2%.  "even" spends the same on
+every light of every cell; "shaped" spends where it pays, which is the most a code that treats brightness and colour
+differently could get.  "brightness only" moves the three lights of a cell together; "colour only" moves them apart.
+
+sensor      blur |   even shaped shaped adds | brightness only colour only
+bayer        0.7 |  11.32  11.32        0.0% |            5.09        7.39
+bayer        1.0 |  10.57  10.57        0.0% |            4.86        6.88
+bayer        1.3 |   9.62   9.62        0.0% |            4.56        6.25
+bayer        1.5 |   8.88   8.89        0.0% |            4.31        5.75
+bayer        2.5 |   4.98   5.30        6.5% |            2.74        3.16
+bayer        3.5 |   2.73   3.36       23.2% |            1.53        1.73
+quad         0.7 |  11.43  11.43        0.0% |            5.12        7.47
+quad         1.0 |  10.66  10.66        0.0% |            4.89        6.94
+quad         1.3 |   9.71   9.71        0.0% |            4.58        6.30
+quad         1.5 |   8.97   8.97        0.0% |            4.34        5.81
+quad         2.5 |   5.02   5.34        6.3% |            2.76        3.19
+quad         3.5 |   2.75   3.38       23.0% |            1.54        1.74
+bayer2x      0.7 |  11.45  11.45        0.0% |            5.12        7.47
+bayer2x      1.0 |  10.67  10.67        0.0% |            4.89        6.95
+bayer2x      1.3 |   9.71   9.71        0.0% |            4.58        6.30
+bayer2x      1.5 |   8.97   8.97        0.0% |            4.34        5.81
+bayer2x      2.5 |   5.02   5.34        6.3% |            2.76        3.19
+bayer2x      3.5 |   2.75   3.38       23.0% |            1.54        1.74
+
+TABLE 3.  What each unknown is worth to the reference route (realistic KB, COMPUTED).
+
+blur of the photo, 0.7 against 3.5:                 106 against 32 KB   (x 3.4)
+blur inside what the specs suggest, 0.7 against 1.3: 106 against 90 KB   (x 1.18)
+noise 1% against 2%:                                 at blur 1.0  x 1.24,  at 1.5  x 1.30,  at 3.5  x 1.36
+camera pixels a page pixel, 2.9 against 3.3:         at blur 1.0  x 0.91,  at 1.5  x 0.85,  at 3.5  x 0.78
+4 photos against 1:                                  at blur 1.0  x 1.23,  at 1.5  x 1.28,  at 3.5  x 1.32
+750 cells against 375:                               at blur 1.0  x 1.80,  at 1.5  x 1.29,  at 3.5  x 1.04
+48 MP quad against 12 MP:                            at blur 1.0  x 1.01,  at 1.5  x 1.01,  at 3.5  x 1.00
+the ratio itself (today's code and reader), 0.507 to 0.555:  x 1.09

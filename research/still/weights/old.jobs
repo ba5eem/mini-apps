@@ -1,0 +1,22 @@
+# Old seeds of ../recount/ (its results.txt says how each was read before), to find out how the new reader does.  They were chosen because they are old and mostly hard, and some of them
+# were used to make the reader: no count.  Every line that was run is in old.jsonl.
+# three photos: LIMIT=4 had lost 9104 with today's reader
+9104 p100 phone close 3 near-close colour=2.2
+# easy ones that must not be lost
+9006 p100 exact close 1 near-close
+9016 p100 desk24 main15 1 near-main15
+9009 p100 tablet close 1 near-close
+9005 p100 exact close 1 near-close colour=2.2
+9014 p100 desk24 main15 1 near-main15 colour=3.0
+# hard ones for one photo: none of them was read before
+9001 p100 usual close 1 near-close
+9010 p100 phone close 1 near-close
+9011 p100 phone close 1 near-close
+9002 p100 usual close 1 near-close colour=2.2
+9015 p100 desk24 main15 1 near-main15 colour=2.2
+9013 p100 desk24 main15 1 near-main15 colour=3.0
+9004 p100 exact close 1 near-close nits=50
+9114 p100 desk24 main15 1 near-main15 colour=2.2
+9001 p100 usual close 1 near-close colour=2.2
+# and three photos of a usual Mac
+9121 p100 usual close 3 near-close

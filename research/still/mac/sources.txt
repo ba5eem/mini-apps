@@ -1,0 +1,48 @@
+WHICH SCREENS DRAW A PAGE EXACTLY, AND HOW A MAC BLENDS WHEN IT DOES NOT.  Published by others, looked up on 23 December 2026.
+"Shrunk by" is worked out here: the screen's real pixels across, divided by twice the width it "looks like".  A cell of one page
+pixel is then 2 x that many real pixels wide.  Exact means 1.  All of it holds only while the browser's zoom is at 100%.
+
+How a Mac blends
+  Nothing found.  Four searches (the Mac's scaled modes; the display part of Apple's chips as Linux developers describe it; close-up
+  photos of scaled screens) turned up no source that names the shape of the blend, or says whether numbers or light are blended.
+  What is said, by several: the page is drawn at twice the size it "looks like", and that picture is shrunk to the screen's pixels
+  after it is drawn.  A screenshot is taken before the shrinking, so it cannot show it.  A close-up photo of a real Mac would.
+    https://github.com/waydabber/BetterDisplay/wiki/MacOS-scaling,-HiDPI,-LoDPI-explanation      a developer's write-up
+    https://asahilinux.org/2026/08/progress-report-7-2/      the display part runs on firmware of its own, out of reach of the system
+  So the reader tries several shapes, and the photo decides.
+
+Out of the box, with the default setting
+  Mac                                         real pixels     looks like      shrunk by   source
+  MacBook Air 13 (M2, M3, M4)                 2560 x 1664     1470 x 956      0.8707      [1] users' reports; it agrees with Apple's own specifications of the panel
+  MacBook Air 15                              2880 x 1864     1710 x 1107     0.8421      [2]
+  MacBook Neo 13                              2408 x 1506     1408 x 881      0.8551      panel [3] Apple; default [4], one user's post
+  MacBook Air 13 (M1), MacBook Pro 13         2560 x 1600     1440 x 900      0.8889      [5]; for the MacBook Pro 13 from memory, not found
+  MacBook Pro 14                              3024 x 1964     1512 x 982      EXACT       [1]
+  MacBook Pro 16                              3456 x 2234     1728 x 1117     EXACT       [1]
+  iMac 24                                     4480 x 2520     2240 x 1260     EXACT       [6]
+  5K iMac, Apple Studio Display               5120 x 2880     2560 x 1440     EXACT       from memory, not looked up
+  A 4K screen on a Mac                        3840 x 2160     1920 x 1080     EXACT       from memory; at "2560 x 1440", which many choose, 0.75 [7]
+  A screen that is not Retina (1080p, 1440p)  one real pixel to a page pixel: exact, but a cell is a single real pixel
+
+  To make one exact: System Settings, Displays, and pick the size that is half the real pixels: 1280 x 832 on a MacBook Air 13 [1],
+  1440 x 932 on a MacBook Air 15 [2], 1204 x 753 on a MacBook Neo [4], 1280 x 800 on a 2560 x 1600 screen.
+
+  iPad                                        exact at its default setting (2 real pixels to a page pixel)            [8]
+    with Display Zoom at "More Space"         11-inch Pro 2778 drawn on 2388, Air 2746 on 2360: 0.86; 12.9-inch 3180 on 2732: 0.86   [8]
+  iPhone                                      exact (3 to a page pixel), but for the 12 mini and 13 mini, which draw 1125 on 1080 (0.96),
+                                              the old Plus models, 1242 on 1080 (0.87), and any iPhone with Display Zoom on    [9]
+
+  A web page can tell: window.devicePixelRatio is 2 either way, but screen.width is not half of the real width.  A page does not know the
+  real width, but it can know the list above: screen.width 1470, 1710, 1408 or 1440 on a Mac means "not exact".
+
+  [1] https://discussions.apple.com/thread/255933885 and https://discussions.apple.com/thread/256083056      users' answers
+  [2] https://forums.macrumors.com/threads/can-someone-post-all-looks-like-scaling-options-for-15-air.2392960      users' posts
+  [3] https://support.apple.com/126322      Apple
+  [4] https://forums.macrumors.com/threads/neo-display-thoughts.2481697/      one user's post, as a search summed it up
+  [5] https://discussions.apple.com/thread/256013940      users' answers, not all agreeing
+  [6] https://discussions.apple.com/thread/255266258      users' answers
+  [7] https://forums.macrumors.com/threads/blurry-1440p-resolution-on-a-4k-display-with-macbook-neo.2480640/      users' posts
+  [8] https://appleosophy.com/2023/07/18/tip-use-display-zoom-on-ipad-air-ipad-pro/      an article of 2023, not Apple
+  [9] https://developer.apple.com/library/archive/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/Displays/Displays.html
+      Apple says there that a phone draws at 3 to a point and scales that to the real pixels; the sizes of the mini are from memory
+  These were read as a search engine summed them up, not page by page.

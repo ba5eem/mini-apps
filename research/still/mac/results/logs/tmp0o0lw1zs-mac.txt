@@ -1,0 +1,34 @@
+{"screen": "usual15", "camera": "likely", "rung": "f", "bytes": 101586, "photos": 1, "rule": "cubic-light-0.37", "reader": "mac", "verdict": "read", "rounds": 1, "one_by_one": [0.8179], "together": [0.813, 0.816], "through_pixels": [0.8227], "seconds": 252, "photo": "tmp0o0lw1zs", "screen_found": "1.74139 real pixels to a cell, starting 0.495 down and 0.493 across, cubic of light"}
+    1.5 s  opened 4032 x 3024, ordinary photo
+    4.8 s  frame: 4.09 camera pixels to a cell, sides fit to 0.021 cells: code f, 0 quarter turns, known cells agree 0.953
+    4.9 s  taken close: averaging over 0.65 camera pixels
+    7.1 s  places, order 2: moved 0.0410 cells, left over [0.075, 0.049, 0.072]
+    7.8 s  places, order 2: moved 0.0119 cells, left over [0.067, 0.049, 0.068]
+    8.5 s  places, order 2: moved 0.0015 cells, left over [0.066, 0.049, 0.068]
+    9.3 s  places, order 3: moved 0.0055 cells, left over [0.066, 0.049, 0.068]
+   10.0 s  places, order 3: moved 0.0005 cells, left over [0.066, 0.049, 0.068]
+   10.7 s  places, order 4: moved 0.0039 cells, left over [0.066, 0.049, 0.068]
+   11.5 s  places, order 4: moved 0.0007 cells, left over [0.066, 0.049, 0.068]
+   15.0 s  first guesses: known cells wrong [0.245, 0.11, 0.253]
+   23.7 s  places, order 5: moved 0.0032 cells, left over [0.032, 0.028, 0.035]
+   27.7 s  places, order 5: moved 0.0003 cells, left over [0.032, 0.028, 0.035]
+   32.6 s  again: known cells wrong [0.251, 0.106, 0.263]
+   41.4 s  places, order 6: moved 0.0030 cells, left over [0.032, 0.028, 0.034]
+   47.7 s  again: known cells wrong [0.254, 0.104, 0.268]
+   53.0 s  error-correcting code: does not hold; SHA-256 does not match
+   59.3 s  a repeat of 0.2585 cycles a cell stands out 25.7 times: used
+carried: 0.7990 (rate 0.7)
+carried: 0.8179 (rate 0.7)
+   72.5 s  the known cells carry 0.818 of their bits, judged one by one
+  100.5 s  grids tried: 1.7414 leaves -2.9604, 2.2585 leaves -2.9065, 1.2587 leaves -2.6189
+  126.5 s  the known cells say: 1.7414 carries 0.7176, 2.2586 carries 0.6434
+  155.4 s  rules: cubic of light 0.7853, linear of light 0.7711, area of light 0.7623, lanczos of light 0.7476, linear of numbers 0.7176
+  164.9 s  the screen: 1.74139 real pixels to a cell, starting 0.495 down and 0.493 across, cubic of light
+  209.4 s  judged through the real pixels: 0.8227, spreads off by [0.9, 0.9, 0.9]
+  209.4 s  no better than one by one: left
+  209.6 s  the known cells carry 0.818 of their bits, judged one by one
+  230.3 s  judged together: 0.813, spreads off by [1.0, 1.0, 0.9]
+  249.4 s  judged together: 0.816, spreads off by [1.0, 1.0, 0.9]
+  251.1 s  error-correcting code: holds; SHA-256 matches
+  251.1 s  round 1: 0.0% of the bits are still unsure
+{'m': 4.09213029671144, 'rung': 'f', 'turns': 0, 'agree': 0.9530854508066354, 'errs': [0.254243199255987, 0.10381306672866775, 0.26819344338525924], 'passes': 36, 'rounds': 1, 'seconds': 251.1}

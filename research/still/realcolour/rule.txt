@@ -1,0 +1,14 @@
+WRITTEN 25 December 2026, before any photo was fetched here and before any pretend photo was measured.
+
+Which photos.  Of each set and of each measurer, in the measurer's own order (waves/runall.sh, edges/results/draw.txt), the first three whose colour fits both counted by that measurer's own rules:
+  from waves/  DCID iphone_3_0011 iphone_1_0040 iphone_3_0049      UHDM pair_19_0162 pair_15_0020 pair_15_0091
+  from edges/  DCID iphone_2_0025 iphone_3_0198 iphone_3_0090      UHDM pair_16_0044 pair_22_0156 pair_18_0018
+Both measures are run on all twelve real photos, so that for the first time the two are compared on the same photos.
+
+Pretend photos of the same twelve shown pictures, 2.03 camera pixels to a screen pixel, saved by the phone (HEIC 60) and then once more as the sets are (JPEG 95, colour at half size).
+  maker    ../nearer/close.py as changed by ../nearer/verify/harsh.py, "all" (nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4), camera main15 of ../desk/trial.py, its lens and its light
+  near c   ../zoom/check/near.py, main15, with colour = 0, 1.5, 2.2 and 3.0 (4.0 if the real photos turn out softer still)
+
+What is compared.  For each picture: colour sigma of the real photo against that of the pretend photos, by the same measure, so that a fault of the measure falls out of the comparison.
+"The colour= that fits" of a photo: where a straight line between the pretend photos' sigmas (against colour=) passes the real photo's sigma.  Reported: the middle over the photos, and a tenth and
+nine tenths of them, for each set and each measure.  A picture whose real or pretend fit is not counted by the measurers' rules is left out and named.

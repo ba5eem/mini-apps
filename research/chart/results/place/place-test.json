@@ -1,0 +1,841 @@
+{
+ "place": {
+  "north": 12.3456,
+  "east": 65.4321,
+  "note": "made up: open sea"
+ },
+ "python": "3.13.18",
+ "python_for_the_command": "3.13.18",
+ "exiftool": null,
+ "files": [
+  {
+   "file": "photo-place-MM.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "latitude and longitude in its details"
+  },
+  {
+   "file": "photo-no-gps-list-MM.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "as a phone writes with Location Services off"
+  },
+  {
+   "file": "photo-place-II.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "latitude and longitude in its details"
+  },
+  {
+   "file": "photo-no-gps-list-II.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "as a phone writes with Location Services off"
+  },
+  {
+   "file": "photo-gps-list-without-a-place.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "height, time and compass heading only"
+  },
+  {
+   "file": "photo-empty-gps-list.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a GPS list with nothing in it, as some phones write with Location Services off"
+  },
+  {
+   "file": "photo-old-notes-city.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a place name in its notes (IPTC)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a city and a country in the older kind of notes (IPTC)"
+  },
+  {
+   "file": "photo-old-notes-no-place.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a title and a caption in the older kind of notes"
+  },
+  {
+   "file": "photo-old-notes-empty-city.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a city left blank in the older kind of notes"
+  },
+  {
+   "file": "photo-blank-gps-list.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a position left blank: no letters, zero over zero, as some phones write"
+  },
+  {
+   "file": "photo-zero-zero.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "0 north, 0 east with its letters, which is a place"
+  },
+  {
+   "file": "photo-zero-zero-no-letters.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "0 and 0 as real numbers, without letters"
+  },
+  {
+   "file": "photo-gps-list-is-not-one.jpg",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "its details cannot be followed to their end"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the GPS list is promised at a spot that holds something else"
+  },
+  {
+   "file": "photo-gps-list-cut-off.jpg",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "its details cannot be followed to their end"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the file ends inside its GPS list"
+  },
+  {
+   "file": "photo-position-cut-off.jpg",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "its details cannot be followed to their end"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the file ends inside the numbers of its position"
+  },
+  {
+   "file": "photo-preview-list-off-the-end.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a preview list that runs off the end, no GPS list, as some phones write"
+  },
+  {
+   "file": "photo-area-name.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a named area, no numbers"
+  },
+  {
+   "file": "photo-destination.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a destination"
+  },
+  {
+   "file": "photo-no-details.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": ""
+  },
+  {
+   "file": "photo-notes-place.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its notes (XMP)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a position in its notes (XMP) only"
+  },
+  {
+   "file": "photo-notes-place-utf16.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its notes (XMP)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the same, in two-byte letters"
+  },
+  {
+   "file": "photo-notes-city.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a place name in its notes (XMP)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a city name in its notes (XMP)"
+  },
+  {
+   "file": "photo-notes-no-place.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "notes (XMP) without a place"
+  },
+  {
+   "file": "photo-place-cut-short.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a file cut off after its details"
+  },
+  {
+   "file": "photo-notes-place-utf32.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its notes (XMP)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the same, in four-byte letters"
+  },
+  {
+   "file": "photo-stray-marks.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "letters in a comment that look like the start of some details and are not"
+  },
+  {
+   "file": ".out-of-sight/photo-place.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a photo with a place, in a folder whose name starts with a dot"
+  },
+  {
+   "file": "photo-pillow-place.jpg",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "details written by Pillow"
+  },
+  {
+   "file": "photo-pillow-no-place.jpg",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "details written by Pillow"
+  },
+  {
+   "file": "photo-place-MM.heic",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "latitude and longitude in its details"
+  },
+  {
+   "file": "photo-place-II.heic",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "latitude and longitude in its details"
+  },
+  {
+   "file": "photo-no-gps-list.heic",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "as a phone writes with Location Services off"
+  },
+  {
+   "file": "photo-no-details.heic",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": ""
+  },
+  {
+   "file": "photo-notes-place.heic",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its notes (XMP)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a position in its notes (XMP) only"
+  },
+  {
+   "file": "photo-empty-gps-list.heic",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a GPS list with nothing in it"
+  },
+  {
+   "file": "photo-blank-gps-list.heic",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a position left blank"
+  },
+  {
+   "file": "photo-two-sets-of-details.heic",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "two pictures in one file, a position only in the second one's details"
+  },
+  {
+   "file": "photo-gps-list-without-a-place.heic",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "height, time and compass heading only"
+  },
+  {
+   "file": "photo-bare-details-cut-off.heic",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "its details cannot be followed to their end"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "made like a HEIC: details without the letters \"Exif\" before them, and the file ends inside the GPS list"
+  },
+  {
+   "file": "photo-bare-details-no-list.heic",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "its details cannot be followed to their end"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "made like a HEIC: details that say their first list is beyond the end"
+  },
+  {
+   "file": "photo-details-out-of-place.heic",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "its details cannot be followed to their end"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "made like a HEIC: details where none are expected, and the file ends inside the GPS list"
+  },
+  {
+   "file": "photo-another-maker.cr3",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "a video, or a file built like one. This script passes none: leave it out"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "made like a Canon RAW file, which keeps its GPS list where place.py does not look: a kind it must not pass"
+  },
+  {
+   "file": "raw-place-MM.dng",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the start of a RAW file, with a place"
+  },
+  {
+   "file": "raw-no-place-MM.dng",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the start of a RAW file, without"
+  },
+  {
+   "file": "raw-place-II.dng",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the start of a RAW file, with a place"
+  },
+  {
+   "file": "raw-no-place-II.dng",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the start of a RAW file, without"
+  },
+  {
+   "file": "raw-old-notes-city-MM.dng",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a place name in its notes (IPTC)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a city in the older kind of notes, in a RAW file"
+  },
+  {
+   "file": "raw-old-notes-city-back-to-front-MM.dng",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a place name in its notes (IPTC)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the same, written four bytes at a time back to front, as some programs do"
+  },
+  {
+   "file": "raw-old-notes-city-II.dng",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a place name in its notes (IPTC)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a city in the older kind of notes, in a RAW file"
+  },
+  {
+   "file": "raw-old-notes-city-back-to-front-II.dng",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a place name in its notes (IPTC)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the same, written four bytes at a time back to front, as some programs do"
+  },
+  {
+   "file": "raw-old-notes-no-place.dng",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a title in the older kind of notes, in a RAW file"
+  },
+  {
+   "file": "raw-tifffile.dng",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a whole TIFF file written by tifffile"
+  },
+  {
+   "file": "raw-broken.dng",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "its details cannot be followed to their end"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "says its details are beyond its own end"
+  },
+  {
+   "file": "raw-70-lists.tif",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "seventy lists of details, a position hanging off the last"
+  },
+  {
+   "file": "raw-1500-lists.tif",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "its details cannot be followed to their end"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "fifteen hundred lists: more than place.py follows, so it must not pass"
+  },
+  {
+   "file": "raw-words-only.dng",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "named as a photo or a video, but holds only words"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "named as a photo, holds only words"
+  },
+  {
+   "file": "named-as-a-photo.heic",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "not a kind of file this script can look into"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "named as a photo, holds noise"
+  },
+  {
+   "file": "picture-no-details.png",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "as check.py writes its pictures"
+  },
+  {
+   "file": "picture-place.png",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "details inside a PNG"
+  },
+  {
+   "file": "picture-notes-place-packed.png",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its notes (XMP)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a position in notes (XMP) that are squeezed"
+  },
+  {
+   "file": "picture-place-as-letters.png",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its details (EXIF GPS)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "details written out as letters and squeezed, as ImageMagick does"
+  },
+  {
+   "file": "picture-details-cut-off.png",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "its details cannot be followed to their end"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a PNG that ends inside the GPS list of its details"
+  },
+  {
+   "file": "picture-comment.png",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a squeezed comment without a place"
+  },
+  {
+   "file": "video-place-in-a-list.mp4",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its video details (QuickTime)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a place where music players keep their notes, which some programs use for videos"
+  },
+  {
+   "file": "video-no-place.mov",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "a video, or a file built like one. This script passes none: leave it out"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a short video without a place: place.py passes no video"
+  },
+  {
+   "file": "video-place.mov",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its video details (QuickTime)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a place as most cameras write it in a video"
+  },
+  {
+   "file": "video-place-apple-key.mov",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its video details (QuickTime)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a place as an iPhone writes it in the video half of a Live Photo"
+  },
+  {
+   "file": "notes.md",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "notes in words"
+  },
+  {
+   "file": "IMG_0001.HEIC.check.json",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a result file"
+  },
+  {
+   "file": "IMG_0001.AAE",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "the edits file a phone sends beside a photo"
+  },
+  {
+   "file": "IMG_0001.xmp",
+   "group": "made here",
+   "should": true,
+   "said": true,
+   "why": [
+    "a position in its notes (XMP)"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "notes with a position, in a file of their own"
+  },
+  {
+   "file": "empty.txt",
+   "group": "made here",
+   "should": false,
+   "said": false,
+   "why": [],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "an empty file"
+  },
+  {
+   "file": "noise.bin",
+   "group": "made here",
+   "should": null,
+   "said": null,
+   "why": [
+    "not a kind of file this script can look into"
+   ],
+   "exiftool": null,
+   "exiftool_found": [],
+   "note": "a kind of file place.py does not know"
+  }
+ ],
+ "command": {
+  "all": 1,
+  "clean": 0,
+  "missing": 1,
+  "place_printed": []
+ },
+ "not_as_expected": []
+}

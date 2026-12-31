@@ -1,0 +1,82 @@
+c103 103473 .heic x1 mended  identical rounds  56  59+137 s  11.38 MB  pose=1 -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+c103 103473 .heic x1 joined  identical rounds  41  59+136 s  11.38 MB  pose=1 -- --sub 2 --m 6.6 --blur 3.5 --noise 0.04 --contrast 0.8
+
+The maker said:
+  c103 103473 bytes, seed 806979140, turned 2.18, tipped [-1.36, -3.3], off centre [-5.4, 2.2], m 6.677, file 11375066 bytes  (simulation)
+
+The reader said:
+    3.0 s  opened 4032 x 3024, ordinary photo
+    6.2 s  frame: 6.67 camera pixels to a cell, sides fit to 0.020 cells: code c103, 0 quarter turns, known cells agree 0.890
+    6.2 s  taken close: averaging over 1.71 camera pixels
+    8.8 s  places, order 2: moved 0.0519 cells, left over [0.102, 0.065, 0.095]
+    9.5 s  places, order 2: moved 0.0027 cells, left over [0.093, 0.065, 0.089]
+   10.3 s  places, order 3: moved 0.0082 cells, left over [0.093, 0.065, 0.088]
+   11.1 s  places, order 3: moved 0.0009 cells, left over [0.093, 0.065, 0.088]
+   12.0 s  places, order 4: moved 0.0051 cells, left over [0.093, 0.065, 0.088]
+   12.9 s  places, order 4: moved 0.0016 cells, left over [0.093, 0.064, 0.088]
+   18.3 s  first guesses: known cells wrong [0.399, 0.225, 0.382]
+   29.1 s  places, order 5: moved 0.0043 cells, left over [0.047, 0.032, 0.045]
+   33.9 s  places, order 5: moved 0.0007 cells, left over [0.047, 0.032, 0.045]
+   39.1 s  again: known cells wrong [0.408, 0.237, 0.395]
+   49.3 s  places, order 6: moved 0.0035 cells, left over [0.045, 0.031, 0.043]
+   53.5 s  places, order 6: moved 0.0007 cells, left over [0.045, 0.031, 0.043]
+   59.3 s  again: known cells wrong [0.415, 0.249, 0.402]
+FACTS {'m': 6.670833107229443, 'rung': 'c103', 'turns': 0, 'agree': 0.8902604039376282, 'errs': [0.41548477098349224, 0.2490118577075099, 0.40153452685422]}
+READER mended
+   64.8 s  a repeat of 0.4158 cycles a cell stands out 1.2 times: left alone
+  104.2 s  round 10: 6 of 60 groups finished, the code tells 0.265, 1.00 1.00 1.00 1.00 1.00 1.00 0.99 0.92 .. 0.11 0.11 0.11 0.11 0.13 0.20 0.36 0.48
+  128.7 s  round 20: 13 of 60 groups finished, the code tells 0.373, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.10 0.10 0.11 0.12 0.19 0.35 0.60 0.74
+  154.1 s  round 30: 22 of 60 groups finished, the code tells 0.534, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.16 0.29 0.55 0.83 0.97 1.00 1.00 1.00
+  170.5 s  round 40: 34 of 60 groups finished, the code tells 0.705, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+  185.3 s  round 50: 46 of 60 groups finished, the code tells 0.892, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+  196.6 s  round 56: every sum holds, 101 passes
+  196.6 s  error-correcting code: holds; SHA-256 matches
+RESULT {"reader": "mended", "code": "c103", "gave_bytes": true, "rounds": 56, "look_s": 59, "rest_s": 137}
+READER joined
+  206.0 s  a repeat of 0.4158 cycles a cell stands out 1.2 times: left alone
+  217.7 s  the known cells carry 0.661 of their bits, judged one by one
+  232.5 s  judged together: 0.654, spreads off by [1.0, 1.0, 1.0]
+  246.1 s  judged together: 0.660, spreads off by [1.0, 1.0, 1.0]
+  283.1 s  round 10: 7 of 60 groups finished, the code tells 0.302, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.99 .. 0.11 0.12 0.13 0.16 0.24 0.42 0.68 0.82
+  302.5 s  round 20: 20 of 60 groups finished, the code tells 0.512, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 0.72 0.93 0.99 1.00 1.00 1.00 1.00 1.00
+  321.7 s  round 30: 36 of 60 groups finished, the code tells 0.747, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+  332.4 s  round 40: 54 of 60 groups finished, the code tells 0.999, 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 .. 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+  332.8 s  round 41: every sum holds, 76 passes
+  332.8 s  error-correcting code: holds; SHA-256 matches
+RESULT {"reader": "joined", "code": "c103", "gave_bytes": true, "rounds": 41, "look_s": 59, "rest_s": 136}
+files opened outside the system folders:
+  ./inside.py
+  .
+  /home/user/mini-apps
+  .../truth
+  .../photos
+  ./mended
+  ./mended/read.py
+  ./mended/cellcode.py
+  ./mended/ldpc.py
+  ./mended/chaincode.py
+  ./mended/talk.py
+  IMG_39410.heic
+  ./mended/chaintalk.py
+  ./mended/chaintalk_base.py
+  out.mended
+  ./joined
+  ./joined/read.py
+  ./joined/cellcode.py
+  ./joined/ldpc.py
+  ./joined/chaincode.py
+  ./joined/talk.py
+  ./joined/field.py
+  ./tmp/ou4wvzl8
+  ./joined/fast.c
+  ./tmp/ccNNLfv1.s
+  ./tmp/ccc4qju5.o
+  ./tmp/ccQH3h3Y.res
+  ./tmp/cceF3WPr.cdtor.c
+  ./tmp/cccQWuKL.cdtor.o
+  ./tmp/still-0-14fe055efb3a.so.2883
+  ./tmp/still-0-14fe055efb3a.so
+  ./joined/chaintalk.py
+  ./joined/chaintalk_base.py
+  out.joined
+code: mended/read.py 5d568710, mended/talk.py b885de50, mended/cellcode.py 6b10cc01, mended/chaincode.py b0696f23, mended/chaintalk.py cf0b1c53, mended/chaintalk_base.py 84767962, joined/read.py 5d568710, joined/talk.py 167a1cec, joined/field.py 2445201d, joined/fast.c 14fe055e, joined/cellcode.py 6b10cc01, joined/chaincode.py b0696f23, joined/chaintalk.py d5ab066a, joined/chaintalk_base.py 84767962

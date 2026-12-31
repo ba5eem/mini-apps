@@ -1,0 +1,339 @@
+What the numbers in this folder rest on: the 2x button and the 48-megapixel main camera of iPhones.  Collected in December 2026.
+
+PUBLISHED BY OTHERS unless a line says otherwise.
+"measured by us" means measured here on photos that other people published (part 7).  No photo of ours exists.  No phone was in our hands.
+"simulated" means a pretend photo.  "computed" means worked out from published numbers.  "guess" means nobody was found who says it.
+Trust: HIGH the maker, a datasheet, or the phone itself.  MIDDLE one careful tester or a trade site.  LOW a forum post, or one person's ruler.
+"excerpt" means that only the search engine's quotation was seen, because the page itself asked for a login or refused us.  An excerpt can be out of date or out of place.
+Words: a "photosite" is one light-catching square of the sensor.  A "fine pixel" is a pixel of the 48-megapixel photo, one photosite, and a 2x photo has the same pixels.
+A "colour patch" is the red, green or blue filter.  On these sensors one patch covers four photosites, two by two.
+
+
+1. WHAT THE 2x BUTTON IS
+
+  It takes the middle of the main sensor, one photosite to a pixel, and saves 12 megapixels.  It is not an enlarged 1x photo.
+    Apple, September 2022, of the 14 Pro: "The quad-pixel sensor also enables a 2x Telephoto option that uses the middle 12 megapixels of the sensor for full-resolution photos
+      and 4K videos with no digital zoom."  And of 1x: "For most photos, the quad-pixel sensor combines every four pixels into one large quad pixel equivalent to 2.44 um".   HIGH
+      https://www.apple.com/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max/
+    Apple's pages for app makers: such a camera can "switch their pixel sampling mode dynamically to produce high-fidelity images without upscaling at a fixed zoom factor beyond 1.0".   HIGH
+      https://developer.apple.com/documentation/avfoundation/avcapturedevice/format/secondarynativeresolutionzoomfactors
+    Apple's lists of each phone's cameras, all HIGH:
+      14 Pro    "12MP 2x Telephoto (enabled by quad-pixel sensor): 48 mm, f/1.78 aperture"      https://support.apple.com/en-us/111849
+      15        "12MP 2x Telephoto (enabled by quad-pixel sensor): 52 mm, f/1.6 aperture"       https://support.apple.com/en-us/111831
+      15 Pro    "12MP 2x Telephoto (enabled by quad-pixel sensor): 48 mm, f/1.78 aperture"      https://support.apple.com/en-us/111829
+      16        "Also enables 12MP 2x Telephoto: 52 mm, f/1.6 aperture"                         https://support.apple.com/en-us/121029
+      16e       "Also enables 12MP 2x Telephoto: 52 mm, f/1.6 aperture"                         https://support.apple.com/en-us/122208
+      16 Pro    "Also enables 12MP 2x Telephoto: 48 mm, f/1.78 aperture"                        https://support.apple.com/en-us/121031
+      17        "Also enables 12MP optical-quality 2x Telephoto: 52 mm"                         https://www.apple.com/iphone-17/specs/
+      17 Pro    "Also enables 12MP optical-quality 2x Telephoto: 48 mm, f/1.78 aperture"        https://support.apple.com/en-us/125090
+      Air       the same words as the 17                                                        https://www.apple.com/iphone-air/specs/
+      17e       "Also enables 12MP 2x Telephoto: 52 mm"  (without "optical-quality")            https://www.apple.com/om/iphone-17e/specs/
+      18 Pro    "Also enables 12MP optical-quality 2x Telephoto: 48mm"                          https://www.apple.com/ie/iphone-18-pro/specs/
+    So every iPhone from the 14 Pro on has it, but the plain 14 and 14 Plus, and always at 12 megapixels.
+
+  What the phone then does to that middle is less plain.  All from the makers of a camera app, who test each phone.   MIDDLE to HIGH
+    14 Pro: it "can essentially crop your shot down to the center", and "cropping my 48MP RAW files by hand [was] better than taking 2x shots in practice".
+      https://lux.camera/iphone-14-pro-camera-review-a-small-step-a-huge-leap/
+    15 Pro: "Last year's virtual lens was, more or less, a straightforward crop of the higher resolution sensor.  Apple says that these new modes use a special capture pipeline
+      to get more detail out of the sensor".   https://www.lux.camera/iphone-15-pro-max-review/
+    16e: by "cropping the 48MP sensor's center area"; the result is "a bit 'crunchy'".   https://www.lux.camera/iphone-16e-camera-review-the-essentials/
+    17 Pro: "significantly better processing for these 'crop shots'"; they call it Apple's "AI upscaling", for 2x and for 8x.   https://www.lux.camera/iphone-17-pro-camera-review-rule-of-three
+    So on the newest phones a trained program has a hand in the 2x photo.  What it does to a fine pattern of coloured squares: NOT FOUND.
+  Whether a 2x photo is one frame or several joined: NOT FOUND.  A 48-megapixel photo is one frame (part 2).
+
+
+2. WHAT SIZE A PHOTO IS SAVED AT, AND WHEN IT FALLS BACK TO 12
+
+  As the phone comes
+    14 Pro: 12 megapixels at 1x.  48 only as ProRAW at first; as HEIF Max since iOS 17.  No 24.                                      HIGH   https://support.apple.com/en-us/119916
+    15, 15 Plus, 15 Pro, 15 Pro Max, 16, 16 Plus, 16 Pro, 16 Pro Max, 16e, 17, 17 Pro, 17 Pro Max, Air, 17e: 24 megapixels at 1x.     HIGH   https://support.apple.com/en-mz/guide/iphone/aside/iph864de02ae/26/ios/26
+    18 Pro: its list of cameras says "super-high-resolution photos (24MP and 48MP)" like the others.  Its default was NOT FOUND in words; one published photo of it is 24 (part 7).
+    2x: 12 megapixels on every one of them.  "The 2x level remains at 12MP because it's a crop of the main camera sensor."           MIDDLE https://www.dpreview.com/articles/1933877365/iphone-15-camera-tricks-and-tips/
+  How to get 48
+    Settings, Camera, Formats: Resolution Control (plain phones) or ProRAW & Resolution Control (Pros), then the button in the Camera app.  "If you choose HEIF Max or RAW Max,
+    you get up to 48 MP.  RAW 12 offers up to 12 MP and standard HEIF offers up to 24 MP".  "Only photos that you take with the main camera at 1x can be saved 48 MP."
+    RAW Max (ProRAW) only on Pros.  No ProRAW with Live Photos or Portrait.                                                           HIGH   https://support.apple.com/en-us/119916
+    From the 16 Pro on the 0.5x camera has 48 megapixels too; on the 17 and 17 Pro also.  That is another camera and not this folder's subject.
+  How 24 is made
+    Apple, to app makers, 2026: "the camera uses combined pixels on the Quad sensor to generate a 12 megapixel, multi-frame fused, high dynamic range image.  Then ... photonic engine
+    combines that with a high resolution 48MP image ... Resulting in a 24MP image".  And 48 "is captured using a single frame from the sensor".     HIGH   https://developer.apple.com/videos/play/wwdc2026/304/
+    So a 24-megapixel photo is not a sensor of 24 million colour patches.  It is several 12-megapixel frames joined, with detail from one 48-megapixel frame laid in.
+  When the phone saves 12 megapixels all the same
+    "Ultra Wide, Telephoto, Night mode, flash, and macro photos can only be saved at 12 MP."  "The resolution changes if you use zoom or switch to Night mode or Flash".     HIGH   https://support.apple.com/en-us/119916
+    The phone's own Settings text, as a trade site copied it from a 16 Pro: "Photos taken with Night mode, macro, flash, or Portrait Lighting will be saved at 12 MP."      MIDDLE
+      https://tidbits.com/2024/10/04/understanding-the-iphone-16-pros-48-megapixel-macro-photography-and-reverting-to-12-megapixel-shots/
+    Zoom between 1x and 2x on Pros (1.2x, 1.5x): "cropping the 1x frame and then upsampling to make the 24MP photo".  "When shooting Raw, 24MP is not an option."          MIDDLE (the same DPReview page)
+    Live Photos: "can be saved at 12 or 24 MP", from a forum's copy of the Settings text.                                                                                    LOW, excerpt
+    Dim light: Apple gives no number.  To app makers: "Setting maxPhotoDimensions is a request, not a guarantee.  The system looks at light level, scene, and available processing".   HIGH
+      A photo news site says the joining of four photosites comes in below about 100 lux (excerpt, LOW).  A test lab says 24 turns to 12 at night (excerpt, LOW).
+      A screen showing a white page is far brighter than that, so this should not bite here.  That is our reading, not a test.
+  For the pretend camera: a 2x photo is always 4032 x 3024.  A 48-megapixel photo is 8064 x 6048, and its middle 4032 x 3024 shows what the 2x photo shows.
+
+
+3. HOW NEAR IT FOCUSES AT 2x, AND THE CHANGE TO THE 0.5x CAMERA
+
+  The 2x button uses the same lens and the same sensor as 1x.  So it focuses just as near.  That is how a lens works, not a test: nobody was found who measured it at 2x.
+  The numbers for 1x are in ../desk/sources.txt, part 1.  Again, with what was found now:
+    14 Pro           20 cm           makers of a camera app                                  HIGH    https://lux.camera/iphone-14-pro-camera-preview-the-hardware-changes/
+    15 Pro           20 cm           read out by a camera app, posted by a user              MIDDLE
+    16 Pro           16.7 to 20 cm   one reviewer's ruler; a user finds a page soft at 20    LOW
+    17 Pro           15 to 20 cm     "The Main camera sensor and lens is identical to the iPhone 16 Pro's, which in turn is identical to the iPhone 15 Pro's" (makers of a camera app, MIDDLE);
+                                     one user's ruler says 15 cm for the 17 Pro Max (LOW, excerpt)
+    Air              10 to 15 cm     one user's ruler says 10 (LOW, excerpt).  The makers of a camera app say it "focuses a whole 5 cm ... closer" than the 17 Pro's main camera (MIDDLE)
+    15               10 to 20 cm     one owner: soft from 10 to 15 cm                        LOW
+    16, 16e, 17, 17e, 18 Pro:  NOT FOUND.  15 cm for the 16 and 17 is a GUESS (the same class of camera as the Air's and the 15's).
+  A phone can say it itself: an app reads minimumFocusDistance (Apple, HIGH, https://developer.apple.com/videos/play/wwdc2021/10047/), and Safari gives focusDistance.
+  Apple's own advice in that talk for small codes: if the camera cannot focus that near, zoom in by (nearest focus / distance wanted) so that the user stands back.  That is the 2x idea.
+
+  The change to the 0.5x camera
+    Which phones do it by themselves when near: 13 Pro, 14 Pro, 15 Pro, 16, 16 Plus, 16 Pro, 17, 17 Pro and their Max sizes (../desk/sources.txt, part 2, HIGH).  Not the 15, 16e, 17e, Air.
+    At what distance: 16 Pro about 15 to 18 cm (MIDDLE, the trade site above).  The others NOT FOUND.
+    Does it happen at 2x too?  Apple does not say.  One tester took a 2x photo on a 16 Pro with the macro flower lit: it came out at 12 megapixels and "fuzzier" than the 1x one.   MIDDLE, one tester
+      So yes, at least there.  The photo is then the middle of the 0.5x camera's picture, enlarged.
+      [Added 25 December 2026: the same page, in its own list of when the phone changes by itself, names "1x, 3x, or 5x zoom selected" and not 2x.  Its test photos do show a 2x photo
+      made with the 0.5x camera.  So whether it always happens at 2x is less sure than it reads here.]
+      COMPUTED: on a 16 Pro or 17 Pro (0.5x camera with 48 megapixels, photosites about 0.7 um, lens about 2.1 mm) that is at best about 3.5 true pixels to a cell from 20 cm on a
+      MacBook, no more than the 1x camera gives.  On a 14 Pro, 15 Pro or 16 (0.5x camera with 12 megapixels) about 1.7.  So the change must be off.
+    Turning it off: Settings, Camera, Macro Control, then the flower button, and Preserve Settings to keep it off.   HIGH   https://support.apple.com/guide/iphone/take-macro-photos-and-videos-iphfaacf2eb0/ios
+      Apple's page: "If the photo or video becomes blurry, you can back up or tap .5x".  The makers of a camera app saw the 17 Pro switch "at times rapidly" between the two cameras.
+    15, 16e, 17e and Air cannot change: the 15's 0.5x camera does not focus near, and the other three have one camera.
+  COMPUTED, with the sums ../nearer/close.py does: at 2x a miss in distance costs twice as many pixels as at 1x.  Focus at 20 cm and phone at 19: 1.4 fine pixels of blur.  At 18: 3.0.
+    A phone tipped by 10 degrees has the code's near edge 7 mm nearer: 1.0 fine pixel.  So stand a little behind the nearest focus, not at it.
+
+
+4. WHAT AN APP CAN ASK FOR
+
+  The 1x camera by itself (builtInWideAngleCamera).  Then nothing changes over to the 0.5x camera; only the joined cameras do that.   HIGH
+    https://developer.apple.com/documentation/avfoundation/avcapturedevice/primaryconstituentdeviceswitchingbehavior-swift.enum
+  The 2x view without enlarging: the camera's format lists secondaryNativeResolutionZoomFactors, and a zoom of exactly that factor gives the middle photosites one to one (iOS 16 on).   HIGH
+    A developer reports that the list holds just [2.0] for the main camera (excerpt, LOW): https://developer.apple.com/forums/thread/738336
+  48 megapixels at 1x: maxPhotoDimensions of 8064 x 6048, one frame, with the "balanced" or "quality" setting.  24 megapixels from the 15 on, with "quality" only.
+    "only the photo preset supports 24 and 48 megapixel photos".  It is a request; the size that came is told afterwards.   HIGH   https://developer.apple.com/videos/play/wwdc2026/304/
+    In 2023 the makers of a camera app wrote that 24 megapixels "is sadly not available to third-party apps".  The 2026 talk says it now is.
+    Developers report getting 12 megapixels although they asked for 48, and a cap of 12 on the joined triple camera (forum posts, excerpts, LOW).
+  Raw: an app gets the sensor's own raw data only at 12 megapixels.  48 comes as ProRAW (Pros), which Apple has already filled in, or as HEIC or JPEG.   MIDDLE   https://www.lux.camera/process-zero-manual
+  The nearest focus: minimumFocusDistance (above).
+  A web page has none of this.  It gets video frames, and the photo button of a page hands over whatever the Camera app made.
+
+
+5. THE SENSORS, AND WHAT 2x GIVES FROM 20 cm.  COMPUTED from published numbers unless said
+
+  phone               true focal length   f/     photosite   focal length in fine pixels   where from
+  14 Pro              6.86 mm             1.78   1.22 um     5623                          the photos' own notes (../real2x/reach.txt); TechInsights for 1.22 (../desk/sources.txt)   HIGH
+  15 Pro to 17 Pro    6.765               1.78   1.22        5545                          the same; the 15 Pro's chart photo says 6.86 (part 7)                                  HIGH
+  15, 16, 17, Air     5.96                1.6    1.0         5960                          photos' notes; 1.0 from a trade site's sensor list                                     MIDDLE
+  16e, 17e            4.2                 1.6    0.7         6000                          the 17e's chart photo says 4.2 mm, f/1.64 (measured by us, a file's note).  0.7 um is
+                                                                                           COMPUTED from 4.2 mm at "26 mm"; a trade site says the same of the 16e (excerpt)       MIDDLE
+  18 Pro              6.93                1.48 to 4   1.24   5590                          the chart photo's note says 6.93 mm, taken at f/2.4.  1.24 um is COMPUTED from 6.93 mm
+                                                                                           at "24 mm".  "The sensor is new, but it's the same size" (DPReview)                    MIDDLE
+  The lens opening in mm, for ../nearer/close.py's "open": 3.85 (14 Pro), 3.80 (15 to 17 Pro), 3.73 (15, 16, 17, Air), 2.6 (16e, 17e), 4.7 down to 1.7 (18 Pro).
+  Trust in "the same sensor from the 14 Pro to the 17 Pro": MIDDLE.  "largely unchanged from the 14 Pro through the 17 Pro".   https://www.dpreview.com/articles/iphone-pro-camera-upgrade-guide/
+
+  Fine pixels to a cell from 20 cm, lens to screen:
+                       MacBook, exact   MacBook, usual   tablet   phone      how much of the photo's short side the code takes (MacBook, exact)
+    14 Pro to 18 Pro   6.5 to 6.6       5.7              5.5      4.8        0.82
+    15, 16, 17, Air    7.0              6.1              5.9      5.1        0.86      (from 15 cm, if it focuses there: 9.4, and the code no longer fits)
+    16e, 17e           7.0              6.1              5.9      5.1        0.86
+  The 2x photo shows only 98 to 105 mm of screen across its short side from 20 cm.  The code is 85 mm.  So about 1 cm to spare each side: it must be aimed well.
+  The code with 10 cells round it fits from 173 mm on (Pros) or 183 mm (the others), on a MacBook at the exact setting, at 7.7 fine pixels to a cell.
+  The code's corners are about 17 degrees off the lens's axis at 2x.
+
+  Noise of one photosite for a white page of 200 nits and 1/120 s, by the sum in ../nearer/close.py (noise_of), as a share of white:
+    Pros 0.029    15, 16, 17, Air 0.032    16e, 17e 0.045    18 Pro at f/1.48 0.024.     At 1x, four photosites joined, half of each.
+  So a 2x pixel is twice as noisy as a 1x pixel, and a cell gets the same light either way.  If the phone joins several frames at 2x the noise is less: NOT FOUND.
+
+  What 2x can and cannot add, BY REASONING, not tested:
+    The patches of one colour lie exactly where they lie at 1x: a block of red every 4 fine pixels at 2x is a red pixel every 2 pixels at 1x.  At 1x the four photosites under
+    a patch are added up; at 2x they are read one by one.  So 2x adds what differs inside a block, and loses nothing, in bright light.  For red and blue that is a modest gain.
+    For brightness it is more, because every photosite sees it.
+    A MacBook's own pixel (half a cell at the exact setting) is 3.3 fine pixels wide, and the blocks of one colour repeat every 4.  The two can beat against each other and
+    make bands of false colour about 20 fine pixels apart (3 cells).  At 1x the same two sizes meet, so this is not new at 2x, but the single photosites let more of it in.
+
+
+6. HOW SHARP SUCH SENSORS ARE: PUBLISHED
+
+  No published number was found for an iPhone at 2x, at 24 or at 48 megapixels: no lines a picture height, no MTF50.  Not from a test lab, not from a review.  See part 9.
+  What was found is in words:
+  One careful tester, 14 Pro, charts and a program that measures sharpness over the field (April 2023).   MIDDLE   https://dprevived.com/t/full-field-mtf-of-the-48mp-camera-of-iphone-14-pro/2043/
+    48-megapixel raw files "look reasonable" at 140 cycles a mm.  12-megapixel files "show massive sharpening effects".  The 2x photo: its contrast in the middle at 200 cycles a mm
+    is above that of the 48-megapixel file at 140, "a tad beyond the diffraction limit from the f/1.78 aperture alone.  So clearly, a sharping method has been invoked".
+    The lens was not centred: one soft region shaped like a banana.
+    [Corrected 25 December 2026.  "He gives pictures, not numbers" stood here.  That was a misreading: the pictures are maps of the contrast that is left, with a scale that has numbers
+    on it, and one of them is of a real 2x photo.  What can be read off them is in part 11.]
+    (200 cycles a mm is 0.24 cycles a fine pixel; 140 is 0.17.  Computed.)
+  A trade site on sensors with four photosites to a patch.   MIDDLE   https://www.dpreview.com/articles/4088675984/quad-bayer-vs-quad-pixel-af-what-they-are-how-they-work-and-how-they-differ/
+    Turning the blocks back into an ordinary pattern "is imperfect".  The full-size photo "won't be as detailed as an actual Bayer image with the same pixel count, but it still gives
+    much more detail than the other two modes".  It "will not have the color resolution of a conventional Bayer sensor with the same pixel count".
+  Another trade site, 2019, on other phones.   LOW to MIDDLE   https://www.gsmarena.com/quad_bayer_sensors_explained-news-37459.php
+    "these 48MP Quad Bayer sensors can't offer much more detail than a 12MP sensor"; "the gain is small - if there's a gain to be had at all"; photosites of one colour lie farther
+    apart, so filling in "is less effective".
+  A photo site, 2020, a drone with such a sensor.   LOW to MIDDLE   https://fstoppers.com/aerial/one-post-processing-step-better-48-megapixels-488333
+    12-megapixel photos had "very prominent moire" and false colour.  48-megapixel ones had "less issues with false color" but "blockiness" or "worminess" seen at full size, and
+    more noise in the shadows.  48 shrunk to 12 had "better acuity than the native 12 MP shots".
+  A paper on filling in such sensors.   MIDDLE   https://arxiv.org/abs/2303.13571
+    "Quad Bayer CFA is more susceptible to aliasing compared to Bayer CFA during demosaicing": moire, "distracting false color bands", zipper edges on thin lines.
+    Its best trained program reaches 40.6 dB against the true picture without noise, 36.2 and 32.4 dB at two strengths of noise; older ways 30 to 33 dB.  Another maker's sensor.
+  The makers of a camera app: "the actual resolution of a quad-bayer sensor is not as high as that of a 'proper' 48 megapixel sensor".   MIDDLE
+  Our own earlier note (log.md, E38): in several real photos of screens the phone filled in colours wrongly on fine patterns, "pixels in pairs across".  Seen, not counted.
+  So the sources agree on the direction: more brightness detail than 12 megapixels, less than a true 48; colour detail no finer than the patches; false colour on fine patterns.
+  None says how much.
+
+
+7. HOW SHARP: MEASURED BY US ON PHOTOS OTHERS PUBLISHED.  Trust MIDDLE to LOW: one photo a phone, and see "what this is not"
+
+  Looked for: full-size iPhone photos at 2x, 24 or 48 megapixels of flat things with fine detail.  Found: no chart and no screen at 2x or at 48.
+  Found: one reviewer's photos of one printed test chart, one for each phone, at 1x as the phone comes.  Ten were taken.  All rights are the site's; they were measured and deleted.
+    https://www.notebookcheck.net/fileadmin/Notebooks/Apple/<folder>/Testchart_high.jpg     with <folder> and the SHA-256 of the file:
+      iPhone_13           10981c036de211c33b64f3187363ee5462c062b5dd13167c2f3b6626d4186373     12 megapixels, 3564 x 2359 left after cutting, ISO 50, 1/433 s
+      iPhone_14           9743bbb5380290d9b6b47833f4239982fed705da9b75e3bc223319ba2dfd6a72     12, 3400 x 2258, ISO 50, 1/484 s
+      iPhone_15           aa6c750071dae611debf576bb046142c00d83da479c5d7b0a09cb95fb4b70993     24, 3801 x 2555, ISO 100, 1/50 s
+      iPhone_15_Pro       775ef2e2049c3005e48985e9fd66b7bd2249f5ca3bb4e6eff537a170d2643e7f     24, 4395 x 2941, ISO 200, 1/100 s
+      iPhone_16_Plus      8dc89953eae0b75f61e6c1d5637453f1936c1121072f3d80a00125e5620c39a9     24, 4491 x 3005, ISO 200, 1/60 s
+      iPhone_16_Pro       e159336a43bbeb18633e97c5348d819a340808635d9a9a5643f6d279316e0a27     24, 4478 x 2954, ISO 250, 1/60 s
+      iPhone_17           12d2533ef3804a830a3a7593c4592b99e1ebdf75f066fde7e3526c526cea3c7f     24, 5055 x 3436, ISO 125, 1/50 s
+      iPhone_17_Pro_Max   8d848074306a661872e9db756d23bcc47523346d2814c350f5d54302db61bd3d     24, 5156 x 3449, ISO 200, 1/103 s
+      iPhone_17e          ba0e53ca98d1cdcc4153bf6524d1bc165db156831de9dd01d978f16b5e3f372f     24, 5200 x 3429, ISO 250, 1/50 s
+      iPhone_18_Pro       a957a1b5213f36145fea58764cce1d46f8e99dc8be996c0feaa44362b490dbad     24, 4769 x 3207, ISO 640, 1/33 s, f/2.4
+    Each was cut to the chart and saved again with a picture editor at the top JPEG quality; the camera's notes are still in the file.
+    "24": the files of the 15 and 15 Pro say 5712 x 4284 in their notes.  The others are wider than a 12-megapixel photo, and 24 is these phones' default.  Not proven for those.
+
+  Two measures.  All the numbers are in chart.txt (made by chart-table.py from star.jsonl and chart-edges.jsonl).
+  a. The star of 36 spokes in the chart (star.py): up to what fineness the contrast lasts.  The script was checked on drawn stars of known blur (star-test.txt, computed):
+     it is right within 0.007 cycles a pixel, but reads 0.50 where the truth is 0.58, because a file holds no more than 0.5.
+                                      half the contrast left at     a tenth left at        left at 0.40
+       12 megapixels (13, 14)         0.38 to 0.39 cycles a pixel   0.45 to 0.50           0.32 to 0.46
+       24 megapixels (eight phones)   0.20 to 0.33                  0.31 to 0.38           0.01 to 0.07
+     The same in fine pixels (a 24-megapixel pixel is 1.41 fine pixels wide), eight phones: half at 0.14 to 0.23 cycles a fine pixel, middle 0.20.  A tenth at 0.22 to 0.27, middle 0.26.
+     As one Gaussian blur that would do the same, in fine pixels, everything in it (lens, photosite, filling in, sharpening): 0.8 to 1.3 by the half, middle 0.95.  1.25 to 1.6 by the tenth.
+     The same for the two 12-megapixel phones in their own pixels: 0.5 by the half, 0.7 to 0.75 by the tenth.
+     In pixels of a 12-megapixel photo the 24-megapixel files keep a tenth of the contrast up to 0.43 to 0.54 cycles.  A 12-megapixel file can hold 0.5, and the 13 and 14 kept 0.45 and 0.50.
+     Little overshoot: the most contrast at any fineness is 0.97 to 1.08 of that of coarse detail.
+  b. Edges (chart-edges.py, which uses ../real2x/edges.py unchanged, as E38 and E39 did).  Width of an edge in pixels of the file, the sharpest tenth of them:
+       brightness   12 megapixels 0.30 to 0.33 (22 and 223 edges)      24 megapixels 0.39 to 0.57 (278 to 1791 edges), which is 0.55 to 0.81 fine pixels
+       colour       1.1 to 2.3 in every file, 12 megapixels or 24 (the two colour differences a file stores; only 5 to 35 edges a photo, in two cases fewer than 5)
+     So a colour edge is two to six times as wide as a brightness edge in these files.  It is as wide in pixels whether the chart is 3400 or 5200 pixels across,
+     so the print is probably not what limits it.  Not certain.
+     A first try with ../real2x/edges.py as it stands found 0 to 145 edges a photo, because a chart's black on white is cut off at both ends and that script rightly refuses such edges.
+     chart-edges.py therefore tries 6,000 places and not 400, and adds 0.002 to all light.  Where both found edges they lie within 0.12 of a pixel (16 Pro 0.37 and 0.41, 17 Pro Max 0.40
+     and 0.47, 15 Pro 0.44 and 0.56, 18 Pro 0.58 and 0.57).  The first try keeps only the very steepest places, so it comes out a little sharper.
+
+  What this says
+    A 24-megapixel photo from these phones holds real detail up to about 0.35 to 0.38 cycles a pixel of its own, and nothing above 0.40.  Its last fifth is empty.
+    That is 0.25 to 0.27 cycles a fine pixel: about half of what the photosites could carry (0.5).
+    Against E39 (seven 48-megapixel raw photos, blur 1.0 to 1.9 fine pixels, ../real2x/summary.txt): the same size.  0.8 to 1.3 by the half here, with sharpening in it; 1.25 to 1.6 by the tenth.
+    How much softer than 1x, each in its own pixels?  Two answers, and they differ.
+      On this chart: the eight are 1.6 to 2.6 times as soft in fine pixels as the 13 and 14 are in theirs, middle 1.9 (by the half; 1.7 to 2.3 by the tenth).  That is nearly the
+      "exactly twice" that E36 feared.  But the eight were taken in far darker light, by other sensors, and a 24-megapixel file cannot hold what a 2x file can.  So this is the soft end.
+      E38 and E39, raw photos: 1.0 to 1.9 fine pixels against 0.7 to 1.3, about 1.4 to 1.5 times.  A pair on a 14 Pro, as the phone saved them: edges 0.60 at 2x against 0.51 at 1x, 1.2 times.
+      [Added 25 December 2026: that pair was not taken from one place.  The 1x photos are from 22 to 25 cm and the 2x photos from 45 to 50 cm (../real2x/photos.txt).  The only pair
+      from one place was left out here: a 17 Pro Max, grass (E39).  After its check it allows anything from 1.0 to 2.5 times.]
+      So: 1.5 times is likely, twice is careful.  Computed from measurements on different photos; no pair of a chart at 1x and 2x was found.
+    A cell of 6.6 fine pixels repeats at 0.076 cycles a fine pixel.  The eight photos keep about 0.85 to 1.08 of the contrast there.  What ends at 0.25 is the sharpness of a cell's edges.
+  What this is not
+    Not 2x and not 48 megapixels.  It is the 1x photo at 24, which Apple makes from several joined frames and one 48-megapixel frame (part 2).  A 2x photo may be made otherwise.
+    Not the same light: the 13 and 14 were taken in bright light (ISO 50, 1/433 s), the others in a dim room (ISO 100 to 640, 1/33 to 1/103 s), 13 to 70 times darker.  A phone smooths
+    more in dim light.  A screen's white page is as bright as the bright case.  So the 24-megapixel photos may look softer here than they would of a screen.
+    Not untouched: cut and saved again, at top quality.  White is burnt out in all of them, which makes the star's numbers a little too kind, for all alike.
+    One photo a phone: no rates, and no word on how one copy of a phone differs from another.  How the phone was held is not said.
+    Time spent on this part: about half an hour.  No more photos were looked for after that.
+
+
+8. THE PRETEND CAMERAS AGAINST ALL THIS, AND HOW TO SET A 2x CAMERA
+
+  What the pretend cameras do
+    ../nearer/close.py with quad=1, and ../check2/make.py's writer(): the right pattern on the sensor, blocks of 2 x 2 of one colour.  The filling in is plain: each colour is
+      spread by a tent 3 photosites wide (green) or 4 (red, blue).  Then sharpening 0.6 at radius 1.2, a tone curve, HEIC at quality 60.
+    ../other-camera/camera.py and ../desk/check/camera.py: the ordinary pattern, one photosite to a patch, with a filling in that follows edges.  ../desk/check/ makes a 24-megapixel
+      photo as if the sensor had 24 million patches of its own.  E36 made 2x the same way, with the blur doubled.
+
+  SIMULATED here, to compare with part 7 (quad-test.py and quad-colour.py; the pretend phone's own writer(), a lens of known blur, no screen, almost no noise):
+    lens blur     half the contrast left at, cycles a photosite     width of a brightness edge     width of a colour edge
+                  ordinary    blocks of 2 x 2                       ordinary    blocks             ordinary    blocks
+    0.5           0.30        0.175                                 not run     not run            not run     not run
+    0.7           0.26        0.16                                  0.66        1.11               too few     1.45 to 1.55
+    1.0           0.205       0.14                                  0.91        1.26               1.25        1.6 to 1.7
+    1.5           0.14        0.12                                  1.35        1.61               1.6         1.95 to 2.0
+    2.0           0.11        0.10                                  not run     not run            not run     not run
+    Real 24-megapixel photos, in fine pixels (part 7): half at 0.14 to 0.23, middle 0.20.  Brightness edges 0.55 to 0.81.  Colour edges 1.5 to 3.2 (1.1 to 2.3 of their own pixels).
+
+  Kinder or harsher than the sources?
+    quad=1 is HARSHER in brightness.  Its plain filling in alone costs about as much as a blur of 0.9 fine pixels.  With a perfect lens (0.5) it is softer than five of the eight real
+      photos, and with a lens blur of 1.0 it is as soft as the softest three.  A real phone fills in a grey edge better than a tent does.
+    quad=1 is a little KINDER in colour sharpness: 1.5 to 2.0 fine pixels against 1.5 to 3.2 measured.  The same holds for the ordinary pretend camera at 1x: colour edges 1.25 wide
+      where the two real 12-megapixel files have 1.4 to 2.1, and brightness edges 0.7 to 0.9 where they have 0.30 to 0.33.  The pretend phones' colour is 1.2 to 1.4 times as soft as
+      their brightness (1.2 to 1.4 by the table above); the real files' two to six times.  This is the weakest measurement here (few colour edges), but it points one way in all ten photos.
+    quad=1 is KINDER in what goes wrong.  It makes no choice of direction, has no trained program and invents nothing.  The sources name false colour bands, zipper edges, "worminess"
+      and pixels in pairs.  None of that is in any pretend camera here.
+    The ordinary pattern at 2x (E36, ../other-camera/, ../desk/check/) is KINDER in colour than a real sensor can be: its patches of one colour are twice as close.  In brightness it is
+      about right: with a lens blur of 1.0 it keeps half the contrast up to 0.205, where the real photos' middle is 0.20.
+    Noise: close.py's own photosite is 1.4 um.  For 2x it must be 1.22 (Pros), 1.0 (15, 16, 17, Air) or 0.7 (16e, 17e), or the noise is too kind by 1.15, 1.4 or 2 times.
+
+  How to set a pretend 2x camera.  Blur as sigma in fine pixels in the middle ("mid"); "side" is 35 degrees out, and the code's corners are 17 degrees out.
+  Common to all: a photo of 4032 x 3024; focal length 5600 fine pixels and opening 3.82 mm (Pros), or 5960 and 3.73 (15, 16, 17, Air), or 6000 and 2.6 (16e, 17e);
+    f/1.78 and 1.22 um, or f/1.6 and 1.0 um, or f/1.6 and 0.7 um; nearest 200 mm (Pros), 150 mm as a guess (the others); noise from the light (nits=200 time=.0083), which gives
+    0.029, 0.032 and 0.045 a photosite; no faster than 7.6 fine pixels to a cell or the code does not fit.
+
+    LIKELY     as sharp in brightness as the middle of the eight real photos, and colour as soft as they have it.
+               The ordinary pattern (quad=0) with mid=1.0, side=1.6, sharpening 0.6, quality 60, and the colour differences blurred by 1.4 fine pixels more (writer()'s "chroma", which
+               close.py does not hand on today; red=1.5 blue=1.5 of ../nearer/verify/harsh.py is the nearest thing it has).  Gives half the contrast at 0.20 and colour edges about 1.9 wide.
+               And beside it, as the honest pattern: quad=1 with mid=0.7, side=1.1.  Half the contrast at 0.16, colour edges 1.5.
+    CAREFUL    as soft in brightness as the softest of the ten real photos, colour softer than most.  [Not so by the reading that counts photosites: see part 10.]
+               quad=1 with mid=1.0, side=1.8, sharpening 0.6, noise reduction on (nr=1), the colour differences blurred by 1.5 more, quality 60, and "all" of ../desk/trial.py.
+               Gives half the contrast at 0.14 and colour edges about 2.2 wide.
+    BAD        softer than anything measured in part 7; the softest of E39's raw photos (1.9), and E36's "twice as soft as 1x".
+               quad=1 with mid=2.0, side=3.0, sharpening 0.6, noise reduction on (nr=1), the colour differences blurred by 2.5 more, 1/240 s and so 1.4 times the noise,
+               quality 50, held loosely (loose=1).  Gives half the contrast at 0.10.  Colour edges about 3.5 wide: reckoned from the table, not run.
+    The colour edges named for LIKELY and CAREFUL are reckoned too: the table's width and the extra blur, added as squares.  "chroma" was not run here.
+    Sharpening stays at 0.6 in all three: the real photos show little overshoot (part 7), so more sharpening would not be like them.
+    A photo at 48 megapixels (HEIF Max at 1x) cut to its middle 4032 x 3024: the same three, as far as anything found says.  It is one frame, so no joining of frames hides noise.
+    A raw 2x photo does not exist for an app (part 4).  ProRAW at 48 megapixels is already filled in by Apple: E39 measured its edges at 1.25 and 1.54 fine pixels.
+
+  What no setting here can show
+    A trained program that redraws the 2x photo (17 Pro, part 1).  False colour and pairs of pixels from a real filling in.  The phone changing to the 0.5x camera (part 3): then
+    there are 1.7 to 3.5 true pixels to a cell and not 6.6.  A real photo is the only test of these.
+
+
+9. NOT FOUND, OR NOT TRIED
+
+  No published number for the sharpness of an iPhone at 2x, 24 or 48 megapixels, or for any such sensor at 48 against 12.  Searched: test labs, reviews, forums of testers.
+    [Corrected 25 December 2026: there is one in brightness, for one 14 Pro at 2x and at 48 megapixels.  See part 11.  In colour there is still none.]
+  No measured colour sharpness of a full-size photo from such a sensor.  Ours in part 7 is the only one, and it is weak.
+  No full-size photo of a chart or a screen at 2x or at 48 megapixels that is free to download.  E39 has seven 48-megapixel raw photos of streets and rooms, and a tray at 2x.
+  Whether a 2x photo is one frame or several joined.  What the trained 2x processing of the 17 Pro and 18 Pro does to fine coloured patterns.
+  Apple's light level for falling back to 12 megapixels.  An Apple statement on the change to the 0.5x camera at 2x.  The distance of that change on any phone but the 13 Pro and 16 Pro.
+  The nearest focus of the 16, 16e, 17, 17e and 18 Pro.  Whether the 18 Pro's photosites are 1.22 um (1.24 is computed from one file's note).
+  The 18 Pro's lens opening changes by itself (f/1.48 to f/4).  Which it picks for a screen at 20 cm: NOT FOUND.  One chart photo in a dim room was taken at f/2.4.
+  Pages that could not be opened: Apple's forum thread 811832 and its discussion boards (too many requests, or sent elsewhere), one photo news site (refused), one trade site's phone
+    pages (asked automated readers to pay; not gone round).  A free picture library's search refused us after a few requests; it was left alone.  Two data stores were searched: nothing.
+  Not tried: whole reads of pretend photos with these settings.  That is the next job in this folder, not this file's.
+  Not tried: the star and the edges on a pretend photo of a SCREEN.  quad-test.py and quad-colour.py use a drawn star and drawn patches, with no screen in front.
+  Not checked: star.py on a real photo whose blur is known some other way.  It was checked on drawn stars only.
+
+
+10. ADDED LATER, by the one who went over the count (nothing above was changed)
+
+  Part 9 says whole reads with these settings were not tried.  They have been: README.md and results.txt.
+  Part 8 says the colour edges of the three settings were reckoned and "chroma" was not run.  It has been run (colour-more.py; SIMULATED, drawn patches, no screen):
+    likely 1.8 fine pixels, careful 2.1 to 2.2 (2.2 to 2.3 with red and blue light blurred more, as "all" has it: colour-all.txt), bad wider than the measure finds (over 3).
+    So "about 1.9" and "about 2.2" were right.  "Soft", a setting that the count added between careful and bad (lens blur 1.5, colour blurred by 2.0 more): 2.7 to 2.9.
+  Part 8 says of CAREFUL: "colour softer than most".  That holds only if a 2x file has colour edges as wide IN ITS OWN PIXELS as the ten chart files have in theirs
+    (1.1 to 2.3, part 7): then 2.2 is at the soft end.  Counted in fine pixels the eight 24-megapixel files have 1.5 to 3.2, middle 2.6, and 11 of those 15 readings are
+    wider than 2.25.  By that reading careful is SHARPER in colour than most.  Which reading fits a 2x photo is not known.  more.jobs, part P, tries the second.
+  In the whole reads the first look of red and blue carried far less than that of green (colours.txt), so the colour is what decides at 2x, as part 5 expected by reasoning.
+
+
+11. PUT RIGHT ON 25 DECEMBER 2026, after two others had gone over this folder (check/).  The marks in square brackets above are from the same day; nothing else above was changed.
+
+  A real 2x photo HAS been measured in brightness.   MEASURED BY ITS AUTHOR, MIDDLE   https://dprevived.com/t/full-field-mtf-of-the-48mp-camera-of-iphone-14-pro/2043/ (24 April 2023)
+    A 14 Pro, a raw file of 12 megapixels from the 2x button, a big black and white test chart, the green part of the picture.  A map says how much contrast is left at 200 lines a mm of
+    the sensor, which is 0.244 cycles a fine pixel.  Read off its colour scale by eye, by two of us, to about 0.05:
+      0.65 to 0.75 over the middle, about 0.5 farther out, 0.2 to 0.35 in the softest corner.
+      As one blur that would do the same (COMPUTED): about 0.55 fine pixels in the middle and 1.1 in the softest corner.
+      The pretend lenses keep there (SIMULATED, quad-test.txt): likely 0.32, honest 0.11, careful 0.07, soft 0.02, bad 0.00.
+    A second map, of a 48-megapixel photo at 0.171 cycles a fine pixel: 0.65 to 0.70 in the middle, 0.15 to 0.25 in the softest band.  Careful keeps 0.34.
+    So in brightness that photo was sharper than the careful lens of trial.py, even in its softest corner.  This speaks for the 2x button.
+    Its limits: one phone, one tester.  The author says that the file was sharpened before he got it.  The distance is not given, but the chart is called huge, so not 20 cm.  Not a
+    screen, not the HEIC file that a phone saves by itself.  And it says nothing about colour, which is what stops the code.
+    (../real2x/optics.py had used the 48-megapixel map of this page already.  So this project knew that it holds numbers when this file said that it does not.)
+  Looked for by the checkers and not found: any measured sharpness in COLOUR of an iPhone at 2x or 48 megapixels, and any photo of a screen at 2x.
+  check/sources.txt has what they found besides: how such sensors fill in their colours and what goes wrong there, and why the iPhones seem to have a tiny lens over every photosite.

@@ -1,0 +1,360 @@
+{
+ "m": 4.0,
+ "blur": 1.5,
+ "back": 3.0,
+ "coded_bits": 970660,
+ "rows": [
+  {
+   "kind": "none",
+   "rms": 0.0,
+   "rms_each_way": 0.0,
+   "worst": 0.0,
+   "carried": 0.8892220115983496,
+   "bytes": 101887,
+   "rate": 0.84,
+   "tried": [
+    {
+     "rate": 0.86,
+     "bytes": 104313,
+     "whole": 1
+    },
+    {
+     "rate": 0.84,
+     "bytes": 101887,
+     "whole": 2
+    }
+   ]
+  },
+  {
+   "kind": "smooth",
+   "rms": 0.02,
+   "rms_each_way": 0.02000721766665264,
+   "worst": 0.05552543445240699,
+   "carried": 0.8778391105740255,
+   "bytes": 101887,
+   "rate": 0.84,
+   "tried": [
+    {
+     "rate": 0.86,
+     "bytes": 104313,
+     "whole": 0
+    },
+    {
+     "rate": 0.84,
+     "bytes": 101887,
+     "whole": 2
+    }
+   ]
+  },
+  {
+   "kind": "smooth",
+   "rms": 0.05,
+   "rms_each_way": 0.0500180441666316,
+   "worst": 0.1388135861310175,
+   "carried": 0.8221095201657406,
+   "bytes": 94607,
+   "rate": 0.78,
+   "tried": [
+    {
+     "rate": 0.8,
+     "bytes": 97034,
+     "whole": 0
+    },
+    {
+     "rate": 0.78,
+     "bytes": 94607,
+     "whole": 2
+    }
+   ]
+  },
+  {
+   "kind": "smooth",
+   "rms": 0.1,
+   "rms_each_way": 0.1000360883332632,
+   "worst": 0.277627172262035,
+   "carried": 0.6743862721650424,
+   "bytes": 72767,
+   "rate": 0.6,
+   "tried": [
+    {
+     "rate": 0.66,
+     "bytes": 80047,
+     "whole": 0
+    },
+    {
+     "rate": 0.64,
+     "bytes": 77620,
+     "whole": 0
+    },
+    {
+     "rate": 0.62,
+     "bytes": 75194,
+     "whole": 0
+    },
+    {
+     "rate": 0.6,
+     "bytes": 72767,
+     "whole": 2
+    }
+   ]
+  },
+  {
+   "kind": "smooth",
+   "rms": 0.2,
+   "rms_each_way": 0.2000721766665264,
+   "worst": 0.55525434452407,
+   "carried": 0.3972746728079799,
+   "bytes": 0,
+   "rate": 0,
+   "tried": [
+    {
+     "rate": 0.4,
+     "bytes": 48501,
+     "whole": 0
+    },
+    {
+     "rate": 0.3,
+     "bytes": 36367,
+     "whole": 0
+    },
+    {
+     "rate": 0.2,
+     "bytes": 24234,
+     "whole": 0
+    },
+    {
+     "rate": 0.1,
+     "bytes": 12101,
+     "whole": 0
+    }
+   ]
+  },
+  {
+   "kind": "smooth",
+   "rms": 0.4,
+   "rms_each_way": 0.4001443533330528,
+   "worst": 1.11050868904814,
+   "carried": 0.13793792343595945,
+   "bytes": 0,
+   "rate": 0,
+   "tried": [
+    {
+     "rate": 0.1,
+     "bytes": 12101,
+     "whole": 0
+    }
+   ]
+  },
+  {
+   "kind": "same everywhere",
+   "rms": 0.2,
+   "rms_each_way": 0.20000000000000004,
+   "worst": 0.2,
+   "carried": 0.8716433201411602,
+   "bytes": 101887,
+   "rate": 0.84,
+   "tried": [
+    {
+     "rate": 0.86,
+     "bytes": 104313,
+     "whole": 0
+    },
+    {
+     "rate": 0.84,
+     "bytes": 101887,
+     "whole": 2
+    }
+   ]
+  },
+  {
+   "kind": "same everywhere",
+   "rms": 0.5,
+   "rms_each_way": 0.5,
+   "worst": 0.5,
+   "carried": 0.7973585433037216,
+   "bytes": 0,
+   "rate": 0,
+   "tried": [
+    {
+     "rate": 0.78,
+     "bytes": 94607,
+     "whole": 0
+    },
+    {
+     "rate": 0.76,
+     "bytes": 92180,
+     "whole": 0
+    },
+    {
+     "rate": 0.74,
+     "bytes": 89754,
+     "whole": 0
+    },
+    {
+     "rate": 0.72,
+     "bytes": 87327,
+     "whole": 0
+    },
+    {
+     "rate": 0.7,
+     "bytes": 84900,
+     "whole": 0
+    },
+    {
+     "rate": 0.68,
+     "bytes": 82474,
+     "whole": 0
+    },
+    {
+     "rate": 0.66,
+     "bytes": 80047,
+     "whole": 0
+    },
+    {
+     "rate": 0.64,
+     "bytes": 77620,
+     "whole": 0
+    },
+    {
+     "rate": 0.62,
+     "bytes": 75194,
+     "whole": 0
+    },
+    {
+     "rate": 0.6,
+     "bytes": 72767,
+     "whole": 0
+    },
+    {
+     "rate": 0.58,
+     "bytes": 70340,
+     "whole": 0
+    },
+    {
+     "rate": 0.56,
+     "bytes": 67914,
+     "whole": 0
+    },
+    {
+     "rate": 0.54,
+     "bytes": 65487,
+     "whole": 0
+    },
+    {
+     "rate": 0.52,
+     "bytes": 63060,
+     "whole": 0
+    },
+    {
+     "rate": 0.5,
+     "bytes": 60634,
+     "whole": 0
+    },
+    {
+     "rate": 0.4,
+     "bytes": 48501,
+     "whole": 0
+    },
+    {
+     "rate": 0.3,
+     "bytes": 36367,
+     "whole": 0
+    },
+    {
+     "rate": 0.2,
+     "bytes": 24234,
+     "whole": 0
+    },
+    {
+     "rate": 0.1,
+     "bytes": 12101,
+     "whole": 0
+    }
+   ]
+  },
+  {
+   "kind": "too big",
+   "rms": 0.05,
+   "rms_each_way": 0.05000000000000001,
+   "worst": 0.08636429359863491,
+   "carried": 0.8220385796502432,
+   "bytes": 94607,
+   "rate": 0.78,
+   "tried": [
+    {
+     "rate": 0.8,
+     "bytes": 97034,
+     "whole": 0
+    },
+    {
+     "rate": 0.78,
+     "bytes": 94607,
+     "whole": 2
+    }
+   ]
+  },
+  {
+   "kind": "too big",
+   "rms": 0.1,
+   "rms_each_way": 0.10000000000000002,
+   "worst": 0.17272858719726983,
+   "carried": 0.6757499736947343,
+   "bytes": 72767,
+   "rate": 0.6,
+   "tried": [
+    {
+     "rate": 0.66,
+     "bytes": 80047,
+     "whole": 0
+    },
+    {
+     "rate": 0.64,
+     "bytes": 77620,
+     "whole": 0
+    },
+    {
+     "rate": 0.62,
+     "bytes": 75194,
+     "whole": 0
+    },
+    {
+     "rate": 0.6,
+     "bytes": 72767,
+     "whole": 2
+    }
+   ]
+  },
+  {
+   "kind": "too big",
+   "rms": 0.2,
+   "rms_each_way": 0.20000000000000004,
+   "worst": 0.34545717439453966,
+   "carried": 0.4016560568884089,
+   "bytes": 0,
+   "rate": 0,
+   "tried": [
+    {
+     "rate": 0.4,
+     "bytes": 48501,
+     "whole": 0
+    },
+    {
+     "rate": 0.3,
+     "bytes": 36367,
+     "whole": 0
+    },
+    {
+     "rate": 0.2,
+     "bytes": 24234,
+     "whole": 0
+    },
+    {
+     "rate": 0.1,
+     "bytes": 12101,
+     "whole": 0
+    }
+   ]
+  }
+ ],
+ "simulation": true
+}

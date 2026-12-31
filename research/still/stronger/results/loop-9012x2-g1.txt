@@ -1,0 +1,8 @@
+    2 s ==== 9012x2 g1 limit 0
+    5 s round 1: TRUE 0.6204, the code tells 0.2052, wrong 0.0923
+   12 s round 2: TRUE 0.6432, the code tells 0.3082, wrong 0.0736
+   50 s round 3: TRUE 0.6791, the code tells 0.5063, wrong 0.0460
+   56 s round 4: TRUE 0.7080, the code tells 0.7324, wrong 0.0236
+   60 s round 5: TRUE 0.7431, the code tells 1.0000, wrong 0.0000
+   60 s READ
+   60 s ==== 9012x2 g1 (True, 5, np.float64(0.6203831200589364), 0.9999961563537295)

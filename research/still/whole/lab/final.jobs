@@ -1,0 +1,26 @@
+# The whole column of compare.jobs once more, with read.py as it is in the end.  Written on 26 December 2026 before any line of it was run, when compare.jobs was nearly through.
+# What changed in between: a narrow vote about the colours of a pixel is now tried both ways (vote.jobs, vote2.jobs say why).  Nothing else.  So these lines are the reader that is handed over, and those of
+# compare.jobs, all kept, are the one before.  "mark" in both says which version it was.  The limit lines are read with three draws of the pixels: 3 (the reader's own), 4 and 5.  SIMULATED photos.
+#
+# WHAT I EXPECT: every photo that was read before is read as before, with the same rounds.  9218 is read in all three draws, after 40 to 60 rounds in all and 200 s or more.  9208 is not read by either way
+# and takes twice as long as before.  No wrong bytes.
+joint/photos/9201-z100-usual-close-1-near-close | whole | as before
+joint/photos/9209-z100-usual-close-1-near-close-colour=2.2 | whole whole:4 whole:5 | limit
+joint/photos/9215-z100-exact-close-1-near-close-nits=50 | whole whole:4 whole:5 | limit
+joint/photos/9218-z100-usual-close-1-near-close-colour=2.2 | whole whole:4 whole:5 | limit
+joint/photos/9220-z100-usual-close-1-near-close-colour=2.2 | whole whole:4 whole:5 | limit
+joint/photos/9208-z100-usual-close-1-near-close-colour=2.2 | whole whole:4 whole:5 | limit
+joint/photos/9210-z100-desk24-main15-1-near-main15-colour=2.2 | whole | as before
+joint/photos/9217-z100-phone-close-3-near-close-colour=2.2 | whole | as before
+jcheck/photos/9324-close-phone-tip=10-p100 | whole whole:4 whole:5 | limit
+jcheck/photos/9331-first-phone-z100 | whole | as before
+jcheck/photos/9344-first-exact-z100 | whole whole:4 whole:5 | limit
+weights/again/3504-p100-tablet-close-1-all-time=.0083-fall=4-lcdscale=1.2 | whole whole:4 whole:5 | limit
+trust/photos/3541-k100-exact-careful-1 | whole | as before
+weights/again/mixed-4091-k100-usual-2-all-time=.0083 | whole | as before
+zoom/keep/6031-p100-phone-pro2-1-honest | whole whole:4 whole:5 | limit
+quick/photos/8015-p100-exact-close-raw-careful-1-dead=0-time=.025 | whole whole:4 whole:5 | limit
+quick/photos/8017-p100-phone-main20-raw-likely-1-dead=0 | whole | as before
+quick/photos/8001-k100-usual-close-raw-likely-1-dead=0 | whole | as before
+quick/photos/8602-p100-exact-close-raw-likely-1-barrel=0-bow=-10-mix=-.2-midx=-40-midy=30-dead=0 | whole | as before
+whole/photos/8653-p100-usual-close-raw-likely-1-barrel=0-bow=0-wild=2-lot=1-from=-8-to=8-dead=0 | whole | as before

@@ -1,0 +1,10 @@
+# Made by three.py from count.jsonl, by the rule written at the end of count.jobs before anything was run:
+# every line of parts A, C and F that was not read from its one photo, again with three photos read together.
+6032 p100 phone pro2 3 careful all
+6041 p100 laptop pro2 3 careful all cheap
+6042 p100 laptop pro2 3 careful all cheap
+6011 p100 usual pro2 3 soft all
+6031 p100 phone pro2 3 soft all
+6041 p100 laptop pro2 3 soft all cheap
+6065 p100 laptop plain2 3 careful all cheap
+6062 p100 usual plain2 3 careful all near=150

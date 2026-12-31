@@ -1,0 +1,14 @@
+usual15 careful f 1 - ../focus .
+usual likely f 1 - .. .
+usual15 likely f 1 cubic-light-0.37 .. .
+usual15 careful_raw f 1 - .. .
+usual15 careful f 1 - . ..
+usual careful_raw m 1 - .. .
+usual likely f 1 lanczos-numbers-0.6 .
+usual careful_raw f 3 - .
+usual likely_raw f 1 - .. .
+exact likely f 1 - .
+usual15@0.8421 careful f 1 - .
+usual careful f 3 - .
+usual likely f 3 - .
+usual careful n 3 - .

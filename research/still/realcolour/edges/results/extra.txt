@@ -1,0 +1,96 @@
+extra = root of (colour sigma^2 - brightness sigma^2), both from local.py, camera pixels.  It is the "colour=" of the pretend cameras: the blur put on the colour differences after all else.
+The set makers' softening of the shown file (warp.txt) and the camera's own optics are in both sigmas and drop out.  "less the known fault": the colour sigma less what the made-up photos were
+found too wide by, the middle of results/made-up.txt (local, smeared as coded).  - where a sigma could not be counted (rule in summary.py).
+
+
+On coded values (known fault taken: 0.29)
+dcid_iphone_1_0027      R - Y: brightness 1.20 colour 2.98 extra 2.73 less the known fault 2.41  B - Y: brightness 1.20 colour 2.86 extra 2.60 less the known fault 2.27
+dcid_iphone_1_0052      R - Y: brightness 0.94 colour 3.20 extra 3.06 less the known fault 2.75  B - Y: brightness 0.94 colour 3.34 extra 3.21 less the known fault 2.91
+dcid_iphone_1_0079      R - Y: brightness 0.37 colour 1.96 extra 1.93 less the known fault 1.63  B - Y: brightness 0.37 colour 1.63 extra 1.58 less the known fault 1.29
+dcid_iphone_1_0083      R - Y: brightness 1.09 colour 3.35 extra 3.17 less the known fault 2.86  B - Y: brightness 1.09 colour 4.59 extra 4.45 less the known fault 4.15
+dcid_iphone_1_0141      R - Y: brightness 0.65 colour 2.30 extra 2.21 less the known fault 1.90  B - Y: brightness 0.65 colour 1.80 extra 1.68 less the known fault 1.37
+dcid_iphone_1_0188      R - Y: brightness 0.93 colour 3.27 extra 3.14 less the known fault 2.84  B - Y: brightness 0.93 colour 3.06 extra 2.91 less the known fault 2.60
+dcid_iphone_2_0025      R - Y: brightness 0.60 colour 1.53 extra 1.41 less the known fault 1.09  B - Y: brightness 0.60 colour 2.74 extra 2.67 less the known fault 2.37
+dcid_iphone_2_0033      R - Y: -                                                              B - Y: -                                                            
+dcid_iphone_2_0066      R - Y: brightness 1.14 colour 2.97 extra 2.74 less the known fault 2.43  B - Y: brightness 1.14 colour 3.69 extra 3.50 less the known fault 3.20
+dcid_iphone_2_0075      R - Y: brightness 0.42 colour 2.40 extra 2.37 less the known fault 2.07  B - Y: brightness 0.42 colour 3.14 extra 3.11 less the known fault 2.82
+dcid_iphone_2_0083      R - Y: brightness 0.53 colour 2.40 extra 2.34 less the known fault 2.04  B - Y: -                                                            
+dcid_iphone_2_0110      R - Y: brightness 1.46 colour 2.78 extra 2.36 less the known fault 2.02  B - Y: brightness 1.46 colour 3.88 extra 3.59 less the known fault 3.27
+dcid_iphone_2_0185      R - Y: brightness 0.80 colour 2.91 extra 2.80 less the known fault 2.50  B - Y: brightness 0.80 colour 2.29 extra 2.15 less the known fault 1.84
+dcid_iphone_2_0192      R - Y: -                                                              B - Y: brightness 0.91 colour 3.67 extra 3.55 less the known fault 3.25
+dcid_iphone_3_0030      R - Y: brightness 1.02 colour 2.83 extra 2.64 less the known fault 2.33  B - Y: brightness 1.02 colour 2.91 extra 2.72 less the known fault 2.41
+dcid_iphone_3_0090      R - Y: brightness 0.66 colour 2.21 extra 2.11 less the known fault 1.80  B - Y: brightness 0.66 colour 2.23 extra 2.13 less the known fault 1.83
+dcid_iphone_3_0102      R - Y: brightness 1.00 colour 2.78 extra 2.60 less the known fault 2.28  B - Y: brightness 1.00 colour 2.44 extra 2.22 less the known fault 1.90
+dcid_iphone_3_0116      R - Y: brightness 0.89 colour 2.68 extra 2.53 less the known fault 2.22  B - Y: brightness 0.89 colour 3.56 extra 3.45 less the known fault 3.15
+dcid_iphone_3_0144      R - Y: brightness 0.86 colour 3.28 extra 3.17 less the known fault 2.86  B - Y: brightness 0.86 colour 3.61 extra 3.50 less the known fault 3.20
+dcid_iphone_3_0198      R - Y: brightness 0.81 colour 2.97 extra 2.86 less the known fault 2.56  B - Y: brightness 0.81 colour 3.35 extra 3.25 less the known fault 2.95
+uhdm_pair_00_0091       R - Y: brightness 0.83 colour 1.89 extra 1.70 less the known fault 1.37  B - Y: brightness 0.83 colour 2.55 extra 2.42 less the known fault 2.11
+uhdm_pair_00_0124       R - Y: -                                                              B - Y: -                                                            
+uhdm_pair_00_0148       R - Y: -                                                              B - Y: brightness 0.20 colour 2.97 extra 2.96 less the known fault 2.67
+uhdm_pair_02_0021       R - Y: brightness 0.73 colour 3.98 extra 3.92 less the known fault 3.62  B - Y: brightness 0.73 colour 4.53 extra 4.47 less the known fault 4.17
+uhdm_pair_15_0070       R - Y: brightness 0.77 colour 2.68 extra 2.56 less the known fault 2.26  B - Y: brightness 0.77 colour 1.83 extra 1.66 less the known fault 1.34
+uhdm_pair_16_0044       R - Y: brightness 0.20 colour 3.27 extra 3.26 less the known fault 2.97  B - Y: brightness 0.20 colour 3.36 extra 3.35 less the known fault 3.06
+uhdm_pair_18_0018       R - Y: brightness 0.77 colour 2.64 extra 2.53 less the known fault 2.22  B - Y: brightness 0.77 colour 2.16 extra 2.01 less the known fault 1.70
+uhdm_pair_18_0094       R - Y: brightness 0.60 colour 3.40 extra 3.35 less the known fault 3.05  B - Y: brightness 0.60 colour 2.16 extra 2.07 less the known fault 1.77
+uhdm_pair_19_0038       R - Y: brightness 0.75 colour 2.93 extra 2.83 less the known fault 2.53  B - Y: brightness 0.75 colour 2.24 extra 2.11 less the known fault 1.80
+uhdm_pair_21_0070       R - Y: brightness 0.84 colour 3.20 extra 3.09 less the known fault 2.79  B - Y: brightness 0.84 colour 3.87 extra 3.78 less the known fault 3.48
+uhdm_pair_21_0186       R - Y: brightness 1.60 colour 4.77 extra 4.49 less the known fault 4.18  B - Y: brightness 1.60 colour 4.71 extra 4.43 less the known fault 4.12
+uhdm_pair_22_0118       R - Y: brightness 1.34 colour 2.50 extra 2.12 less the known fault 1.77  B - Y: brightness 1.34 colour 2.45 extra 2.06 less the known fault 1.70
+uhdm_pair_22_0156       R - Y: brightness 1.17 colour 3.40 extra 3.19 less the known fault 2.88  B - Y: brightness 1.17 colour 3.46 extra 3.26 less the known fault 2.95
+uhdm_pair_22_0157       R - Y: brightness 1.37 colour 5.93 extra 5.77 less the known fault 5.47  B - Y: brightness 1.37 colour 4.58 extra 4.37 less the known fault 4.06
+uhdm_pair_24_0063       R - Y: -                                                              B - Y: brightness 0.20 colour 3.64 extra 3.64 less the known fault 3.35
+uhdm_pair_25_0007       R - Y: brightness 0.55 colour 2.29 extra 2.23 less the known fault 1.93  B - Y: brightness 0.55 colour 2.36 extra 2.29 less the known fault 1.99
+uhdm_pair_25_0060       R - Y: brightness 1.21 colour 2.91 extra 2.64 less the known fault 2.32  B - Y: brightness 1.21 colour 3.52 extra 3.30 less the known fault 2.99
+uhdm_pair_25_0273       R - Y: brightness 0.45 colour 2.24 extra 2.20 less the known fault 1.90  B - Y: brightness 0.45 colour 2.99 extra 2.95 less the known fault 2.66
+uhdm_pair_26_0200       R - Y: -                                                              B - Y: brightness 1.37 colour 2.52 extra 2.11 less the known fault 1.76
+uhdm_pair_27_0060       R - Y: brightness 0.57 colour 2.59 extra 2.53 less the known fault 2.23  B - Y: brightness 0.57 colour 3.18 extra 3.13 less the known fault 2.84
+  dcid B - Y: middle of 18 photos 3.01 (a tenth below 2.00, a tenth above 3.56); less the known fault 2.71 (1.69 to 3.26)
+  dcid R - Y: middle of 18 photos 2.62 (a tenth below 2.05, a tenth above 3.15); less the known fault 2.31 (1.75 to 2.84)
+  uhdm B - Y: middle of 19 photos 2.96 (a tenth below 2.05, a tenth above 4.38); less the known fault 2.67 (1.70 to 4.07)
+  uhdm R - Y: middle of 16 photos 2.74 (a tenth below 2.16, a tenth above 4.20); less the known fault 2.43 (1.83 to 3.90)
+
+In light (the made-up photos show this one to come out too sharp when the smear is on coded values)
+dcid_iphone_1_0027      R - Y: brightness 1.13 colour 1.17 extra 0.29  B - Y: brightness 1.13 colour 1.05 extra 0.00
+dcid_iphone_1_0052      R - Y: brightness 0.95 colour 1.37 extra 0.99  B - Y: brightness 0.95 colour 1.25 extra 0.82
+dcid_iphone_1_0079      R - Y: brightness 0.43 colour 0.65 extra 0.48  B - Y: brightness 0.43 colour 0.40 extra 0.00
+dcid_iphone_1_0083      R - Y: brightness 1.08 colour 1.40 extra 0.89  B - Y: brightness 1.08 colour 1.80 extra 1.44
+dcid_iphone_1_0141      R - Y: brightness 0.66 colour 1.36 extra 1.19  B - Y: brightness 0.66 colour 0.97 extra 0.71
+dcid_iphone_1_0188      R - Y: brightness 0.88 colour 2.44 extra 2.28  B - Y: brightness 0.88 colour 1.33 extra 0.99
+dcid_iphone_2_0025      R - Y: brightness 0.54 colour 0.69 extra 0.43  B - Y: brightness 0.54 colour 1.24 extra 1.11
+dcid_iphone_2_0033      R - Y: -                                                              B - Y: -                                                            
+dcid_iphone_2_0066      R - Y: brightness 1.23 colour 2.53 extra 2.21  B - Y: brightness 1.23 colour 2.93 extra 2.66
+dcid_iphone_2_0075      R - Y: brightness 0.43 colour 1.63 extra 1.57  B - Y: brightness 0.43 colour 0.77 extra 0.64
+dcid_iphone_2_0083      R - Y: brightness 0.41 colour 1.30 extra 1.24  B - Y: brightness 0.41 colour 1.20 extra 1.13
+dcid_iphone_2_0110      R - Y: brightness 1.52 colour 2.71 extra 2.24  B - Y: brightness 1.52 colour 5.02 extra 4.78
+dcid_iphone_2_0185      R - Y: brightness 0.84 colour 0.95 extra 0.44  B - Y: brightness 0.84 colour 2.54 extra 2.40
+dcid_iphone_2_0192      R - Y: -                                                              B - Y: -                                                            
+dcid_iphone_3_0030      R - Y: brightness 0.99 colour 1.76 extra 1.45  B - Y: brightness 0.99 colour 1.60 extra 1.26
+dcid_iphone_3_0090      R - Y: brightness 0.67 colour 1.66 extra 1.52  B - Y: brightness 0.67 colour 1.05 extra 0.81
+dcid_iphone_3_0102      R - Y: brightness 0.94 colour 2.77 extra 2.61  B - Y: brightness 0.94 colour 2.64 extra 2.47
+dcid_iphone_3_0116      R - Y: brightness 0.86 colour 2.65 extra 2.51  B - Y: brightness 0.86 colour 3.27 extra 3.15
+dcid_iphone_3_0144      R - Y: brightness 0.82 colour 1.76 extra 1.55  B - Y: brightness 0.82 colour 1.69 extra 1.48
+dcid_iphone_3_0198      R - Y: brightness 0.82 colour 2.50 extra 2.37  B - Y: brightness 0.82 colour 3.21 extra 3.10
+uhdm_pair_00_0091       R - Y: brightness 0.77 colour 1.23 extra 0.95  B - Y: brightness 0.77 colour 1.87 extra 1.71
+uhdm_pair_00_0124       R - Y: -                                                              B - Y: -                                                            
+uhdm_pair_00_0148       R - Y: brightness 0.20 colour 2.54 extra 2.53  B - Y: brightness 0.20 colour 2.98 extra 2.97
+uhdm_pair_02_0021       R - Y: brightness 0.59 colour 1.45 extra 1.33  B - Y: brightness 0.59 colour 1.72 extra 1.61
+uhdm_pair_15_0070       R - Y: brightness 0.71 colour 1.05 extra 0.78  B - Y: brightness 0.71 colour 0.67 extra 0.00
+uhdm_pair_16_0044       R - Y: brightness 0.20 colour 0.81 extra 0.79  B - Y: brightness 0.20 colour 2.22 extra 2.21
+uhdm_pair_18_0018       R - Y: brightness 0.72 colour 1.39 extra 1.18  B - Y: brightness 0.72 colour 1.60 extra 1.42
+uhdm_pair_18_0094       R - Y: brightness 0.58 colour 0.55 extra 0.00  B - Y: brightness 0.58 colour 0.41 extra 0.00
+uhdm_pair_19_0038       R - Y: brightness 0.72 colour 0.83 extra 0.41  B - Y: brightness 0.72 colour 0.85 extra 0.45
+uhdm_pair_21_0070       R - Y: brightness 0.76 colour 0.85 extra 0.38  B - Y: brightness 0.76 colour 1.39 extra 1.17
+uhdm_pair_21_0186       R - Y: brightness 1.49 colour 2.11 extra 1.49  B - Y: brightness 1.49 colour 1.94 extra 1.23
+uhdm_pair_22_0118       R - Y: brightness 1.26 colour 1.73 extra 1.19  B - Y: brightness 1.26 colour 1.58 extra 0.95
+uhdm_pair_22_0156       R - Y: brightness 1.07 colour 2.80 extra 2.59  B - Y: brightness 1.07 colour 1.84 extra 1.50
+uhdm_pair_22_0157       R - Y: brightness 1.34 colour 3.20 extra 2.91  B - Y: brightness 1.34 colour 3.50 extra 3.24
+uhdm_pair_24_0063       R - Y: -                                                              B - Y: brightness 0.20 colour 1.15 extra 1.13
+uhdm_pair_25_0007       R - Y: brightness 0.56 colour 0.78 extra 0.55  B - Y: brightness 0.56 colour 0.77 extra 0.54
+uhdm_pair_25_0060       R - Y: brightness 1.12 colour 2.28 extra 1.98  B - Y: brightness 1.12 colour 3.12 extra 2.91
+uhdm_pair_25_0273       R - Y: brightness 0.41 colour 2.05 extra 2.01  B - Y: brightness 0.41 colour 1.90 extra 1.85
+uhdm_pair_26_0200       R - Y: -                                                              B - Y: brightness 1.10 colour 2.27 extra 1.98
+uhdm_pair_27_0060       R - Y: brightness 0.55 colour 0.67 extra 0.39  B - Y: brightness 0.55 colour 0.62 extra 0.28
+  dcid B - Y: middle of 18 photos 1.19 (a tenth below 0.45, a tenth above 3.12)
+  dcid R - Y: middle of 18 photos 1.49 (a tenth below 0.44, a tenth above 2.41)
+  uhdm B - Y: middle of 19 photos 1.42 (a tenth below 0.23, a tenth above 2.92)
+  uhdm R - Y: middle of 17 photos 1.18 (a tenth below 0.39, a tenth above 2.56)

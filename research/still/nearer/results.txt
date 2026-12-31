@@ -1,0 +1,11 @@
+SIMULATION ONLY.  Pretend close-up photos (close.py), one line a trial, every one of them, read by a reader that was given the photo alone.
+carried: the share of the known cells' bits that the guesses carry when first judged, and at best; the last number is what the code needs.
+light: the darkest part of the code against the brightest, red green blue, as the reader found it.
+
+usual  crop_careful  heic f 101,586 bytes  YES      carried - (needs 0.70)   77 mm away, m 7.20, corner 34 deg, blur 1.20 to 2.04, light , 1.9 MB, 117 s
+usual  wide_careful  heic f 101,586 bytes  YES      carried 0.77 0.77 (needs 0.70)   47 mm away, m 6.60, corner 48 deg, blur 1.20 to 2.97, light , 5.4 MB, 183 s
+usual  wide          heic f 101,586 bytes  YES      carried 0.73 0.77 (needs 0.70)   47 mm away, m 6.60, corner 48 deg, blur 0.80 to 1.79, light [0.19, 0.2, 0.17], 5.8 MB, 233 s
+phone  crop_careful  heic f 101,586 bytes  YES      carried - (needs 0.70)   64 mm away, m 7.20, corner 34 deg, blur 1.20 to 2.06, light [0.57, 0.56, 0.6], 2.2 MB, 80 s
+exact  crop_careful  heic f 101,586 bytes  YES      carried - (needs 0.70)   88 mm away, m 7.20, corner 34 deg, blur 1.20 to 2.03, light [0.3, 0.29, 0.31], 2.1 MB, 60 s
+tablet wide_careful  heic f 101,586 bytes  YES      carried - (needs 0.70)   46 mm away, m 6.60, corner 48 deg, blur 1.20 to 2.97, light [0.09, 0.08, 0.07], 5.5 MB, 96 s
+exact  wide_careful  dng  f 101,586 bytes  YES      carried - (needs 0.70)   55 mm away, m 6.60, corner 48 deg, blur 1.20 to 3.08, light [0.05, 0.05, 0.05], 24.4 MB, 50 s

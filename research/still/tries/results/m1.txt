@@ -1,0 +1,3 @@
+m31_0    5 s a repeat of 0.2585 cycles a cell stands out 10.4 times: used
+m31_0   17 s to start with 0.648 the known cells say 0.657
+m31_0 rate 0.7: 101586 bytes no after 13 rounds, 54 s [0.658, 0.666, 0.668, 0.669, 0.67, 0.671, 0.672, 0.672, 0.672, 0.672, 0.672, 0.672, 0.672, 0.672]

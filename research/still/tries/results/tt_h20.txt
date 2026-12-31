@@ -1,0 +1,7 @@
+h20    5 s a repeat of 0.4146 cycles a cell stands out 1.2 times: left alone
+h20    5 s first fit 0.4777
+h20    6 s neighbours, no code, round 0 0.5468
+h20    7 s neighbours, no code, round 1 0.5561
+h20    7 s neighbours, no code, round 2 0.5602
+h20    9 s neighbours, no code, round 3 0.5599
+rate 0.52: 67068 bytes READ after 1 rounds, 5 s [0.671]

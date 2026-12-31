@@ -1,0 +1,12 @@
+usual_h    7 s a repeat of 0.2585 cycles a cell stands out 9.6 times: used
+usual_h   10 s first fit 0.6207
+usual_h   12 s 0 times:  0.6447
+rate 0.69: 100134 bytes no after 11 rounds, 63 s [0.656, 0.667, 0.671, 0.673, 0.674, 0.674, 0.673, 0.673, 0.673, 0.673, 0.672, 0.672]
+usual_h   78 s 1 times: first fit 0.638
+usual_h   79 s  then second 0.6714
+usual_h   80 s  then second 0.6628
+rate 0.69: 100134 bytes no after 11 rounds, 52 s [0.67, 0.677, 0.679, 0.68, 0.68, 0.68, 0.679, 0.679, 0.679, 0.678, 0.678, 0.677]
+usual_h  136 s 2 times: first fit 0.6395
+usual_h  137 s  then second 0.667
+usual_h  138 s  then second 0.659
+rate 0.69: 100134 bytes no after 11 rounds, 63 s [0.666, 0.672, 0.674, 0.675, 0.675, 0.675, 0.675, 0.675, 0.674, 0.674, 0.674, 0.674]

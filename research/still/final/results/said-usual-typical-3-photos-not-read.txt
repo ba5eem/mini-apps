@@ -1,0 +1,78 @@
+SIMULATED.  What the reader said of three ordinary photos (usual typical, k100).  Stopped by hand after 1166 seconds, when four looks in a row had brought next to nothing.
+
+    1.5 s  opened 4032 x 3024, ordinary photo
+    3.7 s  frame: 2.90 camera pixels to a cell, sides fit to 0.019 cells: code k100, 0 quarter turns, known cells agree 0.870
+    4.1 s  places, order 2: moved 0.0525 cells, left over [0.146, 0.099, 0.15]
+    4.6 s  places, order 2: moved 0.0063 cells, left over [0.141, 0.098, 0.14]
+    4.9 s  places, order 2: moved 0.0009 cells, left over [0.141, 0.098, 0.14]
+    5.3 s  places, order 3: moved 0.0101 cells, left over [0.141, 0.098, 0.14]
+    5.7 s  places, order 3: moved 0.0018 cells, left over [0.14, 0.098, 0.14]
+    6.2 s  places, order 4: moved 0.0056 cells, left over [0.14, 0.098, 0.14]
+    6.8 s  places, order 4: moved 0.0022 cells, left over [0.14, 0.098, 0.14]
+   11.1 s  first guesses: known cells wrong [0.197, 0.68, 0.198]
+   18.0 s  places, order 5: moved 0.0177 cells, left over [0.098, 0.073, 0.103]
+   21.2 s  places, order 5: moved 0.0045 cells, left over [0.097, 0.072, 0.102]
+   24.4 s  places, order 5: moved 0.0021 cells, left over [0.097, 0.072, 0.102]
+   28.5 s  again: known cells wrong [0.21, 0.693, 0.214]
+   35.0 s  places, order 6: moved 0.0101 cells, left over [0.101, 0.077, 0.107]
+   38.6 s  places, order 6: moved 0.0044 cells, left over [0.101, 0.076, 0.107]
+   42.2 s  places, order 6: moved 0.0025 cells, left over [0.101, 0.076, 0.106]
+   48.2 s  again: known cells wrong [0.223, 0.71, 0.233]
+    1.8 s  opened 4032 x 3024, ordinary photo
+    3.3 s  frame: 2.89 camera pixels to a cell, sides fit to 0.019 cells: code k100, 0 quarter turns, known cells agree 0.871
+    3.7 s  places, order 2: moved 0.0489 cells, left over [0.146, 0.097, 0.149]
+    4.1 s  places, order 2: moved 0.0053 cells, left over [0.142, 0.097, 0.14]
+    4.5 s  places, order 2: moved 0.0008 cells, left over [0.142, 0.097, 0.14]
+    5.0 s  places, order 3: moved 0.0093 cells, left over [0.142, 0.097, 0.14]
+    5.4 s  places, order 3: moved 0.0018 cells, left over [0.142, 0.096, 0.14]
+    5.9 s  places, order 4: moved 0.0042 cells, left over [0.142, 0.096, 0.14]
+    6.4 s  places, order 4: moved 0.0018 cells, left over [0.142, 0.096, 0.14]
+    9.4 s  first guesses: known cells wrong [0.2, 0.661, 0.198]
+   16.1 s  places, order 5: moved 0.0178 cells, left over [0.1, 0.07, 0.1]
+   19.1 s  places, order 5: moved 0.0050 cells, left over [0.099, 0.069, 0.099]
+   22.3 s  places, order 5: moved 0.0022 cells, left over [0.099, 0.069, 0.099]
+   26.1 s  again: known cells wrong [0.206, 0.676, 0.209]
+   32.3 s  places, order 6: moved 0.0109 cells, left over [0.103, 0.073, 0.104]
+   35.4 s  places, order 6: moved 0.0044 cells, left over [0.103, 0.073, 0.103]
+   38.7 s  places, order 6: moved 0.0027 cells, left over [0.103, 0.073, 0.103]
+   44.1 s  again: known cells wrong [0.22, 0.691, 0.226]
+    1.6 s  opened 4032 x 3024, ordinary photo
+    3.1 s  frame: 2.91 camera pixels to a cell, sides fit to 0.020 cells: code k100, 0 quarter turns, known cells agree 0.877
+    3.7 s  places, order 2: moved 0.0530 cells, left over [0.143, 0.093, 0.149]
+    4.1 s  places, order 2: moved 0.0047 cells, left over [0.138, 0.093, 0.139]
+    4.5 s  places, order 2: moved 0.0004 cells, left over [0.138, 0.093, 0.139]
+    4.9 s  places, order 3: moved 0.0102 cells, left over [0.138, 0.093, 0.138]
+    5.3 s  places, order 3: moved 0.0016 cells, left over [0.138, 0.093, 0.138]
+    5.9 s  places, order 4: moved 0.0049 cells, left over [0.138, 0.093, 0.138]
+    6.4 s  places, order 4: moved 0.0018 cells, left over [0.138, 0.093, 0.138]
+    9.2 s  first guesses: known cells wrong [0.189, 0.662, 0.194]
+   15.5 s  places, order 5: moved 0.0190 cells, left over [0.094, 0.066, 0.099]
+   18.6 s  places, order 5: moved 0.0039 cells, left over [0.094, 0.065, 0.099]
+   21.5 s  places, order 5: moved 0.0017 cells, left over [0.093, 0.065, 0.099]
+   25.6 s  again: known cells wrong [0.204, 0.686, 0.201]
+   32.4 s  places, order 6: moved 0.0121 cells, left over [0.097, 0.069, 0.104]
+   36.1 s  places, order 6: moved 0.0040 cells, left over [0.097, 0.068, 0.103]
+   39.4 s  places, order 6: moved 0.0022 cells, left over [0.097, 0.068, 0.103]
+   44.9 s  again: known cells wrong [0.22, 0.701, 0.219]
+  145.5 s  error-correcting code: does not hold; SHA-256 does not match
+  145.5 s  pixels: 1195133 and 1192036 and 1211555 of them
+  150.6 s  a repeat of 0.2588 cycles a cell stands out 4.2 times
+  179.1 s  grids tried: 1.7415 leaves -2.6958, 2.2588 leaves -2.6940, 1.2585 leaves -2.6260
+  263.5 s  the known cells say: cells 0.609; 1.7414, linear of numbers 0.723; 1.7414, area of numbers 0.711; 1.7414, cubic of numbers 0.692; 2.2586, linear of numbers 0.686; 1.7414, lanczos of numbers 0.672; 1.7414, linear of light 0.649
+  302.1 s  patch, look 3: carried 0.792, left over -2.8228; spreads off by [0.74, 1.0, 0.67] and [0.028, 0.0, 0.016], levels by [1.0, 1.02, 1.0], 11 steps, unsure [0.096, 0.098, 0.098]
+  349.5 s  the screen: 1.74141 real pixels to a cell, starting 0.870 down and 0.876 across, linear of numbers; linear 0.754, area 0.740, cubic 0.719, lanczos 0.686
+  387.4 s  patch, look 6: carried 0.792, left over -2.8309; spreads off by [0.67, 1.0, 0.61] and [0.027, 0.001, 0.015], levels by [1.0, 1.0, 0.99], 9 steps, unsure [0.096, 0.098, 0.098]
+  456.1 s  carried: 0.6265 (rate 0.7513) after look 1; spreads off by [1.22, 1.11, 1.22] and [0.048, 0.005, 0.04], levels by [0.88, 0.92, 0.89], 13 steps, unsure [0.1, 0.073, 0.098]
+  541.5 s  carried: 0.6890 (rate 0.7513) after look 1; spreads off by [1.11, 1.0, 1.11] and [0.025, 0.0, 0.019], levels by [1.05, 1.04, 1.05], 15 steps, unsure [0.077, 0.064, 0.081]
+  624.7 s  carried: 0.7059 (rate 0.7513) after look 2; spreads off by [1.22, 1.0, 1.22] and [0.0, 0.004, 0.0], levels by [1.01, 1.01, 1.01], 18 steps, unsure [0.069, 0.063, 0.072]
+  709.8 s  carried: 0.7073 (rate 0.7513) after look 3; spreads off by [1.35, 1.0, 1.35] and [0.0, 0.006, 0.0], levels by [0.99, 1.0, 0.99], 14 steps, unsure [0.067, 0.064, 0.068]
+  721.4 s  round 5: 1 of 60 groups finished, the code tells 0.129, 100 100 98 87 57 24 10 6 5 5 5 5 5 5 5 5 5 5 5 5 6 6 6 6 6 6 5 6 6 6 6 6 6 6 6 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 6 6 6 6 6 5 6 6 11 13
+  730.8 s  round 10: 2 of 60 groups finished, the code tells 0.135, 100 100 99 93 70 35 14 8 6 5 5 5 5 5 5 5 5 5 5 5 6 6 6 6 6 6 5 6 6 6 6 6 6 6 6 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 6 6 6 6 6 5 6 6 11 13
+  808.5 s  round 15: 2 of 60 groups finished, the code tells 0.146, 100 100 100 98 85 53 24 12 7 7 6 6 6 6 7 6 6 5 5 5 6 6 6 6 6 6 5 6 6 6 6 6 6 6 6 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 6 6 6 6 6 5 6 6 11 13
+  819.0 s  round 20: 3 of 60 groups finished, the code tells 0.155, 100 100 100 98 88 59 28 13 8 7 6 6 6 6 7 7 6 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 5 5 6 6 6 6 6 6 6 6 6 6 7 6 7 6 6 6 7 12 15
+  898.6 s  round 25: 3 of 60 groups finished, the code tells 0.162, 100 100 100 99 93 70 37 18 10 8 7 7 7 7 7 7 6 6 6 6 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 6 6 6 6 5 5 6 6 6 6 6 6 6 6 6 6 7 6 7 6 6 6 7 12 15
+  909.0 s  round 30: 3 of 60 groups finished, the code tells 0.164, 100 100 100 99 93 70 38 18 10 8 7 7 7 7 7 7 7 6 7 7 7 7 8 8 8 8 7 7 8 8 8 7 7 7 7 6 6 6 6 5 5 6 6 6 6 6 6 6 6 6 6 7 6 7 6 6 6 7 12 15
+  997.9 s  round 35: 3 of 60 groups finished, the code tells 0.167, 100 100 100 99 93 70 38 18 10 8 7 7 7 7 7 7 7 6 7 7 7 7 8 8 8 8 7 8 8 8 8 8 8 8 8 8 7 7 6 6 6 6 7 7 7 7 7 6 6 6 6 7 6 7 6 6 6 7 12 15
+  1011.4 s  round 40: 3 of 60 groups finished, the code tells 0.171, 100 100 100 99 94 72 41 20 11 8 7 7 7 7 8 7 7 7 7 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7 7 6 6 6 6 7 7 7 7 7 7 7 7 7 8 7 7 7 7 7 7 13 16
+  1105.2 s  round 45: 3 of 60 groups finished, the code tells 0.172, 100 100 100 100 95 75 44 21 11 8 7 7 7 7 7 7 7 7 7 7 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 7 7 6 6 6 6 7 7 7 7 7 7 7 7 7 8 7 7 7 7 7 7 13 16
+

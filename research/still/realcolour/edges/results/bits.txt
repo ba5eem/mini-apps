@@ -1,0 +1,173 @@
+The code: square cells w camera pixels wide.  In each, red, green and blue are drawn on their own, evenly between .02 and 1 of white in light.  The camera: brightness Y and the colour
+differences R - Y and B - Y each pass as their own Gaussian, the same in all directions; noise that is not like the code is added, with the strength measured at each fineness and with the
+correlation measured between the three.  All detail of a cell's square is used, also what is folded over from beyond the cells' own limit.
+      bits = mean over the cells' own waves of 1/2 log2 det(1 + sum over the folds of S^.5 H N^-1 H S^.5),   S = spread^2 w^2 sinc^2 sinc^2
+This is Shannon's sum for signals of Gaussian spread.  Evenly spread levels carry up to .25 bit a colour less, a real reader and a real error code less again.
+
+Two sums.  "light": all of it in light, as asked.  "coded": the cells' values and the camera's blur and noise on coded values (the sRGB curve put back on), where the phone smears its
+colours; the noise there is that of the coded photo.  Coded is the more honest one for colour.
+
+Two kinds of noise.  "even": what is left in places of middling detail, the same whatever the picture.  A code is no middling place: its detail is ten times stronger, and what the
+straight filter leaves over grows with the detail (colours filled in wrongly, colour dropped from fine strokes, sharpening held back, and also what is left of the misfit between the set's
+two pictures, which is no fault of the camera).  "growing": over a photo's tiles, leftover^2 = even^2 + g1 (shown Y)^2 + g2 (shown R - Y)^2 + g3 (shown B - Y)^2 is fitted at .05, .1, .16 and
+.2 cycles, none of them below 0, and the code's own detail is put in.  Growing is the harsher sum, even the kinder.  Growing is mostly the fault of the measuring: made-up photos with a plain blur and
+plain noise lose half and more of their bits to it too (results/bits-made-up.txt).  So it is no floor for the phone; only what the real photos lose beyond the made-up ones could be the phone's.
+
+"colour noise as before the saving": the sets were saved once more with the colour at half size, which takes half and more of the colour noise beyond .15 cycles (noise-check.txt); here it is
+put back.
+
+What both leave out: clipping, bends, glare.  The photos were chosen for their moire: 1x, one screen pixel to two camera pixels.  A close-up has less moire.
+A payload of 100,128 bytes in 375 x 375 cells is 5.70 bits a cell, before any error correction.
+
+
+light, dcid: bits a cell at 6, 5, 4.4 and 4 pixels a cell.  * the set's middle sigma where the photo's own could not be counted
+  dcid_iphone_1_0027   sigma 1.13  1.17  1.05   even 14.25 13.80 13.47 13.19   growing  4.55  3.82  3.33  2.97
+  dcid_iphone_1_0052   sigma 0.95  1.37  1.25   even 15.91 15.46 15.12 14.84   growing  2.67  2.11  1.77  1.53
+  dcid_iphone_1_0079   sigma 0.43  0.65  0.40   even 15.66 15.25 14.99 14.80   growing  6.98  6.36  5.91  5.56
+  dcid_iphone_1_0083   sigma 1.08  1.40  1.80   even 13.87 13.31 12.84 12.45   growing  7.55  6.99  6.73  6.57
+  dcid_iphone_1_0141   sigma 0.66  1.36  0.97   even 16.33 16.01 15.71 15.45   growing  2.77  2.19  1.83  1.58
+  dcid_iphone_1_0188   sigma 0.88  2.44  1.33   even 13.81 13.26 12.78 12.35   growing  3.34  2.65  2.21  1.91
+  dcid_iphone_2_0025   sigma 0.54  0.69  1.24   even 14.08 13.74 13.46 13.22   growing  4.71  3.93  3.40  3.03
+  dcid_iphone_2_0066   sigma 1.23  2.53  2.93   even 11.20 10.30  9.49  8.77   growing  1.79  1.29  1.01  0.84
+  dcid_iphone_2_0075   sigma 0.43  1.63  0.77   even 12.48 12.01 11.63 11.32   growing  5.08  4.52  4.11  3.80
+  dcid_iphone_2_0083   sigma 0.41  1.30  1.20   even 17.47 17.25 17.04 16.82   growing  2.43  1.85  1.50  1.28
+  dcid_iphone_2_0185   sigma 0.84  0.95  2.54   even 12.64 12.04 11.55 11.13   growing  5.17  4.49  4.02  3.67
+  dcid_iphone_2_0192   sigma 0.97  1.65* 1.46*  even 11.73 11.28 10.92 10.62   growing  1.96  1.41  1.10  0.91
+  dcid_iphone_3_0030   sigma 0.99  1.76  1.60   even 13.71 13.17 12.72 12.34   growing  3.81  3.06  2.57  2.23
+  dcid_iphone_3_0090   sigma 0.67  1.66  1.05   even 14.87 14.51 14.22 13.97   growing  2.90  2.32  1.96  1.70
+  dcid_iphone_3_0102   sigma 0.94  2.77  2.64   even 12.24 11.37 10.66 10.02   growing  2.77  2.08  1.68  1.42
+  dcid_iphone_3_0116   sigma 0.86  2.65  3.27   even 12.28 11.23 10.30  9.51   growing  2.87  2.18  1.77  1.50
+  dcid_iphone_3_0144   sigma 0.82  1.76  1.69   even 15.55 14.92 14.42 13.99   growing  3.92  3.30  2.87  2.56
+  dcid_iphone_3_0198   sigma 0.82  2.50  3.21   even 12.12 11.25 10.46  9.78   growing  1.97  1.40  1.09  0.90
+  dcid, 18 photos, even: middle (a tenth below to a tenth above)  6: 13.84 (12.00 to 16.03)   5: 13.28 (11.24 to 15.63)   4.4: 12.81 (10.42 to 15.30)   4: 12.40 (9.70 to 15.02)
+  dcid, 18 photos, even, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 13.20 (11.34 to 15.24)   5: 12.57 (10.68 to 14.77)   4.4: 12.06 (9.84 to 14.37)   4: 11.64 (9.06 to 14.03)
+  dcid, 18 photos, growing: middle (a tenth below to a tenth above)  6: 3.12 (1.97 to 5.71)   5: 2.49 (1.41 to 5.07)   4.4: 2.08 (1.10 to 4.65)   4: 1.80 (0.91 to 4.33)
+  dcid, 18 photos, growing, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 2.83 (1.81 to 5.09)   5: 2.17 (1.27 to 4.39)   4.4: 1.78 (0.98 to 3.89)   4: 1.52 (0.81 to 3.52)
+  dcid, 18 photos, even, .67 px^2 more blur, colour noise as before the saving: middle (a tenth below to a tenth above)  6: 12.73 (10.80 to 14.60)   5: 11.99 (10.15 to 13.96)   4.4: 11.36 (9.33 to 13.50)   4: 10.81 (8.51 to 13.10)
+  dcid, share of the shown strength that turns up as leftover (root of g), at .05 / .1 / .16 / .2: in Y from Y: 0.15 0.27 0.31 0.38;  in Y from RY: 0.09 0.40 0.89 0.95;  in Y from BY: 0.20 0.39 0.28 0.19;  in RY from Y: 0.07 0.02 0.08 0.02;  in RY from RY: 0.34 0.58 0.80 0.99;  in RY from BY: 0.07 0.09 0.00 0.00;  in BY from Y: 0.09 0.08 0.05 0.04;  in BY from RY: 0.16 0.32 0.44 0.52;  in BY from BY: 0.29 0.47 0.60 0.72
+
+light, uhdm: bits a cell at 6, 5, 4.4 and 4 pixels a cell.  * the set's middle sigma where the photo's own could not be counted
+  uhdm_pair_00_0091    sigma 0.77  1.23  1.87   even 16.01 15.42 14.93 14.53   growing  5.20  4.34  3.77  3.36
+  uhdm_pair_02_0021    sigma 0.59  1.45  1.72   even 15.28 14.76 14.34 14.00   growing  3.35  2.75  2.33  2.02
+  uhdm_pair_15_0070    sigma 0.71  1.05  0.67   even 14.50 13.97 13.62 13.38   growing  7.20  6.44  5.84  5.37
+  uhdm_pair_16_0044    sigma 0.20  0.81  2.22   even 17.29 16.80 16.43 16.09   growing 11.94 11.18 10.45  9.85
+  uhdm_pair_18_0018    sigma 0.72  1.39  1.60   even 14.28 13.81 13.45 13.17   growing  4.33  3.67  3.21  2.89
+  uhdm_pair_18_0094    sigma 0.58  0.55  0.41   even 17.85 17.49 17.22 17.02   growing 10.87 10.33  9.91  9.58
+  uhdm_pair_19_0038    sigma 0.72  0.83  0.85   even 15.38 14.81 14.41 14.13   growing  8.64  7.96  7.45  7.07
+  uhdm_pair_21_0070    sigma 0.76  0.85  1.39   even 14.63 14.14 13.81 13.57   growing  3.15  2.53  2.14  1.88
+  uhdm_pair_22_0118    sigma 1.26  1.73  1.58   even 13.82 12.98 12.28 11.68   growing  5.12  4.16  3.51  3.05
+  uhdm_pair_22_0156    sigma 1.07  2.80  1.84   even 13.76 12.69 11.80 11.05   growing  3.03  2.35  1.91  1.62
+  uhdm_pair_24_0063    sigma 0.20  1.39* 1.15   even 14.41 14.01 13.69 13.42   growing  5.04  4.22  3.62  3.19
+  uhdm_pair_25_0007    sigma 0.56  0.78  0.77   even 15.49 15.11 14.88 14.69   growing  8.42  7.80  7.34  6.98
+  uhdm_pair_25_0060    sigma 1.12  2.28  3.12   even 10.05  9.18  8.44  7.81   growing  2.45  1.75  1.36  1.12
+  uhdm_pair_25_0273    sigma 0.41  2.05  1.90   even 15.48 14.92 14.47 14.07   growing  4.74  3.75  3.04  2.56
+  uhdm, 14 photos, even: middle (a tenth below to a tenth above)  6: 14.96 (13.78 to 16.91)   5: 14.45 (12.78 to 16.39)   4.4: 14.07 (11.95 to 15.98)   4: 13.79 (11.24 to 15.67)
+  uhdm, 14 photos, even, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 13.91 (13.40 to 16.00)   5: 13.41 (12.31 to 15.49)   4.4: 12.98 (11.39 to 14.99)   4: 12.65 (10.61 to 14.56)
+  uhdm, 14 photos, growing: middle (a tenth below to a tenth above)  6: 5.08 (3.07 to 10.20)   5: 4.19 (2.40 to 9.62)   4.4: 3.57 (1.98 to 9.17)   4: 3.12 (1.70 to 8.82)
+  uhdm, 14 photos, growing, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 4.73 (2.73 to 8.54)   5: 3.80 (2.10 to 7.79)   4.4: 3.15 (1.71 to 7.25)   4: 2.69 (1.45 to 6.84)
+  uhdm, 14 photos, even, .67 px^2 more blur, colour noise as before the saving: middle (a tenth below to a tenth above)  6: 13.26 (12.73 to 15.17)   5: 12.65 (11.87 to 14.56)   4.4: 12.22 (10.84 to 14.10)   4: 11.80 (9.97 to 13.72)
+  uhdm, share of the shown strength that turns up as leftover (root of g), at .05 / .1 / .16 / .2: in Y from Y: 0.13 0.26 0.36 0.42;  in Y from RY: 0.00 0.10 0.49 0.36;  in Y from BY: 0.09 0.25 0.16 0.93;  in RY from Y: 0.08 0.07 0.05 0.01;  in RY from RY: 0.24 0.39 0.61 0.69;  in RY from BY: 0.09 0.00 0.00 0.00;  in BY from Y: 0.13 0.13 0.12 0.12;  in BY from RY: 0.06 0.05 0.15 0.13;  in BY from BY: 0.12 0.27 0.54 0.84
+
+coded, dcid: bits a cell at 6, 5, 4.4 and 4 pixels a cell.  * the set's middle sigma where the photo's own could not be counted
+  dcid_iphone_1_0027   sigma 1.20  2.98  2.86   even  9.66  8.48  7.51  6.73   growing  1.52  1.08  0.83  0.69
+  dcid_iphone_1_0052   sigma 0.94  3.20  3.34   even 11.20 10.08  9.07  8.21   growing  2.48  1.72  1.32  1.08
+  dcid_iphone_1_0079   sigma 0.37  1.96  1.63   even 12.88 12.35 11.91 11.52   growing  5.25  4.34  3.68  3.20
+  dcid_iphone_1_0083   sigma 1.09  3.35  4.59   even  9.42  8.03  7.04  6.33   growing  1.28  0.90  0.70  0.58
+  dcid_iphone_1_0141   sigma 0.65  2.30  1.80   even 13.53 13.02 12.58 12.20   growing  2.28  1.65  1.30  1.07
+  dcid_iphone_1_0188   sigma 0.93  3.27  3.06   even 10.93  9.93  9.01  8.21   growing  2.82  2.08  1.64  1.36
+  dcid_iphone_2_0025   sigma 0.60  1.53  2.74   even 10.82 10.27  9.77  9.33   growing  2.98  2.18  1.71  1.42
+  dcid_iphone_2_0066   sigma 1.14  2.97  3.69   even  9.92  8.75  7.78  7.01   growing  2.07  1.50  1.17  0.97
+  dcid_iphone_2_0075   sigma 0.42  2.40  3.14   even  9.96  8.95  8.09  7.38   growing  2.98  2.56  2.30  2.12
+  dcid_iphone_2_0083   sigma 0.53  2.40  3.10*  even 12.56 11.80 11.07 10.39   growing  1.74  1.21  0.93  0.76
+  dcid_iphone_2_0185   sigma 0.80  2.91  2.29   even  9.70  8.91  8.25  7.70   growing  3.46  2.67  2.18  1.86
+  dcid_iphone_2_0192   sigma 0.91  2.81* 3.67   even  9.39  8.37  7.54  6.88   growing  2.41  1.70  1.29  1.06
+  dcid_iphone_3_0030   sigma 1.02  2.83  2.91   even 10.82  9.89  9.07  8.34   growing  2.97  2.12  1.65  1.36
+  dcid_iphone_3_0090   sigma 0.66  2.21  2.23   even 11.94 11.41 10.96 10.55   growing  2.43  1.78  1.40  1.16
+  dcid_iphone_3_0102   sigma 1.00  2.78  2.44   even 11.18 10.37  9.72  9.15   growing  2.83  2.07  1.59  1.32
+  dcid_iphone_3_0116   sigma 0.89  2.68  3.56   even 10.46  9.40  8.51  7.77   growing  3.36  2.53  2.01  1.67
+  dcid_iphone_3_0144   sigma 0.86  3.28  3.61   even 11.22  9.88  8.73  7.81   growing  2.00  1.42  1.10  0.91
+  dcid_iphone_3_0198   sigma 0.81  2.97  3.35   even 10.79  9.78  8.85  8.07   growing  2.47  1.73  1.33  1.09
+  dcid, 18 photos, even: middle (a tenth below to a tenth above)  6: 10.82 (9.59 to 12.65)   5: 9.89 (8.45 to 11.96)   4.4: 8.93 (7.53 to 11.32)   4: 8.14 (6.84 to 10.84)
+  dcid, 18 photos, even, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 10.41 (9.20 to 11.92)   5: 9.40 (8.00 to 11.13)   4.4: 8.39 (7.02 to 10.42)   4: 7.55 (6.29 to 9.90)
+  dcid, 18 photos, growing: middle (a tenth below to a tenth above)  6: 2.47 (1.67 to 3.39)   5: 1.76 (1.17 to 2.59)   4.4: 1.37 (0.90 to 2.22)   4: 1.13 (0.74 to 1.94)
+  dcid, 18 photos, growing, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 2.36 (1.58 to 3.17)   5: 1.63 (1.10 to 2.36)   4.4: 1.26 (0.84 to 1.86)   4: 1.03 (0.69 to 1.57)
+  dcid, 18 photos, even, .67 px^2 more blur, colour noise as before the saving: middle (a tenth below to a tenth above)  6: 10.13 (8.94 to 11.58)   5: 8.98 (7.65 to 10.68)   4.4: 7.92 (6.63 to 9.85)   4: 7.07 (5.90 to 9.17)
+  dcid, share of the shown strength that turns up as leftover (root of g), at .05 / .1 / .16 / .2: in Y from Y: 0.13 0.20 0.30 0.34;  in Y from RY: 0.13 0.47 1.85 3.42;  in Y from BY: 0.11 0.50 0.94 1.24;  in RY from Y: 0.05 0.05 0.04 0.05;  in RY from RY: 0.29 0.55 0.76 0.84;  in RY from BY: 0.00 0.09 0.00 0.00;  in BY from Y: 0.08 0.08 0.05 0.05;  in BY from RY: 0.14 0.47 0.74 0.70;  in BY from BY: 0.22 0.40 0.48 0.77
+
+coded, uhdm: bits a cell at 6, 5, 4.4 and 4 pixels a cell.  * the set's middle sigma where the photo's own could not be counted
+  uhdm_pair_00_0091    sigma 0.83  1.89  2.55   even 13.43 12.60 11.93 11.36   growing  4.66  3.62  2.93  2.48
+  uhdm_pair_02_0021    sigma 0.73  3.98  4.53   even  9.85  8.14  6.98  6.23   growing  2.36  1.74  1.37  1.14
+  uhdm_pair_15_0070    sigma 0.77  2.68  1.83   even 11.99 11.07 10.33  9.72   growing  4.66  3.70  3.01  2.55
+  uhdm_pair_16_0044    sigma 0.20  3.27  3.36   even 12.00 10.80  9.73  8.86   growing  4.22  3.50  3.08  2.80
+  uhdm_pair_18_0018    sigma 0.77  2.64  2.16   even 11.79 11.05 10.42  9.86   growing  2.79  2.25  1.88  1.66
+  uhdm_pair_18_0094    sigma 0.60  3.40  2.16   even 11.21 10.26  9.46  8.80   growing  6.76  6.00  5.47  5.07
+  uhdm_pair_19_0038    sigma 0.75  2.93  2.24   even  8.12  7.02  6.18  5.54   growing  4.06  3.21  2.67  2.31
+  uhdm_pair_21_0070    sigma 0.84  3.20  3.87   even  9.40  8.06  7.03  6.27   growing  2.19  1.52  1.17  0.96
+  uhdm_pair_22_0118    sigma 1.34  2.50  2.45   even 11.22 10.09  9.11  8.26   growing  4.41  3.18  2.45  2.01
+  uhdm_pair_22_0156    sigma 1.17  3.40  3.46   even  9.82  8.22  6.98  6.05   growing  2.16  1.62  1.31  1.11
+  uhdm_pair_24_0063    sigma 0.20  2.92* 3.64   even 11.45 10.31  9.34  8.56   growing  2.65  2.17  1.90  1.73
+  uhdm_pair_25_0007    sigma 0.55  2.29  2.36   even 11.28 10.64 10.09  9.60   growing  4.52  3.87  3.45  3.17
+  uhdm_pair_25_0060    sigma 1.21  2.91  3.52   even  9.03  7.92  7.00  6.30   growing  2.93  2.08  1.62  1.33
+  uhdm_pair_25_0273    sigma 0.45  2.24  2.99   even 14.12 13.29 12.53 11.83   growing  2.94  2.11  1.66  1.37
+  uhdm, 14 photos, even: middle (a tenth below to a tenth above)  6: 11.25 (9.14 to 13.00)   5: 10.28 (7.96 to 12.14)   4.4: 9.40 (6.98 to 11.48)   4: 8.68 (6.10 to 10.91)
+  uhdm, 14 photos, even, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 10.81 (8.79 to 12.55)   5: 9.68 (7.53 to 11.59)   4.4: 8.73 (6.53 to 10.82)   4: 7.94 (5.65 to 10.17)
+  uhdm, 14 photos, growing: middle (a tenth below to a tenth above)  6: 3.50 (2.24 to 4.66)   5: 2.72 (1.66 to 3.82)   4.4: 2.17 (1.33 to 3.34)   4: 1.87 (1.12 to 3.06)
+  uhdm, 14 photos, growing, .67 px^2 more blur: middle (a tenth below to a tenth above)  6: 3.28 (2.02 to 4.39)   5: 2.45 (1.46 to 3.40)   4.4: 1.96 (1.13 to 2.88)   4: 1.66 (0.93 to 2.55)
+  uhdm, 14 photos, even, .67 px^2 more blur, colour noise as before the saving: middle (a tenth below to a tenth above)  6: 10.52 (8.55 to 12.23)   5: 9.28 (7.21 to 11.12)   4.4: 8.28 (6.19 to 10.23)   4: 7.50 (5.34 to 9.47)
+  uhdm, share of the shown strength that turns up as leftover (root of g), at .05 / .1 / .16 / .2: in Y from Y: 0.11 0.25 0.40 0.50;  in Y from RY: 0.12 0.00 0.00 0.00;  in Y from BY: 0.09 0.10 0.50 1.91;  in RY from Y: 0.07 0.11 0.05 0.00;  in RY from RY: 0.20 0.47 0.85 1.00;  in RY from BY: 0.06 0.08 0.20 0.12;  in BY from Y: 0.08 0.12 0.10 0.12;  in BY from RY: 0.12 0.18 0.14 0.40;  in BY from BY: 0.12 0.35 0.73 1.07
+
+The pretend cameras, by how sharp ../../zoom/check/edges.txt found their photos of a drawn chart (brightness sigma, colour sigma; its measure is on light).
+  "likely", 2x, fine pixels    0.96 2.48  11.51 10.80 10.17  9.59   with the noise of the real photos, coded, dcid
+  "likely", 2x, fine pixels    0.96 2.48  11.76 10.90 10.16  9.51   with the noise of the real photos, coded, uhdm
+  "likely", 2x, fine pixels    0.96 2.48  19.62 18.00 16.67 15.56   with the noise of the light only, 1 percent of white a pixel in each of red, green, blue, in light
+  "likely", 2x, fine pixels    0.96 2.48  16.62 15.00 13.68 12.60   the same, 2 percent
+  "near", close-up, 1x pixels  1.18 2.22  11.85 11.20 10.66 10.16   with the noise of the real photos, coded, dcid
+  "near", close-up, 1x pixels  1.18 2.22  12.03 11.27 10.63 10.06   with the noise of the real photos, coded, uhdm
+  "near", close-up, 1x pixels  1.18 2.22  19.88 18.36 17.14 16.12   with the noise of the light only, 1 percent of white a pixel in each of red, green, blue, in light
+  "near", close-up, 1x pixels  1.18 2.22  16.88 15.37 14.15 13.13   the same, 2 percent
+  "near", 1x at 15 cm          1.23 2.24  11.78 11.13 10.56 10.05   with the noise of the real photos, coded, dcid
+  "near", 1x at 15 cm          1.23 2.24  11.97 11.19 10.54  9.96   with the noise of the real photos, coded, uhdm
+  "near", 1x at 15 cm          1.23 2.24  19.83 18.30 17.06 16.02   with the noise of the light only, 1 percent of white a pixel in each of red, green, blue, in light
+  "near", 1x at 15 cm          1.23 2.24  16.83 15.30 14.07 13.04   the same, 2 percent
+
+The same sum for other blurs, to set beside the pretend cameras.  Noise: the middle of the photos of a set.  Both colour differences get the same sigma.
+light, dcid, even: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0: 15.20 14.85 14.56 14.30 | colour 1.5: 14.12 13.70 13.33 13.03 | colour 2.0: 13.17 12.62 12.16 11.77 | colour 2.6: 12.09 11.33 10.66 10.05 | colour 3.3: 10.82  9.69  8.71  7.91
+   brightness 1.0 | colour 1.0: 14.98 14.61 14.30 14.03 | colour 1.5: 13.90 13.46 13.08 12.76 | colour 2.0: 12.94 12.38 11.90 11.49 | colour 2.6: 11.86 11.09 10.40  9.77 | colour 3.3: 10.59  9.44  8.45  7.64
+   brightness 1.3 | colour 1.0: 14.78 14.39 14.05 13.75 | colour 1.5: 13.70 13.23 12.82 12.48 | colour 2.0: 12.73 12.15 11.65 11.21 | colour 2.6: 11.66 10.86 10.14  9.48 | colour 3.3: 10.39  9.21  8.19  7.35
+   brightness 1.6 | colour 1.0: 14.59 14.16 13.78 13.45 | colour 1.5: 13.50 13.00 12.55 12.17 | colour 2.0: 12.54 11.91 11.38 10.90 | colour 2.6: 11.46 10.63  9.87  9.18 | colour 3.3: 10.19  8.98  7.92  7.04
+light, dcid, growing: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0:  4.55  3.84  3.35  3.00 | colour 1.5:  3.97  3.24  2.74  2.38 | colour 2.0:  3.49  2.75  2.27  1.95 | colour 2.6:  2.99  2.30  1.89  1.62 | colour 3.3:  2.55  1.96  1.61  1.39
+   brightness 1.0 | colour 1.0:  4.37  3.66  3.18  2.83 | colour 1.5:  3.78  3.05  2.56  2.21 | colour 2.0:  3.30  2.56  2.08  1.76 | colour 2.6:  2.81  2.11  1.69  1.43 | colour 3.3:  2.36  1.76  1.42  1.20
+   brightness 1.3 | colour 1.0:  4.25  3.54  3.07  2.73 | colour 1.5:  3.66  2.93  2.44  2.10 | colour 2.0:  3.17  2.43  1.96  1.65 | colour 2.6:  2.67  1.98  1.57  1.31 | colour 3.3:  2.23  1.63  1.29  1.08
+   brightness 1.6 | colour 1.0:  4.15  3.45  2.98  2.65 | colour 1.5:  3.55  2.83  2.35  2.02 | colour 2.0:  3.07  2.33  1.87  1.56 | colour 2.6:  2.57  1.87  1.47  1.21 | colour 3.3:  2.11  1.52  1.19  0.98
+light, uhdm, even: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0: 14.95 14.48 14.17 13.94 | colour 1.5: 14.05 13.51 13.10 12.76 | colour 2.0: 13.31 12.59 12.01 11.53 | colour 2.6: 12.40 11.39 10.55  9.84 | colour 3.3: 11.21  9.80  8.69  7.84
+   brightness 1.0 | colour 1.0: 14.73 14.24 13.92 13.67 | colour 1.5: 13.81 13.25 12.83 12.48 | colour 2.0: 13.06 12.33 11.74 11.24 | colour 2.6: 12.15 11.13 10.28  9.55 | colour 3.3: 10.96  9.54  8.42  7.56
+   brightness 1.3 | colour 1.0: 14.54 14.03 13.68 13.39 | colour 1.5: 13.61 13.03 12.57 12.19 | colour 2.0: 12.85 12.10 11.48 10.95 | colour 2.6: 11.94 10.90 10.02  9.25 | colour 3.3: 10.75  9.31  8.15  7.26
+   brightness 1.6 | colour 1.0: 14.37 13.81 13.41 13.09 | colour 1.5: 13.42 12.80 12.31 11.88 | colour 2.0: 12.66 11.87 11.21 10.64 | colour 2.6: 11.75 10.66  9.74  8.94 | colour 3.3: 10.56  9.07  7.87  6.94
+light, uhdm, growing: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0:  6.46  5.61  4.98  4.51 | colour 1.5:  5.92  5.00  4.32  3.81 | colour 2.0:  5.40  4.41  3.71  3.21 | colour 2.6:  4.77  3.77  3.12  2.69 | colour 3.3:  4.10  3.20  2.66  2.31
+   brightness 1.0 | colour 1.0:  6.33  5.46  4.83  4.35 | colour 1.5:  5.79  4.85  4.16  3.64 | colour 2.0:  5.27  4.26  3.54  3.04 | colour 2.6:  4.63  3.61  2.95  2.51 | colour 3.3:  3.96  3.04  2.49  2.13
+   brightness 1.3 | colour 1.0:  6.21  5.33  4.69  4.21 | colour 1.5:  5.66  4.71  4.01  3.49 | colour 2.0:  5.14  4.11  3.39  2.88 | colour 2.6:  4.50  3.46  2.80  2.35 | colour 3.3:  3.83  2.89  2.33  1.97
+   brightness 1.6 | colour 1.0:  6.09  5.19  4.55  4.08 | colour 1.5:  5.54  4.57  3.87  3.36 | colour 2.0:  5.01  3.97  3.25  2.74 | colour 2.6:  4.37  3.31  2.64  2.20 | colour 3.3:  3.70  2.74  2.18  1.81
+coded, dcid, even: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0: 14.72 14.35 14.06 13.81 | colour 1.5: 13.57 13.14 12.77 12.47 | colour 2.0: 12.57 12.02 11.57 11.18 | colour 2.6: 11.48 10.73 10.07  9.45 | colour 3.3: 10.20  9.09  8.12  7.33
+   brightness 1.0 | colour 1.0: 14.52 14.13 13.82 13.55 | colour 1.5: 13.37 12.91 12.53 12.21 | colour 2.0: 12.37 11.80 11.33 10.92 | colour 2.6: 11.27 10.51  9.82  9.19 | colour 3.3: 10.00  8.86  7.87  7.07
+   brightness 1.3 | colour 1.0: 14.34 13.92 13.58 13.28 | colour 1.5: 13.18 12.70 12.29 11.94 | colour 2.0: 12.18 11.59 11.09 10.65 | colour 2.6: 11.09 10.30  9.58  8.92 | colour 3.3:  9.82  8.65  7.63  6.79
+   brightness 1.6 | colour 1.0: 14.16 13.70 13.32 12.98 | colour 1.5: 13.01 12.48 12.02 11.64 | colour 2.0: 12.01 11.37 10.83 10.35 | colour 2.6: 10.91 10.07  9.32  8.62 | colour 3.3:  9.64  8.43  7.37  6.49
+coded, dcid, growing: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0:  4.42  3.63  3.10  2.73 | colour 1.5:  3.87  3.05  2.50  2.13 | colour 2.0:  3.41  2.57  2.04  1.70 | colour 2.6:  2.91  2.12  1.66  1.37 | colour 3.3:  2.45  1.76  1.38  1.14
+   brightness 1.0 | colour 1.0:  4.35  3.57  3.05  2.69 | colour 1.5:  3.81  2.99  2.45  2.08 | colour 2.0:  3.34  2.50  1.98  1.65 | colour 2.6:  2.85  2.05  1.60  1.32 | colour 3.3:  2.39  1.70  1.32  1.08
+   brightness 1.3 | colour 1.0:  4.29  3.51  3.00  2.65 | colour 1.5:  3.74  2.93  2.40  2.04 | colour 2.0:  3.28  2.44  1.93  1.60 | colour 2.6:  2.78  1.99  1.54  1.27 | colour 3.3:  2.32  1.63  1.26  1.04
+   brightness 1.6 | colour 1.0:  4.23  3.46  2.96  2.61 | colour 1.5:  3.68  2.87  2.35  2.00 | colour 2.0:  3.21  2.39  1.88  1.56 | colour 2.6:  2.71  1.93  1.49  1.23 | colour 3.3:  2.25  1.57  1.21  0.99
+coded, uhdm, even: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0: 14.53 14.11 13.81 13.57 | colour 1.5: 13.53 13.04 12.66 12.34 | colour 2.0: 12.71 12.06 11.54 11.09 | colour 2.6: 11.75 10.84 10.06  9.38 | colour 3.3: 10.54  9.23  8.16  7.34
+   brightness 1.0 | colour 1.0: 14.33 13.89 13.57 13.32 | colour 1.5: 13.32 12.82 12.42 12.08 | colour 2.0: 12.50 11.84 11.29 10.82 | colour 2.6: 11.54 10.61  9.81  9.12 | colour 3.3: 10.33  9.00  7.92  7.08
+   brightness 1.3 | colour 1.0: 14.15 13.68 13.33 13.05 | colour 1.5: 13.13 12.60 12.17 11.80 | colour 2.0: 12.30 11.62 11.05 10.55 | colour 2.6: 11.34 10.39  9.57  8.84 | colour 3.3: 10.14  8.78  7.67  6.80
+   brightness 1.6 | colour 1.0: 13.97 13.46 13.07 12.75 | colour 1.5: 12.95 12.38 11.91 11.50 | colour 2.0: 12.12 11.40 10.78 10.25 | colour 2.6: 11.16 10.17  9.30  8.53 | colour 3.3:  9.95  8.56  7.40  6.49
+coded, uhdm, growing: at 6, 5, 4.4, 4 pixels a cell
+   brightness 0.7 | colour 1.0:  5.96  5.08  4.41  3.91 | colour 1.5:  5.50  4.55  3.86  3.34 | colour 2.0:  5.03  4.05  3.37  2.89 | colour 2.6:  4.48  3.53  2.92  2.50 | colour 3.3:  3.91  3.08  2.56  2.21
+   brightness 1.0 | colour 1.0:  5.86  4.97  4.30  3.79 | colour 1.5:  5.40  4.44  3.74  3.22 | colour 2.0:  4.93  3.94  3.25  2.76 | colour 2.6:  4.38  3.41  2.79  2.37 | colour 3.3:  3.81  2.97  2.44  2.08
+   brightness 1.3 | colour 1.0:  5.75  4.84  4.16  3.66 | colour 1.5:  5.28  4.32  3.60  3.08 | colour 2.0:  4.82  3.81  3.11  2.62 | colour 2.6:  4.26  3.28  2.65  2.23 | colour 3.3:  3.69  2.83  2.30  1.93
+   brightness 1.6 | colour 1.0:  5.62  4.70  4.02  3.52 | colour 1.5:  5.16  4.17  3.46  2.94 | colour 2.0:  4.69  3.66  2.96  2.48 | colour 2.6:  4.13  3.13  2.50  2.08 | colour 3.3:  3.56  2.68  2.14  1.78

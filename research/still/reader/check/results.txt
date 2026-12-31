@@ -1,0 +1,244 @@
+A CHECK OF THE ONE READER (../read.py) BY SOMEONE WHO DID NOT WRITE IT.  All of it is SIMULATED: pretend photos, no real one.
+
+SHOULD IT REPLACE THE TWO OTHERS?
+  ../../final/       yes.  From 20 cm the one k100 photo carried the same to 0.001 and took as long, with 1.1 GB in place of 2.0.  The k100 close-up (rows that slid) it read, and final/ did not.
+  ../../crooked/     yes for a Mac or a laptop that shrinks the page: more bits carried on 5 photos of 5, and it read a torn picture that crooked/ did not.
+                     NOT YET for p100 close-ups of screens that show the page pixel for pixel (a tablet, a phone, a Mac at its exact setting): there it carried LESS on 3 photos of 3 that needed the
+                     single pixels:  0.764 for 0.827 (2011, both read), 0.577 for 0.632 (2012) and 0.573 for 0.617 (2010, neither read).  ../results.txt had a fourth: 1003, a tablet, 0.72 for 0.80.
+                     Part of the cause is known (4): it does not know that its guesses are worse in the corners.  crooked/ does.  The rest of the gap, half of it on 2010 and two thirds on 2011, is not explained.
+                     No photo was found that crooked/ read and the new reader did not, but these three say where to look.
+  So: mend that first, or keep crooked/ to be asked second when a p100 photo of such a screen is not read.
+  It never gave wrong bytes, and no way was found in which it could see the truth.  Whole table: 11 fresh photos, of which the new reader read 9 and the readers before 7.
+
+HOW.  Every photo was new to the reader, with seeds over 2000.  The reader before (crooked = ../../crooked/read.py for p100 from near, final = ../../final/read.py for
+the rest) and the new one (reader, version e02e65) got the same files, one after the other, each as a program of its own in a file system of its own, where the whole
+repository and the folder with the true bytes were covered up.  trial.py does all that; take.py takes the photos; watch.py starts a reader unchanged and keeps
+what it had in hand; table.py makes the table; guard.py is about the guard.  results.jsonl has the same lines in full, with what each read opened and how its map went.
+One try a line, so nothing here is a rate.
+
+carried   the share of ALL the code's bits that the guesses carried, worked out afterwards with the true bytes, the same way for all three readers.  (The numbers in ../results.txt
+          are each reader's own word, from the known cells only.)  first: before the single pixels were looked at.  asked: when the code was first asked after that.  best: later.
+          "-": the code held at once, so nobody asked again.  p100 needs 0.668 and k100 0.751, but the rounds can make up for a little less.
+map       how far from the true places the reader looked, in cells: root mean square, and the worst of 625 places.  Green, a constant shift left out.  Close-ups only.
+all       nr=1 red=1.2 blue=1.4 local=.2 glare=.03 wave=4, as in ../../nearer/verify/harsh.py
+seconds   one core of a computer that others used too, with strace running, so they are rough.  A read was stopped after 600 seconds.  None ended by signal 9.
+
+
+THE TABLE
+
+seed       size  screen  taken                photos  put in                                  reader   read  first  asked  best   rounds  seconds  most MB  map: before a guess  at the end
+2001       p100  phone   close                1       wave=-6                                 reader   yes   0.843  -      -      0       71       671      0.072 0.15          0.074 0.13
+2001       p100  phone   close                1       wave=-6                                 crooked  yes   0.840  -      -      0       74       1861     0.072 0.15          0.063 0.13
+2002       p100  usual   close                1       rescale=.84                             crooked  yes   0.618  0.733  0.808  2       148      2983     0.028 0.10          0.043 0.14
+2002       p100  usual   close                1       rescale=.84                             reader   yes   0.620  0.788  0.788  1       204      1242     0.019 0.05          0.027 0.14
+2003       p100  usual   close                1       kink=8 tear=5                           crooked  no    0.586  0.655  0.696  14      430      3047     0.110 0.55          0.113 0.54
+2003       p100  usual   close                1       kink=8 tear=5                           reader   yes   0.595  0.681  0.747  4       323      1286     0.094 0.54          0.095 0.55
+cut-side   p100  phone   see below            1       cut-side.heic                           crooked  no    -      -      -      0       3        645      -
+cut-side   p100  phone   see below            1       cut-side.heic                           reader   no    -      -      -      0       4        289      -
+cut-corner p100  phone   see below            1       cut-corner.heic                         crooked  no    -      -      -      0       3        717      -
+cut-corner p100  phone   see below            1       cut-corner.heic                         reader   no    -      -      -      0       5        368      -
+mirrored   p100  phone   see below            1       mirrored.heic                           crooked  no    -      -      -      0       12       1497     -
+mirrored   p100  phone   see below            1       mirrored.heic                           reader   no    -      -      -      0       11       537      -
+no-code    p100  phone   see below            1       no-code.heic                            crooked  no    -      -      -      0       29       1497     -
+no-code    p100  phone   see below            1       no-code.heic                            reader   no    -      -      -      0       27       528      -
+big24      p100  phone   see below            1       big24.heic                              crooked  GAVE BYTES 5545a7f68cdb -      -      -      0       105      3127     -
+big24      p100  phone   see below            1       big24.heic                              reader   GAVE BYTES 5545a7f68cdb -      -      -      0       66       823      -
+2007       k100  exact   20 cm careful        1       nothing                                 final    yes   0.584  0.701  0.860  82      519      1967     -
+2007       k100  exact   20 cm careful        1       nothing                                 reader   yes   0.583  0.700  0.860  85      522      1148     -
+2004       p100  usual   close                1       all                                     crooked  yes   0.499  0.617  0.749  10      330      3120     0.057 0.17          0.071 0.26
+2004       p100  usual   close                1       all                                     reader   yes   0.499  0.685  0.868  3       260      1227     0.057 0.17          0.075 0.29
+2009       p100  laptop  close, other camera  1       nothing                                 crooked  yes   0.617  0.715  0.787  2       169      2991     -
+2009       p100  laptop  close, other camera  1       nothing                                 reader   yes   0.616  0.723  0.773  2       213      1254     -
+2012       p100  tablet  close                1       all time=.0083 fall=4 lcdscale=1.2      crooked  no    0.495  0.632  0.728  14      301      2587     0.094 0.22          0.079 0.23
+2012       p100  tablet  close                1       all time=.0083 fall=4 lcdscale=1.2      reader   no    0.496  0.577  0.612  15      236      1150     0.092 0.20          0.079 0.22
+2012       p100  tablet  close                1       all time=.0083 fall=4 lcdscale=1.2      reader+place yes   0.496  0.638  0.761  10      198      1150     0.092 0.20          0.079 0.22
+2008       p100  usual   close                3       wave=8 time=.0083                       crooked  yes   0.636  0.745  0.745  1       316      4338     0.029 0.21          0.040 0.20
+                                                                                                                                                            0.028 0.17          0.049 0.25
+                                                                                                                                                            0.030 0.17          0.043 0.22
+2008       p100  usual   close                3       wave=8 time=.0083                       reader   yes   0.636  0.779  0.779  1       381      1545     0.026 0.22          0.037 0.20
+                                                                                                                                                            0.025 0.23          0.045 0.27
+                                                                                                                                                            0.027 0.19          0.038 0.26
+2011       p100  exact   close                1       turn=1 quality=80 one=14                reader   yes   0.725  0.764  0.764  1       102      1127     0.067 0.17          0.058 0.16
+2011       p100  exact   close                1       turn=1 quality=80 one=14                crooked  yes   0.721  0.827  0.827  1       109      2466     0.059 0.13          0.055 0.14
+2006       k100  usual   close                1       slip=6 p3=1                             reader   yes   0.673  0.777  0.836  8       335      1382     0.050 0.15          0.061 0.15
+2006       k100  usual   close                1       slip=6 p3=1                             final    no    0.618  0.648  0.660  30      388      1960     0.188 0.45          0.145 0.37
+2010       p100  phone   close                1       nits=60 time=.0083                      reader   no    0.535  0.573  0.592  6       128      1131     0.035 0.09          0.034 0.12
+2010       p100  phone   close                1       nits=60 time=.0083                      crooked  no    0.536  0.617  0.665  14      245      2582     0.065 0.14          0.056 0.16
+2010       p100  phone   close                1       nits=60 time=.0083                      reader+place no    0.535  0.597  0.619  7       145      1150     0.035 0.09          0.034 0.12
+2001       p100  phone   close                1       wave=-6                                 reader   yes   -      -      -      0       68       662      -  (plain read.py)
+
+WHAT WAS PUT IN  (screens: exact, usual, tablet, phone, laptop as in ../../nearer/verify/harsh.py and ../../other-camera/camera.py; "usual" is a Mac that shrinks the page)
+  2001   from 44 mm; a bend of rows and columns, wave=-6, half as strong as the one the reader was worked out on and the other way
+  2002   from 51 mm, held 9 degrees slanted; no bend.  The Mac shrinks by another amount than the others do (rescale=.84)
+  2003   from 53 mm; a sudden bend, kink=8, and a tear, tear=5: two parts of the picture moved against each other.  ../README.md says that no tear was tried
+  2004   from 55 mm; everything at once, ordinary light.  ../README.md says that this was not tried
+  2006   k100 from 51 mm; rows that slid, slip=6, and the wide colours of an iPhone's own photos, p3=1.  ../README.md says that slid rows were not tried
+  2007   k100 from 20 cm with the main camera, the pretend camera of ../../realcam/ at its "careful" settings, held 10 degrees slanted
+  2008   three photos from 54 mm, wave=8, 1/120 s
+  2009   the other pretend camera (../../other-camera/camera.py), a laptop's screen, careful settings.  Where its true places are was not worked out, so no map
+  2010   too dark: a screen turned down to 60 nits at 1/120 s
+  2011   from 63 mm; a JPEG at quality 80, turned by a quarter, half of the code bent (one=14)
+  2012   everything at once at 1/120 s, and a lens and a screen that get darker towards the corners (fall=4 lcdscale=1.2)
+
+1. CAN IT SEE THE TRUTH?  No way was found.
+  In every line of the table the reader ran with an empty disk laid over the whole repository and over the folder with the true bytes, an empty environment, and a new folder for
+  temporary files.  strace listed every file and every connection.  Apart from system files and Python's own packages it opened: read.py, places.py, lean.py; read.py, frame.py, glass.py,
+  pixels.py, pixels.c, rounds.py and cellcode.py of ../../final/; chaincode.py; ldpc.py; the photos; and what the C compiler wrote and read of its own while it made pixels.so, in a new
+  folder that is deleted at once.  No connection, no network, no other data file, no cache that outlives the run (crooked/ keeps a compiled .so in the shared folder for temporary files; that holds code only).
+  (watch.py's notes are written by the same program and are not read back.)  The photos carry nothing but the picture: their details hold no seed and no settings, and the code never asks for them.
+  What it does know beforehand is public: the size of the code, the known cells, and the list of ways a Mac may blend its pixels, from which the first pretend Mac draws too.  The other pretend
+  cameras do not draw from that list.
+
+2. IS THE GUARD FAIR NOW?  For the search and the smooth surfaces yes, nearly.  For the net no: there it leans the other way.  (guard.py; what it printed is at the end.)
+  Search: fair.  With the levels of one part of the known cells swapped about, the map that judges that part did not move at all (0.0000 cells).
+  Orders 4 to 8: nearly.  The quick way (one step back from the map that all cells made) lets the judges keep some say.  Against four whole maps made without them the votes are about one sigma
+  too friendly, and come out the same:
+     2002, no bend   quick: order 6 -0.5, 7 -1.2, 8 -1.8     four whole maps: -1.8, -2.5, -2.7     true places: each of the three would have made the map worse (0.019 -> 0.024, 0.025, 0.027 cells)
+     2003, a tear    quick: order 6 -0.0, 7 +0.4, 8 +0.3     four whole maps: -0.5, -0.1, -0.1     true places: a little worse each
+  With the known cells cut into four in other ways (five for 2002, two for 2003) every step was kept or turned down as before; the nearest was order 7 on 2003, +2.3 where +3 is asked.
+  Swapping the levels of one part showed the same leak: the map that judges that part moved by 0.03 cells on 2002 and by 0.11 to 0.15 on 2003, where the map of all cells moved by 0.07 and 0.13 to 0.16.
+  Two times it kept a step after which the map was further from the true places than before: order 7 on 2004 (+4.2 sigma, 0.035 -> 0.057 cells), and order 4 on 2011 (+16 sigma, 0.034 -> 0.062), where a smooth surface
+  took the place of the net that the search had found.  That is not proof of a wrong vote: these numbers are for green only, and the vote is about all three colours, which the search moves together and the orders one by one.
+  The net: README.md says "Each part is judged on a map that was fitted without it", and here that is not so.  The step is made without the judges, but the map underneath was moved by all known
+  cells, the judges among them.  So what the three other parts want is, as good as by construction, away from where the judges had pulled it, and the vote is a no before it starts.
+     2002, no bend   its way -4.9 to -8.4 sigma     judges kept out of the map underneath too: +1.8 to -4.1       true places: a net changes nothing, or harms when it is loose
+     2003, a tear    its way -2.6 to -5.4 sigma     judges kept out: +2.2 to +5.3, the more the looser            true places: a loose net does help, 0.0938 -> 0.0908 cells
+  So "the net after the first guess has never been of use ... it could go" rests on a judge that could hardly say yes.  And here it was kept once, on 2004 (+3.2 sigma, moved 0.042 cells), and by the true places
+  it did help there.  The harm of the unfair vote is small: 3% of what the map was off, on the one photo where it was measured.
+
+3. DOES THE MAP GET WORSE WITHOUT A BEND?  No, it got better.
+  (For green, against the true places, a constant shift left out.)  2002 (usual Mac, no bend): before the first guess the reader looked 0.019 cells off (0.05 at worst), crooked/ 0.028 (0.10).  crooked/ goes on to order 8 there; this one stops at order 4, and is right to.  2010, no bend either: 0.035 for 0.065.
+  With a bend: the same on 2001 and 2004, a little better on 2003 and 2008 (0.026 for 0.029), a little worse on 2011 (0.067 for 0.060, half of the code bent).
+  A fault that both have: the steps after the first guess, which learn from the guesses (orders 5 and 6, or as high as the map is by then), are watched by no guard, and by the true places they mostly
+  move the map the wrong way:  2002 0.019 -> 0.027, 2004 0.057 -> 0.084 (then the net brings it back to 0.075), 2008 0.026 -> 0.037; 2001 and 2003 nothing much; 2011 and 2012 a little better.  In crooked/ 0.028 -> 0.043 and 0.057 -> 0.071.
+  What it costs was not measured.
+
+4. WHAT GOT WORSE: IT TRUSTS ITS GUESSES IN THE CORNERS TOO MUCH, AND THOSE IN THE MIDDLE TOO LITTLE.
+  Share of the bits carried when the code was first asked after the single pixels, from the middle of the picture out to its corners in eight rings (rings.py).  Below it the factor by which
+  the guesses there should have been stronger (over 1) or weaker (under 1).  Less than nothing (-0.27) means that the reader was sure and wrong.
+     2012, dark corners    crooked   all 0.632    0.83 0.84 0.84 0.79 0.67 0.50 0.30  0.15        factors 1.05 1.05 1.05 1.30 1.17 0.95 0.77 0.62
+                           reader    all 0.577    0.80 0.81 0.80 0.76 0.66 0.46 0.13 -0.27        factors 1.77 1.97 2.19 1.97 1.30 0.77 0.45 0.27
+     2002, no bend         crooked   all 0.733    0.82 0.84 0.84 0.82 0.76 0.67 0.55  0.39        factors 1.05 1.05 1.05 1.05 1.05 0.95 0.95 0.77
+                           reader    all 0.788    0.92 0.93 0.93 0.90 0.85 0.74 0.49  0.04        factors 1.77 1.97 2.19 1.60 1.17 0.85 0.56 0.37
+     2011, a JPEG          crooked   all 0.827    0.80 0.86 0.89 0.91 0.88 0.79 0.66  0.47        factors 0.85 0.95 1.05 1.30 1.17 0.95 0.95 0.69
+                           reader    all 0.764    0.80 0.82 0.85 0.86 0.84 0.73 0.52  0.22        factors 1.17 1.30 1.44 1.60 1.44 0.95 0.62 0.41
+     2004, 2008, 2009 and 2010 look the same.  In the k100 photo from 20 cm (2007) the factors stay between 0.85 and 1.17 in both readers: from there the corners are no worse than the middle, and nothing is lost.
+  In the k100 close-up (2006, read) they go from 1.44 to 0.41 in the new reader, so it loses a little there too: 0.777 where 0.790 was to be had.
+  Why: after the pixels, tune() in ../../final/pixels.py learns from the known cells how far off the guesses are, as one number for the whole picture.  The older close-up reader does the same in
+  5 x 5 places (../../focus/field.py, the last line of the fit).  By building on final/ the new reader lost that.  On five of the eight p100 close-ups that came to this point the new reader carried more all the same (2002, 2003, 2004, 2008, 2009); on three less (2010, 2011, 2012).
+  Tried here: watch.py's "reader+place" is the same reader with that one thing changed, a number for each of the eight rings, from the same known cells.  Nothing in ../ was changed.
+     2012    reader         did not read   asked 0.577, best 0.612 after 15 rounds, 236 s
+             reader+place   READ           asked 0.638, best 0.761 after 10 rounds, 198 s
+     2010    reader         did not read   asked 0.573, best 0.592          (crooked: 0.617 and 0.665, did not read either)
+             reader+place   did not read   asked 0.597, best 0.619
+  The change was made after looking at 2012, so that one says that a cause is found, not how often the mend helps.  On 2010, which it had not seen, it won back about half of what was missing against crooked/.  The other half is
+  spread over the whole picture, mostly in green (0.72 for 0.78), and is not explained.  On 2011 even the best factors would give 0.785 where crooked/ has 0.827.
+  WHICH CLOSE-UPS: the five where the new reader carried more are of a Mac or laptop that shrinks the page, the three where it carried less are of screens that show it pixel for pixel.  The new reader puts the real pixels of a
+  shrinking screen in between and crooked/ does not; that is likely what outweighs the corners there, but it was not tried by itself.
+  Not counted here, but it fits: in someone else's count (../../worst/results/count-b.jsonl, seeds 140 to 143) the new reader read none of four photos of the kind of 2012, a tablet with dark corners; crooked/ was not tried on them there.
+
+5. PHOTOS WITH NO WHOLE CODE, AND A BIG ONE (one try each; the "see below" lines in the table; all made from photo 2001, but for no-code)
+  cut-side     ten or so columns at the right are outside the photo.  crooked: "no picture found".  reader: "cut off at the right".  No bytes.
+  cut-corner   the photo ends below the code's upper corner.  crooked: "no picture found".  reader: "no code found", so it does not say that the code is cut off.  No bytes.
+  mirrored     as in a mirror.  Both: "the known cells of no code are there".  No bytes, though a mirrored code is whole and could be read.
+  no-code      a page of text with a dark box of coloured squares by chance.  Both: "the known cells of no code are there", after 29 and 27 seconds.  No bytes.
+  big24        photo 2001 enlarged to 24 million pixels, 5712 x 4284.  Both gave the right bytes: crooked in 105 s with 3127 MB, reader in 66 s with 823 MB.
+  Every failed read ends with exit code 1 and writes no file.  But all three readers leave an out.bin alone that an earlier read left there: who looks only at the file gets old bytes.
+
+6. TIME AND MEMORY  (one core, a computer that others used too, strace running; the most memory a read held at any moment)
+  photo                          before: s      MB        new: s      MB
+  2001       p100  1 photo   crooked 74      1861      71      671
+  2002       p100  1 photo   crooked 148     2983      204     1242
+  2003       p100  1 photo   crooked 430     3047      323     1286
+  cut-side   p100  1 photo   crooked 3       645       4       289
+  cut-corner p100  1 photo   crooked 3       717       5       368
+  mirrored   p100  1 photo   crooked 12      1497      11      537
+  no-code    p100  1 photo   crooked 29      1497      27      528
+  big24      p100  1 photo   crooked 105     3127      66      823
+  2007       k100  1 photo   final   519     1967      522     1148
+  2004       p100  1 photo   crooked 330     3120      260     1227
+  2009       p100  1 photo   crooked 169     2991      213     1254
+  2012       p100  1 photo   crooked 301     2587      236     1150
+  2008       p100  3 photos  crooked 316     4338      381     1545
+  2011       p100  1 photo   crooked 109     2466      102     1127
+  2006       k100  1 photo   final   388     1960      335     1382
+  2010       p100  1 photo   crooked 245     2582      128     1131
+  One photo: 0.7 to 1.4 GB in place of 1.9 to 3.1 (p100) and 2.0 (k100).  Three photos: 1.5 GB in place of 4.3.  That is what ../README.md says, or better.
+  Time: about the same.  Reads that go well take up to a minute longer on a Mac that shrinks the page (2002, 2008, 2009); hard ones are over sooner (2003, 2004).
+  The plain read.py, without watch.py round it: 2001 in 68 s with 662 MB, for 71 s and 671 MB, so what was measured is the reader.
+
+7. WHAT ../README.md SHOULD SAY OTHERWISE
+  - "Each part is judged on a map that was fitted without it": true of the search, nearly true of the orders, not true of the net (2).
+  - "The net after the first guess has never been of use ... never kept": it was kept once here, on 2004, and helped; and its judge is unfair to it.
+  - "p100 close-ups did not get worse": they can carry less than before (2010, 2011, 2012), in part because of the corners (4).
+  - New: a tear, slid rows, and everything at once from one photo on a usual Mac were each read, once.
+
+8. NOT TRIED
+  A real photo.  A raw close-up.  Three photos of k100 from 20 cm.  Any kind of photo a second time, so there are no rates.  The mend of (4) on any photo but 2012 and 2010.
+  Mirrored codes that should be read.  A computer with less memory than this one.
+
+
+WHAT guard.py PRINTED
+
+2002 (no bend)
+the four sides: off 0.0726 worst 0.230
+votes as they are: search, smooth +8.5* (off 0.0279 worst 0.117)  search, net -8.1 (off 0.0451 worst 0.163)  order 4 +11.0* (off 0.0188 worst 0.048)  order 6 -0.5 (off 0.0236 worst 0.070)  order 7 -1.2 (off 0.0251 worst 0.082)  order 8 -1.8 (off 0.0269 worst 0.097)  net, loose 0.001 -4.9 (off 0.0269 worst 0.097)
+the map it keeps: off 0.0188 worst 0.048
+1. leaks: part 0 has its levels swapped about
+   search smooth 4.0: the map that judges part 0 moved by 0.0000 cells, the map of all cells by 0.0244
+   search smooth 1.0: the map that judges part 0 moved by 0.0000 cells, the map of all cells by 0.0397
+   search net 4.0: the map that judges part 0 moved by 0.0000 cells, the map of all cells by 0.0466
+   search net 1.0: the map that judges part 0 moved by 0.0000 cells, the map of all cells by 0.0644
+   order 4: the map that judges part 0 moved by 0.0270 cells, the map of all cells by 0.0653
+   order 6: the map that judges part 0 moved by 0.0278 cells, the map of all cells by 0.0721
+   order 7: the map that judges part 0 moved by 0.0312 cells, the map of all cells by 0.0754
+   order 8: the map that judges part 0 moved by 0.0321 cells, the map of all cells by 0.0769
+2. cut into four in other ways (from a run before this one)
+   21: search, smooth +8.9*  search, net -8.5  order 4 +11.7*  order 6 +0.1  order 7 -0.8  order 8 -1.4  net, loose 0.001 -4.3  | off 0.0188 worst 0.048
+   22: search, smooth +9.4*  search, net -8.3  order 4 +10.3*  order 6 +0.3  order 7 -0.8  order 8 -1.2  net, loose 0.001 -3.4  | off 0.0188 worst 0.048
+   23: search, smooth +8.5*  search, net -8.7  order 4 +11.2*  order 6 -0.2  order 7 -1.0  order 8 -1.6  net, loose 0.001 -3.9  | off 0.0188 worst 0.048
+   24: search, smooth +9.0*  search, net -7.9  order 4 +10.9*  order 6 +0.0  order 7 -0.8  order 8 -1.3  net, loose 0.001 -5.5  | off 0.0188 worst 0.048
+   25: search, smooth +9.1*  search, net -7.1  order 4 +11.6*  order 6 -0.6  order 7 -1.5  order 8 -1.8  net, loose 0.001 -2.9  | off 0.0188 worst 0.048
+3. the net, asked its way and with the judges kept out of the map underneath
+   what the judges leave over on the map underneath: 0.06919 when they helped to make it, 0.07054 when they did not
+   loose 0.001: its way -4.9 sigma, judges kept out +1.8 sigma; with it the map is off 0.0189 worst 0.048 (without: off 0.0188 worst 0.048)
+   loose 0.003: its way -6.4 sigma, judges kept out +1.7 sigma; with it the map is off 0.0189 worst 0.048 (without: off 0.0188 worst 0.048)
+   loose 0.01: its way -8.3 sigma, judges kept out +1.2 sigma; with it the map is off 0.0187 worst 0.048 (without: off 0.0188 worst 0.048)
+   loose 0.03: its way -8.4 sigma, judges kept out -0.5 sigma; with it the map is off 0.0189 worst 0.051 (without: off 0.0188 worst 0.048)
+   loose 0.1: its way -7.3 sigma, judges kept out -2.3 sigma; with it the map is off 0.0231 worst 0.062 (without: off 0.0188 worst 0.048)
+   loose 0.3: its way -7.4 sigma, judges kept out -4.1 sigma; with it the map is off 0.0309 worst 0.111 (without: off 0.0188 worst 0.048)
+4. four whole maps, each made without its judges
+   order 4: 0.0752 before, 0.0707 after, +10.7* (the map of all cells off 0.0188 worst 0.048)
+   order 6: 0.0707 before, 0.0710 after, -1.8 (the map of all cells off 0.0236 worst 0.070)
+   order 7: 0.0707 before, 0.0711 after, -2.5 (the map of all cells off 0.0251 worst 0.082)
+   order 8: 0.0707 before, 0.0712 after, -2.7 (the map of all cells off 0.0269 worst 0.097)
+
+2003 (kink=8 tear=5)
+the four sides: off 0.4160 worst 0.984
+votes as they are: search, smooth +38.7* (off 0.1671 worst 0.744)  search, net +13.4* (off 0.0924 worst 0.520)  order 4 +10.7* (off 0.0938 worst 0.543)  order 6 -0.0 (off 0.0942 worst 0.565)  order 7 +0.4 (off 0.0947 worst 0.568)  order 8 +0.3 (off 0.0950 worst 0.571)  net, loose 0.001 -2.6 (off 0.0950 worst 0.571)
+the map it keeps: off 0.0938 worst 0.543
+1. leaks: part 0 has its levels swapped about
+   search smooth 4.0: the map that judges part 0 moved by 0.0000 cells, the map of all cells by 0.0866
+   search smooth 1.0: the map that judges part 0 moved by 0.0000 cells, the map of all cells by 0.0557
+   search net 4.0: the map that judges part 0 moved by 0.0000 cells, the map of all cells by 0.0498
+   search net 1.0: the map that judges part 0 moved by 0.0000 cells, the map of all cells by 0.0639
+   order 4: the map that judges part 0 moved by 0.1526 cells, the map of all cells by 0.1593
+   order 6: the map that judges part 0 moved by 0.1158 cells, the map of all cells by 0.1281
+   order 7: the map that judges part 0 moved by 0.1124 cells, the map of all cells by 0.1288
+   order 8: the map that judges part 0 moved by 0.1102 cells, the map of all cells by 0.1295
+2. cut into four in other ways (from a run before this one)
+   21: search, smooth +39.8*  search, net +13.5*  order 4 +10.9*  order 6 +2.1  order 7 +2.3  order 8 +2.1  net, loose 0.001 -3.1  | off 0.0938 worst 0.543
+   22: search, smooth +38.5*  search, net +13.4*  order 4 +10.3*  order 6 +1.6  order 7 +1.8  order 8 +1.6  net, loose 0.001 -2.8  | off 0.0938 worst 0.543
+3. the net, asked its way and with the judges kept out of the map underneath
+   what the judges leave over on the map underneath: 0.07337 when they helped to make it, 0.07739 when they did not
+   loose 0.001: its way -2.6 sigma, judges kept out +2.2 sigma; with it the map is off 0.0938 worst 0.543 (without: off 0.0938 worst 0.543)
+   loose 0.003: its way -3.9 sigma, judges kept out +2.6 sigma; with it the map is off 0.0938 worst 0.543 (without: off 0.0938 worst 0.543)
+   loose 0.01: its way -5.4 sigma, judges kept out +3.0 sigma; with it the map is off 0.0938 worst 0.545 (without: off 0.0938 worst 0.543)
+   loose 0.03: its way -5.3 sigma, judges kept out +3.4 sigma; with it the map is off 0.0933 worst 0.551 (without: off 0.0938 worst 0.543)
+   loose 0.1: its way -4.9 sigma, judges kept out +4.7 sigma; with it the map is off 0.0923 worst 0.553 (without: off 0.0938 worst 0.543)
+   loose 0.3: its way -4.0 sigma, judges kept out +5.3 sigma; with it the map is off 0.0908 worst 0.554 (without: off 0.0938 worst 0.543)
+4. four whole maps, each made without its judges
+   order 4: 0.0817 before, 0.0778 after, +9.8* (the map of all cells off 0.0938 worst 0.543)
+   order 6: 0.0778 before, 0.0778 after, -0.5 (the map of all cells off 0.0942 worst 0.565)
+   order 7: 0.0778 before, 0.0778 after, -0.1 (the map of all cells off 0.0947 worst 0.568)
+   order 8: 0.0778 before, 0.0778 after, -0.1 (the map of all cells off 0.0950 worst 0.571)

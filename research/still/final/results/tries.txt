@@ -1,0 +1,51 @@
+SIMULATED.  What was tried on the way to this reader, on kept pretend photos that were used for nothing else (keep.py, seeds 501 to 512).
+"true" is the share of the coded bits that the guesses carried, worked out with the truth.  One photo each, so none of this is a rate.
+
+1. Joined deeply, or one reader picked for each screen?   Deeply.
+A pixel of the photo now sees 9 x 9 real screen pixels in place of 5 x 5 cells, with the same smooth weights by distance, and what a screen pixel
+does to the cells is worked out from its blend (glass.py).  Same photo (usual15 careful, HEIC, k100), same patch of 125 x 125 cells:
+  one look through cells              true 0.615, after better guesses 0.635
+  one look through real pixels        true 0.741, after better guesses 0.775
+Over the whole picture 0.774 after two looks, and the bytes came back after 4 rounds (rounds-usual15-careful-k100.txt).
+../mac/glass.py, which joined the screen to the older reader, had 0.67 to 0.69 on photos of that kind.
+
+2. Which screen is it?
+  What is left over of the photo is misled by poor first guesses: it chose Lanczos where the truth was straight lines (rules-usual15-careful.txt).
+  What the known cells of the patch carry was right each time, so they choose the grid, the rule, and whether there is a grid at all.
+  The rule is asked once more after three looks.
+
+3. How many quick looks at the patch
+  usual careful_raw   first guesses 0.40, after 3 looks 0.51, after 6 0.55 and still rising.  Six was a fixed number.  Now it goes on, up to 15,
+  until three looks bring less than 0.006.  The looks over the whole picture (two before) go on in the same way, up to 5.
+
+4. The code: levels 4, 16, 4 (k100) or 8, 8, 8 (c100)?  The most bytes a perfectly fitted code could hold (carried.py ... room), one photo of each
+                                  8, 8, 8    4, 16, 4
+  usual typical (HEIC)             89,303      87,411     room-usual-typical-*.txt
+  exact careful (HEIC)             97,846     103,656     ../joined/results/tries.txt, with the reader before this one
+  tablet careful_raw               90,931      97,278     the same
+  Where red and blue are softer than green, 4, 16, 4 holds 6 to 7% more.  Where they are not, 2% less.  How much softer they are in a real
+  photo of a screen is not known, so k100 is the safer choice.  Neither reaches 100,000 from one ordinary "typical" photo at 20 cm of a Mac at its usual setting.
+
+5. Time
+  Adding up the equations was the slowest step: pixels of one cell are now added together first (400,000 pixels: 2.8 s before, 0.5 s after).
+  Each photo is let go as soon as its pixels are taken, all but what is needed to make out the screen (two photos at most).
+
+6. Fresh photos, read whole from the files alone (fresh.jsonl).  k100, 100,146 bytes.  One trial each.
+  usual15 typical       1 HEIC photo     read, round 4, 499 s
+  tablet typical        1 HEIC photo     not read (carried 0.57, at best 0.65)
+  tablet typical        3 HEIC photos    read, round 33, 434 s (the same photo and two more)
+  usual careful_raw     3 raw photos     read, round 5, 716 s
+  usual typical         3 HEIC photos    not read: 3 of 60 groups came out, then nothing moved; stopped by hand after 1166 s
+  usual15 typical       1 HEIC photo     read, round 3, 431 s.  This Mac blended by another rule (cubic of light, started elsewhere): the reader found both
+  close-up of a usual Mac, ../nearer/close.py, blur 1.2 to 3.1, held by hand: 1 HEIC photo, p100, 100,128 bytes: read, round 1, 291 s, then 253 s with a
+                        shortcut (close-up-usual-one-photo.txt).  The frame was found by ../nearer/front.py
+  The reader was made quicker and more patient between these; what it does to a guess is the same in all of them.
+  Not tried for want of time: the lines of fresh.jobs from "phone typical" on, and five photos.
+  A trial with a phone's screen stopped in the pretend camera (the growing blur took the picture for square).  That is mended, but it was not run again.
+
+7. The first part of the reader, and the end of the changes
+  Steps 1 to 6 are now the ones of ../nearer/front.py for every photo (one-front.txt, kept-photos.txt).  Before the pixels are looked at, the chained
+  code is given the first guesses by themselves (rounds.quick): that takes 1 to 10 s, and one of two photos of an exact Mac from very near was read by it.
+  With made-up guesses that carry 0.76 to 0.78 of the bits quick() stops halfway, with 0.80 it gets through (computed, one try each).
+  fresh.jsonl was taken with every photo held alike (tipped 4 and -3 degrees, turned 1.5).  count.sh, which replaces that list, draws tilt, turn and
+  place anew for every trial, and reads with the reader as it is now.  So the two are not to be added up.

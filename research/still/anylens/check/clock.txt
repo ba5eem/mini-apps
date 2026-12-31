@@ -1,0 +1,16 @@
+MEASURED.  python3 clock.py black.png, then the same with "stop".  The clock was set to 5 seconds for this; it is half an hour in ../read.py.
+(None, {'why': 'no code in any of the photos', 'photos': [{'why': 'no code found'}]})
+Timeout (0:00:05)!
+Thread 0x00007f05f04d4740 (most recent call first):
+  File "clock.py", line 13 in <module>
+
+real	0m6.883s
+user	0m1.222s
+sys	0m0.105s
+exit of the first: 1
+(None, {'why': 'no code in any of the photos', 'photos': [{'why': 'no code found'}]})
+the program that loaded the reader got to its end
+
+real	0m13.424s
+user	0m1.363s
+sys	0m0.056s

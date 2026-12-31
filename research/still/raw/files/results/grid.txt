@@ -1,0 +1,19 @@
+MEASURED: iPhone 12 Pro, main camera, bare raw, f/1.6, a monitor about 40 cm away.  Blur in photosites, middle value of the places in each ring ("soft" = over 0.7) and the share of places that are not soft
+across standing lines (the monitor's stripes)
+Only readings up to about 0.42 are sure.  An evenly lit disc of a blur up to 1 leaves as much of this one fine wave as a bell curve of 0.44 to 0.6 does, so those readings mean "0.45, or slightly out of focus".
+step 10 red        0.61 100%     0.62 100%     0.64 100%     0.64 100%     0.64  98%     0.66  75%
+step 10 green      0.65  98%     0.65  92%     0.68  74%     0.64  91%     0.61  99%     0.62  94%
+step 10 blue       0.62 100%     0.61  97%     0.63  95%     0.62  96%     0.62  94%     0.62  87%
+step 11 red        0.40 100%     0.44 100%     0.53 100%     0.55 100%     0.55 100%     0.64  74%
+step 11 green      0.42 100%     0.50 100%     0.55 100%     0.52 100%     0.49 100%     0.50 100%
+step 11 blue       0.51 100%     0.53 100%     0.55 100%     0.51 100%     0.48 100%     0.53 100%
+step 12 red        0.64 100%     0.60 100%     0.56 100%     0.55 100%     0.60  95%     0.67  65%
+step 12 green      0.53 100%     0.47 100%     0.45 100%     0.45 100%     0.50 100%     0.58  98%
+step 12 blue       0.51 100%     0.48  99%     0.49 100%     0.54 100%     0.59  98%     0.64  70%
+step 13 red        0.65 100%     0.64 100%     0.63 100%     0.64  97%     0.67  83%     soft  34%
+step 13 green      0.64  96%     0.62  99%     0.62  97%     0.63  94%     0.65  87%     0.66  70%
+step 13 blue       0.67  90%     0.64  97%     0.65  87%     0.66  73%     0.68  57%     soft  13%
+each place at its own best step:
+        red        0.40 100%     0.44 100%     0.47 100%     0.50 100%     0.54 100%     0.64  89%
+        green      0.42 100%     0.44 100%     0.42 100%     0.42 100%     0.46 100%     0.50 100%
+        blue       0.48 100%     0.47 100%     0.47 100%     0.50 100%     0.47 100%     0.53 100%

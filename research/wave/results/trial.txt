@@ -1,0 +1,31 @@
+Wave codes through the pretend screen and camera of ../sim/sim.py: the biggest that came back whole.  SIMULATION ONLY.
+A raw Bayer photo, noise 2% in a photosite, screen unevenness 2%, cells one screen pixel wide drawn exactly, and the
+reader is told where the cells are.  The picture is 375 cells wide with a margin of 6.  Each code is designed for the
+photo it is tried on ("back" is how many dB of safety the design took off), then made and read with two different
+sets of bytes and noise; "whole" counts those.  Bytes are the data alone; a SHA-256 of 32 bytes rides along.
+
+cam px  blur | back coded bits code is data   bytes whole | next size up
+   3.0   1.5 |    3     722742         0.80   72242   2/2 | 75855 bytes: 0/2
+   3.0   1.5 |    1     839772         0.70   73448   2/2 | 78696 bytes: 0/2
+   3.0   2.5 |    3     417406         0.80   41708   2/2 | 43795 bytes: 0/2
+   3.0   2.5 |    1     483258         0.70   42253   2/2 | 45273 bytes: 0/2
+   3.0   3.5 |    3     273718         0.80   27339   2/2 | 28708 bytes: 0/2
+   3.0   3.5 |    1     314696         0.60   23570   2/2 | 27503 bytes: 0/2
+   3.0   4.5 |    3     192866         0.75   18049   2/2 | 19254 bytes: 0/2
+   3.0   4.5 |    1     219150         0.60   16404   2/2 | 19143 bytes: 0/2
+   3.5   1.5 |    3     887938         0.80   88761   2/2 | 93201 bytes: 0/2
+   3.5   1.5 |    1    1018332         0.70   89072   2/2 | 95436 bytes: 0/2
+   3.5   2.5 |    3     545626         0.80   54530   2/2 | 57258 bytes: 0/2
+   3.5   2.5 |    1     642528         0.70   56189   2/2 | 60205 bytes: 0/2
+   3.5   3.5 |    3     362056         0.80   36173   2/2 | 37983 bytes: 0/2
+   3.5   3.5 |    1     414118         0.70   36203   2/2 | 38791 bytes: 0/2
+   3.5   4.5 |    3     255446         0.80   25512   2/2 | 26789 bytes: 0/2
+   3.5   4.5 |    1     297812         0.60   22303   2/2 | 26026 bytes: 0/2
+   4.0   1.5 |    3     970660         0.84  101887   2/2 | 106740 bytes: 0/2
+   4.0   1.5 |    1    1135946         0.70   99363   2/2 | 106462 bytes: 0/2
+   4.0   2.5 |    3     683206         0.80   68288   2/2 | 71704 bytes: 0/2
+   4.0   2.5 |    1     792560         0.70   69317   2/2 | 74270 bytes: 0/2
+   4.0   3.5 |    3     456760         0.80   45644   2/2 | 47927 bytes: 0/2
+   4.0   3.5 |    1     519784         0.70   45449   2/2 | 48697 bytes: 0/2
+   4.0   4.5 |    3     325138         0.80   32481   2/2 | 34107 bytes: 0/2
+   4.0   4.5 |    1     371406         0.70   32466   2/2 | 34787 bytes: 0/2

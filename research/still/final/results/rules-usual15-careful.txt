@@ -1,0 +1,31 @@
+SIMULATED.  Which rule of blending does the photo speak for?  A patch of 125 x 125 cells in the middle of one kept photo (usual15 careful, k100, seed 502;
+the pretend Mac blends "linear of numbers"), one look with each rule.  off: what is left over of the photo (a log).  held: share of the bits
+that the known cells carry.  true: the same for the data cells, worked out with the truth.  Stage 0: from the first guesses, 1 and 2: from better ones.
+   34 s stage 0 cells            off -2.7105 held 0.6412 true 0.6149
+   41 s stage 0 linear numbers   off -2.7683 held 0.7969 true 0.7410
+   50 s stage 0 area numbers     off -2.7678 held 0.7702 true 0.7267
+   61 s stage 0 cubic numbers    off -2.7786 held 0.7609 true 0.7173
+   73 s stage 0 lanczos numbers  off -2.7860 held 0.7168 true 0.6795
+   81 s stage 0 linear light     off -2.7484 held 0.7008 true 0.6688
+   89 s stage 0 area light       off -2.7550 held 0.6932 true 0.6645
+   99 s stage 0 cubic light      off -2.7428 held 0.6832 true 0.6638
+  110 s stage 0 lanczos light    off -2.7438 held 0.6567 true 0.6400
+  145 s stage 1 cells            off -2.8150 held 0.6639 true 0.6347
+  152 s stage 1 linear numbers   off -3.1385 held 0.8201 true 0.7752
+  160 s stage 1 area numbers     off -3.1078 held 0.7961 true 0.7570
+  168 s stage 1 cubic numbers    off -3.0959 held 0.7953 true 0.7469
+  179 s stage 1 lanczos numbers  off -3.0426 held 0.7396 true 0.6980
+  186 s stage 1 linear light     off -2.9517 held 0.7508 true 0.7083
+  194 s stage 1 area light       off -2.9425 held 0.7394 true 0.7021
+  202 s stage 1 cubic light      off -2.9216 held 0.7408 true 0.7014
+  213 s stage 1 lanczos light    off -2.8890 held 0.6959 true 0.6679
+  245 s stage 2 cells            off -2.8086 held 0.6635 true 0.6341
+  253 s stage 2 linear numbers   off -3.1443 held 0.8207 true 0.7779
+  261 s stage 2 area numbers     off -3.1128 held 0.7966 true 0.7618
+  272 s stage 2 cubic numbers    off -3.1002 held 0.7966 true 0.7498
+  285 s stage 2 lanczos numbers  off -3.0459 held 0.7391 true 0.6987
+  295 s stage 2 linear light     off -2.9507 held 0.7530 true 0.7104
+  306 s stage 2 area light       off -2.9411 held 0.7417 true 0.7044
+  319 s stage 2 cubic light      off -2.9201 held 0.7444 true 0.7010
+  332 s stage 2 lanczos light    off -2.8869 held 0.6978 true 0.6692
+What came of it: "off" is misled by poor first guesses (stage 0: lanczos), "held" is not.  So "held" chooses.

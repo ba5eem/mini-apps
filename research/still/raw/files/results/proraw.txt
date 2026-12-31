@@ -1,0 +1,12 @@
+MEASURED on ProRAW files: filled in and cleaned by the phone, so NOT what the sensor saw.  Blur in photosites of a 12-megapixel photo (48-megapixel photos: halved): red, green, blue.
+Filling in borrows the green detail for red and blue, so on black and white edges the three must come out alike.  That says nothing about edges between two colours, which is what a code has.
+Plant_7.dng    iPhone 16 Pro Max, 8064 x 6048, 69 edges: sharpest tenth 0.86, 0.89, 0.81; typical 1.52, 1.43, 1.42
+Plant_9.dng    iPhone 16 Pro Max, 8064 x 6048, 45 edges: sharpest tenth 0.71, 0.74, 0.60; typical 1.51, 1.49, 1.42
+Weed_2.dng     iPhone 16 Pro Max, 8064 x 6048, 9 edges: sharpest tenth 0.44, 0.49, 0.37; typical 0.66, 0.74, 0.55
+15p.dng        iPhone 15 Pro, 8064 x 6048, 59 edges: sharpest tenth 1.34, 1.35, 1.38; typical 1.80, 1.73, 1.79
+16pm.dng       iPhone 16 Pro Max, 4032 x 3024, 26 edges: sharpest tenth 2.16, 2.51, 2.51; typical 2.45, 2.74, 2.81
+IMG_0042.dng   iPhone 17 Pro, 8064 x 6048, 0 edges
+IMG_0049.dng   iPhone 17 Pro, 8064 x 6048, 1 edges
+p14.dng        iPhone 14 Pro, 8064 x 6048, 0 edges
+p16a.dng       iPhone 16 Pro, 8064 x 6048, 1 edges
+p16b.dng       iPhone 16 Pro, 8064 x 6048, 1 edges

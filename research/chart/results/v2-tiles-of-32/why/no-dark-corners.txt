@@ -1,0 +1,11 @@
+novig.dng rule learnt from all kinds
+  0 8 colours                        half   3.00  few   3.00
+  1 64 colours                       half   5.99  few   5.84
+  2 64 colours, dark-weighted        half   5.83  few   5.58
+  3 64 colours, as dense codes       half   5.36  few   5.11
+  4 512 colours                      half   7.64  few   7.03
+  5 512 colours, dark-weighted       half   7.53  few   6.66
+  6 512 colours, as dense codes      half   6.96  few   6.26
+  7 4,096 colours                    half   7.66  few   6.84
+  8 4,096 colours, dark-weighted     half   7.70  few   6.69
+  9 4,096 colours, as dense codes    half   7.52  few   6.68

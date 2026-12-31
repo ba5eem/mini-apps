@@ -1,0 +1,115 @@
+Strong against weak colours in pretend photos (SIMULATED) and in the six real photos (MEASURED) whose sums were kept here.  edges/kinds.py, unchanged, on the sums that edges/local.py --coded leaves
+beside its tiles (make a folder TILES-sums first).  Lines: set, colour, how strong the shown colour detail is (% of white): share kept of what a smear of 3 leaves (a tenth below, above), sigma as found (the same), photos.
+For all 40 real photos of edges/ see edges/results/kinds.txt.
+
+real
+  dcid B - Y its own colour detail 2 to 4%: 0.90 (0.85 to 0.96), 2.74 (2.67 to 2.80), 2
+  dcid B - Y its own colour detail 4 to 50%: 0.81 (0.80 to 0.82), 2.62 (2.60 to 2.64), 2
+  dcid R - Y its own colour detail 2 to 4%: 0.88 (0.87 to 0.89), 2.68 (2.40 to 2.95), 2
+  dcid R - Y its own colour detail 4 to 50%: 0.97 (0.91 to 1.02), 2.42 (2.30 to 2.54), 2
+  uhdm B - Y its own colour detail 1 to 2%: 0.96 (0.96 to 0.96), 3.57 (3.57 to 3.57), 1
+  uhdm B - Y its own colour detail 2 to 4%: 0.88 (0.87 to 0.90), 3.45 (3.18 to 3.72), 2
+  uhdm B - Y its own colour detail 4 to 50%: 0.78 (0.63 to 0.98), 3.65 (3.20 to 4.00), 4
+  uhdm R - Y its own colour detail 1 to 2%: 0.89 (0.89 to 0.89), 3.79 (3.79 to 3.79), 1
+  uhdm R - Y its own colour detail 2 to 4%: 0.72 (0.69 to 0.94), 3.80 (3.45 to 3.91), 3
+  uhdm R - Y its own colour detail 4 to 50%: 0.73 (0.70 to 0.83), 3.53 (2.88 to 3.81), 3
+  uhdm B - Y: 1 photos, middle weak 3.57, strong 3.35, strong less weak -0.22 (-0.22 to -0.22), sharper where strong in 1
+  uhdm R - Y: 1 photos, middle weak 3.61, strong 3.37, strong less weak -0.24 (-0.24 to -0.24), sharper where strong in 1
+
+near,colour=0
+  dcid B - Y its own colour detail 0 to 0.5%: 1.06 (1.06 to 1.06), 3.66 (3.66 to 3.66), 1
+  dcid B - Y its own colour detail 0.5 to 1%: 1.03 (0.95 to 1.04), 2.55 (2.45 to 3.23), 3
+  dcid B - Y its own colour detail 1 to 2%: 0.98 (0.91 to 1.02), 2.50 (1.98 to 3.15), 4
+  dcid B - Y its own colour detail 2 to 4%: 1.01 (0.92 to 1.08), 2.36 (1.90 to 2.78), 6
+  dcid B - Y its own colour detail 4 to 50%: 1.06 (0.99 to 1.10), 2.28 (2.21 to 2.52), 4
+  dcid R - Y its own colour detail 0.5 to 1%: 1.05 (1.02 to 1.08), 2.74 (2.70 to 2.77), 2
+  dcid R - Y its own colour detail 1 to 2%: 1.08 (1.04 to 1.17), 2.60 (2.43 to 2.61), 5
+  dcid R - Y its own colour detail 2 to 4%: 1.09 (1.04 to 1.10), 2.19 (1.91 to 2.34), 6
+  dcid R - Y its own colour detail 4 to 50%: 1.09 (1.01 to 1.14), 2.35 (1.90 to 2.43), 5
+  uhdm B - Y its own colour detail 0 to 0.5%: 0.98 (0.98 to 0.98), 3.79 (3.79 to 3.79), 1
+  uhdm B - Y its own colour detail 0.5 to 1%: 1.02 (0.97 to 1.06), 3.35 (3.33 to 3.38), 2
+  uhdm B - Y its own colour detail 1 to 2%: 1.10 (1.10 to 1.10), 2.86 (2.86 to 2.86), 1
+  uhdm B - Y its own colour detail 2 to 4%: 1.06 (1.00 to 1.08), 2.37 (1.87 to 2.54), 3
+  uhdm B - Y its own colour detail 4 to 50%: 1.03 (1.02 to 1.09), 2.35 (1.91 to 2.40), 3
+  uhdm R - Y its own colour detail 0 to 0.5%: 1.05 (1.05 to 1.05), 3.02 (3.02 to 3.02), 1
+  uhdm R - Y its own colour detail 0.5 to 1%: 1.05 (1.04 to 1.07), 2.86 (2.68 to 3.03), 2
+  uhdm R - Y its own colour detail 1 to 2%: 1.05 (1.01 to 1.14), 2.44 (1.82 to 2.74), 3
+  uhdm R - Y its own colour detail 2 to 4%: 1.07 (0.99 to 1.18), 2.37 (1.81 to 2.52), 4
+  uhdm R - Y its own colour detail 4 to 50%: 1.08 (1.03 to 1.12), 2.37 (2.30 to 2.45), 2
+  dcid B - Y: 3 photos, middle weak 2.36, strong 2.25, strong less weak -0.37 (-0.51 to -0.16), sharper where strong in 3
+  dcid R - Y: 5 photos, middle weak 2.61, strong 2.23, strong less weak -0.41 (-0.74 to -0.11), sharper where strong in 5
+  uhdm R - Y: 3 photos, middle weak 2.44, strong 2.34, strong less weak -0.10 (-0.31 to -0.09), sharper where strong in 3
+
+near,colour=1.5
+  dcid B - Y its own colour detail 0 to 0.5%: 1.04 (1.04 to 1.04), 4.33 (4.33 to 4.33), 1
+  dcid B - Y its own colour detail 0.5 to 1%: 1.01 (0.92 to 1.03), 3.24 (3.20 to 3.82), 3
+  dcid B - Y its own colour detail 1 to 2%: 0.97 (0.92 to 1.00), 3.04 (2.54 to 3.78), 4
+  dcid B - Y its own colour detail 2 to 4%: 1.02 (0.92 to 1.06), 3.12 (2.49 to 3.48), 6
+  dcid B - Y its own colour detail 4 to 50%: 1.04 (0.97 to 1.17), 3.14 (2.91 to 3.47), 4
+  dcid R - Y its own colour detail 0.5 to 1%: 1.02 (0.99 to 1.05), 3.17 (3.10 to 3.23), 2
+  dcid R - Y its own colour detail 1 to 2%: 1.07 (1.02 to 1.13), 3.24 (2.86 to 3.28), 5
+  dcid R - Y its own colour detail 2 to 4%: 1.06 (1.02 to 1.08), 2.79 (2.39 to 2.91), 6
+  dcid R - Y its own colour detail 4 to 50%: 1.05 (1.01 to 1.14), 3.07 (2.48 to 3.19), 5
+  uhdm B - Y its own colour detail 0 to 0.5%: 0.96 (0.96 to 0.96), 4.17 (4.17 to 4.17), 1
+  uhdm B - Y its own colour detail 0.5 to 1%: 0.98 (0.94 to 1.02), 3.96 (3.57 to 4.35), 2
+  uhdm B - Y its own colour detail 1 to 2%: 1.07 (1.07 to 1.07), 3.60 (3.60 to 3.60), 1
+  uhdm B - Y its own colour detail 2 to 4%: 1.01 (0.95 to 1.06), 3.18 (2.60 to 3.19), 3
+  uhdm B - Y its own colour detail 4 to 50%: 1.10 (1.01 to 1.15), 3.00 (2.57 to 3.20), 3
+  uhdm R - Y its own colour detail 0 to 0.5%: 1.05 (1.05 to 1.05), 3.49 (3.49 to 3.49), 1
+  uhdm R - Y its own colour detail 0.5 to 1%: 1.06 (1.06 to 1.06), 3.49 (3.22 to 3.76), 2
+  uhdm R - Y its own colour detail 1 to 2%: 1.03 (0.96 to 1.11), 3.19 (2.40 to 3.43), 3
+  uhdm R - Y its own colour detail 2 to 4%: 0.99 (0.95 to 1.10), 3.04 (2.46 to 3.16), 4
+  uhdm R - Y its own colour detail 4 to 50%: 1.02 (0.94 to 1.09), 3.03 (2.96 to 3.09), 2
+  dcid B - Y: 3 photos, middle weak 2.95, strong 2.81, strong less weak -0.38 (-0.41 to -0.19), sharper where strong in 3
+  dcid R - Y: 5 photos, middle weak 3.24, strong 2.88, strong less weak -0.46 (-0.82 to -0.03), sharper where strong in 4
+  uhdm R - Y: 3 photos, middle weak 3.19, strong 3.03, strong less weak -0.17 (-0.32 to -0.03), sharper where strong in 2
+
+near,colour=3.0
+  dcid B - Y its own colour detail 0 to 0.5%: 1.00 (1.00 to 1.00), 5.31 (5.31 to 5.31), 1
+  dcid B - Y its own colour detail 0.5 to 1%: 0.96 (0.89 to 0.97), 4.92 (4.53 to 5.27), 3
+  dcid B - Y its own colour detail 1 to 2%: 0.92 (0.90 to 0.96), 4.19 (3.72 to 5.33), 4
+  dcid B - Y its own colour detail 2 to 4%: 0.98 (0.89 to 0.99), 4.51 (3.68 to 5.03), 6
+  dcid B - Y its own colour detail 4 to 50%: 0.97 (0.90 to 1.19), 4.66 (4.16 to 4.97), 4
+  dcid R - Y its own colour detail 0.5 to 1%: 0.94 (0.90 to 0.99), 4.21 (4.03 to 4.39), 2
+  dcid R - Y its own colour detail 1 to 2%: 1.00 (0.96 to 1.04), 4.82 (3.77 to 4.91), 5
+  dcid R - Y its own colour detail 2 to 4%: 1.00 (0.96 to 1.02), 4.02 (3.52 to 4.21), 6
+  dcid R - Y its own colour detail 4 to 50%: 1.02 (0.94 to 1.09), 4.54 (3.59 to 5.40), 5
+  uhdm B - Y its own colour detail 0 to 0.5%: 0.91 (0.91 to 0.91), 4.81 (4.81 to 4.81), 1
+  uhdm B - Y its own colour detail 0.5 to 1%: 0.88 (0.85 to 0.91), 4.87 (4.00 to 5.73), 2
+  uhdm B - Y its own colour detail 1 to 2%: 0.99 (0.99 to 0.99), 5.23 (5.23 to 5.23), 1
+  uhdm B - Y its own colour detail 2 to 4%: 0.84 (0.76 to 0.97), 4.62 (4.26 to 4.94), 3
+  uhdm B - Y its own colour detail 4 to 50%: 1.05 (0.90 to 1.14), 4.51 (4.11 to 4.60), 3
+  uhdm R - Y its own colour detail 0 to 0.5%: 1.06 (1.06 to 1.06), 4.43 (4.43 to 4.43), 1
+  uhdm R - Y its own colour detail 0.5 to 1%: 1.06 (1.01 to 1.11), 4.77 (4.32 to 5.22), 2
+  uhdm R - Y its own colour detail 1 to 2%: 1.02 (0.77 to 1.05), 4.82 (3.70 to 4.90), 3
+  uhdm R - Y its own colour detail 2 to 4%: 0.86 (0.73 to 0.99), 4.64 (3.92 to 4.74), 4
+  uhdm R - Y its own colour detail 4 to 50%: 0.87 (0.76 to 0.97), 4.56 (4.49 to 4.62), 2
+  dcid B - Y: 3 photos, middle weak 4.22, strong 3.90, strong less weak -0.28 (-0.31 to -0.24), sharper where strong in 3
+  dcid R - Y: 5 photos, middle weak 4.84, strong 4.13, strong less weak -0.61 (-1.00 to 0.07), sharper where strong in 4
+  uhdm R - Y: 3 photos, middle weak 4.63, strong 4.57, strong less weak -0.07 (-0.21 to 0.14), sharper where strong in 2
+
+maker
+  dcid B - Y its own colour detail 0 to 0.5%: 1.03 (1.03 to 1.03), 3.00 (3.00 to 3.00), 1
+  dcid B - Y its own colour detail 0.5 to 1%: 1.03 (0.97 to 1.06), 2.05 (1.99 to 2.77), 3
+  dcid B - Y its own colour detail 1 to 2%: 1.08 (0.86 to 1.11), 1.83 (1.49 to 2.52), 4
+  dcid B - Y its own colour detail 2 to 4%: 1.06 (0.86 to 1.13), 1.55 (1.28 to 1.85), 5
+  dcid B - Y its own colour detail 4 to 50%: 1.08 (1.01 to 1.11), 1.39 (1.21 to 1.72), 3
+  dcid R - Y its own colour detail 0 to 0.5%: 1.17 (1.17 to 1.17), 3.30 (3.30 to 3.30), 1
+  dcid R - Y its own colour detail 0.5 to 1%: 1.12 (1.10 to 1.13), 2.34 (2.26 to 2.41), 2
+  dcid R - Y its own colour detail 1 to 2%: 1.13 (1.09 to 1.20), 2.01 (1.89 to 2.13), 5
+  dcid R - Y its own colour detail 2 to 4%: 1.11 (1.07 to 1.15), 1.69 (1.45 to 1.91), 6
+  dcid R - Y its own colour detail 4 to 50%: 1.13 (1.08 to 1.17), 1.71 (1.64 to 1.91), 4
+  uhdm B - Y its own colour detail 0 to 0.5%: 1.02 (1.02 to 1.02), 2.98 (2.98 to 2.98), 1
+  uhdm B - Y its own colour detail 0.5 to 1%: 1.09 (1.08 to 1.09), 2.75 (2.45 to 3.05), 2
+  uhdm B - Y its own colour detail 1 to 2%: 1.20 (1.14 to 1.26), 2.13 (2.05 to 2.20), 2
+  uhdm B - Y its own colour detail 2 to 4%: 1.17 (1.07 to 1.20), 1.54 (1.29 to 2.02), 3
+  uhdm B - Y its own colour detail 4 to 50%: 1.12 (0.91 to 1.25), 1.33 (1.28 to 1.72), 3
+  uhdm R - Y its own colour detail 0 to 0.5%: 1.06 (1.06 to 1.06), 2.46 (2.46 to 2.46), 1
+  uhdm R - Y its own colour detail 0.5 to 1%: 1.08 (1.07 to 1.09), 2.38 (2.29 to 2.47), 2
+  uhdm R - Y its own colour detail 1 to 2%: 1.19 (1.14 to 1.20), 1.74 (1.49 to 2.11), 3
+  uhdm R - Y its own colour detail 2 to 4%: 1.20 (1.17 to 1.28), 1.80 (1.35 to 1.90), 4
+  uhdm R - Y its own colour detail 4 to 50%: 1.18 (1.17 to 1.19), 1.81 (1.71 to 1.91), 2
+  dcid B - Y: 2 photos, middle weak 1.67, strong 1.45, strong less weak -0.22 (-0.27 to -0.17), sharper where strong in 2
+  dcid R - Y: 5 photos, middle weak 2.00, strong 1.71, strong less weak -0.34 (-0.65 to -0.07), sharper where strong in 4
+  uhdm B - Y: 1 photos, middle weak 2.22, strong 2.08, strong less weak -0.14 (-0.14 to -0.14), sharper where strong in 1
+  uhdm R - Y: 3 photos, middle weak 1.74, strong 1.73, strong less weak -0.24 (-0.30 to -0.05), sharper where strong in 3

@@ -1,0 +1,7 @@
+usual_e    5 s a repeat of 0.2585 cycles a cell stands out 20.8 times: used
+usual_e    8 s first fit 0.7963
+usual_e    8 s neighbours, no code, round 0 0.8237
+usual_e    9 s neighbours, no code, round 1 0.8243
+usual_e   10 s neighbours, no code, round 2 0.8239
+usual_e   11 s neighbours, no code, round 3 0.8235
+rate 0.8: 103199 bytes READ after 2 rounds, 9 s [0.838, 0.848]

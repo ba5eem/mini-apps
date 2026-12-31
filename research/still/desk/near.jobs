@@ -1,0 +1,11 @@
+# The close-up from 5 cm through the same reader, to compare how much the first look carries.  Run with ../worst/trial.py and READER "desk" (near.sh), from this folder:
+# SEED RUNG SCREEN READER PHOTOS words.  The first six are photos of ../worst/count-b.jobs and count-e.jobs made again; all of those of count-b had been read.
+130 p100 usual desk 1 time=.0083
+131 p100 usual desk 1 time=.0083
+150 p100 phone desk 1 all time=.0083
+151 p100 phone desk 1 all time=.0083
+140 p100 tablet desk 1 all time=.0083
+141 p100 tablet desk 1 all time=.0083
+# and a Mac at its usual setting with all of the camera's flaws and one photo: new holds
+3401 p100 usual desk 1 all time=.0083
+3402 p100 usual desk 1 all time=.0083

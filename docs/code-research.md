@@ -20,7 +20,7 @@ Paused on 31 December 2026. This is the write-up, and the place to pick it up ag
    open site/color/index.html
    ```
 
-4. Under "A code that isn't a QR code", open D4 and point Bitzy at it from a little nearer than a hand's length, as long as it stays sharp. If nothing happens in three seconds, tap the three-circles button at the bottom right. Then D5, then D6.
+4. Under "A code that isn't a QR code", open D4 and point Bitzy at it from a little nearer than a hand's length, as long as it stays sharp. If nothing happens in three seconds, tap the three-circles button at the bottom right. Then D5, then D6. Scan D1 once as well, to see that it still opens fast.
 5. Write down one line for each. If it opened, close the game: the line on the camera screen starts with `S`. If it didn't, it is the code on the card, starting with `D`. For a miss, also tap "Share the picture" and keep the picture (row D8 of `reader/TESTING.md`).
 
 What each result means:
@@ -73,7 +73,7 @@ The exact lines from each round are in `reader/TESTING.md`, with what every part
 ### What was learned, in order
 
 1. **Evenly spaced numbers are the wrong strengths.** A lens blurs light, and a screen turns numbers into light along a curve. The codes now space their strengths by the light they give, and the reader works in light. That did not get 9 bits a cell to read.
-2. **A phone smooths the colour of its pictures.** It keeps brightness sharp and colour soft, and it does that to the picture's numbers, not to light. This is a guess that fits: red and blue landed about twice as far from their strengths as green, and when the reader was given both ways to measure, all six codes came out better as numbers. No picture has been looked at to prove it.
+2. **A phone smooths the colour of its pictures.** It keeps brightness sharp and colour soft, and it does that to the picture's numbers, not to light. This began as a guess that fits: red and blue landed about twice as far from their strengths as green, and when the reader was given both ways to measure, all six codes came out better as numbers. Photos others have published say the same (see "Other work that touches this"). No picture from this phone has been looked at.
 3. **Counting how much a picture carries beats measuring how rough it is.** The roughness figures stop rising once cells can't be told apart. The `n` figure doesn't, and it is what showed the next point.
 4. **The decoder was the weak part, not the camera.** D4 and D5's pictures carried more than their codes' rates and still missed. The old error-correcting decoder (min-sum) is a short cut that is fine when most bits are clear and poor when many are nearly a coin toss, as red and blue are. The new one (sum-product, from a table) needs much less. **It has not been on a phone.**
 5. **More tries help only when the last one was close.** Each try trains on the one before. After the second, another is made only when few of the checks still fail.
@@ -91,22 +91,20 @@ The exact lines from each round are in `reader/TESTING.md`, with what every part
 ### What to try next, in this order
 
 1. **Ask the camera for an unprocessed picture.** The stills come from VisionKit's `capturePhoto()`, already smoothed. A camera session of the app's own (`AVCaptureSession` with a RAW photo) would give colour nobody has smoothed, and that smoothing looks like the limit for D6 and for 9 bits a cell. It is the biggest likely gain and the most work. Not started.
-2. **Look at one real picture of a miss.** Never done. It would confirm or sink the smoothing guess, which much of the above rests on. Do it first if anything surprising happens.
+2. **Look at one real picture of a miss.** Never done. It would show what this phone does, which much of the above rests on. Do it first if anything surprising happens.
 3. **Add several pictures together.** Each has its own noise. The sums already produce how sure they are of each bit, so two pictures can be added before the decoder.
 4. **Better error correction.** The present code needs about 8 to 9 hundredths more than its rate. A better-designed one might halve that. It changes the format, so old dense codes would stop reading.
 5. **Run the pretend-photo table again** (`node tools/dense-sim.js`, about an hour). The one on the `/color/` page was counted with an older reader, and the page says so.
 
-## Other work that touches this, not on main
+## Other work that touches this
 
-Three draft pull requests from other sessions were open on 31 December 2026. They were left as they are.
-
-| | What it is | Before merging |
+| | What it is | Where to pick it up |
 |---|---|---|
-| [51](https://github.com/ba5eem/mini-apps/pull/51) | A dense reader for bent, glary and blurred pictures. The bend and glare parts are not in the reader here and look useful, above all for the external display | Written against the reader as it was before the changes above, so it conflicts in `Dense.swift` and `tools/dense.js`. Carry the ideas over; don't take its files whole. Its "blur as light" part is already here in another form |
-| [42](https://github.com/ba5eem/mini-apps/pull/42) | `research/`: whether one 375-pixel picture can hold 100 KB. In simulation it can, photographed from about 5 cm with the 0.5× camera. No real photo has been taken | It adds a folder and changes nothing on the site. Its test needs no app build: open `research/still/show.html` on another screen and photograph it as the page says |
-| [53](https://github.com/ba5eem/mini-apps/pull/53) | Sending any file, up to 5 MB, by moving code | Never built in Xcode or tried on a phone |
+| 100 KB in one still picture | Whether one 375-pixel picture can hold 100 KB. In simulation it can; on photos built from measurements of real iPhone photos it doesn't yet. No real photo has been taken. Its first test needs no app build | [`research/RESUME.md`](../research/RESUME.md) |
+| A file by moving code | Sending any file, up to 5 MB. Never built in Xcode or tried on a phone. It changed the app's moving-code reader, so an Xcode error in a `Beam` or `FileFound` file comes from there | [`docs/moving-code-pick-up.md`](moving-code-pick-up.md) |
+| [Pull request 51](https://github.com/ba5eem/mini-apps/pull/51), a draft, not on main | A dense reader for bent, glary and blurred pictures. The bend and glare parts are not in the reader here and look useful, above all for the external display | Written against the reader as it was before the changes above, so it conflicts in `Dense.swift` and `tools/dense.js`. Carry the ideas over; don't take its files whole. Its "blur as light" part is already here in another form |
 
-Number 42 also measured published iPhone photos of screens and found red and blue about three times as blurred as brightness. That is separate support for the smoothing guess above.
+The first of these laid published iPhone photos of screens on the pictures they showed and measured the difference (E73 and E82 in `research/log.md`). Red and blue were about three times as blurred as brightness, and on 7 or 8 of 8 pairs the smoothing fitted better on the picture's numbers than in light. That is separate support for point 2 above.
 
 ## Moving codes
 
@@ -134,7 +132,7 @@ Neither has a reader in the app. Each tool file explains its format.
 | `tools/dense-sim.js`, `dense-cam.js` | Two more pretend cameras: a quick one for the page's table, and a slow physical one |
 | `tools/check.js` | The tool's own checks (`npm run check`) |
 | `reader/TESTING.md` | The phone checklist, every round of results, and what each card's code means |
-| `reader/misses/` | Where pictures that didn't read go. Empty so far. The repository is public |
+| `reader/misses/` | Where pictures that didn't read go. Empty so far. The repository is public, so run `python3 research/chart/place.py` on a picture before committing it: it says whether the file gives away where it was taken |
 | `tools/build-site.js` | Picks the six test codes, in `colorPage` |
 | `tools/site/color.html` | The public page, with its "Not known yet" list |
 
