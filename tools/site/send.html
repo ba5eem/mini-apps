@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Send a file by light · Mini Reader</title>
+<meta name="description" content="An experiment: one page that plays a file as a moving code, from a computer's screen to an iPhone, with no Wi-Fi, Bluetooth, signal or cable.">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{--ink:#0b0c0e;--hot:#ff4d1a;--grey:#5b616e;--soft:#f4f3f0;--line:#dddbd5;margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,p,ul,ol,dl,dd{margin:0;padding:0}
+main{max-width:760px;margin:0 auto;padding:28px 22px 72px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:56px}
+.logo{font:800 26px/1 ui-serif,Georgia,serif;letter-spacing:-.02em}
+.tag,.mono{font:400 13px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--grey)}
+h1{font:800 clamp(44px,9vw,76px)/1 ui-serif,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+h1 em{font-weight:400}
+.lede{font-size:21px;margin-top:22px;max-width:34em}
+h2{font:800 28px/1.1 ui-serif,Georgia,serif;letter-spacing:-.01em;margin:56px 0 14px}
+h2 .mono{display:block;margin-bottom:6px}
+p+p{margin-top:12px}
+a{color:inherit;text-underline-offset:4px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+button,.btn{font:600 18px/1 system-ui,-apple-system,"Segoe UI",sans-serif;display:inline-grid;place-items:center;min-height:56px;padding:0 28px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;text-decoration:none}
+button.quiet,.btn.quiet{background:#fff;color:var(--ink)}
+button[aria-disabled=true]{background:var(--soft);border-color:var(--line);color:var(--grey);cursor:default}
+.drop{display:block;border:2px dashed var(--ink);border-radius:20px;padding:36px 24px;text-align:center;cursor:pointer}
+.drop.over{background:var(--soft);border-style:solid}
+.drop b{display:block;font-size:21px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{outline:3px solid var(--ink);outline-offset:4px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin-top:20px;padding:20px 22px;background:var(--soft);border-radius:20px}
+.facts dt{color:var(--grey)}
+.facts dd{overflow-wrap:anywhere}
+.facts .mono{color:var(--ink);font-size:14px}
+.no{margin-top:16px;padding:16px 20px;border:2px solid var(--hot);border-radius:16px}
+.speeds{display:grid;gap:10px;border:0;margin:0;padding:0}
+.speeds legend{position:absolute;left:-999em}
+.speeds label{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:baseline;padding:16px 20px;border:2px solid var(--line);border-radius:16px;cursor:pointer}
+.speeds label:has(:checked){border-color:var(--ink)}
+.speeds label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.speeds input{accent-color:var(--ink);width:18px;height:18px;margin:0;align-self:center}
+.speeds b{font-size:19px}
+.speeds .what{grid-column:2/4;color:var(--grey);font-size:16px}
+.warn{margin:0 0 18px;padding:16px 20px;background:var(--soft);border-left:6px solid var(--hot);border-radius:0 16px 16px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.notes{padding-left:1.1em}
+.notes li{margin-top:10px}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line)}
+/* While it plays: nothing on the screen but white, the code, and one line under it. */
+.stage{position:fixed;inset:0;background:#fff;display:grid;grid-template-rows:1fr auto;z-index:5}
+.stage .code{position:relative;overflow:hidden}
+.stage canvas{position:absolute;display:block;image-rendering:pixelated}
+.stage .bar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:10px 20px;border-top:1px solid var(--line)}
+.stage .bar .mono{color:var(--ink)}
+.stage button{min-height:44px}
+body.playing{overflow:hidden}
+@media(max-width:520px){.top{margin-bottom:36px}.facts{grid-template-columns:1fr;gap:2px}.facts dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span class="logo">bitzy</span><span class="tag">an experiment</span></div>
+<h1>Send a file by <em>light</em></h1>
+<p class="lede">From this screen to an iPhone, with no Wi-Fi, no Bluetooth, no signal and no cable. The file plays as a moving code, and Mini Reader’s camera reads it.</p>
+
+<noscript><p class="no">This page needs JavaScript to make the code. It loads nothing and sends nothing.</p></noscript>
+
+<h2><span class="mono">1</span>Choose a file</h2>
+<label class="drop" id="drop"><input type="file" id="pick"><b>Choose a file, or drop one here</b><span>Up to {{FILE_MB}} MB. It stays on this computer.</span></label>
+<p class="no" id="no" role="alert" hidden></p>
+<dl class="facts" id="facts" hidden>
+<dt>Name</dt><dd id="f-name"></dd>
+<dt>Size</dt><dd id="f-size"></dd>
+<dt>To send</dt><dd id="f-send"></dd>
+<dt>Fingerprint</dt><dd class="mono" id="f-sha"></dd>
+</dl>
+<p class="mono" id="working" role="status"></p>
+
+<h2><span class="mono">2</span>Choose how fast</h2>
+<fieldset class="speeds" id="speeds"><legend>How fast</legend></fieldset>
+<p class="mono" id="calm" hidden>Your computer asks for less motion, so this starts on the slowest setting. It still flashes.</p>
+<p class="mono">The times are the best there can be, with every packet read. Count on longer.</p>
+
+<h2><span class="mono">3</span>Play it</h2>
+<p class="warn"><b>The code flashes quickly.</b> Don’t play it where flashing light could be a problem for anyone who can see the screen.</p>
+<p>Open Mini Reader on the iPhone, go to its camera and point it at this screen. Turn the screen’s brightness up. When the phone says it has the file, press Stop here: this page can’t tell, because nothing comes back from the phone.</p>
+<p class="row"><button id="start" aria-disabled="true">Start</button><span class="mono" id="start-why">Choose a file first.</span></p>
+
+<h2>Know before you send</h2>
+<ul class="notes">
+<li><b>This is an experiment.</b> No iPhone has received a file this way yet. The slowest setting plays the kind of code Mini Reader has already read from a screen. The others are untried.</li>
+<li><b>It goes one way.</b> The file leaves this computer. Nothing can come back by this road.</li>
+<li><b>Anyone who can see the screen can copy the file.</b> A camera is all it takes. If that matters, lock the file with a password before you send it.</li>
+<li><b>Check the fingerprint.</b> The phone shows the same line of letters and numbers when the file has arrived whole. If the two match, the two files are the same.</li>
+<li><b>The phone needs no network.</b> Aeroplane mode can stay on from start to finish.</li>
+</ul>
+
+<h2>This page can’t reach a network</h2>
+<p>It is one file. It loads no scripts, no fonts and no pictures, and its first lines forbid it from fetching or sending anything at all, so it works on a computer that has never been online. You can read every line of it before you trust it: use your browser’s View Source.</p>
+<p class="row" id="keep"><a class="btn quiet" id="save" href="./" download="bitzy-send.html">Save this page</a><span class="mono">One file, {{PAGE_KB}} KB. Carry it to the other computer and open it there.</span></p>
+
+<footer class="mono"><p>Part of <a href="{{SITE}}color/" rel="noreferrer">Mini Reader’s work on codes that hold more</a>. The code is open: <a href="{{REPO}}" rel="noreferrer">GitHub</a>. Those two links are the only way this page leads to a network, and only if you follow them.</p></footer>
+</main>
+
+<div class="stage" id="stage" hidden>
+<div class="code"><canvas id="code" role="img" aria-label="The moving code for your file"></canvas></div>
+<div class="bar"><span class="mono" id="count" role="status" aria-live="off"></span><span class="mono" id="grain"></span><button id="stop">Stop</button></div>
+</div>
+<script>{{SCRIPT}}</script>
+</body>
+</html>
