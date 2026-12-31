@@ -17,7 +17,7 @@ open reader/MiniReader.xcodeproj
 | # | Do this | Expect |
 |---|---|---|
 | 1 | Delete the app, install, open | The welcome screen once: mosaic, headline in Fraunces, "Get started", then the home screen. The camera question comes the first time you tap "Scan a code", not before. |
-| 2 | iPhone home screen | The name is Bitzy and the icon is the mosaic with every square in colour, none grey. |
+| 2 | iPhone home screen | The name is Bitzy and the icon is rainbow squares running off every edge, with thin black lines and three white corner marks. No white border. |
 | 3 | Point at a nano app code | A full screen in the app's colour with its name and size. Nothing runs yet. |
 | 4 | Tap Open | It plays. Close it. The same code, still in view, does not pop up again. |
 | 5 | Move away for a few seconds, point again | The found screen comes back, now saying "You already have". |
@@ -35,10 +35,10 @@ open reader/MiniReader.xcodeproj
 | 16a | Scan a code from the live library, made with the new packing | The found screen, with the same size the website shows. If it says the app is damaged, Brotli unpacking in `MiniApp.swift` is the first place to look. (Scanning confirmed on 20 December 2026.) |
 | 17 | Dark mode, and Larger Text in Settings | Everything reads; nothing is cut off. |
 | 18 | VoiceOver | The found screen, cards and bar are all read out and reachable. |
-| 19 | Look at the logo beside "bitzy" at the top of the home screen | The mosaic on a white tile, the same picture as the app icon. If it is blank, the Logo picture is missing from the asset catalog. |
+| 19 | Look at the logo beside "bitzy" at the top of the home screen | The same picture as the app icon: colour to every edge, no white border. If it is blank, the Logo picture is missing from the asset catalog. |
 | 20 | Open Pet Rock, tap Rename, type a name, OK | A box asks for the name; the rock shows it. Cancel leaves the old name. |
 | 21 | Open an app that asks before deleting (for example Acrostic Builder), delete something | A Cancel/OK question appears; Cancel keeps it, OK deletes it. |
-| H1 | Open Bitzy | The home screen, not the camera: "bitzy" top left, a black "Scan a code." card with an orange button, Paste under it, then your nano apps. Two tabs at the bottom, Home and Explore. |
+| H1 | Open Bitzy | The home screen, not the camera: the logo and the name "bitzy" top left with no grey shape behind them, a black "Scan a code." card with an orange button, Paste under it, then your nano apps. Two tabs at the bottom, Home and Explore. |
 | H2 | Tap the card | The camera slides up. X at the top left closes it. |
 | H3 | With no apps (fresh install) | A panel with the small mosaic, "Nothing here yet" and "Explore the library", which switches to the Explore tab. |
 | H4 | Hold an icon, drag it, drop it on another | Edit mode, moving and folders work as before, with the card hidden while editing. |
@@ -51,6 +51,18 @@ open reader/MiniReader.xcodeproj
 | E5 | Top right menu, pick Games | Only games, starting from the first. "Everything" brings all of them back. |
 | E6 | Airplane mode, then Explore, Install, Open | All of it works. |
 | E7 | Scan the code of an app you installed from Explore | The found screen says "You already have". |
+| E8 | Drag a page to the right with your thumb, slowly | The page follows, with a download arrow on black beside it. After about a third of the screen it turns orange and you feel a tap. Let go: it installs and slides back. |
+| E9 | Drag a little to the right and let go; drag to the left; swipe up at a slant | The first slides back and installs nothing. The second does nothing. The third changes page as before. |
+| E10 | Drag an installed one to the right | It barely moves, with a tick beside it. |
+| E11 | Tap the heart on one that isn't installed | The heart fills, the button becomes Open, and the app is the first icon on Home with a small red heart. |
+| E12 | On Home, hold an icon in a folder and pick Favorite, then Remove from Favorites | It moves to the top of Home with a heart. Removing takes the heart off and leaves it in place. |
+| E13 | Home, Edit, By Category | A folder for each category with two or more apps, in alphabetical order. Favorites stay at the top, and the rest follow the folders. |
+| E14 | Edit, Undo Organizing | Everything is back where it was. |
+| E15 | Open one app three times and another once, then Edit, Most Used First | No folders. Favorites, then the first, then the second, then the others. Opens are counted from this build on. |
+| E16 | Edit, Move or Delete Apps | The icons wiggle and everything from H4 works. |
+| E17 | Top right menu in Explore | Plus is the first category under Everything, then the others by name. |
+| E18 | Pick Plus, swipe through all of them, Install and Open each | Each one installs and plays with sound. The size on the page is between 2 and 3 KB. |
+| E19 | On the website's library, on the phone, open a Plus game and tap Add | Bitzy opens with that game. If not, Copy and then Paste in Bitzy works. |
 
 ## Colour codes (an experiment)
 
@@ -84,18 +96,24 @@ With the fifth build the cards and the button work. Orbit as a colour code (65 s
 
 | C12 | Scan the Orbit Plus colour code on the colour codes page | The found screen says Orbit Plus. It plays with sound, three hearts at the top left under the Close button, and a top-five table after losing. |
 
-The Plus shelf on the colour codes page has ten games, each a bigger version of a library game. Orbit Plus opened and played on the phone. The other nine have only run in a phone-sized browser.
+The Plus shelf on the colour codes page has ten games, all bigger versions of library games. Ten more came out on 22 December 2026 and only Hill Rider opened on the phone, so those are now small games with ordinary black-and-white codes (rows C15a to C15c). On 22 December 2026 all of them opened on the phone, Snake Plus, Doubles Plus and Mines Plus only after their codes were redrawn. All ten of the small games opened too.
 
 | C13 | Open each game on the Plus shelf in turn and scan its code | The found screen names that game. It plays, with sound, and nothing to tap sits under the Close button. |
 | C14 | In Mines Plus, hold a square | A flag appears after about a third of a second. |
 | C15 | In Drop Blocks Plus and Doubles Plus, swipe on the board | Pieces and tiles follow the swipe; the page itself does not scroll or bounce. |
+| C15a | Scan the library codes for Fruit Merge, Block Fit, Gem Swap, Klondike, Hill Rider, Rock Splitter, Pocket Dungeon, Peg Shot, Five Dice and Sungka | Each opens from its black-and-white code and plays. |
+| C15b | In Hill Rider, tap to start, then hold the right side of the screen | The car drives off. Holding the left side brakes, then backs up. |
+| C15c | In Klondike, use the buttons along the bottom | They sit above the home bar and are easy to hit. Undo also takes back New game. |
+| C15d | Scan the library codes for Eight-Ball, Chess and Backgammon | Each opens. They are the biggest of the 50 games added on 22 December 2026, at 149 squares, as wide as the widest codes already in the library. |
+| C15e | In Tilt Maze Deep and Shake the Safe, tap to play and allow motion, then turn the phone | The ball rolls the way the phone tilts, and the dial turns with the phone. Dragging with a finger works too. |
+| C15f | In FreeCell, Spider, Tiny Farm and Idle Mine, play a little, close the game and open it again | The game is where you left it. |
 | C16 | Keep a Plus game, close Bitzy, open it again and play | Its best scores are still there. |
 
 ## Moving codes (an experiment)
 
 On 22 December 2026 the app built with the moving-code reader and a phone read the Plus Arcade's moving code on the first attempt (M1 and M2). M3 to M9 are still to do, and the time it took was not noted.
 
-A moving code is colour codes shown one after another, for a nano app too big for one code. The colour codes page plays one for Plus Arcade, which is all ten Plus games in one nano app. Everything below is untested: the Swift was written without a Mac. The packet sums in `Beam.swift` were compiled and run on Linux against packets from `tools/beam.js`; the camera in `BeamView.swift` was not.
+A moving code is colour codes shown one after another, for a nano app too big for one code. The colour codes page plays one for Plus Arcade, which is the ten rebuilt library games in one nano app. Everything below is untested: the Swift was written without a Mac. The packet sums in `Beam.swift` were compiled and run on Linux against packets from `tools/beam.js`; the camera in `BeamView.swift` was not.
 
 Open the colour codes page on a computer, find "A code that moves" and press Start.
 
@@ -189,6 +207,8 @@ Open `site/color/index.html` on a computer and scroll to "A code that isn't a QR
 | D13 | Take a screenshot of a code on the computer, send it to the phone, and open it with the photo button | The found screen names the nano app. This tests the reader without the camera. |
 
 Write down for each of D1 to D6 what happened: the line that starts with `S` on the camera screen after it opened (close the nano app to see it), or the code under the card.
+
+On 22 December 2026 a 5 KB game in a dense code 105 cells across, at 6 bits a cell, did not read on a phone. The error code was not noted.
 
 ### The codes under the cards
 

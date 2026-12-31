@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset=utf-8><title>Hoops</title><meta name=icon content=⛹️‍♀️><meta name=theme-color content=#421><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#421;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.hoops||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.hoops=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+B(0,H-60,W,60,'#a63')
+if(on){if(b.f){for(let i=4;i--;){let f=e/4;b.v+=1500*f;b.x+=b.u*f;let y=b.y;b.y+=b.v*f
+for(let X of[hx-32,hx+32]){let a=b.x-X,c=b.y-hy,d=M.hypot(a,c);if(d<24&&b.v>-99){a/=d;c/=d;let n=b.u*a+b.v*c;if(n<0){b.u-=1.6*n*a;b.v-=1.6*n*c;b.r=1;S(200,.05)}b.x=X+a*24;b.y=hy+c*24}}
+if(y<hy&&b.y>=hy&&M.abs(b.x-hx)<30&&!b.g){b.g=1;sk++;let p=(b.r?1:2)*(sk>2?2:1);sc+=p;ms=(b.r?'In! +':'Swish! +')+p;S(700,.2)}
+if(b.x<20&&b.u<0||b.x>W-20&&b.u>0)b.u*=-.7}
+if(b.y>H-60){if(!b.g){sk=0;ms='Missed';if(!--hp)E('Three misses')}if(on)nb()}}
+if(sc>9)hx=W/2+M.sin(n/1400)*M.min(100,sc*3)}
+B(hx-50,hy-84,100,74,'#fff');x.strokeStyle='#f52';x.lineWidth=4;x.strokeRect(hx-20,hy-52,40,30)
+x.strokeStyle='#fffa';x.lineWidth=2;x.beginPath();for(let i=0;i<5;i++){x.moveTo(hx-32+i*16,hy);x.lineTo(hx-20+i*10,hy+42)}x.stroke()
+if(sk>2)T('🔥',hx,hy+44,40)
+T('🏀',b.x,b.y+15,42);B(hx-34,hy-3,68,6,'#f52')
+if(P&&on&&!b.f){let[u,v]=am();for(let i=1;i<7;i++){let t=i*.07;C(b.x+u*t,b.y+v*t+750*t*t,3,'#fff9')}}
+T(sc,W/2,150,30);T('🏀'.repeat(hp),W-50,148,16);T(ms,W/2,H-22,18)
+if(!on)Z('Pull back, aim and let go.','No rim counts double.','Three in a row sets the net on fire.')}
+let hx=195,hy=300,b={x:195,y:650},hp=3,sk=0,ms='',P,Q
+let nb=()=>{b={x:60+R()*(W-120),y:H-150-R()*90}}
+let am=()=>[(P[0]-Q[0])*7,(P[1]-Q[1])*9]
+let N=()=>{hx=W/2;hy=H*.36;sc=sk=0;hp=3;ms='';nb();on=1}
+onpointerdown=e=>{if(!on)return l>wt&&N();P=Q=[e.clientX,e.clientY]}
+onpointermove=e=>Q=[e.clientX,e.clientY]
+onpointerup=()=>{if(P&&on&&!b.f){let[u,v]=am();if(v<-300){b.u=u;b.v=M.max(-1500,v);b.f=1;S(260,.08)}}P=0}
+F(0)</script>

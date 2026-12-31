@@ -6,8 +6,9 @@ const { chromium } = require('playwright');
 const apps = path.join(__dirname, '..', 'apps');
 const only = process.argv.slice(2).map(n => n.replace(/\.html$/, ''));
 // Named apps are tested even before they're in the catalog.
-const files = only.length ? only.map(n => `${n}.html`)
-  : JSON.parse(fs.readFileSync(path.join(apps, 'catalog.json'), 'utf8')).map(a => a.file);
+const plus = JSON.parse(fs.readFileSync(path.join(apps, 'plus.json'), 'utf8')).map(a => `color/${a.file}`);
+const files = only.length ? only.map(n => fs.existsSync(path.join(apps, `${n}.html`)) ? `${n}.html` : `color/${n}.html`)
+  : JSON.parse(fs.readFileSync(path.join(apps, 'catalog.json'), 'utf8')).map(a => a.file).concat(plus);
 const TOP = 120; // Mini Reader's Close button sits here.
 
 // Makes localStorage throw, as it does when storage is switched off.

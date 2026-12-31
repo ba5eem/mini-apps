@@ -42,8 +42,9 @@ final class Hardware: NSObject {
     /// Asks the person, and returns their answer.
     var consent: (Sensor) async -> Bool = { _ in false }
 
-    private lazy var locationManager = CLLocationManager()
-    private lazy var altimeter = CMAltimeter()
+    /// Made the first time a nano app asks, so closing one that never did makes neither.
+    private var locationManager: CLLocationManager?
+    private var altimeter: CMAltimeter?
     private var lastAltitude: CMAltitudeData?
     private var nfcSession: NFCTagReaderSession?
     private var nfcReply: CheckedContinuation<String, any Error>?
@@ -64,9 +65,12 @@ final class Hardware: NSObject {
     /// Called when the nano app closes, so nothing keeps running behind it.
     func stop() {
         _ = try? setTorch(false)
-        locationManager.stopUpdatingLocation()
-        altimeter.stopRelativeAltitudeUpdates()
-        nfcSession?.invalidate()
+        locationManager?.stopUpdatingLocation()
+        altimeter?.stopRelativeAltitudeUpdates()
+        // The page that asked for a sticker gets an answer even if it closes first.
+        let session = nfcSession
+        finishSticker(.failure(Failure("No sticker read.")))
+        session?.invalidate()
     }
 
     private func require(_ sensor: Sensor) async throws {
@@ -105,6 +109,8 @@ final class Hardware: NSObject {
 
     private func location() async throws -> [String: Any] {
         try await require(.location)
+        let locationManager = self.locationManager ?? CLLocationManager()
+        self.locationManager = locationManager
         if locationManager.authorizationStatus == .notDetermined { locationManager.requestWhenInUseAuthorization() }
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
         for _ in 0..<150 {
@@ -146,13 +152,18 @@ final class Hardware: NSObject {
     private func altitude() async throws -> [String: Any] {
         guard CMAltimeter.isRelativeAltitudeAvailable() else { throw Failure("This iPhone has no air pressure sensor.") }
         try await require(.altitude)
+        if [.denied, .restricted].contains(CMAltimeter.authorizationStatus()) {
+            throw Failure("Motion & Fitness is off for Bitzy. Turn it on in Settings.")
+        }
+        let altimeter = self.altimeter ?? CMAltimeter()
+        self.altimeter = altimeter
         if lastAltitude == nil {
             altimeter.startRelativeAltitudeUpdates(to: .main) { [weak self] data, _ in
                 if let data { self?.lastAltitude = data }
             }
         }
         for _ in 0..<150 {
-            if CMAltimeter.authorizationStatus() == .denied { throw Failure("Motion & Fitness is off for Bitzy. Turn it on in Settings.") }
+            if [.denied, .restricted].contains(CMAltimeter.authorizationStatus()) { throw Failure("Motion & Fitness is off for Bitzy. Turn it on in Settings.") }
             if let data = lastAltitude {
                 return ["meters": data.relativeAltitude.doubleValue, "hPa": data.pressure.doubleValue * 10]
             }
@@ -167,11 +178,15 @@ final class Hardware: NSObject {
     private func readSticker() async throws -> String {
         guard NFCTagReaderSession.readingAvailable else { throw Failure("This iPhone can’t read NFC stickers.") }
         guard nfcReply == nil else { throw Failure("Already scanning.") }
+        // Without a session nothing would ever answer, so make sure there is one before waiting.
+        guard let session = NFCTagReaderSession(pollingOption: .iso14443, delegate: self, queue: .main) else {
+            throw Failure("Couldn’t start the NFC reader. Try again.")
+        }
+        session.alertMessage = "Hold the top of your iPhone near the sticker."
         return try await withCheckedThrowingContinuation { reply in
             nfcReply = reply
-            nfcSession = NFCTagReaderSession(pollingOption: .iso14443, delegate: self, queue: .main)
-            nfcSession?.alertMessage = "Hold the top of your iPhone near the sticker."
-            nfcSession?.begin()
+            nfcSession = session
+            session.begin()
         }
     }
 

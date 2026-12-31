@@ -1,0 +1,37 @@
+<!DOCTYPE html><meta charset=utf-8><title>Word Groups</title><meta name=icon content=👪><meta name=theme-color content=#364><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#364;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:372px;margin:12px auto}#g button{height:62px;padding:0;font-size:13px}#g .s{background:#fff;color:#243}#g div{grid-column:1/5;border-radius:10px;padding:9px;color:#123;font-size:14px}#a button{margin:4px}</style><b id=t></b><div id=g></div><p id=m></p><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let D=`Planets:Mars Venus Saturn Earth Neptune
+Metals:Iron Gold Copper Zinc Tin
+Card games:Bridge Poker Snap Rummy Hearts
+Things with keys:Piano Map Laptop Car Lock
+Shades of blue:Navy Sky Teal Royal Baby
+___ ball:Foot Snow Base Eye Basket
+Dances:Tango Salsa Waltz Swing Tap
+Parts of a tree:Root Bark Trunk Branch Leaf
+Dog sounds:Woof Growl Whine Yap Howl
+Kinds of bean:Kidney Jelly Coffee Broad Green
+Things that spin:Top Wheel Planet Record Fan
+Money:Dollar Peso Yen Pound Euro
+Body parts:Hand Nose Chest Shin Heel
+In a kitchen:Oven Sink Kettle Fridge Ladle
+Kinds of bread:Rye Pita Naan Bagel Sourdough
+Fire___:Fly Work Place Man Wall
+Sea creatures:Squid Crab Seal Whale Shrimp
+Big cats:Lion Tiger Jaguar Leopard Puma
+Tools:Saw Drill Hammer Plane File
+Kinds of cloud:Storm Rain Mushroom Cirrus Cumulus
+Fruit:Date Lime Peach Mango Plum
+Hats:Beret Bowler Cap Fedora Beanie
+Cheeses:Brie Feta Cheddar Gouda Edam
+Say quietly:Whisper Murmur Mumble Mutter Hush
+Trees:Oak Ash Elm Pine Maple
+Board games:Chess Go Risk Clue Checkers`.split('\n').map(l=>{let[n,w]=l.split(':');return[n,w.split(' ')]}),q,w,s,dn,er,ov,st=sv('wordgroups')||0
+let sh=a=>{for(let i=a.length;i--;)a.push(a.splice(R(i+1),1)[0]);return a}
+let N=()=>{do{q=sh([...D]).slice(0,4).map(([n,w])=>[n,sh([...w]).slice(0,4)]);w=sh(q.flatMap(g=>g[1]))}while(new Set(w).size<16);s=[];dn=[];er=4;ov=0;m.textContent='Find four words that belong together.';dr()}
+let go=()=>{if(s.length<4)return m.textContent='Pick four words';let c=q.map(g=>g[1].filter(x=>s.includes(x)).length),i=c.indexOf(4);if(i>=0){dn.push(i);w=w.filter(x=>!s.includes(x));s=[];S(700,.2);m.textContent='Yes!';if(dn.length>3){ov=1;sv('wordgroups',++st);m.textContent='All four! In a row: '+st}}else{er--;S(140,.2);m.textContent=c.includes(3)?'One away…':'Not a group';if(!er){ov=1;st=0;sv('wordgroups',0);q.map((_,i)=>dn.includes(i)||dn.push(i));w=[];s=[];m.textContent='Out of guesses. Here they are.'}}dr()}
+let dr=()=>{t.textContent='Guesses left '+'●'.repeat(er);g.replaceChildren();dn.map(i=>$(g,'<b>'+q[i][0]+'</b><br>'+q[i][1].join(', ')).style.background=['#fd6','#8d8','#8cf','#e9d'][i]);w.map(x=>$(g,x,()=>{s.includes(x)?s.splice(s.indexOf(x),1):s.length<4&&s.push(x);dr()},s.includes(x)?'s':''))
+a.replaceChildren();if(ov)return $(a,'New puzzle',N);$(a,'Shuffle',()=>{sh(w);dr()});$(a,'Clear',()=>{s=[];dr()});$(a,'Guess',go)}
+N()</script>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset=utf-8><title>Bug Column</title><meta name=icon content=♏><meta name=theme-color content=#121><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#121;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.bugcolumn||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.bugcolumn=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+z=W/15;rows=(H-190)/z|0
+if(on){fr-=e;if(fr<0){fr=.16;b.push([px,H-60])}
+if((tk-=e)<0){tk=M.max(.05,.13-lv*.01);for(let s of g){let X=s.x+s.d;if(X>14&&s.d>0||X<0&&s.d<0||s.x>=0&&m[s.y*15+X]){s.d*=-1;if(s.y>=rows-1)s.v=-1;if(s.y<rows-5)s.v=1;s.y+=s.v}else s.x=X}}
+b=b.filter(o=>{o[1]-=700*e;let X=o[0]/z|0,Y=(o[1]-130)/z|0,i=Y*15+X,s=g.find(s=>s.x==X&&s.y==Y);if(o[1]<130)return
+if(s){g=g.filter(o=>o!=s);m[i]=3;sc+=10;S(500,.05);return}
+if(m[i]){m[i]--;sc++;S(200,.03);return}return 1})
+if((sp.t-=e)<0){sp.x+=sp.u*e;sp.y+=M.sin(n/170)*330*e;if(M.hypot(sp.x-px,sp.y-H+50)<24)E('The spider got you');if(sp.x<-30||sp.x>W+30)ns()}
+b=b.filter(o=>{if(sp.t<0&&M.hypot(sp.x-o[0],sp.y-o[1])<24){sc+=50;S(700,.1);ns();return}return 1})
+if(g.some(s=>M.hypot((s.x+.5)*z-px,s.y*z+130+z/2-H+50)<z*.8))E('The bug got you')
+if(!g.length){lv++;S(700,.3);wave()}}
+for(let i in m)if(m[i])T('🍄',(i%15+.5)*z,130+((i/15|0)+.85)*z,z*(.5+m[i]*.12))
+g.map((s,i)=>{C((s.x+.5)*z,130+(s.y+.5)*z,z*.46,i?'#7d4':'#f64');C((s.x+.5+s.d*.2)*z,130+(s.y+.35)*z,z*.1,'#000')})
+if(on&&sp.t<0)T('🕷️',sp.x,sp.y+10,30);b.map(o=>B(o[0]-2,o[1],4,14,'#fff'));B(px-14,H-56,28,14,'#6cf');B(px-3,H-68,6,14,'#6cf')
+T(sc,W/2,112+0,26)
+if(!on)Z('Slide to move. It fires by itself.','Every hit splits the bug','and leaves a mushroom.')}
+let z,rows=9,m={},g=[],b=[],px=195,fr=0,tk=0,lv=0
+let sp,ns=()=>{let d=R()<.5?1:-1;sp={x:d>0?-20:W+20,y:H-110,u:d*(90+lv*20),t:M.max(1,5-lv)}}
+let wave=()=>{g=[...Array(9+lv)].map((_,i)=>({x:-1-i,y:0,d:1,v:1}))}
+let N=()=>{m={};b=[];sc=lv=0;for(let i=26;i--;)m[15+R()*15*(rows-5)|0]=3;ns();wave();on=1}
+onpointerdown=e=>{if(!on)return l>wt&&N();px=e.clientX}
+onpointermove=e=>px=M.max(14,M.min(W-14,e.clientX))
+F(0)</script>

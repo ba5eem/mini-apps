@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><title>Top-Down Grand Prix</title><meta name=icon content=🚔><meta name=theme-color content=#264><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#264;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.grandprix||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.grandprix=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+if(on){let r=M.hypot(X,Y),q=M.atan2(Y,X),of=M.abs(r-rd(q))>62,s=1.9;v+=((of?90:310)-v)*e*(of?3:.8);a+=st*e*s*M.min(1,v/120);X+=M.cos(a)*v*e;Y+=M.sin(a)*v*e
+let w=M.atan2(Y,X),f=w-q;if(f>3)f-=6.283;if(f<-3)f+=6.283;pr+=f;tm+=e
+if(tm*10>rec.length)rec.push([X|0,Y|0,a])
+if(M.abs(st)&&v>250)sk.push([X,Y]);if(sk.length>300)sk.shift()
+if(pr>6.283*(lp+1)){lt=tm;lp++;S(800,.3);if(!bl||lt<bl){bl=lt;gh=rec}rec=[];tm=0;if(lp>2){hi=hi||1e9;tot+=lt;sc=M.round(tot*10)/10;let h=M.min(hi,sc);E('Finished in '+sc+' s');hi=h;try{localStorage.grandprix=h}catch(e){}}else tot+=lt}}
+x.save();x.translate(W/2-X,H*.55-Y);for(let[w,o]of[[136,'#eee'],[124,'#556']]){x.strokeStyle=o;x.lineWidth=w;x.beginPath();for(let i=0;i<6.3;i+=.03)x.lineTo(rd(i)*M.cos(i),rd(i)*M.sin(i));x.closePath();x.stroke()}
+B(rd(0)-62,-6,124,12,'#fff');sk.map(s=>B(s[0]-2,s[1]-2,4,4,'#0005'))
+let car=(X,Y,a,o)=>{x.save();x.translate(X,Y);x.rotate(a);B(-17,-10,34,20,'#111');B(-20,-7,40,14,o);B(2,-5,8,10,'#def');x.restore()}
+let q=gh&&gh[tm*10|0];if(q&&on)car(...q,'#fff6');car(X,Y,a,'#e33');x.restore()
+if(on){T('Lap '+(lp+1)+' of 3',W/2,144,20);T(tm.toFixed(1)+(bl?'   Best lap '+bl.toFixed(1):''),W/2,168,16)}
+else{sc=sc||0;Z('Hold left or right to steer.','Stay on the road for three laps.','Your best lap comes back as a ghost.','Lower is better.')}}
+let rd=t=>620+150*M.sin(t*2)+90*M.sin(t*3+1)+40*M.cos(t*5)
+let X=rd(0),Y=0,a=1.6,v=0,st=0,pr=0,lp=0,tm=0,tot=0,bl,lt,gh,rec=[],sk=[]
+let N=()=>{X=rd(0);Y=v=st=pr=lp=tm=tot=0;a=1.4;rec=[];sk=[];on=1}
+onpointerdown=e=>{if(!on)return l>wt&&N();st=e.clientX>W/2?1:-1}
+onpointerup=onpointercancel=()=>st=0
+F(0)</script>

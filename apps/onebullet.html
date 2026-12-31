@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset=utf-8><title>One Bullet</title><meta name=icon content=💀><meta name=theme-color content=#c96><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#c96;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.onebullet||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.onebullet=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+z=M.min((W-16)/9,(H-200)/14);ox=(W-z*9)/2;oy=172;B(ox,oy,z*9,z*14,'#eb8')
+w.map(i=>B(ox+i%9*z,oy+(i/9|0)*z,z,z,'#853'))
+if(b){for(let i=8;i--;){if(!b)break;for(let j of[0,1]){b[j]+=b[j+2]*e*2;let X=b[0]|0,Y=b[1]|0;if(b[0]<0||b[1]<0||X>8||Y>13||w.includes(Y*9+X)){b[j]-=b[j+2]*e*2;b[j+2]*=-1;S(300,.03);if(++bn>9){p=[b[0],b[1]];b=0;if(!g.length)mk();else if(!--sh)E('Out of shots');break}}}
+if(b)g=g.filter(q=>{let h=M.hypot(q[0]-b[0],q[1]-b[1])<.55;if(h){sc+=10*++cb;S(500+cb*90,.12)}return!h})}
+if(b)C(ox+b[0]*z,oy+b[1]*z,5,'#222')}
+g.map(q=>T('🥷',ox+q[0]*z,oy+(q[1]+.35)*z,z*.9))
+if(p){T('🤠',ox+p[0]*z,oy+(p[1]+.35)*z,z*.9);if(a&&!b){let X=p[0],Y=p[1];for(let i=1;i<9;i++)C(ox+(X+M.cos(a)*i*.45)*z,oy+(Y+M.sin(a)*i*.45)*z,2.5,'#222')}}
+T(sc,W/2,146,28);T('Room '+lv+'   Shots '+sh,W/2,165,13,'#421')
+if(!on)Z('Drag to aim, let go to fire.','The bullet bounces nine times.','You run to wherever it stops.','Three shots for each room.')}
+let z,ox,oy,w=[],g=[],p,b,bn,cb,a,sh=3,lv=0
+let mk=()=>{lv++;sh=3;w=[];g=[];p=[4.5,12.5];for(let i=5+lv%5;i--;)w.push(9+R()*90|0);while(g.length<M.min(7,2+lv/2|0)){let i=R()*99|0;if(!w.includes(i)&&!g.some(q=>(q[1]|0)*9+(q[0]|0)==i))g.push([i%9+.5,(i/9|0)+.5])}}
+let N=()=>{sc=lv=b=0;on=1;mk()}
+let am=e=>a=M.atan2(e.clientY-oy-p[1]*z,e.clientX-ox-p[0]*z)
+let dn
+onpointerdown=e=>{if(!on)return l>wt&&N();if(!b){dn=1;am(e)}}
+onpointermove=e=>dn&&am(e)
+onpointerup=()=>{if(dn&&on&&!b){b=[...p,M.cos(a),M.sin(a)];bn=cb=0;S(900,.05)}dn=a=0}
+F(0)</script>

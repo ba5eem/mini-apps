@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fog Signals</title><meta name=icon content=👨‍✈️><meta name=theme-color content=#567><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#567;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:340px;margin:10px auto}#g button{aspect-ratio:1;padding:0;min-height:0;font-size:24px;border-radius:5px;background:#79a}#g .m{outline:3px solid #fd4;outline-offset:-3px}#c{background:#0004;border-radius:10px;padding:8px;max-width:330px;margin:auto;min-height:66px}#a button{margin:4px;min-width:74px}</style><b id=t></b><div id=g></div><div id=c></div><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let n=7,D={North:-7,South:7,West:-1,East:1},r,h,s,mk,mv,ov,lv,sc,hi=sv('fogsignals')||0,ms
+let to=(i,d)=>{let j=i+D[d];return(d=='West'&&i%n<1)||(d=='East'&&i%n>5)||j<0||j>48?-1:j}
+let see=i=>Object.keys(D).map(d=>{let j=to(i,d);return j<0?'shore':r[j]?'rocks':'open sea'})
+let dist=()=>{let d={[h]:0},q=[h];for(let i of q)for(let k in D){let j=to(i,k);if(j>=0&&!r[j]&&d[j]==null){d[j]=d[i]+1;q.push(j)}}return d}
+let ship=()=>{let d,o;do{r=[...Array(49)].map(()=>R(100)<16+lv*2);h=R(49);r[h]=0;d=dist();o=Object.keys(d).map(Number).filter(i=>d[i]>3)}while(o.length<8);s=o[R(o.length)];mv=d[s]+M.max(3,9-lv);mk={};ov=0;ms='A ship calls in the fog.';dr()}
+let say=()=>{let v=see(s),g={};Object.keys(D).map((d,i)=>(g[v[i]]=g[v[i]]||[]).push(d.toLowerCase()));return Object.keys(g).map(k=>k+' to the '+g[k].join(' and ')).join(', ')}
+let go=d=>{if(ov)return;let j=to(s,d);mv--;if(j<0){ms='“We’re against the shore, can’t go that way.”';S(200)}else if(r[j]){ov=2;s=j;ms='“'+d+'… we’ve hit the rocks!”';S(90,.7)}else{s=j;ms='“Gone '+d.toLowerCase()+'.”';S(330,.3);if(s==h){ov=1;sc+=10+mv;ms='“We see the harbor. Thank you!”';S(700,.5)}else if(mv<1){ov=2;ms='“We’re out of fuel…”'}}if(ov>1){hi=M.max(hi,sc);sv('fogsignals',hi)}dr()}
+let dr=()=>{t.textContent='Ship '+(lv+1)+' · Words left '+mv+' · Score '+sc+' · Best '+hi;g.replaceChildren();r.map((q,i)=>$(g,ov&&i==s?(ov>1?'💥':'🚢'):i==h?'⚓':q?'🪨':'',()=>{mk[i]=!mk[i];dr()},mk[i]?'m':''))
+c.innerHTML=ms+(ov?'':'<br>“'+say()[0].toUpperCase()+say().slice(1)+'.”');a.replaceChildren();if(ov)return $(a,ov>1?'New watch':'Next ship',ov>1?N:()=>{lv++;ship()});for(let d in D)$(a,d,()=>go(d));$(a,'<small>You can’t see the ship. Match what it sees to the map, then steer it to the anchor. Tap squares to mark them.</small>')}
+let N=()=>{lv=sc=0;ship()}
+N()</script>

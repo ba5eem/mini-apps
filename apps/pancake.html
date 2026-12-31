@@ -1,4 +1,4 @@
-<!DOCTYPE html><meta charset=utf-8><title>Pancake Flip</title><meta name=icon content=🥓><meta name=theme-color content=#1a1210><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1210;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+<!DOCTYPE html><meta charset=utf-8><title>Golden Flip</title><meta name=icon content=🥓><meta name=theme-color content=#1a1210><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#1a1210;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
 let x=c.getContext('2d'),k=devicePixelRatio,W,H,l=0,on=0,s=0,b=0,w=0,st=0,A,m='',I=0,P=Math.PI*2,M=Math,R=M.random
 try{b=+localStorage.pf||0}catch(e){}
 let S=(f,d,t='sine')=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain(),z=A.currentTime;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.2,z);g.gain.exponentialRampToValueAtTime(.001,z+d);o.connect(g).connect(A.destination);o.start();o.stop(z+d)}catch(e){}}

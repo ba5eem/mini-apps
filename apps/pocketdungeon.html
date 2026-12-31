@@ -1,0 +1,40 @@
+<!DOCTYPE html><meta charset=utf-8><title>Pocket Dungeon</title><meta name=icon content=🧙‍♂️><meta name=theme-color content=#112><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#112;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,W,H,A,s,on=0,l=0,wt=0,hi=0,z,ox,oy=180,P,lg='',w=11
+let r=n=>M.random()*n|0,I=[...'🪜👑🧪💰🔪👕'],K=[...'🐀🦇🐍👺💀👻👹🐉'],R=[1,-1,w,-w]
+try{hi=+localStorage.dungeon||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let at=i=>s.m.find(o=>o.i==i),D=(i,j)=>M.hypot(i%w-j%w,(i/w|0)-(j/w|0))
+let see=()=>s.t.map((_,i)=>D(i,s.i)<3.7&&(s.v[i]=1))
+let dig=()=>{let b=++s.f,i=s.i,n=64,f=[],p=()=>f.splice(r(f.length),1)[0];s.t=Array(143).fill(0);s.v=[];s.m=[];s.o={};s.t[i]=1
+while(n){let j=i+R[r(4)];if(j%w%10&&j>w&&j<132){i=j;n-=!s.t[j];s.t[j]=1}}
+s.t.map((v,j)=>v&&D(j,s.i)>3&&f.push(j))
+for(let v of[b>7?1:0,2,2,3,4+b%2])s.o[p()]=v
+for(n=2+b/2|0;n--;){let n=M.min(6,M.max(0,b-2+r(3)));s.m.push({i:p(),n,h:3+n*3})}
+if(b>7)s.m.push({i:p(),n:7,h:60});lg='Floor '+b;see()}
+let N=()=>{s={i:71,f:0,h:30,H:30,a:3,d:0,e:0,g:0};on=1;dig()}
+let E=v=>{on=0;wt=l+900;lg=v;s.g+=s.f*50;hi=M.max(hi,s.g);S(110,.6);try{localStorage.dungeon=hi}catch(e){}}
+let go=d=>{let j=s.i+d,o=at(j),v=s.o[j]
+if(o){S(260);o.z=1;if((o.h-=s.a+r(3)-1)<1){s.m=s.m.filter(m=>m!=o);s.g+=4+o.n*3;s.e+=2+o.n;if(s.e>=s.a*4){s.e=0;s.a++;s.H+=5;s.h=M.min(s.H,s.h+8);lg='You feel stronger'}}}
+else{if(!s.t[j])return
+s.i=j;if(v>=0){delete s.o[j];S(620,.15);if(!v)return dig();if(v<2){s.g+=500;return E('You found the crown!')}
+v<3?(s.h=M.min(s.H,s.h+15),lg='Healed'):v<4?(s.g+=9*s.f,lg='Gold'):v<5?lg='Attack '+ ++s.a:lg='Defense '+ ++s.d}}
+see()
+for(o of s.m){let a=s.i%w-o.i%w,b=(s.i/w|0)-(o.i/w|0),n=M.abs(a)+M.abs(b)
+if(n<6&&s.v[o.i])o.z=1
+if(n<2){s.h-=M.max(1,o.n+r(3)-s.d);S(130);if(s.h<1)return E('Killed by '+K[o.n])}
+else if(o.z)for(let d of M.abs(a)>M.abs(b)?[M.sign(a),M.sign(b)*w]:[M.sign(b)*w,M.sign(a)]){let j=o.i+d;if(d&&s.t[j]&&!at(j)){o.i=j;break}}}}
+let F=n=>{l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+z=M.min(W/w,(H-230)/13);ox=(W-z*w)/2
+let m=(f,i)=>T(f,ox+(i%w+.5)*z,oy+((i/w|0)+.76)*z,z*.68)
+if(s){s.t.map((v,i)=>{if(s.v[i]){x.fillStyle=v?i%2?'#445':'#556':'#224';x.fillRect(ox+i%w*z,oy+(i/w|0)*z,z+1,z+1);s.o[i]>=0&&m(I[s.o[i]],i)}})
+s.m.map(o=>s.v[o.i]&&m(K[o.n],o.i));m('🧙',s.i)
+T(`❤️ ${M.max(0,s.h)}/${s.H}   ⚔️ ${s.a}   🛡️ ${s.d}   💰 ${s.g}`,W/2,144,17);T(lg,W/2,168,15,'#fd8')}
+if(!on){x.fillStyle='#112d';x.fillRect(0,0,W,H);let y=H/2;T(s?lg:'Pocket Dungeon',W/2,y-80,28);T(s?`Score ${s.g}. Best ${hi}`:'Find the crown on floor 8.',W/2,y-44);T('Swipe to walk, or into a monster to hit it.',W/2,y-8);T('When you move, they move.',W/2,y+18);T('Tap to play',W/2,y+70,20,'#fd8')}}
+onpointerdown=e=>{if(on)P=[e.clientX,e.clientY];else if(l>wt)N()}
+onpointermove=e=>{if(!P||!on)return;let a=e.clientX-P[0],b=e.clientY-P[1];if(M.hypot(a,b)>32){P=[e.clientX,e.clientY];go(M.abs(a)>M.abs(b)?M.sign(a):M.sign(b)*w)}}
+onpointerup=()=>P=0
+F(0)</script>

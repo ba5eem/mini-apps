@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Idle Mine</title><meta name=icon content=👷‍♂️><meta name=theme-color content=#333><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#333;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#a{overflow:auto;touch-action:pan-y;max-height:46vh}#a button{display:block;width:100%;max-width:360px;margin:7px auto;text-align:left}#a small{float:right}#b{font-size:80px;width:170px;height:150px;background:#543;margin:10px}#a .n{opacity:.45}p{margin:4px;min-height:22px}</style><div id=t style="font-size:26px"></div><p id=m></p><button id=b></button><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let K=[['⛏️ Better pick',10,1],['👷 Miner',25,1],['🫏 Donkey',200,8],['🛤️ Rail cart',1500,50],['🧨 Dynamite crew',12e3,320],['🛢️ Drill',1e5,2200]]
+let q=sv('idlemine')||{g:0,e:0,n:[0,0,0,0,0,0],t:Date.now(),d:0}
+let f=v=>v<1e3?M.floor(v)+'':v<1e6?(v/1e3).toFixed(1)+'k':v<1e9?(v/1e6).toFixed(1)+' M':(v/1e9).toFixed(1)+' B'
+let ps=()=>K.reduce((s,c,i)=>s+(i?c[2]*q.n[i]:0),0)*(1+q.d*.5),tp=()=>(1+q.n[0]*(1+q.n[0]/4))*(1+q.d*.5)
+let cost=i=>M.ceil(K[i][1]*(i?1.15:1.5)**q.n[i]),nd=()=>1e4*20**q.d
+let add=v=>{q.g+=v;q.e+=v}
+let ROCK=['🪨','🥉','🥈','🥇','💎','👑']
+let tick=()=>{let n=Date.now(),s=M.max(0,M.min(28800,(n-q.t)/1e3));q.t=n;let v=ps()*s;add(v);if(s>60&&v>0)m.textContent='Your crew dug '+f(v)+' while you were away';sv('idlemine',q);dr()}
+let row,dr=()=>{t.textContent='💰 '+f(q.g);b.textContent=ROCK[M.min(5,q.d)];row.map((e,i)=>{let c=i<6?cost(i):nd();e.className=q.g<c?'n':'';e.innerHTML=i<6?K[i][0]+' × '+q.n[i]+'<small>'+f(c)+'</small>':'⬇️ Next level: all +50%, start over<small>'+f(c)+'</small>'})
+if(!m.textContent||/a second/.test(m.textContent))m.textContent=f(tp())+' a tap · '+f(ps())+' a second'}
+b.onclick=()=>{add(tp());S(180+R(60),.04);dr()}
+let buy=i=>{let c=i<6?cost(i):nd();if(q.g<c)return S(120);if(i<6){q.g-=c;q.n[i]++}else q={g:0,e:q.e,n:[0,0,0,0,0,0],t:Date.now(),d:q.d+1};S(600,.1);m.textContent='';sv('idlemine',q);dr()}
+row=[0,1,2,3,4,5,6].map(i=>$(a,'',()=>buy(i)))
+tick();setInterval(tick,1e3)</script>

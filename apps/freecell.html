@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>FreeCell</title><meta name=icon content=❤️><meta name=theme-color content=#164><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#164;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}.g{display:flex;justify-content:space-between;max-width:440px;margin:auto}.g div{flex:1;margin:0 1px;min-height:58px;border-radius:5px;background:#0003}.g button{display:block;width:100%;height:58px;min-height:0;padding:2px 0;border-radius:5px;background:#fff;border:1px solid #0006;line-height:1;font-size:17px;vertical-align:top;text-align:center}.g button:before{content:"";float:left}.g .r{color:#d22}.g .b{color:#112}.g .s{background:#fd6}#a{position:fixed;bottom:20px;left:0;right:0}#a button{margin:4px}</style><div class=g id=g style="margin-bottom:8px"></div><div class=g id=h></div><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let P,U=[],s,r=v=>v%13,u=v=>v/13|0,red=v=>u(v)%3>0,tp=i=>P[i][P[i].length-1]
+let sh=v=>['A',2,3,4,5,6,7,8,9,10,'J','Q','K'][r(v)]+'<br>'+'♠♥♦♣'[u(v)]+'\ufe0e'
+let seq=(p,i)=>p.slice(i).every((v,j,a)=>!j||r(a[j-1])==r(v)+1&&red(a[j-1])!=red(v))
+let room=j=>{let f=[8,9,10,11].filter(i=>!P[i].length).length+1,e=[0,1,2,3,4,5,6,7].filter(i=>!P[i].length&&i!=j).length;return f*2**e}
+let can=(a,i,b)=>{let p=P[a],v=p[i],n=p.length-i,t=tp(b);if(a==b)return 0;if(b<8)return n<=room(b)&&(t==null||r(t)==r(v)+1&&red(t)!=red(v));if(n>1)return 0;return b<12?t==null:t==null?!r(v):u(t)==u(v)&&r(v)==r(t)+1}
+let mo=(a,i,b,q)=>{q||U.push(JSON.stringify(P));P[b].push(...P[a].splice(i));S(b>11?600:300,.05)}
+let auto=()=>{for(let g=1;g;){g=0;let lo=M.min(...[12,13,14,15].map(i=>P[i].length));for(let a=0;a<12&&!g;a++){let v=tp(a);if(v!=null&&r(v)<=lo)for(let b=12;b<16;b++)if(can(a,P[a].length-1,b)){mo(a,P[a].length-1,b,1);g=1;break}}}}
+let tap=(a,i)=>{if(s){let[x,j]=s;s=0;if(x==a&&j==i){let b=[12,13,14,15].find(b=>can(a,i,b))??[0,1,2,3,4,5,6,7].find(b=>P[b].length&&can(a,i,b))??[8,9,10,11].find(b=>can(a,i,b));if(b!=null){mo(a,i,b);auto()}}else if(can(x,j,a)){mo(x,j,a);auto()}else if(i>=0&&a<12&&seq(P[a],i))s=[a,i]}else if(i>=0&&a<12&&seq(P[a],i))s=[a,i];dr()}
+let N=()=>{let q=[...Array(52).keys()];for(let i=52;i--;)q.push(q.splice(R(i+1),1)[0]);P=[...Array(16)].map(()=>[]);q.map((v,i)=>P[i%8].push(v));U=[];s=0;auto();dr()}
+let dr=()=>{sv('freecell',P);g.replaceChildren();h.replaceChildren();let mx=innerHeight-300
+P.map((p,a)=>{let e=$(a<8?h:g,'');e.onclick=()=>tap(a,p.length-1);if(a>7){let v=tp(a);if(a>11&&v==null)e.innerHTML='<br>⭐';if(v!=null)$(e,sh(v),q=>{q.stopPropagation();tap(a,p.length-1)},(red(v)?'r':'b')+(s&&s[0]==a?' s':''));return}
+let gp=M.min(30,(mx-58)/M.max(1,p.length-1));p.map((v,i)=>{let b=$(e,sh(v).replace('<br>',''),q=>{q.stopPropagation();tap(a,i)},(red(v)?'r':'b')+(s&&s[0]==a&&i>=s[1]?' s':''));if(i)b.style.marginTop=gp-58+'px';b.style.position='relative';b.style.paddingBottom='36px'})})
+a.replaceChildren();if(P.slice(12).every(p=>p.length>12))$(a,'You won!');$(a,'New game',N);$(a,'Undo',()=>{if(U[0]){P=JSON.parse(U.pop());s=0;dr()}})}
+P=sv('freecell');P?dr():N()</script>

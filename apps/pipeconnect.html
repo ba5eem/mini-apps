@@ -8,6 +8,6 @@ if(!o&&[1,2,4,8].includes(m)){X.fillStyle='#ffd43b';X.beginPath();X.arc(x,y,z/7,
 let b=sv('pb'+N);if(on.size==N*N&&!dn){dn=1;if(!b||mv<b)sv('pb'+N,b=mv)}t.textContent=(dn?'All flowing in '+mv+' turns!':'Turn pipes so water reaches every tap. '+on.size+'/'+N*N)+(b?' Best '+b:'')}
 let go=()=>{N=5+L;sv('pl',L);M=Array(N*N).fill(0);S=(N*N)>>1;let seen=new Set([S]),st=[S];while(st.length){let i=st[st.length-1],x=i%N,y=i/N|0,o=[0,1,2,3].filter(d=>{let a=x+dx[d],b=y+dy[d];return a>=0&&b>=0&&a<N&&b<N&&!seen.has(b*N+a)});if(!o.length){st.pop();continue}let d=o[Math.random()*o.length|0],j=(y+dy[d])*N+x+dx[d];M[i]|=1<<d;M[j]|=1<<(d+2)%4;seen.add(j);st.push(j)}
 M=M.map(m=>{for(let k=Math.random()*4|0;k--;)m=rot(m);return m});mv=dn=0;flow();on.size==N*N?go():draw()}
-c.onclick=e=>{if(dn)return;let r=c.getBoundingClientRect(),i=((e.clientY-r.top)/r.height*N|0)*N+((e.clientX-r.left)/r.width*N|0);if(M[i]==undefined)return;M[i]=rot(M[i]);mv++;try{navigator.vibrate(8)}catch(e){}draw()}
+c.onclick=e=>{if(dn)return;let r=c.getBoundingClientRect(),i=((e.clientY-r.top)/r.height*N|0)*N+((e.clientX-r.left)/r.width*N|0);if(M[i]==undefined)return;M[i]=rot(M[i]);mv++;if(self.mini)mini('buzz','light').catch(e=>0);draw()}
 n.onclick=go;x.onclick=()=>{L=(L+1)%4;go()}
 go()</script>

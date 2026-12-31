@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf-8><title>Five Dice</title><meta name=icon content=5️⃣><meta name=theme-color content=#621><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#621;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 3vw 24px;height:100dvh;box-sizing:border-box;font:600 16px system-ui;display:flex;flex-direction:column;justify-content:space-between;text-align:center}h1{margin:0}button{font:inherit;color:#fff;border:0;border-radius:12px;background:#b52;height:50px}#t{display:grid;grid-template-columns:1fr 1fr;gap:5px}#t div{display:flex;justify-content:space-between;padding:1vh 10px;background:#0003;border-radius:8px}#t .o{background:#a42;color:#fd6}#d{display:flex;justify-content:space-between}#d div{width:17vw;font-size:14vw;line-height:17vw;border-radius:12px;background:#fff;color:#421}#d .k{background:#fd6}</style><h1 id=h></h1><div id=t></div><div id=m></div><div id=d></div><button id=b></button><script>
+let A,D,K,n,C,hi=0,M=Math
+let L='Ones,Twos,Threes,Fours,Fives,Sixes,Three alike,Four alike,Full house,Run of four,Run of five,Five alike,Anything'.split(',')
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sum=a=>a.reduce((x,y)=>x+(y||0),0)
+let val=i=>{let c=[0,1,2,3,4,5,6].map(v=>D.filter(d=>d==v).length),m=M.max(...c),t=sum(D),r=c.map(v=>v?1:0).join('');return i<6?c[i+1]*(i+1):i<8?m>i-4?t:0:i<9?c.includes(3)&&c.includes(2)||m>4?25:0:i<10?r.includes(1111)?30:0:i<11?r.includes(11111)?40:0:i<12?m>4?50:0:t}
+let up=()=>sum(C.slice(0,6)),end=()=>!C.includes(null)
+let show=()=>{let s=sum(C)+(up()>62?35:0);if(end()&&s>hi)hi=s
+try{localStorage.dice=JSON.stringify([hi,D,K,n,C])}catch(e){}
+h.textContent=s;t.innerHTML='';d.innerHTML=''
+for(let i of[0,6,1,7,2,8,3,9,4,10,5,11,13,12]){let e=document.createElement('div'),o=C[i]===null&&n<3;e.innerHTML=(L[i]||'Bonus at 63')+`<b>${i>12?up():C[i]??(o?val(i):'')}</b>`;if(o){e.className='o';e.onclick=()=>{C[i]=val(i);n=3;K=[];S(500,.2);show()}}t.append(e)}
+D.map((v,i)=>{let e=document.createElement('div');e.textContent='⚀⚁⚂⚃⚄⚅'[v-1];if(K[i])e.className='k';e.onclick=()=>{if(n%3){K[i]=!K[i];S(400,.04);show()}};d.append(e)})
+m.textContent=end()?'Best '+hi:n>2?'Best '+hi+'. Roll to begin the turn.':n?'Tap dice to keep them, or pick a box.':'Pick a box.'
+b.textContent=end()?'Play again':n?`Roll (${n} left)`:'Pick a box'}
+let N=()=>{D=[1,2,3,4,5];K=[];n=3;C=Array(13).fill(null)}
+b.onclick=()=>{if(end())N();else if(n){n--;D=D.map((v,i)=>K[i]?v:1+M.random()*6|0);S(200)}show()}
+N();try{[hi,D,K,n,C]=JSON.parse(localStorage.dice)}catch(e){}
+show()</script>

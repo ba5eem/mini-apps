@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset=utf-8><title>Klondike</title><meta name=icon content=🫅><meta name=theme-color content=#152><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#152;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}button{position:fixed;bottom:26px;left:5%;width:43%;height:46px;border:0;border-radius:12px;background:#274;color:#fff;font:600 16px system-ui}#u{left:52%}</style><canvas id=c></canvas><button id=b>New game</button><button id=u>Undo</button><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,W,H,A,P,U=[],d,l=0,w,h,ps=[],won,ty,at=0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let R=v=>(v&63)%13,s=v=>(v&63)/13|0,red=v=>s(v)%3>0
+let sv=()=>{try{localStorage.cards=JSON.stringify(P)}catch(e){}}
+let N=()=>{let q=[...Array(52).keys()];for(let i=52;i--;)q.push(...q.splice(M.random()*(i+1),1))
+P=[...Array(13)].map((_,i)=>i<7?q.splice(0,i+1):[]);P.map((p,i)=>i<7&&(p[i]+=64));P[11]=q;sv()}
+let snap=()=>U.push(JSON.stringify(P))
+let can=(v,i,n)=>{let p=P[i],t=p[p.length-1];return i<7?p.length?t>63&&red(t)!=red(v)&&R(t)==R(v)+1:R(v)==12:i<11&&n<2&&(p.length?s(t)==s(v)&&R(v)==R(t)+1:R(v)<1)}
+let mo=(a,i,b)=>{snap();P[b].push(...P[a].splice(i));let p=P[a],t=p.length-1;if(a<7&&p[t]<64)p[t]+=64;S(b>6?600:300);sv()}
+let draw=()=>{let a=P[11],b=P[12];snap();if(a.length)b.push(a.pop()+64);else while(b.length)a.push(b.pop()-64);S(240);sv()}
+let co=i=>8+i*(w+5)
+let pos=(p,i)=>{if(p<7){let a=P[p],n=a.filter(v=>v<64).length,g=M.min(h*.32,(H-90-ty-h-n*9)/M.max(1,a.length-n-1));return[co(p),ty+M.min(i,n)*9+M.max(0,i-n)*g]}
+return[co(p<11?p-7:p<12?6:5),130]}
+let card=(X,Y,v)=>{x.fillStyle=v>63?'#fff':'#36a';x.strokeStyle='#0006';x.fillRect(X,Y,w,h);x.strokeRect(X,Y,w,h);if(v<64)return
+let o=red(v)?'#d23':'#112',u='♠♥♦♣'[s(v)]+'\ufe0e';T(['A',2,3,4,5,6,7,8,9,10,'J','Q','K'][R(v)],X+w*.28,Y+w*.38,w*.4,o);T(u,X+w*.76,Y+w*.36,w*.34,o)}
+let F=n=>{l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+w=M.max(9,M.min((W-46)/7,(H-220)/6));h=w*1.42;ty=146+h;won=P.every((p,i)=>i>6&&i<11||!p[0])
+P.map((p,i)=>{let q=i<7?[co(i),ty]:pos(i);x.fillStyle='#0003';x.fillRect(...q,w,h)})
+let L=[];P.map((p,a)=>p.map((v,i)=>{let t=pos(a,i),o=v&63,q=ps[o]=ps[o]||[co(6),130],b=d&&d.a==a&&i>=d.i;if(b)t=[d.X-d.u,d.Y-d.v+(i-d.i)*h*.32]
+for(let j of[0,1])q[j]+=(t[j]-q[j])*(b||.3);if(a<7||i>p.length-3)L.push([b?2:M.hypot(t[0]-q[0],t[1]-q[1])>2?1:0,...q,v])}))
+L.sort((a,b)=>a[0]-b[0]).map(o=>card(o[1],o[2],o[3]))
+if(won)T('You won!',W/2,H/2,40)
+else if(!d&&n>at&&!P[11].length&&P[12].length<2&&P.every((p,i)=>i>6||p.every(v=>v>63))){at=n+110;for(let a of[0,1,2,3,4,5,6,12]){let i=P[a].length-1,b=i>=0&&[7,8,9,10].find(b=>can(P[a][i],b,1));if(b){mo(a,i,b);break}}}}
+c.onpointerdown=e=>{let X=e.clientX,Y=e.clientY;
+for(let a=13;a--;)for(let i=M.max(P[a].length,a==11);i--;){let q=pos(a,i);if(X>=q[0]-2&&X<=q[0]+w+3&&Y>=q[1]&&Y<=q[1]+h){if(a==11)return draw();if(P[a][i]>63)d={a,i,X,Y,x:X,y:Y,u:X-q[0],v:Y-q[1]};return}}}
+onpointermove=e=>{if(d){d.X=e.clientX;d.Y=e.clientY}}
+onpointerup=()=>{if(!d)return;let{a,i}=d,v=P[a][i],n=P[a].length-i,j
+if(M.hypot(d.X-d.x,d.Y-d.y)<9)j=[7,8,9,10,0,1,2,3,4,5,6].find(b=>b!=a&&(a<7||a>10||b<7)&&can(v,b,n))
+else{j=M.max(0,M.min(6,(d.X-d.u+w/2-8)/(w+5)|0));if(d.Y-d.v+h/2<ty)j=[7,8,9,10].find(b=>can(v,b,n))}
+d=0;j>=0&&j!=a&&can(v,j,n)&&mo(a,i,j)}
+b.onclick=()=>{snap();N()}
+u.onclick=()=>{if(U[0]){P=JSON.parse(U.pop());sv()}}
+try{P=JSON.parse(localStorage.cards)}catch(e){}
+P||N();F(0)</script>

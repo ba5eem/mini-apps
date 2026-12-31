@@ -14,6 +14,26 @@ Scan one with Bitzy, and it's on your iPhone. No download, no server and no inte
 
 Every picture opens the library, where you can scan the app's code.
 
+**Plus**
+
+Bigger games, with levels, power-ups, saved scores and sound. They are library games rebuilt, at 2 to 3 KB, so their codes are in colour, which is still an experiment: only Bitzy can read them, and not every one has been read by a real iPhone. The game each came from has an ordinary code.
+
+<!--plus-->
+<table><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#orbit-plus"><img src="apps/previews/orbit-plus.jpg" width="110" alt="Orbit Plus"></a><br><b>Orbit Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#stack-plus"><img src="apps/previews/stack-plus.jpg" width="110" alt="Stack Plus"></a><br><b>Stack Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#flap-plus"><img src="apps/previews/flap-plus.jpg" width="110" alt="Flap Plus"></a><br><b>Flap Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#snake-plus"><img src="apps/previews/snake-plus.jpg" width="110" alt="Snake Plus"></a><br><b>Snake Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#bricks-plus"><img src="apps/previews/bricks-plus.jpg" width="110" alt="Bricks Plus"></a><br><b>Bricks Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#invaders-plus"><img src="apps/previews/invaders-plus.jpg" width="110" alt="Sky Defense Plus"></a><br><b>Sky Defense Plus</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dropblocks-plus"><img src="apps/previews/dropblocks-plus.jpg" width="110" alt="Drop Blocks Plus"></a><br><b>Drop Blocks Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#runner-plus"><img src="apps/previews/runner-plus.jpg" width="110" alt="Runner Plus"></a><br><b>Runner Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#merge-plus"><img src="apps/previews/merge-plus.jpg" width="110" alt="Doubles Plus"></a><br><b>Doubles Plus</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#mines-plus"><img src="apps/previews/mines-plus.jpg" width="110" alt="Mines Plus"></a><br><b>Mines Plus</b></td>
+</tr></table>
+<!--/plus-->
+
 **Games**
 
 <table><tr>
@@ -691,6 +711,76 @@ Every picture opens the library, where you can scan the app's code.
 </tr><tr>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#railswitch"><img src="apps/previews/railswitch.jpg" width="110" alt="Rail Switch"></a><br><b>Rail Switch</b></td>
 <td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dash"><img src="apps/previews/dash.jpg" width="110" alt="Dash Line"></a><br><b>Dash Line</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fruitmerge"><img src="apps/previews/fruitmerge.jpg" width="110" alt="Fruit Merge"></a><br><b>Fruit Merge</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#blockfit"><img src="apps/previews/blockfit.jpg" width="110" alt="Block Fit"></a><br><b>Block Fit</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#gemswap"><img src="apps/previews/gemswap.jpg" width="110" alt="Gem Swap"></a><br><b>Gem Swap</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#klondike"><img src="apps/previews/klondike.jpg" width="110" alt="Klondike"></a><br><b>Klondike</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#hillrider"><img src="apps/previews/hillrider.jpg" width="110" alt="Hill Rider"></a><br><b>Hill Rider</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#rocksplitter"><img src="apps/previews/rocksplitter.jpg" width="110" alt="Rock Splitter"></a><br><b>Rock Splitter</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pocketdungeon"><img src="apps/previews/pocketdungeon.jpg" width="110" alt="Pocket Dungeon"></a><br><b>Pocket Dungeon</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pegshot"><img src="apps/previews/pegshot.jpg" width="110" alt="Peg Shot"></a><br><b>Peg Shot</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fivedice"><img src="apps/previews/fivedice.jpg" width="110" alt="Five Dice"></a><br><b>Five Dice</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#sungka"><img src="apps/previews/sungka.jpg" width="110" alt="Sungka"></a><br><b>Sungka</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#tomblizard"><img src="apps/previews/tomblizard.jpg" width="110" alt="Tomb Lizard"></a><br><b>Tomb Lizard</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#bugcolumn"><img src="apps/previews/bugcolumn.jpg" width="110" alt="Bug Column"></a><br><b>Bug Column</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#swoopbirds"><img src="apps/previews/swoopbirds.jpg" width="110" alt="Swoop Birds"></a><br><b>Swoop Birds</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#onebullet"><img src="apps/previews/onebullet.jpg" width="110" alt="One Bullet"></a><br><b>One Bullet</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fourwalls"><img src="apps/previews/fourwalls.jpg" width="110" alt="Four Walls"></a><br><b>Four Walls</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#rooftopdash"><img src="apps/previews/rooftopdash.jpg" width="110" alt="Rooftop Dash"></a><br><b>Rooftop Dash</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#looprunner"><img src="apps/previews/looprunner.jpg" width="110" alt="Loop Runner"></a><br><b>Loop Runner</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pairdrop"><img src="apps/previews/pairdrop.jpg" width="110" alt="Pair Drop"></a><br><b>Pair Drop</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#grandprix"><img src="apps/previews/grandprix.jpg" width="110" alt="Top-Down Grand Prix"></a><br><b>Top-Down Grand Prix</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#driftcircuit"><img src="apps/previews/driftcircuit.jpg" width="110" alt="Drift Circuit"></a><br><b>Drift Circuit</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#penaltyshootout"><img src="apps/previews/penaltyshootout.jpg" width="110" alt="Penalty Shootout"></a><br><b>Penalty Shootout</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#hoops"><img src="apps/previews/hoops.jpg" width="110" alt="Hoops"></a><br><b>Hoops</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#eightball"><img src="apps/previews/eightball.jpg" width="110" alt="Eight-Ball"></a><br><b>Eight-Ball</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pathtowers"><img src="apps/previews/pathtowers.jpg" width="110" alt="Path Towers"></a><br><b>Path Towers</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#lanedefense"><img src="apps/previews/lanedefense.jpg" width="110" alt="Lane Defense"></a><br><b>Lane Defense</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#islandkingdom"><img src="apps/previews/islandkingdom.jpg" width="110" alt="Island Kingdom"></a><br><b>Island Kingdom</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#roguetactics"><img src="apps/previews/roguetactics.jpg" width="110" alt="Rogue Tactics"></a><br><b>Rogue Tactics</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#dungeoncards"><img src="apps/previews/dungeoncards.jpg" width="110" alt="Dungeon Cards"></a><br><b>Dungeon Cards</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#diceknight"><img src="apps/previews/diceknight.jpg" width="110" alt="Dice Knight"></a><br><b>Dice Knight</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#deckclimber"><img src="apps/previews/deckclimber.jpg" width="110" alt="Deck Climber"></a><br><b>Deck Climber</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fallingforts"><img src="apps/previews/fallingforts.jpg" width="110" alt="Falling Forts"></a><br><b>Falling Forts</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#freecell"><img src="apps/previews/freecell.jpg" width="110" alt="FreeCell"></a><br><b>FreeCell</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#spider"><img src="apps/previews/spider.jpg" width="110" alt="Spider"></a><br><b>Spider</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#chess"><img src="apps/previews/chess.jpg" width="110" alt="Chess"></a><br><b>Chess</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#checkers"><img src="apps/previews/checkers.jpg" width="110" alt="Checkers"></a><br><b>Checkers</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#backgammon"><img src="apps/previews/backgammon.jpg" width="110" alt="Backgammon"></a><br><b>Backgammon</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#tinyfarm"><img src="apps/previews/tinyfarm.jpg" width="110" alt="Tiny Farm"></a><br><b>Tiny Farm</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#coffeerush"><img src="apps/previews/coffeerush.jpg" width="110" alt="Coffee Rush"></a><br><b>Coffee Rush</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#idlemine"><img src="apps/previews/idlemine.jpg" width="110" alt="Idle Mine"></a><br><b>Idle Mine</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#pocketcity"><img src="apps/previews/pocketcity.jpg" width="110" alt="Pocket City"></a><br><b>Pocket City</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fourlanebeat"><img src="apps/previews/fourlanebeat.jpg" width="110" alt="Four Lane Beat"></a><br><b>Four Lane Beat</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#slidepiano"><img src="apps/previews/slidepiano.jpg" width="110" alt="Slide Piano"></a><br><b>Slide Piano</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#ropecutter"><img src="apps/previews/ropecutter.jpg" width="110" alt="Rope Cutter"></a><br><b>Rope Cutter</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#ragdollfall"><img src="apps/previews/ragdollfall.jpg" width="110" alt="Ragdoll Fall"></a><br><b>Ragdoll Fall</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#sandlab"><img src="apps/previews/sandlab.jpg" width="110" alt="Sand Lab"></a><br><b>Sand Lab</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#tablesoccer"><img src="apps/previews/tablesoccer.jpg" width="110" alt="Table Soccer"></a><br><b>Table Soccer</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#jigsawsudoku"><img src="apps/previews/jigsawsudoku.jpg" width="110" alt="Jigsaw Sudoku"></a><br><b>Jigsaw Sudoku</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#colornonogram"><img src="apps/previews/colornonogram.jpg" width="110" alt="Color Nonogram"></a><br><b>Color Nonogram</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#cratepuller"><img src="apps/previews/cratepuller.jpg" width="110" alt="Crate Puller"></a><br><b>Crate Puller</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#prismlab"><img src="apps/previews/prismlab.jpg" width="110" alt="Prism Lab"></a><br><b>Prism Lab</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#portalrooms"><img src="apps/previews/portalrooms.jpg" width="110" alt="Portal Rooms"></a><br><b>Portal Rooms</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#wordhive"><img src="apps/previews/wordhive.jpg" width="110" alt="Word Hive"></a><br><b>Word Hive</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#letterwheel"><img src="apps/previews/letterwheel.jpg" width="110" alt="Letter Wheel"></a><br><b>Letter Wheel</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#minicrossword"><img src="apps/previews/minicrossword.jpg" width="110" alt="Mini Crossword"></a><br><b>Mini Crossword</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#wordgroups"><img src="apps/previews/wordgroups.jpg" width="110" alt="Word Groups"></a><br><b>Word Groups</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#tiltmaze"><img src="apps/previews/tiltmaze.jpg" width="110" alt="Tilt Maze Deep"></a><br><b>Tilt Maze Deep</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#shakethesafe"><img src="apps/previews/shakethesafe.jpg" width="110" alt="Shake the Safe"></a><br><b>Shake the Safe</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#casemachine"><img src="apps/previews/casemachine.jpg" width="110" alt="Case Machine"></a><br><b>Case Machine</b></td>
+</tr><tr>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#fogsignals"><img src="apps/previews/fogsignals.jpg" width="110" alt="Fog Signals"></a><br><b>Fog Signals</b></td>
+<td align="center"><a href="https://ba5eem.github.io/mini-apps/library/#braindecathlon"><img src="apps/previews/braindecathlon.jpg" width="110" alt="Brain Decathlon"></a><br><b>Brain Decathlon</b></td>
 </tr></table>
 
 **Utilities**
@@ -1380,11 +1470,24 @@ Bitzy also blocks nano apps from reaching the internet, and gives each one its o
 > [!NOTE]
 > Bitzy isn't available to download yet, and its code isn't in this repository.
 
+## Bigger codes (research)
+
+An ordinary code here holds 2,854 bytes. These are experiments in putting more on a screen for an iPhone to read. None is finished, and only Bitzy can read them.
+
+| Kind | What it is | The most a real iPhone has read |
+|---|---|---|
+| Colour code | Three QR codes on top of each other, in cyan, magenta and yellow. Room for 8,578 bytes | 2.9 KB |
+| Moving code | Colour codes shown one after another | 16.8 KB, at the first attempt |
+| Dense code | A new kind of code, not a QR code: a square of colour cells with its own error correction | 6.0 KB from one picture, in under half a second |
+| Nested code, picture code | A second payload inside a QR code's squares, and an app hidden in a picture | Not tried. Pretend photos only |
+
+The research is paused. [**The write-up**](docs/code-research.md) says what worked, what didn't and why, and starts with how to pick it up again. You can try the codes on the [colour codes page](https://ba5eem.github.io/mini-apps/color/).
+
 ## Make your own
 
 Start from any file in [`apps/`](apps) and keep to these rules:
 
-- **Stay small.** The packed app has to fit in 2,854 bytes. The ones here use between 775 and 2,948. The smaller it is, the smaller its code can be printed.
+- **Stay small.** The packed app has to fit in 2,854 bytes. The library's use between 511 and 1,987. The smaller it is, the smaller its code can be printed.
 - **Bring everything.** No images, libraries, fonts or links, because nothing can be downloaded.
 - **Give it a face.** Add a `<title>`, plus an icon and a color, with no quotes around the values:
   ```html
@@ -1418,7 +1521,9 @@ npm run qr -- apps/orbit.html orbit.png
 
 To print one, save it as `orbit.svg` instead. That adds a small "Get Bitzy" code beside it, for people who don't have the app yet.
 
-To put it in the library:
+A Plus game goes in `apps/color/` and [`apps/plus.json`](apps/plus.json) instead, and may be up to about 2.9 KB packed. Run `node tools/readme-plus.js` to add it to the table above. There are [500 ideas for more](docs/plus-game-ideas.md).
+
+To put a nano app in the library:
 
 1. Add it to [`apps/catalog.json`](apps/catalog.json) with a `category` from [`tools/categories.js`](tools/categories.js).
 2. Run `npm run previews` to save its phone screenshot as `apps/previews/<name>.jpg`, or save your own.
@@ -1432,6 +1537,7 @@ To put it in the library:
 | [`apps/`](apps) | The nano apps, their pictures, and the library list |
 | [`tools/`](tools) | Packs an app into a code, and builds the website |
 | [`site/`](site) | The finished website. `npm run deploy` puts the committed version online |
-| [`docs/`](docs) | Research, positioning and the design direction |
+| [`reader/`](reader) | The iPhone app. It needs a Mac with Xcode; [`TESTING.md`](reader/TESTING.md) is the phone checklist |
+| [`docs/`](docs) | Research, positioning, the design direction and the [bigger-codes write-up](docs/code-research.md) |
 
 The site's headline font is [Fraunces](https://github.com/undercasetype/Fraunces), used under the SIL Open Font License.

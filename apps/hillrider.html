@@ -1,0 +1,37 @@
+<!DOCTYPE html><meta charset=utf-8><title>Hill Rider</title><meta name=icon content=🏍️><meta name=theme-color content=#7cd><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#7cd;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,W,H,A,a,b,h,on=0,l=0,ac=0,wt=0,fu,di=0,hi=0,sc=0,cy=0,g=0,an=0,why,I=[],nx,air
+try{hi=+localStorage.hill||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let y=X=>{let r=M.min(2,.6+X/2e4);return X<0?-X*1.2:-(M.sin(X/130)*34+M.sin(X/47)*6+M.sin(X/310)*70)*r*M.min(1,X/400)}
+let pt=(x,y)=>({x,y,p:x,q:y})
+let N=()=>{let Y=y(120)-40;a=pt(96,Y);b=pt(144,Y);h=pt(116,Y-36);fu=1;di=sc=air=an=0;I=[];nx=500;on=1}
+let E=w=>{if(!on)return;on=0;why=w;wt=l+900;hi=M.max(hi,di+sc);S(110,.6);try{localStorage.hill=hi}catch(e){}}
+let rod=(a,b,d,f)=>{let X=b.x-a.x,Y=b.y-a.y,g=M.hypot(X,Y)||1,m=(g-d)/g*f/2;a.x+=X*m;a.y+=Y*m;b.x-=X*m;b.y-=Y*m}
+let st=()=>{let G=on&&fu>0?g:0,no=1
+for(let o of[a,b,h]){let X=o.x,Y=o.y;o.x+=X-o.p;o.y+=Y-o.q+.042;o.p=X;o.q=Y}
+for(let i=4;i--;){rod(a,b,48,1);rod(a,h,42,.35);rod(b,h,46,.35)}
+for(let o of[a,b]){let Y=y(o.x),t=M.atan(y(o.x+1)-Y),X=M.cos(t),V=M.sin(t),d=(o.y-Y)*X+11;if(d>0){no=0;let v=(o.x-o.p)*X+(o.y-o.q)*V;o.x+=d*V;o.y-=d*X
+if(G>0&&v<3.6)v+=.021;if(G<0&&v>-1.6)v-=.025;v*=.9985;let m=M.max(0,M.min((o.x-o.p)*V-(o.y-o.q)*X,.25));o.p=o.x-v*X-m*V;o.q=o.y-v*V+m*X}}
+let t=M.atan2(b.y-a.y,b.x-a.x),z=t-an;z-=M.round(z/6.283)*6.283;an=t
+if(no){air+=z;let X=M.cos(t)*G*.011,Y=M.sin(t)*G*.011;b.x+=Y;b.y-=X;a.x-=Y;a.y+=X}else{if(M.abs(air)>5&&on){sc+=50;S(660,.4)}air=0}
+if(h.y>y(h.x)-9)E('You flipped over')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+if(a){for(ac+=e;ac>0;ac-=1/120)st()
+if(on){fu-=e/25;di=M.max(di,(a.x-120)/20|0);if(fu<-.1)E('Out of fuel')
+while(nx<a.x+W+200){I.push({x:nx,f:1});for(let i=5;i--;)I.push({x:nx+600+i*36});nx+=2200+nx/8}
+I=I.filter(o=>{let t=M.abs(o.x-a.x-24)<36&&M.abs(y(o.x)-20-a.y)<45;if(t){o.f?fu=1:sc+=5;S(o.f?520:900,.08)}return!t&&o.x>a.x-W})}}
+let X0=a?a.x-W*.3:0;cy+=((a?a.y:y(X0+W*.3))-cy)*.1;let Y0=H*.6-cy
+{x.fillStyle='#583';x.beginPath();x.moveTo(0,H);for(let i=0;i<=W+6;i+=6)x.lineTo(i,y(X0+i)+Y0);x.lineTo(W+6,H);x.fill()}
+if(a){I.map(o=>{x.font='26px system-ui';x.fillText(o.f?'⛽':'🪙',o.x-X0,y(o.x)+Y0-12)})
+let q=o=>[o.x-X0,o.y+Y0];x.save();x.translate(...q({x:(a.x+b.x)/2,y:(a.y+b.y)/2}));x.rotate(an);x.fillStyle='#fc9';x.fillRect(-12,-40,16,18);x.fillStyle='#e43';x.fillRect(-34,-24,70,17);x.restore()
+for(let o of[a,b]){let[X,Y]=q(o);x.fillStyle='#222';x.beginPath();x.arc(X,Y,11,0,7);x.fill();x.fillStyle='#ccc';x.fillRect(X+7*M.cos(o.x/11)-2,Y+7*M.sin(o.x/11)-2,4,4)}}
+if(on){T(di+sc,W/2,148,30);x.fillStyle='#0004';x.fillRect(W/2-70,160,140,10);x.fillStyle=fu<.25?'#f33':'#fd4';x.fillRect(W/2-70,160,140*M.max(0,fu),10)}
+else{x.fillStyle='#024b';x.fillRect(0,0,W,H);T(why||'Hill Rider',W/2,H*.3,30);T(`Score ${di+sc}. Best ${hi}`,W/2,H*.3+36);T('Hold the right side for gas, the left to brake.',W/2,H*.3+72);T('Tap to drive',W/2,H*.3+124,20,'#fd4')}
+[['Brake',-1],['Gas',1]].map(([f,s])=>{x.fillStyle=g==s?'#0008':'#0004';x.fillRect(W/2+s*W/4-70,H-104,140,70);T(f,W/2+s*W/4,H-62,20)})}
+onpointerdown=e=>{if(on)g=e.clientX>W/2?1:-1;else if(l>wt)N()}
+onpointerup=onpointercancel=()=>g=0
+F(0)</script>

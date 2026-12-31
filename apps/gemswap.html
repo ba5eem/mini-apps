@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><title>Gem Swap</title><meta name=icon content=💚><meta name=theme-color content=#215><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#215;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,W,H,A,G=[],sc=0,hi=0,on=0,l=0,wt=0,lv=0,gl,mv,ch,sw,dy=0,sl,z,ox,oy=200,X0
+let K='f56,fc3,4d8,5bf,c7f,f95'.split(','),N8=[...Array(64).keys()]
+try{hi=+localStorage.gemswap||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let gem=(i,y)=>({c:M.random()*6|0,X:i%8,Y:y})
+let runs=()=>N8.flatMap(i=>[1,8].flatMap(d=>{let r=[i],p=d>1?i>>3:i%8,g=G[i];if(p&&G[i-d].c==g.c)return[];while(p+r.length<8&&G[i+d*r.length].c==g.c)r.push(i+d*r.length);return r.length>2?[r]:[]}))
+let sp=(a,b)=>{[G[a],G[b]]=[G[b],G[a]]}
+let nb=(a,b)=>M.abs(a%8-b%8)+M.abs((a>>3)-(b>>3))==1
+let find=()=>N8.some(i=>[i+1,i+8].some(j=>{if(j<64&&nb(i,j)){sp(i,j);let r=runs()[0];sp(i,j);return r}}))
+let fill=()=>{do G=N8.map(i=>gem(i,(i>>3)-9));while(runs()[0]||!find())}
+let N=()=>{lv=1;sc=ch=sw=0;gl=600;mv=20;on=1;fill()}
+let go=()=>{let r=runs();if(r[0]){let s=new Set,ad=i=>{if(!s.has(i)){s.add(i);if(G[i].s)for(let j=8;j--;){ad((i>>3)*8+j);ad(j*8+i%8)}}};r.flat().map(ad);sc+=s.size*10*++ch;S(300+ch*110,.15)
+let m=r.filter(q=>q.length>3).map(q=>[q[1],G[q[0]].c]);s.forEach(i=>G[i].d=1);m.map(([i,c])=>G[i]={c,s:1,X:i%8,Y:i>>3});sw=0;dy=.2;return}
+if(sw){sp(...sw);sw=0;mv++;return}
+if(sc>=gl){lv++;gl=sc+500+lv*200;mv=20;S(660)}else if(mv<1){on=0;wt=l+900;hi=M.max(hi,sc);S(110,.6);try{localStorage.gemswap=hi}catch(e){}}
+ch=0;find()||fill()}
+let J=(X,Y,r,g)=>{let i=g.c,n=[24,4,3,4,6,5][i];x.fillStyle='#'+K[i];x.beginPath();for(let j=0;j<n;j++){let a=(i==1?.8:-1.57)+j*M.PI*2/n;x.lineTo(X+r*M.cos(a),Y+r*M.sin(a))}x.fill();if(g.s)T('✸',X,Y+r*.5,r*1.4)}
+let F=n=>{let e=M.min(.04,(n-l)/1e3),q=1;l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+z=M.max(9,M.min((W-16)/8,(H-250)/8));ox=(W-z*8)/2
+G.map((g,i)=>{let a=i%8-g.X,b=(i>>3)-g.Y,s=e*14;g.X+=M.sign(a)*M.min(M.abs(a),s);g.Y+=M.sign(b)*M.min(M.abs(b),s);if(a||b)q=0
+x.fillStyle='#326';x.fillRect(ox+i%8*z,oy+(i>>3)*z,z-2,z-2)})
+G.map((g,i)=>g.Y>-1&&J(ox+(g.X+.5)*z,oy+(g.Y+.5)*z,z*(g.d?dy*2:.38),g))
+if(on){if(dy>0){if((dy-=e)<=0)for(let a=8;a--;){let v=[],u=0;for(let i=8;i--;)G[i*8+a].d||v.push(G[i*8+a]);while(v.length<8)v.push(gem(a,-1-u++));v.map((g,i)=>G[(7-i)*8+a]=g)}}else if(q&&(sw||ch||mv<1))go()}
+x.fillStyle='#215';x.fillRect(0,0,W,oy);T(sc,W/2,150,30);T(lv?`Level ${lv}   ${mv} moves   Goal ${gl}`:'',W/2,180,14,'#fc3')
+if(!on){x.fillStyle='#215d';x.fillRect(0,0,W,H);let y=H/2;T(lv?'Out of moves':'Gem Swap',W/2,y-60,30);T(lv?sc+' points. Best '+hi:'Swipe a gem to line up three.',W/2,y-20);T('Line up four to make a bomb.',W/2,y+8);T('Tap to play',W/2,y+60,20,'#fc3')}}
+onpointerdown=e=>{if(!on)return l>wt&&N();let a=(e.clientX-ox)/z|0,b=(e.clientY-oy)/z|0;sl=b*8+a;X0=a<8&&b<8&&e.clientY>oy&&[e.clientX,e.clientY]}
+onpointermove=e=>{if(!X0||sw||ch||dy>0||mv<1)return;let a=e.clientX-X0[0],b=e.clientY-X0[1],j=sl+(M.abs(a)>M.abs(b)?M.sign(a):8*M.sign(b));if(M.hypot(a,b)>z*.4){X0=0;if(G[j]&&nb(j,sl)){mv--;sp(sl,j);sw=[sl,j]}}}
+F(0)</script>

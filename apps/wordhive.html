@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf-8><title>Word Hive</title><meta name=icon content=7️⃣><meta name=theme-color content=#850><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#850;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#w{height:23vh;overflow:auto;touch-action:pan-y;font-size:15px}#g{width:270px;height:250px;margin:auto;position:relative}#g button{position:absolute;width:80px;height:76px;font-size:28px;border-radius:26px;padding:0}#g .o{background:#fd4;color:#430}#i{font-size:28px;min-height:40px}#a button{margin:4px}</style><b id=t></b><div id=i></div><div id=g></div><div id=a></div><p id=w></p><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let H=`c changed chance change decade each hence cage dance danced enhance accede acceded aced ache ached acne cache cached cadence caged cane caned canned cede ceded chanced
+n combine been common income mine nice nine none once bone coin icon moon noon onion bobbin boon cocoon cone mien mince minion neon niece nominee omen
+e compute come cope meet poem poet compete cute outcome pope tempt tome comet commute memo mete mope mute peep puppet teem tempo tepee tote totem toupee
+o copying copy going opinion coin coining coping icon noon ongoing onion popping cocoon cooing coop cooping gong gonging goon pinion pony poop pooping poppy
+i machine chain inch main mine nice nine cinema inane mania mice mimic canine chic chime chin china cinch maim maniac manic mien mime mince niche niece
+k lacking king lack liking link linking akin click kick kicking nick nicking alkali caking clack clank clink inking inkling kiln kink kinking knack lick licking`.split('\n').map(l=>l.split(' '))
+let q=sv('wordhive')||{n:0,f:[]},s='',m='',o
+let ls=()=>H[q.n%6],pt=w=>(w.length>4?w.length:1)+(new Set(w).size>6?7:0)
+let mk=()=>{o=[...new Set(ls()[1])].filter(l=>l!=ls()[0]);sh()}
+let sh=()=>{for(let i=6;i--;)o.push(o.splice(R(i+1),1)[0]);dr()}
+let en=()=>{let h=ls();if(s.length<4)m='Four letters or more';else if(!s.includes(h[0]))m='Use the yellow letter';else if(q.f.includes(s))m='Already found';else if(!h.slice(1).includes(s))m='Not in my list';else{q.f.push(s);sv('wordhive',q);m=(new Set(s).size>6?'All seven letters! +':'+')+pt(s);S(600,.2)}if(m[0]!='+'&&m[0]!='A'||m=='Already found')S(150,.1);s='';dr()}
+let dr=()=>{let c=ls().slice(1),p=q.f.reduce((a,w)=>a+pt(w),0),T=c.reduce((a,w)=>a+pt(w),0);t.textContent=q.f.length+' of '+c.length+' words · '+p+' of '+T+' points';i.textContent=s.toUpperCase()||m;g.replaceChildren();[ls()[0],...o].map((l,j)=>{let b=$(g,l.toUpperCase(),()=>{s+=l;m='';S(300+j*40,.04);dr()},j?'':'o'),a=j*1.047-.52;b.style.left=95+(j&&M.cos(a)*88)+'px';b.style.top=87+(j&&M.sin(a)*86)+'px'})
+w.textContent=q.f.length?[...q.f].sort().join(', '):'Make words of four letters or more. Every word needs the yellow letter. You can use a letter twice.'}
+$(a,'⌫',()=>{s=s.slice(0,-1);dr()});$(a,'Shuffle',sh);$(a,'Enter',en);$(a,'Next hive',()=>{q={n:q.n+1,f:[]};s=m='';sv('wordhive',q);mk()})
+mk()</script>

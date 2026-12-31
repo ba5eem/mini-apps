@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf-8><title>Swoop Birds</title><meta name=icon content=🦃><meta name=theme-color content=#114><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#114;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.swoopbirds||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.swoopbirds=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+for(let i=40;i--;)B(i*97%W,(i*53+n/20)%H,2,2,'#fff6')
+if(on){fr-=e;sf-=e;if(fr<0){fr=.22;for(let d of db?[-12,12]:[0])b.push([px+d,H-80]);S(900,.02)}
+if((dv-=e)<0&&g.length){dv=M.max(.5,1.7-lv*.15);let o=g[R()*g.length|0];if(!o.t)o.t=.01}
+g.map(o=>{let X=W/2+(o.i%7-3)*44+M.sin(n/900)*18,Y=190+(o.i/7|0)*38
+if(o.t){o.t+=e;o.x+=M.cos(o.t*3)*150*e+(px-o.x)*e*.7;o.y+=(190+lv*12)*e;if(o.y>H+20){o.t=0;o.y=100}}
+else{o.x+=(X-o.x)*e*5;o.y+=(Y-o.y)*e*5}
+if(M.hypot(o.x-px,o.y-H+60)<26&&sf<0){sf=2;S(120,.4);if(db)db=0;else{hp--;if(o.g){o.c=1;o.t=0;o.y=190}if(!hp)E('Out of ships')}}})
+b=b.filter(q=>{q[1]-=620*e;let o=g.find(o=>M.hypot(o.x-q[0],o.y-q[1])<18);if(o){g=g.filter(p=>p!=o);sc+=o.t?20:10;S(300,.06);if(o.c){db=1;hp++;S(800,.4)}return}return q[1]>120})
+if(!g.length){lv++;wave()}}
+g.map(o=>{T(o.g?'🦅':'🐦',o.x,o.y+9,o.g?32:26);if(o.c)T('🚀',o.x,o.y+32,18)})
+b.map(q=>B(q[0]-2,q[1],4,12,'#ff8'))
+if(on&&(sf<0||n%200<120))for(let d of db?[-12,12]:[0])T('🚀',px+d,H-48,30)
+T(sc,W/2,150,28);T('♥'.repeat(hp),W-50,148,16,'#f67')
+if(!on)Z('Slide to fly. It fires by itself.','An eagle can carry off a ship.','Shoot that eagle down and fly two.')}
+let g=[],b=[],px=195,fr=0,dv=1,hp=3,sf=0,db=0,lv=0
+let wave=()=>{g=[...Array(28)].map((_,i)=>({i,g:i<7&&i%2,x:W/2,y:-20-i*9}));dv=2;S(600,.3)}
+let N=()=>{b=[];sc=lv=db=0;hp=3;sf=2;on=1;wave()}
+onpointerdown=e=>{if(!on)return l>wt&&N();px=e.clientX}
+onpointermove=e=>px=e.clientX
+F(0)</script>

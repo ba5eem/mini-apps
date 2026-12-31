@@ -56,13 +56,13 @@ struct HomeView: View {
             .toolbar {
                 // The name stands where the title would be.
                 ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) }
-                ToolbarItem(placement: .topBarLeading) { Wordmark() }
+                wordmark
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if editor.isEditing {
                         Button("Done") { editor.done() }.bold()
                     } else {
                         if !library.apps.isEmpty {
-                            Button("Edit") { editor.edit() }
+                            editMenu
                         }
                         NavigationLink {
                             SettingsView(library: library)
@@ -83,13 +83,49 @@ struct HomeView: View {
         .sensoryFeedback(.impact, trigger: editor.drag?.id) { _, new in new != nil }
         .sensoryFeedback(.selection, trigger: editor.folderTarget) { _, new in new != nil }
         .sheet(item: $editor.addingToHomeScreen, onDismiss: onSheetDismiss) { AddToHomeScreenView(app: $0) }
-        .alert(deleteTitle, isPresented: .constant(!editor.deleting.isEmpty)) {
+        .alert(deleteTitle, isPresented: deleteIsAsked) {
             Button("Delete", role: .destructive) { editor.deleteConfirmed() }
             Button("Cancel", role: .cancel) { editor.deleting = [] }
         } message: {
             Text(editor.deleting.count == 1 ? "Its saved data goes too. You’ll need its QR code to add it again."
                                             : "Their saved data goes too. You’ll need their QR codes to add them again.")
         }
+    }
+
+    /// The logo and name are not a button, so they go without the glass that iOS 26 puts behind everything
+    /// in a toolbar. That glass also left no room for the name, so it is held at its full width.
+    @ToolbarContentBuilder private var wordmark: some ToolbarContent {
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *) {
+            ToolbarItem(placement: .topBarLeading) { Wordmark().fixedSize() }
+                .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .topBarLeading) { Wordmark().fixedSize() }
+        }
+        #else
+        ToolbarItem(placement: .topBarLeading) { Wordmark().fixedSize() }
+        #endif
+    }
+
+    private var editMenu: some View {
+        Menu("Edit") {
+            Button("Move or Delete Apps", systemImage: "hand.tap") { editor.edit() }
+            Section("Organize all apps") {
+                Button("By Category", systemImage: "folder") { editor.organizeByCategory() }
+                Button("Most Used First", systemImage: "chart.bar") { editor.organizeByUse() }
+                if library.canUndoOrganizing {
+                    Button("Undo Organizing", systemImage: "arrow.uturn.backward") { editor.undoOrganizing() }
+                }
+            }
+        }
+    }
+
+    /// Clears the question if iOS closes it without a button. It waits a moment, so the Delete
+    /// button still finds what it was asked to delete.
+    private var deleteIsAsked: Binding<Bool> {
+        Binding(get: { !editor.deleting.isEmpty }, set: { shown in
+            if !shown { Task { @MainActor in editor.deleting = [] } }
+        })
     }
 
     private var deleteTitle: String {
@@ -158,7 +194,7 @@ struct HomeView: View {
     /// Shown until the first nano app is kept.
     private var emptyShelf: some View {
         VStack(spacing: 0) {
-            Mosaic()
+            Mosaic(ink: .primary)
                 .frame(width: 120)
             Text("Nothing here yet")
                 .font(.title3.bold())

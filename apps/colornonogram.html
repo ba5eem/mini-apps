@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf-8><title>Color Nonogram</title><meta name=icon content=👩‍🎨><meta name=theme-color content=#dde><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#dde;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}body{color:#123}button{color:#123}#g{display:grid;max-width:372px;margin:8px auto;gap:1px}#g div{font-size:12px;line-height:13px;align-self:end;justify-self:center;font-weight:800}#g .r{display:flex;gap:3px;align-self:center;justify-self:end;padding-right:4px}#g button{aspect-ratio:1;padding:0;min-height:0;border-radius:2px;background:#fff;font-size:12px}#a button{width:54px;height:50px;margin:3px}</style><b id=t></b><div id=g></div><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let n=10,K=['#fff','#d33','#27c','#292'],p,v,k=1,hi=sv('colornonogram')||0,won
+let I=[...Array(n).keys()],row=(b,i)=>I.map(j=>b[i*n+j]),col=(b,i)=>I.map(j=>b[j*n+i])
+let cl=l=>{let o=[];l.map((c,i)=>{if(c>0)c==l[i-1]?o[o.length-1][1]++:o.push([c,1])});return o}
+let fit=(l,q,i=0,o=[],acc={u:Array(n).fill(0)})=>{if(!q.length){for(let j=i;j<n;j++)if(!(l[j]&1))return acc;[...o,...Array(n-i).fill(0)].map((c,j)=>acc.u[j]|=1<<c);return acc}
+let[c,z]=q[0];for(let s=i;s+z<=n;s++){let ok=1;for(let j=i;j<s;j++)if(!(l[j]&1))ok=0;if(!ok)break;for(let j=s;j<s+z;j++)if(!(l[j]>>c&1))ok=0;if(!ok)continue;let nx=q[1]&&q[1][0]==c?1:0;if(nx&&(s+z>=n||!(l[s+z]&1)))continue;fit(l,q.slice(1),s+z+nx,[...o,...Array(s-i).fill(0),...Array(z).fill(c),...Array(nx).fill(0)],acc)}return acc}
+let easy=b=>{let u=Array(n*n).fill(15),g=1;while(g){g=0;for(let i of I)for(let d of[0,1]){let ix=I.map(j=>d?j*n+i:i*n+j);fit(ix.map(j=>u[j]),cl(ix.map(j=>b[j]))).u.map((m,j)=>{if(m!=u[ix[j]]){u[ix[j]]=m;g=1}})}}return u.every(m=>!(m&m-1))}
+let N=()=>{do{p=Array(n*n).fill(0);let a=1+R(3),b=1+R(3);for(let y of I)for(let x=0;x<5;x++){let d=M.hypot(x-4.5,y-4.5),c=d<3+R(3)?M.random()<.8?(y<3+R(3)?a:b):1+R(3):0;p[y*n+x]=p[y*n+9-x]=c}}while(!easy(p));v=Array(n*n).fill(0);won=0;dr()}
+let same=(a,b)=>JSON.stringify(cl(a))==JSON.stringify(cl(b))
+let tap=i=>{if(won)return;v[i]=v[i]==k?0:k;S(300+k*80,.04);if(I.every(j=>same(row(v,j),row(p,j))&&same(col(v,j),col(p,j)))){won=1;sv('colornonogram',++hi);S(700,.4)}dr()}
+let dr=()=>{t.textContent=won?'Finished! That makes '+hi:'Fill the runs. Different colors may touch.';g.style.gridTemplateColumns='58px repeat(10,1fr)';g.replaceChildren();$(g,'')
+let sp=(q,s)=>q.map(([c,z])=>'<span style="color:'+K[c]+'">'+z+'</span>').join(s);I.map(i=>{$(g,sp(cl(col(p,i)),'<br>')).style.opacity=same(col(v,i),col(p,i))?.3:1})
+I.map(i=>{$(g,sp(cl(row(p,i)),''),0,'r').style.opacity=same(row(v,i),row(p,i))?.3:1;I.map(j=>{let c=v[i*n+j];$(g,c<0?'✕':'',()=>tap(i*n+j)).style.background=K[c]||'#fff'})})
+a.replaceChildren();[1,2,3,-1].map(c=>{let b=$(a,c<0?'✕':'',()=>{k=c;dr()});b.style.background=K[c]||'#fff';b.style.outline=c==k?'4px solid #123':''});$(a,'New',N).style.background='#bbc'}
+N()</script>

@@ -1,4 +1,5 @@
-// Makes apps/beam/arcade.html: every Plus game in apps/color/ behind one menu, as one nano app.
+// Makes apps/beam/arcade.html: the Plus games that are bigger versions of library games
+// (apps/color/<id>-plus.html) behind one menu, as one nano app. Games that only come as Plus games stay out of it.
 // It is far too big for one code, so it travels as an animated code (tools/beam.js).
 // The build runs this, so the file is never edited by hand.
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');

@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Tilt Maze Deep</title><meta name=icon content=🙃><meta name=theme-color content=#432><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#432;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.tiltmaze||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.tiltmaze=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+z=M.min((W-8)/w,(H-190)/h);ox=(W-z*w)/2;oy=172
+if(on){tm-=e;for(let i=4;i--;){let f=e/4;b.u+=gx*26*f;b.v+=gy*26*f;b.u*=1-f*1.2;b.v*=1-f*1.2;b.x+=b.u*f;b.y+=b.v*f
+for(let j=9;j--;){let X=(b.x|0)+j%3-1,Y=(b.y|0)+(j/3|0)-1,q=g[Y*w+X];if(!q||q==5&&!ky){let nx=M.max(X,M.min(X+1,b.x)),ny=M.max(Y,M.min(Y+1,b.y)),a=b.x-nx,c=b.y-ny,d=M.hypot(a,c);if(d<.36&&d){a/=d;c/=d;b.x=nx+a*.36;b.y=ny+c*.36;let n=b.u*a+b.v*c;if(n<0){if(n<-3)S(120,.03);b.u-=1.3*n*a;b.v-=1.3*n*c}}}}}
+let i=(b.y|0)*w+(b.x|0),q=g[i],d=M.hypot(b.x%1-.5,b.y%1-.5);if(q==2&&d<.4){S(100,.4);tm-=5;b={x:1.5,y:1.5,u:0,v:0}}if(q==3){g[i]=1;ky=1;S(800,.2)}if(q==4){sc++;tm+=25;S(700,.4);mk()}
+if(tm<0)E('Out of time')}
+g.map((q,i)=>{let X=ox+i%w*z,Y=oy+(i/w|0)*z;B(X,Y,z+.5,z+.5,q?'#eca':'#754');if(q==2)C(X+z/2,Y+z/2,z*.38,'#111');if(q>2&&(q!=5||!ky))T(['🔑','🏁','🚪'][q-3],X+z/2,Y+z*.8,z*.75)})
+C(ox+b.x*z,oy+b.y*z,z*.36,'#58f');C(ox+(b.x-.1)*z,oy+(b.y-.12)*z,z*.1,'#fff')
+if(P&&on){C(...P,30,'#0003');C(P[0]+gx*30,P[1]+gy*30,14,'#0006')}
+T('Floor '+(sc+1)+(on?'   '+M.ceil(tm)+' s':'')+(ky?'   🔑':''),W/2,156,20)
+if(!on)Z('Tilt the phone, or drag, to roll.','Get the key, then the flag.','Mind the holes.')}
+let w=11,h=15,g=[],b={x:1.5,y:1.5,u:0,v:0},gx=0,gy=0,tm=0,ky=0,P,z,ox,oy,b0
+let mk=()=>{g=Array(w*h).fill(0);let q=[w+1],D={},pr={};g[w+1]=1;D[w+1]=0;while(q.length){let i=q[q.length-1],o=[2,-2,2*w,-2*w].filter(d=>{let j=i+d,X=j%w,Y=j/w|0;return X>0&&X<w-1&&Y>0&&Y<h-1&&M.abs(X-i%w)<3&&!g[j]});if(o.length){let d=o[R()*o.length|0];g[i+d/2]=g[i+d]=1;D[i+d]=D[i]+1;pr[i+d]=d/2;q.push(i+d)}else q.pop()}
+let e=Object.keys(D).map(Number).filter(i=>i!=w+1&&[1,-1,w,-w].filter(d=>g[i+d]).length<2).sort((a,c)=>D[c]-D[a]);g[e[0]]=4;g[e[0]-pr[e[0]]]=5;g[e[1]]=3;e.slice(2,3+sc).map(i=>g[i]=2);ky=0;b={x:1.5,y:1.5,u:0,v:0}}
+let N=()=>{sc=0;tm=60;b0=0;mk();on=1;try{DeviceOrientationEvent.requestPermission().catch(e=>e)}catch(e){}}
+ondeviceorientation=e=>{if(P||e.beta==null)return;b0=b0||M.max(10,M.min(50,e.beta));let c=v=>M.max(-1,M.min(1,v/22));gx=c(e.gamma);gy=c(e.beta-b0)}
+onpointerdown=e=>{if(!on)return l>wt&&N();P=[e.clientX,e.clientY];gx=gy=0}
+onpointermove=e=>{if(P){gx=M.max(-1,M.min(1,(e.clientX-P[0])/50));gy=M.max(-1,M.min(1,(e.clientY-P[1])/50))}}
+onpointerup=()=>P=gx=gy=0
+F(0)</script>

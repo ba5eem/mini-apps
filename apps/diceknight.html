@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf-8><title>Dice Knight</title><meta name=icon content=6️⃣><meta name=theme-color content=#335><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#335;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#d{display:flex;gap:6px;justify-content:center;margin:14px 0}#d button{font-size:40px;padding:0;width:58px;height:62px}.s{background:#fd4;color:#224}#a button{width:31%;margin:1%;min-height:64px}#a small{display:block}</style><b id=t></b><div id=f style="font-size:64px;margin-top:8px"></div><p id=m></p><div id=d></div><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let h,mx,lv,E,D,rr,sl,bl,pw,st,hi=sv('diceknight')||0
+let K=[['Attack','⚔️'],['Block','🛡️'],['Heal','💚']],F='⚀⚁⚂⚃⚄⚅'
+let foe=()=>{lv++;let z=9+lv*6;E={e:'🐀🦂🐺👹🧌🦖🐲'.match(/./gu)[M.min(6,lv-1)],h:z,m:z,a:0};wish()}
+let wish=()=>{E.a=4+lv*2+R(4+lv)}
+let roll=()=>{D=D.map(d=>d.u?d:{v:R(6)+1});S(300)}
+let turn=()=>{D=[...Array(5)].map(()=>({v:R(6)+1}));rr=1;bl=0;sl=0}
+let use=k=>{let s=D.filter(d=>d.s&&!d.u);if(!s.length){m.textContent='Pick some dice first';return}
+let v=s.reduce((a,d)=>a+d.v,0),same=s.length>1&&s.every(d=>d.v==s[0].v);if(same)v*=2;s.map(d=>{d.u=1;d.s=0});m.textContent=K[k][0]+' '+(k>1?v>>1:v+(k?0:pw))+(same?', doubled!':'')
+if(!k){E.h-=v+pw;S(200,.2)}if(k==1){bl+=v;S(400)}if(k>1){h=M.min(mx,h+(v>>1));S(600)}
+if(E.h<=0){S(800,.3);st=1;m.textContent='Beaten! Choose a reward.'}dr()}
+let end=()=>{let x=M.max(0,E.a-bl);h-=x;S(120,.2);m.textContent=x?'It hit you for '+x:'You blocked it all';if(h<=0){st=2;hi=M.max(hi,lv-1);sv('diceknight',hi);m.textContent='You fell after '+(lv-1)+' wins.'}else{wish();turn()}dr()}
+let win=f=>{f();st=0;foe();turn();m.textContent='A new foe';dr()}
+let dr=()=>{t.textContent='❤️ '+M.max(0,h)+' / '+mx+'   🛡️ '+bl+'   Fight '+lv+'   Best '+hi;f.innerHTML=E.e+'<div style="font-size:17px">Health '+M.max(0,E.h)+' / '+E.m+(st?'':' · will hit for '+E.a)+'</div>'
+d.replaceChildren();a.replaceChildren();if(st>1)return $(a,'New game',N)
+if(st)return[['Sharper sword<small>+2 each attack</small>',()=>pw+=2],['More heart<small>+8 health</small>',()=>{mx+=8;h+=8}],['Rest<small>Heal 15</small>',()=>h=M.min(mx,h+15)]].map(r=>$(a,r[0],()=>win(r[1])))
+D.map(q=>{let b=$(d,F[q.v-1],()=>{q.s=!q.s;dr()},q.s?'s':'');b.disabled=q.u;b.style.opacity=q.u?.2:1})
+K.map((q,i)=>$(a,q[1]+'<small>'+q[0]+'</small>',()=>use(i)));if(rr)$(a,'Roll again',()=>{rr=0;roll();dr()});$(a,'End turn',end)}
+let N=()=>{mx=h=30;lv=pw=st=0;foe();turn();m.textContent='Tap dice, then Attack, Block or Heal. Matching dice count double.';dr()}
+N()</script>

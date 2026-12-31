@@ -135,13 +135,18 @@ struct ScanScreen: View {
             .onChange(of: isActive) { _, active in
                 if active { pause.value.resume() } else { isReceiving = false; plainOnly = false }
             }
+            // Coming back from Settings, where the camera may just have been allowed.
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { cameraStatus = AVCaptureDevice.authorizationStatus(for: .video) }
+            }
             .onChange(of: photo) { _, item in
                 guard let item else { return }
                 photo = nil
                 Task {
                     guard let data = try? await item.loadTransferable(type: Data.self) else { notice = .noCodeInPhoto; return }
+                    // A colour code takes many looks at a full-size photo, so it is read off the main thread.
                     // The small QR code in the middle of a dense code doesn't count: it holds no nano app.
-                    let texts = qrTexts(inImage: data).filter { !Dense.isMarker($0) }
+                    let texts = await Task.detached { qrTexts(inImage: data) }.value.filter { !Dense.isMarker($0) }
                     if !texts.isEmpty {
                         read(texts, fromCamera: false)
                     } else {

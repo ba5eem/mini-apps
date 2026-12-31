@@ -1,13 +1,15 @@
 // Checks every app in the catalog without a browser: it packs into a QR code, has a face, and has a preview.
 // Run with: npm run check
 const fs = require('fs'), path = require('path'), { pack, unpack, size, LIMIT } = require('./pack');
-const CATEGORIES = require('./categories').map(c => c.id);
+const CATEGORIES = require('./categories').map(c => c.id).filter(id => id !== 'plus');
 const root = path.join(__dirname, '..'), apps = path.join(root, 'apps');
 const catalog = JSON.parse(fs.readFileSync(path.join(apps, 'catalog.json'), 'utf8'));
 const problems = [], seen = new Set();
 const fail = (file, why) => problems.push(`${file}: ${why}`);
 
-const icons = {};
+const icons = {}, titles = {};
+// The part of the phone each mini() call needs, as the catalog's "uses" names it.
+const HARDWARE = { location: 'GPS', torch: 'Camera flash', buzz: 'vibration', nfc: 'NFC', altitude: 'Barometer', steps: 'Step counter', face: 'Face ID' };
 for (const entry of catalog) {
   const { file, kind, category, about } = entry, id = path.basename(file || '', '.html');
   if (!file || !fs.existsSync(path.join(apps, file))) { fail(file, 'file not found'); continue; }
@@ -18,6 +20,16 @@ for (const entry of catalog) {
   if (!fs.existsSync(path.join(apps, 'previews', `${id}.jpg`))) fail(file, `no preview at apps/previews/${id}.jpg (run npm run previews)`);
   const html = fs.readFileSync(path.join(apps, file), 'utf8');
   if (!/<title>[^<]+<\/title>/.test(html)) fail(file, 'no <title>');
+  if (!html.startsWith('<!DOCTYPE html>')) fail(file, "doesn't start with <!DOCTYPE html>");
+  // Two apps with one name can't be told apart in the library or in Mini Reader.
+  const title = (html.match(/<title>([^<]+)<\/title>/) || [])[1];
+  if (title) { if (titles[title]) fail(file, `same title "${title}" as ${titles[title]}`); else titles[title] = file; }
+  // What an app asks the phone for has to be listed, so the library can say so. iPhones have no navigator.vibrate.
+  if (/navigator\.vibrate/.test(html)) fail(file, "uses navigator.vibrate, which does nothing on an iPhone: use mini('buzz', ...)");
+  for (const [, call] of html.matchAll(/mini\(\s*['"`](\w+)/g)) {
+    const part = HARDWARE[call];
+    if (part && !(entry.uses || '').toLowerCase().includes(part.toLowerCase())) fail(file, `calls mini('${call}') but "uses" in the catalog doesn't list ${part}`);
+  }
   if (!/name=icon content=[^ >"']+/.test(html)) fail(file, 'no icon meta, unquoted');
   // Each app gets its own icon, so people can tell them apart in the reader.
   const icon = (html.match(/name=icon content=([^ >"']+)/) || [])[1];
@@ -56,13 +68,24 @@ function storyCheck(file, html) {
 
 for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) fail(f, 'not in apps/catalog.json');
 
-// The Plus games each fit a colour code, and the arcade made from them survives a moving code read badly:
+// The Plus games each fit a colour code, and the arcade made from ten of them survives a moving code read badly:
 // only one of the three colours, starting part-way through, with frames lost.
 {
   const { packColor, packBeam } = require('./pack'), beam = require('./beam'), { arcade } = require('./arcade');
   const dir = path.join(apps, 'color');
+  const plus = JSON.parse(fs.readFileSync(path.join(apps, 'plus.json'), 'utf8'));
+  for (const { file, about } of plus) {
+    if (!fs.existsSync(path.join(dir, file))) fail(`color/${file}`, 'is in apps/plus.json but not found');
+    if (!about) fail(`color/${file}`, 'no "about" text in apps/plus.json');
+    const shot = `apps/previews/${path.basename(file, '.html')}.jpg`;
+    if (!fs.existsSync(path.join(root, shot))) fail(`color/${file}`, `no preview at ${shot} (run npm run previews)`);
+  }
   for (const f of fs.readdirSync(dir)) {
-    const html = fs.readFileSync(path.join(dir, f), 'utf8');
+    const html = fs.readFileSync(path.join(dir, f), 'utf8'), entry = plus.find(a => a.file === f);
+    if (!entry) fail(`color/${f}`, 'not in apps/plus.json');
+    else for (const [, call] of html.matchAll(/mini\(\s*['"`](\w+)/g)) if (HARDWARE[call] && !(entry.uses || '').toLowerCase().includes(HARDWARE[call].toLowerCase())) fail(`color/${f}`, `calls mini('${call}') but "uses" in apps/plus.json doesn't list ${HARDWARE[call]}`);
+    const title = (html.match(/<title>([^<]+)/) || [])[1];
+    if (titles[title]) fail(`color/${f}`, `same title "${title}" as ${titles[title]}`); else titles[title] = `color/${f}`;
     try { if (unpack(packColor(html)) !== html.trim()) fail(`color/${f}`, "doesn't unpack to the same page"); } catch (e) { fail(`color/${f}`, e.message); }
   }
   const page = arcade();
@@ -113,10 +136,12 @@ for (const f of fs.readdirSync(apps)) if (f.endsWith('.html') && !seen.has(f)) f
   // With nearly all its colour smoothed away a picture still carries about a sixth of each bit, in its
   // brightness. A code of the same size with little in it needs less than that, and the decoder gets there: it
   // weighs every bit for what it is worth, and trains again on its own best guess when a try falls a little short.
-  const brief = dense.encode(bytes.subarray(0, 100), { n: 70, bits: 3, rate: 4, marker: true });
+  // Whether so faint a picture reads depends on the bytes, so these are fixed ones, not the arcade's, which change.
+  const few = dense.rng(6), note = Buffer.from(Array.from({ length: 100 }, () => few() >>> 24));
+  const brief = dense.encode(note, { n: 70, bits: 3, rate: 4, marker: true });
   const faint = {}; let dim; try { dim = dense.decodePhoto(smoothedColour(eightPixels(brief), wide, 32), wide, wide, { stats: faint }); } catch (e) { dim = null; }
-  if (!dim || !dim.equals(bytes.subarray(0, 100)) || !(faint.carries < 30)) fail('beam/arcade.html', "has a dense code that doesn't read from a picture that carries little more than the code needs");
-  else if (faint.passes !== 3) fail('beam/arcade.html', 'has a dense code that no longer needs a third try: this check is of the third try, so find it a picture that does');
+  if (!dim || !dim.equals(note) || !(faint.carries < 30)) fail('tools/dense.js', "doesn't read a code from a picture that carries little more than the code needs");
+  else if (faint.passes !== 3) fail('tools/dense.js', 'no longer needs a third try: this check is of the third try, so find it a picture that does');
   // A fuller code needs more than a picture so smoothed has. When the second try is nowhere near, there is no third.
   const far = {}; let none; try { none = dense.decodePhoto(smoothedColour(sharp, wide, 12), wide, wide, { stats: far }); } catch (e) { none = null; }
   if (none || far.passes !== 2) fail('beam/arcade.html', "has a dense code whose reader doesn't give up when a second try is nowhere near");

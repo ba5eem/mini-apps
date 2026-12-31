@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Fruit Merge</title><meta name=icon content=🥝><meta name=theme-color content=#423><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#423;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,k=devicePixelRatio,W,H,A,B=[],q=0,nx=1,X=50,cd=0,sc=0,hi=0,on=0,l=0,ac=0,dg=0,z,ox,oy,dn
+let I=[...'🍒🍓🍇🍊🍎🍐🍑🍍🥥🍈🍉'],C='f58,f77,a6e,fa4,e44,bd5,fb9,fd5,b86,9e8,5b5'.split(','),R=i=>3.6+i*1.1+i*i*.1
+try{hi=+localStorage.fruit||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let mk=(l,x,y)=>B.push({l,x,y,p:x,q:y,r:R(l),t:0})
+let st=()=>{for(let o of B){let a=o.x,b=o.y;o.x+=(a-o.p)*.99;o.y+=(b-o.q)*.99+.017;o.p=a;o.q=b;o.t++}
+for(let n=5;n--;){B.map((o,i)=>{for(let j=i;j--;){let u=B[j],X=o.x-u.x,Y=o.y-u.y,s=o.r+u.r,d=M.hypot(X,Y)||.01
+if(d>=s||o.d||u.d)continue
+if(o.l==u.l&&o.l<10){o.d=u.d=1;mk(o.l+1,u.x+X/2,u.y+Y/2);sc+=(o.l+1)*(o.l+2)/2;S(250+o.l*60);continue}
+let w=u.r*u.r/(o.r*o.r+u.r*u.r),m=(s-d)/d*.5;o.x+=X*m*w;o.y+=Y*m*w;u.x-=X*m*(1-w);u.y-=Y*m*(1-w)}})
+for(let o of B){o.x=M.max(o.r,M.min(100-o.r,o.x));if(o.y>120-o.r)o.y=120-o.r,o.p+=(o.x-o.p)*.1}}
+B=B.filter(o=>!o.d)}
+let D=(l,X,Y,a=0)=>{let r=R(l)*z;x.save();x.translate(X,Y);x.rotate(a);x.fillStyle='#'+C[l];x.beginPath();x.arc(0,0,r,0,7);x.fill();x.font=r*1.45+'px system-ui';x.fillStyle='#000';x.fillText(I[l],0,r*.5);x.restore()}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+z=M.max(1,M.min((W-28)/100,(H-260)/120));ox=(W-z*100)/2;oy=H-30-z*120;cd-=e
+if(on){for(ac+=e;ac>0;ac-=1/120)st()
+dg=B.some(o=>o.t>200&&o.y<o.r)?dg+e:0;if(dg>2){on=0;cd=1;S(110,.6);hi=M.max(hi,sc);try{localStorage.fruit=hi}catch(e){}}}
+x.fillStyle='#fec';x.fillRect(ox,oy,z*100,z*120);if(dg){x.fillStyle='#f33';x.fillRect(ox,oy-3,z*100,4)}
+B.map(o=>D(o.l,ox+o.x*z,oy+o.y*z,o.x/o.r))
+T(sc,W/2,146,28);T('Best '+hi,W/2,166,13,'#c9a')
+if(on){T('Next',W-48,134,12);D(nx,W-48,180);let r=R(q);X=M.max(r,M.min(100-r,X));if(cd<0){x.fillStyle='#0002';x.fillRect(ox+X*z,oy,2,z*120);D(q,ox+X*z,oy-r*z)}}
+else{x.fillStyle='#423d';x.fillRect(0,oy,W,H);let y=oy+z*50;T(B[0]?'The jar is full':'Fruit Merge',W/2,y,28);T('Slide to aim. Let go to drop.',W/2,y+36);T('Two the same become a bigger fruit.',W/2,y+62);T('Tap to play',W/2,y+110,20,'#fd5')}}
+let mv=e=>X=(e.clientX-ox)/z
+onpointerdown=e=>{if(on){dn=1;mv(e)}else if(cd<0){B=[];sc=dg=0;on=1}}
+onpointermove=e=>dn&&mv(e)
+onpointerup=()=>{if(dn&&on&&cd<0){mk(q,X,-R(q));q=nx;nx=M.random()*5|0;cd=.5;S(200,.05)}dn=0}
+F(0)</script>

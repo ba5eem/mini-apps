@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><title>Four Lane Beat</title><meta name=icon content=4️⃣><meta name=theme-color content=#314><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#314;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.fourlanebeat||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.fourlanebeat=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+let w=W/4,Y=H-130,s=H*.42
+if(on){t+=e*sp;sp+=e*.006;while(nt<t+3){let c=CH[(nt/4|0)%4],i=c[R()*3|0];q.push({t:nt,i:R()<.7?(la+1+R()*3|0)%4:la,f:220*2**((i+(R()<.3?12:0))/12)});la=q[q.length-1].i;if(R()<M.min(.3,sc/900)){q.push({t:nt,i:(la+2)%4,f:220*2**(c[1]/12)})}nt+=R()<M.min(.5,.1+sc/600)?.25:.5}
+if((t*2|0)>bt){bt=t*2|0;S(bt%2?70:55,.05)}
+q=q.filter(o=>{if(o.t<t-.17){miss('Missed');return}return 1})}
+for(let i=4;i--;){B(i*w+2,130,w-4,H,i%2?'#fff1':'#fff2');B(i*w+4,Y-14,w-8,28,fl[i]>l?'#fff9':'#fff3')}
+q.map(o=>{let y=Y-(o.t-t)*s;if(y>130)B(o.i*w+6,y-12,w-12,24,KL[o.i])})
+T(sc,W/2,150,30);T(cb>4?cb+' in a row':ms,W/2,H*.42,20,'#fffa');B(20,H-40,(W-40)*hp/100,8,'#5f8')
+if(!on)Z('Tap a lane when its note','reaches the bar. You play the tune.')}
+let t=0,nt=2,q=[],la=0,sp=1.2,bt=0,hp=100,cb=0,ms='',fl=[0,0,0,0],KL=['#f56','#fc4','#5d8','#5bf'],CH=[[0,4,7],[7,11,14],[9,12,16],[5,9,12]]
+let miss=s=>{hp-=9;cb=0;ms=s;if(hp<=0)E('The music stopped')}
+let N=()=>{t=sc=cb=bt=0;nt=2;q=[];sp=1.2;hp=100;ms='';on=1}
+onpointerdown=e=>{if(!on)return l>wt&&N();let i=e.clientX/W*4|0,o=q.filter(o=>o.i==i&&M.abs(o.t-t)<.17)[0];fl[i]=l+90;if(o){q=q.filter(p=>p!=o);let g=M.abs(o.t-t)<.07;cb++;sc+=(g?2:1)*(cb>19?2:1);ms=g?'Perfect':'Good';hp=M.min(100,hp+2);S(o.f,.3)}else{miss('Too soon');S(90,.08)}}
+F(0)</script>

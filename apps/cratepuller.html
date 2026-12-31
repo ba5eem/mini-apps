@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><title>Crate Puller</title><meta name=icon content=🧑‍🔧><meta name=theme-color content=#432><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#432;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}body{padding:120px 12px 24px;height:100dvh;box-sizing:border-box;font:600 16px/1.35 system-ui;text-align:center}button{font:inherit;color:#fff;border:0;border-radius:10px;background:#fff3;min-height:44px;padding:6px 14px}#g{display:grid;grid-template-columns:repeat(8,1fr);max-width:368px;margin:10px auto}#g div{aspect-ratio:1;font-size:32px;line-height:46px;background:#ba8}#g .w{background:#543}#g .o{box-shadow:inset 0 0 0 9px #ba8,inset 0 0 0 13px #e52}#a button{margin:3px;min-width:84px}</style><b id=t></b><div id=g></div><div id=a></div><script>
+let A,M=Math,R=n=>M.random()*n|0
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let sv=(k,v)=>{try{if(v!=null)localStorage[k]=JSON.stringify(v);return JSON.parse(localStorage[k])}catch(e){}}
+let $=(p,t,f,c)=>{let b=document.createElement(f?'button':'div');b.innerHTML=t;b.onclick=f;if(c)b.className=c;p.append(b);return b}
+let w,o,c,p,U,pl=0,lv=sv('cratepuller')||1,won,mv,P0,wk=[]
+let step=(d,pull,s)=>{let q=p+d,b=c.indexOf(q);if(w[q])return;if(b>=0){if(pull||w[q+d]||c.includes(q+d))return}let k=pull?c.indexOf(p-d):-1;if(!s)U.push([p,[...c]]);if(b>=0)c[b]=q+d;if(k>=0)c[k]=p;p=q;return 1}
+let done=()=>o.every(i=>c.includes(i))
+let N=()=>{let n=M.min(5,1+M.ceil(lv/3));do{o=0;w=[...Array(72)].map((_,i)=>i%8<1||i%8>6||i<8||i>63||R(100)<16);let fr=w.map((x,i)=>!x&&i).filter(i=>i),pk=()=>fr.splice(R(fr.length),1)[0];p=pk();let s=[p];for(let i of s)for(let d of[1,-1,8,-8])if(!w[i+d]&&!s.includes(i+d))s.push(i+d);w=w.map((x,i)=>x||!s.includes(i));fr=s.slice(1);if(fr.length<24)continue;o=[...Array(n)].map(pk);c=[...o];U=[];wk=[];let far=0;for(let i=900;i--;){let a=[1,-1,8,-8][R(4)],z=R(3)>0,b0=p;if(step(a,z,1))wk.push([a,z])}}while(!o||o.length<n||o.some(i=>i==null)||o.filter(i=>c.includes(i)).length>0||!c);P0=[p,[...c]];U=[];won=mv=0;dr()}
+let go=d=>{if(won)return;if(step(d,pl)){mv++;S(pl?200:300,.04);if(done()){won=1;sv('cratepuller',++lv);S(700,.4)}}dr()}
+let dr=()=>{t.textContent=won?'Room cleared in '+mv+' moves':'Room '+lv+' · Moves '+mv;g.replaceChildren();w.map((x,i)=>$(g,i==p?'🧑‍🔧':c.includes(i)?'📦':'',0,x?'w':o.includes(i)?'o':''))
+a.replaceChildren();if(won)return $(a,'Next room',N);$(a,pl?'🧲 Pulling':'👐 Pushing',()=>{pl=!pl;dr()}).style.background=pl?'#c52':'';$(a,'Undo',()=>{if(U[0]){[p,c]=U.pop();mv--;dr()}});$(a,'New room',N);$(a,'Swipe to walk. Switch to Pulling to drag the crate behind you.')}
+let Q;onpointerdown=e=>Q=[e.clientX,e.clientY]
+onpointermove=e=>{if(!Q)return;let X=e.clientX-Q[0],Y=e.clientY-Q[1];if(M.hypot(X,Y)>(Q[2]||24)){Q=[e.clientX,e.clientY,60];go(M.abs(X)>M.abs(Y)?M.sign(X):M.sign(Y)*8)}}
+onpointerup=()=>Q=0
+N()</script>

@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf-8><title>Penalty Shootout</title><meta name=icon content=🤾‍♂️><meta name=theme-color content=#163><meta name=viewport content="width=device-width,user-scalable=no"><style>body{margin:0;background:#163;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}</style><canvas id=c></canvas><script>
+let x=c.getContext('2d'),M=Math,R=M.random,k=devicePixelRatio,W,H,A,l=0,wt=0,on=0,sc=0,hi=0,why
+try{hi=+localStorage.penaltyshootout||0}catch(e){}
+let S=(f,t=.1)=>{try{A=A||new AudioContext;let o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g).connect(A.destination);o.start();o.stop(A.currentTime+t)}catch(e){}}
+let T=(f,X,Y,z=16,o='#fff')=>{x.fillStyle=o;x.font='bold '+z+'px system-ui';x.fillText(f,X,Y)}
+let B=(X,Y,w,h,o)=>{x.fillStyle=o;x.fillRect(X,Y,w,h)}
+let C=(X,Y,r,o)=>{x.fillStyle=o;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+let E=f=>{on=0;wt=l+900;why=f;hi=M.max(hi,sc);S(110,.6);try{localStorage.penaltyshootout=hi}catch(e){}}
+let Z=(...L)=>{B(0,0,W,H,'#000b');T(why||document.title,W/2,H*.35,30);L=['Score '+sc+'. Best '+hi,...L];L.map((f,i)=>T(f,W/2,H*.35+38+i*26));T('Tap to play',W/2,H*.35+66+L.length*26,20,'#fd4')}
+let F=n=>{let e=M.min(.04,(n-l)/1e3);l=n
+requestAnimationFrame(F);W=innerWidth;H=innerHeight;if(!W)return
+if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k;c.style.width=W+'px'}
+x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);x.textAlign='center'
+let w=W*.84,L=W*.08,Y=210,h=170;B(0,Y+h,W,H,'#2a5');B(L,Y,w,h,'#0004');x.strokeStyle='#fff3';x.lineWidth=1;for(let i=0;i<w;i+=16){x.strokeRect(L+i,Y,16,h)}
+B(L-6,Y-6,w+12,6,'#fff');B(L-6,Y,6,h,'#fff');B(L+w,Y,6,h,'#fff')
+if(on){if(b){b.t+=e/(b.p?.85:.55);let q=M.min(1,b.t);if(!b.p){kx+=(b.k-kx)*e*6;ky+=(b.j-ky)*e*6}
+b.X=b.x0+(b.x-b.x0)*q+M.sin(q*3.14)*b.c;b.Y=b.y0+(b.y-b.y0)*q
+if(q>=1&&!b.d){b.d=1;let o=b.x<L+8||b.x>L+w-8||b.y<Y+6,s=M.hypot(b.x-kx,b.y-ky)<(b.p?44:52),g=!o&&!s;ms=o?'Missed':s?'Saved!':'Goal!';S(g?700:200,.3);R0[b.p].push(g);if(!b.p&&g)sc++}
+if(b.t>2){let p=!b.p;b=0;kx=W/2;ky=Y+h-46;let[m,n]=R0,a=m.filter(q=>q).length,c=n.filter(q=>q).length,u=M.max(0,5-m.length),v=M.max(0,5-n.length)
+if(a>c+v&&(v||m.length==n.length)||c>a+u&&(u||m.length==n.length)){sc=a>c?a-c:0;E(a>c?'You win '+a+'–'+c:'You lose '+a+'–'+c)}else{tn=p?1:0;ms=p?'Slide to dive':'Swipe to shoot';if(p)wt2=1+R()}}}
+else if(tn&&(wt2-=e)<0){b={p:1,t:0,x0:W/2,y0:H-120,x:L+24+R()*(w-48),y:Y+24+R()*(h-50),c:R()*120-60};S(160,.1)}}
+T('🧤',kx-24,ky,24);T('🧤',kx+24,ky,24);T(tn?'😀':'🤖',kx,ky+12,38)
+T('⚽',b?b.X:W/2,b?b.Y+12:H-108,b?46-22*M.min(1,b.t):46)
+R0.map((r,p)=>{T(p?'Phone':'You',50,142+p*26,15);for(let i=0;i<M.max(5,r.length);i++)C(96+i*20,137+p*26,7,r[i]==null?'#fff4':r[i]?'#5f7':'#f55')})
+T(ms,W/2,H*.62,24)
+if(!on)Z('Swipe up to shoot. Bend it if you like.','Then slide the gloves to save.','Five each, then sudden death.')}
+let b,kx=195,ky=334,R0=[[],[]],ms='',tn=0,wt2=0,P
+let N=()=>{R0=[[],[]];b=tn=sc=0;kx=W/2;ky=334;ms='Swipe to shoot';on=1}
+onpointerdown=e=>{if(!on)return l>wt&&N();P=[[e.clientX,e.clientY]]}
+onpointermove=e=>{if(!P)return;P.push([e.clientX,e.clientY]);if(tn&&on){let q=P[P.length-2];kx=M.max(40,M.min(W-40,kx+(e.clientX-q[0])*1.8));ky=M.max(230,M.min(350,ky+(e.clientY-q[1])*1.8))}}
+onpointerup=()=>{if(P&&on&&!b&&!tn){let[a,d]=P[0],[f,g]=P[P.length-1],m=P[P.length>>1];if(d-g>40){let s=(f-a)/(d-g);b={p:0,t:0,x0:W/2,y0:H-120,x:W/2+s*(H-420),y:372-M.min(190,(d-g)*.5),c:M.max(-90,M.min(90,(m[0]-(a+f)/2)*3))};b.k=R()<.45?b.x:W*(.2+R()*.6);b.j=240+R()*90;S(160,.1)}}P=0}
+F(0)</script>

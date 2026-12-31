@@ -132,6 +132,58 @@ struct MiniAppTests {
         #expect(!Library(defaults: defaults).isAllowed(.microphone, for: tuner))
     }
 
+    @Test @MainActor func favoritesGoToTheTopAndAreRemembered() throws {
+        let name = "test-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let apps = ["a", "b", "c"].map { MiniApp(title: $0, html: $0) }
+        let id = apps.map(\.storageID)
+        let library = Library(defaults: defaults)
+        apps.forEach(library.add)
+        library.put([id[2]], into: id[1])
+
+        library.setFavorite(id[2], true)   // out of its folder
+        #expect(library.home.map(\.apps) == [[id[2]], [id[0]], [id[1]]])
+
+        let reopened = Library(defaults: defaults)
+        #expect(reopened.isFavorite(id[2]) && !reopened.isFavorite(id[0]))
+        reopened.setFavorite(id[2], false)
+        #expect(!reopened.isFavorite(id[2]) && reopened.home.first?.id == id[2])
+        reopened.setFavorite(id[0], true)
+        reopened.remove([id[0]])
+        reopened.add(apps[0])
+        #expect(!reopened.isFavorite(id[0]))
+    }
+
+    @Test @MainActor func organizesByCategoryAndByUseAndUndoes() throws {
+        let name = "test-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let apps = ["a", "b", "c", "d", "e"].map { MiniApp(title: $0, html: $0) }
+        let id = apps.map(\.storageID)
+        let library = Library(defaults: defaults)
+        apps.forEach(library.add)
+        library.setFavorite(id[4], true)
+        let before = library.home
+
+        library.organizeByCategory(["a": "Puzzles", "b": "Games", "c": "Puzzles", "e": "Games"])
+        #expect(library.home.map(\.name) == [nil, "Puzzles", nil, nil])
+        #expect(library.home.map(\.apps) == [[id[4]], [id[0], id[2]], [id[1]], [id[3]]])
+
+        library.undoOrganizing()
+        #expect(library.home == before && !library.canUndoOrganizing)
+
+        library.countOpen(of: apps[3]); library.countOpen(of: apps[3]); library.countOpen(of: apps[1])
+        library.countOpen(of: MiniApp(title: "x", html: "not installed"))
+        let reopened = Library(defaults: defaults)   // the counts are remembered
+        reopened.organizeByUse()
+        #expect(reopened.home.map(\.id) == [id[4], id[3], id[1], id[0], id[2]])
+    }
+
+    @Test func libraryCategoriesHaveNoEmoji() {
+        #expect(ExploreApp.categories()["Orbit"] == "Games")
+    }
+
     @Test @MainActor func foldersSurviveReopening() throws {
         let name = "test-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: name))

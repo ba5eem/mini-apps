@@ -8,11 +8,22 @@ struct HomeTile: View {
     var isFolderTarget = false
     var showsName = true
 
+    private var isFavorite: Bool { !item.isFolder && library.isFavorite(item.id) }
     private var title: String { item.name ?? library.app(item.id)?.title ?? "" }
 
     var body: some View {
         VStack(spacing: 6) {
             icon.frame(width: Self.iconSize, height: Self.iconSize)
+                .overlay(alignment: .topTrailing) {
+                    if isFavorite {
+                        Image(systemName: "heart.fill")
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 22, height: 22)
+                            .background(.red, in: .circle)
+                            .offset(x: 7, y: -7)
+                    }
+                }
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.primary)
@@ -22,7 +33,7 @@ struct HomeTile: View {
         .frame(maxWidth: .infinity)
         .contentShape(.rect)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(item.isFolder ? "\(title), folder, \(item.apps.count) nano apps" : title)
+        .accessibilityLabel(item.isFolder ? "\(title), folder, \(item.apps.count) nano apps" : isFavorite ? "\(title), favorite" : title)
     }
 
     @ViewBuilder private var icon: some View {
@@ -111,6 +122,10 @@ struct HomeGrid: View {
         if item.isFolder {
             Button("Rename", systemImage: "pencil") { editor.name(item.id) }
         } else if let app = library.app(item.id) {
+            let isFavorite = library.isFavorite(item.id)
+            Button(isFavorite ? "Remove from Favorites" : "Favorite", systemImage: isFavorite ? "heart.slash" : "heart") {
+                withAnimation(.snappy) { library.setFavorite(item.id, !isFavorite) }
+            }
             if library.hasAllowedSensors(for: app) {
                 Button("Reset Permissions", systemImage: "hand.raised") { library.forgetSensors(for: app) }
             }
