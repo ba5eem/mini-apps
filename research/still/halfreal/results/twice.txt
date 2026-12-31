@@ -1,0 +1,6 @@
+24 screens.  Median over them, for Y, R - Y, B - Y
+  busy 0: 13 screens | left over in 0.5x, % of white  0.80  0.27  0.41 | in 1x  0.76  1.16  1.11 | alike  0.22  0.05  0.07 | of the strength (mean square) in 0.5x is alike in both  0.29  0.30  0.22 | in 1x  0.30  0.01  0.03
+  busy 1: 19 screens | left over in 0.5x, % of white  1.08  0.45  0.49 | in 1x  1.02  1.05  1.07 | alike  0.52  0.21  0.24 | of the strength (mean square) in 0.5x is alike in both  0.45  0.42  0.40 | in 1x  0.60  0.10  0.11
+  busy 2: 22 screens | left over in 0.5x, % of white  1.38  0.59  0.74 | in 1x  1.21  1.15  1.06 | alike  0.55  0.23  0.28 | of the strength (mean square) in 0.5x is alike in both  0.47  0.40  0.41 | in 1x  0.75  0.13  0.21
+  busy 3: 21 screens | left over in 0.5x, % of white  1.87  0.73  0.91 | in 1x  1.37  1.18  1.17 | alike  0.60  0.21  0.33 | of the strength (mean square) in 0.5x is alike in both  0.43  0.38  0.37 | in 1x  0.89  0.12  0.29
+  busy 4: 16 screens | left over in 0.5x, % of white  2.46  0.84  1.12 | in 1x  1.65  1.26  1.20 | alike  0.62  0.26  0.36 | of the strength (mean square) in 0.5x is alike in both  0.44  0.35  0.34 | in 1x  0.99  0.18  0.33

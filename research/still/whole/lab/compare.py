@@ -2,10 +2,10 @@
 
     S=/folder/of/the/photos python3 compare.py LIST.jobs OUT.jsonl
 
-A line of the list:  folder with given/ and truth | readers, each with :draw if another draw of the pixels is wanted | what I expect.   A line that OUT has already is left out, so it goes on where it
+A line of the list:  folder with given/ and truth | readers, each with :draw if another draw of the pixels is wanted, and :draw:9 or :draw:-9 if keep.py's BETTER is | what I expect.   A line that OUT has already is left out, so it goes on where it
 stopped.  A reader gets the photos' names and the name of a file to write, and is started in given/.  cpu: seconds the processor worked for the reader.  worth: what the guesses for the coded bits carry
 by the true bytes, a share of a bit, with the best scaling: "looks" after each look at all the pixels, "runs" before each try of the code.  ask: the share that size needs to be read."""
-import glob, json, os, re, shutil, subprocess, sys, time
+import glob, hashlib, json, os, re, shutil, subprocess, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 STILL = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -33,11 +33,11 @@ def worth(name, z):
 
 def others(mine):
     said = subprocess.run(['ps', '-eo', 'pid,pcpu,args', '--no-headers'], capture_output=True, text=True).stdout.splitlines()
-    return [re.sub(r'\s+', ' ', re.sub(r'\S*/(still/\S+)', r'\1', l.split(None, 2)[2]))[:60] for l in said if float(l.split()[1]) > 40 and int(l.split()[0]) not in mine]
+    return [re.sub(r'\s+', ' ', re.sub(r'(?<![\w.])/(?:[\w.@=+-]+/)+', '', l.split(None, 2)[2]))[:60] for l in said if float(l.split()[1]) > 40 and int(l.split()[0]) not in mine]      # names only, no paths
 
 
 def one(d, who):
-    reader, _, dice = who.partition(':')
+    reader, dice, better = (who.split(':') + ['', ''])[:3]
     keep, got = os.path.join(WORK, 'keep'), os.path.join(WORK, 'out.bin')
     shutil.rmtree(keep, ignore_errors=True)
     os.makedirs(keep)
@@ -45,7 +45,7 @@ def one(d, who):
         os.remove(got)
     names, before, t = sorted(os.listdir(f'{d}/given')), os.getloadavg()[0], time.time()
     with open(f'{WORK}/said', 'w') as f:
-        p = subprocess.Popen([sys.executable, os.path.join(HERE, 'keep.py'), READER[reader], *names, got], stdout=f, stderr=f, cwd=f'{d}/given', env=dict(ENV, DUMP=keep, **({'DICE': dice} if dice else {})))
+        p = subprocess.Popen([sys.executable, os.path.join(HERE, 'keep.py'), READER[reader], *names, got], stdout=f, stderr=f, cwd=f'{d}/given', env=dict(ENV, DUMP=keep, **({'DICE': dice} if dice else {}), **({'BETTER': better} if better else {})))
         time.sleep(4)
         busy = others([p.pid])
         _, status, used = os.wait4(p.pid, 0)
@@ -54,7 +54,7 @@ def one(d, who):
     data = open(got, 'rb').read() if os.path.exists(got) else None
     z = Z.setdefault(d, bits(size, truth)) if glob.glob(f'{keep}/*.npy') else None
     kept = lambda kind: [worth(f, z) for f in sorted(glob.glob(f'{keep}/*-{kind}.npy'))]
-    row = dict(simulated=True, photo=os.path.relpath(d, S), size=size, photos=len(names), reader=who, read='no' if data is None else 'yes' if data == open(truth, 'rb').read() else 'WRONG', exit=code,
+    row = dict(simulated=True, mark=MARK if reader == 'whole' else '', photo=os.path.relpath(d, S), size=size, photos=len(names), reader=who, read='no' if data is None else 'yes' if data == open(truth, 'rb').read() else 'WRONG', exit=code,
                rounds=int((re.findall(r"'rounds': (\d+)", said) or re.findall(r'round (\d+):', said) or [-1])[-1]), cpu=round(used.ru_utime + used.ru_stime, 1), seconds=round(time.time() - t, 1), mb=used.ru_maxrss // 1024,
                load=[round(before, 1), round(os.getloadavg()[0], 1)], others=busy, first=[float(x) for x in re.findall(r'first look: the known cells carry (-?[\d.]+)', said)], looks=kept('look'), runs=kept('run'),
                when=time.strftime('%d %B %H:%M', time.gmtime()), end=re.sub(r'\S*/still/', '', said.strip()[-200:]) if data is None else '')
@@ -62,10 +62,12 @@ def one(d, who):
 
 
 jobs, out = sys.argv[1:]
-WORK = os.path.join(S, 'whole', 'compare-' + os.path.basename(out).split('.')[0])
+part, parts = map(int, os.environ.get('PART', '0/1').split('/'))           # PART=1/2: every second line, for two of these side by side
+WORK = os.path.join(S, 'whole', f'compare-{os.path.basename(out).split(".")[0]}-{part}')
+MARK = hashlib.sha256(b''.join(open(os.path.join(HERE, '..', f), 'rb').read() for f in ('read.py', 'swift.py', 'fine.c', 'light.c'))).hexdigest()[:12]      # which version of ../read.py it was
 os.makedirs(WORK, exist_ok=True)
-for line in open(jobs):
-    if not line.strip() or line.startswith('#'):
+for k, line in enumerate(l for l in open(jobs) if l.strip() and not l.startswith('#')):
+    if k % parts != part:
         continue
     name, readers = [w.strip() for w in line.split('|')[:2]]
     for who in readers.split():

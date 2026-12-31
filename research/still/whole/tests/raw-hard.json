@@ -1,0 +1,113 @@
+{
+ "photos": [
+  "8003-p100-exact-close-raw-careful-1-dead=0-time=.025"
+ ],
+ "functions": {
+  "learn": {
+   "calls": 4,
+   "compared": 3,
+   "quick": 5.349199747999975,
+   "slow": 55.910831107000014,
+   "off": {
+    "what the pixels should show, against what is left over": {
+     "most": 1.0982107068070504,
+     "usual": 0.07365906015129092
+    },
+    "what is left over, all pixels": {
+     "most": 0.001098334789276123,
+     "usual": 0.001098334789276123
+    }
+   }
+  },
+  "places": {
+   "calls": 4,
+   "compared": 3,
+   "quick": 1.0249946930000107,
+   "slow": 9.081216340000005,
+   "off": {
+    "the map of shifts, cells": {
+     "most": 0.0037249569890349735,
+     "usual": 0.0006285698166825314
+    }
+   }
+  },
+  "lean": {
+   "calls": 5,
+   "compared": 4,
+   "quick": 0.5248324559999968,
+   "slow": 1.8594399210000052,
+   "off": {
+    "what the guesses go wrong by": {
+     "most": 1.297558114485943e-05,
+     "usual": 5.073146468377218e-07
+    }
+   }
+  },
+  "noise": {
+   "calls": 5,
+   "compared": 4,
+   "quick": 1.1922449550000067,
+   "slow": 2.7559267949999935,
+   "off": {
+    "how far off the pixels are, by brightness": {
+     "most": 0.004475455881218338,
+     "usual": 0.0021789206437158857
+    },
+    "and by place": {
+     "most": 0.01467221975326538,
+     "usual": 0.0039562865507633905
+    }
+   }
+  },
+  "add_up": {
+   "calls": 4,
+   "compared": 3,
+   "quick": 4.017636006999993,
+   "slow": 15.044683278000008,
+   "off": {
+    "the big table": {
+     "most": 1.9096158485771082,
+     "usual": 0.00923922906498155
+    },
+    "the numbers beside it": {
+     "most": 0.20598793769291446,
+     "usual": 0.01143956868801722
+    },
+    "how far off each pixel is": {
+     "most": 0.1390705108642578,
+     "usual": 0.01024349038335915
+    }
+   }
+  },
+  "show": {
+   "calls": 0,
+   "compared": 0,
+   "quick": 0.0,
+   "slow": 0.0,
+   "off": {}
+  },
+  "Again": {
+   "calls": 0,
+   "compared": 0,
+   "quick": 0.0,
+   "slow": 0.0,
+   "off": {}
+  },
+  "table": {
+   "calls": 1,
+   "compared": 1,
+   "quick": 0.0,
+   "slow": 1.36034447,
+   "off": {},
+   "same": true
+  },
+  "Layers": {
+   "calls": 0,
+   "compared": 0,
+   "quick": 0.0,
+   "slow": 0.0,
+   "off": {},
+   "runs": []
+  }
+ }
+}

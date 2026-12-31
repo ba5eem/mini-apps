@@ -1,0 +1,36 @@
+# Written on 27 December 2026 before any line of it was run, and before any photo of this folder had been made.  HALF REAL.  Reader: ../../whole/read.py as it stood at 00:25 UTC (a copy).
+# Seeds: 9701, 9702 a 24-inch monitor with the 1x camera from 15 cm (the case nearest to the real pairs); 9711, 9712 a Mac at its usual setting, 9721 at its exact one, 9731 a phone, all three with the 0.5x camera
+# from 5 cm.  REST (photo.py): what real photos leave over, cut out of real photos, as strong as near.py leaves it (ours), half way (half), as strong as in the real photos (full); each beside our own sensor's noise.
+#
+# WHAT I EXPECT
+#   z100, any strength, as real phones smooth colour (on the numbers): no on every line.  The colleague's six were not read, two of them without any noise.  First look and "asked" (what the guesses carry when the
+#   code is first asked; .60 is needed) between .25 and .45, and hardly better for "ours" than for "full", because it is not the noise that stops it.
+#   three photos: no.
+#   Smaller sizes at full: c (58,035 bytes, four levels each) not read on the close-ups, perhaps on the monitor; b (38,679) on the monitor and the exact Mac; a (24,162, two levels) everywhere.
+#   Wrong bytes: never.
+#
+# one photo, three strengths
+9701 desk24 main full 1 z100
+9711 usual close full 1 z100
+9721 exact close full 1 z100
+9731 phone close full 1 z100
+9701 desk24 main ours 1 z100
+9711 usual close ours 1 z100
+9721 exact close ours 1 z100
+9731 phone close ours 1 z100
+9701 desk24 main half 1 z100
+9711 usual close half 1 z100
+9721 exact close half 1 z100
+9731 phone close half 1 z100
+# smaller sizes, in full, one photo.  THE RULE: c first.  If it is read, m (67,713), d (77,391), n (85,133), in this order until one is not read.  If not, b, then a.  The lines that the rule asks for are in sizes.jobs
+9701 desk24 main full 1 c
+9711 usual close full 1 c
+9721 exact close full 1 c
+9731 phone close full 1 c
+# more photos of the same hold, other noise.  Two, then three
+9701 desk24 main full 2 z100
+9701 desk24 main full 3 z100
+9711 usual close full 2 z100
+9711 usual close full 3 z100
+9701 desk24 main ours 3 z100
+9711 usual close ours 3 z100

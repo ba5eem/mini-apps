@@ -1,0 +1,12 @@
+# The rest of the photos on the disk where the vote says yes, and the one of compare.jobs that nobody reads.  Written on 26 December 2026 after vote.jobs had said: with "no" 9218 is read in three draws of three,
+# after 12 rounds, and 9209 after 6 rounds in place of 7, though its first look is worth .0045 less.  So the vote looks at the wrong thing: what is better at the first look climbs more slowly.
+# whole:3 is as the vote says (yes everywhere here), whole:3:9 is no.  SIMULATED photos.  Written down before any line of it was run.
+#
+# WHAT I EXPECT: "no" is as quick or quicker where the vote is won by .005 or less (3505, 3522, 4011, 3504).  3521 is a dim photo, there yes is won by .010 and is right: no is worse.  Neither reads it.
+# 9208: I hope that "no" reads it.  One chance in two.
+joint/photos/9208-z100-usual-close-1-near-close-colour=2.2 | whole:3:9 whole:4:9 | see above
+weights/again2/3504-p100-tablet-close-1-all-time=.0083-fall=4-lcdscale=1.2 | whole:3 whole:3:9 whole:4 whole:4:9 | see above
+weights/again2/3521-p100-phone-close-1-nits=60-time=.0083 | whole:3 whole:3:9 | see above
+weights/again2/3505-p100-tablet-close-1-all-time=.0083-fall=4-lcdscale=1.2 | whole:3 whole:3:9 | see above
+weights/again2/3522-p100-exact-close-1-all-time=.0083-fall=4-lcdscale=1.2 | whole:3 whole:3:9 | see above
+weights/again2/close-4011-p100-tablet-1-all-time=.0083-fall=4-lcdscale=1.2 | whole:3 whole:3:9 | see above

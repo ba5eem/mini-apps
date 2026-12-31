@@ -1,0 +1,93 @@
+THE RANGES THAT EVERY HOLD IS DRAWN FROM.  Written on 26 December 2026, before any hold was drawn and before any photo of this count was made.  draw.py does what stands here.
+
+What a "hold" is: one person, one iPhone, one screen, one light.  Every number below is drawn once for a hold, by lot and each by itself, but for those marked "anew", which are drawn again for each
+photo of the hold.  Who is meant: a person who does what ../../show.html says: screen turned up, lamps off, Night Shift off, the phone level at about the right distance, white all round the code, the
+picture tapped for focus.  Not meant: a photo that is out of focus, cut off, or taken with the wrong button.
+
+"So far": the setting of the trials before this one (../../zoom/check/near.py, ../../joint/).  "Bell a, b": a bell curve with its middle at a and b to each side for two thirds.  "Even": every number in
+between is as likely.  "By size": every doubling is as likely (even in the logarithm).
+SOURCE says where a range comes from: MEASURED (by this project, on photos others published), PUBLISHED (by others), COMPUTED, or GUESS.  No range is kinder in its middle than the trials so far.
+
+A. BOTH CAMERAS OF THE MAIN PART (near-close: 0.5x from 5 cm; near-main15: 1x from 15 cm)
+  what                         so far         drawn                                      source
+  softness of colour, pixels   1.5, 2.2, 3.0  bell 1.5, .55; from 0 to 3.2               MEASURED, ../../realcolour/: one figure a photo, twelve photos, middle 1.5, a tenth under .8 and a tenth over 2.2, one at 0.  Those
+                                                                                         were 1x photos.  That the 0.5x lens smooths as many pixels from near is a GUESS
+  light of the screen          150 to 250     Mac, tablet, phone: 100 to 500 nits by     What screens can do is PUBLISHED: MacBook 400 to 500, iPad 500, phones as much or more (../../nearer/sources2.txt), monitors 200
+                               nits           size (middle 224).  Monitor: 100 to 300    to 250, 140 at half way (../../desk/sources.txt).  How far people turn them up: NOT FOUND, so the lower ends are a GUESS
+                                              by size (middle 173)
+  time open                    1/120 s        by lot, one of the 15 real close-ups       MEASURED, ../../nearer/edges.jsonl: time and ISO of 160 close-ups by iPhones 13 to 17 Pro.  The need is ISO x seconds = 350 / nits
+                                              that needed the most alike light           at f/2.2 (COMPUTED, ../../nearer/light.txt) and goes with the square of the f-number.  That the 1x camera chooses alike is a GUESS
+  how full the sensor gets     .80 to .92     even, .75 to 1.0 of its range at white     GUESS.  ../../log.md E54: up to 1.8 was read, 2.5 not
+  tilt, anew                   0 to 10 deg.   the same: any way, evenly over the disc    GUESS of ../../nearer/, kept.  First photo of a hold; the next ones: see C
+  turn, anew                   -5 to 5 deg.   the same, even
+  hand, anew                   2 to 8 mm/s    even, 2.5 to 10 mm/s, any way              COMPUTED from PUBLISHED tremor of hands, ../../nearer/sources2.txt: 2.5 to 10
+  stray light in the lens      .01 to .03     the same, even
+  colour noise reduction       1.0            even, .8 to 1.3                            these six: the ranges that ../../other-camera/camera.py has for a mild and a careful phone taken together.  GUESSES, as there
+  brightness noise reduction   .6             even, .4 to 1.0
+  sharpening                   .5             even, .3 to .9
+  dark parts lifted            .2             even, .05 to .3
+  tone curve                   .12            even, .06 to .2
+  lens's dark corners left     .05            even, 0 to .15; and 0 to .1 of the colour's grey left in (.05 so far)
+  shape of the blur            disc .6,       disc .4 to .8, coma .2 to .6, halo .02     as in ../../other-camera/ and ../../desk/check/, GUESSES.  Outwards more than across: MEASURED on tree trunks with a 16 Pro Max up
+                               stretch .12    to .06, outwards more than across .05      to 34 degrees (../../halfreal/results/bark.txt, work of others not finished yet): outwards 2.5 times across.  .4 is that
+                                              to .4, all even
+  the rest as so far: red blurred 1.2 and blue 1.4 times as much, rows read in 12 ms, HEIC at quality 60 with colour at half the fineness, 12 megapixels, the pattern of ordinary photosites
+
+B. THE CAMERA AND THE PLACE, EACH ITS OWN
+  near-close: f/2.2, 1.4 um (14 Pro, 15 Pro, 16)
+  distance, anew               50 to 55 mm    even, 50 to 60 mm                          the words of ../../show.html: "5 to 6 cm".  Then back in steps of half a hundredth until the code and 10 cells round it are in the photo
+  blur in the middle, pixels   1.15           by size: middle 1.15, a factor of e^.23    MEASURED for 1x photos of screens (../../log.md E38): one in six softer than 1.5.  With the middle where it was that is this spread;
+                                              for two thirds; from .8 to 2.2             here one in eight is softer than 1.5.  For 0.5x from near nobody has measured it: GUESS
+  blur at 45 degrees           2.8            1.9 to 2.95 times the middle's, even       GUESS round what was used.  ../../halfreal/ measured on trunks, carried on from 34 degrees by a guess: about 2.6
+  off the middle, anew         5 cells        the same, even
+  focus off, anew              1 mm           the same, even
+  red and blue apart, pixels   .5 to 1.5      the same, even
+  bend that is left over       .2 to 1 %      the same, and besides that sides bowed by  ../../anylens/ tried 5 to 15 cells on raw photos, which no phone has straightened.  How much is left in an ordinary close-up nobody has
+                                              -5 to 5 cells (even), of which the part    measured: GUESS
+                                              with r^4 -.3 to .3, middle 40 pixels off
+  near-main15: f/1.6, 1.7 um (the iPhone 13)
+  distance, anew               150 to 165 mm  even, 150 to 200 mm                        the words of ../../show.html: "15 to 20 cm".  A 14 Pro, 15 Pro or 16 Pro cannot focus nearer than 20 cm at 1x; it is not in this count
+  blur in the middle, pixels   1.2            by size: middle 1.2, a factor of e^.23;    MEASURED, E38: one photo of a screen in six is softer than 1.5
+                                              from .8 to 2.2
+  blur at 24 degrees           1.6            1.1 to 1.6 times the middle's, even        MEASURED, E38: corners 1.0 to 1.6 where the middle has .7 to 1.3
+  lens sharp on a bowl         .3             even, .1 to .5                             GUESS
+  off the middle, anew         30 cells       the same, even
+  focus off, anew              5 mm           the same, even
+  red and blue apart, pixels   .5 to 1.5      the same, even
+  bend that is left over       .2 to 1 %      the same, and besides sides bowed by -2 to 2 cells (even), r^4 part and middle as above.  GUESS
+
+C. THE SCREENS
+  usual Mac, exact Mac, tablet, phone, 24-inch monitor: as in ../../zoom/check/camera.py.  27-inch monitor: the same as the 24-inch one with pixels of .3113 mm (../../desk/check/camera.py)
+  light falls to the side      half at 33     Mac, tablet: half at 26 to 33 degrees.     PUBLISHED (DisplayMate, ../../nearer/sources.txt): LCDs lose 47 to 62 % at 30 degrees, which is half at 25 to 31.  iPhones lose 22 to 27 %,
+                               degrees, all   Phone: 28 to 38.  Monitor: 27 to 38        which would be half at 43 to 48: the phone here is harder than that, as it was
+  middle tones to the side     .03            even, .03 to .06                           as ../../other-camera/
+  uneven from pixel to pixel   .02            even, .015 to .03                          GUESS; monitors have the sparkle of ../../desk/ besides, .025 to .045, as so far
+  uneven from side to side     none; monitor  Mac, tablet, phone: 0 to .08 over the      GUESS; PUBLISHED for monitors: the dimmest of nine places has at least 75 %
+                               .03 to .1      code, any way.  Monitor as so far
+  the room seen in the glass   none; monitor  Mac, tablet, phone: 0 to .02 of white at   GUESS.  Lamps are off and the phone's own shadow lies on the glass.  The room's light does not get less with a dimmer screen
+                               .01 to .04     200 nits.  Monitor .01 to .04.  On a
+                                              darker screen as much more.  More on one side than on the other
+  how a usual Mac shrinks      one of three   the same
+  flaws of a cheap monitor     all            the same as so far (matt surface, 64 steps that flip, pairs of stripes, its own tone curve)
+
+  THE PHOTOS OF ONE HOLD.  The person takes three, one after the other.  What stays: phone, lens, screen, light, time open.  What moves from the first photo to each of the others: the tilt by bell 2 degrees each
+  way, the turn by bell 1.5 degrees, the distance by bell 2 %, the place by bell 3 cells each way.  Drawn quite anew: focus, hand, noise.  (So far the hold was drawn quite anew, which gives more luck.)  GUESS.
+
+D. THE HARSHER CAMERA ("first": ../../nearer/close.py with every flaw, as ../../joint/check/trial.py has it), for the usual Mac and the phone.  The same person: light, time open, distance, tilt, turn, hand, place,
+   focus and the three photos exactly as above.  Its own words:
+  softness of colour           2.5, 1.5       bell 2.5, .6; from .5 to 4                 MEASURED for this camera, ../../realcolour/results.txt part C: middles 2.1 to 2.8, a tenth at 1.2 to 2.3, a tenth at 2.9 to 3.2
+  blur in the middle           1.2            as above with the middle at 1.2
+  blur at 35 degrees           2.0            1.3 to 2.0 times the middle's, even        GUESS round what was used
+  noise reduction              1              even, .7 to 1.3                            GUESS
+  local tone                   .2             even, .1 to .3                             GUESS
+  scattered light              .03            even, .02 to .04                           GUESS
+  leftover wave of the bend    4 pixels       even, 0 to 8                               GUESS; ../../log.md E55: 12 was not read by an older reader
+  sharpening; tone curve       .6; .8         even, .3 to .9; .6 to 1.0                  GUESS
+  sensor full at white         .6             even, .5 to .7                             GUESS
+  uneven screen                .02            even, .015 to .03                          as above
+  light falls to the side      power 5, 2     .9 to 1.3 times that power, even           PUBLISHED as above: LCD 4.4 to 6.7, iPhones 1.7 to 2.2
+  This camera has no sides bowed beyond its own, no light uneven from side to side and no room in the glass.
+
+WHAT IS LEFT OUT, in both.  What a real phone does besides: several frames laid together, colours filled in by a trained program.  Real photos hold 2 to 3 times as much in brightness that the shown picture does
+not explain as those of the main part (E73); the harsher camera is nearer to that.  All cameras here smooth colour in light; whether phones do it on the file's numbers is being looked at in ../../halfreal/.  Flicker,
+dust, finger marks.  A phone that picks another lens by itself.

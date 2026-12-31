@@ -1,0 +1,11 @@
+# Written on 26 December 2026 after three lines of trials.jobs had been run (near.py's photo read; half real, likely: not read, first look .27; the same with nothing left over, left=0: not read either, first look .40)
+# and after where-smooth.py had said on 7 real pairs that phones smooth colour and sharpen on the numbers of the file, not in light.  near.py smooths colour in light, and the reader takes the photo for straight sums of
+# light.  Written before any line of it was run.
+# WHAT I EXPECT.  If that is what stops the reader: line 1 (colour smoothed in light as near.py has it) is read.  Line 2 (the reader is given the file's numbers in place of light) does much better at the first look than
+# .40 and may be read.  Line 3 (the same trick on near.py's photo) does worse than the .48 of the plain way.  Lines 4 and 5 (with what is left over): better than .27; not sure they are read.
+9201 usual close likely 1 left=0 colour_in_light=1
+9201 usual close likely 1 left=0 pre=numbers
+9201 usual near-close likely 1 pre=numbers
+9201 usual close likely 1 colour_in_light=1
+9201 usual close likely 1 pre=numbers
+9201 usual close likely 3 pre=numbers

@@ -1,0 +1,48 @@
+# Written on 27 December 2026 at 02:35 UTC, before any line of it was run.  HALF REAL.  What costs most?  From the photo "in full", one measured thing at a time is put back to what near.py has, or is left out.
+# Two holds: 9701 (monitor, 1x) and 9721 (Mac at its exact setting, 0.5x from 5 cm), each with the plain reader and with help 1 (read-undo.py, which may not use the photo's own kernel).
+# The number to look at is "asked": what the known cells carry when the code is first asked.  In full, plain, it was .4945 and .3439 (first.jsonl).
+#   rest=ours, none         the leftover as weak as near.py has it (first.jsonl, helped.jsonl have "ours"); none at all
+#   version=clean at .7     only what a further local fit and the cut moire peaks leave, at its own strength, about .7 of the whole (rest.py): all that may be a fault of the fit taken to be one
+#   colour_in_light=1       colour smoothed in light, not on the numbers: the reader's own idea of a phone
+#   bright=near             brightness not sharpened as in real photos        colour=near     colour as sharp as in near.py
+#   sides=near              the sides as sharp as near.py's                   tone=0          no tone curve
+#   own=0                   no noise of our own sensor
+# WHAT I EXPECT
+#   plain, 0.5x      colour=near most of all (+.15 or more), then colour_in_light (+.08), then the leftover (none: +.10, ours: +.03); sides +.05; bright a little; tone and own nothing
+#   plain, monitor   colour_in_light +.05, colour=near +.05, none +.12, bright=near a little; the others nothing
+#   helped           the leftover costs most in both; colour_in_light nothing any more; colour=near still a lot at 0.5x, for what is smoothed away under the noise does not come back
+9701 desk24 main none 1 z100
+9701 desk24 main 0.7 1 z100 version=clean
+9701 desk24 main full 1 z100 colour_in_light=1
+9701 desk24 main full 1 z100 bright=near
+9701 desk24 main full 1 z100 colour=near
+9701 desk24 main full 1 z100 bright=near colour=near
+9701 desk24 main full 1 z100 sides=near
+9701 desk24 main full 1 z100 tone=0
+9701 desk24 main full 1 z100 own=0
+9721 exact close none 1 z100
+9721 exact close 0.7 1 z100 version=clean
+9721 exact close full 1 z100 colour_in_light=1
+9721 exact close full 1 z100 bright=near
+9721 exact close full 1 z100 colour=near
+9721 exact close full 1 z100 bright=near colour=near
+9721 exact close full 1 z100 sides=near
+9721 exact close full 1 z100 tone=0
+9721 exact close full 1 z100 own=0
+9701 desk24 main none 1 z100 reader=read-undo.py WITHOUT=m
+9701 desk24 main 0.7 1 z100 version=clean reader=read-undo.py WITHOUT=m
+9701 desk24 main full 1 z100 colour_in_light=1 reader=read-undo.py WITHOUT=m
+9701 desk24 main full 1 z100 bright=near reader=read-undo.py WITHOUT=m
+9701 desk24 main full 1 z100 colour=near reader=read-undo.py WITHOUT=m
+9701 desk24 main full 1 z100 bright=near colour=near reader=read-undo.py WITHOUT=m
+9721 exact close none 1 z100 reader=read-undo.py WITHOUT=w
+9721 exact close 0.7 1 z100 version=clean reader=read-undo.py WITHOUT=w
+9721 exact close full 1 z100 colour_in_light=1 reader=read-undo.py WITHOUT=w
+9721 exact close full 1 z100 bright=near reader=read-undo.py WITHOUT=w
+9721 exact close full 1 z100 colour=near reader=read-undo.py WITHOUT=w
+9721 exact close full 1 z100 bright=near colour=near reader=read-undo.py WITHOUT=w
+9721 exact close full 1 z100 sides=near reader=read-undo.py WITHOUT=w
+# a warning from the other side: if the leftover grows with what is shown, as ../kernels.json says, it would be twice as strong on our code
+9701 desk24 main grown 1 z100 reader=read-undo.py WITHOUT=m
+9701 desk24 main grown 3 z100 reader=read-undo.py WITHOUT=m
+9701 desk24 main grown 3 c reader=read-undo.py WITHOUT=m

@@ -1,0 +1,91 @@
+what is left over in the finest detail, % of white on the numbers of the file: brightness, R - Y, B - Y
+c_iphone_3_0011
+    detail in the photo                 8.29  2.32  4.29
+    on the numbers, after 0.0 in light   1.60  1.02  1.97
+    on the numbers, after 0.7 in light   1.45  1.02  1.96
+    on the numbers, after 1.2 in light   1.36  1.01  1.94
+    on the numbers, after 2.0 in light   1.39  1.01  1.93
+    all in light, every pixel alike      1.43  0.86  1.78
+    all in light, weighted               1.26  0.83  1.62
+what is left over in the finest detail, % of white on the numbers of the file: brightness, R - Y, B - Y
+p_iphone_1_0011
+    detail in the photo                10.49  1.16  4.07
+    on the numbers, after 0.0 in light   1.15  0.60  1.25
+    on the numbers, after 0.7 in light   1.03  0.59  1.25
+    on the numbers, after 1.2 in light   0.94  0.59  1.24
+    on the numbers, after 2.0 in light   1.05  0.59  1.24
+    all in light, every pixel alike      1.00  0.68  1.10
+    all in light, weighted               0.95  0.63  1.09
+what is left over in the finest detail, % of white on the numbers of the file: brightness, R - Y, B - Y
+w_iphone_3_0011
+    detail in the photo                14.87  2.66  6.41
+    on the numbers, after 0.0 in light   3.80  2.14  3.82
+    on the numbers, after 0.7 in light   3.75  2.14  3.86
+    on the numbers, after 1.2 in light   3.75  2.14  3.90
+    on the numbers, after 2.0 in light   4.11  2.13  3.97
+    all in light, every pixel alike      3.84  2.44  3.63
+    all in light, weighted               5.34  2.00  3.90
+what is left over in the finest detail, % of white on the numbers of the file: brightness, R - Y, B - Y
+m_iphone_3_0011
+    detail in the photo                11.82  2.13  4.47
+    on the numbers, after 0.0 in light   2.49  1.32  2.32
+    on the numbers, after 0.7 in light   2.54  1.32  2.34
+    on the numbers, after 1.2 in light   2.61  1.33  2.35
+    on the numbers, after 2.0 in light   2.83  1.33  2.38
+    all in light, every pixel alike      2.80  1.72  2.56
+    all in light, weighted               3.20  1.71  2.96
+what is left over in the finest detail, % of white on the numbers of the file: brightness, R - Y, B - Y
+u_pair_15_0091
+    detail in the photo                12.48  2.23  4.60
+    on the numbers, after 0.0 in light   2.68  0.70  1.21
+    on the numbers, after 0.7 in light   2.48  0.69  1.23
+    on the numbers, after 1.2 in light   2.41  0.68  1.29
+    on the numbers, after 2.0 in light   2.63  0.68  1.39
+    all in light, every pixel alike      2.96  1.24  1.73
+    all in light, weighted               2.79  1.04  1.56
+what is left over in the finest detail, % of white on the numbers of the file: brightness, R - Y, B - Y
+m_iphone_1_0032
+    detail in the photo                 8.97  1.52  4.10
+    on the numbers, after 0.0 in light   1.95  1.08  1.74
+    on the numbers, after 0.7 in light   2.03  1.08  1.76
+    on the numbers, after 1.2 in light   2.09  1.09  1.78
+    on the numbers, after 2.0 in light   2.21  1.09  1.82
+    all in light, every pixel alike      2.86  1.47  3.08
+    all in light, weighted               2.61  1.23  2.75
+what is left over in the finest detail, % of white on the numbers of the file: brightness, R - Y, B - Y
+w_iphone_1_0032
+    detail in the photo                 8.57  1.17  3.71
+    on the numbers, after 0.0 in light   2.65  0.81  1.85
+    on the numbers, after 0.7 in light   2.84  0.81  1.86
+    on the numbers, after 1.2 in light   2.93  0.81  1.88
+    on the numbers, after 2.0 in light   3.13  0.82  1.92
+    all in light, every pixel alike      3.25  1.40  3.17
+    all in light, weighted               3.48  1.20  2.70
+what is left over in the finest detail, % of white on the numbers of the file: brightness, R - Y, B - Y
+u_pair_25_0030
+    detail in the photo                11.62  1.65  4.09
+    on the numbers, after 0.0 in light   2.27  0.99  1.90
+    on the numbers, after 0.7 in light   2.19  0.99  1.90
+    on the numbers, after 1.2 in light   2.16  0.99  1.90
+    on the numbers, after 2.0 in light   2.38  0.99  1.92
+    all in light, every pixel alike      3.10  1.56  3.20
+    all in light, weighted               2.88  1.26  2.74
+what is left over in the finest detail, % of white on the numbers of the file: brightness, R - Y, B - Y
+m_iphone_1_0011
+    detail in the photo                12.11  1.11  4.15
+    on the numbers, after 0.0 in light   2.47  0.80  1.70
+    on the numbers, after 0.7 in light   2.53  0.80  1.70
+    on the numbers, after 1.2 in light   2.57  0.80  1.70
+    on the numbers, after 2.0 in light   2.75  0.81  1.73
+    all in light, every pixel alike      3.42  1.02  2.58
+    all in light, weighted               3.08  0.89  2.02
+what is left over in the finest detail, % of white on the numbers of the file: brightness, R - Y, B - Y
+u_pair_24_0139
+    detail in the photo                 6.07  2.28  2.63
+    on the numbers, after 0.0 in light   1.53  1.66  1.42
+    on the numbers, after 0.7 in light   1.40  1.65  1.43
+    on the numbers, after 1.2 in light   1.38  1.65  1.43
+    on the numbers, after 2.0 in light   1.56  1.66  1.44
+    all in light, every pixel alike      1.69  1.96  1.79
+    all in light, weighted               1.58  1.76  1.51
+WS DONE

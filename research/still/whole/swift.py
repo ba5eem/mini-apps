@@ -7,6 +7,7 @@ put_in() first takes in everything of ../quick/quick.py, and then:
   learn      the lesson of finer.py: 1656 unknowns, whose sums follow from far fewer (fine.c, lesson_())
   places     where the pixels lie
   lean       what the guesses go wrong by
+  keep       a look that may be taken back is held on to without its big table (Again)
   Layers     the messages of z100, 314 sums at a time (light.c), and Slim, its code without the lists of which bit is where
 
 QUICK="-finer.learn" in the environment leaves some of them out, by the names in DONE; without "finer." it is quick.py's that are left out.
@@ -208,6 +209,8 @@ def shot_learn(old):
             much = np.zeros_like(w)
             much[::3] = w[::3] * (len(pick) / len(w[::3]))
             M, f, screen = S.shape[1], classed(self, p), self.src.grid is not None
+            if f is None:                                             # places() has just moved the pixels by numbers that are none
+                raise ArithmeticError('the shifts of the finer weights are no numbers')
             all_ = finer.EVEN + TERMS + Q * 3 * M
             G, Y = np.empty((all_, all_)), np.empty((all_, C))
             if not finite(S, w):
@@ -216,6 +219,8 @@ def shot_learn(old):
                             c_int(BLOCKS_S if screen else BLOCKS), c_int(BINS_S if screen else BINS), c_int(quick.HANDS), quick.at(G), quick.at(Y))
             G[np.diag_indices(all_)] += lam * np.trace(G) / all_
             W = self.spread(quick.solved(G, Y), S)
+            if not finite(W):
+                raise ArithmeticError('the finer weights are no numbers')
             p['W'] = W if p['W'] is None else p['W'] + eager * (W - p['W'])
     return learn
 

@@ -1,0 +1,29 @@
+WRITTEN 26 December 2026, before any photo was fetched for this folder except one triple of DCID (test/iphone_1/0000, to see what the files are).
+
+What is wanted: the camera of a real iPhone as a thing that can be put on OUR picture.
+
+1. Which pairs
+   DCID, test part, iPhone 14 Pro, folders iphone_1, iphone_2, iphone_3 (three monitors: 1920 x 1080, 1920 x 1080, 2560 x 1440): 12 drawn at random from each folder, seed 20261226 (draw.py).
+     Every one is fetched as a triple: the 1x photo, the picture shown, and the photo that the 0.5x lens took of the same screen from the same place.
+   UHDM, training part, files without "mi" in the name (iPhone XR and 13, which of the two is not said): 24 drawn at random, the same seed.
+   Pairs used by ../real/ or ../realcolour/ are not left out, a draw is a draw.  They are named if they come up.
+   A pair is counted if the map from the photo to the shown picture is good: what is left over after the fit is explained by a further shift to less than 0.1 pixel (root of the mean square, busy tiles).
+   The measure of that is in lay.py.  Pairs that fail are named with the reason.  No pair is taken out because its answer looks odd.
+
+2. What is measured, on the photo's own numbers put back into light by one curve a photo
+   a. the curve, b. the kernel from the screen's R G B to the photo's brightness and two colour differences, in all of the frame and in 3 x 3 parts of it, c. the same kernel in parts sorted by
+   how bright and how busy the shown picture is there.
+
+3. What is left over: moire (at the places in the spectrum where the screen's pixel grid and the sensor's grid must put it), what goes with a small shift of the picture (error of the fit), what goes
+   with a slow change of strength (the phone's local tone) or of softness, and the rest.  Given at the size of a cell of the code: 4.4 and 6.5 photo pixels.
+
+4. What I expect (before looking)
+   - brightness: sigma about 0.8 to 1.2 in the middle, a little sharpening; colour 2.5 to 3.
+   - the kernel is sharper for busy, strong parts than for calm ones, colour more so than brightness.
+   - of what is left over, moire is the greatest part at coarse sizes; at the size of a cell perhaps half; error of the fit less than a third.
+   - it is larger on busy pictures.
+   - the 0.5x lens is about 1.0 to 1.3 in the middle and 1.5 to 2.2 at 34 degrees, so that near.py's 2.6 to 2.8 at 45 to 52 degrees is about right.  I trust this least.
+5. The check: pretend photos of known cameras go through the same scripts, made with ../realcolour/cameras.py from the same kind of pictures, and with a warp of the shown picture like that of the sets.
+
+ADDED the same day, when seven of the random pairs had been measured and before any of the following was fetched: most random pictures are calm, and our code is the busiest picture there is.  So a second list,
+draw2.txt: of each DCID test folder the 8 triples, and of UHDM the 16 pairs, whose shown picture has the largest file (a picture saved at one quality is the larger the busier it is).  Pairs of the first list left out.

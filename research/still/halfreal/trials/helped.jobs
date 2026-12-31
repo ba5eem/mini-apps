@@ -1,0 +1,60 @@
+# Written on 27 December 2026 at 02:15 UTC, before any line of it was run.  HALF REAL.  Tuning was done on the holds 9690 (monitor) and 9691 (usual Mac) alone (dev.jsonl); no other hold had been given to a
+# helped reader when this was written.  The plain reader had been given 9701, 9711, 9721 and 9731 (first.jsonl).
+#   read-undo.py   help 1: takes the phone's sharpening and colour smoothing back on the numbers, then makes the noise as strong at every fineness (undo.py)
+#   read-back.py   help 1 and help 2: works out from the guesses what the phone's work on the numbers still changes, and takes it off
+#   WITHOUT=m      it may not use the kernel this photo was made with: as if nobody had measured the phone.  Of the others, and of none, the known cells choose
+#
+# WHAT I EXPECT, from the two tuning holds (monitor in full: .44 plain, .56 helped, two photos .67 and not read, three read; usual Mac in full: .22 plain, .42 helped; .60 is needed)
+#   monitor, one photo: full not read (.55 to .60), half perhaps, ours read.  Two in full: half of the holds.  Three in full: nearly all.  Not knowing the kernel costs .02 to .04.
+#   usual Mac: no with one photo at any strength; three in full perhaps.  Exact Mac: a little better, not read with one in full.  Phone: as the usual Mac or worse.
+#   help 2 adds about .01 where help 1 has worked: seldom enough to matter.
+#   Sizes in full, one photo, help 1: monitor d (77,391) or n (85,133); usual Mac b (38,679) or c (58,035); exact Mac c; phone b.
+#   near.py's own photos (near=1, SIMULATED): the vote takes "none" or something no worse.
+#   Wrong bytes: never.
+#
+# the monitor: one photo by strength, then two and three
+9701 desk24 main full 1 z100 reader=read-undo.py WITHOUT=m
+9701 desk24 main half 1 z100 reader=read-undo.py WITHOUT=m
+9701 desk24 main ours 1 z100 reader=read-undo.py WITHOUT=m
+9701 desk24 main full 1 z100 reader=read-undo.py KERNEL=m
+9701 desk24 main full 1 z100 reader=read-back.py WITHOUT=m
+9701 desk24 main full 2 z100 reader=read-undo.py WITHOUT=m
+9701 desk24 main full 3 z100 reader=read-undo.py WITHOUT=m
+# the 0.5x camera from 5 cm
+9711 usual close full 1 z100 reader=read-undo.py WITHOUT=w
+9711 usual close ours 1 z100 reader=read-undo.py WITHOUT=w
+9711 usual close full 3 z100 reader=read-undo.py WITHOUT=w
+9721 exact close full 1 z100 reader=read-undo.py WITHOUT=w
+9721 exact close half 1 z100 reader=read-undo.py WITHOUT=w
+9721 exact close ours 1 z100 reader=read-undo.py WITHOUT=w
+9731 phone close full 1 z100 reader=read-undo.py WITHOUT=w
+9731 phone close ours 1 z100 reader=read-undo.py WITHOUT=w
+9721 exact close full 2 z100 reader=read-undo.py WITHOUT=w
+9721 exact close full 3 z100 reader=read-undo.py WITHOUT=w
+9731 phone close full 3 z100 reader=read-undo.py WITHOUT=w
+# four more holds of the monitor, plain and helped
+9702 desk24 main full 1 z100
+9702 desk24 main full 1 z100 reader=read-undo.py WITHOUT=m
+9702 desk24 main full 2 z100 reader=read-undo.py WITHOUT=m
+9702 desk24 main full 3 z100 reader=read-undo.py WITHOUT=m
+9703 desk24 main full 1 z100
+9703 desk24 main full 1 z100 reader=read-undo.py WITHOUT=m
+9703 desk24 main full 2 z100 reader=read-undo.py WITHOUT=m
+9703 desk24 main full 3 z100 reader=read-undo.py WITHOUT=m
+9704 desk24 main full 1 z100
+9704 desk24 main full 1 z100 reader=read-undo.py WITHOUT=m
+9704 desk24 main full 2 z100 reader=read-undo.py WITHOUT=m
+9704 desk24 main full 3 z100 reader=read-undo.py WITHOUT=m
+9702 desk24 main full 3 z100
+9703 desk24 main full 3 z100
+# several photos of one hold whose leftover is partly the same: 44% of its mean square was alike in the 0.5x and the 1x photo of one screen (../README.md, part 2), and two photos by one lens may share more.
+# I expect: .44 costs the third photo little (still read), .8 makes three photos little better than one and a half (not read)
+9701 desk24 main full 3 z100 same=.44 reader=read-undo.py WITHOUT=m
+9701 desk24 main full 3 z100 same=.8 reader=read-undo.py WITHOUT=m
+9702 desk24 main full 3 z100 same=.44 reader=read-undo.py WITHOUT=m
+9703 desk24 main full 3 z100 same=.44 reader=read-undo.py WITHOUT=m
+# near.py's own photos, to see that the help does no harm there
+9701 desk24 main ours 1 z100 near=1
+9701 desk24 main ours 1 z100 near=1 reader=read-undo.py
+9711 usual close ours 1 z100 near=1
+9711 usual close ours 1 z100 near=1 reader=read-undo.py

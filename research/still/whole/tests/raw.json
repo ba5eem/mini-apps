@@ -1,0 +1,91 @@
+{
+ "photos": [
+  "8001-p100-usual-close-raw-likely-1-dead=0"
+ ],
+ "functions": {
+  "learn": {
+   "calls": 0,
+   "compared": 0,
+   "quick": 0.0,
+   "slow": 0.0,
+   "off": {}
+  },
+  "places": {
+   "calls": 0,
+   "compared": 0,
+   "quick": 0.0,
+   "slow": 0.0,
+   "off": {}
+  },
+  "lean": {
+   "calls": 1,
+   "compared": 1,
+   "quick": 0.19606517400000456,
+   "slow": 0.6015501130000018,
+   "off": {
+    "what the guesses go wrong by": {
+     "most": 9.273953632572676e-06,
+     "usual": 4.818328238487976e-07
+    }
+   }
+  },
+  "noise": {
+   "calls": 1,
+   "compared": 1,
+   "quick": 0.42354933600000066,
+   "slow": 1.4017637620000016,
+   "off": {
+    "how far off the pixels are, by brightness": {
+     "most": 0.004049182093268655,
+     "usual": 0.002904811463720782
+    },
+    "and by place": {
+     "most": 0.06143808364868164,
+     "usual": 0.006719501018369415
+    }
+   }
+  },
+  "add_up": {
+   "calls": 0,
+   "compared": 0,
+   "quick": 0.0,
+   "slow": 0.0,
+   "off": {}
+  },
+  "show": {
+   "calls": 1,
+   "compared": 1,
+   "quick": 0.030036179999996193,
+   "slow": 0.07810078500000373,
+   "off": {
+    "what is added": {
+     "most": 7.081673700454111e-06,
+     "usual": 1.0533991559616267e-06
+    }
+   }
+  },
+  "Again": {
+   "calls": 0,
+   "compared": 0,
+   "quick": 0.0,
+   "slow": 0.0,
+   "off": {}
+  },
+  "table": {
+   "calls": 1,
+   "compared": 1,
+   "quick": 0.0,
+   "slow": 1.4311817279999999,
+   "off": {},
+   "same": true
+  },
+  "Layers": {
+   "calls": 0,
+   "compared": 0,
+   "quick": 0.0,
+   "slow": 0.0,
+   "off": {},
+   "runs": []
+  }
+ }
+}

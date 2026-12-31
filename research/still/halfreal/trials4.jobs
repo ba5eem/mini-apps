@@ -1,0 +1,15 @@
+# Written on 26 December 2026 before any line of it was run.  "likely" now means left=.75 sides=1 law=1x (see the note at the end of trials3.jobs).
+# With and without colour_in_light=1: without it is what real phones do; with it the photo is made so that today's reader is right about where colour is smoothed, which stands for a reader taught to work on numbers.
+# WHAT I EXPECT.  Without: not read, on any line.  With: one photo of a usual Mac about even; exact Mac, phone, monitor: yes; three photos: yes; harsh with three: no.
+9201 usual close likely 1
+9201 usual close likely 1 colour_in_light=1
+9211 desk24 main likely 1
+9211 desk24 main likely 1 colour_in_light=1
+9201 usual close likely 3 colour_in_light=1
+9202 usual close likely 1 colour_in_light=1
+9213 exact close likely 1
+9213 exact close likely 1 colour_in_light=1
+9205 phone close likely 1 colour_in_light=1
+9211 desk24 main13 likely 1 colour_in_light=1
+9201 usual close likely 3
+9201 usual close harsh 3 colour_in_light=1

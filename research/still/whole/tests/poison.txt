@@ -1,0 +1,45 @@
+How the reader ends when sums are spoilt on purpose: ../lab/poison.py WAY photo out.bin.  How it ends is MEASURED; the photos are SIMULATED.  easy: the easy photo (p100), raw: 8001 (p100), hard: 9201 (z100).
+none easy: exit 0, 0 times spoilt, read, the right bytes; last words: read 100128 bytes, SHA-256 matches
+pixels easy: exit 1, 4 times spoilt, not read; last words: not read
+all easy: exit 0, 1 times spoilt, read, the right bytes; last words: read 100128 bytes, SHA-256 matches
+one easy: exit 1, 4 times spoilt, not read; last words: not read
+weights easy: exit 1, 1 times spoilt, not read; last words: not read
+answers easy: exit 1, 1 times spoilt, not read; last words: not read
+map easy: exit 1, 1 times spoilt, not read; last words: not read
+view easy: exit 0, 1 times spoilt, read, the right bytes; last words: read 100128 bytes, SHA-256 matches
+shot easy: exit 1, 1 times spoilt, not read; last words: not read
+hole easy: exit 1, 1 times spoilt, not read; last words: not read
+lesson easy: exit 1, 1 times spoilt, not read; last words: not read
+shifts easy: exit 1, 1 times spoilt, not read; last words: not read
+huge easy: exit 1, 1 times spoilt, not read; last words: not read
+errors easy: exit 1, 6 times spoilt, not read; last words: not read
+guesses easy: exit 1, 9 times spoilt, not read; last words: not read
+site raw: exit 1, 1 times spoilt, not read; last words: not read
+late hard: exit 0, 1 times spoilt, read, the right bytes; last words: read 100128 bytes, SHA-256 matches
+shifts hard: exit 1, 1 times spoilt, not read; last words: not read
+huge hard: exit 1, 1 times spoilt, not read; last words: not read
+errors hard: exit 1, 6 times spoilt, not read; last words: not read
+lesson hard: exit 1, 1 times spoilt, not read; last words: not read
+
+The reasons it gave (none: it went through its rounds and gave up, or it read):
+all-easy: 
+answers-easy: 'why': 'no code in any of the photos', 'photos': [{'why': 'the sums broke down: ValueError, array must not contain infs or NaNs (_function_base_impl.py, line 684)'
+errors-easy: 'why': 'the sums broke down: LinAlgError, a matrix with an infinite number in it (read.py, line 56)'
+errors-hard: 'why': 'the sums broke down: LinAlgError, a matrix with an infinite number in it (read.py, line 56)'
+guesses-easy: 
+hole-easy: 'why': 'the sums broke down: ZeroDivisionError, division by zero (quick.py, line 1163)'
+huge-easy: 'why': 'the sums broke down: LinAlgError, a matrix with an infinite number in it (read.py, line 56)'
+huge-hard: 'why': 'the sums broke down: ArithmeticError, the shifts of the finer weights are no numbers (swift.py, line 213)'
+late-hard: 
+lesson-easy: 'why': 'the sums broke down: ArithmeticError, the shifts of the finer weights are no numbers (swift.py, line 213)'
+lesson-hard: 'why': 'the sums broke down: ArithmeticError, the shifts of the finer weights are no numbers (swift.py, line 213)'
+map-easy: 'why': 'no code in any of the photos', 'photos': [{'why': 'the sums broke down: LinAlgError, Singular matrix (_linalg.py, line 144)'
+none-easy: 
+one-easy: 'why': 'the sums broke down: LinAlgError, a matrix with an infinite number in it (read.py, line 56)'
+pixels-easy: 'why': 'the sums broke down: LinAlgError, a matrix with an infinite number in it (read.py, line 56)'
+shifts-easy: 'why': 'the sums broke down: ArithmeticError, the shifts of the finer weights are no numbers (swift.py, line 213)'
+shifts-hard: 'why': 'the sums broke down: ArithmeticError, the shifts of the finer weights are no numbers (swift.py, line 213)'
+shot-easy: 'why': 'the sums broke down: ValueError, cannot convert float NaN to integer (quick.py, line 999)'
+site-raw: 'why': 'the sums broke down: LinAlgError, a matrix with an infinite number in it (read.py, line 56)'
+view-easy: 
+weights-easy: 'why': 'the sums broke down: LinAlgError, a matrix with an infinite number in it (read.py, line 56)'

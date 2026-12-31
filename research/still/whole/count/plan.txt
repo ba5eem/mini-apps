@@ -1,0 +1,37 @@
+THE PLAN OF THE COUNT.  Written on 26 December 2026, after the holds were drawn (holds.jsonl, by draw.py from ranges.txt) and before any photo of them was made.  Every line is run and reported.  All SIMULATED.
+
+The question: out of a hundred times that somebody photographs the code as told, how often do the 100,128 bytes come out, with one ordinary photo, with two, with three?
+
+THE LISTS
+  holds.jsonl, part "main": 16 rounds of six holds, one of each kind of screen, numbers 9401 to 9496.  Usual Mac, exact Mac, tablet, phone with the 0.5x camera from 5 to 6 cm; 24-inch and 27-inch monitor of
+      1920 x 1080 with the 1x camera from 15 to 20 cm.  Code z100, the reader ../read.py.
+      They are run in this order.  If the time runs out, the last rounds are left out as whole rounds, for the clock and not for what came out, and that is said.  At least 14 rounds are run.
+  holds.jsonl, part "harsher": 12 rounds of two, usual Mac and phone, with the first pretend camera, numbers 9501 to 9524.
+  extra.jsonl, run after the two, if there is time.  Each hold is one of the main part with one thing changed, the bytes and the noise the same.
+      "numbers", 9601 to 9612: the first two rounds, with the colour smoothed on the numbers of the file (coded=1 of ../../zoom/check/camera.py) and not in light.  Which of the two phones do is not known.
+          Others are finding right now that half-real photos are lost to the reader by just this (../../halfreal/trials2.jobs).  If that is so here too, the whole count hangs on it.
+      "nearer", 9621 to 9632: the first twelve holds of a phone, from 43 to 49 mm, so that the code fills two thirds to three quarters of the photo's short side.  From 5 to 6 cm it fills less than ../../show.html asks for.
+
+EACH HOLD: the first photo alone; if it is not read, the first two; if not, all three.  Read means: the reader gives out 100,128 bytes and they are the true ones.  In a third of the holds, chosen by lot when they were
+  drawn ("singles"), the second and the third photo are also read each by itself, whatever came before.
+  "Not read" includes everything: code not found, no end, wrong bytes (these are counted for themselves as well).  A line ended by a signal (no memory) is no result and is run again; count.jsonl.stopped has it.
+
+WHAT IS WORKED OUT, decided now
+  1. The table: kind of screen by number of photos, read of tried, 95 % by Wilson.  All six kinds together: the plain mean, each kind with the same weight.  That weight is our choice, nobody knows what people have.
+  2. Luck between the photos of one hold: among the singles, how often one photo is read and another of the same hold is not, against what it would be if the photos had nothing to do with each other.
+  3. What decides, from the first photos of the main part alone: for each drawn number, how the share that is carried when the code is first asked goes with it (a straight fit with all numbers at once, close-ups and
+     monitors apart), and how well a rule with one or two of them parts read from not read.  The rule is found and tried on the same holds, so it flatters; it is tried again leaving one hold out at a time.
+     The later photos and the harsher part are the second look at it.
+
+WHAT I EXPECT
+  One photo: usual Mac 7 of 16, exact Mac 13, tablet 10, phone 5, 24-inch 10, 27-inch 13.  Together about 60 in 100.
+  Up to two: 72 in 100.  Up to three: 80 in 100; usual Mac and phone about 11 of 16, the others 14 or so.  No wrong bytes.
+  Three photos will not mend a soft lens, for all three have it.  So the last fifth is lost for good.
+  The harsher camera: usual Mac 2 of 12 with one photo, 6 with three; phone 5 and 9.
+  "numbers": far worse, 3 of 12 with one photo.  "nearer": the phone gains 2 or 3 of 12 with one photo.
+  What decides: the softness of the lens in the corners first, then the softness of colour, then camera pixels a cell, then light.  Tilt, hand, bend: hardly.
+
+ADDED on 27 December 2026, just after midnight UTC, when 44 holds of the main part had ended and before any line of extra.jsonl was run.  Nothing above was changed.
+  ../../halfreal/README.md has come out meanwhile.  It measured on pairs of real photos that iPhones smooth colour on the numbers of the file, and that ../read.py read none of the 6 half-real photos made that way.  The cameras of
+  this count smooth colour in light.  So "numbers" is no longer a small aside: it says whether the count means anything for the reader as it is today.  What I expect of it now: 1 of 12 with one photo, 3 of 12 with three
+  (above I had said 3 with one).  If at least one of its 12 holds is read, rounds 3 to 6 of the main part are run the same way (24 more, 9641 to 9664), so that there are 36.  If none is read, 12 are enough.

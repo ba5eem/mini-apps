@@ -3,7 +3,8 @@
 
     python3 read.py photo [photo ...] [out.bin]        .heic .jpg .png, or a raw .dng
 
-It is given the photo files and nothing else.  Nothing about reading is new here: it puts together what was made in the folders beside it, each replacing some steps of the ones below.
+It is given the photo files and nothing else.  It puts together what was made in the folders beside it, each replacing some steps of the ones below.  Only one thing about reading is new: a narrow vote
+of finer.py is tried both ways before the reader gives up (vote() below; QUICK="-vote" leaves that out).
 
   ../anylens/read.py     finds the code whatever the lens did, never waits for ever, and stands on ../trust/, ../reader/, ../final/
   LIMIT = 4              the rule of ../trust/other/read.py: under 4 camera pixels to a cell an ordinary photo is judged the old way
@@ -13,8 +14,8 @@ It is given the photo files and nothing else.  Nothing about reading is new here
   ../quick/quick.py      the slow functions of all of them in C
   swift.py               the slow functions of ../weights/ and ../stronger/ in C
 
-Without a C compiler the old functions run, many times slower.  KEEP=folder keeps the compiled files, which take some seconds to make.  THREADS=4 shares the work out."""
-import importlib.util, os, sys, time
+Without a C compiler the old functions run, many times slower.  KEEP=folder keeps the compiled files, which take 15 to 20 seconds to make.  THREADS=4 shares the work out."""
+import copy, importlib.util, os, sys
 for _v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS'):
     os.environ.setdefault(_v, '1')
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -80,6 +81,67 @@ def open_photo(path):
 lean.open_photo = open_photo
 
 
+# ------------------------------------------------------------------------------------------------ a narrow vote, both ways
+
+rounds = sys.modules['rounds']
+plain_vote, plain_rounds, CLOSE, other = rounds.vote, rounds.plain, .01, []
+
+
+def vote(jt, bt, cells, now, full, say):
+    """finer.py's: does it help to take the three colours of a pixel apart?  The known cells say so, and what was not chosen is dropped.  Near the limit such a vote is often narrow, the draw of the pixels
+    decides it, and then it decides whether the photo is read.  So here the other state is held on to, if it was not far behind: all but the big table, which a look from that state makes anew."""
+    del other[:]
+    keep, kept = finer.keep, []
+    dice = lambda: [copy.deepcopy(s.rng) for s in jt.shots]
+
+    def noted(jt):
+        kept[:] = keep(jt)
+        return tuple(kept)
+
+    def both(jt, *a, **k):
+        first = dice()
+        new, then = full(jt, *a, **k)
+        if abs(then - now - finer.BETTER) < CLOSE:
+            chosen = then > now + finer.BETTER                        # what is not chosen is put aside by finer.py and not touched again, so no copies are needed
+            whole, shots = kept if chosen else (jt.__dict__, [(s.band, s.moved, [dict(p) for p in s.parts]) for s in jt.shots])
+            other[:] = [jt, not chosen, (dict(whole, G=None, Z=None), list(shots)), first if chosen else dice()]
+        return new, then
+    finer.keep = noted
+    try:
+        return plain_vote(jt, bt, cells, now, both, say)
+    finally:
+        finer.keep = keep
+
+
+def rounds_both_ways(lay, *a, **k):
+    """If the rounds between the reader and the code end with nothing, they are made once more from the state that was held."""
+    del other[:]
+    got = plain_rounds(lay, *a, **k)
+    if got[0] is not None or not other:
+        return got
+    (jt, apart, state, dice), say, bt = other, a[4], rounds.Bits(lay)
+    del other[:]
+    say(f'that vote was narrow: once more from there, with the colours of a pixel {"taken apart" if apart else "as they are"}')
+    finer.colours_apart(apart, jt)
+    finer.put_back(jt, state)
+    for s, d in zip(jt.shots, dice):
+        s.rng = d
+    jt.look(1.0, False)
+    for _ in range(2):
+        jt.judge(), jt.tune(), jt.pass_on()
+    jt.together()
+    begin, rounds.begin = rounds.begin, lambda *a, **k: (jt, bt, jt.out())
+    try:
+        more = plain_rounds(lay, *a, **k)
+    finally:
+        rounds.begin = begin
+    return more[0], got[1] + more[1], got[2] + more[2]
+
+
+if 'vote' not in os.environ.get('QUICK', ''):
+    rounds.vote, rounds.plain = vote, rounds_both_ways
+
+
 # ------------------------------------------------------------------------------------------------ each change sits where it should
 
 def check():
@@ -91,7 +153,7 @@ def check():
     assert base.Reader is anylens.Reader and of(base.Reader)[1] == 'trust_reader.Reader' and base.read_photos is trust.read_photos is anylens.read_photos
     assert trust.np.linalg.lstsq.__qualname__ == trust.np.linalg.svd.__qualname__ == 'careful.<locals>.f'
     assert pixels.edges is anylens.edges and places.Known is sys.modules['maps'].Known and places.find_frames is anylens.usual and find.SIDE == judge.SIDE
-    assert rounds.plain.__module__ == 'stronger_read' and rounds.begin.__qualname__ == '_keep_the_best.<locals>.afresh' and rounds.keep is finer.keep
+    assert plain_rounds.__module__ == 'stronger_read' and plain_vote is finer.vote and rounds.begin.__qualname__ == '_keep_the_best.<locals>.afresh' and rounds.keep is finer.keep
     assert all(n in sys.modules['cellcode'].RUNGS for n in ('z100', 'p100', 'k100')) and 'z100' in sys.modules['one_reader'].FIRST and 'mix' in judge.OFF
     assert not judge.far(type('S', (), dict(raw=False, parts=[dict(home=range(4 * 377 ** 2))] * 4))) and judge.far(type('S', (), dict(raw=False, parts=[dict(home=range(3 * 377 ** 2))] * 4)))
     assert lean.open_photo is open_photo

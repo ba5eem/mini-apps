@@ -4,18 +4,20 @@ Used by compare.py.
     DUMP=folder python3 keep.py /path/to/read.py photo [photo ...] out.bin
 
 run-*.npy: the guesses for all coded bits before each try of the code, look-*.npy: after each look at all the pixels.  What they are worth is worked out afterwards by another program, which has the true
-bytes.  DICE=4: another draw of the pixels that the reader learns from (the readers' own is 3)."""
+bytes.  DICE=4: another draw of the pixels that the reader learns from (the readers' own is 3).  BETTER=9: the vote
+in ../../weights/finer.py whether the colours of a pixel are taken apart always says no, -9: always yes."""
 import importlib.util, os, sys
 import numpy as np
 path, *words = sys.argv[1:]
-folder, dice = os.environ.pop('DUMP'), os.environ.pop('DICE', None)
+folder, dice, BETTER = os.environ.pop('DUMP'), os.environ.pop('DICE', None), os.environ.pop('BETTER', None)
 sys.argv = [path, *words]
 spec = importlib.util.spec_from_file_location('the_reader', path)
 r = importlib.util.module_from_spec(spec)
 sys.modules['the_reader'] = r
 spec.loader.exec_module(r)
+trust = getattr(r, 'trust', None) or (r.four if hasattr(r, 'four') else r.join()[0]).trust        # ../../joint/read.py puts its parts together only when it is started
 import rounds, pixels                                                     # noqa: E402  the reader's own, by the paths it has set
-base, trust = sys.modules['read'], (getattr(r, 'trust', None) or r.four.trust)
+base = sys.modules['read']
 n, make, score = [0], base.Correct, rounds.Bits.score
 
 
@@ -53,6 +55,8 @@ if dice:
         plain(self, *a, **k)
         self.rng = np.random.default_rng(int(dice))
     first.__init__ = init
+if BETTER:
+    sys.modules['finer'].BETTER = float(BETTER)
 if hasattr(r, 'said'):
     print(*r.said(), sep='\n', flush=True)
 trust.main(words)
