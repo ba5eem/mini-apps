@@ -133,6 +133,38 @@ If the new camera reads nothing for six seconds, Bitzy goes back to the ordinary
 
 If M1 never shows the card, the ordinary camera isn't reading a frame: try Slower, or make the page bigger. If the card shows but the bar never moves or crawls, say which, and how far it got.
 
+## A file by moving code (an experiment)
+
+Nothing in this part has been built or tried: the Swift was written without a Mac. The packets, the sums and the gatherer (`Beam.swift`, `BeamFile.swift`, `BeamGatherer.swift`) were compiled and run on Linux against packets from `tools/beam.js`, with stand-ins for Apple's unsqueezing and SHA-256. The camera in `BeamView.swift` was compiled against stand-ins for Apple's types, which checks the language and nothing else. `ScanScreen.swift` and `FileFoundView.swift` were not compiled at all, so the first build may stop on errors: send them back.
+
+First, in Xcode, run the tests. The new ones are at the end of `BeamTests.swift` and need `beam-file-packets.txt` in the test bundle beside the other test files.
+
+Then open the sending page on a computer: `/send/` on the site, or the copy its "Save this page" link makes. Choose a file of about 100 kB first, such as a photo made small. The page shows the file's name, its size and its fingerprint.
+
+| # | Do this | It should |
+|---|---|---|
+| S1 | With Careful chosen, press Start and point Bitzy at the code | The card "Receiving a file" appears with a bar, the size, and after a few seconds the kB a second and the time left. |
+| S2 | Hold steady until the bar is full | A dark screen says "You received", the file's name and its size. Note the kB a second the card showed. |
+| S3 | Compare the fingerprint on the phone with the one on the sender's page | The same eight groups of eight. |
+| S4 | Tap "Look at it" | Apple's preview shows the file. |
+| S5 | Tap "Save or share" and save to Files | The file is in Files with its name, and opens there. |
+| S6 | Close the screen with the code still playing in view | The camera comes back and nothing starts again while the code stays in view. Point away for three seconds and back: it starts again from nothing. |
+| S7 | Start again, and half-way point the phone away for ten seconds, then back | The card goes and the ordinary camera returns. Pointing back carries on from where the bar was. |
+| S8 | Start again and tap Cancel | The card goes, and stays away while the code is in view. |
+| S9 | Choose Normal on the page and send the same file | It arrives. Note the kB a second, or how far the bar got. |
+| S10 | The same with Fast | As S9. |
+| S11 | The same with Plain | As S9. The codes are black and white. |
+| S12 | Put the iPhone in aeroplane mode with Wi-Fi and Bluetooth off, and send a file on the best setting so far | It arrives just the same. |
+| S13 | Send a file of 1 MB, then 3 MB, then one close to 5 MB, on the best setting | Each arrives with the right fingerprint. Note the time each took, and whether the phone got warm or the kB a second fell away. |
+| S14 | Send a text file, a PDF and a web page (`.html`) | The first two can be looked at. For the web page Bitzy says it doesn't show web pages that arrive as files, and Save or share still works. |
+| S15 | On the page, choose a file bigger than 5 MB that doesn't squeeze, such as a video or a zip | The page says the most it can send and Start stays off. |
+| S16 | While a file is arriving, leave the phone alone for a minute | The screen stays awake. After the file screen is closed the phone dims and locks as usual. |
+| S17 | Do M1 and M2 again, and scan an ordinary code and a colour code | Plus Arcade still opens from its moving code, and the others open as before. |
+
+For each of S9 to S11 that doesn't finish, write down the phone, how far the bar got, the kB a second if it showed, the size of the computer's screen, and how far the phone was from it. The line under the code says how many frames the page drew late, when there are any: note that number too, because a sender that can't keep up looks the same from the phone as a reader that can't.
+
+If a file arrives and Bitzy says "The file didn't arrive whole" with the code F1, what was gathered didn't match the fingerprint in its own header. That should not happen, because every packet is checked on its own: say so if it does, with the setting and the file's size.
+
 ## Dense codes (an experiment)
 
 On 22 December 2026 the app built with the dense reader and D1 passed on a phone: Orbit Plus opened from its dense code on a MacBook's own screen at about a hand's length, though not every time, and never from an external display. Two bigger codes of the Plus Arcade, at 6 and 9 bits a cell, did not read at all; they were found too big on the page as well, and D2 to D4 below replaced them.
@@ -172,6 +204,7 @@ Write down for each of D1 to D5: opened by pointing, opened with the button, or 
 | Code | The card | What it means |
 |---|---|---|
 | `A1` | This code is damaged | The text was a nano app's, and it did not unpack. |
+| `F1` | The file didn't arrive whole | A file came by moving code and every packet was gathered, but the whole did not match the fingerprint in its header, so it was thrown away. |
 | `P1` | No QR code in that photo | A saved picture held no QR code, no colour code and no dense code. |
 | `C2-Y` | Couldn't read this colour code | The first number is how many of the three layers were read. The letters are the inks still missing: M, C, Y. |
 | `D1` | No code in that picture | The picture button found no colour code, and nothing that looked like a dense code's black frame. |

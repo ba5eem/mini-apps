@@ -68,4 +68,116 @@ struct BeamTests {
         #expect(packet.length == 200_000)
         #expect(BeamCollector(packet) == nil)
     }
+
+    // ---- Files (see BeamFile), and moving codes cut into chunks.
+
+    /// "The quick brown fox. " two hundred times, 4,200 bytes, as the file fox.txt. It squeezes into one
+    /// packet. Made by `fileStream({ name: 'fox.txt', data }).packet(0)` in tools/beam.js. The long run of
+    /// noughts is the end of the packet's one block, which the file doesn't fill.
+    static let fox = "miniapp:/G$59KJ63F000B608CY.QPV*Q58ZU-D7XU+VSPHS$9OH27-+YIM4V10E6P4.SG-Z000IK28510.G2374EIS8$8YVG006532$V7S+EQBC-5$C5HUAWX$XAY$295FUNTWY*6Q5U9WFXV*VS7NL5KAMF8BNL5KAMAVUA$I"
+        + String(repeating: "0", count: 354) + "L1H"
+    /// The same packet with one bit of the fingerprint in its header changed, and its check bytes put right.
+    static let foxWithAWrongFingerprint = "miniapp:/HNO9KJ63F000B608CY-QPV*Q58ZU-D7XU+VSPHS$9OH27-+YIM4V10E6P4.SG-Z000IK28510.G2374EIS8$8YVG006532$V7S+EQBC-5$C5HUAWX$XAY$295FUNTWY*6Q5U9WFXV*VS7NL5KAMF8BNL5KAMAVUA$I"
+        + String(repeating: "0", count: 354) + "+6J"
+
+    @Test func tellsAFileFromANanoApp() throws {
+        let app = try #require(BeamPacket(text: Self.packets[0])), file = try #require(BeamPacket(text: Self.fox))
+        #expect(!app.isFile)
+        #expect(app.length == 2556)
+        #expect(file.isFile)
+        #expect(file.length == 99)
+        #expect(file.payload.count == 336)
+    }
+
+    @Test func opensAFileThatWasSqueezed() throws {
+        var collector = try #require(BeamCollector(try #require(BeamPacket(text: Self.fox))))
+        #expect(collector.isFile)
+        #expect(collector.add(try #require(BeamPacket(text: Self.fox))))
+        let file = try #require(BeamFile(sent: try #require(collector.data())))
+        #expect(file.name == "fox.txt")
+        #expect(file.data == Data(String(repeating: "The quick brown fox. ", count: 200).utf8))
+        #expect(file.sizeText == "4.2 kB")
+        // The same line the sender page shows.
+        #expect(file.fingerprintText == "e136a87b b0c6e720 5bbaca4e bcf9baae 9f2d2e5a e57f1ddc 0048a52d be48ec22")
+    }
+
+    @Test func turnsDownAFileThatDoesNotMatchItsFingerprint() throws {
+        let packet = try #require(BeamPacket(text: Self.foxWithAWrongFingerprint))
+        var collector = try #require(BeamCollector(packet))
+        collector.add(packet)
+        #expect(BeamFile(sent: try #require(collector.data())) == nil)
+        // And things that are no header at all.
+        #expect(BeamFile(sent: Data()) == nil)
+        #expect(BeamFile(sent: Data(repeating: 1, count: 20)) == nil)
+    }
+
+    @Test func cutsABigCodeIntoChunksAsTheToolDoes() {
+        // From chunks(count) in tools/beam.js.
+        #expect(Beam.chunks(count: 1) == [0, 1])
+        #expect(Beam.chunks(count: 1024) == [0, 1024])
+        #expect(Beam.chunks(count: 1025) == [0, 341, 683, 1025])
+        #expect(Beam.chunks(count: 8929).count == 19)
+        #expect(Beam.chunks(count: 8929)[1] == 496)
+        #expect(Beam.chunks(count: 8929).last == 8929)
+    }
+
+    /// 2,100 bytes sent two to a packet, which makes 1,074 blocks in three chunks: packets from number 500
+    /// on with every fourth one missing, last first, until there were enough. Made by tools/beam.js with
+    /// `fileStream({ name: 'notes.bin', data }, { room: 2, squeeze: false })`, where byte i of the data is
+    /// (31 × i × i + 7 × i + 3) mod 251.
+    @Test func gathersAFileCutIntoChunks() throws {
+        let url = try #require(Bundle(for: BeamBundleToken.self).url(forResource: "beam-file-packets", withExtension: "txt"))
+        let packets = try String(contentsOf: url, encoding: .utf8).split(separator: "\n").compactMap { BeamPacket(text: String($0)) }
+        #expect(packets.count == 1084)
+        var sent = Data()
+        for index in 0..<2100 {
+            let value: Int = 31 * index * index + 7 * index + 3
+            sent.append(UInt8(value % 251))
+        }
+        for order in [packets, packets.reversed(), packets.shuffled()] {
+            var collector = try #require(BeamCollector(order[0]))
+            #expect(collector.count == 1074)
+            #expect(collector.isFile)
+            // A thousand packets can't be enough for 1,074 blocks. All 1,084 are.
+            for packet in order.prefix(1000) { collector.add(packet) }
+            #expect(!collector.isComplete)
+            #expect(collector.data() == nil)
+            for packet in order.dropFirst(1000) { collector.add(packet) }
+            #expect(collector.isComplete)
+            let file = try #require(BeamFile(sent: try #require(collector.data())))
+            #expect(file.name == "notes.bin")
+            #expect(file.data == sent)
+            #expect(file.fingerprintText == "95f617a4 6982f5db e2ba41cc e4c77f83 60942dbf 5b5a9357 11c59fcb 42f0f165")
+        }
+    }
+
+    @Test func takesAFileUpToItsLimitAndNoBigger() throws {
+        // Whole packets that say a file of 5,000,000 bytes and one of 5,000,001.
+        let fits = try #require(BeamPacket(text: "miniapp:/C60O4VPU9000EV0EV04K0")), tooBig = try #require(BeamPacket(text: "miniapp:/C60O4VZ$9000EV0EV0DKA"))
+        #expect(fits.isFile && fits.length == 5_000_000)
+        #expect(BeamCollector(fits) != nil)
+        #expect(tooBig.isFile && tooBig.length == 5_000_001)
+        #expect(BeamCollector(tooBig) == nil)
+        #expect(!BeamCollector.takes(tooBig))
+    }
+
+    @Test func keepsOnlyTheNameOfAFile() {
+        #expect(BeamFile.clean("../../etc/passwd") == "passwd")
+        #expect(BeamFile.clean("C:\\Users\\me\\notes.txt") == "notes.txt")
+        #expect(BeamFile.clean("..") == "file")
+        #expect(BeamFile.clean("") == "file")
+        #expect(BeamFile.clean(".hidden") == "hidden")
+        #expect(BeamFile.clean("a\u{0}b\nc.txt") == "abc.txt")
+        #expect(BeamFile.clean("report.pdf") == "report.pdf")
+    }
+
+    @Test func saysHowFarAndHowFast() {
+        let half = BeamProgress(stream: 1, isFile: true, bytes: 2_600_000, fraction: 0.5, rate: 42_000)
+        #expect(half.sizeText == "2.60 MB")
+        #expect(half.speedText == "42 kB a second, 0:31 left")
+        #expect(BeamProgress(stream: 1, isFile: true, bytes: 2_600_000, fraction: 0, rate: 0).speedText == nil)
+    }
 }
+
+/// Only here so the tests can find their own bundle.
+private final class BeamBundleToken {}

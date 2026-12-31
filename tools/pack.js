@@ -56,6 +56,10 @@ exports.packColor = html => squeeze(html, COLOR_LIMIT);
 const BEAM_LIMIT = 100000;
 exports.BEAM_LIMIT = BEAM_LIMIT;
 exports.packBeam = html => squeeze(html, BEAM_LIMIT);
+// A file sent by moving code (tools/beam.js) may take up this many bytes, its header counted, and unpack to
+// this many. BeamCollector and BeamFile in the reader have the same numbers.
+exports.FILE_LIMIT = 5000000;
+exports.FILE_UNPACKED_LIMIT = 25000000;
 // How many bytes a packed app takes up in its code.
 exports.size = text => { const n = text.length - PREFIX.length; return (n / 3 | 0) * 2 + (n % 3 ? 1 : 0); };
 exports.unpack = text => {
