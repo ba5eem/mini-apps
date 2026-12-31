@@ -10,7 +10,7 @@
 
 ## Beside the redesign: a file with no radio
 
-An experiment, written on 22 December 2026 and not yet tried on a phone: a file of up to 5 MB sent from a computer's screen to the iPhone by moving code, with no Wi-Fi, Bluetooth or signal. The design is `docs/moving-code-megabytes-design.md`.
+An experiment, written on 22 December 2026, paused on 31 December, and not yet tried on a phone. Pick it up from `docs/moving-code-pick-up.md`. It is a file of up to 5 MB sent from a computer's screen to the iPhone by moving code, with no Wi-Fi, Bluetooth or signal. The design is `docs/moving-code-megabytes-design.md`.
 
 | Step | Status |
 |---|---|

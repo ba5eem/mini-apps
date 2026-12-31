@@ -1,6 +1,6 @@
 # Sending megabytes by moving code
 
-Research, 22 December 2026. **Nothing in this note is built.** The moving code is an experiment, and so is everything here. Speeds marked "measured here" were measured in this repository on a computer. Every other speed comes from someone else's write-up, and most of those are the authors' own figures that nobody has checked. kB means 1,000 bytes and MB means 1,000,000.
+Research, 22 December 2026. **This is the study as it stood before anything was built.** Where it says "today", it means the reader before that work. What came after, and where to start again, is in `docs/moving-code-pick-up.md`. The moving code is an experiment, and so is everything here. Speeds marked "measured here" were measured in this repository on a computer. Every other speed comes from someone else's write-up, and most of those are the authors' own figures that nobody has checked. kB means 1,000 bytes and MB means 1,000,000.
 
 The question: is it worth growing the moving code into a way to send files of 2 to 3 MB or more to an iPhone with no radio at all? No Wi-Fi, no Bluetooth, no mobile signal, nothing plugged in: the only thing that crosses the gap is light. The owner's aim is air-gapped transfer, for people in the United States first. A design for the first step is in `docs/moving-code-megabytes-design.md`.
 

@@ -1468,7 +1468,16 @@ A QR code can hold about 2.9 KB. That's enough for a complete web page, if you s
 Bitzy also blocks nano apps from reaching the internet, and gives each one its own separate storage.
 
 > [!NOTE]
-> Bitzy isn't available to download yet, and its code isn't in this repository.
+> Bitzy isn't in the App Store yet. Its source is in [`reader/`](reader), and needs a Mac with Xcode to build.
+
+## Research: a file with no radio
+
+An experiment, paused on 31 December 2026: sending a file of up to 5 MB from a computer's screen to an iPhone's camera, with no Wi-Fi, no Bluetooth, no signal and nothing plugged in. The screen plays a *moving code*, QR codes shown one after another, and the phone gathers them in any order until it has the whole file.
+
+- **Works so far:** the packets, and the page that sends. Files up to 5 MB come back whole in tests that throw away three packets in ten.
+- **Not known:** whether a phone can receive one. The iPhone side is written but has never been built or tried, so no speed has been measured.
+
+**To pick it up again, start with [`docs/moving-code-pick-up.md`](docs/moving-code-pick-up.md).** Behind it are [the study](docs/moving-code-file-transfer.md) of what others have done and [the design](docs/moving-code-megabytes-design.md).
 
 ## Make your own
 
@@ -1523,6 +1532,7 @@ To put a nano app in the library:
 |---|---|
 | [`apps/`](apps) | The nano apps, their pictures, and the library list |
 | [`tools/`](tools) | Packs an app into a code, and builds the website |
+| [`reader/`](reader) | Bitzy, the iPhone app, and [its phone checklist](reader/TESTING.md) |
 | [`site/`](site) | The finished website. `npm run deploy` puts the committed version online |
 | [`docs/`](docs) | Research, positioning and the design direction |
 

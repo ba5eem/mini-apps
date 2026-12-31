@@ -1,5 +1,7 @@
 # Next
 
+**Paused on 31 December 2026: sending a file by moving code, with no radio.** To carry on with it, start with `docs/moving-code-pick-up.md`. The reader on the main branch holds that work and has not been built in Xcode since, so build it before anything else on the iPhone app.
+
 The website redesign is live, with every nano app in the catalog in the mosaic and the library.
 
 Newest in the iPhone app, not yet built or tried on a phone: in Explore, swiping right installs and a heart puts an app at the top of Home; on Home, Edit can organize everything by category or by use, and undo it. Rows E8 to E16 of `reader/TESTING.md`.
