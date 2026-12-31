@@ -72,3 +72,8 @@ nonisolated extension Dense {
     static func reading(_ image: CIImage, thorough: Bool = true, markers: Set<String> = [], failed: [Miss] = []) throws(Miss) -> Read { throw .noCode }
     static func save(missed image: CIImage, part: Box? = nil) -> URL? { nil }
 }
+nonisolated enum LuxCode {
+    enum Content { case packed(Data), otherFile, unreadable, nothing }
+    static func isMarker(_ text: String) -> Bool { text.lowercased().hasPrefix("miniapp:*lux") }
+    static func read(_ image: CIImage) async -> Content { .nothing }
+}

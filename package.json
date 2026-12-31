@@ -9,8 +9,10 @@
     "qr": "node tools/make-qr.js",
     "check": "node tools/check.js",
     "smoke": "node tools/smoke.js",
+    "lux": "node tools/lux.js",
+    "lux-test": "node tools/lux-test.js",
     "previews": "node tools/previews.js",
-    "test": "node tools/check.js && node tools/send-test.js && node tools/smoke.js",
+    "test": "node tools/check.js && node tools/lux-test.js && node tools/send-test.js && node tools/smoke.js",
     "send-test": "node tools/send-test.js",
     "deploy": "git subtree push --prefix site origin gh-pages"
   },

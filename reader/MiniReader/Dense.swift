@@ -90,7 +90,9 @@ nonisolated enum Dense {
     /// True for the text of the small QR code in the middle of a dense code. The dense code round it
     /// is what holds the nano app; this only says that one is there, and which.
     static func isMarker(_ text: String) -> Bool {
-        text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().hasPrefix(markStart)
+        // The small QR code beside a Lux code starts the same way (see `LuxCode`).
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return text.hasPrefix(markStart) && !text.hasPrefix(markStart + "lux")
     }
 
     /// The marker a dense code holding these bytes carries.

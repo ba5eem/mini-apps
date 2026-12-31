@@ -24,6 +24,9 @@ struct ScannerView: UIViewControllerRepresentable {
     /// A dense code read from a still picture. The text is a short code that says which picture it
     /// read from, what the code looked like in it and how long it took, for test builds to show.
     let onDenseRead: (String) -> Void
+    /// A Lux code is in view (see `LuxCode`), so its own camera should take over. The text is that of the
+    /// small QR code beside it, or nil when a still picture the person asked for showed the Lux code.
+    let onLuxSeen: (String?) -> Void
 
     /// How many still pictures a dense code gets before Bitzy says that it didn't read. Each one costs
     /// about a second, and a code that two pictures can't read is seldom read by a third.
@@ -31,7 +34,7 @@ struct ScannerView: UIViewControllerRepresentable {
 
     func makeCoordinator() -> Coordinator {
         Coordinator(colorRetry: colorRetry, colorFresh: colorFresh, onScan: onScan, onColorMiss: onColorMiss, onDense: onDense,
-                    onDenseSeen: onDenseSeen, onDenseRead: onDenseRead)
+                    onDenseSeen: onDenseSeen, onDenseRead: onDenseRead, onLuxSeen: onLuxSeen)
     }
 
     func makeUIViewController(context: Context) -> DataScannerViewController {
@@ -50,6 +53,7 @@ struct ScannerView: UIViewControllerRepresentable {
         coordinator.onColorMiss = onColorMiss
         coordinator.onDense = onDense
         coordinator.onDenseSeen = onDenseSeen
+        coordinator.onLuxSeen = onLuxSeen
         coordinator.onDenseRead = onDenseRead
         if isActive { try? scanner.startScanning() } else { scanner.stopScanning(); coordinator.rest() }
         if coordinator.colorFresh != colorFresh {
@@ -74,6 +78,7 @@ struct ScannerView: UIViewControllerRepresentable {
         var onDense: (Result<Data, Dense.Miss>, URL?, Bool) -> Void
         var onDenseSeen: (Int) -> Void
         var onDenseRead: (String) -> Void
+        var onLuxSeen: (String?) -> Void
         /// Dense codes already read, by the marker the live camera sees in the middle of each.
         private var densed: [String: Data] = [:]
         /// Dense codes that didn't read. One is left alone until it has been out of view for a few
@@ -97,7 +102,7 @@ struct ScannerView: UIViewControllerRepresentable {
 
         init(colorRetry: Int, colorFresh: Int, onScan: @escaping ([String], Bool) -> Void, onColorMiss: @escaping ([String]) -> Void,
              onDense: @escaping (Result<Data, Dense.Miss>, URL?, Bool) -> Void, onDenseSeen: @escaping (Int) -> Void,
-             onDenseRead: @escaping (String) -> Void) {
+             onDenseRead: @escaping (String) -> Void, onLuxSeen: @escaping (String?) -> Void) {
             self.colorRetry = colorRetry
             self.colorFresh = colorFresh
             self.onScan = onScan
@@ -105,6 +110,7 @@ struct ScannerView: UIViewControllerRepresentable {
             self.onDense = onDense
             self.onDenseSeen = onDenseSeen
             self.onDenseRead = onDenseRead
+            self.onLuxSeen = onLuxSeen
         }
 
         func dataScanner(_ scanner: DataScannerViewController, didAdd added: [RecognizedItem], allItems: [RecognizedItem]) {
@@ -142,11 +148,15 @@ struct ScannerView: UIViewControllerRepresentable {
 
         private func report(_ items: [RecognizedItem], from scanner: DataScannerViewController) {
             let texts = codeTexts(of: items)
+            // The small QR code beside a Lux code. The Lux code goes first: its camera takes this one's place.
+            if let mark = texts.first(where: { LuxCode.isMarker($0) }), !isReading {
+                onLuxSeen(mark.trimmingCharacters(in: .whitespacesAndNewlines))
+            }
             // The live camera reads one layer of a colour code as if it were an ordinary code, and the
             // small marker in the middle of a dense code. Neither is a nano app by itself.
             let layers = texts.filter { ColorCode.isFirstLayer($0) }
             let marks = denseMarks(in: texts)
-            let plain = texts.filter { !ColorCode.isFirstLayer($0) && !Dense.isMarker($0) } + layers.compactMap { solved[$0] }
+            let plain = texts.filter { !ColorCode.isFirstLayer($0) && !Dense.isMarker($0) && !LuxCode.isMarker($0) } + layers.compactMap { solved[$0] }
             if !plain.isEmpty { onScan(plain, false) }
             if !marks.isEmpty { lastMarks = (Set(marks), .now) }
             if let mark = marks.first {
@@ -259,7 +269,20 @@ struct ScannerView: UIViewControllerRepresentable {
                     finishColor(color, asked: true)
                     return
                 }
-                // Neither kind of code. The live camera won't try these by itself again while they stay in view.
+                // A Lux code's corners can pass for something else, so it is looked for before a miss is
+                // reported. One picture may be enough; if not, its own camera adds up several.
+                if markers.isEmpty, let picture = shots.last {
+                    switch await LuxCode.read(picture.image) {
+                    case .packed(let data):
+                        onDense(.success(data), nil, true)
+                        return
+                    case .unreadable:
+                        onLuxSeen(nil)
+                        return
+                    case .otherFile, .nothing: break
+                    }
+                }
+                // None of these kinds of code. The live camera won't try these by itself again while they stay in view.
                 for mark in markers { misses.add(mark) }
                 await reportMiss(shots, asked: true)
             }

@@ -7,12 +7,24 @@ const fs = require('fs'), path = require('path'), root = path.join(__dirname, '.
 // `only`, a list of ids such as ['orbit', 'snake'], makes a smaller arcade of just those games, under another name.
 exports.arcade = only => {
   const dir = path.join(root, 'apps/color');
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('-plus.html') && (!only || only.includes(f.replace('-plus.html', '')))).sort().map(f => `color/${f}`);
   const name = !only ? 'Plus Arcade' : only.length === 2 ? 'Plus Pair' : only.length === 3 ? 'Plus Trio' : `Plus ${only.length}`, key = only ? 'arcade' + only.length : 'arcade';
-  const games = fs.readdirSync(dir).filter(f => f.endsWith('-plus.html') && (!only || only.includes(f.replace('-plus.html', '')))).sort().map(f => {
-    const html = fs.readFileSync(path.join(dir, f), 'utf8').trim(), find = re => (html.match(re) || [])[1];
+  return menu(name, key, files);
+};
+
+// The biggest one: the same ten games and as many library games as one Lux code holds (tools/lux.js), for trying a
+// Lux code that is nearly full. The build makes apps/lux/big-arcade.html with it. The first ten of these opened on a real iPhone, each from
+// a code of its own.
+const LIBRARY = ['fruitmerge', 'blockfit', 'gemswap', 'klondike', 'hillrider', 'rocksplitter', 'pocketdungeon', 'pegshot', 'fivedice', 'sungka', 'freecell', 'chess', 'eightball'];
+exports.bigArcade = () => menu('Big Arcade', 'arcadeBig', [...fs.readdirSync(path.join(root, 'apps/color')).filter(f => f.endsWith('-plus.html')).sort().map(f => `color/${f}`), ...LIBRARY.map(id => `${id}.html`)]);
+
+// `files` are games in apps/. `key` is where the menu counts how often each was played.
+function menu(name, key, files) {
+  const games = files.map(f => {
+    const html = fs.readFileSync(path.join(root, 'apps', f), 'utf8').trim(), find = re => (html.match(re) || [])[1];
     // Each game runs in a frame of its own. A frame doesn't get the reader's mini() by itself, so it borrows the menu's.
     const page = html.replace(/^<!DOCTYPE html>/i, '<!DOCTYPE html><script>try{mini=parent.mini}catch(e){}</script>');
-    if (page === html) throw new Error(`apps/color/${f} doesn't start with <!DOCTYPE html>`);
+    if (page === html) throw new Error(`apps/${f} doesn't start with <!DOCTYPE html>`);
     return [find(/<title>([^<]+)/).replace(/ Plus$/, ''), find(/name=icon content=([^ >]+)/), find(/name=theme-color content=(#[0-9a-f]+)/i), page];
   });
   // Inside a script, text can't hold a closing script tag or the start of a comment.
@@ -40,7 +52,7 @@ let play=i=>{P[i]=(P[i]||0)+1;try{localStorage.${key}=JSON.stringify(P)}catch(e)
 F=document.createElement('iframe');F.srcdoc=G[i][3];document.body.append(F);n.textContent=G[i][0];b.style.display='flex';m.style.display='none'}
 k.onclick=()=>{F.remove();F=0;b.style.display='none';m.style.display='';show()}
 show()</script>`;
-};
+}
 
 if (require.main === module) {
   fs.mkdirSync(path.join(root, 'apps/beam'), { recursive: true });

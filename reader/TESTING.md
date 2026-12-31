@@ -242,6 +242,27 @@ Write down for each of D1 to D6 what happened: the line that starts with `S` on 
 
 On 22 December 2026 a 5 KB game in a dense code 105 cells across, at 6 bits a cell, did not read on a phone. The error code was not noted.
 
+## Lux codes, 32 KB in one still picture (an experiment)
+
+On 31 December 2026 an iPhone read a 32 KB test file from one still picture of 380 by 380 pixels, off a Mac's screen at full brightness with True Tone off, in 1.6 seconds. That was the scanner app of the research repository, not Bitzy. Bitzy now has the same reader and the same camera settings, and nobody has tried it on a phone yet.
+
+Open `site/color/index.html` on a computer and scroll to "32 KB in one still picture". Zoom 100 %, brightness all the way up, Night Shift and True Tone off.
+
+| | Do this | Expect |
+|---|---|---|
+| L1 | Point the camera at the code labelled L1 (Plus Arcade), with the small QR code under it in view. When a square appears, fit the picture in it, all four corners, about a hand's length away, and hold still | The card "Reading a Lux code" with a bar, then the found screen says Plus Arcade. Note how long it took. The first build from Xcode takes longer to compile, because the reader is always optimised. |
+| L2 | The same with L2 (Big Arcade, over 32 KB) | The found screen says Big Arcade. This is the 32 KB test. |
+| L3 | Open Big Arcade and play a few of its games | Each opens above the bar at the bottom, and "All games" goes back to the menu. |
+| L4 | Close it without keeping it, with the code still in view | It stays shut, and a card offers to open it again. Out of view for three seconds and back, it opens at once. |
+| L5 | While the card is up, switch between 1× and 2× and come closer or move back | The bar moves on. Note which of the two reads first, and from how far. |
+| L6 | Tap Cancel with the code still in view | The ordinary camera comes back and leaves this code alone until it has been out of view for three seconds. |
+| L7 | Cover the small QR code with your hand, point at the picture and tap the three-circles button | The found screen, or the square appears and reads on. |
+| L8 | Take a screenshot of a Lux code on the computer (not a photo), send it to the phone whole, and open it with the photo button | The found screen. This tests the reader without the camera. |
+| L9 | Point the iPhone's own Camera at the small QR code and open the link | Bitzy says it is the small code beside a Lux code. |
+| L10 | Scan an ordinary code, a colour code, a dense code and the moving code afterwards | All still open as before. |
+
+Write down for L1 and L2: read or not, the seconds it took, the code on the card if not, the iPhone, and the screen.
+
 ### The codes under the cards
 
 | Code | The card | What it means |
@@ -260,6 +281,11 @@ On 22 December 2026 a 5 KB game in a dense code 105 cells across, at 6 bits a ce
 | `…+1` | Any of the three above | A dense code did read, and it was not the one whose marker the camera saw. The number is how many. |
 | `… T2-1.1-0.5-0.2 P12` | Any dense miss | How long it took: 2 still pictures, 1.1 seconds waiting for the camera, 0.5 reading the pictures and 0.2 saving the one that didn't read. Then the size of the last picture: 12 million pixels. |
 | `S1-117-8-219-31-15-34-n88 T1-0.6-0.2 P12` | None: it is on the camera screen after a dense code opens, in test builds | The code read from picture 1. Then what a `D3` code gives: cells across, pixels to a cell, bits a channel and rate, the three scatters, and the way it read with what the picture carried. Then the time: 1 picture, 0.6 seconds of camera and 0.2 of reading, and the picture's size. |
+| `L4-4.3-62` | Reading a Lux code, or Couldn’t read this Lux code | The size of the code (4 holds 32 KB, 5 is easier), how many camera pixels each of its pixels gets (below about 3 is too few: come closer), and how much of what is needed came through, as a percentage. |
+| `L0` | The same | No Lux code was seen. |
+| `L1` | Couldn’t read this Lux code | A saved picture held one, and that one picture was not enough. |
+| `L2` | No app inside this one | A Lux code that was read and holds another kind of file. |
+| `LC` | Couldn’t read this Lux code | The camera for Lux codes did not start, or something stopped it. |
 
 ## What did not change
 

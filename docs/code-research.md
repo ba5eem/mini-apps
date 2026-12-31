@@ -44,6 +44,7 @@ What a real iPhone has read. Everything else on this page that isn't in this tab
 | Colour code (`tools/color.js`) | 2,899 bytes (Drop Blocks Plus) | 8,578 bytes | Works at small sizes. At 177 squares one of three layers read. Some codes need their layers split differently, and nobody knows why |
 | Moving code (`tools/beam.js`) | 16.8 KB (Plus Arcade), first attempt | 100,000 bytes | Works. Speed and time never measured |
 | Dense code (`tools/dense.js`) | 6.0 KB (D3), first picture | 10.8 KB is the biggest on the page | D1 to D3 open fast. D4 to D6 have not opened |
+| Lux code (`tools/lux.js`) | 32 KB, one reading in 1.6 seconds, with another app | 34,037 bytes at the size used here | In Bitzy since 31 December 2026, not yet tried on a phone there: rows L1 to L10 of `reader/TESTING.md` |
 | Nested code (`tools/nest.js`) | Never tried | 3.5 to 15 KB inside a 1 KB code, by setting | Pretend photos only, no reader in the app |
 | Picture code (`tools/pic.js`) | Never tried | 1.7 KB in a 720 by 528 picture | Pretend photos only, no reader in the app |
 
@@ -101,6 +102,7 @@ The exact lines from each round are in `reader/TESTING.md`, with what every part
 | | What it is | Where to pick it up |
 |---|---|---|
 | 100 KB in one still picture | Whether one 375-pixel picture can hold 100 KB. In simulation it can; on photos built from measurements of real iPhone photos it doesn't yet. No real photo has been taken. Its first test needs no app build | [`research/RESUME.md`](../research/RESUME.md) |
+| Lux codes | One still picture of 380 pixels, read at 32 KB by a real iPhone. The format, the reader and the tests are in another repository; `tools/lux/` and `reader/Lux/` are copies | [ba5eem/100kb](https://github.com/ba5eem/100kb), `docs/RESEARCH.md`; E85 in `research/log.md` |
 | A file by moving code | Sending any file, up to 5 MB. Never built in Xcode or tried on a phone. It changed the app's moving-code reader, so an Xcode error in a `Beam` or `FileFound` file comes from there | [`docs/moving-code-pick-up.md`](moving-code-pick-up.md) |
 | [Pull request 51](https://github.com/ba5eem/mini-apps/pull/51), a draft, not on main | A dense reader for bent, glary and blurred pictures. The bend and glare parts are not in the reader here and look useful, above all for the external display | Written against the reader as it was before the changes above, so it conflicts in `Dense.swift` and `tools/dense.js`. Carry the ideas over; don't take its files whole. Its "blur as light" part is already here in another form |
 
