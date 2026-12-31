@@ -1525,5 +1525,16 @@ To put a nano app in the library:
 | [`tools/`](tools) | Packs an app into a code, and builds the website |
 | [`site/`](site) | The finished website. `npm run deploy` puts the committed version online |
 | [`docs/`](docs) | Research, positioning and the design direction |
+| [`research/`](research) | Can one still picture, 375 pixels wide, hold 100 KB? |
+
+## Research: 100 KB in one picture
+
+A nano app has to fit in under 2 KB. [`research/`](research) asks whether one still picture, 375 pixels wide, could carry 100 KB from a screen to an iPhone. **Not yet, and nothing here is in the app.**
+
+- In simulation, 100,128 bytes came back from up to three pretend photos in 74 of 84 tries.
+- On test photos built from measurements of real iPhone photos, the 100 KB code failed 13 times of 13. A 58 KB code was read 3 times of 4.
+- No real photo of it has been taken. The biggest still code a real iPhone has read holds 2,899 bytes.
+
+The work is paused. [Read the write-up](research/notes/2026-12-31-where-100kb-stands.md), or [pick it up again](research/RESUME.md).
 
 The site's headline font is [Fraunces](https://github.com/undercasetype/Fraunces), used under the SIL Open Font License.

@@ -17,7 +17,7 @@ Tiny apps, under 2 KB each once packed, put whole into a QR code, plus the websi
 - `site/` built output, committed, deployed to GitHub Pages
 - `reader/` the iPhone app (Xcode project, SwiftUI, iOS 18, no packages). Needs a Mac to build. `reader/TESTING.md` is the phone checklist.
 - `docs/` research, positioning and the design direction
-- `research/` the work on much bigger codes (the goal: 100 KB in one still picture 375 pixels wide). Simulations, a test picture for real screens with a script that reads photos of it, real photos, notes, sources, and a numbered log. Start at `research/README.md`. None of it is built into the site or the app, and none of it is a claim about what Bitzy does today.
+- `research/` the work on much bigger codes (the goal: 100 KB in one still picture 375 pixels wide). Simulations, a test picture for real screens with a script that reads photos of it, real photos, notes, sources, and a numbered log. Paused on 31 December 2026: to go on, start at `research/RESUME.md`, then `research/README.md`. None of it is built into the site or the app, and none of it is a claim about what Bitzy does today.
 
 ## Commands
 

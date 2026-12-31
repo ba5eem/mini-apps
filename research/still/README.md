@@ -8,7 +8,7 @@ A still code is a square of 375 × 375 coloured cells, one page pixel each. A sc
 
 A code of 375 × 375 cells that holds **100,128 bytes** (size p100), photographed by hand from about 5 cm with the iPhone's 0.5× camera. From that near, every cell is six camera pixels wide, where the main camera at 20 cm gives two or three.
 
-**News from 26 December (E79, `joint/`):** a better reader and a stronger code of the same size have read one ordinary photo of a usual Mac 6 times of 6 and of another phone 5 of 5, in simulation, with the pretend camera of the counts below. With our other, harsher pretend camera a usual Mac was read 0 times of 2. So the advice below stays until a bigger count is done (`whole/`).
+**Read this first (31 December, E80 to E83).** One reader, `whole/`, now joins everything. With our main pretend camera and holds drawn by lot it reads 62 of 84 with one photo and 74 of 84 with up to three. **But real iPhones seem to smooth colour in another way than that camera, and on photos made their way the 100 KB code was read 0 times of 13** (`halfreal/`). So expect a real photo to fail for now. A desk monitor is the likeliest screen, and the size c with 58,035 bytes the likeliest to be read. The counts below are older and hold for the pretend cameras only.
 
 **Take three photos of it, not one.** In December 2026 the softness of colour in real iPhone photos of screens was measured (`realcolour/`, E73). Our pretend camera had been too kind, so the count was done again with colour as soft as the middle of the real photos, and as soft as the softest tenth of them (`recount/`, E74, E75):
 
@@ -24,7 +24,7 @@ The older counts said more: 14 of 14 with one photo (E46), 8 of 8 by a second ca
 To try it for real:
 
 1. Open `show.html` on another screen and press the blue button. The page says how to take the photo.
-2. `python3 anylens/read.py photo1.heic photo2.heic photo3.heic out.bin`, with all the photos you took of it. It is the one reader for close-ups, for a desk monitor and for photos from 20 cm, ordinary or raw. It is the reader of `trust/` (E68, E72) with three faults mended: it finds the code also when the lens bends its sides, and on a small screen in a dark photo, and it always ends (E77). Only a flickering backlight and some older TVs need `desk/mended/read.py` in its place.
+2. `python3 whole/read.py photo1.heic photo2.heic photo3.heic out.bin`, with all the photos you took of it. It is the one reader for close-ups, for a desk monitor and for photos from 20 cm, ordinary or raw. It joins the finding of `anylens/` (E77), the speed of `quick/` (E78) and the better weights and code of `joint/` (E79, E80). Only a flickering backlight and some older TVs need `desk/mended/read.py` in its place.
 3. If it isn't read: `python3 explain/explain.py photo.heic --failed` says what it saw. Keep the photo either way.
 
 A phone needs the camera that focuses up close: 13 Pro, 14 Pro, 15 Pro, any 16 but the 16e, 17, 17 Pro or 18 Pro (E44).
@@ -76,7 +76,7 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `check/` | A separate check of all this, with harder pretend photos (E33), and the same for 2× photos (E36) |
 | `finer/` | Four times as many cells on the same 375 page pixels (E45) |
 | `quick/` | The same reader, 4 to 8 times faster and with about half the memory, and what that says about an iPhone (E78), and an attack on it |
-| `anylens/` | **The reader to use**, near and far: `trust/` and a better way of finding the code, whatever smooth bend the lens has (E77), and an attack on it |
+| `anylens/` | The reader before that, near and far: `trust/` and a better way of finding the code, whatever smooth bend the lens has (E77), and an attack on it |
 | `trust/` | The reader it is built on: it learns place by place how far to trust its guesses (E66 to E68, E72) |
 | `crooked/` | The close-up reader before it: also for photos that the phone has not straightened evenly (E57) |
 | `explain/` | Says in words what went wrong with a photo of the page, when it can't be read (E56, E58) |
@@ -88,9 +88,10 @@ Three things decide the size: how sharp the photo is, how many camera pixels see
 | `recount/` | The close-up and the monitor counted again with colour as soft as that (E74, E75) |
 | `raw/` | Raw photos, as an app can take them, and an attack on that (E76). In simulation one is enough where ordinary ones take three. Whether a phone hands out a raw photo from 5 cm at all, nobody has shown |
 | `shared/` | Noise that neighbouring pixels share, and a reader with more patience: neither helps (E75) |
-| `joint/` | **The furthest so far.** The two of the next line put together: 16 of 17 fresh holds read where the older way read 5, and 10 of 16 for 3 in an attack on it (E79). One ordinary photo is often enough now, but not in every light and not with both pretend cameras |
+| `joint/` | The two of the next line put together: 16 of 17 fresh holds read where the older way read 5, and 10 of 16 for 3 in an attack on it (E79). One ordinary photo is often enough now, but not in every light and not with both pretend cameras |
 | `stronger/`, `weights/` | A stronger error-correcting code of the same size, z100, and a reader that learns better how the photo makes a cell (E79) |
-| `whole/` | Everything in one reader, and a big count with every hold drawn by lot (being worked on) |
+| `whole/` | **The reader to use**: everything in one (E80), and a big count with every hold drawn by lot (E81, unfinished) |
+| `halfreal/` | **What real iPhones do to a photo**, measured, our code put through that, and an unfinished mend (E82, E83) |
 | `shape/` | Two ideas for photos with soft colour, worked out and put away (E69) |
 | `rough/` | Troubles of real photos that the other pretend cameras leave out (E47), and the count at the time an iPhone picks by itself (E50, E53) |
 | `other-camera/` | A second pretend close-up camera, written without looking at the first, to see whether the reader depends on it (E51) |

@@ -8,6 +8,8 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 
 ## Where it stands
 
+**Paused on 31 December 2026. To go on, start at [`RESUME.md`](RESUME.md).** The write-up is [`notes/2026-12-31-where-100kb-stands.md`](notes/2026-12-31-where-100kb-stands.md). In short: 100,128 bytes come back from pretend photos (74 of 84 with up to three photos, E81), but from photos made like a real iPhone's 0 times of 13, where 58,035 bytes came back 3 times of 4 (half real, E83). No real photo has been taken. The simulated rows below are all from pretend cameras that smooth colour in another way than real iPhones seem to (E82).
+
 **Read by a real iPhone** (measured by other sessions on this repository; E1, E17 and E20 in `log.md`):
 
 | What | Bytes | How we know |
@@ -20,7 +22,7 @@ This is research. Nothing in this folder is a claim about what Bitzy does today.
 | Colour code, full size (177 squares) | 8,578 | Tried at 8.5 KB on a real iPhone. It read one of the three layers. |
 | A moving code (Plus Arcade) | 16,751 | A real iPhone, at the first attempt. Not a still picture, so not an answer to this question. |
 
-**Not read by any phone** (arithmetic and simulation). In short: in simulation the goal is met, and the surest way is three hand-held close-ups with the iPhone's 0.5× camera, read together. No real photo has been tried.
+**Not read by any phone** (arithmetic and simulation). In short: with our pretend cameras the goal is met. With a camera made from measurements of real iPhone photos it is not (E82, E83). No real photo has been tried.
 
 | What | Bytes | How we know |
 |---|---|---|
@@ -56,6 +58,7 @@ The tool that settles it is built: a test picture and a script that reads photos
 
 | Path | What it is |
 |---|---|
+| `RESUME.md` | Where to pick the work up, and the first thing to do |
 | `log.md` | The lab notebook: every experiment, dated, with its method, result and files |
 | `notes/` | Dated write-ups. One question each. |
 | `prior-art.md` | Every outside source, what it was used for and how far to trust it |
