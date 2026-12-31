@@ -2,6 +2,8 @@
 
 Paused on 31 December 2026. The whole story is in [`notes/2026-12-31-where-100kb-stands.md`](notes/2026-12-31-where-100kb-stands.md).
 
+**New on the same day:** another kind of code, Lux, was read at 32 KB by a real iPhone in one still picture of 380 pixels (E84 in [`log.md`](log.md)). Its own 100 KB size was not. If you go on towards 100 KB, look at both: that work is in [ba5eem/100kb](https://github.com/ba5eem/100kb), `docs/RESEARCH.md`.
+
 **In one line:** 100 KB comes back from pretend photos, not yet from photos made like a real iPhone's, and nobody has taken a real one.
 
 ## Do this first: six real photos, about five minutes

@@ -1,5 +1,5 @@
 // Builds the website in site/ from tools/site and apps/catalog.json. Run with: npm run build
-const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, packColor, packBeam, size, LIMIT, COLOR_LIMIT, BEAM_LIMIT } = require('./pack'), color = require('./color'), beam = require('./beam'), dense = require('./dense'), { read: packedBytes } = require('./pack'), { arcade } = require('./arcade');
+const fs = require('fs'), path = require('path'), QR = require('qrcode'), { pack, packColor, packBeam, size, LIMIT, COLOR_LIMIT, BEAM_LIMIT } = require('./pack'), color = require('./color'), beam = require('./beam'), dense = require('./dense'), { read: packedBytes } = require('./pack'), { arcade, bigArcade } = require('./arcade'), { lux, LUX_LIMIT } = require('./lux');
 const CATEGORIES = require('./categories');
 const root = path.join(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
@@ -171,6 +171,26 @@ function library(apps, pluses) {
   return {
     ROWS: rows, ROWS_M: rowsM, WIDE, NARROW, SQUARES: eyes + squares + fillers, NAMES: names,
     APP_DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
+  };
+}
+
+// The Lux codes on the colour codes page (tools/lux.js): two to try on a phone, labelled with their rows in reader/TESTING.md.
+async function luxCodes() {
+  const pages = [{ file: 'lux-arcade', page: arcade() }, { file: 'lux-big-arcade', page: bigArcade() }], num = n => n.toLocaleString('en-US');
+  fs.mkdirSync(path.join(root, 'apps/lux'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'apps/lux/big-arcade.html'), pages[1].page + '\n');
+  const codes = [];
+  for (const { file, page } of pages) {
+    const code = await lux(page, file.replace('lux-', ''));
+    write(`color/${file}.png`, code.png);
+    codes.push({ ...code, file, title: esc(page.match(/<title>([^<]+)/)[1]), kb: (code.bytes.length / 1000).toFixed(1), games: page.match(/(\d+) games in one code/)[1] });
+  }
+  const [small, big] = codes;
+  if (big.bytes.length < 32000 || small.size !== big.size) throw new Error('color.html says the second Lux code holds 32 KB and that both come in the same size. Change the page.');
+  return {
+    L_LIST: codes.map((c, i) => `<details name="lux"${i ? '' : ' open'}><summary><span><b class="tag">L${i + 1}</b> ${c.title}</span> <span class="mono">${c.kb} KB, ${c.games} games</span></summary><figure><p class="tagline"><b class="tag">L${i + 1}</b> Scan this one for test L${i + 1}.</p><div class="qr"><img src="${c.file}.png" width="${c.side}" height="${c.height}" style="width:${c.side}px" alt="Lux code for ${c.title}, with a small QR code under it"></div><figcaption class="mono">${c.side} by ${c.side} pixels, and a small QR code under it. ${num(c.bytes.length)} bytes.</figcaption></figure></details>`).join('\n'),
+    L_SIDE: small.side, L_NAME: small.title, L_KB: small.kb, L_GAMES: small.games, L_BIG: big.title, L_BIG_KB: big.kb, L_BIG_GAMES: big.games,
+    L_LIMIT: num(LUX_LIMIT), L_TIMES: Math.floor(LUX_LIMIT / LIMIT),
   };
 }
 
@@ -367,6 +387,7 @@ if (require.main === module) (async () => {
     IDEA_LINK: `${REPO}/issues/new`, IDEA_CATEGORIES: CATEGORIES.filter(c => c.id !== 'plus').map(c => `<option>${esc(c.name)}</option>`).join(''),
     ...library(apps, shelf),
     ...colorPage(apps, pluses),
+    ...await luxCodes(),
     P_SHELF: shelf.length ? ' They are also in <a href="../library/#orbit-plus">the library</a>, under Plus.' : '',
   };
   page('home', '', values);

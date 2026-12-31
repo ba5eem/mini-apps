@@ -25,6 +25,10 @@ struct ScanScreen: View {
         case working
         /// A file came by moving code, but what arrived doesn't match its own fingerprint.
         case fileDamaged
+        /// A Lux code that didn't read, and the short code that says how far it got.
+        case luxMissed(String)
+        /// A Lux code that was read, but holds something other than a nano app.
+        case luxOther
     }
 
     /// False while something else is in front, so the camera rests.
@@ -62,6 +66,19 @@ struct ScanScreen: View {
     /// The last dense code that was read, unpacked. The camera reports a code in view many times a
     /// second, and the same bytes need not be unpacked each time.
     @State private var densed: (data: Data, found: Found)?
+    /// True while the camera that reads Lux codes is the one running (see `LuxView`).
+    @State private var isReadingLux = false
+    /// What that camera has seen so far, and when it last saw a Lux code.
+    @State private var lux: LuxProgress?
+    @State private var luxSeen = Date.distantPast
+    /// The small QR code beside the Lux code being read, when the camera noticed it by that.
+    @State private var luxMark: String?
+    @State private var luxZoom = LuxView.firstZoom
+    /// The last Lux code that was read, by its small QR code, so seeing it again opens it at once.
+    @State private var luxRead: (mark: String, data: Data)?
+    /// When a Lux code that was turned down or didn't read was last in view. It is left alone until it has been
+    /// out of view for a while. `mark` is nil when it isn't known which one it was, and then it means any.
+    @State private var luxRefused: (mark: String?, seen: Date)?
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
@@ -73,7 +90,9 @@ struct ScanScreen: View {
             .overlay(alignment: .top) { topBar }
             .overlay(alignment: .bottom) {
                 VStack(alignment: .trailing, spacing: 12) {
-                    if isReceiving, let progress = gatherer.progress {
+                    if isReadingLux {
+                        readingLux.transition(.move(edge: .bottom).combined(with: .opacity))
+                    } else if isReceiving, let progress = gatherer.progress {
                         receiving(progress).transition(.move(edge: .bottom).combined(with: .opacity))
                     } else if let notice {
                         // The picture button stays at the bottom right, above a card when one shows.
@@ -95,6 +114,7 @@ struct ScanScreen: View {
             }
             .animation(.snappy, value: notice)
             .animation(.snappy, value: isReceiving)
+            .animation(.snappy, value: isReadingLux)
             // Back to the ordinary camera once the moving code has been out of view for a while.
             // What was gathered is kept, so pointing at the code again carries on from there.
             .task(id: isReceiving) {
@@ -107,6 +127,13 @@ struct ScanScreen: View {
                     }
                 }
             }
+            // Back to the ordinary camera when no Lux code has been in view for a while.
+            .task(id: isReadingLux) {
+                while isReadingLux, !Task.isCancelled {
+                    try? await Task.sleep(for: .seconds(1))
+                    if isReadingLux, Date.now.timeIntervalSince(luxSeen) > 15 { missedLux(lux?.code ?? "L0") }
+                }
+            }
             // Asked the first time the camera is opened, so the question has some context.
             .task(id: isActive) {
                 guard isActive else { return }
@@ -114,14 +141,14 @@ struct ScanScreen: View {
                 cameraStatus = AVCaptureDevice.authorizationStatus(for: .video)
             }
             .onChange(of: isActive) { _, active in
-                if active { pause.value.resume() } else { isReceiving = false; plainOnly = false }
+                if active { pause.value.resume() } else { isReceiving = false; plainOnly = false; isReadingLux = false }
             }
             // A moving code that has all arrived: a nano app to open, or a file to show.
             .onChange(of: gatherer.arrivals) { _, _ in
                 if let arrival = gatherer.arrival { arrived(arrival) }
             }
             // A long read shouldn't end with the screen going dark.
-            .onChange(of: isReceiving) { _, receiving in UIApplication.shared.isIdleTimerDisabled = receiving }
+            .onChange(of: isReceiving || isReadingLux) { _, busy in UIApplication.shared.isIdleTimerDisabled = busy }
             .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
             .fullScreenCover(item: $received) { file in
                 FileFoundView(file: file) {
@@ -138,16 +165,28 @@ struct ScanScreen: View {
             .onChange(of: photo) { _, item in
                 guard let item else { return }
                 photo = nil
+                // There is one Lux reader, and the photo needs it now.
+                isReadingLux = false
                 Task {
                     guard let data = try? await item.loadTransferable(type: Data.self) else { notice = .noCodeInPhoto; return }
                     // A colour code takes many looks at a full-size photo, so it is read off the main thread.
                     // The small QR code in the middle of a dense code doesn't count: it holds no nano app.
-                    let texts = await Task.detached { qrTexts(inImage: data) }.value.filter { !Dense.isMarker($0) }
+                    // Neither does the one beside a Lux code, but it says that there is one to look for first.
+                    let all = await Task.detached { qrTexts(inImage: data) }.value
+                    let texts = all.filter { !Dense.isMarker($0) && !LuxCode.isMarker($0) }
+                    if texts.isEmpty || all.contains(where: { LuxCode.isMarker($0) }) {
+                        notice = .working
+                        switch await LuxCode.read(data) {
+                        case .packed(let packed): open(.success(packed)); return
+                        case .otherFile: notice = .luxOther; return
+                        case .unreadable: notice = .luxMissed("L1"); return
+                        case .nothing: break
+                        }
+                    }
                     if !texts.isEmpty {
                         read(texts, fromCamera: false)
                     } else {
-                        // No QR code with something in it: it may be a dense code.
-                        notice = .working
+                        // No QR code with something in it, and no Lux code: it may be a dense code.
                         let dense = await Task.detached { denseCode(inImage: data) }.value
                         if case .failure(let miss) = dense, miss.stage == .noCode { notice = .noCodeInPhoto } else { open(dense) }
                     }
@@ -170,6 +209,14 @@ struct ScanScreen: View {
                     .buttonStyle(.ink(fill: .white, text: Brand.ink))
             }
             .environment(\.colorScheme, .dark)
+        } else if cameraStatus == .authorized && isReadingLux {
+            // The whole width of what this camera sees, as a square: the Lux code may fill all of it.
+            LuxView(zoom: luxZoom, onProgress: { luxProgressed($0) }, onRead: { luxArrived($0) }, onFailure: { missedLux("LC") })
+                .aspectRatio(1, contentMode: .fit)
+                .overlay { RoundedRectangle(cornerRadius: 20).strokeBorder(.white.opacity(0.7), lineWidth: 2).padding(6) }
+                // Under the buttons at the top, so that the card at the bottom leaves it free.
+                .padding(.top, 110)
+                .frame(maxHeight: .infinity, alignment: .top)
         } else if cameraStatus == .authorized && isReceiving && !plainOnly {
             BeamView(onTexts: { beamReads += 1; read($0, fromCamera: true) })
         } else if cameraStatus == .authorized {
@@ -177,13 +224,14 @@ struct ScanScreen: View {
                         onScan: { read($0, fromCamera: !$1) },
                         onColorMiss: { if isActive { notice = .colorMissed($0) } },
                         onDense: { if isActive { open($0, picture: $1, asked: $2) } },
-                        onDenseSeen: { if isActive { notice = .working } })
+                        onDenseSeen: { if isActive { notice = .working } },
+                        onLuxSeen: { sawLux($0) })
         } else {
             Color.black   // not asked yet
         }
     }
 
-    /// Takes a picture and reads a colour code or a dense code from it. The camera can miss the first
+    /// Takes a picture and reads a colour code, a dense code or a Lux code from it. The camera can miss the first
     /// and never notices the second by itself. It sits at the bottom right, where a thumb reaches.
     @ViewBuilder private var pictureButton: some View {
         if cameraStatus == .authorized && DataScannerViewController.isSupported {
@@ -191,7 +239,7 @@ struct ScanScreen: View {
                 notice = .working
                 colorFresh += 1
             } label: {
-                Label("Read a colour or dense code", systemImage: "camera.filters")
+                Label("Read a colour, dense or Lux code", systemImage: "camera.filters")
                     .labelStyle(.iconOnly)
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.white)
@@ -278,6 +326,21 @@ struct ScanScreen: View {
                 Text("What arrived doesn’t match its fingerprint, so Bitzy has thrown it away. Keep the code in view and it will be read again.")
                     .font(.subheadline).foregroundStyle(.secondary)
                 code("F1")
+            case .luxMissed(let what):
+                Text("Couldn’t read this Lux code").font(.headline)
+                Text("Turn the other screen’s brightness up and its night mode off, fit all four corners in the square, and hold still.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                code(what)
+                Button { startLux(mark: nil) } label: {
+                    Label("Try again", systemImage: "camera").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.ink)
+                .padding(.top, 6)
+            case .luxOther:
+                Text("No app inside this one").font(.headline)
+                Text("It’s a Lux code that holds another kind of file.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                code("L2")
             case .working:
                 Text("Reading the picture").font(.headline)
                 ProgressView().padding(.vertical, 4)
@@ -379,6 +442,96 @@ struct ScanScreen: View {
         .background(Color(.systemBackground), in: .rect(cornerRadius: 24))
     }
 
+    /// What shows while the Lux camera is running.
+    private var readingLux: some View {
+        VStack(spacing: 8) {
+            HStack {
+                Text("Reading a Lux code").font(.headline)
+                Spacer()
+                // Closer without zoom, or further away with it: which one is sharper depends on the iPhone.
+                Picker("Zoom", selection: $luxZoom) {
+                    ForEach(LuxView.zoomSteps, id: \.self) { Text("\(Int($0))×").tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .frame(width: 110)
+            }
+            ProgressView(value: lux?.signal ?? 0)
+            Text(lux?.tip ?? LuxProgress.firstTip)
+                .font(.subheadline).foregroundStyle(.secondary)
+                .frame(minHeight: 40)
+            if let lux { code(lux.code) }
+            Button("Cancel") {
+                luxRefused = (luxMark, .now)
+                isReadingLux = false
+            }
+            .font(.subheadline.weight(.semibold))
+            .frame(minHeight: 44)
+        }
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 20)
+        .padding(.top, 20)
+        .padding(.bottom, 8)
+        .frame(maxWidth: .infinity)
+        .background(Color(.systemBackground), in: .rect(cornerRadius: 24))
+    }
+
+    /// The ordinary camera noticed a Lux code, by the small QR code beside it or in a picture that was asked for.
+    private func sawLux(_ mark: String?) {
+        guard isActive, received == nil, !isReadingLux else { return }
+        if let mark {
+            // One read before opens from memory, unless it was only just closed.
+            if let last = luxRead, last.mark == mark {
+                open(.success(last.data), asked: false)
+                return
+            }
+            // One that was just turned down stays quiet while it is still in view.
+            if let turnedDown = luxRefused, turnedDown.mark == nil || turnedDown.mark == mark, Date.now.timeIntervalSince(turnedDown.seen) < 3 {
+                luxRefused?.seen = .now
+                return
+            }
+        }
+        startLux(mark: mark)
+    }
+
+    private func startLux(mark: String?) {
+        luxRefused = nil
+        luxMark = mark
+        lux = nil
+        luxSeen = .now
+        notice = nil
+        isReceiving = false
+        isReadingLux = true
+    }
+
+    private func luxProgressed(_ progress: LuxProgress) {
+        guard isReadingLux else { return }
+        if progress.isInView { luxSeen = .now }
+        // Many a second arrive while nothing is in view, and most say the same.
+        if progress != lux { lux = progress }
+    }
+
+    /// The Lux camera has read a code to its end.
+    private func luxArrived(_ content: LuxCode.Content) {
+        guard isReadingLux else { return }
+        isReadingLux = false
+        guard isActive else { return }
+        switch content {
+        case .packed(let data):
+            luxRead = (LuxCode.marker(for: data), data)
+            open(.success(data))
+        default:
+            luxRefused = (luxMark, .now)
+            notice = .luxOther
+        }
+    }
+
+    private func missedLux(_ what: String) {
+        guard isReadingLux else { return }
+        luxRefused = (luxMark, .now)
+        isReadingLux = false
+        notice = .luxMissed(what)
+    }
+
     /// Takes in packets of a moving code from either camera. The gatherer does the sums and says when
     /// the whole of it has arrived.
     private func receive(_ packets: [BeamPacket]) {
@@ -440,7 +593,7 @@ struct ScanScreen: View {
         }
     }
 
-    /// Opens the nano app a dense code held, or says that the code didn't read.
+    /// Opens the nano app a dense code or a Lux code held, or says that the code didn't read.
     /// `asked` is false when the live camera saw the code by itself, and then a code that was just
     /// closed stays shut, as any other does.
     private func open(_ dense: Result<Data, Dense.Miss>, picture: URL? = nil, asked: Bool = true) {

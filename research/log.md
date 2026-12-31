@@ -1336,3 +1336,13 @@ Several of these were cut off part way. They are here because the ideas and the 
 - **What it means.** 100 KB is close on a desk monitor and far off on a close-up. The monitor is where to go on. 58 KB would be twenty times what a phone has read so far.
 - **Caution.** One try a line. No phone took a picture of any of it.
 - **Files.** `still/halfreal/trials/`.
+
+### E84. A Lux code: 32 KB in one still picture, read by a real iPhone, and now in Bitzy (one phone, one screen, one reading measured; the rest simulated)
+
+- **Why.** The owner asked for 32 KB in one still picture in Bitzy. The format was made in another repository of the owner's, [ba5eem/100kb](https://github.com/ba5eem/100kb), and is not a descendant of the codes above.
+- **Method.** 380 x 380 pixels, eight colours in the size used here, known pixels to learn the camera from, error correction with soft decisions, several photos added up. `tools/lux.js` makes it and `reader/Lux` reads it, both copied from commit 469ba24 there.
+- **Result, measured.** On 31 December 2026 an iPhone read a 32 KB test file from a Mac's screen at full brightness with True Tone off, in 1.6 seconds, with the scanner app of that repository. The same phone did not read a 100 KB picture of the same width.
+- **Result, simulated.** The two codes on the colour codes page were photographed with that repository's pretend camera at 4.4 camera pixels to a pixel, with the small QR code beside them. Plus Arcade (17,355 bytes) was read from one photo with one kind of sensor, Big Arcade (32,354 bytes) from one photo with each of two kinds. Both also come back whole from a perfect screenshot (`npm run lux-test`).
+- **What it means.** 32 KB in 380 pixels works at least once on a real phone, which is more than ten times an ordinary code. 100 KB is still open.
+- **Caution.** Nobody has scanned one with Bitzy. Which iPhone it was, and from how far, was not noted. E82 found that pretend cameras flatter a reader; the real reading is worth more than all the simulated ones.
+- **Files.** `tools/lux.js`, `tools/lux/`, `tools/lux-test.js`, `reader/Lux/`, `apps/lux/`.

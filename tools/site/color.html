@@ -6,6 +6,7 @@
 <p class="mono">Research. An experiment, not a product yet.</p>
 <h1>Three codes in <em>one square.</em></h1>
 <p class="lead">A black-and-white code gets one bit from each square: ink or no ink. Print three codes on top of each other in cyan, magenta and yellow, and each square carries three.</p>
+<p>The newest experiment here holds the most: <a href="#lux">{{L_BIG_KB}} KB in one still picture</a>.</p>
 
 <dl class="nums">
 <div><dt>{{COLOR_LIMIT}}</dt><dd>bytes fit in one colour code</dd></div>
@@ -45,6 +46,16 @@
 <div class="plus">
 {{P_LIST}}
 </div>
+
+<h2 id="lux">32 KB in one still picture</h2>
+<p>A Lux code is one picture, {{L_SIDE}} pixels wide and {{L_SIDE}} high, and nothing in it moves. Every pixel is one of eight colours. Some of them are known beforehand, and from those the reader learns how the camera has blurred and mixed the rest, and undoes it. It adds up several photos when one isn’t enough, and a fingerprint of the content makes sure that nothing wrong is ever opened. One holds up to {{L_LIMIT}} bytes of packed nano app, more than {{L_TIMES}} times what fits in a black-and-white code.</p>
+<p>On 31 December 2026 a real iPhone read 32 KB from a picture like these, off a Mac’s screen, in 1.6 seconds. That was with <a href="https://github.com/ba5eem/100kb">a scanner made for this research</a>. <b>Mini Reader has the same reader now, and hasn’t been tried with one on a phone yet.</b></p>
+<p>Both of these are the same size and equally hard to read. {{L_NAME}} is {{L_GAMES}} games behind one menu, {{L_KB}} KB. {{L_BIG}} is {{L_BIG_GAMES}} games, {{L_BIG_KB}} KB, which nearly fills the picture.</p>
+<div class="plus lux">
+{{L_LIST}}
+</div>
+<p>To try one, open this page on a computer. Set the page’s zoom to 100 %, turn the screen’s brightness all the way up, and turn Night Shift and True Tone off. Point Mini Reader at the picture together with the small QR code under it. That code holds no part of the nano app. It tells Mini Reader that a Lux code is there, and a square appears. Fit the picture into it, about a hand’s length away, and hold still. If nothing happens, press the button with three circles.</p>
+<p>It only works from a screen. Printed, shrunk, or saved as a JPEG, the picture is lost.</p>
 
 <h2>A code that moves</h2>
 <p>One colour code stops at {{COLOR_LIMIT}} bytes. A screen doesn’t have to stop there: it can show one colour code after another, and the reader can keep what it reads until it has the whole nano app. A real iPhone has read an earlier version of the one below, at the speed it starts at.</p>
@@ -122,6 +133,7 @@
 <li><b>How wide a colour code can be.</b> The one time a real iPhone was pointed at a colour code of 177 squares, it read one of the three layers and not the other two. Of ten later codes, 101 and 105 squares wide, only one opened for the person testing them. None of the codes for the games above is wider than {{P_WIDEST}}, and three of those didn’t open until the same data was split between the layers in different places. It isn’t simply size: two of the three were among the smallest, and codes of 105 squares have opened. Why isn’t known.</li>
 <li><b>How fast a moving code can go.</b> Mini Reader on a real iPhone has read an earlier version of the one above from a computer screen, at the {{B_SPEED}} frames a second it starts at. How many frames a second a phone can keep up with, how long a read takes, and from how far, have not been measured.</li>
 <li><b>Whether a file arrives.</b> Sending a file by moving code has only been run in test browsers and in sums. No iPhone has received one. Whether a phone reads four or six codes at once, or plain codes {{S_WIDEST}} squares wide, how many bytes a second arrive, and how long {{S_FILE_MB}} MB takes are all unmeasured.</li>
+<li><b>Whether Mini Reader reads a Lux code, and how often.</b> One iPhone read one 32 KB picture once, with another app and from one Mac’s screen. It didn’t read a picture of 100 KB in the same {{L_SIDE}} pixels. Whether 32 KB works every time, on other iPhones, on other screens, and from how far, isn’t known.</li>
 <li><b>How much a dense code holds on a real iPhone.</b> Mini Reader on a real iPhone has read dense codes holding one game at 3, 6 and 9 bits a cell from a laptop’s own screen at about a hand’s length. The first two read at the first press of the button and the third at the third. A bigger one with smaller cells did not read, nor did one of 5 KB, 105 cells across at 6 bits a cell, and none has read from an external display. Whether the two- and three-game codes above read, whether the camera notices the small QR code in the middle, and from how far, are not known. A screen’s own dots, the camera’s sharpening and a dark screen edge in the picture are all things the pretend photos leave out.</li>
 <li><b>A real printer.</b> Nothing here has been printed. Screens are the easy case, because their red, green and blue are clean.</li>
 <li><b>Other scanners.</b> Only Mini Reader can read a colour code. The iPhone’s Camera sees one third of it.</li>
